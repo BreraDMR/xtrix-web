@@ -48,9 +48,12 @@ it('keeps the FAQ answer associated with its question while toggling by keyboard
   trial.focus()
   await userEvent.keyboard(' ')
   expect(trial).toHaveAttribute('aria-expanded', 'false')
-  expect(document.getElementById(trial.getAttribute('aria-controls')!)).not.toBeInTheDocument()
+  // a closed answer stays in the page to slide open, but is hidden from assistive tech
+  expect(answer).toHaveAttribute('aria-hidden', 'true')
+  expect(screen.queryByRole('region', { name: 'How does the free trial work?' })).not.toBeInTheDocument()
   await userEvent.keyboard('{Enter}')
   expect(trial).toHaveAttribute('aria-expanded', 'true')
+  expect(screen.getByRole('region', { name: 'How does the free trial work?' })).toHaveTextContent('7 days of CRM and AI without a card')
 })
 
 it.each(['Privacy Policy', 'Terms of Service'])('keeps %s as a named legal preview and returns focus after Escape', async title => {

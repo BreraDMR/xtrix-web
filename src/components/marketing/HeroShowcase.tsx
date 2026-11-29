@@ -32,14 +32,15 @@ export function DaySchedule({ compact = false }: { compact?: boolean }) {
       </span>)}
     </div>
     <div className="relative grid grid-cols-[2.25rem_repeat(3,minmax(0,1fr))] gap-x-2" style={{ height: (compact ? 5 : hours.length) * rowHeight }}>
+      {!compact && <span className="lp-now" style={{ left: '2.25rem' }} aria-hidden="true" />}
       <div className="relative">
         {hours.slice(0, compact ? 5 : hours.length).map((hour, index) => <span key={hour} className="absolute -translate-y-1/2 text-[10px] tabular-nums text-[var(--workspace-subtle)]" style={{ top: index * rowHeight }}>{hour}:00</span>)}
       </div>
       {[0, 1, 2].map(column => <div key={column} className="relative rounded-xl bg-[var(--workspace-bg)]/60"
         style={{ backgroundImage: `repeating-linear-gradient(to bottom, var(--workspace-line) 0 1px, transparent 1px ${rowHeight}px)` }}>
-        {visits.filter(visit => visit[0] === column && (!compact || visit[1] + 1 <= firstHour + 5)).map(([, start, length, service, tone]) => (
+        {visits.filter(visit => visit[0] === column && (!compact || visit[1] + 1 <= firstHour + 5)).map(([, start, length, service, tone], index) => (
           <div key={start} className={`lp-ev lp-ev-${tone} absolute inset-x-1 text-[10.5px] leading-tight`}
-            style={{ top: (start - firstHour) * rowHeight + 2, height: Math.min(length, compact ? firstHour + 5 - start : length) * rowHeight - 4 }}>
+            style={{ top: (start - firstHour) * rowHeight + 2, height: Math.min(length, compact ? firstHour + 5 - start : length) * rowHeight - 4, '--i': column + index * 3 } as React.CSSProperties}>
             <b className="font-semibold">{t(service)}</b>
             <span className="mt-0.5 tabular-nums">{fmt(start)}–{fmt(start + length)}</span>
           </div>
@@ -63,8 +64,8 @@ export default function HeroShowcase() {
     { time: '11:30', text: t('landing.hero.preview_slot2'), status: t('visits.planned'), done: false },
   ]
 
-  return <div className="relative mx-auto max-w-6xl">
-    <figure aria-labelledby="landing-hero-sample" className="lp-window lp-rise lp-rise-3 min-w-0">
+  return <div className="lp-rise lp-rise-3 relative mx-auto max-w-6xl">
+    <figure aria-labelledby="landing-hero-sample" className="lp-window lp-tilt min-w-0">
       <div className="lp-window-bar">
         <span className="lp-dots" aria-hidden="true"><span /><span /><span /></span>
         <span className="mx-auto hidden rounded-md bg-[var(--workspace-panel)] px-10 py-1 text-[11px] text-[var(--workspace-muted)] ring-1 ring-[var(--workspace-line)] sm:block">xtrix.app</span>

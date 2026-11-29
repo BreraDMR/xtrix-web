@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useLayoutEffect, useRef, useState } from 'react'
 import { useTranslation } from '../../hooks/useTranslation'
 import { LuMessagesSquare, LuCalendar, LuCircleCheck, LuMic, LuUsersRound } from 'react-icons/lu'
 import { DaySchedule } from './HeroShowcase'
@@ -12,6 +12,18 @@ export default function ProductTour() {
     { key: 'assistant', icon: LuMessagesSquare, label: t('landing.tour.assistant_tab'), title: t('landing.tour.step3_title'), description: t('landing.tour.step3_desc') },
   ] as const
   const current = views.find(view => view.key === activeTab)!
+  // a single sliding thumb under the active tab instead of each tab lighting up on its own
+  const segment = useRef<HTMLDivElement>(null)
+  const [thumb, setThumb] = useState<{ left: number; width: number } | null>(null)
+  useLayoutEffect(() => {
+    const measure = () => {
+      const active = segment.current?.querySelector<HTMLElement>('button[aria-pressed="true"]')
+      if (active) setThumb({ left: active.offsetLeft, width: active.offsetWidth })
+    }
+    measure()
+    window.addEventListener('resize', measure)
+    return () => window.removeEventListener('resize', measure)
+  }, [activeTab, current.label])
   const agenda = <div className="divide-y divide-[var(--workspace-line)] overflow-hidden rounded-2xl border border-[var(--workspace-line)]">
     {[['10:00', t('landing.hero.preview_slot1'), t('visits.completed'), true], ['11:30', t('landing.hero.preview_slot2'), t('visits.planned'), false]].map(([time, description, status, done]) => (
       <div key={String(time)} className="grid grid-cols-[3rem_minmax(0,1fr)] items-center gap-3 px-4 py-3.5 text-sm sm:grid-cols-[4rem_minmax(0,1fr)_auto]">
@@ -25,13 +37,14 @@ export default function ProductTour() {
   return (
     <section id="tour" className="scroll-mt-20 border-b border-[var(--workspace-line)] bg-[var(--workspace-panel)] py-20 sm:py-28">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
-        <div className="mx-auto max-w-3xl text-center">
+        <div data-reveal className="mx-auto max-w-3xl text-center">
           <p className="lp-eyebrow lp-gradient-text">{t('landing.nav.tour')}</p>
           <h2 className="lp-section-title mt-3">{t('landing.tour.title')}</h2>
           <p className="mx-auto mt-5 max-w-2xl text-[17px] leading-relaxed text-[var(--workspace-muted)]">{t('landing.tour.subtitle')}</p>
         </div>
         <div className="mt-10 flex justify-center">
-          <div role="group" aria-label={t('landing.nav.tour')} className="lp-segment">
+          <div ref={segment} role="group" aria-label={t('landing.nav.tour')} className="lp-segment">
+            {thumb && <span className="lp-segment-thumb" style={thumb} aria-hidden="true" />}
             {views.map(view => {
               const Icon = view.icon
               return <button key={view.key} type="button" onClick={() => setActiveTab(view.key)}
@@ -43,13 +56,13 @@ export default function ProductTour() {
         </div>
 
         <div id="landing-tour-panel" role="region" aria-labelledby="landing-tour-title" className="lp-window mx-auto mt-10 grid max-w-5xl min-w-0 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)]">
-          <div className="flex flex-col justify-center border-b border-[var(--workspace-line)] bg-[var(--workspace-bg)] p-6 sm:p-10 lg:border-b-0 lg:border-r">
+          <div key={`${activeTab}-text`} className="lp-swap flex flex-col justify-center border-b border-[var(--workspace-line)] bg-[var(--workspace-bg)] p-6 sm:p-10 lg:border-b-0 lg:border-r">
             <span className="lp-icon" aria-hidden="true"><current.icon /></span>
             <h3 id="landing-tour-title" className="mt-5 text-2xl font-semibold tracking-tight">{current.title}</h3>
             <p className="mt-3 text-[15px] leading-relaxed text-[var(--workspace-muted)]">{current.description}</p>
             <p className="mt-8 text-[11px] leading-relaxed text-[var(--workspace-muted)]">{t('landing.preview.sampleNotice')}</p>
           </div>
-          <div className="min-w-0 p-5 sm:p-8">
+          <div key={activeTab} className="lp-swap min-w-0 p-5 sm:p-8">
             {activeTab === 'calendar' && <>
               <h4 className="mb-4 flex items-center gap-2 text-xs font-semibold text-[var(--workspace-muted)]"><LuCalendar className="h-4 w-4" aria-hidden="true" />{t('landing.hero.preview_title')}</h4>
               <DaySchedule compact />

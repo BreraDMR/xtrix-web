@@ -9,7 +9,7 @@ import type { IconType } from 'react-icons'
 function Feature({ icon: Icon, title, description, className = '', children }: {
   icon: IconType; title: string; description: string; className?: string; children?: ReactNode
 }) {
-  return <article className={`lp-card flex flex-col p-6 sm:p-8 ${className}`}>
+  return <article data-reveal className={`lp-card flex flex-col p-6 sm:p-8 ${className}`}>
     <span className="lp-icon" aria-hidden="true"><Icon /></span>
     <h3 className="mt-5 text-xl font-semibold tracking-tight sm:text-[22px]">{title}</h3>
     <p className="mt-2 max-w-md text-[15px] leading-relaxed text-[var(--workspace-muted)]">{description}</p>
@@ -34,7 +34,7 @@ export default function Features() {
   return (
     <section id="features" className="scroll-mt-20 py-20 sm:py-28">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
-        <div className="mx-auto max-w-3xl text-center">
+        <div data-reveal className="mx-auto max-w-3xl text-center">
           <p className="lp-eyebrow lp-gradient-text">{t('landing.features.eyebrow')}</p>
           <h2 className="lp-section-title mt-3">{t('landing.features.title')}</h2>
           <p className="mx-auto mt-5 max-w-2xl text-[17px] leading-relaxed text-[var(--workspace-muted)]">{t('landing.features.subtitle')}</p>
@@ -51,7 +51,7 @@ export default function Features() {
                 ))}
               </div>
               <div className="grid grid-cols-3 content-start gap-2 rounded-2xl bg-[var(--workspace-bg)] p-4">
-                {slots.map((slot, index) => <span key={slot} className={`rounded-xl py-2.5 text-center text-sm tabular-nums ${index === 3 ? 'text-white shadow-md' : 'bg-[var(--workspace-panel)] ring-1 ring-[var(--workspace-line)]'}`}
+                {slots.map((slot, index) => <span key={slot} className={`rounded-xl py-2.5 text-center text-sm tabular-nums ${index === 3 ? 'lp-slot-picked text-white shadow-md' : 'bg-[var(--workspace-panel)] ring-1 ring-[var(--workspace-line)]'}`}
                   style={index === 3 ? { background: 'var(--x-gradient)' } : undefined}>{slot}</span>)}
               </div>
             </div>
@@ -73,13 +73,13 @@ export default function Features() {
           </Feature>
           <Feature icon={LuChartColumn} title={t('landing.features.analytics_title')} description={t('landing.features.analytics_desc')} className="lg:col-span-4">
             <div className="flex h-28 w-full items-end gap-2 sm:gap-3">
-              {bars.map((height, index) => <span key={index} className="flex-1 rounded-t-xl"
-                style={{ height: `${height}%`, background: index === bars.length - 2 ? 'var(--x-gradient-diag)' : 'color-mix(in srgb, var(--x-purple) 18%, transparent)' }} />)}
+              {bars.map((height, index) => <span key={index} className="lp-bar flex-1 rounded-t-xl"
+                style={{ height: `${height}%`, '--i': index, background: index === bars.length - 2 ? 'var(--x-gradient-diag)' : 'color-mix(in srgb, var(--x-purple) 18%, transparent)' } as React.CSSProperties} />)}
             </div>
           </Feature>
 
           <Feature icon={LuMessagesSquare} title={t('landing.features.assistant_title')} description={t('landing.features.assistant_desc')} className="lg:col-span-3">
-            <div className="flex w-full flex-col gap-2 text-sm leading-snug">
+            <div className="lp-chat flex w-full flex-col gap-2 text-sm leading-snug">
               <p className="lp-bubble-me ml-auto max-w-[85%] px-4 py-2.5">{t('landing.ai.chat_q1')}</p>
               <p className="mr-auto max-w-[85%] rounded-[20px_20px_20px_6px] bg-[var(--workspace-fill)] px-4 py-2.5">{t('landing.ai.chat_a1')}</p>
             </div>
@@ -89,7 +89,7 @@ export default function Features() {
               {[[t('landing.mock.staff1'), 62, 24600], [t('landing.mock.staff2'), 48, 19200], [t('landing.mock.staff3'), 35, 14100]].map(([name, share, amount], index) => (
                 <div key={String(name)} className="flex items-center gap-3 py-3 text-sm">
                   <span className="w-16 shrink-0 truncate font-medium">{name}</span>
-                  <span className="h-1.5 flex-1 overflow-hidden rounded-full bg-[var(--workspace-line)]"><span className="block h-full rounded-full" style={{ width: `${share}%`, background: index ? 'color-mix(in srgb, var(--x-purple) 55%, transparent)' : 'var(--x-gradient)' }} /></span>
+                  <span className="h-1.5 flex-1 overflow-hidden rounded-full bg-[var(--workspace-line)]"><span className="lp-meter block h-full rounded-full" style={{ width: `${share}%`, '--i': index, background: index ? 'color-mix(in srgb, var(--x-purple) 55%, transparent)' : 'var(--x-gradient)' } as React.CSSProperties} /></span>
                   <span className="shrink-0 tabular-nums text-[var(--workspace-muted)]">{money.format(Number(amount))}</span>
                 </div>
               ))}
@@ -97,9 +97,9 @@ export default function Features() {
           </Feature>
         </div>
 
-        <h3 className="mt-20 text-center text-2xl font-semibold tracking-tight sm:text-3xl">{t('landing.more.title')}</h3>
+        <h3 data-reveal className="mt-20 text-center text-2xl font-semibold tracking-tight sm:text-3xl">{t('landing.more.title')}</h3>
         <ul className="mt-10 grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
-          {more.map(({ icon: Icon, title, description }) => <li key={title} className="flex gap-4">
+          {more.map(({ icon: Icon, title, description }, index) => <li key={title} data-reveal style={{ '--d': index % 3 } as React.CSSProperties} className="flex gap-4">
             <span className="lp-icon-soft" aria-hidden="true"><Icon /></span>
             <div className="min-w-0">
               <p className="text-[15px] font-semibold">{title}</p>

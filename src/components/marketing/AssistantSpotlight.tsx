@@ -12,7 +12,7 @@ export default function AssistantSpotlight() {
   return (
     <section id="assistant" className="lp-dark scroll-mt-20 py-20 sm:py-28">
       <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 sm:px-8 lg:grid-cols-2 lg:gap-20">
-        <div className="min-w-0">
+        <div data-reveal className="min-w-0">
           <p className="lp-eyebrow text-[#d8b9ff]"><LuSparkles className="h-4 w-4" aria-hidden="true" />{t('landing.ai.eyebrow')}</p>
           <h2 className="lp-section-title mt-3 text-white">{t('landing.ai.title')}</h2>
           <p className="mt-6 max-w-xl text-[17px] leading-relaxed text-[#a1a1a6]">{t('landing.ai.subtitle')}</p>
@@ -23,7 +23,7 @@ export default function AssistantSpotlight() {
           </ul>
         </div>
 
-        <div className="lp-dark-card min-w-0 p-5 sm:p-7" aria-hidden="true">
+        <div data-reveal style={{ '--d': 2 } as React.CSSProperties} className="lp-dark-card min-w-0 p-5 sm:p-7" aria-hidden="true">
           <div className="flex items-center gap-3 border-b border-white/10 pb-4">
             <span className="grid h-10 w-10 place-items-center rounded-full text-white" style={{ background: 'var(--x-gradient-diag)' }}><LuSparkles className="h-5 w-5" /></span>
             <div>
@@ -31,7 +31,7 @@ export default function AssistantSpotlight() {
               <p className="flex items-center gap-1.5 text-xs text-[#7fd8a7]"><span className="h-1.5 w-1.5 rounded-full bg-[#7fd8a7]" />{t('landing.ai.eyebrow')}</p>
             </div>
           </div>
-          <div className="mt-5 flex flex-col gap-3 text-[14.5px] leading-snug">
+          <div className="lp-chat mt-5 flex flex-col gap-3 text-[14.5px] leading-snug">
             <p className="lp-bubble-me ml-auto max-w-[85%] px-4 py-2.5">{t('landing.ai.chat_q1')}</p>
             <p className="lp-bubble-ai mr-auto max-w-[85%] px-4 py-2.5">{t('landing.ai.chat_a1')}</p>
             <p className="lp-bubble-me ml-auto max-w-[85%] px-4 py-2.5">{t('landing.ai.chat_q2')}</p>

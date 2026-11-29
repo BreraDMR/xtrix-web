@@ -166,6 +166,10 @@ export function validationMessage(item: ApiValidationError): string {
   const params = item.params ?? {}
   // a blank name comes back as "at least 1 character", which reads odd
   if (item.code === 'string_too_short' && Number(params.min_length) === 1) return tr('validation.code.empty')
+  // EmailStr failures carry only the generic value_error code - recognise them by text
+  if (/value is not a valid email address/i.test(item.message ?? '')) {
+    return tr(/special-use or reserved name/i.test(item.message ?? '') ? 'validation.code.reserved_email_domain' : 'validation.code.invalid_email')
+  }
   const key = item.code ? CODE_KEYS[item.code] : undefined
   return key ? tr(key, params) : cleanMessage(item.message ?? '')
 }

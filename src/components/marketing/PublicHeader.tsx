@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { useTranslation } from '../../hooks/useTranslation'
 import { useAuthStore } from '../../store/authStore'
 import LanguageSwitcher from '../LanguageSwitcher'
+import { useScrolled } from './useMotion'
 import { LuMenu, LuX } from 'react-icons/lu'
 
 export default function PublicHeader() {
@@ -11,6 +12,7 @@ export default function PublicHeader() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const menuButton = useRef<HTMLButtonElement>(null)
   const isAuthenticated = !!token && !!user
+  const scrolled = useScrolled()
 
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
@@ -21,6 +23,7 @@ export default function PublicHeader() {
   }, [mobileMenuOpen])
 
   const links = [
+    { href: '#industries', label: t('landing.nav.industries') },
     { href: '#features', label: t('landing.nav.features') },
     { href: '#assistant', label: t('landing.ai.eyebrow') },
     { href: '#tour', label: t('landing.nav.tour') },
@@ -36,15 +39,16 @@ export default function PublicHeader() {
   </>
 
   return (
-    <header className="sticky top-0 z-30 border-b border-[var(--workspace-hairline)] bg-[color-mix(in_srgb,var(--workspace-panel)_76%,transparent)] backdrop-blur-xl backdrop-saturate-150">
+    <header data-scrolled={scrolled} className={`sticky top-0 z-30 border-b border-[var(--workspace-hairline)] bg-[color-mix(in_srgb,var(--workspace-panel)_76%,transparent)] backdrop-blur-xl backdrop-saturate-150 transition-shadow duration-300 ${scrolled ? 'shadow-[0_8px_24px_-16px_rgba(91,33,182,.25)]' : ''}`}>
+      <span className="lp-progress" aria-hidden="true" />
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-3 sm:px-8">
         <div className="flex min-w-0 items-center gap-10">
-          <Link to="/" className="flex shrink-0 items-center gap-2.5" aria-label="Xtrix">
-            <span className="crm-logo h-8 w-8 text-[17px]" aria-hidden="true">X</span>
+          <Link to="/" className="group flex shrink-0 items-center gap-2.5" aria-label="Xtrix">
+            <span className="crm-logo h-8 w-8 text-[17px] transition-transform duration-500 group-hover:-rotate-6 group-hover:scale-105" aria-hidden="true">X</span>
             <span className="text-xl font-semibold tracking-tight">Xtrix</span>
           </Link>
           <nav className="hidden items-center gap-7 text-[13px] text-[var(--workspace-muted)] lg:flex">
-            {links.map(link => <a key={link.href} href={link.href} className="py-2 transition-colors hover:text-[var(--workspace-ink)]">{link.label}</a>)}
+            {links.map(link => <a key={link.href} href={link.href} className="relative py-2 transition-colors after:absolute after:inset-x-0 after:bottom-1 after:h-px after:origin-left after:scale-x-0 after:bg-current after:transition-transform after:duration-300 hover:text-[var(--workspace-ink)] hover:after:scale-x-100">{link.label}</a>)}
             <Link to="/visitor/visits" className="py-2 transition-colors hover:text-[var(--workspace-ink)]">{t('landing.nav.clientCabinet')}</Link>
           </nav>
         </div>
@@ -58,7 +62,7 @@ export default function PublicHeader() {
           </button>
         </div>
       </div>
-      {mobileMenuOpen && <div id="landing-mobile-navigation" className="border-t border-[var(--workspace-line)] px-5 py-4 lg:hidden">
+      {mobileMenuOpen && <div id="landing-mobile-navigation" className="lp-swap border-t border-[var(--workspace-line)] px-5 py-4 lg:hidden">
         <nav className="grid grid-cols-2 gap-2 text-sm text-[var(--workspace-muted)]">
           {links.map(link => <a key={link.href} href={link.href} onClick={() => setMobileMenuOpen(false)} className="py-2 hover:text-[var(--workspace-accent)]">{link.label}</a>)}
           <Link to="/visitor/visits" onClick={() => setMobileMenuOpen(false)} className="py-2 hover:text-[var(--workspace-accent)]">{t('landing.nav.clientCabinet')}</Link>

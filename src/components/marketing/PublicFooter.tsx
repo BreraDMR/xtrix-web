@@ -12,7 +12,7 @@ export default function PublicFooter() {
   const { token, user } = useAuthStore()
   const isAuthenticated = !!token && !!user
   const product = [
-    ['#features', t('landing.nav.features')], ['#assistant', t('landing.ai.eyebrow')], ['#tour', t('landing.nav.tour')],
+    ['#industries', t('landing.nav.industries')], ['#features', t('landing.nav.features')], ['#assistant', t('landing.ai.eyebrow')], ['#tour', t('landing.nav.tour')],
     ['#pricing', t('landing.nav.pricing')], ['#faq', t('landing.nav.faq')],
   ]
 

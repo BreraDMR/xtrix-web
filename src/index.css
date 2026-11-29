@@ -126,7 +126,7 @@ select option {
 }
 
 .dark select option {
-  background-color: #1f2937;
+  background-color: var(--workspace-panel, #1f2937);
   color: var(--workspace-ink, #f5f5f7);
 }
 
