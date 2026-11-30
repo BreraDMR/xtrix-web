@@ -16,7 +16,7 @@ it('keeps guest login and registration destinations and all public section ancho
   expect(within(main).getByRole('link', { name: 'Try for free' })).toHaveAttribute('href', '/register')
   expect(within(main).getByRole('link', { name: 'Log in' })).toHaveAttribute('href', '/login')
   expect(screen.getByRole('link', { name: 'Xtrix' })).toHaveAttribute('href', '/')
-  for (const id of ['features', 'tour', 'pricing', 'faq', 'contact']) expect(document.getElementById(id)).toBeInTheDocument()
+  for (const id of ['industries', 'features', 'tour', 'pricing', 'faq', 'contact']) expect(document.getElementById(id)).toBeInTheDocument()
   expect(await screen.findByText('No plans are available yet.')).toBeInTheDocument()
 })
 
@@ -62,4 +62,39 @@ it('opens the named mobile navigation by keyboard and closes it with Escape or a
   menu = document.getElementById(button.getAttribute('aria-controls')!)!
   await userEvent.click(within(menu).getByRole('link', { name: 'Features' }))
   expect(button).toHaveAttribute('aria-expanded', 'false')
+})
+
+
+it.each([
+  ['en', 'Privacy Policy', 'Terms of Service', 'Xtrix isolates salon and client records', 'Subscription terms'],
+  ['ru', 'Политика конфиденциальности', 'Условия использования', 'Xtrix обеспечивает изоляцию данных', 'Использование сервиса регулируется'],
+  ['cz', 'Zásady ochrany osobních údajů', 'Obchodní podmínky', 'Xtrix odděluje záznamy salonů a klientů', 'Používání služby se řídí'],
+] as const)('localizes both legal previews and keeps their draft notice in %s', async (locale, privacy, terms, privacyBody, termsBody) => {
+  useLocaleStore.setState({ locale })
+  renderWithProviders(<Landing />)
+  const footer = within(screen.getByRole('contentinfo'))
+  for (const [title, body] of [[privacy, privacyBody], [terms, termsBody]]) {
+    const trigger = footer.getByRole('button', { name: title })
+    await userEvent.click(trigger)
+    const dialog = screen.getByRole('dialog', { name: title })
+    expect(within(dialog).getByText(body, { exact: false })).toBeInTheDocument()
+    expect(dialog).toHaveTextContent(locale === 'en' ? 'Legal documentation preview'
+      : locale === 'ru' ? 'Предварительный просмотр документов' : 'Náhled právní dokumentace')
+    if (locale !== 'ru') expect(dialog.textContent).not.toMatch(/[А-Яа-яЁё]/)
+    await userEvent.click(within(dialog).getAllByRole('button', { name: locale === 'en' ? 'Close' : locale === 'ru' ? 'Закрыть' : 'Zavřít' }).at(-1)!)
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
+  }
+})
+
+it('shows the fields Xtrix works for, with a sample booking for each', () => {
+  renderWithProviders(<Landing />)
+  const section = document.getElementById('industries')!
+  expect(within(section).getByRole('heading', { level: 2, name: 'One system for every business that runs on appointments' })).toBeInTheDocument()
+  for (const field of ['Private clinics & practices', 'Car & tyre services', 'Vets & pet grooming', 'Repair shops']) {
+    expect(within(section).getByRole('heading', { level: 3, name: field })).toBeInTheDocument()
+  }
+  expect(within(section).getByText('Tyre change · Tue 8:00 · Tomáš')).toBeInTheDocument()
+  expect(within(section).getByText(/not a medical records system/)).toBeInTheDocument()
+  expect(within(section).getByRole('link', { name: 'See pricing' })).toHaveAttribute('href', '#pricing')
+  expect(screen.getAllByRole('link', { name: 'Industries' })[0]).toHaveAttribute('href', '#industries')
 })

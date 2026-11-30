@@ -6,7 +6,7 @@ import { PieChart, Pie, Cell, ResponsiveContainer } from 'recharts'
 import { useTranslation } from '../hooks/useTranslation'
 import { useAuthStore } from '../store/authStore'
 import api from '../api/client'
-import { apiFormErrors } from '../api/errors'
+import { apiErrorStatus, apiFormErrors } from '../api/errors'
 import LoadingSpinner from '../components/LoadingSpinner'
 import FormError from '../components/FormError'
 import { useBusinessCurrency } from '../hooks/useBusinessCurrency'
@@ -59,7 +59,7 @@ export default function Finance() {
   const [showAddExpense, setShowAddExpense] = useState(false)
   const [selectedCategory, setSelectedCategory] = useState<number | null>(null)
 
-  const { data: profitReport, isLoading: isLoadingProfit, isError: queryError0, refetch: retryQuery0 } = useQuery({
+  const { data: profitReport, isLoading: isLoadingProfit, isError: queryError0, error: loadError0, refetch: retryQuery0 } = useQuery({
     queryKey: ['profit-report', dateFrom, dateTo],
     queryFn: async () => {
       const { data } = await api.get('/expenses/reports/profit', {
@@ -72,7 +72,7 @@ export default function Finance() {
     },
   })
 
-  const { data: expenses, isLoading: isLoadingExpenses, isError: queryError1, refetch: retryQuery1 } = useQuery({
+  const { data: expenses, isLoading: isLoadingExpenses, isError: queryError1, error: loadError1, refetch: retryQuery1 } = useQuery({
     queryKey: ['expenses', dateFrom, dateTo, selectedCategory],
     queryFn: ({ signal }) => allPages<Expense>(async page => {
       const params = new URLSearchParams()
@@ -86,7 +86,7 @@ export default function Finance() {
     }),
   })
 
-  const { data: categories, isError: queryError2, refetch: retryQuery2 } = useQuery({
+  const { data: categories, isError: queryError2, error: loadError2, refetch: retryQuery2 } = useQuery({
     queryKey: ['expense-categories'],
     queryFn: async () => {
       const { data } = await api.get('/expenses/categories')
@@ -94,7 +94,7 @@ export default function Finance() {
     },
   })
 
-  const { data: paymentStats, isLoading: isLoadingPayments, isError: queryError3, refetch: retryQuery3 } = useQuery({
+  const { data: paymentStats, isLoading: isLoadingPayments, isError: queryError3, error: loadError3, refetch: retryQuery3 } = useQuery({
     queryKey: ['payment-statistics', dateFrom, dateTo],
     queryFn: async () => {
       const { data } = await api.get('/analytics/payments/statistics', {
@@ -120,6 +120,11 @@ export default function Finance() {
   })
 
   const retryQueries = () => { void retryQuery0(); void retryQuery1(); void retryQuery2(); void retryQuery3() }
+  // the API says 403 when the role has no finance access - a retry can't fix that, so say so
+  // (the menu hides Finance from such staff, but a saved link still lands here)
+  const denied = [loadError0, loadError1, loadError2, loadError3].some(error => apiErrorStatus(error) === 403)
+
+  if (denied) return <Card className="p-5"><p>{t('employees.access_denied')}</p></Card>
 
   return (
     <div className="space-y-5">
@@ -220,9 +225,9 @@ export default function Finance() {
                       endAngle={-270}
                       dataKey="value"
                     >
-                      <Cell fill="#9f5aef" />
-                      <Cell fill="#e04aa8" />
-                      <Cell fill="#d9c6f7" />
+                      <Cell fill="var(--chart-1)" />
+                      <Cell fill="var(--chart-2)" />
+                      <Cell fill="var(--chart-muted)" />
                     </Pie>
                   </PieChart>
                 </ResponsiveContainer>
@@ -230,9 +235,9 @@ export default function Finance() {
               <div className="w-full min-w-0 flex-1">
                 <dl className="space-y-3">
                   {[
-                    { label: t('finance.payment_card'), color: '#9f5aef', stats: paymentStats.card_payments },
-                    { label: t('finance.payment_cash'), color: '#e04aa8', stats: paymentStats.cash_payments },
-                    { label: t('finance.payment_other'), color: '#d9c6f7', stats: paymentStats.other_payments },
+                    { label: t('finance.payment_card'), color: 'var(--chart-1)', stats: paymentStats.card_payments },
+                    { label: t('finance.payment_cash'), color: 'var(--chart-2)', stats: paymentStats.cash_payments },
+                    { label: t('finance.payment_other'), color: 'var(--chart-muted)', stats: paymentStats.other_payments },
                   ].map(method => <div key={method.label} className="flex items-start justify-between gap-3">
                     <dt className="flex min-w-0 items-center gap-2 text-xs text-[var(--workspace-muted)]"><span className="h-2.5 w-2.5 shrink-0 rounded-full" style={{ backgroundColor: method.color }} />{method.label}</dt>
                     <dd className="text-right tabular-nums">
@@ -255,7 +260,7 @@ export default function Finance() {
             <h2 id={`${pageId}-categories`} className="mb-5 flex items-center gap-3 text-[17px] font-semibold tracking-[-0.02em]"><span className="x-icon" aria-hidden="true"><LuTags /></span>{t('finance.expenses_by_category')}</h2>
             <dl className="divide-y divide-[var(--workspace-line)]">
               {(profitReport.expenses_by_category as CategoryTotal[]).map(item => <div key={item.category_id} className="flex flex-wrap items-start justify-between gap-x-4 gap-y-2 py-3 first:pt-0 last:pb-0">
-                <dt className="flex min-w-0 items-center gap-2 text-sm"><span className="h-2.5 w-2.5 shrink-0 rounded-full" style={{ backgroundColor: item.color || '#9f5aef' }} /><span className="[overflow-wrap:anywhere]">{labels.expenseCategory({ code: item.category_code, name: item.category_name })}</span></dt>
+                <dt className="flex min-w-0 items-center gap-2 text-sm"><span className="h-2.5 w-2.5 shrink-0 rounded-full" style={{ backgroundColor: item.color || 'var(--chart-1)' }} /><span className="[overflow-wrap:anywhere]">{labels.expenseCategory({ code: item.category_code, name: item.category_name })}</span></dt>
                 <dd className="shrink-0 text-sm font-semibold tabular-nums">{formatCurrency(item.total, currency)}</dd>
                 <dd aria-hidden="true" className="h-1.5 w-full overflow-hidden rounded-full bg-[var(--workspace-fill)]">
                   <span className="block h-full rounded-full" style={{ width: `${profitReport.expenses ? Math.min(100, (Number(item.total) / Number(profitReport.expenses)) * 100) : 0}%`, background: item.color || 'var(--x-gradient)' }} />
@@ -311,7 +316,7 @@ export default function Finance() {
                       <p className="text-sm font-semibold [overflow-wrap:anywhere]">{expenseText(expense)}</p>
                       <dl className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-[var(--workspace-muted)]">
                         <div><dt className="sr-only">{t('finance.date')}</dt><dd>{new Date(expense.expense_date).toLocaleDateString()}</dd></div>
-                        <div><dt className="sr-only">{t('finance.category')}</dt><dd className="flex items-center gap-1.5 [overflow-wrap:anywhere]">{expense.category ? <><span className="h-2 w-2 shrink-0 rounded-full" style={{ backgroundColor: expense.category.color || '#9f5aef' }} />{labels.expenseCategory(expense.category)}</> : '-'}</dd></div>
+                        <div><dt className="sr-only">{t('finance.category')}</dt><dd className="flex items-center gap-1.5 [overflow-wrap:anywhere]">{expense.category ? <><span className="h-2 w-2 shrink-0 rounded-full" style={{ backgroundColor: expense.category.color || 'var(--chart-1)' }} />{labels.expenseCategory(expense.category)}</> : '-'}</dd></div>
                         <div><dt className="sr-only">{t('finance.payment_method')}</dt><dd>{expense.payment_method}</dd></div>
                       </dl>
                     </td>

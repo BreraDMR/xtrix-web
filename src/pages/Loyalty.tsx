@@ -12,6 +12,7 @@ import GiftOffers from '../components/loyalty/GiftOffers'
 import { showDay } from '../utils/dates'
 import FormError from '../components/FormError'
 import { apiErrorMessage } from '../api/errors'
+import Button from '../ui/Button'
 
 type TabType = 'program' | 'levels' | 'promotions' | 'transactions' | 'analytics' | 'gifts'
 
@@ -420,19 +421,18 @@ export default function Loyalty() {
 
       {}
       {activeTab === 'program' && (
-        <div className="bg-white rounded-lg shadow-md p-6 dark:bg-gray-800">
+        <div className="ui-card rounded-lg p-6">
           {isLoadingProgram ? (
             <LoadingSpinner />
           ) : !program ? (
             <div>
               <p className="text-gray-600 mb-4 dark:text-gray-400">{t('loyalty.no_program')}</p>
               {isAdmin && (
-                <button
+                <Button
                   onClick={() => setShowProgramForm(true)}
-                  className="px-6 py-3 bg-primary-600 text-white rounded-lg hover:bg-primary-700 font-medium"
                 >
                   {t('loyalty.create_program')}
-                </button>
+                </Button>
               )}
             </div>
           ) : (
@@ -446,34 +446,29 @@ export default function Loyalty() {
                 </div>
                 {isAdmin && (
                   <div className="flex gap-2">
-                    <button
+                    <Button
+                      variant={program.is_active ? 'secondary' : 'primary'}
                       onClick={async () => {
                         await programMutation.mutateAsync({ is_active: !program.is_active })
                       }}
-                      className={`px-4 py-2 rounded-lg font-medium ${
-                        program.is_active
-                          ? 'bg-yellow-600 text-white hover:bg-yellow-700'
-                          : 'bg-green-600 text-white hover:bg-green-700'
-                      }`}
                     >
                       {program.is_active ? t('loyalty.deactivate_program') : t('loyalty.activate_program')}
-                    </button>
-                    <button
+                    </Button>
+                    <Button
                       onClick={() => setShowProgramForm(true)}
-                      className="px-4 py-2 bg-primary-600 text-white rounded-lg hover:bg-primary-700 font-medium"
                     >
                       {t('loyalty.edit_program')}
-                    </button>
-                    <button
+                    </Button>
+                    <Button
+                      variant="danger"
                       onClick={async () => {
-                        if (confirm('Are you sure you want to delete the loyalty program?')) {
+                        if (window.confirm(t('loyalty.confirm_delete_program'))) {
                           await deleteProgramMutation.mutateAsync()
                         }
                       }}
-                      className="px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 font-medium"
                     >
                       {t('loyalty.delete_program')}
-                    </button>
+                    </Button>
                   </div>
                 )}
               </div>
@@ -522,7 +517,7 @@ export default function Loyalty() {
           {}
           {showProgramForm && isAdmin && (
             <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50" onClick={() => setShowProgramForm(false)}>
-              <div className="bg-white rounded-lg p-6 max-w-2xl w-full max-h-[90vh] overflow-y-auto dark:bg-gray-800" onClick={(e) => e.stopPropagation()}>
+              <div className="ui-card rounded-lg p-6 max-w-2xl w-full max-h-[90vh] overflow-y-auto" onClick={(e) => e.stopPropagation()}>
                 <h3 className="text-2xl font-bold text-gray-900 mb-4 dark:text-gray-100">{program ? t('loyalty.edit_program') : t('loyalty.create_program')}</h3>
                 <form onSubmit={program ? handleUpdateProgram : handleCreateProgram}>
                   {programError && <div role="alert" className="mb-4"><FormError message={programError} /></div>}
@@ -638,12 +633,11 @@ export default function Loyalty() {
                     </div>
                   </div>
                   <div className="flex gap-2 mt-6">
-                    <button
+                    <Button
                       type="submit"
-                      className="px-6 py-2 bg-primary-600 text-white rounded-lg hover:bg-primary-700 font-medium"
                     >
                       {t('common.save')}
-                    </button>
+                    </Button>
                     <button
                       type="button"
                       onClick={() => setShowProgramForm(false)}
@@ -661,7 +655,7 @@ export default function Loyalty() {
 
       {}
       {activeTab === 'levels' && (
-        <div className="bg-white rounded-lg shadow-md p-6 dark:bg-gray-800">
+        <div className="ui-card rounded-lg p-6">
           {!program ? (
             <p className="text-gray-600 dark:text-gray-400">{t('loyalty.no_program')}</p>
           ) : isLoadingLevels ? (
@@ -671,15 +665,14 @@ export default function Loyalty() {
               <div className="flex justify-between items-center mb-6">
                 <h2 className="text-2xl font-bold text-gray-900 dark:text-gray-100">{t('loyalty.levels')}</h2>
                 {isAdmin && (
-                  <button
+                  <Button
                     onClick={() => {
                       setEditingLevel(null)
                       setShowLevelForm(true)
                     }}
-                    className="px-4 py-2 bg-primary-600 text-white rounded-lg hover:bg-primary-700 font-medium"
                   >
                     {t('loyalty.add_level')}
-                  </button>
+                  </Button>
                 )}
               </div>
               {levels.length === 0 ? (
@@ -704,25 +697,24 @@ export default function Loyalty() {
                         </div>
                         {isAdmin && (
                           <div className="flex gap-2">
-                            <button
+                            <Button
                               onClick={() => {
                                 setEditingLevel(level)
                                 setShowLevelForm(true)
                               }}
-                              className="px-3 py-1 bg-primary-600 text-white rounded hover:bg-primary-700 text-sm"
                             >
                               {t('common.edit')}
-                            </button>
-                            <button
+                            </Button>
+                            <Button
+                              variant="danger"
                               onClick={async () => {
-                                if (confirm('Are you sure you want to delete this level?')) {
+                                if (window.confirm(t('loyalty.confirm_delete_level'))) {
                                   await deleteLevelMutation.mutateAsync(level.id)
                                 }
                               }}
-                              className="px-3 py-1 bg-red-600 text-white rounded hover:bg-red-700 text-sm"
                             >
                               {t('common.delete')}
-                            </button>
+                            </Button>
                           </div>
                         )}
                       </div>
@@ -736,7 +728,7 @@ export default function Loyalty() {
           {}
           {showLevelForm && isAdmin && program && (
             <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50" onClick={() => setShowLevelForm(false)}>
-              <div className="bg-white rounded-lg p-6 max-w-2xl w-full max-h-[90vh] overflow-y-auto dark:bg-gray-800" onClick={(e) => e.stopPropagation()}>
+              <div className="ui-card rounded-lg p-6 max-w-2xl w-full max-h-[90vh] overflow-y-auto" onClick={(e) => e.stopPropagation()}>
                 <h3 className="text-2xl font-bold text-gray-900 mb-4 dark:text-gray-100">{editingLevel ? t('loyalty.edit_level') : t('loyalty.add_level')}</h3>
                 <form
                   onSubmit={async (e) => {
@@ -841,12 +833,11 @@ export default function Loyalty() {
                     </div>
                   </div>
                   <div className="flex gap-2 mt-6">
-                    <button
+                    <Button
                       type="submit"
-                      className="px-6 py-2 bg-primary-600 text-white rounded-lg hover:bg-primary-700 font-medium"
                     >
                       {t('common.save')}
-                    </button>
+                    </Button>
                     <button
                       type="button"
                       onClick={() => {
@@ -867,7 +858,7 @@ export default function Loyalty() {
 
       {}
       {activeTab === 'promotions' && (
-        <div className="bg-white rounded-lg shadow-md p-6 dark:bg-gray-800">
+        <div className="ui-card rounded-lg p-6">
           {!program ? (
             <p className="text-gray-600 dark:text-gray-400">{t('loyalty.no_program')}</p>
           ) : isLoadingPromotions ? (
@@ -877,16 +868,15 @@ export default function Loyalty() {
               <div className="flex justify-between items-center mb-6">
                 <h2 className="text-2xl font-bold text-gray-900 dark:text-gray-100">{t('loyalty.promotions')}</h2>
                 {isAdmin && (
-                  <button
+                  <Button
                     onClick={() => {
                       setEditingPromotion(null)
                       setPromotionType('double_points')
                       setShowPromotionForm(true)
                     }}
-                    className="px-4 py-2 bg-primary-600 text-white rounded-lg hover:bg-primary-700 font-medium"
                   >
                     {t('loyalty.add_promotion')}
-                  </button>
+                  </Button>
                 )}
               </div>
               {promotions.length === 0 ? (
@@ -907,26 +897,25 @@ export default function Loyalty() {
                         </div>
                         {isAdmin && (
                           <div className="flex gap-2">
-                            <button
+                            <Button
                               onClick={() => {
                                 setEditingPromotion(promotion)
                                 setPromotionType(promotion.promotion_type)
                                 setShowPromotionForm(true)
                               }}
-                              className="px-3 py-1 bg-primary-600 text-white rounded hover:bg-primary-700 text-sm"
                             >
                               {t('common.edit')}
-                            </button>
-                            <button
+                            </Button>
+                            <Button
+                              variant="danger"
                               onClick={async () => {
-                                if (confirm('Are you sure you want to delete this promotion?')) {
+                                if (window.confirm(t('loyalty.confirm_delete_promotion'))) {
                                   await deletePromotionMutation.mutateAsync(promotion.id)
                                 }
                               }}
-                              className="px-3 py-1 bg-red-600 text-white rounded hover:bg-red-700 text-sm"
                             >
                               {t('common.delete')}
-                            </button>
+                            </Button>
                           </div>
                         )}
                       </div>
@@ -940,7 +929,7 @@ export default function Loyalty() {
           {}
           {showPromotionForm && isAdmin && program && (
             <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50" onClick={() => setShowPromotionForm(false)}>
-              <div className="bg-white rounded-lg p-6 max-w-3xl w-full max-h-[90vh] overflow-y-auto dark:bg-gray-800" onClick={(e) => e.stopPropagation()}>
+              <div className="ui-card rounded-lg p-6 max-w-3xl w-full max-h-[90vh] overflow-y-auto" onClick={(e) => e.stopPropagation()}>
                 <h3 className="text-2xl font-bold text-gray-900 mb-4 dark:text-gray-100">{editingPromotion ? t('loyalty.edit_promotion') : t('loyalty.add_promotion')}</h3>
                 <form
                   onSubmit={async (e) => {
@@ -1138,12 +1127,11 @@ export default function Loyalty() {
                     </div>
                   </div>
                   <div className="flex gap-2 mt-6">
-                    <button
+                    <Button
                       type="submit"
-                      className="px-6 py-2 bg-primary-600 text-white rounded-lg hover:bg-primary-700 font-medium"
                     >
                       {t('common.save')}
-                    </button>
+                    </Button>
                     <button
                       type="button"
                       onClick={() => {
@@ -1165,7 +1153,7 @@ export default function Loyalty() {
 
       {}
       {activeTab === 'transactions' && (
-        <div className="bg-white rounded-lg shadow-md p-6 dark:bg-gray-800">
+        <div className="ui-card rounded-lg p-6">
           <h2 className="text-2xl font-bold text-gray-900 mb-6 dark:text-gray-100">{t('loyalty.transactions')}</h2>
           
           {!program ? (
@@ -1213,7 +1201,7 @@ export default function Loyalty() {
 
       {}
       {activeTab === 'analytics' && (
-        <div className="bg-white rounded-lg shadow-md p-6 dark:bg-gray-800">
+        <div className="ui-card rounded-lg p-6">
           <LoyaltyAnalytics />
         </div>
       )}

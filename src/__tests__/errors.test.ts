@@ -20,8 +20,17 @@ describe('API errors', () => {
     const err = apiError(422, 'Validation error: 1 field(s) failed validation', {
       validation_errors: [{ field: 'body -> contact_email', message: 'value is not a valid email address' }],
     })
-    expect(apiErrorMessage(err, 'fallback')).toBe('Email: value is not a valid email address')
-    expect(apiValidationErrors(err)).toEqual({ contact_email: 'value is not a valid email address' })
+    expect(apiErrorMessage(err, 'fallback')).toBe('Email: Invalid email address')
+    expect(apiValidationErrors(err)).toEqual({ contact_email: 'Invalid email address' })
+  })
+
+  it('explains a reserved email domain instead of the raw validator text', () => {
+    const err = apiError(422, 'Validation error: 1 field(s) failed validation', {
+      validation_errors: [{ field: 'body -> email', code: 'value_error', message: 'value is not a valid email address: The part after the @-sign is a special-use or reserved name that cannot be used with email.' }],
+    })
+    expect(apiErrorMessage(err, 'fallback')).toBe('Email: This email domain is reserved and cannot receive mail. Use a real address.')
+    useLocaleStore.getState().setLocale('cz')
+    expect(apiValidationErrors(err)).toEqual({ email: 'Tato e-mailová doména je vyhrazená a nepřijímá poštu. Zadejte skutečnou adresu.' })
   })
 
   it('strips backend Value error prefixes from messages and field errors', () => {

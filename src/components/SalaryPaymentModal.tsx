@@ -9,6 +9,7 @@ import { formatCurrency } from '../utils/currency'
 import { useBusinessCurrency } from '../hooks/useBusinessCurrency'
 import { dayNoon, today } from '../utils/dates'
 import type { SalaryPaymentCreate } from '../api/types'
+import Button from '../ui/Button'
 
 interface SalaryPaymentModalProps {
   isOpen: boolean
@@ -98,7 +99,7 @@ export default function SalaryPaymentModal({
 
   return (
     <div className="fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4">
-      <div className="bg-white rounded-lg shadow-xl max-w-md w-full dark:bg-gray-800">
+      <div className="ui-card rounded-lg shadow-xl max-w-md w-full">
         <div className="flex items-center justify-between p-6 border-b border-gray-200 dark:border-gray-700">
           <h2 className="text-xl font-semibold text-gray-900 dark:text-gray-100">
             {t('salary.recordPayment')}
@@ -115,8 +116,8 @@ export default function SalaryPaymentModal({
 
         <form onSubmit={handleSubmit} className="p-6 space-y-4">
           {error && <div role="alert"><FormError message={error} /></div>}
-          <div className="bg-blue-50 border border-blue-200 rounded-lg p-3">
-            <p className="text-sm text-blue-700">
+          <div className="bg-[var(--workspace-accent-soft)] border border-[var(--workspace-accent-line)] rounded-lg p-3">
+            <p className="text-sm text-[var(--workspace-accent-ink)]">
               {t('salary.remainingAmount')}:{' '}
               <span className="font-semibold">{formatCurrency(remainingAmount, currency)}</span>
             </p>
@@ -199,23 +200,23 @@ export default function SalaryPaymentModal({
           </div>
 
           <div className="flex justify-end gap-3 pt-4">
-            <button
+            <Button
+              variant="secondary"
               type="button"
               onClick={handleClose}
               disabled={createMutation.isPending}
-              className="px-4 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-md hover:bg-gray-50 disabled:opacity-50 dark:text-gray-300 dark:bg-gray-800 dark:border-gray-600 dark:hover:bg-gray-900"
             >
               {t('common.cancel')}
-            </button>
-            <button
+            </Button>
+            <Button
+              variant="primary"
               type="submit"
               disabled={createMutation.isPending}
-              className="px-4 py-2 text-sm font-medium text-white bg-green-600 rounded-md hover:bg-green-700 disabled:opacity-50"
             >
               {createMutation.isPending
                 ? (t('common.saving'))
                 : t('common.save')}
-            </button>
+            </Button>
           </div>
         </form>
       </div>

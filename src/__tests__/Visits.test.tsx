@@ -47,6 +47,16 @@ describe('Visits client names', () => {
     expect(vi.mocked(api.get).mock.calls.map(call => call[0]).every(url => ['/visits/', '/businesses/me'].includes(url))).toBe(true)
   })
 
+  it('marks each status with a sign, not only a colour', async () => {
+    vi.mocked(api.get).mockImplementation(visitRoutes([
+      { ...visits[0], status: 'completed' }, { ...visits[1], client_name: 'Eva', status: 'cancelled' },
+    ]))
+    renderWithProviders(<Visits />)
+    const done = await screen.findByRole('cell', { name: /Completed/ })
+    expect(done).toHaveTextContent('✓')
+    expect(screen.getByRole('cell', { name: /Cancelled/ })).toHaveTextContent('✕')
+  })
+
   it('keeps visits visible when their client is unavailable', async () => {
     vi.mocked(api.get).mockImplementation(visitRoutes(visits.map(row => ({ ...row, client_name: undefined }))))
     renderWithProviders(<Visits />)
@@ -66,5 +76,17 @@ describe('Visits client names', () => {
     await userEvent.type(screen.getByPlaceholderText(/search/i), 'Guest 125')
     expect(await screen.findByText('Guest 125')).toBeInTheDocument()
     expect(screen.queryByText('Guest 021')).not.toBeInTheDocument()
+  })
+
+  it('goes back to the first page when the page size changes', async () => {
+    const rows = Array.from({ length: 125 }, (_, index) => ({ ...visits[0], id: index + 1,
+      client_name: `Guest ${String(index + 1).padStart(3, '0')}` }))
+    vi.mocked(api.get).mockImplementation(visitRoutes(rows))
+    renderWithProviders(<Visits />)
+    await userEvent.click(await screen.findByRole('button', { name: '3' }))
+    expect(await screen.findByText('Guest 041')).toBeInTheDocument()
+    await userEvent.selectOptions(screen.getByLabelText('Per page:'), '50')
+    expect(await screen.findByText('Guest 001')).toBeInTheDocument()
+    expect(screen.queryByText('Guest 101')).not.toBeInTheDocument()
   })
 })

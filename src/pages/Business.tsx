@@ -12,6 +12,8 @@ import { useLabels } from '../i18n/labels'
 import { useBusinessCurrency } from '../hooks/useBusinessCurrency'
 import type { BusinessOut, PublicBookingSettingsOut } from '../api/types'
 import { effectiveAssistant } from '../i18n/assistant'
+import Button from '../ui/Button'
+import StatusBadge from '../ui/StatusBadge'
 
 export default function Business() {
   const { user } = useAuthStore()
@@ -65,31 +67,29 @@ export default function Business() {
       <div className="flex justify-between items-center mb-6">
         <h1 className="page-title">{t('business.title')}</h1>
         {!showForm && !business && (user?.role === 'admin' || user?.role === 'business_owner') && (
-          <button
+          <Button
             onClick={() => {
               setEditingId(undefined)
               setShowForm(true)
             }}
-            className="px-4 py-2 bg-primary-600 text-white rounded-md hover:bg-primary-700"
           >
             {t('business.create')}
-          </button>
+          </Button>
         )}
         {!showForm && business && (
-          <button
+          <Button
             onClick={() => {
               setEditingId(business.id)
               setShowForm(true)
             }}
-            className="px-4 py-2 bg-primary-600 text-white rounded-md hover:bg-primary-700"
           >
             {t('business.edit')}
-          </button>
+          </Button>
         )}
       </div>
 
       {showForm ? (
-        <div className="bg-white p-6 rounded-lg shadow dark:bg-gray-800">
+        <div className="ui-card p-6 rounded-lg">
           <BusinessForm
             businessId={editingId}
             onSuccess={handleSuccess}
@@ -101,7 +101,7 @@ export default function Business() {
         </div>
       ) : business ? (
         <div className="space-y-6">
-          <div className="bg-white shadow rounded-lg p-6 dark:bg-gray-800">
+          <div className="ui-card rounded-lg p-6">
             <div className="space-y-4">
               <div>
                 <label className="block text-sm font-medium text-gray-500 mb-1 dark:text-gray-400">{t('business.name')}</label>
@@ -143,17 +143,16 @@ export default function Business() {
           <PublicBookingCard />
         </div>
       ) : (
-        <div className="bg-white shadow rounded-lg p-6 text-center dark:bg-gray-800">
+        <div className="ui-card rounded-lg p-6 text-center">
           <p className="text-gray-500 mb-4 dark:text-gray-400">{t('business.empty')}</p>
-          <button
+          <Button
             onClick={() => {
               setEditingId(undefined)
               setShowForm(true)
             }}
-            className="px-4 py-2 bg-primary-600 text-white rounded-md hover:bg-primary-700"
           >
             {t('business.create')}
-          </button>
+          </Button>
         </div>
       )}
     </div>
@@ -265,7 +264,7 @@ function PublicBookingCard() {
   }
 
   return (
-    <section aria-labelledby="public-booking-title" className="bg-white shadow rounded-lg p-6 dark:bg-gray-800">
+    <section aria-labelledby="public-booking-title" className="ui-card rounded-lg p-6">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="min-w-0">
           <h2 id="public-booking-title" className="text-lg font-semibold">
@@ -274,24 +273,20 @@ function PublicBookingCard() {
           <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">{t('business.publicBooking.description')}</p>
         </div>
         {settings && (
-          <button
-            type="button"
+          <Button
             role="switch"
             aria-checked={settings.is_enabled}
             disabled={toggle.isPending}
             onClick={() => toggle.mutate(!settings.is_enabled)}
-            className={`shrink-0 rounded-md px-4 py-2 text-sm font-medium disabled:opacity-60 ${
-              settings.is_enabled
-                ? 'border border-red-300 text-red-700 hover:bg-red-50 dark:border-red-800 dark:text-red-300 dark:hover:bg-red-950'
-                : 'bg-primary-600 text-white hover:bg-primary-700'
-            }`}
+            variant={settings.is_enabled ? 'danger' : 'primary'}
+            className="shrink-0"
           >
             {toggle.isPending
               ? t('business.publicBooking.saving')
               : settings.is_enabled
                 ? t('business.publicBooking.disable')
                 : t('business.publicBooking.enable')}
-          </button>
+          </Button>
         )}
       </div>
 
@@ -340,15 +335,9 @@ function PublicBookingCard() {
             </p>
           )}
 
-          <p
-            className={`mt-4 inline-flex rounded-full px-3 py-1 text-xs font-medium ${
-              settings.is_enabled
-                ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300'
-                : 'bg-gray-100 text-gray-700 dark:bg-gray-700 dark:text-gray-300'
-            }`}
-          >
+          <p className="mt-4"><StatusBadge tone={settings.is_enabled ? 'success' : 'neutral'} className="px-3 py-1">
             {settings.is_enabled ? t('business.publicBooking.enabled') : t('business.publicBooking.disabled')}
-          </p>
+          </StatusBadge></p>
           {!settings.is_enabled && (
             <p className="mt-2 text-sm text-gray-500 dark:text-gray-400">{t('business.publicBooking.disabledHint')}</p>
           )}
@@ -372,7 +361,7 @@ function PublicBookingCard() {
                 {!settings.has_bookable_service && (
                   <>
                     {' '}
-                    <Link to="/app/services" className="text-primary-600 hover:underline dark:text-primary-400">
+                    <Link to="/app/services" className="text-[var(--workspace-accent)] hover:underline">
                       {t('business.publicBooking.setupServices')}
                     </Link>
                   </>
@@ -397,7 +386,7 @@ function PublicBookingCard() {
                 {!settings.has_schedule && (
                   <>
                     {' '}
-                    <Link to="/app/schedules" className="text-primary-600 hover:underline dark:text-primary-400">
+                    <Link to="/app/schedules" className="text-[var(--workspace-accent)] hover:underline">
                       {t('business.publicBooking.setupSchedule')}
                     </Link>
                   </>
@@ -488,16 +477,15 @@ function PublicBookingCard() {
             </div>
 
             <div className="mt-3 flex flex-wrap items-center gap-3">
-              <button
+              <Button
                 type="button"
                 disabled={depositMutation.isPending || !depositValid || !holdValid}
                 onClick={() => depositMutation.mutate()}
-                className="rounded-md bg-primary-600 px-4 py-2 text-sm font-medium text-white hover:bg-primary-700 disabled:opacity-60"
               >
                 {depositMutation.isPending
                   ? t('business.publicBooking.depositSaving')
                   : t('business.publicBooking.depositSave')}
-              </button>
+              </Button>
               {depositSaved && (
                 <span role="status" className="text-sm text-emerald-700 dark:text-emerald-400">
                   {t('business.publicBooking.depositSaved')}

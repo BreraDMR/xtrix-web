@@ -16,6 +16,8 @@ import FormError from '../components/FormError'
 import { apiErrorMessage } from '../api/errors'
 import Button from '../ui/Button'
 import Tabs from '../ui/Tabs'
+import StatusBadge from '../ui/StatusBadge'
+import { paymentMethodTone, salaryPaymentTone, salaryStatusTone } from '../utils/statusPill'
 
 interface SalaryAdjustment {
   id: number
@@ -189,19 +191,6 @@ export default function EmployeeSalary() {
     )
   }
 
-  const getStatusColor = (status: string) => {
-    switch (status) {
-      case 'paid':
-        return 'bg-green-100 text-green-800'
-      case 'partial':
-        return 'bg-yellow-100 text-yellow-800'
-      case 'unpaid':
-        return 'bg-red-100 text-red-800'
-      default:
-        return 'bg-gray-100 text-gray-800'
-    }
-  }
-
   const getAdjustmentTypeColor = (type: string) => {
     switch (type) {
       case 'bonus':
@@ -209,9 +198,9 @@ export default function EmployeeSalary() {
       case 'penalty':
         return 'text-red-600'
       case 'overtime':
-        return 'text-blue-600'
+        return 'text-[var(--workspace-accent)]'
       case 'allowance':
-        return 'text-purple-600'
+        return 'text-[var(--workspace-accent)]'
       case 'deduction':
         return 'text-orange-600'
       default:
@@ -280,7 +269,7 @@ export default function EmployeeSalary() {
           {currentSalary ? (
             <div className="space-y-6">
               {}
-              <div className="bg-white rounded-lg shadow-md p-6 dark:bg-gray-800">
+              <div className="ui-card rounded-lg p-6">
                 <h2 className="text-xl font-semibold mb-4">{t('salary.currentCalculation')}</h2>
                 <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-4">
                   <div>
@@ -362,32 +351,31 @@ export default function EmployeeSalary() {
                 <div className="mt-4 pt-4 border-t border-gray-200 dark:border-gray-700">
                   <div className="flex items-center justify-between">
                     <div>
-                      <span className={`inline-flex items-center px-3 py-1 rounded-full text-sm font-medium ${getStatusColor(currentSalary.payment_status)}`}>
+                      <StatusBadge tone={salaryStatusTone(currentSalary.payment_status)} className="px-3 py-1 text-sm">
                         {t(`salary.status.${currentSalary.payment_status}`)}
-                      </span>
+                      </StatusBadge>
                     </div>
                     <div className="flex gap-2">
-                      <button
+                      <Button
                         onClick={() => {
                           setSelectedSalaryId(currentSalary.id)
                           setShowAdjustmentModal(true)
                         }}
-                        className="px-4 py-2 bg-purple-600 text-white rounded-lg hover:bg-purple-700 flex items-center gap-2"
                       >
                         <LuPlus className="w-4 h-4" />
                         {t('salary.addAdjustment')}
-                      </button>
+                      </Button>
                       {remainingAmount > 0 && (
-                        <button
+                        <Button
+                          variant="primary"
                           onClick={() => {
                             setSelectedSalaryId(currentSalary.id)
                             setShowPaymentModal(true)
                           }}
-                          className="px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 flex items-center gap-2"
                         >
                           <LuPlus className="w-4 h-4" />
                           {t('salary.recordPayment')}
-                        </button>
+                        </Button>
                       )}
                     </div>
                   </div>
@@ -404,16 +392,15 @@ export default function EmployeeSalary() {
               </div>
             </div>
           ) : (
-            <div className="bg-white rounded-lg shadow-md p-6 dark:bg-gray-800">
+            <div className="ui-card rounded-lg p-6">
               <div className="text-center py-8">
                 <p className="text-gray-600 mb-4 dark:text-gray-400">{t('salary.noUnpaidSalary')}</p>
                 {!showCalculateForm ? (
-                  <button
+                  <Button
                     onClick={() => setShowCalculateForm(true)}
-                    className="px-4 py-2 bg-purple-600 text-white rounded-lg hover:bg-purple-700"
                   >
                     {t('salary.calculate_salary')}
-                  </button>
+                  </Button>
                 ) : (
                   <div className="max-w-md mx-auto mt-4 space-y-4">
                     {calculateError && <div role="alert"><FormError message={calculateError} /></div>}
@@ -464,7 +451,7 @@ export default function EmployeeSalary() {
                       >
                         {t('common.cancel')}
                       </button>
-                      <button
+                      <Button
                         onClick={() => {
                           setCalculateError('')
                           if (!periodStart || !periodEnd) {
@@ -478,12 +465,11 @@ export default function EmployeeSalary() {
                           })
                         }}
                         disabled={calculateSalaryMutation.isPending}
-                        className="px-4 py-2 bg-purple-600 text-white rounded-md hover:bg-purple-700 disabled:opacity-50"
                       >
                         {calculateSalaryMutation.isPending
                           ? t('common.loading')
                           : t('salary.calculate_salary')}
-                      </button>
+                      </Button>
                     </div>
                   </div>
                 )}
@@ -495,7 +481,7 @@ export default function EmployeeSalary() {
 
       {}
       {activeTab === 'adjustments' && (
-        <div className="bg-white rounded-lg shadow-md p-6 dark:bg-gray-800">
+        <div className="ui-card rounded-lg p-6">
           <div className="flex justify-between items-center mb-4">
             <h2 className="text-xl font-semibold">{t('salary.adjustments')}</h2>
             {}
@@ -520,7 +506,7 @@ export default function EmployeeSalary() {
               </div>
             )}
             {(currentSalary || selectedSalary) && (
-              <button
+              <Button
                 onClick={() => {
                   const salaryId = currentSalary?.id || selectedSalary?.id
                   if (salaryId) {
@@ -528,11 +514,10 @@ export default function EmployeeSalary() {
                     setShowAdjustmentModal(true)
                   }
                 }}
-                className="px-4 py-2 bg-purple-600 text-white rounded-lg hover:bg-purple-700 flex items-center gap-2"
               >
                 <LuPlus className="w-4 h-4" />
                 {t('salary.addAdjustment')}
-              </button>
+              </Button>
             )}
           </div>
 
@@ -596,7 +581,7 @@ export default function EmployeeSalary() {
 
       {}
       {activeTab === 'payments' && (
-        <div className="bg-white rounded-lg shadow-md p-6 dark:bg-gray-800">
+        <div className="ui-card rounded-lg p-6">
           <div className="flex justify-between items-center mb-4">
             <h2 className="text-xl font-semibold dark:text-white">{t('salary.payments')}</h2>
             {}
@@ -626,16 +611,16 @@ export default function EmployeeSalary() {
               const remAmount = salaryToShow.total_with_adjustments - salaryToShow.paid_amount
               if (remAmount > 0) {
                 return (
-                  <button
+                  <Button
+                    variant="primary"
                     onClick={() => {
                       setSelectedSalaryId(salaryToShow.id)
                       setShowPaymentModal(true)
                     }}
-                    className="px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 flex items-center gap-2"
                   >
                     <LuPlus className="w-4 h-4" />
                     {t('salary.recordPayment')}
-                  </button>
+                  </Button>
                 )
               }
               return null
@@ -677,14 +662,9 @@ export default function EmployeeSalary() {
                           minute: '2-digit'
                         })}
                       </span>
-                      <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${
-                        payment.payment_method === 'cash' ? 'bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-300' :
-                        payment.payment_method === 'card' ? 'bg-blue-100 text-blue-800 dark:bg-blue-900/30 dark:text-blue-300' :
-                        payment.payment_method === 'transfer' ? 'bg-purple-100 text-purple-800 dark:bg-purple-900/30 dark:text-purple-300' :
-                        'bg-gray-100 text-gray-800 dark:bg-gray-700 dark:text-gray-300'
-                      }`}>
+                      <StatusBadge tone={paymentMethodTone(payment.payment_method)}>
                         {t(`salary.paymentMethod.${payment.payment_method}`)}
-                      </span>
+                      </StatusBadge>
                     </div>
                     {payment.notes && (
                       <p className="text-sm text-gray-600 dark:text-gray-400 mt-2">{payment.notes}</p>
@@ -693,13 +673,9 @@ export default function EmployeeSalary() {
                       <span className="text-xs text-gray-500 dark:text-gray-400">
                         {t('salary.status')}:
                       </span>
-                      <span className={`inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium ${
-                        payment.status === 'completed' ? 'bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-300' :
-                        payment.status === 'pending' ? 'bg-yellow-100 text-yellow-800 dark:bg-yellow-900/30 dark:text-yellow-300' :
-                        'bg-red-100 text-red-800 dark:bg-red-900/30 dark:text-red-300'
-                      }`}>
+                      <StatusBadge tone={salaryPaymentTone(payment.status)} className="px-2">
                         {t(`salary.status.${payment.status}`)}
-                      </span>
+                      </StatusBadge>
                     </div>
                   </div>
                 </div>
@@ -716,7 +692,7 @@ export default function EmployeeSalary() {
 
       {}
       {activeTab === 'history' && (
-        <div className="bg-white rounded-lg shadow-md overflow-hidden dark:bg-gray-800">
+        <div className="ui-card rounded-lg overflow-hidden">
           {isLoadingHistory ? (
             <div className="p-8 text-center">
               <LoadingSpinner />
@@ -757,11 +733,9 @@ export default function EmployeeSalary() {
                         {formatCurrency(salary.paid_amount, currency)}
                       </td>
                       <td className="px-6 py-4 whitespace-nowrap">
-                        <span
-                          className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${getStatusColor(salary.payment_status)}`}
-                        >
+                        <StatusBadge tone={salaryStatusTone(salary.payment_status)}>
                           {t(`salary.status.${salary.payment_status}`)}
-                        </span>
+                        </StatusBadge>
                       </td>
                       <td className="px-6 py-4 whitespace-nowrap text-sm font-medium">
                         <button
@@ -769,7 +743,7 @@ export default function EmployeeSalary() {
                             setSelectedSalaryId(salary.id)
                             setActiveTab('current')
                           }}
-                          className="text-blue-600 hover:text-blue-900"
+                          className="text-[var(--workspace-accent)] hover:text-[var(--workspace-accent-hover)]"
                         >
                           {t('common.view')}
                         </button>

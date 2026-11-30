@@ -10,6 +10,8 @@ import QueryError from '../components/QueryError'
 import TemplateEditor from '../components/questionnaires/TemplateEditor'
 import { useTranslation } from '../hooks/useTranslation'
 import type { QuestionnaireTemplateOut, ServiceOut } from '../api/types'
+import Button from '../ui/Button'
+import StatusBadge from '../ui/StatusBadge'
 
 type EditorState = QuestionnaireTemplateOut | 'new' | null
 
@@ -64,19 +66,18 @@ export default function Questionnaires() {
       <div className="mb-6 flex items-center justify-between gap-3">
         <h1 className="page-title">{t('questionnaires.title')}</h1>
         {editor === null && (
-          <button
+          <Button
             onClick={() => setEditor('new')}
-            className="rounded-md bg-primary-600 px-4 py-2 text-white hover:bg-primary-700"
           >
             {t('questionnaires.new')}
-          </button>
+          </Button>
         )}
       </div>
 
       {editor !== null && services.isError && <QueryError retry={services.refetch} />}
       {editor !== null && services.isLoading && <LoadingSpinner />}
       {editor !== null ? (!services.isError && !services.isLoading && (
-        <div className="rounded-lg bg-white p-6 shadow dark:bg-gray-800">
+        <div className="ui-card rounded-lg p-6">
           <TemplateEditor
             key={editor === 'new' ? 'new' : editor.id}
             template={editor === 'new' ? undefined : editor}
@@ -88,23 +89,22 @@ export default function Questionnaires() {
           />
         </div>
       )) : items.length === 0 ? (
-        <div className="rounded-lg bg-white shadow dark:bg-gray-800">
+        <div className="ui-card rounded-lg">
           <EmptyState
             icon={<LuClipboardList className="h-10 w-10" />}
             title={t('questionnaires.emptyTitle')}
             description={t('questionnaires.emptyDescription')}
             action={
-              <button
+              <Button
                 onClick={() => setEditor('new')}
-                className="rounded-md bg-primary-600 px-4 py-2 text-white hover:bg-primary-700"
               >
                 {t('questionnaires.new')}
-              </button>
+              </Button>
             }
           />
         </div>
       ) : (
-        <div className="overflow-hidden rounded-lg bg-white shadow dark:bg-gray-800">
+        <div className="ui-card overflow-hidden rounded-lg">
           <div className="overflow-x-auto">
             <table className="min-w-full divide-y divide-gray-200 dark:divide-gray-700">
               <thead className="bg-gray-50 dark:bg-gray-900">
@@ -151,20 +151,20 @@ export default function Questionnaires() {
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap">
                       {template.published_version !== null && template.published_version !== undefined ? (
-                        <span className="rounded-full bg-green-100 px-2 py-1 text-xs font-semibold text-green-700 dark:bg-green-900/30 dark:text-green-300">
+                        <StatusBadge tone="success" className="px-2 py-1 font-semibold">
                           {t('questionnaires.publishedVersion')} {template.published_version}
-                        </span>
+                        </StatusBadge>
                       ) : (
-                        <span className="rounded-full bg-amber-100 px-2 py-1 text-xs font-semibold text-amber-700 dark:bg-amber-900/30 dark:text-amber-300">
+                        <StatusBadge tone="warning" className="px-2 py-1 font-semibold">
                           {t('questionnaires.draftOnly')}
-                        </span>
+                        </StatusBadge>
                       )}
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500 dark:text-gray-400">
                       {new Date(template.updated_at).toLocaleDateString()}
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500 dark:text-gray-400">
-                      <button onClick={() => setEditor(template)} className="text-blue-600 hover:text-blue-800">
+                      <button onClick={() => setEditor(template)} className="text-[var(--workspace-accent)] hover:text-[var(--workspace-accent-hover)]">
                         {t('common.edit')}
                       </button>
                     </td>

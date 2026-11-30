@@ -5,6 +5,7 @@ import { useTranslation } from '../hooks/useTranslation'
 import { LuX } from 'react-icons/lu'
 import FormError from './FormError'
 import { apiErrorMessage } from '../api/errors'
+import Button from '../ui/Button'
 
 interface EditEmployeeSalaryModalProps {
   isOpen: boolean
@@ -74,7 +75,7 @@ export default function EditEmployeeSalaryModal({
 
   return (
     <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
-      <div className="bg-white rounded-lg shadow-xl max-w-md w-full mx-4 dark:bg-gray-800">
+      <div className="ui-card rounded-lg shadow-xl max-w-md w-full mx-4">
         <div className="flex items-center justify-between p-6 border-b dark:border-gray-700">
           <h2 className="text-xl font-semibold text-gray-900 dark:text-white">
             {t('employees.edit_salary')}
@@ -130,13 +131,13 @@ export default function EditEmployeeSalaryModal({
             >
               {t('common.cancel')}
             </button>
-            <button
+            <Button
               type="submit"
               disabled={updateMutation.isPending}
-              className="flex-1 px-4 py-2 bg-purple-600 text-white rounded-lg hover:bg-purple-700 disabled:opacity-50"
+              className="flex-1"
             >
               {updateMutation.isPending ? (t('common.saving')) : (t('common.save'))}
-            </button>
+            </Button>
           </div>
         </form>
       </div>

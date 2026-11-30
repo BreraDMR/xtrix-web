@@ -52,9 +52,13 @@ test('new owner skips the welcome, resumes after reload and makes the first visi
   await page.getByRole('button', { name: 'Create Business' }).first().click()
   await field(page, /^Business Name/).fill('Onboarding Salon')
   await field(page, /^Business Type/).selectOption('salon')
+  await field(page, /^Currency/).selectOption('CZK')
+  await page.getByRole('combobox', { name: 'Business time zone', exact: true }).selectOption('America/New_York')
   await page.getByRole('button', { name: 'Create Business' }).click()
   await expect(page.getByRole('main').getByText('Onboarding Salon', { exact: true })).toBeVisible()
 
+  const business = await request.get(`${apiUrl}/businesses/me`, { headers: owner.headers })
+  expect(await business.json()).toMatchObject({ timezone: 'America/New_York', currency: 'CZK' })
   await page.goto('/app')
   await expect(page.getByRole('heading', { name: 'Welcome to Xtrix' })).toHaveCount(0)
   // the quick tour follows the welcome once the business exists, skipping it must not block setup
@@ -134,10 +138,22 @@ test('solo specialist has no business step and can hide the checklist for good',
   await expect(page.getByRole('link', { name: 'Add service' })).toBeVisible()
   await expect(page.locator('ol').getByText('Add your first service', { exact: true })).toBeVisible()
 
+  // the checklist says where hidden steps come back, and that link lands right on the card
+  await page.getByText('Hide them any time').getByRole('link', { name: 'Settings', exact: true }).click()
+  await expect(page).toHaveURL(/\/app\/settings#settings-onboarding$/)
+  await expect(page.getByRole('heading', { name: 'Hints and tour' })).toBeInViewport()
+  await page.goBack()
+
   await page.getByRole('button', { name: 'Hide checklist' }).click()
   await expect(page.getByRole('heading', { name: 'Getting started' })).toHaveCount(0)
   await page.reload()
   await expect(page.getByRole('heading', { name: 'Getting started' })).toHaveCount(0)
+
+  await page.goto('/app/settings#settings-onboarding')
+  await page.getByRole('button', { name: 'Show checklist again' }).click()
+  await expect(page.getByText('Updated', { exact: true })).toBeVisible()
+  await page.goto('/app')
+  await expect(page.getByRole('heading', { name: 'Getting started' })).toBeVisible()
 })
 
 test('staff member sees only a pointer to the workspace and keeps it dismissed', async ({ page, request }) => {

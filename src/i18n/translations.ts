@@ -5,6 +5,12 @@ export type TranslationKey =
   | 'today.timeZone'
   | 'today.staffUnavailable'
   | 'today.retryStaff'
+  | 'today.now'
+  | 'today.next'
+  | 'today.notClosed'
+  | 'today.needsAttention'
+  | 'today.closeFirst'
+  | 'today.comingUp'
   | 'dashboard.overview'
   | 'dashboard.thisWeek'
   | 'dashboard.occupancy'
@@ -199,6 +205,7 @@ export type TranslationKey =
   | 'validation.code.weak_password'
   | 'validation.code.invalid_phone'
   | 'validation.code.invalid_email'
+  | 'validation.code.reserved_email_domain'
   | 'validation.code.invalid_birth_date'
   | 'validation.code.invalid_currency'
   | 'validation.code.invalid_timezone'
@@ -634,6 +641,8 @@ export type TranslationKey =
   | 'specialistType.esthetician'
   | 'specialistType.nailTechnician'
   | 'specialistType.lashTechnician'
+  | 'specialistType.pmuArtist'
+  | 'specialistType.depilationSpecialist'
   | 'specialistType.makeupArtist'
   | 'specialistType.physiotherapist'
   | 'specialistType.nutritionist'
@@ -788,6 +797,8 @@ export type TranslationKey =
   | 'clientWorkspace.nextVisit'
   | 'clientWorkspace.noUpcoming'
   | 'clientWorkspace.history'
+  | 'clientWorkspace.historyLimited'
+  | 'clientWorkspace.lastVisit'
   | 'clientWorkspace.noVisits'
   | 'clientWorkspace.details'
   | 'clientWorkspace.hideDetails'
@@ -865,6 +876,10 @@ export type TranslationKey =
   | 'visits.moveServiceUp'
   | 'visits.moveServiceDown'
   | 'visits.chainHint'
+  | 'visits.moreOptions'
+  | 'visits.moreOptionsHint'
+  | 'visits.created'
+  | 'visits.openVisit'
   | 'visits.itemsIncomplete'
   | 'visits.chainTotal'
   | 'visits.chainDuration'
@@ -914,6 +929,12 @@ export type TranslationKey =
   | 'calendar.blocked'
   | 'calendar.nonWorking'
   | 'calendar.moveTitle'
+  | 'calendar.detailsTitle'
+  | 'calendar.detailsServices'
+  | 'calendar.editVisit'
+  | 'calendar.moveFromTo'
+  | 'calendar.earlierVisits'
+  | 'calendar.laterVisits'
   | 'calendar.moveDate'
   | 'calendar.moveTime'
   | 'calendar.moveSubmit'
@@ -1077,8 +1098,10 @@ export type TranslationKey =
   | 'nav.quick'
   | 'nav.more'
   | 'nav.primary'
+  | 'nav.menu'
   | 'nav.manage'
   | 'nav.system'
+  | 'nav.reports'
   | 'settings.title'
   | 'settings.subtitle'
   | 'settings.language'
@@ -1328,6 +1351,9 @@ export type TranslationKey =
   | 'loyalty.create_program'
   | 'loyalty.edit_program'
   | 'loyalty.delete_program'
+  | 'loyalty.confirm_delete_program'
+  | 'loyalty.confirm_delete_level'
+  | 'loyalty.confirm_delete_promotion'
   | 'loyalty.add_level'
   | 'loyalty.edit_level'
   | 'loyalty.level_name'
@@ -1383,6 +1409,7 @@ export type TranslationKey =
   | 'common.close'
   | 'common.days'
   | 'common.actions'
+  | 'common.moreActions'
   | 'common.required_field'
   | 'common.error_saving'
   | 'landing.preview.sampleNotice'
@@ -1451,6 +1478,8 @@ export type TranslationKey =
   | 'landing.footer.privacy'
   | 'landing.footer.terms'
   | 'landing.footer.status_preview'
+  | 'landing.footer.privacy_preview'
+  | 'landing.footer.terms_preview'
   | 'landing.footer.contact_support'
   | 'landing.hero.trial_note'
   | 'landing.hero.tour_link'
@@ -1526,6 +1555,51 @@ export type TranslationKey =
   | 'landing.audience.owner_title'
   | 'landing.audience.owner_desc'
   | 'landing.audience.kinds'
+  | 'landing.nav.industries'
+  | 'landing.industries.eyebrow'
+  | 'landing.industries.title'
+  | 'landing.industries.subtitle'
+  | 'landing.industries.more_title'
+  | 'landing.industries.more'
+  | 'landing.industries.note'
+  | 'landing.industries.missing'
+  | 'landing.industries.pricing_link'
+  | 'landing.industries.beauty_title'
+  | 'landing.industries.beauty_desc'
+  | 'landing.industries.beauty_example'
+  | 'landing.industries.clinic_title'
+  | 'landing.industries.clinic_desc'
+  | 'landing.industries.clinic_example'
+  | 'landing.industries.auto_title'
+  | 'landing.industries.auto_desc'
+  | 'landing.industries.auto_example'
+  | 'landing.industries.physio_title'
+  | 'landing.industries.physio_desc'
+  | 'landing.industries.physio_example'
+  | 'landing.industries.therapy_title'
+  | 'landing.industries.therapy_desc'
+  | 'landing.industries.therapy_example'
+  | 'landing.industries.tattoo_title'
+  | 'landing.industries.tattoo_desc'
+  | 'landing.industries.tattoo_example'
+  | 'landing.industries.vet_title'
+  | 'landing.industries.vet_desc'
+  | 'landing.industries.vet_example'
+  | 'landing.industries.trainer_title'
+  | 'landing.industries.trainer_desc'
+  | 'landing.industries.trainer_example'
+  | 'landing.industries.tutor_title'
+  | 'landing.industries.tutor_desc'
+  | 'landing.industries.tutor_example'
+  | 'landing.industries.photo_title'
+  | 'landing.industries.photo_desc'
+  | 'landing.industries.photo_example'
+  | 'landing.industries.repair_title'
+  | 'landing.industries.repair_desc'
+  | 'landing.industries.repair_example'
+  | 'landing.industries.advisor_title'
+  | 'landing.industries.advisor_desc'
+  | 'landing.industries.advisor_example'
   | 'landing.pricing.perk1'
   | 'landing.pricing.perk2'
   | 'landing.pricing.perk3'
@@ -1554,6 +1628,7 @@ export type TranslationKey =
   | 'onboarding.checklist.collapse'
   | 'onboarding.checklist.title'
   | 'onboarding.checklist.description'
+  | 'onboarding.checklist.settingsLink'
   | 'onboarding.checklist.progressLabel'
   | 'onboarding.checklist.hide'
   | 'onboarding.checklist.locked'
@@ -1632,6 +1707,7 @@ export type TranslationKey =
   | 'schedule.reason'
   | 'schedule.reasonPlaceholder'
   | 'schedule.confirmDelete'
+  | 'schedule.error.nonexistentTime'
   | 'schedule.error.timeRange'
   | 'schedule.error.bufferRange'
   | 'schedule.error.horizonRange'
@@ -1864,6 +1940,15 @@ export type TranslationKey =
   | 'questionnaireAnswers.submittedAt'
   | 'questionnaireAnswers.noAccess'
   | 'questionnaireAnswers.loadError'
+  | 'questionnaireLink.hint'
+  | 'questionnaireLink.create'
+  | 'questionnaireLink.label'
+  | 'questionnaireLink.copy'
+  | 'questionnaireLink.copied'
+  | 'questionnaireLink.copyError'
+  | 'questionnaireLink.validUntil'
+  | 'questionnaireLink.notAvailable'
+  | 'questionnaireLink.error'
   | 'gift.tab'
   | 'gift.offersTitle'
   | 'gift.offersSubtitle'
@@ -2143,6 +2228,23 @@ export type TranslationKey =
   | 'audit.field.answeredCount'
   | 'audit.field.photoUrl'
   | 'audit.field.note'
+  | 'audit.action.visitDeleted'
+  | 'audit.action.visitRestored'
+  | 'audit.action.visitRepriced'
+  | 'audit.action.visitPriceCorrected'
+  | 'audit.action.visitSettlementEntryRecorded'
+  | 'audit.action.legacyVisitCurrencyConfirmed'
+  | 'audit.entity.business'
+  | 'audit.field.correctionId'
+  | 'audit.field.priorPaymentAction'
+  | 'audit.field.entryId'
+  | 'audit.field.entryKind'
+  | 'audit.field.updatedVisits'
+  | 'audit.value.charge'
+  | 'audit.value.manualReceipt'
+  | 'audit.value.manualRefund'
+  | 'audit.value.refundDue'
+  | 'audit.value.retained'
   | 'nav.import'
   | 'importWizard.title'
   | 'importWizard.description'
@@ -2428,6 +2530,12 @@ const translations: Record<TranslationKey, Record<'en' | 'ru' | 'cz', string>> =
   "today.timeZone": {"en": "Business time zone", "ru": "Часовой пояс бизнеса", "cz": "Časové pásmo podniku"},
   "today.staffUnavailable": {"en": "Specialist names are unavailable. Appointments are still shown.", "ru": "Имена специалистов недоступны. Записи по-прежнему показаны.", "cz": "Jména specialistů nejsou dostupná. Návštěvy se nadále zobrazují."},
   "today.retryStaff": {"en": "Retry names", "ru": "Загрузить имена повторно", "cz": "Znovu načíst jména"},
+  "today.now": {"en": "Now", "ru": "Сейчас", "cz": "Právě teď"},
+  "today.next": {"en": "Next", "ru": "Следующий", "cz": "Další"},
+  "today.notClosed": {"en": "Not closed", "ru": "Не закрыт", "cz": "Neuzavřeno"},
+  "today.needsAttention": {"en": "Needs attention: {count} appointments ended but are not marked completed or cancelled", "ru": "Требует внимания: закончились, но не отмечены завершёнными или отменёнными — {count}", "cz": "Vyžaduje pozornost: skončily, ale nejsou označené jako dokončené nebo zrušené — {count}"},
+  "today.closeFirst": {"en": "Close the first one", "ru": "Закрыть первый", "cz": "Uzavřít první"},
+  "today.comingUp": {"en": "Coming up", "ru": "Ближайшие записи", "cz": "Nejbližší návštěvy"},
   "dashboard.overview": {"en": "Business overview", "ru": "Обзор бизнеса", "cz": "Přehled podnikání"},
   "dashboard.thisWeek": {"en": "This week", "ru": "Эта неделя", "cz": "Tento týden"},
   "dashboard.occupancy": {"en": "Occupancy level", "ru": "Уровень загрузки", "cz": "Úroveň obsazenosti"},
@@ -2537,6 +2645,7 @@ const translations: Record<TranslationKey, Record<'en' | 'ru' | 'cz', string>> =
   "validation.code.weak_password": {"en": "Password is too weak: use 8+ characters with upper and lower case letters, a digit and a symbol", "ru": "Слабый пароль: нужно от 8 символов, заглавные и строчные буквы, цифра и спецсимвол", "cz": "Slabé heslo: alespoň 8 znaků, velká i malá písmena, číslice a speciální znak"},
   "validation.code.invalid_phone": {"en": "Invalid phone number, use the international format like +420123456789", "ru": "Неверный номер телефона, используйте международный формат, например +420123456789", "cz": "Neplatné telefonní číslo, použijte mezinárodní formát, např. +420123456789"},
   "validation.code.invalid_email": {"en": "Invalid email address", "ru": "Неверный адрес email", "cz": "Neplatná e-mailová adresa"},
+  "validation.code.reserved_email_domain": {"en": "This email domain is reserved and cannot receive mail. Use a real address.", "ru": "Этот почтовый домен зарезервирован и не принимает письма. Укажите настоящий адрес.", "cz": "Tato e-mailová doména je vyhrazená a nepřijímá poštu. Zadejte skutečnou adresu."},
   "validation.code.invalid_birth_date": {"en": "Invalid date of birth", "ru": "Неверная дата рождения", "cz": "Neplatné datum narození"},
   "validation.code.invalid_currency": {"en": "Unknown currency, use an ISO code like EUR or CZK", "ru": "Неизвестная валюта, используйте ISO-код, например EUR или CZK", "cz": "Neznámá měna, použijte kód ISO, např. EUR nebo CZK"},
   "validation.code.invalid_timezone": {"en": "Unknown time zone", "ru": "Неизвестный часовой пояс", "cz": "Neznámé časové pásmo"},
@@ -2685,7 +2794,7 @@ const translations: Record<TranslationKey, Record<'en' | 'ru' | 'cz', string>> =
   "booking.waitlist.notBooking": {"en": "This is not a booking and does not hold a time.", "ru": "Это не запись и не резерв времени.", "cz": "Toto není rezervace ani rezervace času."},
   "booking.waitlist.explanation": {"en": "If a suitable slot frees up, you may get a time-limited offer by email. The time is not held for you until you accept it.", "ru": "Если подходящее окно освободится, на email придёт предложение с ограниченным сроком. До подтверждения время за вами не закреплено.", "cz": "Když se uvolní vhodný termín, přijde vám e-mailem nabídka s omezenou platností. Do potvrzení není čas pro vás blokován."},
   "booking.waitlist.join": {"en": "Send request", "ru": "Отправить заявку", "cz": "Odeslat žádost"},
-  "booking.waitlist.decline": {"en": "Don't join", "ru": "Не вставать", "cz": "Nezařazovat se"},
+  "booking.waitlist.decline": {"en": "Don't join", "ru": "Отказаться", "cz": "Nezařazovat se"},
   "booking.waitlist.joinedTitle": {"en": "Request saved", "ru": "Заявка сохранена", "cz": "Žádost uložena"},
   "booking.waitlist.joinedText": {"en": "The salon will see your preferences. If a matching time frees up, you may receive an email with a time-limited offer.", "ru": "Салон увидит ваши пожелания. Если подходящее время освободится, вы можете получить письмо с предложением на ограниченный срок.", "cz": "Salon uvidí vaše preference. Pokud se uvolní vhodný termín, můžete dostat e-mail s nabídkou na omezenou dobu."},
   "booking.waitlist.leave": {"en": "Leave the waitlist", "ru": "Убрать заявку", "cz": "Odebrat žádost"},
@@ -3038,6 +3147,8 @@ const translations: Record<TranslationKey, Record<'en' | 'ru' | 'cz', string>> =
   'specialistType.nailTechnician': { en: 'Nail Technician', ru: 'Мастер маникюра/педикюра', cz: 'Manikérka' },
   'specialistType.lashTechnician': { en: 'Lash & Brow Technician', ru: 'Мастер по ресницам и бровям', cz: 'Technička řas a obočí' },
   'specialistType.makeupArtist': { en: 'Makeup Artist', ru: 'Визажист', cz: 'Vizážistka' },
+  'specialistType.pmuArtist': { en: 'Permanent Makeup Artist', ru: 'Мастер перманентного макияжа', cz: 'Permanentní make-up' },
+  'specialistType.depilationSpecialist': { en: 'Hair Removal Specialist', ru: 'Мастер депиляции', cz: 'Depilace a epilace' },
   
   'specialistType.physiotherapist': { en: 'Physiotherapist', ru: 'Физиотерапевт', cz: 'Fyzioterapeut' },
   'specialistType.nutritionist': { en: 'Nutritionist', ru: 'Нутрициолог', cz: 'Výživový poradce' },
@@ -3246,6 +3357,8 @@ const translations: Record<TranslationKey, Record<'en' | 'ru' | 'cz', string>> =
   'clientWorkspace.nextVisit': { en: 'Next visit', ru: 'Ближайший визит', cz: 'Nejbližší návštěva' },
   'clientWorkspace.noUpcoming': { en: 'No upcoming visits', ru: 'Ближайших визитов нет', cz: 'Žádná nadcházející návštěva' },
   'clientWorkspace.history': { en: 'Visit history', ru: 'История визитов', cz: 'Historie návštěv' },
+  'clientWorkspace.historyLimited': { en: 'Showing the latest {count} past visits', ru: 'Показаны последние {count} прошедших визитов', cz: 'Zobrazeno posledních {count} proběhlých návštěv' },
+  'clientWorkspace.lastVisit': { en: 'Last visit', ru: 'Последний визит', cz: 'Poslední návštěva' },
   'clientWorkspace.noVisits': { en: 'No visits yet', ru: 'Визитов пока нет', cz: 'Zatím žádné návštěvy' },
   'clientWorkspace.details': { en: 'Details', ru: 'Подробнее', cz: 'Podrobnosti' },
   'clientWorkspace.hideDetails': { en: 'Hide', ru: 'Скрыть', cz: 'Skrýt' },
@@ -3333,6 +3446,10 @@ const translations: Record<TranslationKey, Record<'en' | 'ru' | 'cz', string>> =
   'visits.moveServiceUp': { en: 'Move up', ru: 'Выше', cz: 'Nahoru' },
   'visits.moveServiceDown': { en: 'Move down', ru: 'Ниже', cz: 'Dolů' },
   'visits.chainHint': { en: 'Services run one after another from the start time. The server calculates the end, duration and total.', ru: 'Услуги идут подряд от времени начала. Конец, длительность и сумму считает сервер.', cz: 'Služby jdou po sobě od času začátku. Konec, délku a celkovou cenu počítá server.' },
+  'visits.moreOptions': { en: 'More options', ru: 'Дополнительно', cz: 'Další možnosti' },
+  'visits.moreOptionsHint': { en: 'Own service name, gift certificate, loyalty points', ru: 'Своё название услуги, подарочный сертификат, баллы', cz: 'Vlastní název služby, dárkový poukaz, body' },
+  'visits.created': { en: 'Visit created', ru: 'Визит создан', cz: 'Návštěva vytvořena' },
+  'visits.openVisit': { en: 'Open visit', ru: 'Открыть визит', cz: 'Otevřít návštěvu' },
   'visits.itemsIncomplete': { en: 'Choose a service for every row', ru: 'Выберите услугу в каждой строке', cz: 'Vyberte službu v každém řádku' },
   'visits.chainTotal': { en: 'Total', ru: 'Итого', cz: 'Celkem' },
   'visits.chainDuration': { en: 'Total duration', ru: 'Общая длительность', cz: 'Celková délka' },
@@ -3345,8 +3462,8 @@ const translations: Record<TranslationKey, Record<'en' | 'ru' | 'cz', string>> =
   'calendar.title': { en: 'Calendar', ru: 'Календарь', cz: 'Kalendář' },
   'calendar.simpleViewDescription': { en: 'Click on a date to create a visit, or click on an existing visit to edit it.', ru: 'Нажмите на дату, чтобы создать визит, или нажмите на существующий визит, чтобы отредактировать его.', cz: 'Klikněte na datum pro vytvoření návštěvy nebo klikněte na existující návštěvu pro úpravu.' },
   'calendar.advancedViewDescription': { en: 'Click on a time slot to create a visit, or click on an existing visit to edit it.', ru: 'Нажмите на временной слот, чтобы создать визит, или нажмите на существующий визит, чтобы отредактировать его.', cz: 'Klikněte na časový slot pro vytvoření návštěvy nebo klikněte na existující návštěvu pro úpravu.' },
-  'calendar.simpleView': { en: 'Simple View', ru: 'Простой вид', cz: 'Jednoduché zobrazení' },
-  'calendar.advancedView': { en: 'Advanced View', ru: 'Расширенный вид', cz: 'Pokročilé zobrazení' },
+  'calendar.simpleView': { en: 'Month · day list', ru: 'Месяц · список дня', cz: 'Měsíc · seznam dne' },
+  'calendar.advancedView': { en: 'Month · grid', ru: 'Месяц · сетка', cz: 'Měsíc · mřížka' },
   'calendar.noVisits': { en: 'No visits on this date', ru: 'Нет визитов на эту дату', cz: 'Na tento den žádné návštěvy' },
   'calendar.visit': { en: 'visit', ru: 'визит', cz: 'návštěva' },
   'calendar.visits': { en: 'visits', ru: 'визитов', cz: 'návštěv' },
@@ -3360,13 +3477,13 @@ const translations: Record<TranslationKey, Record<'en' | 'ru' | 'cz', string>> =
   'calendar.insights': { en: 'Insights', ru: 'Аналитика', cz: 'Přehledy' },
   'calendar.insightsTitle': { en: 'This month breakdown', ru: 'Разбивка этого месяца', cz: 'Rozpis tohoto měsíce' },
   'calendar.searchEvents': { en: 'Search events...', ru: 'Поиск событий...', cz: 'Hledat události...' },
-  'calendar.dayView': { en: 'Day view', ru: 'День', cz: 'Denní zobrazení' },
+  'calendar.dayView': { en: 'Day', ru: 'День', cz: 'Den' },
   'calendar.dayViewDescription': { en: 'One day at a glance: time, client, price and status of every visit.', ru: 'Один день целиком: время, клиент, цена и статус каждого визита.', cz: 'Jeden den přehledně: čas, klient, cena a stav každé návštěvy.' },
   'calendar.daySchedule': { en: 'Daily schedule', ru: 'Расписание на день', cz: 'Denní rozvrh' },
   'calendar.today': { en: 'Today', ru: 'Сегодня', cz: 'Dnes' },
   'calendar.staffColumns': { en: 'By specialist', ru: 'По мастерам', cz: 'Podle specialistů' },
   'calendar.noStaff': { en: 'No specialists to show', ru: 'Нет мастеров для отображения', cz: 'Žádní specialisté k zobrazení' },
-  'calendar.weekView': { en: 'Week view', ru: 'Неделя', cz: 'Týdenní zobrazení' },
+  'calendar.weekView': { en: 'Week', ru: 'Неделя', cz: 'Týden' },
   'calendar.weekViewDescription': { en: 'Seven days side by side, every visit at its own time.', ru: 'Семь дней рядом, каждый визит на своём времени.', cz: 'Sedm dní vedle sebe, každá návštěva ve svém čase.' },
   'calendar.chain': { en: 'Chain of services', ru: 'Цепочка услуг', cz: 'Řetěz služeb' },
   'calendar.chainPosition': { en: '{position} of {total}', ru: '{position} из {total}', cz: '{position} z {total}' },
@@ -3374,6 +3491,12 @@ const translations: Record<TranslationKey, Record<'en' | 'ru' | 'cz', string>> =
   'calendar.free': { en: 'Free', ru: 'Свободно', cz: 'Volno' },
   'calendar.blocked': { en: 'Blocked', ru: 'Заблокировано', cz: 'Blokováno' },
   'calendar.nonWorking': { en: 'Non-working hours', ru: 'Нерабочие часы', cz: 'Nepracovní hodiny' },
+  'calendar.detailsTitle': { en: 'Visit details', ru: 'Детали визита', cz: 'Detail návštěvy' },
+  'calendar.detailsServices': { en: 'Services', ru: 'Услуги', cz: 'Služby' },
+  'calendar.editVisit': { en: 'Edit visit', ru: 'Изменить визит', cz: 'Upravit návštěvu' },
+  'calendar.moveFromTo': { en: 'Move: {from} → {to}', ru: 'Перенос: {from} → {to}', cz: 'Přesun: {from} → {to}' },
+  'calendar.earlierVisits': { en: 'Earlier: {count}', ru: 'Раньше: {count}', cz: 'Dříve: {count}' },
+  'calendar.laterVisits': { en: 'Later: {count}', ru: 'Позже: {count}', cz: 'Později: {count}' },
   'calendar.moveTitle': { en: 'Move visit', ru: 'Перенести визит', cz: 'Přesunout návštěvu' },
   'calendar.moveDate': { en: 'Date', ru: 'Дата', cz: 'Datum' },
   'calendar.moveTime': { en: 'Time', ru: 'Время', cz: 'Čas' },
@@ -3538,8 +3661,10 @@ const translations: Record<TranslationKey, Record<'en' | 'ru' | 'cz', string>> =
   'nav.quick': { en: 'Quick navigation', ru: 'Быстрая навигация', cz: 'Rychlá navigace' },
   'nav.more': { en: 'More', ru: 'Ещё', cz: 'Nabídka' },
   'nav.primary': { en: 'PRIMARY', ru: 'ОСНОВНОЕ', cz: 'ZÁKLADNÍ' },
+  'nav.menu': { en: 'Menu', ru: 'Меню', cz: 'Menu' },
   'nav.manage': { en: 'MANAGE', ru: 'УПРАВЛЕНИЕ', cz: 'SPRÁVA' },
   'nav.system': { en: 'SYSTEM', ru: 'СИСТЕМА', cz: 'SYSTÉM' },
+  'nav.reports': { en: 'REPORTS', ru: 'ОТЧЁТЫ', cz: 'REPORTY' },
   
   'settings.title': { en: 'Settings', ru: 'Настройки', cz: 'Nastavení' },
   'settings.subtitle': { en: 'Manage your account preferences', ru: 'Управляйте настройками аккаунта', cz: 'Spravujte nastavení účtu' },
@@ -3794,6 +3919,9 @@ const translations: Record<TranslationKey, Record<'en' | 'ru' | 'cz', string>> =
   'loyalty.create_program': { en: 'Create Program', ru: 'Создать программу', cz: 'Vytvořit program' },
   'loyalty.edit_program': { en: 'Edit Program', ru: 'Редактировать программу', cz: 'Upravit program' },
   'loyalty.delete_program': { en: 'Delete Program', ru: 'Удалить программу', cz: 'Smazat program' },
+  'loyalty.confirm_delete_program': { en: 'Are you sure you want to delete the loyalty program?', ru: 'Вы уверены, что хотите удалить программу лояльности?', cz: 'Opravdu chcete smazat věrnostní program?' },
+  'loyalty.confirm_delete_level': { en: 'Are you sure you want to delete this level?', ru: 'Вы уверены, что хотите удалить этот уровень?', cz: 'Opravdu chcete smazat tuto úroveň?' },
+  'loyalty.confirm_delete_promotion': { en: 'Are you sure you want to delete this promotion?', ru: 'Вы уверены, что хотите удалить эту акцию?', cz: 'Opravdu chcete smazat tuto akci?' },
   'loyalty.add_level': { en: 'Add Level', ru: 'Добавить уровень', cz: 'Přidat úroveň' },
   'loyalty.edit_level': { en: 'Edit Level', ru: 'Редактировать уровень', cz: 'Upravit úroveň' },
   'loyalty.level_name': { en: 'Level Name', ru: 'Название уровня', cz: 'Název úrovně' },
@@ -3850,6 +3978,7 @@ const translations: Record<TranslationKey, Record<'en' | 'ru' | 'cz', string>> =
   'common.close': { en: 'Close', ru: 'Закрыть', cz: 'Zavřít' },
   'common.days': { en: 'days', ru: 'дней', cz: 'dny' },
   'common.actions': { en: 'Actions', ru: 'Действия', cz: 'Akce' },
+  'common.moreActions': { en: 'More actions', ru: 'Другие действия', cz: 'Další akce' },
   'common.required_field': { en: 'is a required field', ru: 'обязательное поле', cz: 'je povinné pole' },
   'common.error_saving': { en: 'Error saving', ru: 'Ошибка при сохранении', cz: 'Chyba při ukládání' },
   'common.loadError': { en: 'Unable to load data', ru: 'Не удалось загрузить данные', cz: 'Data se nepodařilo načíst' },
@@ -3860,9 +3989,9 @@ const translations: Record<TranslationKey, Record<'en' | 'ru' | 'cz', string>> =
   'landing.nav.toggleMenu': { en: 'Navigation menu', ru: 'Меню навигации', cz: 'Navigační nabídka' },
 
   'landing.hero.title': {
-    en: 'Smart CRM & AI Assistant for Salons and Masters',
-    ru: 'Умная CRM и AI-ассистент для салонов и мастеров',
-    cz: 'Chytré CRM a AI asistent pro salony a specialisty',
+    en: 'Smart CRM & AI Assistant for Salons, Clinics and Car Services',
+    ru: 'Умная CRM и AI-ассистент для салонов, клиник и автосервисов',
+    cz: 'Chytré CRM a AI asistent pro salony, kliniky i autoservisy',
   },
   'landing.hero.subtitle': {
     en: 'Streamline client booking, schedules, analytics, and assistant tasks in one clean workspace.',
@@ -3870,9 +3999,9 @@ const translations: Record<TranslationKey, Record<'en' | 'ru' | 'cz', string>> =
     cz: 'Online rezervace, rozvrh specialistů, klientská databáze a asistentka v jednom pracovním prostoru.',
   },
   'landing.hero.badge': {
-    en: 'All-in-one workspace for beauty businesses',
-    ru: 'Единая платформа для бьюти-бизнеса',
-    cz: 'Jednotná platforma pro beauty podnikání',
+    en: 'One platform for every business that runs on appointments',
+    ru: 'Единая платформа для любого бизнеса по записи',
+    cz: 'Jedna platforma pro každé podnikání na objednávku',
   },
   'landing.hero.cta_start': {
     en: 'Try for free',
@@ -3906,14 +4035,14 @@ const translations: Record<TranslationKey, Record<'en' | 'ru' | 'cz', string>> =
   },
 
   'landing.features.title': {
-    en: 'Everything your salon needs to operate smoothly',
-    ru: 'Всё необходимое для чёткой работы салона',
-    cz: 'Vše potřebné pro hladký provoz salonu',
+    en: 'Everything your business needs to run smoothly',
+    ru: 'Всё необходимое для чёткой работы бизнеса',
+    cz: 'Vše potřebné pro hladký provoz vašeho podniku',
   },
   'landing.features.subtitle': {
-    en: 'Key tools designed specifically for beauty specialists and salon managers.',
-    ru: 'Ключевые инструменты, созданные специально для мастеров красоты и руководителей.',
-    cz: 'Klíčové nástroje navržené přímo pro specialisty krásy a vedoucí salonů.',
+    en: 'Key tools for specialists, teams and owners — from salons to clinics and workshops.',
+    ru: 'Ключевые инструменты для мастеров, команд и владельцев — от салонов до клиник и сервисов.',
+    cz: 'Klíčové nástroje pro specialisty, týmy i majitele — od salonů po kliniky a servisy.',
   },
   'landing.features.booking_title': {
     en: 'Direct Online Booking',
@@ -4099,9 +4228,9 @@ const translations: Record<TranslationKey, Record<'en' | 'ru' | 'cz', string>> =
     cz: 'Jednoduchý a přehledný ceník',
   },
   'landing.pricing.subtitle': {
-    en: 'Independent products for CRM and AI assistant. Pay only for what your salon needs.',
+    en: 'Independent products for CRM and AI assistant. Pay only for what your business needs.',
     ru: 'Независимые продукты для CRM и ИИ ассистента. Выбирайте только то, что нужно вашему бизнесу.',
-    cz: 'Nezávislé produkty pro CRM a AI asistentku. Plaťte jen za to, co váš salon potřebuje.',
+    cz: 'Nezávislé produkty pro CRM a AI asistentku. Plaťte jen za to, co vaše podnikání potřebuje.',
   },
   'landing.pricing.crm_tab': {
     en: 'CRM Platform',
@@ -4164,6 +4293,16 @@ const translations: Record<TranslationKey, Record<'en' | 'ru' | 'cz', string>> =
     ru: 'Предварительный просмотр документов',
     cz: 'Náhled právní dokumentace',
   },
+  'landing.footer.privacy_preview': {
+    en: 'Xtrix isolates salon and client records. Personal data is used only to provide booking and client management services for the relevant business.',
+    ru: 'Xtrix обеспечивает изоляцию данных салонов и клиентов. Персональные данные используются исключительно для предоставления услуг бронирования и ведения клиентской базы соответствующего бизнеса.',
+    cz: 'Xtrix odděluje záznamy salonů a klientů. Osobní údaje se používají výhradně k poskytování rezervací a správě klientské databáze příslušného podniku.',
+  },
+  'landing.footer.terms_preview': {
+    en: 'Subscription terms and security rules govern use of the service. The project is under active development; business details will be published before public payments are enabled.',
+    ru: 'Использование сервиса регулируется условиями подписки и правилами безопасности. Настоящий проект находится в активной разработке, коммерческие реквизиты будут опубликованы до запуска публичных платежей.',
+    cz: 'Používání služby se řídí podmínkami předplatného a bezpečnostními pravidly. Projekt se aktivně vyvíjí; obchodní údaje budou zveřejněny před spuštěním veřejných plateb.',
+  },
   'landing.footer.contact_support': {
     en: 'Support & Questions',
     ru: 'Поддержка и вопросы',
@@ -4203,7 +4342,8 @@ const translations: Record<TranslationKey, Record<'en' | 'ru' | 'cz', string>> =
   'onboarding.checklist.expand': { en: 'Show all steps', ru: 'Все шаги настройки', cz: 'Zobrazit všechny kroky' },
   'onboarding.checklist.collapse': { en: 'Collapse steps', ru: 'Свернуть шаги', cz: 'Sbalit kroky' },
   'onboarding.checklist.title': { en: 'Getting started', ru: 'С чего начать', cz: 'Jak začít' },
-  'onboarding.checklist.description': { en: 'You can return to these steps later.', ru: 'К этим шагам можно вернуться позже.', cz: 'K těmto krokům se můžete vrátit později.' },
+  'onboarding.checklist.description': { en: 'Hide them any time and bring them back in {settings}.', ru: 'Шаги можно скрыть и вернуть в {settings}.', cz: 'Kroky můžete skrýt a vrátit je v {settings}.' },
+  'onboarding.checklist.settingsLink': { en: 'Settings', ru: 'настройках', cz: 'Nastavení' },
   'onboarding.checklist.progressLabel': { en: 'Completed', ru: 'Выполнено', cz: 'Hotovo' },
   'onboarding.checklist.hide': { en: 'Hide checklist', ru: 'Скрыть список', cz: 'Skrýt seznam' },
   'onboarding.checklist.locked': { en: 'Available in an upcoming release', ru: 'Появится в ближайшем обновлении', cz: 'Bude v některé z příštích aktualizací' },
@@ -4283,6 +4423,7 @@ const translations: Record<TranslationKey, Record<'en' | 'ru' | 'cz', string>> =
   'schedule.reason': { en: 'Note', ru: 'Заметка', cz: 'Poznámka' },
   'schedule.reasonPlaceholder': { en: 'e.g. vacation', ru: 'например, отпуск', cz: 'např. dovolená' },
   'schedule.confirmDelete': { en: 'Confirm delete', ru: 'Подтвердить удаление', cz: 'Potvrdit smazání' },
+  'schedule.error.nonexistentTime': { en: 'This time does not exist in the business time zone because the clocks change. Choose another time.', ru: 'Такого времени нет в часовом поясе бизнеса из-за перевода часов. Выберите другое время.', cz: 'Tento čas v časovém pásmu firmy kvůli změně času neexistuje. Vyberte jiný čas.' },
   'schedule.error.timeRange': { en: 'The end must be at least an hour after the start.', ru: 'Конец должен быть минимум на час позже начала.', cz: 'Konec musí být alespoň o hodinu po začátku.' },
   'schedule.error.bufferRange': { en: 'Buffers must be whole minutes from 0 to 1440.', ru: 'Буферы — целые минуты от 0 до 1440.', cz: 'Časové rezervy jsou celé minuty od 0 do 1440.' },
   'schedule.error.horizonRange': { en: 'The horizon must be from 1 to 365 days.', ru: 'Горизонт должен быть от 1 до 365 дней.', cz: 'Horizont musí být 1 až 365 dní.' },
@@ -4697,9 +4838,9 @@ const translations: Record<TranslationKey, Record<'en' | 'ru' | 'cz', string>> =
   'notifications.delivery.retry': { en: 'Retry', ru: 'Повторить', cz: 'Zopakovat' },
   'notifications.delivery.retrying': { en: 'Retrying...', ru: 'Повтор...', cz: 'Opakování...' },
   'notifications.delivery.retryQueued': {
-    en: 'Retry queued. The worker will try again.',
-    ru: 'Повтор поставлен в очередь. Worker попробует снова.',
-    cz: 'Opakování zařazeno do fronty. Worker se pokusí znovu.',
+    en: 'Retry queued. We will try to send it again shortly.',
+    ru: 'Повтор поставлен в очередь. Скоро попробуем отправить снова.',
+    cz: 'Opakování zařazeno do fronty. Brzy to zkusíme odeslat znovu.',
   },
   'notifications.delivery.retryError': {
     en: 'Could not retry this delivery.',
@@ -4860,6 +5001,31 @@ const translations: Record<TranslationKey, Record<'en' | 'ru' | 'cz', string>> =
     en: 'Could not load the questionnaire answers.',
     ru: 'Не удалось загрузить ответы анкеты.',
     cz: 'Odpovědi z dotazníku se nepodařilo načíst.',
+  },
+  'questionnaireLink.hint': {
+    en: 'The guest has not filled in the questionnaire yet. Create a link for this visit and send it to them.',
+    ru: 'Гость ещё не заполнил анкету. Создайте ссылку для этого визита и отправьте её гостю.',
+    cz: 'Host zatím dotazník nevyplnil. Vytvořte odkaz pro tuto návštěvu a pošlete mu ho.',
+  },
+  'questionnaireLink.create': { en: 'Create questionnaire link', ru: 'Создать ссылку на анкету', cz: 'Vytvořit odkaz na dotazník' },
+  'questionnaireLink.label': { en: 'Questionnaire link', ru: 'Ссылка на анкету', cz: 'Odkaz na dotazník' },
+  'questionnaireLink.copy': { en: 'Copy link', ru: 'Скопировать ссылку', cz: 'Zkopírovat odkaz' },
+  'questionnaireLink.copied': { en: 'Link copied', ru: 'Ссылка скопирована', cz: 'Odkaz zkopírován' },
+  'questionnaireLink.copyError': {
+    en: 'Could not copy. Select the link and copy it manually.',
+    ru: 'Не удалось скопировать. Выделите ссылку и скопируйте вручную.',
+    cz: 'Kopírování se nezdařilo. Označte odkaz a zkopírujte ho ručně.',
+  },
+  'questionnaireLink.validUntil': { en: 'Valid until', ru: 'Действует до', cz: 'Platí do' },
+  'questionnaireLink.notAvailable': {
+    en: 'This service has no published questionnaire yet.',
+    ru: 'У этой услуги пока нет опубликованной анкеты.',
+    cz: 'Tato služba zatím nemá zveřejněný dotazník.',
+  },
+  'questionnaireLink.error': {
+    en: 'Could not create the link. Try again.',
+    ru: 'Не удалось создать ссылку. Попробуйте ещё раз.',
+    cz: 'Odkaz se nepodařilo vytvořit. Zkuste to znovu.',
   },
 
   'gift.tab': { en: 'Gift certificates', ru: 'Подарочные сертификаты', cz: 'Dárkové certifikáty' },
@@ -5502,6 +5668,39 @@ const translations: Record<TranslationKey, Record<'en' | 'ru' | 'cz', string>> =
   'audit.field.answeredCount': { en: 'Answered count', ru: 'Количество ответов', cz: 'Počet odpovědí' },
   'audit.field.photoUrl': { en: 'Photo', ru: 'Фотография', cz: 'Fotografie' },
   'audit.field.note': { en: 'Note', ru: 'Заметка', cz: 'Poznámka' },
+  'audit.action.visitDeleted': { en: 'Visit deleted', ru: 'Визит удалён', cz: 'Návštěva smazána' },
+  'audit.action.visitRestored': { en: 'Visit restored', ru: 'Визит восстановлен', cz: 'Návštěva obnovena' },
+  'audit.action.visitRepriced': { en: 'Visit price changed', ru: 'Цена визита изменена', cz: 'Cena návštěvy změněna' },
+  'audit.action.visitPriceCorrected': {
+    en: 'Visit price corrected',
+    ru: 'Цена визита исправлена',
+    cz: 'Cena návštěvy opravena',
+  },
+  'audit.action.visitSettlementEntryRecorded': {
+    en: 'Visit payment entry recorded',
+    ru: 'Записана оплата по визиту',
+    cz: 'Zaznamenána platba k návštěvě',
+  },
+  'audit.action.legacyVisitCurrencyConfirmed': {
+    en: 'Old visit currency confirmed',
+    ru: 'Валюта старых визитов подтверждена',
+    cz: 'Měna starých návštěv potvrzena',
+  },
+  'audit.entity.business': { en: 'Business', ru: 'Бизнес', cz: 'Firma' },
+  'audit.field.correctionId': { en: 'Correction ID', ru: 'ID исправления', cz: 'ID opravy' },
+  'audit.field.priorPaymentAction': {
+    en: 'Earlier payment',
+    ru: 'Прежняя оплата',
+    cz: 'Dřívější platba',
+  },
+  'audit.field.entryId': { en: 'Entry ID', ru: 'ID записи', cz: 'ID záznamu' },
+  'audit.field.entryKind': { en: 'Entry type', ru: 'Тип записи', cz: 'Typ záznamu' },
+  'audit.field.updatedVisits': { en: 'Updated visits', ru: 'Обновлено визитов', cz: 'Upravené návštěvy' },
+  'audit.value.charge': { en: 'Charge', ru: 'Начисление', cz: 'Poplatek' },
+  'audit.value.manualReceipt': { en: 'Manual receipt', ru: 'Ручная оплата', cz: 'Ruční příjem' },
+  'audit.value.manualRefund': { en: 'Manual refund', ru: 'Ручной возврат', cz: 'Ruční vrácení' },
+  'audit.value.refundDue': { en: 'Refund due', ru: 'Нужен возврат', cz: 'Nutné vrácení' },
+  'audit.value.retained': { en: 'Kept', ru: 'Оставлена', cz: 'Ponechána' },
   'nav.import': { en: 'Import', ru: 'Импорт', cz: 'Import' },
   'importWizard.title': {
     en: 'Import clients and visit history',
@@ -5762,26 +5961,71 @@ const translations: Record<TranslationKey, Record<'en' | 'ru' | 'cz', string>> =
   'landing.steps.eyebrow': {"en":"How it works","ru":"Как это работает","cz":"Jak to funguje"},
   'landing.steps.title': {"en":"Up and running in one evening.","ru":"Запуск за один вечер.","cz":"Spuštění za jeden večer."},
   'landing.steps.s1_title': {"en":"Create a workspace","ru":"Создайте пространство","cz":"Vytvořte pracovní prostor"},
-  'landing.steps.s1_desc': {"en":"Register as a salon or a solo specialist — the trial starts right away.","ru":"Зарегистрируйтесь как салон или частный мастер — пробный период начнётся сразу.","cz":"Zaregistrujte se jako salon nebo samostatný specialista — zkušební období začne hned."},
+  'landing.steps.s1_desc': {"en":"Register as a business or a solo specialist — the trial starts right away.","ru":"Зарегистрируйтесь как компания или частный специалист — пробный период начнётся сразу.","cz":"Zaregistrujte se jako firma nebo samostatný specialista — zkušební období začne hned."},
   'landing.steps.s2_title': {"en":"Add services and your team","ru":"Добавьте услуги и команду","cz":"Přidejte služby a tým"},
   'landing.steps.s2_desc': {"en":"Set prices, durations and working hours, invite specialists — or import clients from a spreadsheet.","ru":"Задайте цены, длительность и рабочие часы, пригласите мастеров — или импортируйте клиентов из таблицы.","cz":"Nastavte ceny, délku a pracovní dobu, pozvěte specialisty — nebo importujte klienty z tabulky."},
   'landing.steps.s3_title': {"en":"Share your booking link","ru":"Поделитесь ссылкой на запись","cz":"Sdílejte rezervační odkaz"},
   'landing.steps.s3_desc': {"en":"Put it on Instagram or your website — new bookings land straight in the calendar.","ru":"Разместите её в Instagram или на сайте — новые записи сразу попадают в календарь.","cz":"Vložte ho na Instagram nebo web — nové rezervace se hned objeví v kalendáři."},
   'landing.audience.title': {"en":"Made for the way you work.","ru":"Под ваш формат работы.","cz":"Pro váš způsob práce."},
-  'landing.audience.salon_title': {"en":"Salons & studios","ru":"Салоны и студии","cz":"Salony a studia"},
+  'landing.audience.salon_title': {"en":"Salons, clinics & workshops","ru":"Салоны, клиники и сервисы","cz":"Salony, kliniky a servisy"},
   'landing.audience.salon_desc': {"en":"Several specialists, a shared calendar, roles and payroll.","ru":"Несколько мастеров, общий календарь, роли и расчёт зарплат.","cz":"Více specialistů, sdílený kalendář, role a mzdy."},
   'landing.audience.solo_title': {"en":"Solo specialists","ru":"Частные мастера","cz":"Samostatní specialisté"},
   'landing.audience.solo_desc': {"en":"Your own clients, services and booking page — nothing extra.","ru":"Свои клиенты, услуги и страница записи — ничего лишнего.","cz":"Vlastní klienti, služby a rezervační stránka — nic navíc."},
   'landing.audience.owner_title': {"en":"Owners & managers","ru":"Владельцы и управляющие","cz":"Majitelé a manažeři"},
   'landing.audience.owner_desc': {"en":"Revenue, occupancy and team results at a glance.","ru":"Выручка, загрузка и результаты команды — с одного взгляда.","cz":"Tržby, vytížení a výsledky týmu na první pohled."},
-  'landing.audience.kinds': {"en":"Hair · Nails · Lashes & brows · Barbers · Massage · Cosmetology","ru":"Волосы · Ногти · Ресницы и брови · Барберы · Массаж · Косметология","cz":"Vlasy · Nehty · Řasy a obočí · Barbeři · Masáže · Kosmetika"},
+  'landing.audience.kinds': {"en":"Salons · Clinics · Car services · Physiotherapy · Psychologists · Tattoo studios · Vets · Personal trainers · Tutors · Photo studios · Repair shops · Advisors","ru":"Салоны · Клиники · Автосервисы · Физиотерапия · Психологи · Тату-студии · Ветеринары · Тренеры · Репетиторы · Фотостудии · Мастерские · Консультанты","cz":"Salony · Kliniky · Autoservisy · Fyzioterapie · Psychologové · Tetovací studia · Veterináři · Osobní trenéři · Lektoři · Fotoateliéry · Opravny · Poradci"},
+  'landing.nav.industries': {"en": "Industries", "ru": "Отрасли", "cz": "Obory"},
+  'landing.industries.eyebrow': {"en": "Who it's for", "ru": "Для кого", "cz": "Pro koho"},
+  'landing.industries.title': {"en": "One system for every business that runs on appointments", "ru": "Одна система для любого бизнеса по записи", "cz": "Jeden systém pro každé podnikání na objednávku"},
+  'landing.industries.subtitle': {"en": "A salon, a car service, a clinic or a tutor — it always comes down to the same thing: the right person at the right time and a happy client. Xtrix keeps track of it.", "ru": "Салон, автосервис, клиника или репетитор — везде одно и то же: нужный специалист в нужное время и довольный клиент. Xtrix за этим следит.", "cz": "Salon, autoservis, klinika nebo lektor — všude jde o totéž: správný člověk ve správný čas a spokojený klient. Xtrix to pohlídá."},
+  'landing.industries.more_title': {"en": "And many more", "ru": "И многое другое", "cz": "A mnoho dalších"},
+  'landing.industries.more': {"en": "Car washes & detailing · Speech therapists · Nutritionists · Opticians · Stylists · Tailors · Music lessons · Language schools · Real estate viewings · Accountants · Job interviews", "ru": "Автомойки и детейлинг · Логопеды · Диетологи · Оптики · Стилисты · Ателье · Уроки музыки · Языковые школы · Показы недвижимости · Бухгалтеры · Собеседования", "cz": "Myčky a detailing · Logopedi · Výživoví poradci · Optiky · Stylisté · Švadleny · Hudební lekce · Jazykové školy · Prohlídky nemovitostí · Účetní · Pohovory"},
+  'landing.industries.note': {"en": "Xtrix handles appointments, clients and payments. It is not a medical records system — keep health records in your clinical software.", "ru": "Xtrix ведёт записи, клиентов и оплаты. Это не медицинская информационная система — медицинскую документацию храните в своей системе.", "cz": "Xtrix řeší objednávky, klienty a platby. Není to zdravotnický informační systém — zdravotní dokumentaci veďte ve svém systému."},
+  'landing.industries.missing': {"en": "Don't see your field? If you work by appointment, Xtrix will fit.", "ru": "Не нашли свою сферу? Если вы работаете по записи, Xtrix подойдёт.", "cz": "Nenašli jste svůj obor? Pokud pracujete na objednávku, Xtrix se vám hodí."},
+  'landing.industries.pricing_link': {"en": "See pricing", "ru": "Посмотреть цены", "cz": "Podívat se na ceník"},
+  'landing.industries.beauty_title': {"en": "Beauty & hair salons", "ru": "Салоны красоты и парикмахерские", "cz": "Kosmetika a kadeřnictví"},
+  'landing.industries.beauty_desc': {"en": "Several specialists in one calendar, deposits against no-shows and gift vouchers.", "ru": "Несколько мастеров в одном календаре, депозиты от неявок и подарочные сертификаты.", "cz": "Více specialistů v jednom kalendáři, zálohy proti nedorazivším a dárkové poukazy."},
+  'landing.industries.beauty_example': {"en": "Colouring · Fri 14:00 · Anna", "ru": "Окрашивание · Пт 14:00 · Анна", "cz": "Barvení · Pá 14:00 · Anna"},
+  'landing.industries.clinic_title': {"en": "Private clinics & practices", "ru": "Частные клиники и кабинеты", "cz": "Soukromé kliniky a ordinace"},
+  'landing.industries.clinic_desc': {"en": "Patients book online, fill in a form before the visit and get a reminder. A waitlist fills freed-up slots.", "ru": "Пациенты записываются онлайн, заполняют анкету перед визитом и получают напоминание. Освободившиеся окна заполняет лист ожидания.", "cz": "Pacienti se objednají online, předem vyplní dotazník a dostanou připomínku. Uvolněné termíny zaplní čekací listina."},
+  'landing.industries.clinic_example': {"en": "Dermatology check-up · Tue 9:30 · Dr. Novák", "ru": "Приём дерматолога · Вт 9:30 · д-р Новак", "cz": "Dermatologická kontrola · Út 9:30 · MUDr. Novák"},
+  'landing.industries.auto_title': {"en": "Car & tyre services", "ru": "Автосервисы и шиномонтаж", "cz": "Autoservisy a pneuservisy"},
+  'landing.industries.auto_desc': {"en": "Customers book a tyre change or a service online, each mechanic has a schedule and parts stay in stock records.", "ru": "Клиенты записываются на замену шин или ТО онлайн, у каждого механика своё расписание, запчасти учтены на складе.", "cz": "Zákazníci si online zarezervují přezutí nebo servis, každý mechanik má svůj rozvrh a díly hlídá sklad."},
+  'landing.industries.auto_example': {"en": "Tyre change · Tue 8:00 · Tomáš", "ru": "Замена шин · Вт 8:00 · Томаш", "cz": "Přezutí pneu · Út 8:00 · Tomáš"},
+  'landing.industries.physio_title': {"en": "Physiotherapy & massage", "ru": "Физиотерапия и массаж", "cz": "Fyzioterapie a masáže"},
+  'landing.industries.physio_desc': {"en": "Series of sessions, an intake form before the first visit and loyalty for regulars.", "ru": "Курсы процедур, анкета перед первым визитом и бонусы для постоянных клиентов.", "cz": "Série terapií, vstupní dotazník před první návštěvou a věrnostní program pro stálé klienty."},
+  'landing.industries.physio_example': {"en": "Sports massage · Wed 17:00 · Petr", "ru": "Спортивный массаж · Ср 17:00 · Петр", "cz": "Sportovní masáž · St 17:00 · Petr"},
+  'landing.industries.therapy_title': {"en": "Psychologists & coaches", "ru": "Психологи и коучи", "cz": "Psychologové a kouči"},
+  'landing.industries.therapy_desc': {"en": "Regular sessions, a waitlist for new clients and a deposit that protects your time.", "ru": "Регулярные сессии, лист ожидания для новых клиентов и депозит, который бережёт ваше время.", "cz": "Pravidelná sezení, čekací listina pro nové klienty a záloha, která chrání váš čas."},
+  'landing.industries.therapy_example': {"en": "Session · Thu 18:00 · Mgr. Dvořáková", "ru": "Сессия · Чт 18:00 · Дворжакова", "cz": "Sezení · Čt 18:00 · Mgr. Dvořáková"},
+  'landing.industries.tattoo_title': {"en": "Tattoo & piercing studios", "ru": "Тату и пирсинг-студии", "cz": "Tetovací a piercing studia"},
+  'landing.industries.tattoo_desc': {"en": "Deposits up front, long sessions in the calendar, a consent form and gift vouchers.", "ru": "Предоплата заранее, длинные сеансы в календаре, анкета-согласие и подарочные сертификаты.", "cz": "Záloha předem, dlouhá sezení v kalendáři, souhlas v dotazníku a dárkové poukazy."},
+  'landing.industries.tattoo_example': {"en": "Tattoo session · Sat 11:00 · Kuba", "ru": "Тату-сеанс · Сб 11:00 · Куба", "cz": "Tetování · So 11:00 · Kuba"},
+  'landing.industries.vet_title': {"en": "Vets & pet grooming", "ru": "Ветеринары и груминг", "cz": "Veterináři a psí salony"},
+  'landing.industries.vet_desc': {"en": "Owners book for their pets, get reminders and see the visit history in their account.", "ru": "Владельцы записывают питомцев, получают напоминания и видят историю визитов в кабинете.", "cz": "Majitelé objednávají své mazlíčky, dostávají připomínky a historii návštěv vidí ve svém účtu."},
+  'landing.industries.vet_example': {"en": "Dog grooming · Mon 10:00 · Lucie", "ru": "Груминг · Пн 10:00 · Люция", "cz": "Stříhání psa · Po 10:00 · Lucie"},
+  'landing.industries.trainer_title': {"en": "Personal trainers", "ru": "Персональные тренеры", "cz": "Osobní trenéři"},
+  'landing.industries.trainer_desc': {"en": "One-on-one sessions, loyalty points for regulars and a booking link right on Instagram.", "ru": "Индивидуальные тренировки, бонусы для постоянных клиентов и ссылка на запись прямо в Instagram.", "cz": "Individuální tréninky, věrnostní body pro stálé klienty a rezervační odkaz přímo na Instagramu."},
+  'landing.industries.trainer_example': {"en": "Personal training · Mon 7:00 · Martin", "ru": "Тренировка · Пн 7:00 · Мартин", "cz": "Osobní trénink · Po 7:00 · Martin"},
+  'landing.industries.tutor_title': {"en": "Tutors & driving schools", "ru": "Репетиторы и автошколы", "cz": "Lektoři a autoškoly"},
+  'landing.industries.tutor_desc': {"en": "Lessons with each instructor, regular slots and payments tracked in one place.", "ru": "Занятия у каждого инструктора, постоянные слоты и оплаты в одном месте.", "cz": "Lekce u každého lektora, pravidelné termíny a platby na jednom místě."},
+  'landing.industries.tutor_example': {"en": "Driving lesson · Wed 15:00 · Jana", "ru": "Урок вождения · Ср 15:00 · Яна", "cz": "Jízda autoškoly · St 15:00 · Jana"},
+  'landing.industries.photo_title': {"en": "Photo studios", "ru": "Фотостудии", "cz": "Fotoateliéry"},
+  'landing.industries.photo_desc': {"en": "Shoots on a schedule, a deposit when booking and vouchers as gifts.", "ru": "Съёмки по расписанию, предоплата при записи и сертификаты в подарок.", "cz": "Focení na termín, záloha při rezervaci a poukazy jako dárek."},
+  'landing.industries.photo_example': {"en": "Family shoot · Sun 10:00 · Ondřej", "ru": "Семейная съёмка · Вс 10:00 · Ондржей", "cz": "Rodinné focení · Ne 10:00 · Ondřej"},
+  'landing.industries.repair_title': {"en": "Repair shops", "ru": "Мастерские и ремонт", "cz": "Opravny a servisy techniky"},
+  'landing.industries.repair_desc': {"en": "Customers book a drop-off time, technicians see their queue and spare parts stay on record.", "ru": "Клиенты записываются на сдачу техники, мастера видят очередь, запчасти учтены.", "cz": "Zákazníci si rezervují čas předání, technici vidí svou frontu a náhradní díly jsou v evidenci."},
+  'landing.industries.repair_example': {"en": "Phone screen repair · Thu 12:00 · Radek", "ru": "Замена экрана · Чт 12:00 · Радек", "cz": "Výměna displeje · Čt 12:00 · Radek"},
+  'landing.industries.advisor_title': {"en": "Advisors & offices", "ru": "Консультанты и офисы", "cz": "Poradci a kanceláře"},
+  'landing.industries.advisor_desc': {"en": "Accountants, lawyers or real estate agents: consultations on a schedule, reminders and a client history.", "ru": "Бухгалтеры, юристы или риелторы: консультации по расписанию, напоминания и история клиента.", "cz": "Účetní, advokáti nebo makléři: konzultace na čas, připomínky a historie klienta."},
+  'landing.industries.advisor_example': {"en": "Tax consultation · Fri 9:00 · Ing. Svoboda", "ru": "Налоговая консультация · Пт 9:00 · Свобода", "cz": "Daňová konzultace · Pá 9:00 · Ing. Svoboda"},
   'landing.pricing.perk1': {"en":"No card needed for the trial","ru":"Без карты на пробный период","cz":"Bez karty na zkušební období"},
   'landing.pricing.perk2': {"en":"CRM and AI are separate — pay only for what you use","ru":"CRM и ИИ отдельно — платите только за нужное","cz":"CRM a AI zvlášť — plaťte jen za to, co využijete"},
   'landing.pricing.perk3': {"en":"Monthly plans in CZK","ru":"Помесячные тарифы в CZK","cz":"Měsíční tarify v CZK"},
-  'landing.cta.title': {"en":"Give your salon the workspace it deserves.","ru":"Дайте салону рабочее пространство, которого он заслуживает.","cz":"Dopřejte salonu pracovní prostor, jaký si zaslouží."},
+  'landing.cta.title': {"en":"Give your business the workspace it deserves.","ru":"Дайте своему бизнесу рабочее пространство, которого он заслуживает.","cz":"Dopřejte svému podnikání pracovní prostor, jaký si zaslouží."},
   'landing.cta.start': {"en":"Create a workspace","ru":"Создать пространство","cz":"Vytvořit prostor"},
   'landing.cta.open': {"en":"Go to your workspace","ru":"Перейти в рабочее пространство","cz":"Přejít do pracovního prostoru"},
-  'landing.footer.tagline': {"en":"CRM and AI assistant for beauty businesses.","ru":"CRM и AI-ассистент для бьюти-бизнеса.","cz":"CRM a AI asistentka pro beauty podnikání."},
+  'landing.footer.tagline': {"en":"CRM and AI assistant for every business that runs on appointments.","ru":"CRM и AI-ассистент для любого бизнеса по записи.","cz":"CRM a AI asistentka pro každé podnikání na objednávku."},
   'landing.footer.product': {"en":"Product","ru":"Продукт","cz":"Produkt"},
   'landing.footer.account': {"en":"Account","ru":"Аккаунт","cz":"Účet"},
   'landing.footer.legal': {"en":"Legal","ru":"Документы","cz":"Právní informace"},

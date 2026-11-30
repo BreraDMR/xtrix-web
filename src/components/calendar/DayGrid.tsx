@@ -1,4 +1,4 @@
-import { useMemo, type DragEvent } from 'react'
+import { useEffect, useMemo, useState, type DragEvent } from 'react'
 import { format, parseISO } from 'date-fns'
 import { cs, enUS, ru } from 'date-fns/locale'
 import { useTranslation } from '../../hooks/useTranslation'
@@ -10,6 +10,7 @@ import { zonedDayKey } from '../../utils/dates'
 import { dayTimeline, timelineIso, timelineLabel } from './timeline'
 import type { DayOverlay, MinuteInterval } from './schedule'
 import type { CalendarEvent } from './chain'
+import { VISIT_STATUS_MARK } from '../../utils/statusPill'
 
 export type { CalendarVisit } from './chain'
 
@@ -67,8 +68,12 @@ function rangeForDay(visit: CalendarEvent, dayKey: string, timeZone: string) {
   }
 }
 
-// overlapping events get side-by-side lanes inside a connected cluster
-function layoutDay(visits: CalendarEvent[], dayKey: string, timeZone: string): DayEvent[] {
+const MIN_CARD_HEIGHT = 30
+
+// overlapping events get side-by-side lanes inside a connected cluster. A card never gets
+// shorter than MIN_CARD_HEIGHT, so lanes are packed by how tall the card is drawn, not by
+// the visit itself - otherwise two 15-minute visits in a row land on top of each other.
+function layoutDay(visits: CalendarEvent[], dayKey: string, timeZone: string, minMinutes = 0): DayEvent[] {
   const ranges: Omit<DayEvent, 'lane' | 'lanes'>[] = []
   for (const visit of visits) {
     const range = rangeForDay(visit, dayKey, timeZone)
@@ -91,16 +96,17 @@ function layoutDay(visits: CalendarEvent[], dayKey: string, timeZone: string): D
   }
 
   for (const range of ranges) {
+    const drawnEnd = Math.max(range.endMin, range.startMin + minMinutes)
     if (cluster.length > 0 && range.startMin >= clusterEnd) flush()
     let lane = laneEnds.findIndex((end) => end <= range.startMin)
     if (lane === -1) {
       lane = laneEnds.length
-      laneEnds.push(range.endMin)
+      laneEnds.push(drawnEnd)
     } else {
-      laneEnds[lane] = range.endMin
+      laneEnds[lane] = drawnEnd
     }
     cluster.push({ ...range, lane, lanes: 1 })
-    clusterEnd = Math.max(clusterEnd, range.endMin)
+    clusterEnd = Math.max(clusterEnd, drawnEnd)
   }
   if (cluster.length > 0) flush()
   return laidOut
@@ -115,6 +121,17 @@ const STATUS_CLASS: Record<string, string> = {
 }
 
 const statusClass = (status?: string | null): string => STATUS_CLASS[status ?? ''] ?? STATUS_CLASS.planned
+
+
+// ticks once a minute, enough for the "now" line
+function useNow(): number {
+  const [now, setNow] = useState(() => Date.now())
+  useEffect(() => {
+    const timer = window.setInterval(() => setNow(Date.now()), 60_000)
+    return () => window.clearInterval(timer)
+  }, [])
+  return now
+}
 
 const overlayStyle = (interval: MinuteInterval, hourHeight: number) => ({
   top: (interval.start / 60) * hourHeight,
@@ -167,7 +184,14 @@ export default function DayGrid({
   const timeline = dayTimeline(dayKey, zone)
   const dateLocale = locale === 'ru' ? ru : locale === 'cz' ? cs : enUS
   const title = format(parseISO(dayKey), locale === 'cz' ? 'EEEE d. MMMM' : 'EEEE, d MMMM', { locale: dateLocale })
-  const events = useMemo(() => layoutDay(visits, dayKey, zone), [visits, dayKey, zone])
+  const now = useNow()
+  const nowTop = now >= timeline.start && now < timeline.end
+    ? ((now - timeline.start) / 3_600_000) * hourHeight
+    : null
+  const events = useMemo(
+    () => layoutDay(visits, dayKey, zone, (MIN_CARD_HEIGHT / hourHeight) * 60),
+    [visits, dayKey, zone, hourHeight],
+  )
 
   const previewStyle = preview && preview.dayKey === dayKey
     ? {
@@ -283,6 +307,17 @@ export default function DayGrid({
           </div>
         )}
 
+        {nowTop !== null && (
+          <div
+            data-now-line
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 z-[15] border-t-2 border-[var(--workspace-accent)]"
+            style={{ top: nowTop }}
+          >
+            <span className="absolute -left-1 -top-[5px] h-2 w-2 rounded-full bg-[var(--workspace-accent)]" />
+          </div>
+        )}
+
         {previewStyle && preview && (
           <div
             aria-hidden="true"
@@ -328,7 +363,7 @@ export default function DayGrid({
                 statusLabel,
               ].filter(Boolean).join(', ')
               const top = (event.startMin / 60) * hourHeight
-              const height = Math.max(((event.endMin - event.startMin) / 60) * hourHeight, 30)
+              const height = Math.max(((event.endMin - event.startMin) / 60) * hourHeight, MIN_CARD_HEIGHT)
               const width = 100 / event.lanes
               const style = {
                 top,
@@ -347,6 +382,9 @@ export default function DayGrid({
                   <span
                     className={`block truncate text-[11px] font-semibold leading-tight ${segment?.isChain ? 'pr-6' : ''}`}
                   >
+                    <span data-status-mark aria-hidden="true" className="mr-1">
+                      {VISIT_STATUS_MARK[visit.status ?? ''] ?? VISIT_STATUS_MARK.planned}
+                    </span>
                     {name}
                   </span>
                   <span className="block truncate text-[10px] leading-tight opacity-80">{detail}</span>
@@ -358,6 +396,7 @@ export default function DayGrid({
                   <div
                     key={segment?.key ?? visit.id}
                     data-visit-id={visit.id}
+                    data-status={visit.status ?? 'planned'}
                     draggable={Boolean(onDropVisit)}
                     onDragStart={handleDragStart(visit, event.startMin, event.endMin)}
                     className={blockClass}
@@ -374,6 +413,7 @@ export default function DayGrid({
                   key={segment?.key ?? visit.id}
                   type="button"
                   data-visit-id={visit.id}
+                  data-status={visit.status ?? 'planned'}
                   draggable={Boolean(onDropVisit)}
                   onDragStart={handleDragStart(visit, event.startMin, event.endMin)}
                   onClick={() => onSelectVisit(visit)}

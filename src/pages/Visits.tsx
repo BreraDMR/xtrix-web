@@ -12,7 +12,8 @@ import Select from '../ui/Select'
 import Button from '../ui/Button'
 import Card from '../ui/Card'
 import SidePanel from '../ui/SidePanel'
-import { LuPencil, LuPlus } from 'react-icons/lu'
+import StatusBadge from '../ui/StatusBadge'
+import { LuPencil } from 'react-icons/lu'
 import { useWorkspaceAccessContext } from '../hooks/useWorkspaceAccess'
 import LoadingSpinner from '../components/LoadingSpinner'
 import TableSortHeader from '../components/TableSortHeader'
@@ -29,7 +30,7 @@ import { today } from '../utils/dates'
 import { allPages } from '../api/allPages'
 import { useAuthStore } from '../store/authStore'
 import { useMediaQuery } from '../hooks/useMediaQuery'
-import { visitStatusClass } from '../utils/statusPill'
+import { visitStatusTone, visitStatusMark } from '../utils/statusPill'
 
 type Visit = VisitOut
 
@@ -122,7 +123,10 @@ export default function Visits() {
     setShowForm(true)
   }
 
-  const statusClass = visitStatusClass
+  const statusMark = (status: string | null | undefined) => {
+    const mark = visitStatusMark(status)
+    return mark ? <span aria-hidden="true">{mark}</span> : null
+  }
   const hasFilters = Boolean(searchQuery || statusFilter || dateFrom || dateTo)
   // on a phone service and status fold into the client and date cells, so nothing scrolls sideways
   const phone = useMediaQuery('(max-width: 639px)')
@@ -150,12 +154,6 @@ export default function Visits() {
               reportTypes={[t('export.visitsReport')]}
               dataType={hasFilters ? 'filtered' : 'all'}
             />
-          )}
-          {canEdit && (
-            <Button onClick={() => { setEditingId(undefined); setShowForm(true) }}>
-              <LuPlus aria-hidden="true" />
-              {t('visits.newVisit')}
-            </Button>
           )}
         </div>
       </div>
@@ -233,7 +231,7 @@ export default function Visits() {
                       <span>{format(new Date(visit.date_start), 'PP', { locale: dateLocale })}</span>
                       <span className="text-xs tabular-nums text-[var(--workspace-muted)]">{format(new Date(visit.date_start), 'p', { locale: dateLocale })}</span>
                     </time>
-                    {phone && <span className={`mt-1.5 inline-flex rounded-full px-2.5 py-0.5 text-[11px] ${statusClass(visit.status)}`}>{getStatusTranslation(visit.status)}</span>}
+                    {phone && <StatusBadge tone={visitStatusTone(visit.status)} className="mt-1.5 gap-1 text-[11px]">{statusMark(visit.status)}{getStatusTranslation(visit.status)}</StatusBadge>}
                   </td>
                   <td role="cell" className={`break-words ${phone ? 'px-3' : 'px-4'} py-3 align-top font-medium [overflow-wrap:anywhere]`}>
                     {visit.client_name || '-'}
@@ -242,7 +240,7 @@ export default function Visits() {
                   {!phone && <td role="cell" className="break-words px-4 py-3 align-top text-[var(--workspace-muted)] [overflow-wrap:anywhere]">{visit.service_name || '-'}</td>}
                   {!phone && (
                     <td role="cell" className="px-4 py-3 align-top">
-                      <span className={`inline-flex rounded-full px-3 py-0.5 text-[11px] ${statusClass(visit.status)}`}>{getStatusTranslation(visit.status)}</span>
+                      <StatusBadge tone={visitStatusTone(visit.status)} className="gap-1 text-[11px]">{statusMark(visit.status)}{getStatusTranslation(visit.status)}</StatusBadge>
                     </td>
                   )}
                   <td role="cell" className={`${phone ? 'whitespace-nowrap px-2' : 'break-words px-4 [overflow-wrap:anywhere]'} py-3 align-top tabular-nums`}>
@@ -267,7 +265,7 @@ export default function Visits() {
       </Card>
 
       {canEdit && showForm && (
-        <SidePanel fallbackFocusId="visit-directory-search" title={editingId === undefined ? t('visits.newVisit') : t('visits.editVisit')} onClose={closeForm}>
+        <SidePanel fallbackFocusId="visit-directory-search" title={t('visits.editVisit')} onClose={closeForm}>
           <VisitForm key={editingId ?? 'new'} visitId={editingId} onSuccess={handleSuccess} onCancel={closeForm} />
         </SidePanel>
       )}

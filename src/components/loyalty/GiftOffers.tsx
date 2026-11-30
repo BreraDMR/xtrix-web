@@ -20,6 +20,8 @@ import { formatCurrency, type Currency } from '../../utils/currency'
 import { showDay } from '../../utils/dates'
 import LoadingSpinner from '../LoadingSpinner'
 import QueryError from '../QueryError'
+import Button from '../../ui/Button'
+import StatusBadge from '../../ui/StatusBadge'
 
 type OfferKind = 'money' | 'package'
 
@@ -96,18 +98,13 @@ const LEDGER_KEYS: Record<string, TranslationKey> = {
   expired: 'gift.ledger.expired',
 }
 
-function StatusChip({ status }: { status: string }) {
+function CertificateStatus({ status }: { status: string }) {
   const { t } = useTranslation()
-  const tone =
-    status === 'active'
-      ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300'
-      : status === 'exhausted'
-        ? 'bg-blue-50 text-blue-700 dark:bg-blue-950 dark:text-blue-300'
-        : 'bg-gray-100 text-gray-700 dark:bg-gray-700 dark:text-gray-300'
+  const tone = status === 'active' ? 'success' : status === 'exhausted' ? 'accent' : 'neutral'
   return (
-    <span className={`inline-flex rounded-full px-2.5 py-1 text-xs font-medium ${tone}`}>
+    <StatusBadge tone={tone} className="py-1">
       {t(STATUS_KEYS[status] ?? 'gift.status.active')}
-    </span>
+    </StatusBadge>
   )
 }
 
@@ -127,7 +124,7 @@ function Modal({
         role="dialog"
         aria-modal="true"
         aria-labelledby="gift-modal-title"
-        className="w-full max-w-2xl rounded-lg bg-white p-6 shadow-xl dark:bg-gray-800"
+        className="ui-card w-full max-w-2xl rounded-lg p-6 shadow-xl"
       >
         <div className="mb-4 flex items-start justify-between gap-4">
           <h2 id="gift-modal-title" className="text-xl font-bold text-gray-900 dark:text-gray-100">
@@ -405,19 +402,18 @@ export default function GiftOffers({ canReverse = false }: { canReverse?: boolea
 
   return (
     <div className="space-y-6">
-      <section className="rounded-lg bg-white p-6 shadow-md dark:bg-gray-800">
+      <section className="ui-card rounded-lg p-6">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
             <h2 className="text-xl font-bold text-gray-900 dark:text-gray-100">{t('gift.offersTitle')}</h2>
             <p className="mt-1 text-sm text-gray-600 dark:text-gray-400">{t('gift.offersSubtitle')}</p>
           </div>
-          <button
+          <Button
             type="button"
             onClick={openCreate}
-            className="rounded-md bg-primary-600 px-4 py-2 text-sm font-medium text-white hover:bg-primary-700"
           >
             {t('gift.addOffer')}
-          </button>
+          </Button>
         </div>
 
         <div className="mt-4 rounded-lg border border-gray-200 p-4 dark:border-gray-700">
@@ -430,7 +426,7 @@ export default function GiftOffers({ canReverse = false }: { canReverse?: boolea
                   href={shopUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="break-all text-sm text-primary-600 underline dark:text-primary-400"
+                  className="break-all text-sm text-[var(--workspace-accent)] underline"
                 >
                   {shopUrl}
                 </a>
@@ -473,15 +469,9 @@ export default function GiftOffers({ canReverse = false }: { canReverse?: boolea
                         {offer.kind === 'money' ? t('gift.kindMoney') : t('gift.kindPackage')}
                       </p>
                     </div>
-                    <span
-                      className={`rounded-full px-2.5 py-1 text-xs font-medium ${
-                        offer.is_active
-                          ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300'
-                          : 'bg-gray-100 text-gray-600 dark:bg-gray-700 dark:text-gray-300'
-                      }`}
-                    >
+                    <StatusBadge tone={offer.is_active ? 'success' : 'neutral'} className="py-1">
                       {offer.is_active ? t('gift.active') : t('gift.inactive')}
-                    </span>
+                    </StatusBadge>
                   </div>
                   {offer.description && (
                     <p className="mt-2 text-sm text-gray-600 dark:text-gray-400">{offer.description}</p>
@@ -526,7 +516,7 @@ export default function GiftOffers({ canReverse = false }: { canReverse?: boolea
         </div>
       </section>
 
-      <section className="rounded-lg bg-white p-6 shadow-md dark:bg-gray-800">
+      <section className="ui-card rounded-lg p-6">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
             <h2 className="text-xl font-bold text-gray-900 dark:text-gray-100">{t('gift.certificatesTitle')}</h2>
@@ -599,7 +589,7 @@ export default function GiftOffers({ canReverse = false }: { canReverse?: boolea
                     <td className="px-4 py-3 text-sm">{certificate.recipient_name}</td>
                     <td className="px-4 py-3 text-sm">{showDay(certificate.expires_at)}</td>
                     <td className="px-4 py-3 text-sm">
-                      <StatusChip status={certificate.status} />
+                      <CertificateStatus status={certificate.status} />
                     </td>
                     <td className="px-4 py-3 text-right text-sm">
                       <button
@@ -773,13 +763,12 @@ export default function GiftOffers({ canReverse = false }: { canReverse?: boolea
               >
                 {t('gift.close')}
               </button>
-              <button
+              <Button
                 type="submit"
                 disabled={saveOffer.isPending || servicesQuery.isLoading || servicesQuery.isError}
-                className="rounded-md bg-primary-600 px-4 py-2 text-sm font-medium text-white hover:bg-primary-700 disabled:opacity-60"
               >
                 {t('gift.save')}
-              </button>
+              </Button>
             </div>
           </form>
         </Modal>

@@ -1,5 +1,5 @@
 import { useTranslation } from '../hooks/useTranslation'
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useId } from 'react'
 import api from '../api/client'
 import FormError from './FormError'
 import { validateEmail, validatePhone } from '../utils/validation'
@@ -10,8 +10,12 @@ import type { BusinessType, BusinessUpdate } from '../api/types'
 import { withoutBlanks } from '../utils/payload'
 import { ASSISTANT_GENDERS, DEFAULT_ASSISTANT_GENDER, DEFAULT_ASSISTANT_NAMES, assistantNameProblem, type AssistantGender } from '../i18n/assistant'
 import type { TranslationKey } from '../i18n/translations'
+import Button from '../ui/Button'
 
 // same order as the API enum
+const TIMEZONES = ['UTC', ...((Intl as typeof Intl & { supportedValuesOf?: (key: string) => string[] })
+  .supportedValuesOf?.('timeZone') ?? ['Europe/Prague', 'Europe/London', 'America/New_York'])]
+
 const BUSINESS_TYPES: BusinessType[] = ['salon', 'clinic', 'medical', 'dental', 'hospital', 'individual']
 
 interface BusinessFormProps {
@@ -28,12 +32,13 @@ interface BusinessData {
   email?: string
   description?: string
   currency?: string
+  timezone: string
   // the API takes these on update only
   assistant_name: string
   assistant_gender: AssistantGender
 }
 
-const BUSINESS_FIELDS = ['name', 'business_type', 'address', 'phone', 'email', 'description', 'currency', 'assistant_name', 'assistant_gender']
+const BUSINESS_FIELDS = ['name', 'business_type', 'address', 'phone', 'email', 'description', 'currency', 'timezone', 'assistant_name', 'assistant_gender']
 
 const NAME_PROBLEM: Record<'tooLong' | 'invalid', TranslationKey> = {
   tooLong: 'business.assistantNameTooLong',
@@ -43,6 +48,7 @@ const NAME_PROBLEM: Record<'tooLong' | 'invalid', TranslationKey> = {
 export default function BusinessForm({ businessId, onSuccess, onCancel }: BusinessFormProps) {
   const { t, locale } = useTranslation()
   const labels = useLabels()
+  const timezoneId = useId()
   const [loading, setLoading] = useState(false)
   const [formError, setFormError] = useState('')
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({})
@@ -50,6 +56,7 @@ export default function BusinessForm({ businessId, onSuccess, onCancel }: Busine
     name: '',
     business_type: 'salon',
     currency: 'EUR',
+    timezone: Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC',
     assistant_name: '',
     assistant_gender: DEFAULT_ASSISTANT_GENDER,
   })
@@ -73,6 +80,7 @@ export default function BusinessForm({ businessId, onSuccess, onCancel }: Busine
         email: data.email || '',
         description: data.description || '',
         currency: data.currency || 'EUR',
+        timezone: data.timezone || 'UTC',
         assistant_name: data.assistant_name || '',
         assistant_gender: ASSISTANT_GENDERS.includes(data.assistant_gender) ? data.assistant_gender : DEFAULT_ASSISTANT_GENDER,
       })
@@ -225,6 +233,17 @@ export default function BusinessForm({ businessId, onSuccess, onCancel }: Busine
         {fieldErrors.currency && <FormError message={fieldErrors.currency} />}
       </div>
 
+      <div>
+        <label htmlFor={timezoneId} className="block text-sm font-medium mb-1">{t('schedule.rules.timezone')}</label>
+        <select id={timezoneId} required value={formData.timezone}
+          aria-invalid={fieldErrors.timezone ? true : undefined}
+          onChange={event => setFormData({ ...formData, timezone: event.target.value })}
+          className="w-full px-3 py-2 border rounded-md">
+          {[...new Set([formData.timezone, ...TIMEZONES])].sort().map(zone => <option key={zone} value={zone}>{zone}</option>)}
+        </select>
+        {fieldErrors.timezone && <FormError message={fieldErrors.timezone} />}
+      </div>
+
       {businessId && (
         <fieldset className="space-y-4 pt-4 border-t border-gray-200 dark:border-gray-700">
           <legend className="text-base font-semibold">{t('business.assistant')}</legend>
@@ -279,10 +298,9 @@ export default function BusinessForm({ businessId, onSuccess, onCancel }: Busine
         >
           {t('common.cancel')}
         </button>
-        <button
+        <Button
           type="submit"
           disabled={loading}
-          className="px-6 py-2.5 bg-primary-600 text-white rounded-lg hover:bg-primary-700 disabled:opacity-50 disabled:cursor-not-allowed font-medium shadow-md hover:shadow-lg transition-all flex items-center gap-2"
         >
           {loading ? (
             <>
@@ -292,7 +310,7 @@ export default function BusinessForm({ businessId, onSuccess, onCancel }: Busine
           ) : (
             businessId ? t('business.update') : t('business.create')
           )}
-        </button>
+        </Button>
       </div>
     </form>
   )

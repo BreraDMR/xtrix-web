@@ -1,3 +1,5 @@
+import { isEmailValid } from './email'
+
 export interface ValidationError {
   field: string
   message: string
@@ -7,8 +9,7 @@ export type Validator = (value: unknown) => string | null
 
 export function validateEmail(email: string): string | null {
   if (!email) return null
-  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
-  if (!emailRegex.test(email)) {
+  if (!isEmailValid(email)) {
     return 'Invalid email format'
   }
   return null

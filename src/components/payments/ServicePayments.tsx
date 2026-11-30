@@ -9,6 +9,8 @@ import { useTranslation } from '../../hooks/useTranslation'
 import type { TranslationKey } from '../../i18n/translations'
 import type { ServicePaymentOut } from '../../api/types'
 import { formatCurrency, type Currency } from '../../utils/currency'
+import Button from '../../ui/Button'
+import StatusBadge from '../../ui/StatusBadge'
 
 const STATUSES = [
   'pending',
@@ -41,17 +43,15 @@ function newRefundKey(): string {
   return `rf-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 12)}`
 }
 
-function StatusChip({ status }: { status: string }) {
+function PaymentStatus({ status }: { status: string }) {
   const { t } = useTranslation()
   const tone = status === 'paid' || status === 'partially_refunded' || status === 'refunded'
-    ? 'bg-[var(--tint-green)] text-[var(--tint-green-ink)]'
-    : status === 'pending' || status === 'reconcile'
-      ? 'bg-[var(--tint-amber)] text-[var(--tint-amber-ink)]'
-      : 'bg-[var(--workspace-fill)] text-[var(--workspace-muted)]'
+    ? 'success'
+    : status === 'pending' || status === 'reconcile' ? 'warning' : 'neutral'
   return (
-    <span className={`inline-flex rounded-full px-2.5 py-1 text-xs font-medium ${tone}`}>
+    <StatusBadge tone={tone} className="py-1">
       {t(STATUS_KEYS[status] ?? 'payment.status.pending')}
-    </span>
+    </StatusBadge>
   )
 }
 
@@ -180,7 +180,7 @@ export default function ServicePayments() {
                     {payment.service_name} · {formatMoment(payment.visit_start)}
                   </p>
                 </div>
-                <StatusChip status={payment.status} />
+                <PaymentStatus status={payment.status} />
               </div>
 
               <dl className="mt-3 grid grid-cols-2 gap-x-4 gap-y-1 text-sm sm:grid-cols-4">
@@ -237,7 +237,7 @@ export default function ServicePayments() {
 
       {refundTarget && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4">
-          <div role="dialog" aria-modal="true" aria-labelledby="refund-title" className="w-full max-w-md rounded-xl bg-white p-6 shadow-xl dark:bg-gray-800">
+          <div role="dialog" aria-modal="true" aria-labelledby="refund-title" className="ui-card w-full max-w-md rounded-xl p-6 shadow-xl">
             <h3 id="refund-title" className="text-lg font-semibold">{t('finance.servicePayments.refundTitle')}</h3>
             <p className="mt-1 text-sm text-[var(--workspace-muted)]">
               {refundTarget.client_name} · {money(refundTarget.refundable_amount, refundTarget)}
@@ -291,14 +291,13 @@ export default function ServicePayments() {
               >
                 {t('finance.servicePayments.cancel')}
               </button>
-              <button
+              <Button
                 type="button"
                 onClick={() => refund.mutate(refundTarget)}
                 disabled={refund.isPending}
-                className="rounded-md bg-primary-600 px-4 py-2 text-sm font-medium text-white hover:bg-primary-700 disabled:opacity-60"
               >
                 {refund.isPending ? t('finance.servicePayments.submitting') : t('finance.servicePayments.submit')}
-              </button>
+              </Button>
             </div>
           </div>
         </div>
