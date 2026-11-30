@@ -29,7 +29,7 @@ export default function PublicShell({ title, width = '3xl', actions, children }:
 }) {
   const { t } = useTranslation()
   const max = WIDTHS[width]
-  return <div className="crm-workspace min-h-screen bg-[var(--workspace-bg)] text-[var(--workspace-ink)]">
+  return <div className="crm-workspace public-page min-h-screen bg-[var(--workspace-bg)] text-[var(--workspace-ink)]">
     <header className="sticky top-0 z-20 border-b border-[var(--workspace-hairline)] bg-[color-mix(in_srgb,var(--workspace-bg)_80%,transparent)] backdrop-blur-xl">
       <div className={`mx-auto flex ${max} items-center justify-between gap-3 px-4 py-3 sm:px-6`}>
         <PublicBrand title={title} />
