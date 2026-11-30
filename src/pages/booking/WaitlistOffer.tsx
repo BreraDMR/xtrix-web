@@ -179,7 +179,7 @@ function WaitlistOfferSession({ token }: { token: string | null }) {
   return (
     <PublicFrame>
       <section className="ui-card p-6 sm:p-8">
-        <h1 className="text-2xl font-bold">{offer.business_name}</h1>
+        <h1 className="text-[28px] font-semibold leading-tight tracking-[-.03em]">{offer.business_name}</h1>
         <p className="mt-1 text-sm text-[var(--workspace-muted)]">{t('waitlistOffer.subtitle')}</p>
 
         <dl className="mt-5 divide-y divide-[var(--workspace-line)] text-sm">
@@ -209,7 +209,7 @@ function WaitlistOfferSession({ token }: { token: string | null }) {
         </dl>
 
         {isPending && (
-          <p className="mt-4 rounded-lg bg-[var(--tint-amber)] p-3 text-sm text-[var(--tint-amber-ink)]">
+          <p className="mt-4 rounded-2xl bg-[var(--tint-amber)] p-3 text-sm text-[var(--tint-amber-ink)]">
             {t('waitlistOffer.notReserved')}
           </p>
         )}
@@ -221,7 +221,7 @@ function WaitlistOfferSession({ token }: { token: string | null }) {
         )}
 
         {actionError != null && (
-          <p role="alert" className="mt-4 rounded-lg border border-[color-mix(in_srgb,var(--tint-red-ink)_25%,transparent)] bg-[var(--tint-red)] p-3 text-sm text-[var(--tint-red-ink)]">
+          <p role="alert" className="mt-4 rounded-2xl border border-transparent bg-[var(--tint-red)] p-3 text-sm text-[var(--tint-red-ink)]">
             {apiErrorMessage(actionError, t('waitlistOffer.actionError'))}
           </p>
         )}
@@ -229,8 +229,8 @@ function WaitlistOfferSession({ token }: { token: string | null }) {
         {accepted ? (
           <div className={`mt-5 rounded-xl border p-4 ${
             accepted.payment
-              ? 'border-[color-mix(in_srgb,var(--tint-amber-ink)_25%,transparent)] bg-[var(--tint-amber)]'
-              : 'border-[color-mix(in_srgb,var(--tint-green-ink)_25%,transparent)] bg-[var(--tint-green)]'
+              ? 'border-transparent bg-[var(--tint-amber)]'
+              : 'border-transparent bg-[var(--tint-green)]'
           }`}>
             <h2 className={`text-lg font-semibold ${
               accepted.payment
@@ -263,7 +263,7 @@ function WaitlistOfferSession({ token }: { token: string | null }) {
             {accepted.manage_token && (
               <a
                 href={`/manage#token=${encodeURIComponent(accepted.manage_token)}`}
-                className="mt-3 inline-block ui-button ui-button-primary"
+                className="mt-3 ui-button ui-button-primary"
               >
                 {t('booking.manageLink')}
               </a>
@@ -280,7 +280,7 @@ function WaitlistOfferSession({ token }: { token: string | null }) {
               type="button"
               disabled={accept.isPending || decline.isPending}
               onClick={() => accept.mutate()}
-              className="ui-button ui-button-primary disabled:opacity-50"
+              className="ui-button ui-button-primary"
             >
               {accept.isPending ? t('waitlistOffer.accepting') : t('waitlistOffer.accept')}
             </button>
@@ -288,7 +288,7 @@ function WaitlistOfferSession({ token }: { token: string | null }) {
               type="button"
               disabled={accept.isPending || decline.isPending}
               onClick={() => decline.mutate()}
-              className="ui-button ui-button-secondary disabled:opacity-50"
+              className="ui-button ui-button-secondary"
             >
               {decline.isPending ? t('waitlistOffer.declining') : t('waitlistOffer.decline')}
             </button>

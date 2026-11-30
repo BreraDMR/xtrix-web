@@ -205,6 +205,7 @@ export type TranslationKey =
   | 'validation.code.weak_password'
   | 'validation.code.invalid_phone'
   | 'validation.code.invalid_email'
+  | 'validation.code.reserved_email_domain'
   | 'validation.code.invalid_birth_date'
   | 'validation.code.invalid_currency'
   | 'validation.code.invalid_timezone'
@@ -1554,6 +1555,51 @@ export type TranslationKey =
   | 'landing.audience.owner_title'
   | 'landing.audience.owner_desc'
   | 'landing.audience.kinds'
+  | 'landing.nav.industries'
+  | 'landing.industries.eyebrow'
+  | 'landing.industries.title'
+  | 'landing.industries.subtitle'
+  | 'landing.industries.more_title'
+  | 'landing.industries.more'
+  | 'landing.industries.note'
+  | 'landing.industries.missing'
+  | 'landing.industries.pricing_link'
+  | 'landing.industries.beauty_title'
+  | 'landing.industries.beauty_desc'
+  | 'landing.industries.beauty_example'
+  | 'landing.industries.clinic_title'
+  | 'landing.industries.clinic_desc'
+  | 'landing.industries.clinic_example'
+  | 'landing.industries.auto_title'
+  | 'landing.industries.auto_desc'
+  | 'landing.industries.auto_example'
+  | 'landing.industries.physio_title'
+  | 'landing.industries.physio_desc'
+  | 'landing.industries.physio_example'
+  | 'landing.industries.therapy_title'
+  | 'landing.industries.therapy_desc'
+  | 'landing.industries.therapy_example'
+  | 'landing.industries.tattoo_title'
+  | 'landing.industries.tattoo_desc'
+  | 'landing.industries.tattoo_example'
+  | 'landing.industries.vet_title'
+  | 'landing.industries.vet_desc'
+  | 'landing.industries.vet_example'
+  | 'landing.industries.trainer_title'
+  | 'landing.industries.trainer_desc'
+  | 'landing.industries.trainer_example'
+  | 'landing.industries.tutor_title'
+  | 'landing.industries.tutor_desc'
+  | 'landing.industries.tutor_example'
+  | 'landing.industries.photo_title'
+  | 'landing.industries.photo_desc'
+  | 'landing.industries.photo_example'
+  | 'landing.industries.repair_title'
+  | 'landing.industries.repair_desc'
+  | 'landing.industries.repair_example'
+  | 'landing.industries.advisor_title'
+  | 'landing.industries.advisor_desc'
+  | 'landing.industries.advisor_example'
   | 'landing.pricing.perk1'
   | 'landing.pricing.perk2'
   | 'landing.pricing.perk3'
@@ -2599,6 +2645,7 @@ const translations: Record<TranslationKey, Record<'en' | 'ru' | 'cz', string>> =
   "validation.code.weak_password": {"en": "Password is too weak: use 8+ characters with upper and lower case letters, a digit and a symbol", "ru": "Слабый пароль: нужно от 8 символов, заглавные и строчные буквы, цифра и спецсимвол", "cz": "Slabé heslo: alespoň 8 znaků, velká i malá písmena, číslice a speciální znak"},
   "validation.code.invalid_phone": {"en": "Invalid phone number, use the international format like +420123456789", "ru": "Неверный номер телефона, используйте международный формат, например +420123456789", "cz": "Neplatné telefonní číslo, použijte mezinárodní formát, např. +420123456789"},
   "validation.code.invalid_email": {"en": "Invalid email address", "ru": "Неверный адрес email", "cz": "Neplatná e-mailová adresa"},
+  "validation.code.reserved_email_domain": {"en": "This email domain is reserved and cannot receive mail. Use a real address.", "ru": "Этот почтовый домен зарезервирован и не принимает письма. Укажите настоящий адрес.", "cz": "Tato e-mailová doména je vyhrazená a nepřijímá poštu. Zadejte skutečnou adresu."},
   "validation.code.invalid_birth_date": {"en": "Invalid date of birth", "ru": "Неверная дата рождения", "cz": "Neplatné datum narození"},
   "validation.code.invalid_currency": {"en": "Unknown currency, use an ISO code like EUR or CZK", "ru": "Неизвестная валюта, используйте ISO-код, например EUR или CZK", "cz": "Neznámá měna, použijte kód ISO, např. EUR nebo CZK"},
   "validation.code.invalid_timezone": {"en": "Unknown time zone", "ru": "Неизвестный часовой пояс", "cz": "Neznámé časové pásmo"},
@@ -3942,9 +3989,9 @@ const translations: Record<TranslationKey, Record<'en' | 'ru' | 'cz', string>> =
   'landing.nav.toggleMenu': { en: 'Navigation menu', ru: 'Меню навигации', cz: 'Navigační nabídka' },
 
   'landing.hero.title': {
-    en: 'Smart CRM & AI Assistant for Salons and Masters',
-    ru: 'Умная CRM и AI-ассистент для салонов и мастеров',
-    cz: 'Chytré CRM a AI asistent pro salony a specialisty',
+    en: 'Smart CRM & AI Assistant for Salons, Clinics and Car Services',
+    ru: 'Умная CRM и AI-ассистент для салонов, клиник и автосервисов',
+    cz: 'Chytré CRM a AI asistent pro salony, kliniky i autoservisy',
   },
   'landing.hero.subtitle': {
     en: 'Streamline client booking, schedules, analytics, and assistant tasks in one clean workspace.',
@@ -3952,9 +3999,9 @@ const translations: Record<TranslationKey, Record<'en' | 'ru' | 'cz', string>> =
     cz: 'Online rezervace, rozvrh specialistů, klientská databáze a asistentka v jednom pracovním prostoru.',
   },
   'landing.hero.badge': {
-    en: 'All-in-one workspace for beauty businesses',
-    ru: 'Единая платформа для бьюти-бизнеса',
-    cz: 'Jednotná platforma pro beauty podnikání',
+    en: 'One platform for every business that runs on appointments',
+    ru: 'Единая платформа для любого бизнеса по записи',
+    cz: 'Jedna platforma pro každé podnikání na objednávku',
   },
   'landing.hero.cta_start': {
     en: 'Try for free',
@@ -3988,14 +4035,14 @@ const translations: Record<TranslationKey, Record<'en' | 'ru' | 'cz', string>> =
   },
 
   'landing.features.title': {
-    en: 'Everything your salon needs to operate smoothly',
-    ru: 'Всё необходимое для чёткой работы салона',
-    cz: 'Vše potřebné pro hladký provoz salonu',
+    en: 'Everything your business needs to run smoothly',
+    ru: 'Всё необходимое для чёткой работы бизнеса',
+    cz: 'Vše potřebné pro hladký provoz vašeho podniku',
   },
   'landing.features.subtitle': {
-    en: 'Key tools designed specifically for beauty specialists and salon managers.',
-    ru: 'Ключевые инструменты, созданные специально для мастеров красоты и руководителей.',
-    cz: 'Klíčové nástroje navržené přímo pro specialisty krásy a vedoucí salonů.',
+    en: 'Key tools for specialists, teams and owners — from salons to clinics and workshops.',
+    ru: 'Ключевые инструменты для мастеров, команд и владельцев — от салонов до клиник и сервисов.',
+    cz: 'Klíčové nástroje pro specialisty, týmy i majitele — od salonů po kliniky a servisy.',
   },
   'landing.features.booking_title': {
     en: 'Direct Online Booking',
@@ -4181,9 +4228,9 @@ const translations: Record<TranslationKey, Record<'en' | 'ru' | 'cz', string>> =
     cz: 'Jednoduchý a přehledný ceník',
   },
   'landing.pricing.subtitle': {
-    en: 'Independent products for CRM and AI assistant. Pay only for what your salon needs.',
+    en: 'Independent products for CRM and AI assistant. Pay only for what your business needs.',
     ru: 'Независимые продукты для CRM и ИИ ассистента. Выбирайте только то, что нужно вашему бизнесу.',
-    cz: 'Nezávislé produkty pro CRM a AI asistentku. Plaťte jen za to, co váš salon potřebuje.',
+    cz: 'Nezávislé produkty pro CRM a AI asistentku. Plaťte jen za to, co vaše podnikání potřebuje.',
   },
   'landing.pricing.crm_tab': {
     en: 'CRM Platform',
@@ -5914,26 +5961,71 @@ const translations: Record<TranslationKey, Record<'en' | 'ru' | 'cz', string>> =
   'landing.steps.eyebrow': {"en":"How it works","ru":"Как это работает","cz":"Jak to funguje"},
   'landing.steps.title': {"en":"Up and running in one evening.","ru":"Запуск за один вечер.","cz":"Spuštění za jeden večer."},
   'landing.steps.s1_title': {"en":"Create a workspace","ru":"Создайте пространство","cz":"Vytvořte pracovní prostor"},
-  'landing.steps.s1_desc': {"en":"Register as a salon or a solo specialist — the trial starts right away.","ru":"Зарегистрируйтесь как салон или частный мастер — пробный период начнётся сразу.","cz":"Zaregistrujte se jako salon nebo samostatný specialista — zkušební období začne hned."},
+  'landing.steps.s1_desc': {"en":"Register as a business or a solo specialist — the trial starts right away.","ru":"Зарегистрируйтесь как компания или частный специалист — пробный период начнётся сразу.","cz":"Zaregistrujte se jako firma nebo samostatný specialista — zkušební období začne hned."},
   'landing.steps.s2_title': {"en":"Add services and your team","ru":"Добавьте услуги и команду","cz":"Přidejte služby a tým"},
   'landing.steps.s2_desc': {"en":"Set prices, durations and working hours, invite specialists — or import clients from a spreadsheet.","ru":"Задайте цены, длительность и рабочие часы, пригласите мастеров — или импортируйте клиентов из таблицы.","cz":"Nastavte ceny, délku a pracovní dobu, pozvěte specialisty — nebo importujte klienty z tabulky."},
   'landing.steps.s3_title': {"en":"Share your booking link","ru":"Поделитесь ссылкой на запись","cz":"Sdílejte rezervační odkaz"},
   'landing.steps.s3_desc': {"en":"Put it on Instagram or your website — new bookings land straight in the calendar.","ru":"Разместите её в Instagram или на сайте — новые записи сразу попадают в календарь.","cz":"Vložte ho na Instagram nebo web — nové rezervace se hned objeví v kalendáři."},
   'landing.audience.title': {"en":"Made for the way you work.","ru":"Под ваш формат работы.","cz":"Pro váš způsob práce."},
-  'landing.audience.salon_title': {"en":"Salons & studios","ru":"Салоны и студии","cz":"Salony a studia"},
+  'landing.audience.salon_title': {"en":"Salons, clinics & workshops","ru":"Салоны, клиники и сервисы","cz":"Salony, kliniky a servisy"},
   'landing.audience.salon_desc': {"en":"Several specialists, a shared calendar, roles and payroll.","ru":"Несколько мастеров, общий календарь, роли и расчёт зарплат.","cz":"Více specialistů, sdílený kalendář, role a mzdy."},
   'landing.audience.solo_title': {"en":"Solo specialists","ru":"Частные мастера","cz":"Samostatní specialisté"},
   'landing.audience.solo_desc': {"en":"Your own clients, services and booking page — nothing extra.","ru":"Свои клиенты, услуги и страница записи — ничего лишнего.","cz":"Vlastní klienti, služby a rezervační stránka — nic navíc."},
   'landing.audience.owner_title': {"en":"Owners & managers","ru":"Владельцы и управляющие","cz":"Majitelé a manažeři"},
   'landing.audience.owner_desc': {"en":"Revenue, occupancy and team results at a glance.","ru":"Выручка, загрузка и результаты команды — с одного взгляда.","cz":"Tržby, vytížení a výsledky týmu na první pohled."},
-  'landing.audience.kinds': {"en":"Hair · Nails · Lashes & brows · Barbers · Massage · Cosmetology","ru":"Волосы · Ногти · Ресницы и брови · Барберы · Массаж · Косметология","cz":"Vlasy · Nehty · Řasy a obočí · Barbeři · Masáže · Kosmetika"},
+  'landing.audience.kinds': {"en":"Salons · Clinics · Car services · Physiotherapy · Psychologists · Tattoo studios · Vets · Personal trainers · Tutors · Photo studios · Repair shops · Advisors","ru":"Салоны · Клиники · Автосервисы · Физиотерапия · Психологи · Тату-студии · Ветеринары · Тренеры · Репетиторы · Фотостудии · Мастерские · Консультанты","cz":"Salony · Kliniky · Autoservisy · Fyzioterapie · Psychologové · Tetovací studia · Veterináři · Osobní trenéři · Lektoři · Fotoateliéry · Opravny · Poradci"},
+  'landing.nav.industries': {"en": "Industries", "ru": "Отрасли", "cz": "Obory"},
+  'landing.industries.eyebrow': {"en": "Who it's for", "ru": "Для кого", "cz": "Pro koho"},
+  'landing.industries.title': {"en": "One system for every business that runs on appointments", "ru": "Одна система для любого бизнеса по записи", "cz": "Jeden systém pro každé podnikání na objednávku"},
+  'landing.industries.subtitle': {"en": "A salon, a car service, a clinic or a tutor — it always comes down to the same thing: the right person at the right time and a happy client. Xtrix keeps track of it.", "ru": "Салон, автосервис, клиника или репетитор — везде одно и то же: нужный специалист в нужное время и довольный клиент. Xtrix за этим следит.", "cz": "Salon, autoservis, klinika nebo lektor — všude jde o totéž: správný člověk ve správný čas a spokojený klient. Xtrix to pohlídá."},
+  'landing.industries.more_title': {"en": "And many more", "ru": "И многое другое", "cz": "A mnoho dalších"},
+  'landing.industries.more': {"en": "Car washes & detailing · Speech therapists · Nutritionists · Opticians · Stylists · Tailors · Music lessons · Language schools · Real estate viewings · Accountants · Job interviews", "ru": "Автомойки и детейлинг · Логопеды · Диетологи · Оптики · Стилисты · Ателье · Уроки музыки · Языковые школы · Показы недвижимости · Бухгалтеры · Собеседования", "cz": "Myčky a detailing · Logopedi · Výživoví poradci · Optiky · Stylisté · Švadleny · Hudební lekce · Jazykové školy · Prohlídky nemovitostí · Účetní · Pohovory"},
+  'landing.industries.note': {"en": "Xtrix handles appointments, clients and payments. It is not a medical records system — keep health records in your clinical software.", "ru": "Xtrix ведёт записи, клиентов и оплаты. Это не медицинская информационная система — медицинскую документацию храните в своей системе.", "cz": "Xtrix řeší objednávky, klienty a platby. Není to zdravotnický informační systém — zdravotní dokumentaci veďte ve svém systému."},
+  'landing.industries.missing': {"en": "Don't see your field? If you work by appointment, Xtrix will fit.", "ru": "Не нашли свою сферу? Если вы работаете по записи, Xtrix подойдёт.", "cz": "Nenašli jste svůj obor? Pokud pracujete na objednávku, Xtrix se vám hodí."},
+  'landing.industries.pricing_link': {"en": "See pricing", "ru": "Посмотреть цены", "cz": "Podívat se na ceník"},
+  'landing.industries.beauty_title': {"en": "Beauty & hair salons", "ru": "Салоны красоты и парикмахерские", "cz": "Kosmetika a kadeřnictví"},
+  'landing.industries.beauty_desc': {"en": "Several specialists in one calendar, deposits against no-shows and gift vouchers.", "ru": "Несколько мастеров в одном календаре, депозиты от неявок и подарочные сертификаты.", "cz": "Více specialistů v jednom kalendáři, zálohy proti nedorazivším a dárkové poukazy."},
+  'landing.industries.beauty_example': {"en": "Colouring · Fri 14:00 · Anna", "ru": "Окрашивание · Пт 14:00 · Анна", "cz": "Barvení · Pá 14:00 · Anna"},
+  'landing.industries.clinic_title': {"en": "Private clinics & practices", "ru": "Частные клиники и кабинеты", "cz": "Soukromé kliniky a ordinace"},
+  'landing.industries.clinic_desc': {"en": "Patients book online, fill in a form before the visit and get a reminder. A waitlist fills freed-up slots.", "ru": "Пациенты записываются онлайн, заполняют анкету перед визитом и получают напоминание. Освободившиеся окна заполняет лист ожидания.", "cz": "Pacienti se objednají online, předem vyplní dotazník a dostanou připomínku. Uvolněné termíny zaplní čekací listina."},
+  'landing.industries.clinic_example': {"en": "Dermatology check-up · Tue 9:30 · Dr. Novák", "ru": "Приём дерматолога · Вт 9:30 · д-р Новак", "cz": "Dermatologická kontrola · Út 9:30 · MUDr. Novák"},
+  'landing.industries.auto_title': {"en": "Car & tyre services", "ru": "Автосервисы и шиномонтаж", "cz": "Autoservisy a pneuservisy"},
+  'landing.industries.auto_desc': {"en": "Customers book a tyre change or a service online, each mechanic has a schedule and parts stay in stock records.", "ru": "Клиенты записываются на замену шин или ТО онлайн, у каждого механика своё расписание, запчасти учтены на складе.", "cz": "Zákazníci si online zarezervují přezutí nebo servis, každý mechanik má svůj rozvrh a díly hlídá sklad."},
+  'landing.industries.auto_example': {"en": "Tyre change · Tue 8:00 · Tomáš", "ru": "Замена шин · Вт 8:00 · Томаш", "cz": "Přezutí pneu · Út 8:00 · Tomáš"},
+  'landing.industries.physio_title': {"en": "Physiotherapy & massage", "ru": "Физиотерапия и массаж", "cz": "Fyzioterapie a masáže"},
+  'landing.industries.physio_desc': {"en": "Series of sessions, an intake form before the first visit and loyalty for regulars.", "ru": "Курсы процедур, анкета перед первым визитом и бонусы для постоянных клиентов.", "cz": "Série terapií, vstupní dotazník před první návštěvou a věrnostní program pro stálé klienty."},
+  'landing.industries.physio_example': {"en": "Sports massage · Wed 17:00 · Petr", "ru": "Спортивный массаж · Ср 17:00 · Петр", "cz": "Sportovní masáž · St 17:00 · Petr"},
+  'landing.industries.therapy_title': {"en": "Psychologists & coaches", "ru": "Психологи и коучи", "cz": "Psychologové a kouči"},
+  'landing.industries.therapy_desc': {"en": "Regular sessions, a waitlist for new clients and a deposit that protects your time.", "ru": "Регулярные сессии, лист ожидания для новых клиентов и депозит, который бережёт ваше время.", "cz": "Pravidelná sezení, čekací listina pro nové klienty a záloha, která chrání váš čas."},
+  'landing.industries.therapy_example': {"en": "Session · Thu 18:00 · Mgr. Dvořáková", "ru": "Сессия · Чт 18:00 · Дворжакова", "cz": "Sezení · Čt 18:00 · Mgr. Dvořáková"},
+  'landing.industries.tattoo_title': {"en": "Tattoo & piercing studios", "ru": "Тату и пирсинг-студии", "cz": "Tetovací a piercing studia"},
+  'landing.industries.tattoo_desc': {"en": "Deposits up front, long sessions in the calendar, a consent form and gift vouchers.", "ru": "Предоплата заранее, длинные сеансы в календаре, анкета-согласие и подарочные сертификаты.", "cz": "Záloha předem, dlouhá sezení v kalendáři, souhlas v dotazníku a dárkové poukazy."},
+  'landing.industries.tattoo_example': {"en": "Tattoo session · Sat 11:00 · Kuba", "ru": "Тату-сеанс · Сб 11:00 · Куба", "cz": "Tetování · So 11:00 · Kuba"},
+  'landing.industries.vet_title': {"en": "Vets & pet grooming", "ru": "Ветеринары и груминг", "cz": "Veterináři a psí salony"},
+  'landing.industries.vet_desc': {"en": "Owners book for their pets, get reminders and see the visit history in their account.", "ru": "Владельцы записывают питомцев, получают напоминания и видят историю визитов в кабинете.", "cz": "Majitelé objednávají své mazlíčky, dostávají připomínky a historii návštěv vidí ve svém účtu."},
+  'landing.industries.vet_example': {"en": "Dog grooming · Mon 10:00 · Lucie", "ru": "Груминг · Пн 10:00 · Люция", "cz": "Stříhání psa · Po 10:00 · Lucie"},
+  'landing.industries.trainer_title': {"en": "Personal trainers", "ru": "Персональные тренеры", "cz": "Osobní trenéři"},
+  'landing.industries.trainer_desc': {"en": "One-on-one sessions, loyalty points for regulars and a booking link right on Instagram.", "ru": "Индивидуальные тренировки, бонусы для постоянных клиентов и ссылка на запись прямо в Instagram.", "cz": "Individuální tréninky, věrnostní body pro stálé klienty a rezervační odkaz přímo na Instagramu."},
+  'landing.industries.trainer_example': {"en": "Personal training · Mon 7:00 · Martin", "ru": "Тренировка · Пн 7:00 · Мартин", "cz": "Osobní trénink · Po 7:00 · Martin"},
+  'landing.industries.tutor_title': {"en": "Tutors & driving schools", "ru": "Репетиторы и автошколы", "cz": "Lektoři a autoškoly"},
+  'landing.industries.tutor_desc': {"en": "Lessons with each instructor, regular slots and payments tracked in one place.", "ru": "Занятия у каждого инструктора, постоянные слоты и оплаты в одном месте.", "cz": "Lekce u každého lektora, pravidelné termíny a platby na jednom místě."},
+  'landing.industries.tutor_example': {"en": "Driving lesson · Wed 15:00 · Jana", "ru": "Урок вождения · Ср 15:00 · Яна", "cz": "Jízda autoškoly · St 15:00 · Jana"},
+  'landing.industries.photo_title': {"en": "Photo studios", "ru": "Фотостудии", "cz": "Fotoateliéry"},
+  'landing.industries.photo_desc': {"en": "Shoots on a schedule, a deposit when booking and vouchers as gifts.", "ru": "Съёмки по расписанию, предоплата при записи и сертификаты в подарок.", "cz": "Focení na termín, záloha při rezervaci a poukazy jako dárek."},
+  'landing.industries.photo_example': {"en": "Family shoot · Sun 10:00 · Ondřej", "ru": "Семейная съёмка · Вс 10:00 · Ондржей", "cz": "Rodinné focení · Ne 10:00 · Ondřej"},
+  'landing.industries.repair_title': {"en": "Repair shops", "ru": "Мастерские и ремонт", "cz": "Opravny a servisy techniky"},
+  'landing.industries.repair_desc': {"en": "Customers book a drop-off time, technicians see their queue and spare parts stay on record.", "ru": "Клиенты записываются на сдачу техники, мастера видят очередь, запчасти учтены.", "cz": "Zákazníci si rezervují čas předání, technici vidí svou frontu a náhradní díly jsou v evidenci."},
+  'landing.industries.repair_example': {"en": "Phone screen repair · Thu 12:00 · Radek", "ru": "Замена экрана · Чт 12:00 · Радек", "cz": "Výměna displeje · Čt 12:00 · Radek"},
+  'landing.industries.advisor_title': {"en": "Advisors & offices", "ru": "Консультанты и офисы", "cz": "Poradci a kanceláře"},
+  'landing.industries.advisor_desc': {"en": "Accountants, lawyers or real estate agents: consultations on a schedule, reminders and a client history.", "ru": "Бухгалтеры, юристы или риелторы: консультации по расписанию, напоминания и история клиента.", "cz": "Účetní, advokáti nebo makléři: konzultace na čas, připomínky a historie klienta."},
+  'landing.industries.advisor_example': {"en": "Tax consultation · Fri 9:00 · Ing. Svoboda", "ru": "Налоговая консультация · Пт 9:00 · Свобода", "cz": "Daňová konzultace · Pá 9:00 · Ing. Svoboda"},
   'landing.pricing.perk1': {"en":"No card needed for the trial","ru":"Без карты на пробный период","cz":"Bez karty na zkušební období"},
   'landing.pricing.perk2': {"en":"CRM and AI are separate — pay only for what you use","ru":"CRM и ИИ отдельно — платите только за нужное","cz":"CRM a AI zvlášť — plaťte jen za to, co využijete"},
   'landing.pricing.perk3': {"en":"Monthly plans in CZK","ru":"Помесячные тарифы в CZK","cz":"Měsíční tarify v CZK"},
-  'landing.cta.title': {"en":"Give your salon the workspace it deserves.","ru":"Дайте салону рабочее пространство, которого он заслуживает.","cz":"Dopřejte salonu pracovní prostor, jaký si zaslouží."},
+  'landing.cta.title': {"en":"Give your business the workspace it deserves.","ru":"Дайте своему бизнесу рабочее пространство, которого он заслуживает.","cz":"Dopřejte svému podnikání pracovní prostor, jaký si zaslouží."},
   'landing.cta.start': {"en":"Create a workspace","ru":"Создать пространство","cz":"Vytvořit prostor"},
   'landing.cta.open': {"en":"Go to your workspace","ru":"Перейти в рабочее пространство","cz":"Přejít do pracovního prostoru"},
-  'landing.footer.tagline': {"en":"CRM and AI assistant for beauty businesses.","ru":"CRM и AI-ассистент для бьюти-бизнеса.","cz":"CRM a AI asistentka pro beauty podnikání."},
+  'landing.footer.tagline': {"en":"CRM and AI assistant for every business that runs on appointments.","ru":"CRM и AI-ассистент для любого бизнеса по записи.","cz":"CRM a AI asistentka pro každé podnikání na objednávku."},
   'landing.footer.product': {"en":"Product","ru":"Продукт","cz":"Produkt"},
   'landing.footer.account': {"en":"Account","ru":"Аккаунт","cz":"Účet"},
   'landing.footer.legal': {"en":"Legal","ru":"Документы","cz":"Právní informace"},

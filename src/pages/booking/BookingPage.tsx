@@ -81,12 +81,12 @@ function LoadError({ retry }: { retry: () => unknown }) {
   const { t } = useTranslation()
   return (
     <PublicFrame>
-      <section role="alert" className="rounded-2xl border border-[color-mix(in_srgb,var(--tint-red-ink)_25%,transparent)] bg-[var(--tint-red)] p-6 text-[var(--tint-red-ink)]">
+      <section role="alert" className="rounded-2xl border border-transparent bg-[var(--tint-red)] p-6 text-[var(--tint-red-ink)]">
         <p>{t('common.loadError')}</p>
         <button
           type="button"
           onClick={() => void retry()}
-          className="mt-3 rounded-md border border-[color-mix(in_srgb,var(--tint-red-ink)_25%,transparent)] px-4 py-2 text-sm font-medium hover:bg-[color-mix(in_srgb,var(--tint-red-ink)_12%,var(--tint-red))]"
+          className="mt-3 ui-button ui-button-danger"
         >
           {t('common.retry')}
         </button>
@@ -440,7 +440,7 @@ export default function BookingPage() {
       <section className="ui-card p-6 sm:p-8">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
-            <h1 className="text-2xl font-bold">{business.name}</h1>
+            <h1 className="text-[28px] font-semibold leading-tight tracking-[-.03em]">{business.name}</h1>
             {business.business_type && (
               <p className="mt-1 text-sm text-[var(--workspace-muted)]">{labels.businessType(business.business_type)}</p>
             )}
@@ -495,7 +495,7 @@ export default function BookingPage() {
       ) : (
         <section className="mt-6 ui-card p-6 sm:p-8">
           {selectedServices.length > 0 && step !== 'service' && (
-            <div className="mb-5 flex flex-wrap items-center justify-between gap-2 rounded-lg bg-[var(--workspace-fill)] px-4 py-3 text-sm">
+            <div className="mb-5 flex flex-wrap items-center justify-between gap-2 rounded-2xl bg-[var(--workspace-fill)] px-4 py-3 text-sm">
               <span className="font-medium">{selectedServices.map((service) => service.name).join(' + ')}</span>
               <span className="text-[var(--workspace-muted)]">
                 {selectedTotalMinutes} {t('services.min')} ·{' '}
@@ -512,12 +512,12 @@ export default function BookingPage() {
                 <LoadingSpinner />
               </div>
             ) : servicesQuery.isError ? (
-              <div role="alert" className="rounded-lg border border-[color-mix(in_srgb,var(--tint-red-ink)_25%,transparent)] bg-[var(--tint-red)] p-4 text-sm text-[var(--tint-red-ink)]">
+              <div role="alert" className="rounded-2xl border border-transparent bg-[var(--tint-red)] p-4 text-sm text-[var(--tint-red-ink)]">
                 <p>{t('common.loadError')}</p>
                 <button
                   type="button"
                   onClick={() => void servicesQuery.refetch()}
-                  className="mt-2 rounded-md border border-[color-mix(in_srgb,var(--tint-red-ink)_25%,transparent)] px-3 py-1.5 font-medium hover:bg-[color-mix(in_srgb,var(--tint-red-ink)_12%,var(--tint-red))]"
+                  className="mt-2 ui-button ui-button-danger"
                 >
                   {t('common.retry')}
                 </button>

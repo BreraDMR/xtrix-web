@@ -84,7 +84,7 @@ function SignedOut() {
         </p>
         <Link
           to="/client/portal"
-          className="mt-5 inline-block ui-button ui-button-primary"
+          className="mt-5 ui-button ui-button-primary"
         >
           {t('portal.goToLogin')}
         </Link>
@@ -114,7 +114,7 @@ function VisitCard({
   const canBookAgain = bookingEnabled && Boolean(bookingSlug) && visit.service_id !== null
 
   return (
-    <article className="ui-card p-4">
+    <article className="rounded-xl border border-[var(--workspace-line)] bg-[var(--workspace-panel)] p-4">
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div>
           <h3 className="font-semibold">{visit.service_name || t('portal.visitNumber') + ` #${visit.id}`}</h3>
@@ -315,10 +315,10 @@ export default function Portal() {
     >
       <section className="ui-card p-6">
         <p className="text-xs font-medium uppercase tracking-wide text-[var(--workspace-subtle)]">{t('portal.signedInAs')}</p>
-        <h1 className="mt-1 text-2xl font-bold">{session.client_name}</h1>
+        <h1 className="mt-1 text-[28px] font-semibold leading-tight tracking-[-.03em]">{session.client_name}</h1>
         <p className="mt-1 text-sm text-[var(--workspace-muted)]">{session.business_name}</p>
         {visits && !visits.booking_enabled && (
-          <p className="mt-3 rounded-lg bg-[var(--tint-amber)] p-3 text-sm text-[var(--tint-amber-ink)]">
+          <p className="mt-3 rounded-2xl bg-[var(--tint-amber)] p-3 text-sm text-[var(--tint-amber-ink)]">
             {t('portal.bookingDisabled')}
           </p>
         )}
@@ -327,7 +327,7 @@ export default function Portal() {
       {manageError && (
         <div
           role="alert"
-          className="mt-4 rounded-xl border border-[color-mix(in_srgb,var(--tint-red-ink)_25%,transparent)] bg-[var(--tint-red)] px-4 py-3 text-sm text-[var(--tint-red-ink)]"
+          className="mt-4 rounded-xl border border-transparent bg-[var(--tint-red)] px-4 py-3 text-sm text-[var(--tint-red-ink)]"
         >
           {manageError}
         </div>
@@ -339,7 +339,7 @@ export default function Portal() {
           <h2 className="text-lg font-semibold">{t('portal.upcoming')}</h2>
           <div className="mt-3 space-y-3">
             {visits.upcoming.length === 0 ? (
-              <p className="rounded-xl bg-[var(--workspace-panel)] p-4 text-sm text-[var(--workspace-muted)] shadow-sm">
+              <p className="rounded-xl bg-[var(--workspace-panel)] p-4 text-sm text-[var(--workspace-muted)]">
                 {t('portal.noUpcoming')}
               </p>
             ) : (
@@ -353,7 +353,7 @@ export default function Portal() {
           <h2 className="text-lg font-semibold">{t('portal.past')}</h2>
           <div className="mt-3 space-y-3">
             {visits.past.length === 0 ? (
-              <p className="rounded-xl bg-[var(--workspace-panel)] p-4 text-sm text-[var(--workspace-muted)] shadow-sm">
+              <p className="rounded-xl bg-[var(--workspace-panel)] p-4 text-sm text-[var(--workspace-muted)]">
                 {t('portal.noPast')}
               </p>
             ) : (
@@ -408,7 +408,7 @@ export default function Portal() {
                 {forms.items.map((form: ClientPortalQuestionnaireOut) => (
                   <details
                     key={form.id}
-                    className="rounded-lg border border-[var(--workspace-line)] p-3"
+                    className="rounded-2xl border border-[var(--workspace-line)] p-3"
                   >
                     <summary className="cursor-pointer text-sm font-medium">
                       {form.name}

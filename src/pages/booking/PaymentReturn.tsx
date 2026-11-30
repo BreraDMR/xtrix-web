@@ -161,7 +161,7 @@ export default function PaymentReturn() {
     if (status === 404) return <InvalidLink />
     return (
       <PublicFrame title={t('payment.returnTitle')}>
-        <section role="alert" className="rounded-2xl border border-[color-mix(in_srgb,var(--tint-red-ink)_25%,transparent)] bg-[var(--tint-red)] p-6 text-[var(--tint-red-ink)]">
+        <section role="alert" className="rounded-2xl border border-transparent bg-[var(--tint-red)] p-6 text-[var(--tint-red-ink)]">
           <p>{apiErrorMessage(paymentQuery.error, t('payment.loadError'))}</p>
           <button
             type="button"
@@ -169,7 +169,7 @@ export default function PaymentReturn() {
               attempts.current = 0
               void paymentQuery.refetch()
             }}
-            className="mt-3 rounded-md border border-[color-mix(in_srgb,var(--tint-red-ink)_25%,transparent)] px-4 py-2 text-sm font-medium hover:bg-[color-mix(in_srgb,var(--tint-red-ink)_12%,var(--tint-red))]"
+            className="mt-3 ui-button ui-button-danger"
           >
             {t('payment.checkAgain')}
           </button>
@@ -215,7 +215,7 @@ export default function PaymentReturn() {
     <PublicFrame title={t('payment.returnTitle')}>
       <section className="ui-card p-6 sm:p-8">
         <div className="flex flex-wrap items-start justify-between gap-3">
-          <h1 className="text-2xl font-bold">{title}</h1>
+          <h1 className="text-[28px] font-semibold leading-tight tracking-[-.03em]">{title}</h1>
           <PaymentStatus status={payment.status} />
         </div>
         <p className="mt-2 text-sm text-[var(--workspace-muted)]" role="status">{text}</p>
@@ -224,7 +224,7 @@ export default function PaymentReturn() {
 
         {pending && (
           <>
-            <p className="mt-4 rounded-lg bg-[var(--tint-amber)] p-3 text-sm text-[var(--tint-amber-ink)]">
+            <p className="mt-4 rounded-2xl bg-[var(--tint-amber)] p-3 text-sm text-[var(--tint-amber-ink)]">
               {t('payment.waitingHint')}
             </p>
             <button
@@ -234,7 +234,7 @@ export default function PaymentReturn() {
                 attempts.current = 0
                 void paymentQuery.refetch()
               }}
-              className="mt-4 ui-button ui-button-primary disabled:opacity-60"
+              className="mt-4 ui-button ui-button-primary"
             >
               {t('payment.checkAgain')}
             </button>
@@ -294,7 +294,7 @@ export function SandboxCheckout() {
     if (status === 404) return <InvalidLink />
     return (
       <PublicFrame title={t('payment.sandboxTitle')}>
-        <section role="alert" className="rounded-2xl border border-[color-mix(in_srgb,var(--tint-red-ink)_25%,transparent)] bg-[var(--tint-red)] p-6 text-[var(--tint-red-ink)]">
+        <section role="alert" className="rounded-2xl border border-transparent bg-[var(--tint-red)] p-6 text-[var(--tint-red-ink)]">
           <p>{apiErrorMessage(paymentQuery.error, t('payment.loadError'))}</p>
         </section>
       </PublicFrame>
@@ -309,7 +309,7 @@ export function SandboxCheckout() {
     <PublicFrame title={t('payment.sandboxTitle')}>
       <section className="ui-card p-6 sm:p-8">
         <div className="flex flex-wrap items-start justify-between gap-3">
-          <h1 className="text-2xl font-bold">{t('payment.sandboxTitle')}</h1>
+          <h1 className="text-[28px] font-semibold leading-tight tracking-[-.03em]">{t('payment.sandboxTitle')}</h1>
           <StatusBadge tone="info" className="px-3 py-1">
             {t('payment.sandboxBadge')}
           </StatusBadge>
@@ -322,11 +322,11 @@ export function SandboxCheckout() {
         </div>
 
         {settled ? (
-          <div className="mt-5 rounded-lg bg-[var(--workspace-fill)] p-4 text-sm">
+          <div className="mt-5 rounded-2xl bg-[var(--workspace-fill)] p-4 text-sm">
             <p>{t('payment.alreadySettled')}</p>
             <a
               href={`/payment/return${returnHash(params)}`}
-              className="mt-3 inline-block ui-button ui-button-primary"
+              className="mt-3 ui-button ui-button-primary"
             >
               {t('payment.checkStatus')}
             </a>
@@ -337,7 +337,7 @@ export function SandboxCheckout() {
               type="button"
               disabled={finish.isPending}
               onClick={() => finish.mutate('paid')}
-              className="ui-button ui-button-primary disabled:opacity-60"
+              className="ui-button ui-button-primary"
             >
               {finish.isPending
                 ? t('payment.sandboxSending')
@@ -347,7 +347,7 @@ export function SandboxCheckout() {
               type="button"
               disabled={finish.isPending}
               onClick={() => finish.mutate('failed')}
-              className="ui-button ui-button-secondary disabled:opacity-60"
+              className="ui-button ui-button-secondary"
             >
               {t('payment.sandboxFail')}
             </button>
@@ -355,7 +355,7 @@ export function SandboxCheckout() {
         )}
 
         {finish.isError && (
-          <p role="alert" className="mt-4 rounded-lg border border-[color-mix(in_srgb,var(--tint-red-ink)_25%,transparent)] bg-[var(--tint-red)] p-3 text-sm text-[var(--tint-red-ink)]">
+          <p role="alert" className="mt-4 rounded-2xl border border-transparent bg-[var(--tint-red)] p-3 text-sm text-[var(--tint-red-ink)]">
             {apiErrorMessage(finish.error, t('payment.loadError'))}
           </p>
         )}

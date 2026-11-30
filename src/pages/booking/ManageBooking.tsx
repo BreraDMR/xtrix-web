@@ -113,13 +113,13 @@ function LoadError({ error, retry }: { error: unknown; retry: () => unknown }) {
     <PublicFrame>
       <section
         role="alert"
-        className="rounded-2xl border border-[color-mix(in_srgb,var(--tint-red-ink)_25%,transparent)] bg-[var(--tint-red)] p-6 text-[var(--tint-red-ink)]"
+        className="rounded-2xl border border-transparent bg-[var(--tint-red)] p-6 text-[var(--tint-red-ink)]"
       >
         <p>{apiErrorMessage(error, t('bookingManage.loadError'))}</p>
         <button
           type="button"
           onClick={() => void retry()}
-          className="mt-3 rounded-md border border-[color-mix(in_srgb,var(--tint-red-ink)_25%,transparent)] px-4 py-2 text-sm font-medium hover:bg-[color-mix(in_srgb,var(--tint-red-ink)_12%,var(--tint-red))]"
+          className="mt-3 ui-button ui-button-danger"
         >
           {t('common.retry')}
         </button>
@@ -325,13 +325,16 @@ function ManageBookingSession({ token }: { token: string | null }) {
     return formatDateTime(date.toISOString(), booking.timezone, locale)
   })()
 
+  const buttonClass =
+    'rounded-md px-4 py-2 text-sm font-medium disabled:cursor-not-allowed disabled:opacity-50'
+
   return (
     <PublicFrame>
       <section className="ui-card p-6 sm:p-8">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
             <p className="text-xs font-medium uppercase tracking-wide text-[var(--workspace-subtle)]">{t('bookingManage.title')}</p>
-            <h1 className="mt-1 text-2xl font-bold">{booking.business_name}</h1>
+            <h1 className="mt-1 text-[28px] font-semibold leading-tight tracking-[-.03em]">{booking.business_name}</h1>
             {booking.business_address && (
               <p className="mt-1 text-sm text-[var(--workspace-muted)]">{booking.business_address}</p>
             )}
@@ -397,7 +400,7 @@ function ManageBookingSession({ token }: { token: string | null }) {
       {notice && (
         <div
           role="status"
-          className="mt-4 rounded-xl border border-[color-mix(in_srgb,var(--tint-green-ink)_25%,transparent)] bg-[var(--tint-green)] px-4 py-3 text-sm text-[var(--tint-green-ink)]"
+          className="mt-4 rounded-xl border border-transparent bg-[var(--tint-green)] px-4 py-3 text-sm text-[var(--tint-green-ink)]"
         >
           {notice}
         </div>
@@ -406,7 +409,7 @@ function ManageBookingSession({ token }: { token: string | null }) {
       {actionError && (
         <div
           role="alert"
-          className="mt-4 rounded-xl border border-[color-mix(in_srgb,var(--tint-red-ink)_25%,transparent)] bg-[var(--tint-red)] px-4 py-3 text-sm text-[var(--tint-red-ink)]"
+          className="mt-4 rounded-xl border border-transparent bg-[var(--tint-red)] px-4 py-3 text-sm text-[var(--tint-red-ink)]"
         >
           {actionError}
         </div>
@@ -433,7 +436,7 @@ function ManageBookingSession({ token }: { token: string | null }) {
                       type="button"
                       disabled={busy !== null}
                       onClick={() => void handleConfirm()}
-                      className="ui-button ui-button-primary"
+                      className={`${buttonClass} bg-[var(--workspace-accent)] text-white hover:bg-[var(--workspace-accent-hover)]`}
                     >
                       {busy === 'confirm' ? t('bookingManage.confirming') : t('bookingManage.confirm')}
                     </button>
@@ -443,7 +446,7 @@ function ManageBookingSession({ token }: { token: string | null }) {
                       type="button"
                       disabled={busy !== null}
                       onClick={openReschedule}
-                      className="ui-button ui-button-secondary"
+                      className={`${buttonClass} border border-[var(--workspace-control)] hover:bg-[var(--workspace-hover)] `}
                     >
                       {t('bookingManage.reschedule')}
                     </button>
@@ -453,7 +456,7 @@ function ManageBookingSession({ token }: { token: string | null }) {
                       type="button"
                       disabled={busy !== null}
                       onClick={openCancel}
-                      className="ui-button ui-button-danger"
+                      className={`${buttonClass} border border-[var(--tint-red-ink)]/30 text-[var(--tint-red-ink)] hover:bg-[var(--tint-red)] `}
                     >
                       {t('bookingManage.cancel')}
                     </button>
@@ -476,7 +479,7 @@ function ManageBookingSession({ token }: { token: string | null }) {
                       setNewStart(event.target.value)
                       setRescheduleError('')
                     }}
-                    className="mt-1 w-full rounded-md border border-[var(--workspace-control)] bg-[var(--workspace-panel)] px-3 py-2 text-sm sm:max-w-xs"
+                    className="mt-1 w-full rounded-xl border border-[var(--workspace-control)] bg-[var(--workspace-panel)] px-3 py-2 text-sm sm:max-w-xs"
                   />
                   <p className="mt-2 text-xs text-[var(--workspace-muted)]">{t('bookingManage.newTimeHint')}</p>
                   {preview && (
@@ -489,7 +492,7 @@ function ManageBookingSession({ token }: { token: string | null }) {
                     <button
                       type="submit"
                       disabled={busy !== null}
-                      className="ui-button ui-button-primary"
+                      className={`${buttonClass} bg-[var(--workspace-accent)] text-white hover:bg-[var(--workspace-accent-hover)]`}
                     >
                       {busy === 'reschedule' ? t('bookingManage.rescheduling') : t('bookingManage.submitReschedule')}
                     </button>
@@ -500,7 +503,7 @@ function ManageBookingSession({ token }: { token: string | null }) {
                         setShowReschedule(false)
                         setRescheduleError('')
                       }}
-                      className="ui-button ui-button-secondary"
+                      className={`${buttonClass} border border-[var(--workspace-control)] hover:bg-[var(--workspace-hover)] `}
                     >
                       {t('booking.back')}
                     </button>
@@ -511,7 +514,7 @@ function ManageBookingSession({ token }: { token: string | null }) {
               {cancelOpen && (
                 <div
                   role="alert"
-                  className="mt-4 rounded-xl border border-[color-mix(in_srgb,var(--tint-red-ink)_25%,transparent)] bg-[var(--tint-red)] p-4 text-[var(--tint-red-ink)]"
+                  className="mt-4 rounded-xl border border-transparent bg-[var(--tint-red)] p-4 text-[var(--tint-red-ink)]"
                 >
                   <p className="text-sm font-medium">{t('bookingManage.cancelQuestion')}</p>
                   <div className="mt-4 flex flex-wrap gap-3">
@@ -519,7 +522,7 @@ function ManageBookingSession({ token }: { token: string | null }) {
                       type="button"
                       disabled={busy !== null}
                       onClick={() => void handleCancel()}
-                      className="ui-button ui-button-danger"
+                      className={`${buttonClass} bg-[var(--tint-red-ink)] text-white hover:brightness-95`}
                     >
                       {busy === 'cancel' ? t('bookingManage.cancelling') : t('bookingManage.cancelConfirm')}
                     </button>
@@ -527,7 +530,7 @@ function ManageBookingSession({ token }: { token: string | null }) {
                       type="button"
                       disabled={busy !== null}
                       onClick={() => setCancelOpen(false)}
-                      className="ui-button ui-button-secondary"
+                      className={`${buttonClass} border border-[var(--workspace-control)] bg-[var(--workspace-panel)] hover:bg-[var(--workspace-hover)] `}
                     >
                       {t('bookingManage.cancelKeep')}
                     </button>

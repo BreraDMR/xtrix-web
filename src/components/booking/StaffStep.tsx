@@ -30,12 +30,12 @@ export default function StaffStep({
           <LoadingSpinner />
         </div>
       ) : isError ? (
-        <div role="alert" className="mt-4 rounded-lg border border-[color-mix(in_srgb,var(--tint-red-ink)_25%,transparent)] bg-[var(--tint-red)] p-4 text-sm text-[var(--tint-red-ink)]">
+        <div role="alert" className="mt-4 rounded-2xl border border-transparent bg-[var(--tint-red)] p-4 text-sm text-[var(--tint-red-ink)]">
           <p>{t('common.loadError')}</p>
           <button
             type="button"
             onClick={() => void onRetry()}
-            className="mt-2 rounded-md border border-[color-mix(in_srgb,var(--tint-red-ink)_25%,transparent)] px-3 py-1.5 font-medium hover:bg-[color-mix(in_srgb,var(--tint-red-ink)_12%,var(--tint-red))]"
+            className="mt-2 ui-button ui-button-danger"
           >
             {t('common.retry')}
           </button>
@@ -47,7 +47,7 @@ export default function StaffStep({
           <button
             type="button"
             onClick={() => onSelect(null)}
-            className="w-full rounded-xl border border-[var(--x-lavender-border)] bg-[var(--workspace-accent-soft)] p-4 text-left font-medium text-[var(--workspace-accent)] transition hover:border-[var(--workspace-focus)]"
+            className="w-full rounded-xl border border-[var(--x-lavender-border)] bg-[var(--workspace-accent-soft)] p-4 text-left font-medium text-[var(--workspace-accent)] transition hover:border-[var(--workspace-accent)]"
           >
             {t('booking.anyMaster')}
           </button>
@@ -56,7 +56,7 @@ export default function StaffStep({
               key={person.id}
               type="button"
               onClick={() => onSelect(person.id)}
-              className="w-full rounded-xl border border-[var(--workspace-line)] p-4 text-left transition hover:border-[var(--workspace-focus)]"
+              className="w-full rounded-xl border border-[var(--workspace-line)] p-4 text-left transition hover:border-[var(--workspace-accent)]"
             >
               <p className="font-medium">{person.full_name}</p>
               {person.position && (

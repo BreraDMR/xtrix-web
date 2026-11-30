@@ -37,7 +37,7 @@ export default function FAQ() {
   return (
     <section id="faq" className="scroll-mt-20 border-t border-[var(--workspace-line)] bg-[var(--workspace-panel)] py-20 sm:py-28">
       <div className="mx-auto grid max-w-7xl gap-10 px-5 sm:px-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.7fr)] lg:gap-16">
-        <div>
+        <div data-reveal>
           <p className="lp-eyebrow lp-gradient-text">{t('landing.nav.faq')}</p>
           <h2 className="lp-section-title mt-3 !text-[clamp(30px,3.6vw,48px)]">
             {t('landing.faq.title')}
@@ -51,7 +51,7 @@ export default function FAQ() {
           {faqs.map((faq, index) => {
             const isOpen = openIndex === index
             return (
-              <div key={faq.q} className={`rounded-3xl px-5 py-5 transition-colors sm:px-7 sm:py-6 ${isOpen ? 'bg-[var(--workspace-bg)]' : 'bg-transparent ring-1 ring-inset ring-[var(--workspace-line)] hover:bg-[var(--workspace-hover)]'}`}>
+              <div key={faq.q} className={`rounded-3xl px-5 py-5 transition-colors duration-300 sm:px-7 sm:py-6 ${isOpen ? 'bg-[var(--workspace-bg)]' : 'bg-transparent ring-1 ring-inset ring-[var(--workspace-line)] hover:bg-[var(--workspace-hover)]'}`}>
                 <button
                   type="button"
                   onClick={() => toggle(index)}
@@ -68,11 +68,14 @@ export default function FAQ() {
                     />
                   </span>
                 </button>
-                {isOpen && (
-                  <div id={`${answerId}-answer-${index}`} role="region" aria-labelledby={`${answerId}-question-${index}`} className="mt-3 max-w-3xl pr-10 text-[15px] leading-relaxed text-[var(--workspace-muted)]">
-                    <p>{faq.a}</p>
+                {/* stays in the page so it can slide open; hidden from assistive tech while closed */}
+                <div className="lp-faq-answer" data-open={isOpen}>
+                  <div id={`${answerId}-answer-${index}`} role={isOpen ? 'region' : undefined} aria-hidden={!isOpen}
+                    aria-labelledby={isOpen ? `${answerId}-question-${index}` : undefined}
+                    className="max-w-3xl pr-10 text-[15px] leading-relaxed text-[var(--workspace-muted)]">
+                    <p className="pt-3">{faq.a}</p>
                   </div>
-                )}
+                </div>
               </div>
             )
           })}

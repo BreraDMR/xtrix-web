@@ -122,7 +122,7 @@ export default function WaitlistForm({ slug, service, staffId, staffName, timezo
         <button
           type="button"
           onClick={onBack}
-          className="mt-4 ui-button ui-button-secondary"
+          className="mt-4 rounded-xl border border-[var(--workspace-control)] px-4 py-2 text-sm font-medium hover:bg-white"
         >
           {t('booking.back')}
         </button>
@@ -132,7 +132,7 @@ export default function WaitlistForm({ slug, service, staffId, staffName, timezo
 
   if (result) {
     return (
-      <section className="mt-4 rounded-xl border border-[color-mix(in_srgb,var(--tint-green-ink)_25%,transparent)] bg-[var(--tint-green)] p-5">
+      <section className="mt-4 rounded-xl border border-transparent bg-[var(--tint-green)] p-5">
         <h2 className="text-lg font-semibold text-[var(--tint-green-ink)]">
           {t('booking.waitlist.joinedTitle')}
         </h2>
@@ -147,7 +147,7 @@ export default function WaitlistForm({ slug, service, staffId, staffName, timezo
               type="button"
               onClick={() => void leave()}
               disabled={isSubmitting}
-              className="rounded-md border border-[color-mix(in_srgb,var(--tint-green-ink)_25%,transparent)] px-4 py-2 text-sm font-medium text-[var(--tint-green-ink)] hover:bg-[color-mix(in_srgb,var(--tint-green-ink)_12%,var(--tint-green))] disabled:opacity-50"
+              className="rounded-xl border border-[var(--tint-green-ink)]/30 px-4 py-2 text-sm font-medium text-[var(--tint-green-ink)] hover:brightness-[.98] disabled:opacity-50"
             >
               {t('booking.waitlist.leave')}
             </button>
@@ -155,7 +155,7 @@ export default function WaitlistForm({ slug, service, staffId, staffName, timezo
           <button
             type="button"
             onClick={onBack}
-            className="ui-button ui-button-secondary"
+            className="rounded-xl border border-[var(--workspace-control)] px-4 py-2 text-sm font-medium hover:bg-white"
           >
             {t('booking.back')}
           </button>
@@ -170,7 +170,7 @@ export default function WaitlistForm({ slug, service, staffId, staffName, timezo
       <p className="mt-2 text-sm text-[var(--workspace-muted)]">{t('booking.waitlist.notBooking')}</p>
       <p className="mt-1 text-sm text-[var(--workspace-muted)]">{t('booking.waitlist.explanation')}</p>
 
-      <dl className="mt-4 grid gap-2 rounded-lg bg-[var(--workspace-fill)] px-4 py-3 text-sm sm:grid-cols-2">
+      <dl className="mt-4 grid gap-2 rounded-2xl bg-[var(--workspace-fill)] px-4 py-3 text-sm sm:grid-cols-2">
         <div>
           <dt className="text-[var(--workspace-muted)]">{t('booking.service')}</dt>
           <dd className="font-medium">{service.name}</dd>
@@ -190,7 +190,7 @@ export default function WaitlistForm({ slug, service, staffId, staffName, timezo
             onChange={(event) => setFullName(event.target.value)}
             maxLength={200}
             autoComplete="name"
-            className="ui-input mt-1"
+            className="mt-1 ui-input"
           />
         </label>
         <label className="block text-sm">
@@ -202,7 +202,7 @@ export default function WaitlistForm({ slug, service, staffId, staffName, timezo
             onChange={(event) => setEmail(event.target.value)}
             maxLength={320}
             autoComplete="email"
-            className="ui-input mt-1"
+            className="mt-1 ui-input"
           />
         </label>
         <label className="block text-sm">
@@ -214,7 +214,7 @@ export default function WaitlistForm({ slug, service, staffId, staffName, timezo
             maxLength={32}
             autoComplete="tel"
             placeholder="+420777123456"
-            className="ui-input mt-1"
+            className="mt-1 ui-input"
           />
         </label>
         <label className="block text-sm">
@@ -222,7 +222,7 @@ export default function WaitlistForm({ slug, service, staffId, staffName, timezo
           <select
             value={timePreference}
             onChange={(event) => setTimePreference(event.target.value as TimePreference)}
-            className="ui-input mt-1"
+            className="mt-1 ui-input"
           >
             <option value="any">{t('booking.waitlist.timeAny')}</option>
             <option value="morning">{t('booking.waitlist.timeMorning')}</option>
@@ -242,7 +242,7 @@ export default function WaitlistForm({ slug, service, staffId, staffName, timezo
               setDateFrom(event.target.value)
               if (dateTo && event.target.value > dateTo) setDateTo(event.target.value)
             }}
-            className="ui-input mt-1"
+            className="mt-1 ui-input"
           />
         </label>
         <label className="block text-sm">
@@ -254,7 +254,7 @@ export default function WaitlistForm({ slug, service, staffId, staffName, timezo
             min={dateFrom || today}
             max={lastDay}
             onChange={(event) => setDateTo(event.target.value)}
-            className="ui-input mt-1"
+            className="mt-1 ui-input"
           />
         </label>
       </div>
@@ -289,7 +289,7 @@ export default function WaitlistForm({ slug, service, staffId, staffName, timezo
         <button
           type="submit"
           disabled={isSubmitting}
-          className="ui-button ui-button-primary disabled:opacity-50"
+          className="ui-button ui-button-primary"
         >
           {isSubmitting ? t('booking.submitting') : t('booking.waitlist.join')}
         </button>

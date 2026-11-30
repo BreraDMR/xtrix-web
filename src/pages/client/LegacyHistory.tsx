@@ -87,7 +87,7 @@ export default function LegacyHistory() {
               }}
               rows={2}
               required
-              className="w-full rounded-lg border border-[var(--workspace-control)] bg-[var(--workspace-panel)] px-3 py-2 font-mono text-xs text-[var(--workspace-ink)] focus:border-transparent focus:ring-2 focus:ring-[var(--workspace-focus)]"
+              className="w-full rounded-2xl border border-[var(--workspace-control)] bg-[var(--workspace-panel)] px-3 py-2 font-mono text-xs text-[var(--workspace-ink)] focus:border-transparent focus:ring-2 focus:ring-[var(--workspace-focus)]"
             />
             <p className="mt-1 text-xs text-[var(--workspace-muted)]">{t('legacy.qrHint')}</p>
           </div>
@@ -105,13 +105,13 @@ export default function LegacyHistory() {
               value={pin}
               onChange={(event) => setPin(event.target.value)}
               required
-              className="w-full max-w-40 rounded-lg border border-[var(--workspace-control)] bg-[var(--workspace-panel)] px-3 py-2 tracking-widest text-[var(--workspace-ink)] focus:border-transparent focus:ring-2 focus:ring-[var(--workspace-focus)]"
+              className="w-full max-w-40 rounded-2xl border border-[var(--workspace-control)] bg-[var(--workspace-panel)] px-3 py-2 tracking-widest text-[var(--workspace-ink)] focus:border-transparent focus:ring-2 focus:ring-[var(--workspace-focus)]"
             />
           </div>
           {error && (
             <div
               role="alert"
-              className="rounded-lg border border-[color-mix(in_srgb,var(--tint-red-ink)_25%,transparent)] bg-[var(--tint-red)] p-3 text-sm text-[var(--tint-red-ink)]"
+              className="rounded-2xl border border-transparent bg-[var(--tint-red)] p-3 text-sm text-[var(--tint-red-ink)]"
             >
               {error}
             </div>
@@ -119,7 +119,7 @@ export default function LegacyHistory() {
           <button
             type="submit"
             disabled={loading || !qr.trim() || pin.trim().length < 4}
-            className="flex items-center justify-center gap-2 ui-button ui-button-primary disabled:cursor-not-allowed disabled:opacity-50"
+            className="flex items-center justify-center gap-2 rounded-2xl bg-[var(--workspace-accent)] px-4 py-2.5 font-medium text-white hover:bg-[var(--workspace-accent-hover)] disabled:cursor-not-allowed disabled:opacity-50"
           >
             {loading ? (
               <>

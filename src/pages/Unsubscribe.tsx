@@ -23,7 +23,7 @@ function readToken(): string {
 
 function Frame({ children }: { children: React.ReactNode }) {
   const { t } = useTranslation()
-  return <PublicShell title={t('unsubscribe.title')} width="xl">{children}</PublicShell>
+  return <PublicShell title={t('unsubscribe.title')} width="2xl">{children}</PublicShell>
 }
 
 function subscribeToLink(onChange: () => void) {
@@ -81,7 +81,7 @@ function UnsubscribePage({ token }: { token: string }) {
           <p className="mt-3 text-sm text-[var(--workspace-muted)]">{t('unsubscribe.missing')}</p>
           <Link
             to="/"
-            className="mt-6 inline-block ui-button ui-button-primary"
+            className="mt-6 ui-button ui-button-primary"
           >
             {t('unsubscribe.home')}
           </Link>
@@ -162,7 +162,7 @@ function UnsubscribePage({ token }: { token: string }) {
         )}
 
         {unsubscribed ? (
-          <p className="mt-6 rounded-lg bg-[var(--tint-green)] p-4 text-sm text-[var(--tint-green-ink)]">
+          <p className="mt-6 rounded-2xl bg-[var(--tint-green)] p-4 text-sm text-[var(--tint-green-ink)]">
             {unsubscribe.isSuccess ? t('unsubscribe.done') : t('unsubscribe.already')}
           </p>
         ) : (
@@ -170,7 +170,7 @@ function UnsubscribePage({ token }: { token: string }) {
             type="button"
             disabled={unsubscribe.isPending}
             onClick={() => unsubscribe.mutate()}
-            className="mt-6 w-full ui-button ui-button-primary disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
+            className="mt-6 w-full ui-button ui-button-primary sm:w-auto"
           >
             {unsubscribe.isPending ? t('unsubscribe.working') : t('unsubscribe.action')}
           </button>

@@ -10,6 +10,7 @@ import type { ClientOut, ClientPage } from '../api/types'
 import { allPages } from '../api/allPages'
 import FormError from './FormError'
 import Button from '../ui/Button'
+import { isEmailValid } from '../utils/email'
 
 interface ImportClientsModalProps {
   isOpen: boolean
@@ -70,8 +71,7 @@ export default function ImportClientsModal({ isOpen, onClose, onOpenClient }: Im
 
   const validateEmail = (email: string): boolean => {
     if (!email) return true
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
-    return emailRegex.test(email.trim())
+    return isEmailValid(email)
   }
 
   const validatePhone = (phone: string): boolean => {

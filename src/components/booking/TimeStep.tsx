@@ -79,12 +79,12 @@ export default function TimeStep({
           <LoadingSpinner />
         </div>
       ) : isError ? (
-        <div role="alert" className="mt-4 rounded-lg border border-[color-mix(in_srgb,var(--tint-red-ink)_25%,transparent)] bg-[var(--tint-red)] p-4 text-sm text-[var(--tint-red-ink)]">
+        <div role="alert" className="mt-4 rounded-2xl border border-transparent bg-[var(--tint-red)] p-4 text-sm text-[var(--tint-red-ink)]">
           <p>{t('common.loadError')}</p>
           <button
             type="button"
             onClick={() => void onRetry()}
-            className="mt-2 rounded-md border border-[color-mix(in_srgb,var(--tint-red-ink)_25%,transparent)] px-3 py-1.5 font-medium hover:bg-[color-mix(in_srgb,var(--tint-red-ink)_12%,var(--tint-red))]"
+            className="mt-2 ui-button ui-button-danger"
           >
             {t('common.retry')}
           </button>
@@ -121,7 +121,7 @@ export default function TimeStep({
                   className={`min-w-[5.5rem] shrink-0 rounded-xl border px-3 py-2 text-center transition disabled:cursor-not-allowed disabled:opacity-40 ${
                     active
                       ? 'border-[var(--workspace-accent)] bg-[var(--workspace-accent-soft)] text-[var(--workspace-accent)]'
-                      : 'border-[var(--workspace-line)] hover:border-[var(--workspace-focus)]'
+                      : 'border-[var(--workspace-line)] hover:border-[var(--workspace-accent)]'
                   }`}
                 >
                   <span className="block text-xs uppercase text-[var(--workspace-muted)]">
@@ -140,10 +140,10 @@ export default function TimeStep({
                 type="button"
                 aria-pressed={slot.start === selectedStart}
                 onClick={() => onSelect(slot)}
-                className={`rounded-lg border px-3 py-2 text-sm font-medium transition ${
+                className={`rounded-2xl border px-3 py-2 text-sm font-medium transition ${
                   slot.start === selectedStart
-                    ? 'border-[var(--workspace-accent)] bg-[image:var(--x-gradient)] text-white'
-                    : 'border-[var(--workspace-line)] hover:border-[var(--workspace-focus)] hover:bg-[var(--workspace-accent-soft)]'
+                    ? 'border-[var(--workspace-accent)] bg-[var(--workspace-accent)] text-white'
+                    : 'border-[var(--workspace-line)] hover:border-[var(--workspace-accent)] hover:bg-[var(--workspace-accent-soft)]'
                 }`}
               >
                 {timeFormatter.format(new Date(slot.start))}

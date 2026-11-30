@@ -174,10 +174,10 @@ export function GiftPurchase() {
   return (
     <GiftFrame title={shop.business_name}>
       <section className="ui-card p-6 sm:p-8">
-        <h1 className="text-2xl font-bold">{t('gift.shopTitle')}</h1>
+        <h1 className="text-[28px] font-semibold leading-tight tracking-[-.03em]">{t('gift.shopTitle')}</h1>
         <p className="mt-2 text-sm text-[var(--workspace-muted)]">{t('gift.shopSubtitle')}</p>
         {!shop.payments_available && (
-          <p className="mt-4 rounded-lg bg-[var(--tint-amber)] p-3 text-sm text-[var(--tint-amber-ink)]">
+          <p className="mt-4 rounded-2xl bg-[var(--tint-amber)] p-3 text-sm text-[var(--tint-amber-ink)]">
             {t('gift.paymentsUnavailable')}
           </p>
         )}
@@ -252,7 +252,7 @@ export function GiftPurchase() {
               <button
                 type="button"
                 onClick={() => setSelected(null)}
-                className="rounded-md px-2 py-1 text-sm text-[var(--workspace-muted)] hover:bg-[var(--workspace-hover)]"
+                className="rounded-xl px-2 py-1 text-sm text-[var(--workspace-muted)] hover:bg-[var(--workspace-hover)]"
               >
                 {t('gift.close')}
               </button>
@@ -317,14 +317,14 @@ export function GiftPurchase() {
                 <span>{t('gift.consent')}</span>
               </label>
               {error && (
-                <p role="alert" className="rounded-md bg-[var(--tint-red)] p-3 text-sm text-[var(--tint-red-ink)]">
+                <p role="alert" className="rounded-xl bg-[var(--tint-red)] p-3 text-sm text-[var(--tint-red-ink)]">
                   {error}
                 </p>
               )}
               <button
                 type="submit"
                 disabled={purchase.isPending}
-                className="w-full ui-button ui-button-primary disabled:opacity-60"
+                className="w-full ui-button ui-button-primary"
               >
                 {t('gift.continue')}
               </button>
@@ -388,7 +388,7 @@ export function GiftCheckout() {
     if (apiErrorStatus(orderQuery.error) === 404) return <InvalidLink />
     return (
       <GiftFrame title={t('gift.checkoutTitle')}>
-        <section role="alert" className="rounded-2xl border border-[color-mix(in_srgb,var(--tint-red-ink)_25%,transparent)] bg-[var(--tint-red)] p-6 text-[var(--tint-red-ink)]">
+        <section role="alert" className="rounded-2xl border border-transparent bg-[var(--tint-red)] p-6 text-[var(--tint-red-ink)]">
           {apiErrorMessage(orderQuery.error, t('gift.loadError'))}
         </section>
       </GiftFrame>
@@ -407,7 +407,7 @@ export function GiftCheckout() {
     <GiftFrame title={t('gift.checkoutTitle')}>
       <section className="ui-card p-6 sm:p-8">
         <div className="flex flex-wrap items-start justify-between gap-3">
-          <h1 className="text-2xl font-bold">{t('gift.checkoutTitle')}</h1>
+          <h1 className="text-[28px] font-semibold leading-tight tracking-[-.03em]">{t('gift.checkoutTitle')}</h1>
           <StatusBadge tone="info" className="px-3 py-1">
             {t('gift.sandboxBadge')}
           </StatusBadge>
@@ -440,11 +440,11 @@ export function GiftCheckout() {
         </p>
 
         {settled ? (
-          <div className="mt-5 rounded-lg bg-[var(--workspace-fill)] p-4 text-sm">
+          <div className="mt-5 rounded-2xl bg-[var(--workspace-fill)] p-4 text-sm">
             <p>{t('gift.alreadySettled')}</p>
             <a
               href={`/gift/return${returnHash(params)}`}
-              className="mt-3 inline-block ui-button ui-button-primary"
+              className="mt-3 ui-button ui-button-primary"
             >
               {t('gift.checkAgain')}
             </a>
@@ -455,7 +455,7 @@ export function GiftCheckout() {
               type="button"
               disabled={finish.isPending}
               onClick={() => finish.mutate('paid')}
-              className="ui-button ui-button-primary disabled:opacity-60"
+              className="ui-button ui-button-primary"
             >
               {t('gift.pay')}
             </button>
@@ -463,7 +463,7 @@ export function GiftCheckout() {
               type="button"
               disabled={finish.isPending}
               onClick={() => finish.mutate('failed')}
-              className="ui-button ui-button-secondary disabled:opacity-60"
+              className="ui-button ui-button-secondary"
             >
               {t('gift.fail')}
             </button>
@@ -471,7 +471,7 @@ export function GiftCheckout() {
         )}
 
         {error && (
-          <p role="alert" className="mt-4 rounded-lg border border-[color-mix(in_srgb,var(--tint-red-ink)_25%,transparent)] bg-[var(--tint-red)] p-3 text-sm text-[var(--tint-red-ink)]">
+          <p role="alert" className="mt-4 rounded-2xl border border-transparent bg-[var(--tint-red)] p-3 text-sm text-[var(--tint-red-ink)]">
             {error}
           </p>
         )}
@@ -483,7 +483,7 @@ export function GiftCheckout() {
 function CertificateCard({ certificate, onCopy }: { certificate: GiftCertificateOut; onCopy: () => void }) {
   const { t } = useTranslation()
   return (
-    <div className="mt-5 rounded-xl border border-[color-mix(in_srgb,var(--tint-green-ink)_25%,transparent)] bg-[var(--tint-green)] p-4">
+    <div className="mt-5 rounded-xl border border-transparent bg-[var(--tint-green)] p-4">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <p className="text-xs font-medium uppercase tracking-wide text-[var(--tint-green-ink)]">
@@ -497,7 +497,7 @@ function CertificateCard({ certificate, onCopy }: { certificate: GiftCertificate
           <button
             type="button"
             onClick={onCopy}
-            className="rounded-md border border-[color-mix(in_srgb,var(--tint-green-ink)_25%,transparent)] px-3 py-1 text-xs font-medium text-[var(--tint-green-ink)] hover:bg-[color-mix(in_srgb,var(--tint-green-ink)_12%,var(--tint-green))]"
+            className="rounded-xl border border-[var(--tint-green-ink)]/30 px-3 py-1 text-xs font-medium text-[var(--tint-green-ink)] hover:brightness-[.98]"
           >
             {t('gift.copy')}
           </button>
@@ -530,7 +530,7 @@ function CertificateCard({ certificate, onCopy }: { certificate: GiftCertificate
         </div>
       </dl>
       {certificate.message && (
-        <p className="mt-3 rounded-lg bg-[color-mix(in_srgb,var(--workspace-panel)_60%,transparent)] p-3 text-sm text-[var(--tint-green-ink)]">
+        <p className="mt-3 rounded-2xl bg-white/60 p-3 text-sm text-[var(--tint-green-ink)]">
           {certificate.message}
         </p>
       )}
@@ -578,7 +578,7 @@ export function GiftReturn() {
     if (apiErrorStatus(orderQuery.error) === 404) return <InvalidLink />
     return (
       <GiftFrame title={t('gift.returnTitle')}>
-        <section role="alert" className="rounded-2xl border border-[color-mix(in_srgb,var(--tint-red-ink)_25%,transparent)] bg-[var(--tint-red)] p-6 text-[var(--tint-red-ink)]">
+        <section role="alert" className="rounded-2xl border border-transparent bg-[var(--tint-red)] p-6 text-[var(--tint-red-ink)]">
           <p>{apiErrorMessage(orderQuery.error, t('gift.loadError'))}</p>
           <button
             type="button"
@@ -586,7 +586,7 @@ export function GiftReturn() {
               attempts.current = 0
               void orderQuery.refetch()
             }}
-            className="mt-3 rounded-md border border-[color-mix(in_srgb,var(--tint-red-ink)_25%,transparent)] px-4 py-2 text-sm font-medium hover:bg-[color-mix(in_srgb,var(--tint-red-ink)_12%,var(--tint-red))]"
+            className="mt-3 ui-button ui-button-danger"
           >
             {t('gift.checkAgain')}
           </button>
@@ -625,7 +625,7 @@ export function GiftReturn() {
   return (
     <GiftFrame title={t('gift.returnTitle')}>
       <section className="ui-card p-6 sm:p-8">
-        <h1 className="text-2xl font-bold">{title}</h1>
+        <h1 className="text-[28px] font-semibold leading-tight tracking-[-.03em]">{title}</h1>
         <p className="mt-2 text-sm text-[var(--workspace-muted)]" role="status">{text}</p>
 
         <p className="mt-4 text-sm">
@@ -661,7 +661,7 @@ export function GiftReturn() {
               attempts.current = 0
               void orderQuery.refetch()
             }}
-            className="mt-4 ui-button ui-button-primary disabled:opacity-60"
+            className="mt-4 ui-button ui-button-primary"
           >
             {t('gift.checkAgain')}
           </button>

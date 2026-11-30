@@ -32,6 +32,7 @@
     --font-text: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter Variable", "Inter", "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
     --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter Variable", "Inter", "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
     --ease: cubic-bezier(.2, .8, .2, 1);
+    --ease-out: cubic-bezier(.16, 1, .3, 1);
     --x-shadow-lift: 0 1px 2px rgba(17, 12, 34, .04), 0 12px 32px rgba(17, 12, 34, .06), 0 32px 64px -24px rgba(91, 33, 182, .14);
     --tint-green: #e6f6ee; --tint-green-ink: #1a7a4b;
     --tint-amber: #fdf3e2; --tint-amber-ink: #9a5e0b;
@@ -390,11 +391,57 @@
 /* table headers: small caps-style eyebrow labels */
 .crm-app main th { text-transform: uppercase; letter-spacing: .06em; font-size: 11px; font-weight: 500; color: var(--workspace-subtle); }
 .crm-app main th button { text-transform: inherit; letter-spacing: inherit; font-size: inherit; font-weight: inherit; }
-.crm-app select:not([multiple]), select.ui-input:not([multiple]) {
+/* Selects: one closed look everywhere, and where the browser allows it (Chromium's customizable
+   select) the open list is ours too - a panel with soft rows instead of the OS menu. */
+select:not([multiple]):not([size]) {
   appearance: none; -webkit-appearance: none;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2386868b' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m7 10 5 5 5-5'/%3E%3C/svg%3E");
-  background-repeat: no-repeat; background-position: right .75rem center; background-size: 1rem; padding-right: 2.25rem;
+  background-repeat: no-repeat; background-position: right .7rem center; background-size: 1rem; padding-right: 2.25rem;
+  cursor: pointer;
 }
+@supports (appearance: base-select) {
+  select:not([multiple]):not([size]), select:not([multiple]):not([size])::picker(select) { appearance: base-select; }
+  select:not([multiple]):not([size]) { display: inline-flex; align-items: center; }
+  select:not([multiple]):not([size])::picker-icon { display: none; }
+  select:not([multiple]):not([size]):open { border-color: var(--workspace-focus); }
+  ::picker(select) {
+    margin-block: 6px; padding: 5px; min-width: anchor-size(width);
+    border: 1px solid var(--workspace-card-border); border-radius: 12px;
+    background: var(--workspace-panel); color: var(--workspace-ink);
+    box-shadow: 0 1px 2px rgba(17, 12, 34, .05), 0 16px 40px -12px rgba(91, 33, 182, .22);
+    opacity: 0; transform: translateY(-4px) scale(.98); transform-origin: top center;
+    transition: opacity .16s var(--ease-out), transform .2s var(--ease-out), overlay .2s allow-discrete, display .2s allow-discrete;
+  }
+  select:open::picker(select) { opacity: 1; transform: none; }
+  @starting-style { select:open::picker(select) { opacity: 0; transform: translateY(-4px) scale(.98); } }
+  select:not([multiple]):not([size]) option {
+    display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 8px;
+    font-size: 14px; color: var(--workspace-ink); background: transparent; cursor: pointer;
+  }
+  select:not([multiple]):not([size]) option:hover, select:not([multiple]):not([size]) option:focus-visible { background: var(--workspace-hover); outline: none; }
+  select:not([multiple]):not([size]) option:checked { background: var(--workspace-accent-soft); color: var(--workspace-accent); font-weight: 500; }
+  select:not([multiple]):not([size]) option::checkmark { order: 1; margin-left: auto; content: '✓'; font-size: 12px; }
+  select:not([multiple]):not([size]) option:disabled { opacity: .45; cursor: not-allowed; }
+  select:not([multiple]):not([size]) optgroup { padding-top: 4px; font-size: 11px; font-weight: 500; text-transform: uppercase; letter-spacing: .06em; color: var(--workspace-subtle); }
+}
+
+/* date and time fields: our calendar/clock glyph, and the native picker follows the theme */
+:root { accent-color: var(--workspace-accent); color-scheme: light; }
+:root.dark { color-scheme: dark; }
+input:is([type='date'], [type='datetime-local'], [type='month'], [type='week'], [type='time'])::-webkit-calendar-picker-indicator {
+  width: 16px; height: 16px; padding: 4px; margin-left: 6px; border-radius: 6px; cursor: pointer; opacity: .75;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236e6e73' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3.5' y='5' width='17' height='15.5' rx='2.5'/%3E%3Cpath d='M3.5 10h17M8 3v4M16 3v4'/%3E%3C/svg%3E") center / 16px no-repeat;
+  transition: background-color .15s var(--ease), opacity .15s var(--ease);
+}
+input[type='time']::-webkit-calendar-picker-indicator {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236e6e73' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='8.5'/%3E%3Cpath d='M12 7.5V12l3 2'/%3E%3C/svg%3E");
+}
+input:is([type='date'], [type='datetime-local'], [type='month'], [type='week'], [type='time'])::-webkit-calendar-picker-indicator:hover { opacity: 1; background-color: var(--workspace-hover); }
+.dark input:is([type='date'], [type='datetime-local'], [type='month'], [type='week'], [type='time'])::-webkit-calendar-picker-indicator { filter: invert(1) brightness(1.4); }
+input:is([type='date'], [type='datetime-local'], [type='time'])::-webkit-datetime-edit-fields-wrapper { padding: 0; }
+input:is([type='date'], [type='datetime-local'], [type='time'])::-webkit-datetime-edit-text { color: var(--workspace-subtle); padding: 0 2px; }
+input:is([type='date'], [type='datetime-local'], [type='time'])::-webkit-datetime-edit :is([class*='field']):focus { background: var(--workspace-accent-soft); color: var(--workspace-accent); border-radius: 4px; }
+
 
 /* older screens lean on font-bold; the refined scale tops out at semibold */
 .crm-app main .font-bold { font-weight: 600; }

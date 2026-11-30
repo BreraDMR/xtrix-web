@@ -35,14 +35,14 @@ export default function ServiceStep({ services, currency, selectedIds, onToggle,
               onClick={() => onToggle(service)}
               className={`w-full rounded-xl border p-4 text-left transition ${
                 isSelected
-                  ? 'border-[var(--workspace-accent)] bg-[var(--workspace-accent-soft)] ring-2 ring-[var(--x-lavender-border)]'
-                  : 'border-[var(--workspace-line)] hover:border-[var(--workspace-focus)]'
+                  ? 'border-[var(--workspace-accent)] bg-[var(--workspace-accent-soft)] ring-2 ring-[var(--workspace-accent-soft)]'
+                  : 'border-[var(--workspace-line)] hover:border-[var(--workspace-accent)]'
               }`}
             >
               <div className="flex items-start justify-between gap-4">
                 <div className="flex min-w-0 gap-3">
                   {isSelected && (
-                    <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[image:var(--x-gradient)] text-xs font-semibold text-white">
+                    <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[var(--workspace-accent)] text-xs font-semibold text-white">
                       {order + 1}
                     </span>
                   )}

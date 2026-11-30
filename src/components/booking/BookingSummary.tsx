@@ -135,14 +135,14 @@ export default function BookingSummary({
       </dl>
 
       {message && (
-        <div role="alert" className="mt-4 rounded-lg border border-[color-mix(in_srgb,var(--tint-amber-ink)_25%,transparent)] bg-[var(--tint-amber)] p-4 text-sm text-[var(--tint-amber-ink)]">
+        <div role="alert" className="mt-4 rounded-2xl border border-transparent bg-[var(--tint-amber)] p-4 text-sm text-[var(--tint-amber-ink)]">
           <p>{message}</p>
           {conflict && (
             <button
               type="button"
               disabled={isSubmitting}
               onClick={onChooseAnotherTime}
-              className="mt-2 rounded-md border border-[color-mix(in_srgb,var(--tint-amber-ink)_25%,transparent)] px-3 py-1.5 font-medium hover:bg-[color-mix(in_srgb,var(--tint-amber-ink)_12%,var(--tint-amber))] disabled:opacity-60"
+              className="mt-2 rounded-xl border border-[var(--tint-amber-ink)]/30 px-3 py-1.5 font-medium hover:brightness-[.98] disabled:opacity-60"
             >
               {t('booking.chooseAnotherTime')}
             </button>
@@ -155,7 +155,7 @@ export default function BookingSummary({
           type="button"
           onClick={onBack}
           disabled={isSubmitting}
-          className="ui-button ui-button-secondary disabled:opacity-60"
+          className="ui-button ui-button-secondary"
         >
           {t('booking.back')}
         </button>
@@ -163,7 +163,7 @@ export default function BookingSummary({
           type="button"
           onClick={onConfirm}
           disabled={isSubmitting}
-          className="ui-button ui-button-primary disabled:opacity-60"
+          className="ui-button ui-button-primary"
         >
           {isSubmitting ? t('booking.submitting') : t('booking.confirm')}
         </button>

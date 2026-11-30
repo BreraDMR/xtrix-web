@@ -348,13 +348,13 @@ function QuestionnaireSession({ token }: { token: string | null }) {
       <PublicFrame>
         <section
           role="alert"
-          className="rounded-2xl border border-[color-mix(in_srgb,var(--tint-red-ink)_25%,transparent)] bg-[var(--tint-red)] p-6 text-[var(--tint-red-ink)]"
+          className="rounded-2xl border border-transparent bg-[var(--tint-red)] p-6 text-[var(--tint-red-ink)]"
         >
           <p>{apiErrorMessage(formQuery.error, t('common.loadError'))}</p>
           <button
             type="button"
             onClick={() => void formQuery.refetch()}
-            className="mt-3 rounded-md border border-[color-mix(in_srgb,var(--tint-red-ink)_25%,transparent)] px-4 py-2 text-sm font-medium hover:bg-[color-mix(in_srgb,var(--tint-red-ink)_12%,var(--tint-red))]"
+            className="mt-3 ui-button ui-button-danger"
           >
             {t('common.retry')}
           </button>
@@ -397,7 +397,7 @@ function QuestionnaireSession({ token }: { token: string | null }) {
   const renderInput = (field: QuestionnaireField) => {
     const value = answers[field.key]
     const invalid = Boolean(errors[field.key])
-    const inputClass = 'w-full rounded-md border border-[var(--workspace-control)] bg-[var(--workspace-panel)] px-3 py-2 text-sm'
+    const inputClass = 'ui-input'
 
     switch (field.type) {
       case 'text':
@@ -553,7 +553,7 @@ function QuestionnaireSession({ token }: { token: string | null }) {
           <button
             type="submit"
             disabled={submitting}
-            className="flex w-full items-center justify-center gap-2 ui-button ui-button-primary disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
+            className="flex w-full items-center justify-center gap-2 rounded-xl bg-[var(--workspace-accent)] px-5 py-2.5 font-medium text-white hover:bg-[var(--workspace-accent-hover)] disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
           >
             {submitting && <LoadingSpinner size="sm" />}
             {submitting ? t('questionnairePage.submitting') : t('questionnairePage.submit')}

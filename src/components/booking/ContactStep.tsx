@@ -4,6 +4,7 @@ import { useTranslation } from '../../hooks/useTranslation'
 import FormError from '../FormError'
 import FormField from '../FormField'
 import type { ContactDetails } from './types'
+import { isEmailValid } from '../../utils/email'
 
 type ContactStepProps = {
   value: ContactDetails
@@ -20,7 +21,6 @@ type ContactErrors = {
   processing?: string
 }
 
-const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
 const isPhoneValid = (phone: string) => {
   const clean = phone.replace(/[\s\-().]/g, '')
@@ -49,7 +49,7 @@ export default function ContactStep({ value, onChange, onSubmit, onBack }: Conta
     if (!fullName) next.name = t('booking.nameRequired')
     if (!phone && !email) next.contact = t('booking.contactRequired')
     else if (phone && email) next.contact = t('booking.contactOnlyOne')
-    else if (email && !EMAIL_PATTERN.test(email)) next.email = t('booking.invalidEmail')
+    else if (email && !isEmailValid(email)) next.email = t('booking.invalidEmail')
     else if (phone && !isPhoneValid(phone)) {
       next.phone = t('booking.invalidPhone')
     }

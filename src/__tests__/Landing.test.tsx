@@ -16,7 +16,7 @@ it('keeps guest login and registration destinations and all public section ancho
   expect(within(main).getByRole('link', { name: 'Try for free' })).toHaveAttribute('href', '/register')
   expect(within(main).getByRole('link', { name: 'Log in' })).toHaveAttribute('href', '/login')
   expect(screen.getByRole('link', { name: 'Xtrix' })).toHaveAttribute('href', '/')
-  for (const id of ['features', 'tour', 'pricing', 'faq', 'contact']) expect(document.getElementById(id)).toBeInTheDocument()
+  for (const id of ['industries', 'features', 'tour', 'pricing', 'faq', 'contact']) expect(document.getElementById(id)).toBeInTheDocument()
   expect(await screen.findByText('No plans are available yet.')).toBeInTheDocument()
 })
 
@@ -84,4 +84,17 @@ it.each([
     await userEvent.click(within(dialog).getAllByRole('button', { name: locale === 'en' ? 'Close' : locale === 'ru' ? 'Закрыть' : 'Zavřít' }).at(-1)!)
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
   }
+})
+
+it('shows the fields Xtrix works for, with a sample booking for each', () => {
+  renderWithProviders(<Landing />)
+  const section = document.getElementById('industries')!
+  expect(within(section).getByRole('heading', { level: 2, name: 'One system for every business that runs on appointments' })).toBeInTheDocument()
+  for (const field of ['Private clinics & practices', 'Car & tyre services', 'Vets & pet grooming', 'Repair shops']) {
+    expect(within(section).getByRole('heading', { level: 3, name: field })).toBeInTheDocument()
+  }
+  expect(within(section).getByText('Tyre change · Tue 8:00 · Tomáš')).toBeInTheDocument()
+  expect(within(section).getByText(/not a medical records system/)).toBeInTheDocument()
+  expect(within(section).getByRole('link', { name: 'See pricing' })).toHaveAttribute('href', '#pricing')
+  expect(screen.getAllByRole('link', { name: 'Industries' })[0]).toHaveAttribute('href', '#industries')
 })

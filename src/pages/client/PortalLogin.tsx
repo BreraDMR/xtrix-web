@@ -104,7 +104,7 @@ export default function PortalLogin() {
         {status === 'invalid' && (
           <div
             role="alert"
-            className="rounded-lg border border-[color-mix(in_srgb,var(--tint-red-ink)_25%,transparent)] bg-[var(--tint-red)] p-3 text-sm text-[var(--tint-red-ink)]"
+            className="rounded-2xl border border-transparent bg-[var(--tint-red)] p-3 text-sm text-[var(--tint-red-ink)]"
           >
             {t('portal.login.invalidLink')}
           </div>
@@ -131,7 +131,7 @@ export default function PortalLogin() {
           </div>
         ) : (
           <>
-            <p className="rounded-lg bg-[var(--workspace-fill)] p-3 text-sm text-[var(--workspace-muted)]">
+            <p className="rounded-2xl bg-[var(--workspace-fill)] p-3 text-sm text-[var(--workspace-muted)]">
               {t('portal.login.needSalon')}
             </p>
             <form onSubmit={(event) => void handleSubmit(event)} className="space-y-4">
@@ -146,7 +146,7 @@ export default function PortalLogin() {
                   onChange={(event) => setSalon(event.target.value)}
                   required
                   autoComplete="off"
-                  className="w-full rounded-lg border border-[var(--workspace-control)] bg-[var(--workspace-panel)] px-4 py-3 text-[var(--workspace-ink)] focus:border-transparent focus:ring-2 focus:ring-[var(--workspace-focus)]"
+                  className="ui-input"
                 />
                 <p className="mt-1 text-xs text-[var(--workspace-muted)]">{t('portal.login.salonHint')}</p>
               </div>
@@ -162,7 +162,7 @@ export default function PortalLogin() {
                   value={email}
                   onChange={(event) => setEmail(event.target.value)}
                   required
-                  className="w-full rounded-lg border border-[var(--workspace-control)] bg-[var(--workspace-panel)] px-4 py-3 text-[var(--workspace-ink)] focus:border-transparent focus:ring-2 focus:ring-[var(--workspace-focus)]"
+                  className="ui-input"
                   placeholder="your@email.com"
                 />
               </div>
@@ -170,7 +170,7 @@ export default function PortalLogin() {
               <button
                 type="submit"
                 disabled={sending || !salon.trim() || !email.trim()}
-                className="flex w-full items-center justify-center gap-2 ui-button ui-button-primary disabled:cursor-not-allowed disabled:opacity-50"
+                className="flex w-full items-center justify-center gap-2 rounded-2xl bg-[var(--workspace-accent)] px-4 py-3 font-medium text-white shadow-md transition-all hover:bg-[var(--workspace-accent-hover)] disabled:cursor-not-allowed disabled:opacity-50"
               >
                 {sending ? (
                   <>

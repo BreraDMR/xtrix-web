@@ -20,10 +20,10 @@ export default function DepositStep({ payment, timezone, currency }: DepositStep
   const canPay = payment.status === 'pending' && Boolean(payment.checkout_url)
 
   return (
-    <div role="status" className="mt-5 rounded-xl border border-[color-mix(in_srgb,var(--tint-amber-ink)_25%,transparent)] bg-[var(--tint-amber)] p-4">
+    <div role="status" className="mt-5 rounded-xl border border-transparent bg-[var(--tint-amber)] p-4">
       <h3 className="text-base font-semibold text-[var(--tint-amber-ink)]">{t('booking.depositTermsTitle')}</h3>
 
-      <dl className="mt-3 divide-y divide-[color-mix(in_srgb,var(--tint-amber-ink)_25%,transparent)] text-sm">
+      <dl className="mt-3 divide-y divide-[var(--tint-amber-ink)]/15 text-sm">
         <div className="flex justify-between gap-4 py-2">
           <dt className="text-[var(--tint-amber-ink)]">{t('payment.deposit')}</dt>
           <dd className="font-semibold text-[var(--tint-amber-ink)]">{money(payment.amount)}</dd>
@@ -43,7 +43,7 @@ export default function DepositStep({ payment, timezone, currency }: DepositStep
       {canPay && (
         <a
           href={payment.checkout_url ?? '#'}
-          className="mt-3 inline-block ui-button ui-button-primary"
+          className="mt-3 ui-button ui-button-primary"
         >
           {t('booking.payDeposit')}
         </a>
