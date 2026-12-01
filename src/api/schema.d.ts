@@ -3111,6 +3111,29 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/schedules/calendar": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Calendar Schedules
+         * @description Work hours, blocks and day-offs of several masters for the calendar, in one call.
+         *
+         *     The same masters as in /work, /blocks and /exceptions are visible; one that isn't refuses the
+         *     whole call. Blocks and day-offs come only for the asked days (blocks with a day of margin).
+         */
+        get: operations["calendar_schedules_schedules_calendar_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/schedules/exceptions": {
         parameters: {
             query?: never;
@@ -11037,6 +11060,20 @@ export interface components {
             specialist_type?: string | null;
             /** Specialization */
             specialization?: string | null;
+        };
+        /**
+         * SpecialistScheduleOut
+         * @description Everything the calendar needs to draw one master's days.
+         */
+        SpecialistScheduleOut: {
+            /** Blocks */
+            blocks: components["schemas"]["BlockSlotOut"][];
+            /** Exceptions */
+            exceptions: components["schemas"]["ScheduleExceptionOut"][];
+            /** Specialist Id */
+            specialist_id: number;
+            /** Work */
+            work: components["schemas"]["WorkScheduleOut"][];
         };
         /**
          * SpecialistType
@@ -20340,6 +20377,41 @@ export interface operations {
                 };
                 content: {
                     "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    calendar_schedules_schedules_calendar_get: {
+        parameters: {
+            query: {
+                date_from: string;
+                date_to: string;
+                specialist_id: number[];
+            };
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SpecialistScheduleOut"][];
                 };
             };
             /** @description Validation Error */
