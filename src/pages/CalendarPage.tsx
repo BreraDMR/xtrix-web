@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { useQueries, useQuery, useQueryClient } from '@tanstack/react-query'
+import { useQuery, useQueryClient } from '@tanstack/react-query'
 import api from '../api/client'
 import { allPages } from '../api/allPages'
 import Calendar from '../components/Calendar'
@@ -24,13 +24,7 @@ import { useMyBusiness } from '../hooks/useMyBusiness'
 import { useAuthStore } from '../store/authStore'
 import { addCalendarDays, calendarDate, dayTimeline, timelineIso, timelineLabel } from '../components/calendar/timeline'
 import ContextHint from '../components/onboarding/ContextHint'
-import type {
-  BlockSlotOut,
-  Schema,
-  ScheduleExceptionOut,
-  VisitOut,
-  WorkScheduleOut,
-} from '../api/types'
+import type { Schema, VisitOut } from '../api/types'
 
 type CalendarView = 'day' | 'week' | 'simple' | 'advanced'
 
@@ -58,6 +52,39 @@ async function fetchVisits(from?: string, to?: string, signal?: AbortSignal): Pr
   return allPages<VisitOut>(async page => (await api.get<Schema<'PaginatedResponse_VisitOut_'>>('/visits/', {
     params: { date_from: from, date_to: to, calendar_overlap: from && to ? true : undefined, page, per_page: 100 }, signal,
   })).data)
+}
+
+// the employees list is paged (100 at most); a salon bigger than one page still gets every column
+const EMPLOYEES_PAGE = 100
+
+async function fetchActiveEmployees(signal?: AbortSignal): Promise<EmployeeRow[]> {
+  const rows: EmployeeRow[] = []
+  for (let page = 1; ; page++) {
+    const { data } = await api.get('/employees/', { params: { is_active: true, page, per_page: EMPLOYEES_PAGE }, signal })
+    const items: EmployeeRow[] = Array.isArray(data) ? data : []
+    rows.push(...items)
+    if (items.length < EMPLOYEES_PAGE) return rows
+  }
+}
+
+// /schedules/calendar takes up to 100 masters a call
+const SCHEDULES_CHUNK = 100
+
+async function fetchDaySchedules(staffIds: number[], dayKey: string, signal?: AbortSignal) {
+  const chunks: number[][] = []
+  for (let index = 0; index < staffIds.length; index += SCHEDULES_CHUNK) chunks.push(staffIds.slice(index, index + SCHEDULES_CHUNK))
+  const byStaff = new Map<number, StaffScheduleData>()
+  // a refused or failed chunk leaves its masters without data, so the grid shades nothing it doesn't know
+  await Promise.all(chunks.map((chunk) => api.get<Schema<'SpecialistScheduleOut'>[]>('/schedules/calendar', {
+    params: { specialist_id: chunk, date_from: dayKey, date_to: dayKey },
+    paramsSerializer: { indexes: null },
+    signal,
+  }).then(({ data }) => {
+    for (const row of data) {
+      byStaff.set(row.specialist_id, { work: row.work, blocks: row.blocks, exceptions: row.exceptions, complete: true })
+    }
+  }).catch(() => undefined)))
+  return byStaff
 }
 
 export default function CalendarPage() {
@@ -102,12 +129,9 @@ export default function CalendarPage() {
   })
 
   const managesStaff = user?.role === 'admin' || user?.role === 'business_owner'
-  const { data: employees } = useQuery<EmployeeRow[]>({
+  const { data: employees, isPending: employeesPending } = useQuery<EmployeeRow[]>({
     queryKey: ['employees', true],
-    queryFn: async () => {
-      const { data } = await api.get('/employees/', { params: { is_active: true } })
-      return Array.isArray(data) ? data : []
-    },
+    queryFn: ({ signal }) => fetchActiveEmployees(signal),
     enabled: view === 'day' && managesStaff,
   })
 
@@ -203,44 +227,15 @@ export default function CalendarPage() {
       }
     : undefined
 
-  const scheduleQueries = useQueries({
-    queries: view === 'day'
-      ? staff.map((member) => ({
-          queryKey: ['schedules', 'calendar', member.id, dayKey],
-          queryFn: async (): Promise<StaffScheduleData> => {
-            const params = { specialist_id: member.id }
-            // each source is read on its own: a forbidden endpoint must not fake a closed day
-            const [work, blocks, exceptions] = await Promise.all([
-              api.get('/schedules/work', { params })
-                .then((response) => response.data as WorkScheduleOut[])
-                .catch(() => null),
-              api.get('/schedules/blocks', { params })
-                .then((response) => response.data as BlockSlotOut[])
-                .catch(() => null),
-              api.get('/schedules/exceptions', { params: { ...params, date_from: dayKey, date_to: dayKey } })
-                .then((response) => response.data as ScheduleExceptionOut[])
-                .catch(() => null),
-            ])
-            return {
-              work: work ?? [],
-              blocks: blocks ?? [],
-              exceptions: exceptions ?? [],
-              complete: work !== null && blocks !== null && exceptions !== null,
-            }
-          },
-          staleTime: 60_000,
-        }))
-      : [],
+  const staffIds = useMemo(() => staff.map((member) => member.id), [staff])
+  const scheduleQuery = useQuery({
+    queryKey: ['schedules', 'calendar', dayKey, staffIds],
+    queryFn: ({ signal }) => fetchDaySchedules(staffIds, dayKey, signal),
+    // wait for the employees, or the owner's own column is asked first and then everyone again
+    enabled: view === 'day' && staffIds.length > 0 && (!managesStaff || !employeesPending),
+    staleTime: 60_000,
   })
-
-  const schedules = useMemo(() => {
-    const byStaff = new Map<number, StaffScheduleData>()
-    staff.forEach((member, index) => {
-      const data = scheduleQueries[index]?.data
-      if (data) byStaff.set(member.id, data)
-    })
-    return byStaff
-  }, [staff, scheduleQueries])
+  const schedules = scheduleQuery.data
 
   const description = view === 'day'
     ? t('calendar.dayViewDescription')
