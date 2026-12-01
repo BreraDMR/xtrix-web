@@ -175,7 +175,7 @@ export default function ClientForm({ clientId, onSuccess, onCancel, onOpenExisti
             <button
               type="button"
               onClick={(e) => handleSubmit(e, true)}
-              className="px-3 py-1.5 bg-white border border-yellow-300 rounded-md font-medium hover:bg-yellow-100 dark:bg-gray-800"
+              className="px-3 py-1.5 bg-white border border-[color-mix(in_srgb,var(--tint-amber-ink)_30%,transparent)] rounded-md font-medium hover:bg-[var(--tint-amber)] dark:bg-gray-800"
             >
               {t('clientForm.createShared')}
             </button>
