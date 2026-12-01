@@ -341,6 +341,25 @@ describe('subscription tones', () => {
   })
 })
 
+// DES-02g: the rest of the CRM drew success, warning and error words and boxes in raw green /
+// amber / red Tailwind shades, each with its own dark: twin or none at all (a light red box in
+// dark mode). They read the tint tokens now, which are set for both themes. Grays are not here:
+// tailwind.config maps them to the workspace tokens already.
+const TONE_PALETTE = /(?<![\w-])(?:[a-z-]+:)*(?:bg|text|border|ring|divide|from|to|via|placeholder|outline|accent|fill|stroke)-(?:green|emerald|red|rose|amber|yellow|orange|lime)-\d{2,3}\b/g
+
+describe('CRM status tones', () => {
+  it('come from the tint tokens', () => {
+    const offenders = sources(resolve(root, 'src'))
+      .map(path => relative(root, path))
+      .filter(path => !ALLOWED_DIRS.some(dir => path.startsWith(dir)))
+      .flatMap(path => {
+        const hits = readFileSync(resolve(root, path), 'utf8').match(TONE_PALETTE) ?? []
+        return hits.length ? [`${path}: ${hits.length} (${[...new Set(hits)].slice(0, 3).join(' ')})`] : []
+      })
+    expect(offenders).toEqual([])
+  })
+})
+
 // DES-11: text-gray-500 is on 250+ CRM labels (the salon name in the header, "/ month",
 // hints). As a fixed #86868b it read 3.4:1 on the light page; it follows the subtle token now,
 // so it is darker in light and stays light in dark, where many of them have no dark: variant.
