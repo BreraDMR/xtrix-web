@@ -58,7 +58,7 @@ export default function ClientAttendance({ clientId, attendance, canEdit }: {
           {blocked ? t('clientWorkspace.unblockOnline') : t('clientWorkspace.blockOnline')}
         </Button>
       )}
-      {error && <p role="alert" className="text-sm text-red-600 dark:text-red-400">{error}</p>}
+      {error && <p role="alert" className="text-sm text-[var(--tint-red-ink)]">{error}</p>}
     </section>
   )
 }

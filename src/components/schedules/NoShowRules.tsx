@@ -112,8 +112,8 @@ export default function NoShowRules({ business, canEdit }: { business: BusinessO
           </p>
         </div>
       )}
-      {error && <p role="alert" className="mt-3 text-sm text-red-600 dark:text-red-400">{error}</p>}
-      {saved && <p role="status" className="mt-3 text-sm text-green-700 dark:text-green-400">{t('noShowRule.saved')}</p>}
+      {error && <p role="alert" className="mt-3 text-sm text-[var(--tint-red-ink)]">{error}</p>}
+      {saved && <p role="status" className="mt-3 text-sm text-[var(--tint-green-ink)]">{t('noShowRule.saved')}</p>}
       {canEdit && (
         <div className="mt-4">
           <Button onClick={save} disabled={saving}>{t('noShowRule.save')}</Button>
