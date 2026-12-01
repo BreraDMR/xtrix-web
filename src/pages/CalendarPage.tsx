@@ -49,9 +49,10 @@ const visitDurationMinutes = (visit: VisitOut): number => {
 }
 
 async function fetchVisits(from?: string, to?: string, signal?: AbortSignal): Promise<VisitOut[]> {
+  // a month of a busy salon is a few dozen pages; four at a time stays well inside the API's pool
   return allPages<VisitOut>(async page => (await api.get<Schema<'PaginatedResponse_VisitOut_'>>('/visits/', {
     params: { date_from: from, date_to: to, calendar_overlap: from && to ? true : undefined, page, per_page: 100 }, signal,
-  })).data)
+  })).data, { parallel: 4 })
 }
 
 // the employees list is paged (100 at most); a salon bigger than one page still gets every column
