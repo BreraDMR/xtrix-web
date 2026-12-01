@@ -24,3 +24,13 @@ it('keeps configured features available outside the pilot', async () => {
   renderWithProviders(<PublicFeatureGate feature="email"><h1>Reset password</h1></PublicFeatureGate>)
   expect(await screen.findByRole('heading', { name: 'Reset password' })).toBeInTheDocument()
 })
+it.each([
+  ['email', 'Email not connected'],
+  ['payments', 'Not available yet'],
+] as const)('names the locked %s page once and says what it is', async (feature, title) => {
+  vi.mocked(api.get).mockImplementation(routes({ '/offers': { offers: [], version: 'pilot', pilot_mode: true, email_available: false } }))
+  const { container } = renderWithProviders(<PublicFeatureGate feature={feature}><h1>Disabled feature</h1></PublicFeatureGate>)
+  expect(await screen.findByText(title)).toBeInTheDocument()
+  const header = container.querySelector('header')
+  expect(header?.textContent?.match(/xtrix/gi) ?? []).toHaveLength(1)
+})
