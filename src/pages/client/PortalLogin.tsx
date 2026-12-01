@@ -170,7 +170,7 @@ export default function PortalLogin() {
               <button
                 type="submit"
                 disabled={sending || !salon.trim() || !email.trim()}
-                className="flex w-full items-center justify-center gap-2 rounded-2xl bg-[var(--workspace-accent)] px-4 py-3 font-medium text-white shadow-md transition-all hover:bg-[var(--workspace-accent-hover)] disabled:cursor-not-allowed disabled:opacity-50"
+                className="flex w-full items-center justify-center gap-2 rounded-2xl bg-[var(--workspace-accent-fill)] px-4 py-3 font-medium text-white shadow-md transition-all hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-50"
               >
                 {sending ? (
                   <>
