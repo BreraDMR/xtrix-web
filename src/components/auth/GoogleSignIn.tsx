@@ -109,7 +109,7 @@ export default function GoogleSignIn({ role = 'business_owner', returnTo = '/app
   return <section aria-label={t('google.title')} className="space-y-4">
     <div ref={target} className={busy ? 'pointer-events-none flex min-h-11 justify-center opacity-60' : 'flex min-h-11 justify-center'} />
     {busy && <LoadingSpinner size="sm" />}
-    {error && <p role="alert" className="rounded-lg bg-red-50 p-3 text-sm text-red-800 dark:bg-red-950/30 dark:text-red-200">{error}</p>}
+    {error && <p role="alert" className="rounded-lg bg-[var(--tint-red)] p-3 text-sm text-[var(--tint-red-ink)]">{error}</p>}
     {link ? <form onSubmit={submitLink} className="space-y-3 rounded-xl border border-gray-200 p-4 dark:border-gray-700">
       <p className="text-sm text-gray-600 dark:text-gray-300">{t(link.linking ? 'google.linkRequired' : 'login.twoFactorPrompt')}</p>
       {link.linking && <label className="block text-sm font-medium">{t('google.password')}<input type="password" value={password} onChange={event => setPassword(event.target.value)} autoComplete="current-password" required className="mt-2 block w-full rounded-lg border border-gray-300 bg-white p-3 dark:border-gray-600 dark:bg-gray-800" /></label>}

@@ -83,7 +83,7 @@ function ClientTagsEditor({ clientId }: { clientId: number }) {
   }
   if (isError) {
     return (
-      <div role="alert" className="rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-800">
+      <div role="alert" className="rounded-lg border border-[color-mix(in_srgb,var(--tint-red-ink)_30%,transparent)] bg-[var(--tint-red)] p-3 text-sm text-[var(--tint-red-ink)]">
         <p>{t('common.loadError')}</p>
         <Button variant="secondary" onClick={() => void refetch()} className="mt-2 min-h-8 px-3 py-1 text-xs">
           {t('common.retry')}
@@ -166,7 +166,7 @@ function ClientTagsEditor({ clientId }: { clientId: number }) {
       </dl>}
 
       {canEdit && error && (
-        <p role="alert" className="rounded-md border border-red-200 bg-red-50 p-2 text-sm text-red-800">
+        <p role="alert" className="rounded-md border border-[color-mix(in_srgb,var(--tint-red-ink)_30%,transparent)] bg-[var(--tint-red)] p-2 text-sm text-[var(--tint-red-ink)]">
           {error}
         </p>
       )}

@@ -88,8 +88,8 @@ export default function SpecialistProfile() {
   if (!profile) {
     return (
       <div>
-        <div className="bg-yellow-50 border border-yellow-200 rounded-lg p-4">
-          <p className="text-yellow-800">
+        <div className="bg-[var(--tint-amber)] border border-[color-mix(in_srgb,var(--tint-amber-ink)_30%,transparent)] rounded-lg p-4">
+          <p className="text-[var(--tint-amber-ink)]">
             {t('specialistProfile.notFound')}
           </p>
         </div>
@@ -114,19 +114,19 @@ export default function SpecialistProfile() {
       </div>
 
       {error && (
-        <div className="mb-4 p-3 bg-red-50 border border-red-200 text-red-700 rounded-lg">
+        <div className="mb-4 p-3 bg-[var(--tint-red)] border border-[color-mix(in_srgb,var(--tint-red-ink)_30%,transparent)] text-[var(--tint-red-ink)] rounded-lg">
           {error}
         </div>
       )}
 
       {isPending && (
-        <div className="mb-4 p-3 bg-yellow-50 border border-yellow-200 text-yellow-700 rounded-lg">
+        <div className="mb-4 p-3 bg-[var(--tint-amber)] border border-[color-mix(in_srgb,var(--tint-amber-ink)_30%,transparent)] text-[var(--tint-amber-ink)] rounded-lg">
           {t('specialistProfile.verificationPending')}
         </div>
       )}
 
       {isVerified && (
-        <div className="mb-4 p-3 bg-green-50 border border-green-200 text-green-700 rounded-lg">
+        <div className="mb-4 p-3 bg-[var(--tint-green)] border border-[color-mix(in_srgb,var(--tint-green-ink)_30%,transparent)] text-[var(--tint-green-ink)] rounded-lg">
           {t('specialistProfile.verified')}
         </div>
       )}

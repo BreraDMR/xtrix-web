@@ -127,7 +127,7 @@ export default function ConversationList({
                   />
                   <button
                     type="submit"
-                    className="p-1 text-green-600 hover:text-green-700"
+                    className="p-1 text-[var(--tint-green-ink)] hover:text-[var(--tint-green-ink)]"
                     aria-label={assistantT(locale, 'confirm')}
                   >
                     <LuCheck className="h-3.5 w-3.5" />
@@ -148,14 +148,14 @@ export default function ConversationList({
               return (
                 <div
                   key={conv.id}
-                  className="flex items-center justify-between gap-1.5 rounded-md bg-red-50 px-2 py-1 text-xs text-red-700 dark:bg-red-900/30 dark:text-red-300"
+                  className="flex items-center justify-between gap-1.5 rounded-md bg-[var(--tint-red)] px-2 py-1 text-xs text-[var(--tint-red-ink)]"
                 >
                   <span className="truncate">{assistantT(locale, 'confirmArchive')}</span>
                   <div className="flex shrink-0 items-center gap-1">
                     <button
                       type="button"
                       onClick={(e) => handleConfirmArchive(e, conv.id)}
-                      className="rounded bg-red-600 px-1.5 py-0.5 text-[11px] font-medium text-white hover:bg-red-700"
+                      className="rounded bg-[var(--tint-red)] px-1.5 py-0.5 text-[11px] font-medium text-[var(--tint-red-ink)] hover:brightness-95"
                     >
                       {assistantT(locale, 'confirm')}
                     </button>
@@ -195,7 +195,7 @@ export default function ConversationList({
                   <button
                     type="button"
                     onClick={(e) => handleStartArchive(e, conv.id)}
-                    className="p-0.5 text-gray-400 hover:text-red-600 dark:hover:text-red-400"
+                    className="p-0.5 text-gray-400 hover:text-[var(--tint-red-ink)]"
                     aria-label={assistantT(locale, 'archiveConversation')}
                     title={assistantT(locale, 'archiveConversation')}
                   >

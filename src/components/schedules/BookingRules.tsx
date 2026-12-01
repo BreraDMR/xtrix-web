@@ -108,7 +108,7 @@ function ServiceBufferRow({ service, disabled, onSaved }: {
       {!disabled && dirty && (
         <Button onClick={save} disabled={saving}>{t('common.save')}</Button>
       )}
-      {error && <p role="alert" className="w-full text-sm text-red-600 dark:text-red-400">{error}</p>}
+      {error && <p role="alert" className="w-full text-sm text-[var(--tint-red-ink)]">{error}</p>}
     </li>
   )
 }
@@ -222,8 +222,8 @@ export default function BookingRules({ business, canEdit }: Props) {
         {!canEdit && business && (
           <p className="mt-3 text-sm text-[var(--workspace-muted)]">{t('schedule.rules.readOnly')}</p>
         )}
-        {error && <p role="alert" className="mt-3 text-sm text-red-600 dark:text-red-400">{error}</p>}
-        {saved && <p role="status" className="mt-3 text-sm text-green-700 dark:text-green-400">{t('schedule.rules.saved')}</p>}
+        {error && <p role="alert" className="mt-3 text-sm text-[var(--tint-red-ink)]">{error}</p>}
+        {saved && <p role="status" className="mt-3 text-sm text-[var(--tint-green-ink)]">{t('schedule.rules.saved')}</p>}
         {canEdit && business && (
           <div className="mt-4">
             <Button onClick={savePolicy} disabled={saving}>{t('schedule.rules.save')}</Button>
@@ -239,7 +239,7 @@ export default function BookingRules({ business, canEdit }: Props) {
           <div className="flex h-24 items-center justify-center"><LoadingSpinner /></div>
         )}
         {servicesQuery.isError && (
-          <p className="text-sm text-red-600 dark:text-red-400">
+          <p className="text-sm text-[var(--tint-red-ink)]">
             {apiErrorMessage(servicesQuery.error, t('schedule.error.load'))}
           </p>
         )}

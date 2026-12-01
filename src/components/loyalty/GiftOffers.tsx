@@ -193,7 +193,7 @@ function CertificateDetail({
       {detailQuery.isLoading ? (
         <LoadingSpinner />
       ) : detailQuery.isError ? (
-        <p role="alert" className="text-sm text-red-700 dark:text-red-300">
+        <p role="alert" className="text-sm text-[var(--tint-red-ink)]">
           {apiErrorMessage(detailQuery.error, t('gift.loadError'))}
         </p>
       ) : certificate ? (
@@ -232,12 +232,12 @@ function CertificateDetail({
           </dl>
 
           {reversed && (
-            <p role="status" className="rounded-lg bg-emerald-50 p-3 text-sm text-emerald-800 dark:bg-emerald-950 dark:text-emerald-200">
+            <p role="status" className="rounded-lg bg-[var(--tint-green)] p-3 text-sm text-[var(--tint-green-ink)]">
               {t('gift.reverseDone')}
             </p>
           )}
           {reverse.isError && (
-            <p role="alert" className="rounded-lg bg-red-50 p-3 text-sm text-red-800 dark:bg-red-950 dark:text-red-200">
+            <p role="alert" className="rounded-lg bg-[var(--tint-red)] p-3 text-sm text-[var(--tint-red-ink)]">
               {apiErrorMessage(reverse.error, t('gift.reverseError'))}
             </p>
           )}
@@ -277,7 +277,7 @@ function CertificateDetail({
                               onClick={() => {
                                 if (window.confirm(t('gift.reverseConfirm'))) reverse.mutate(row.id)
                               }}
-                              className="rounded-md border border-amber-300 px-3 py-1 text-xs font-medium text-amber-800 hover:bg-amber-50 disabled:opacity-60 dark:border-amber-700 dark:text-amber-200 dark:hover:bg-amber-950"
+                              className="rounded-md border border-[color-mix(in_srgb,var(--tint-amber-ink)_30%,transparent)] px-3 py-1 text-xs font-medium text-[var(--tint-amber-ink)] hover:bg-[var(--tint-amber)] disabled:opacity-60"
                             >
                               {t('gift.reverse')}
                             </button>
@@ -445,7 +445,7 @@ export default function GiftOffers({ canReverse = false }: { canReverse?: boolea
               </div>
             </>
           ) : (
-            <p className="mt-1 text-sm text-amber-700 dark:text-amber-300">{t('gift.needSlug')}</p>
+            <p className="mt-1 text-sm text-[var(--tint-amber-ink)]">{t('gift.needSlug')}</p>
           )}
         </div>
 
@@ -453,7 +453,7 @@ export default function GiftOffers({ canReverse = false }: { canReverse?: boolea
           {offersQuery.isLoading ? (
             <LoadingSpinner />
           ) : offersQuery.isError ? (
-            <p role="alert" className="text-sm text-red-700 dark:text-red-300">
+            <p role="alert" className="text-sm text-[var(--tint-red-ink)]">
               {apiErrorMessage(offersQuery.error, t('gift.loadError'))}
             </p>
           ) : offers.length === 0 ? (
@@ -542,7 +542,7 @@ export default function GiftOffers({ canReverse = false }: { canReverse?: boolea
             <LoadingSpinner />
           </div>
         ) : certificatesQuery.isError ? (
-          <div role="alert" className="mt-4 text-sm text-red-700 dark:text-red-300">
+          <div role="alert" className="mt-4 text-sm text-[var(--tint-red-ink)]">
             <p>{apiErrorMessage(certificatesQuery.error, t('gift.loadError'))}</p>
             <button type="button" onClick={() => void certificatesQuery.refetch()} className="mt-2 rounded border px-3 py-1">
               {t('common.retry')}
@@ -747,7 +747,7 @@ export default function GiftOffers({ canReverse = false }: { canReverse?: boolea
             </label>
 
             {formError && (
-              <p role="alert" className="rounded-md bg-red-50 p-3 text-sm text-red-800 dark:bg-red-950 dark:text-red-200">
+              <p role="alert" className="rounded-md bg-[var(--tint-red)] p-3 text-sm text-[var(--tint-red-ink)]">
                 {formError}
               </p>
             )}

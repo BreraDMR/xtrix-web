@@ -919,7 +919,7 @@ export default function VisitForm({ visitId, onSuccess, onCancel, initialDateSta
                         </p>
                       )}
                       {selectedClient.basic_medical_info.pregnancy && (
-                        <p className="text-xs font-medium text-yellow-700 dark:text-yellow-300">⚠️ {t('clientForm.pregnancy')}</p>
+                        <p className="text-xs font-medium text-[var(--tint-amber-ink)]">⚠️ {t('clientForm.pregnancy')}</p>
                       )}
                     </div>
                   )}
@@ -1279,19 +1279,19 @@ export default function VisitForm({ visitId, onSuccess, onCancel, initialDateSta
                   {giftError && <div role="alert" className="mt-2"><FormError message={giftError} /></div>}
                 </>
               ) : (
-                <div id={fid('gift')} tabIndex={-1} className="rounded-lg border border-emerald-200 bg-emerald-50 p-3 dark:border-emerald-800 dark:bg-emerald-950">
+                <div id={fid('gift')} tabIndex={-1} className="rounded-lg border border-[color-mix(in_srgb,var(--tint-green-ink)_30%,transparent)] bg-[var(--tint-green)] p-3">
                   <div className="flex flex-wrap items-start justify-between gap-2">
                     <div className="text-sm">
-                      <p className="font-medium text-emerald-900 dark:text-emerald-100">
+                      <p className="font-medium text-[var(--tint-green-ink)]">
                         {giftCertificate.kind === 'money' ? t('gift.kindMoney') : t('gift.kindPackage')} ·{' '}
                         •••• {giftCertificate.code_last4}
                       </p>
-                      <p className="mt-1 text-emerald-800 dark:text-emerald-200">
+                      <p className="mt-1 text-[var(--tint-green-ink)]">
                         {giftCertificate.kind === 'money'
                           ? `${t('gift.balance')}: ${formatCurrency(giftCertificate.money_balance, currency)}`
                           : `${t('gift.visitsLeft')}: ${giftCertificate.visits_remaining} / ${giftCertificate.visits_total}`}
                       </p>
-                      <p className="mt-1 text-xs text-emerald-700 dark:text-emerald-300">
+                      <p className="mt-1 text-xs text-[var(--tint-green-ink)]">
                         {t('gift.forService')}:{' '}
                         {giftScopeIds.length === 0
                           ? t('gift.anyService')
@@ -1299,21 +1299,21 @@ export default function VisitForm({ visitId, onSuccess, onCancel, initialDateSta
                               .map((id) => services.find((service) => service.id === id)?.name ?? `#${id}`)
                               .join(', ')}
                       </p>
-                      <p className="mt-1 text-xs text-emerald-700 dark:text-emerald-300">
+                      <p className="mt-1 text-xs text-[var(--tint-green-ink)]">
                         {t('gift.validUntil')}: {new Date(giftCertificate.expires_at).toLocaleDateString()}
                       </p>
                     </div>
                     <button
                       type="button"
                       onClick={resetGift}
-                      className="rounded-md border border-emerald-300 px-3 py-1 text-xs font-medium text-emerald-800 hover:bg-emerald-100 dark:border-emerald-700 dark:text-emerald-200 dark:hover:bg-emerald-900"
+                      className="rounded-md border border-[color-mix(in_srgb,var(--tint-green-ink)_30%,transparent)] px-3 py-1 text-xs font-medium text-[var(--tint-green-ink)] hover:bg-[var(--tint-green)]"
                     >
                       {t('gift.remove')}
                     </button>
                   </div>
                   {giftCertificate.kind === 'money' && (
                     <label className="mt-3 block text-sm">
-                      <span className="mb-1 block font-medium text-emerald-900 dark:text-emerald-100">
+                      <span className="mb-1 block font-medium text-[var(--tint-green-ink)]">
                         {t('gift.amountToUse')}
                       </span>
                       <input
@@ -1328,12 +1328,12 @@ export default function VisitForm({ visitId, onSuccess, onCancel, initialDateSta
                         placeholder={giftMoneyMax.toFixed(2)}
                         className="ui-input"
                       />
-                      <span className="mt-1 block text-xs text-emerald-700 dark:text-emerald-300">
+                      <span className="mt-1 block text-xs text-[var(--tint-green-ink)]">
                         {t('gift.amountHint')}
                       </span>
                     </label>
                   )}
-                  <p className="mt-2 text-sm font-medium text-emerald-900 dark:text-emerald-100">
+                  <p className="mt-2 text-sm font-medium text-[var(--tint-green-ink)]">
                     {t('gift.amountDue')}: {formatCurrency(amountDue ?? 0, currency)}
                   </p>
                   {fieldError('gift_amount')}
@@ -1351,7 +1351,7 @@ export default function VisitForm({ visitId, onSuccess, onCancel, initialDateSta
               <div>
                 <h3 className={subheadClass}>{t('loyalty.use_points')}</h3>
                 {giftCertificate && (
-                  <p className="mt-1 text-xs text-amber-700 dark:text-amber-300">{t('gift.loyaltyDisabled')}</p>
+                  <p className="mt-1 text-xs text-[var(--tint-amber-ink)]">{t('gift.loyaltyDisabled')}</p>
                 )}
                 {clientBalance.points > 0 && (
                   <p className={`mt-1 ${hintClass}`}>

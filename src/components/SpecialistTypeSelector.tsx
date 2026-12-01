@@ -56,7 +56,7 @@ export default function SpecialistTypeSelector({
 
   if (error || !typesData) {
     return (
-      <div className="w-full px-4 py-3 border border-red-300 rounded-lg bg-red-50 text-red-700">
+      <div className="w-full px-4 py-3 border border-[color-mix(in_srgb,var(--tint-red-ink)_30%,transparent)] rounded-lg bg-[var(--tint-red)] text-[var(--tint-red-ink)]">
         {error || t('common.error')}
       </div>
     )

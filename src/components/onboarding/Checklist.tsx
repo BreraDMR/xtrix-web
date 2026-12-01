@@ -89,7 +89,7 @@ export default function Checklist() {
             >
               <div className="flex min-w-0 items-center gap-2.5">
                 {step.completed ? (
-                  <LuCircleCheck className="h-5 w-5 shrink-0 text-emerald-600" aria-hidden="true" />
+                  <LuCircleCheck className="h-5 w-5 shrink-0 text-[var(--tint-green-ink)]" aria-hidden="true" />
                 ) : (
                   <span className="h-5 w-5 shrink-0 rounded-full border border-[var(--workspace-border)]" aria-hidden="true" />
                 )}
@@ -129,7 +129,7 @@ export default function Checklist() {
       </button>}
 
       {update.isError && (
-        <p className="mt-3 text-sm text-red-600 dark:text-red-400">{apiErrorMessage(update.error, t('onboarding.error.save'))}</p>
+        <p className="mt-3 text-sm text-[var(--tint-red-ink)]">{apiErrorMessage(update.error, t('onboarding.error.save'))}</p>
       )}
     </Card>
   )

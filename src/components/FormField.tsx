@@ -28,7 +28,7 @@ export default function FormField({
     <div className={className}>
       <label htmlFor={control ? controlId : undefined} className="mb-1.5 block text-xs font-semibold text-[var(--workspace-muted)]">
         {label}
-        {required && <span className="text-red-500 ml-1">*</span>}
+        {required && <span className="text-[var(--tint-red-ink)] ml-1">*</span>}
         {hint && (
           <span className="ml-2 text-gray-400 group relative">
             <LuCircleHelp className="w-4 h-4 inline cursor-help" />

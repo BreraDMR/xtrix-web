@@ -97,7 +97,7 @@ export default function QuestionnaireLink({ visitId, serviceId }: QuestionnaireL
             {t('questionnaireLink.validUntil')}{' '}
             {new Date(issue.data.expires_at).toLocaleString(INTL_LOCALE[locale])}
           </p>
-          {copied && <p role="status" className="text-xs text-green-700 dark:text-green-400">{t('questionnaireLink.copied')}</p>}
+          {copied && <p role="status" className="text-xs text-[var(--tint-green-ink)]">{t('questionnaireLink.copied')}</p>}
           {copyError && <FormError message={t('questionnaireLink.copyError')} />}
         </div>
       ) : (

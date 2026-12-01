@@ -44,7 +44,7 @@ export function UserBubble({ label, children }: { label: string; children: React
 // a technical problem (network, failed request) is neither side's line, so it sits in the middle
 export function SystemLine({ children }: { children: ReactNode }) {
   return (
-    <p role="alert" className="mx-auto max-w-xl rounded-lg bg-red-50 px-3 py-2 text-center text-sm text-red-800 dark:bg-red-900/30 dark:text-red-200">
+    <p role="alert" className="mx-auto max-w-xl rounded-lg bg-[var(--tint-red)] px-3 py-2 text-center text-sm text-[var(--tint-red-ink)]">
       {children}
     </p>
   )

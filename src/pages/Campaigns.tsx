@@ -340,7 +340,7 @@ export default function Campaigns() {
     const status = apiErrorStatus(listQuery.error)
     if (status === 403 || status === 404) {
       return (
-        <div className="rounded-lg border border-amber-200 bg-amber-50 p-6 text-amber-900 dark:border-amber-900/40 dark:bg-amber-900/20 dark:text-amber-100">
+        <div className="rounded-lg border border-[color-mix(in_srgb,var(--tint-amber-ink)_30%,transparent)] bg-[var(--tint-amber)] p-6 text-[var(--tint-amber-ink)]">
           {t('campaigns.noAccess')}
         </div>
       )
@@ -492,12 +492,12 @@ export default function Campaigns() {
                 )}
 
                 {actionError && (
-                  <p role="alert" className="mt-3 rounded-md bg-red-50 p-3 text-sm text-red-700 dark:bg-red-950 dark:text-red-300">
+                  <p role="alert" className="mt-3 rounded-md bg-[var(--tint-red)] p-3 text-sm text-[var(--tint-red-ink)]">
                     {actionError}
                   </p>
                 )}
                 {notice && (
-                  <p role="status" className="mt-3 rounded-md bg-emerald-50 p-3 text-sm text-emerald-800 dark:bg-emerald-950 dark:text-emerald-200">
+                  <p role="status" className="mt-3 rounded-md bg-[var(--tint-green)] p-3 text-sm text-[var(--tint-green-ink)]">
                     {notice}
                   </p>
                 )}
@@ -540,7 +540,7 @@ export default function Campaigns() {
                   <div className="flex justify-center py-6"><LoadingSpinner /></div>
                 )}
                 {previewQuery.isError && (
-                  <p role="alert" className="mt-3 text-sm text-red-600 dark:text-red-400">
+                  <p role="alert" className="mt-3 text-sm text-[var(--tint-red-ink)]">
                     {t('campaigns.previewError')}
                   </p>
                 )}
@@ -550,7 +550,7 @@ export default function Campaigns() {
                       {t('campaigns.willReceive').replace('{n}', String(preview.recipient_count))}
                     </p>
                     {preview.over_limit && (
-                      <p role="alert" className="rounded-md bg-amber-50 p-3 text-sm text-amber-800 dark:bg-amber-950 dark:text-amber-200">
+                      <p role="alert" className="rounded-md bg-[var(--tint-amber)] p-3 text-sm text-[var(--tint-amber-ink)]">
                         {t('campaigns.overLimit').replace('{n}', String(preview.limit))}
                       </p>
                     )}
@@ -558,7 +558,7 @@ export default function Campaigns() {
                       <p className="text-sm text-slate-500 dark:text-gray-400">{t('campaigns.noRecipients')}</p>
                     )}
                     {preview.excluded_after_confirmation > 0 && (
-                      <p className="rounded-md bg-amber-50 p-3 text-sm text-amber-800 dark:bg-amber-950 dark:text-amber-200">
+                      <p className="rounded-md bg-[var(--tint-amber)] p-3 text-sm text-[var(--tint-amber-ink)]">
                         {t('campaigns.excluded')}: {preview.excluded_after_confirmation}
                       </p>
                     )}
@@ -578,7 +578,7 @@ export default function Campaigns() {
                       </>
                     )}
                     {readiness && (
-                      <p className={`text-sm ${preview.send_ready ? 'text-emerald-700 dark:text-emerald-400' : 'text-amber-700 dark:text-amber-300'}`}>
+                      <p className={`text-sm ${preview.send_ready ? 'text-[var(--tint-green-ink)]' : 'text-[var(--tint-amber-ink)]'}`}>
                         {readiness}
                       </p>
                     )}
@@ -643,7 +643,7 @@ export default function Campaigns() {
                     ))}
                   </dl>
                   {stats.excluded_after_confirmation > 0 && (
-                    <p className="mt-3 text-sm text-amber-700 dark:text-amber-300">
+                    <p className="mt-3 text-sm text-[var(--tint-amber-ink)]">
                       {t('campaigns.excluded')}: {stats.excluded_after_confirmation}
                     </p>
                   )}
@@ -729,7 +729,7 @@ export default function Campaigns() {
                 </label>
               </div>
               {formError && (
-                <p role="alert" className="rounded-md bg-red-50 p-3 text-sm text-red-700 dark:bg-red-950 dark:text-red-300">
+                <p role="alert" className="rounded-md bg-[var(--tint-red)] p-3 text-sm text-[var(--tint-red-ink)]">
                   {formError}
                 </p>
               )}
@@ -759,7 +759,7 @@ export default function Campaigns() {
         >
           <p>{t('campaigns.willReceive').replace('{n}', String(preview.recipient_count))}</p>
           <p>{t('campaigns.confirmHint')}</p>
-          {actionError && <p role="alert" className="text-red-600 dark:text-red-400">{actionError}</p>}
+          {actionError && <p role="alert" className="text-[var(--tint-red-ink)]">{actionError}</p>}
         </Dialog>
       )}
 
@@ -774,7 +774,7 @@ export default function Campaigns() {
         >
           <p>{t('campaigns.willReceive').replace('{n}', String(preview.recipient_count))}</p>
           <p>{t('campaigns.sendHint')}</p>
-          {actionError && <p role="alert" className="text-red-600 dark:text-red-400">{actionError}</p>}
+          {actionError && <p role="alert" className="text-[var(--tint-red-ink)]">{actionError}</p>}
         </Dialog>
       )}
 
@@ -788,7 +788,7 @@ export default function Campaigns() {
           onConfirm={() => cancel.mutate()}
           onClose={() => setDialog(null)}
         >
-          {actionError && <p role="alert" className="text-red-600 dark:text-red-400">{actionError}</p>}
+          {actionError && <p role="alert" className="text-[var(--tint-red-ink)]">{actionError}</p>}
         </Dialog>
       )}
     </div>

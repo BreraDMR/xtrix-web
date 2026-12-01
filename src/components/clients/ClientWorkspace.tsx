@@ -253,7 +253,7 @@ export default function ClientWorkspace({ embeddedClientId, onClose }: {
   if (client.isError || !client.data) {
     const forbidden = apiErrorStatus(client.error) === 403
     return (
-      <div role="alert" className="rounded-lg border border-red-200 bg-red-50 p-6 text-red-800">
+      <div role="alert" className="rounded-lg border border-[color-mix(in_srgb,var(--tint-red-ink)_30%,transparent)] bg-[var(--tint-red)] p-6 text-[var(--tint-red-ink)]">
         <p>{forbidden ? t('clientWorkspace.forbidden') : apiErrorMessage(client.error, t('common.loadError'))}</p>
         <Button variant="secondary" className="mt-3" onClick={back}>
           {t('clientWorkspace.back')}

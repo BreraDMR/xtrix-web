@@ -325,7 +325,7 @@ export default function AuditLog() {
     const status = apiErrorStatus(listQuery.error)
     if (status === 403 || status === 404) {
       return (
-        <div className="rounded-lg border border-amber-200 bg-amber-50 p-6 text-amber-900 dark:border-amber-900/40 dark:bg-amber-900/20 dark:text-amber-100">
+        <div className="rounded-lg border border-[color-mix(in_srgb,var(--tint-amber-ink)_30%,transparent)] bg-[var(--tint-amber)] p-6 text-[var(--tint-amber-ink)]">
           {t('audit.noAccess')}
         </div>
       )
@@ -362,7 +362,7 @@ export default function AuditLog() {
       </header>
 
       {exportError && (
-        <p role="alert" className="rounded-md bg-red-50 p-3 text-sm text-red-700 dark:bg-red-950 dark:text-red-300">
+        <p role="alert" className="rounded-md bg-[var(--tint-red)] p-3 text-sm text-[var(--tint-red-ink)]">
           {exportError}
         </p>
       )}
@@ -428,7 +428,7 @@ export default function AuditLog() {
             </label>
           </div>
           {formError && (
-            <p role="alert" className="text-sm text-red-600 dark:text-red-400">{formError}</p>
+            <p role="alert" className="text-sm text-[var(--tint-red-ink)]">{formError}</p>
           )}
           <div className="flex flex-wrap gap-2">
             <Button type="submit">{t('audit.apply')}</Button>
