@@ -35,6 +35,8 @@ export type TranslationKey =
   | 'pilot.unavailable'
   | 'pilot.invitation'
   | 'pilot.emailUnavailable'
+  | 'pilot.unavailableTitle'
+  | 'pilot.emailUnavailableTitle'
   | 'pilot.aiSubscribe'
   | 'pricing.start'
   | 'pricing.standard'
@@ -2559,6 +2561,8 @@ const translations: Record<TranslationKey, Record<'en' | 'ru' | 'cz', string>> =
   'pilot.unavailable': {"en": "This feature is not available in the pilot yet.", "ru": "Эта функция пока недоступна в пилоте.", "cz": "Tato funkce zatím není v pilotu dostupná."},
   'pilot.invitation': {"en": "The pilot is available by invitation. Sign in with Google using your invited email address.", "ru": "Пилот доступен по приглашению. Войдите через Google с приглашённым адресом почты.", "cz": "Pilot je dostupný na pozvání. Přihlaste se přes Google pomocí pozvaného e-mailu."},
   'pilot.emailUnavailable': {"en": "Email delivery is not connected yet. Password reset by email is currently unavailable.", "ru": "Отправка писем пока не подключена. Восстановление пароля по почте сейчас недоступно.", "cz": "Odesílání e-mailů zatím není připojeno. Obnovení hesla e-mailem není dostupné."},
+  'pilot.unavailableTitle': {"en": "Not available yet", "ru": "Пока недоступно", "cz": "Zatím nedostupné"},
+  'pilot.emailUnavailableTitle': {"en": "Email not connected", "ru": "Почта не подключена", "cz": "E-mail není připojen"},
   'pilot.aiSubscribe': {"en": "Activate a separate AI subscription to use the assistant.", "ru": "Для работы с помощником подключите отдельную подписку ИИ.", "cz": "Pro použití asistenta aktivujte samostatné předplatné AI."},
   'pricing.start': {"en": "Start", "ru": "Старт", "cz": "Start"},
   'pricing.standard': {"en": "Standard", "ru": "Стандарт", "cz": "Standard"},
