@@ -22,8 +22,17 @@ export default function FeatureSwitches() {
   const toggle = useMutation({
     mutationFn: async ({ key, enabled }: { key: string; enabled: boolean }) =>
       (await api.put<FeatureStateOut>(`/businesses/me/features/${key}`, { enabled })).data,
+    // the box flips at once and flips back if the API refuses
+    onMutate: async ({ key, enabled }) => {
+      await queryClient.cancelQueries({ queryKey: FEATURES_KEY })
+      const before = queryClient.getQueryData<FeatureStateOut[] | null>(FEATURES_KEY)
+      queryClient.setQueryData<FeatureStateOut[] | null>(FEATURES_KEY, list =>
+        list?.map(feature => feature.key === key ? { ...feature, enabled } : feature) ?? list)
+      return { before }
+    },
+    onError: (_error, _switch, context) => queryClient.setQueryData(FEATURES_KEY, context?.before),
     // a switch can change what depends on it - take the whole list again
-    onSuccess: () => queryClient.invalidateQueries({ queryKey: FEATURES_KEY }),
+    onSettled: () => queryClient.invalidateQueries({ queryKey: FEATURES_KEY }),
   })
 
   if (query.isLoading) return <div className="flex justify-center p-6"><LoadingSpinner /></div>
