@@ -42,7 +42,7 @@ export default function ServiceStep({ services, currency, selectedIds, onToggle,
               <div className="flex items-start justify-between gap-4">
                 <div className="flex min-w-0 gap-3">
                   {isSelected && (
-                    <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[var(--workspace-accent)] text-xs font-semibold text-white">
+                    <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[var(--workspace-accent-fill)] text-xs font-semibold text-white">
                       {order + 1}
                     </span>
                   )}

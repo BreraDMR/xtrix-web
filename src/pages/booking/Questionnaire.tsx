@@ -553,7 +553,7 @@ function QuestionnaireSession({ token }: { token: string | null }) {
           <button
             type="submit"
             disabled={submitting}
-            className="flex w-full items-center justify-center gap-2 rounded-xl bg-[var(--workspace-accent)] px-5 py-2.5 font-medium text-white hover:bg-[var(--workspace-accent-hover)] disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
+            className="flex w-full items-center justify-center gap-2 rounded-xl bg-[var(--workspace-accent-fill)] px-5 py-2.5 font-medium text-white hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
           >
             {submitting && <LoadingSpinner size="sm" />}
             {submitting ? t('questionnairePage.submitting') : t('questionnairePage.submit')}
