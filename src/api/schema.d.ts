@@ -5537,6 +5537,7 @@ export interface components {
         };
         /** ClientListItemOut */
         ClientListItemOut: {
+            attendance?: components["schemas"]["ClientAttendanceOut"] | null;
             /** Birth Date */
             birth_date?: string | null;
             /** Contact Email */
