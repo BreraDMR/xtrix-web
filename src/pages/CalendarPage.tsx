@@ -87,6 +87,16 @@ async function fetchDaySchedules(staffIds: number[], dayKey: string, signal?: Ab
   return byStaff
 }
 
+// the month grids draw in the browser's time, like they group visits; six weeks around the 1st cover them
+const monthStart = (date: Date) => new Date(date.getFullYear(), date.getMonth(), 1)
+
+function monthGridRange(month: Date) {
+  return {
+    start: new Date(month.getFullYear(), month.getMonth(), 1 - 7).toISOString(),
+    end: new Date(month.getFullYear(), month.getMonth() + 1, 1 + 14).toISOString(),
+  }
+}
+
 export default function CalendarPage() {
   const { t } = useTranslation()
   const { user, sessionRevision } = useAuthStore()
@@ -115,11 +125,18 @@ export default function CalendarPage() {
     return { start: timelineIso(first, 0, timeZone), end: timelineIso(addCalendarDays(first, view === 'week' ? 7 : 1), 0, timeZone) }
   }, [dayKey, weekKey, view, timeZone])
 
+  // the month views read their visible grid only: the whole history of a busy salon is hundreds of pages
+  const [month, setMonth] = useState(() => monthStart(new Date()))
+  const monthRange = useMemo(() => monthGridRange(month), [month])
   const legacyQuery = useQuery<VisitOut[]>({
-    queryKey: ['visits', 'calendar', 'all', sessionRevision, user?.id, user?.business_id, user?.employer_id],
-    queryFn: ({ signal }) => fetchVisits(undefined, undefined, signal),
+    queryKey: ['visits', 'calendar', 'month', sessionRevision, user?.id, user?.business_id, user?.employer_id, monthRange.start, monthRange.end],
+    queryFn: ({ signal }) => fetchVisits(monthRange.start, monthRange.end, signal),
     enabled: !isRangeView,
   })
+  const followMonth = (date: Date) => {
+    const next = monthStart(date)
+    if (next.getTime() !== month.getTime()) setMonth(next)
+  }
   const { data: visits, refetch } = legacyQuery
 
   const rangeQuery = useQuery<VisitOut[]>({
@@ -246,17 +263,16 @@ export default function CalendarPage() {
         : t('calendar.advancedViewDescription')
 
   const rangeEmpty = isRangeView && !rangeQuery.isLoading && !rangeQuery.isError && (rangeQuery.data?.length ?? 0) === 0
+  const monthEmpty = !isRangeView && !legacyQuery.isLoading && !legacyQuery.isError && (visits?.length ?? 0) === 0
   // an empty day is not an empty salon: the first-visit hint waits until we know there are none at all
   const anyVisit = useQuery({
     queryKey: ['visits', 'calendar', 'any', sessionRevision, user?.id, user?.business_id, user?.employer_id],
     queryFn: async ({ signal }) => (await api.get<Schema<'PaginatedResponse_VisitOut_'>>('/visits/', {
       params: { page: 1, per_page: 1 }, signal,
     })).data.total,
-    enabled: rangeEmpty,
+    enabled: rangeEmpty || monthEmpty,
   })
-  const showHint = isRangeView
-    ? rangeEmpty && anyVisit.data === 0
-    : !legacyQuery.isLoading && !legacyQuery.isError && Array.isArray(visits) && visits.length === 0
+  const showHint = (rangeEmpty || monthEmpty) && anyVisit.data === 0
 
   const goToToday = () => setPickedDay(null)
 
@@ -344,9 +360,9 @@ export default function CalendarPage() {
         ) : legacyQuery.isLoading ? (
           <div className="flex h-64 items-center justify-center"><LoadingSpinner size="lg" /></div>
         ) : view === 'simple' ? (
-          <SimpleCalendar visits={visits || []} onRefresh={() => refetch()} />
+          <SimpleCalendar visits={visits || []} onRefresh={() => refetch()} month={month} onMonthChange={followMonth} />
         ) : (
-          <Calendar visits={visits || []} onRefresh={() => refetch()} />
+          <Calendar visits={visits || []} onRefresh={() => refetch()} month={month} onMonthChange={followMonth} />
         ))}
       </div>
 

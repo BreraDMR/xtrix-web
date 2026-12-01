@@ -14,13 +14,19 @@ import type { VisitOut } from '../api/types'
 interface SimpleCalendarProps {
   visits: VisitOut[]
   onRefresh: () => void
+  // the month on screen; the page reads visits for it
+  month?: Date
+  onMonthChange?: (month: Date) => void
 }
 
-export default function SimpleCalendar({ visits, onRefresh }: SimpleCalendarProps) {
+const sameMonth = (a: Date, b: Date) => a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth()
+
+export default function SimpleCalendar({ visits, onRefresh, month, onMonthChange }: SimpleCalendarProps) {
   const { t } = useTranslation()
   const locale = useLocaleStore((state) => state.locale)
   const queryClient = useQueryClient()
-  const [selectedDate, setSelectedDate] = useState<Date>(new Date())
+  const [selectedDate, setSelectedDate] = useState<Date>(() => month && !sameMonth(month, new Date()) ? month : new Date())
+  const [shownMonth, setShownMonth] = useState<Date>(() => month ?? new Date())
   const [selectedSlot, setSelectedSlot] = useState<{ start: Date; end: Date } | null>(null)
   const [editingVisitId, setEditingVisitId] = useState<number | undefined>()
   const [showForm, setShowForm] = useState(false)
@@ -88,22 +94,20 @@ export default function SimpleCalendar({ visits, onRefresh }: SimpleCalendarProp
     )
   }
 
-  const totalEventsThisMonth = useMemo(() => {
-    const currentMonth = selectedDate.getMonth()
-    const currentYear = selectedDate.getFullYear()
-    return visits.filter((visit) => {
-      const visitDate = new Date(visit.date_start)
-      return visitDate.getMonth() === currentMonth && visitDate.getFullYear() === currentYear
-    }).length
-  }, [visits, selectedDate])
+  // the page also hands over the edges of the neighbouring months; the counts are for the month on screen
+  const monthVisits = useMemo(
+    () => visits.filter((visit) => sameMonth(new Date(visit.date_start), shownMonth)),
+    [visits, shownMonth],
+  )
+  const totalEventsThisMonth = monthVisits.length
 
   const dayVisits = visitsByDate[format(selectedDate, 'yyyy-MM-dd')] || []
 
   const insights = [
-    { label: t('visits.completed'), value: visits.filter((v) => v.status === 'completed').length },
-    { label: t('visits.planned'), value: visits.filter((v) => v.status === 'planned').length },
-    { label: t('visits.inProgress'), value: visits.filter((v) => v.status === 'in_progress').length },
-    { label: t('visits.cancelled'), value: visits.filter((v) => v.status === 'cancelled').length },
+    { label: t('visits.completed'), value: monthVisits.filter((v) => v.status === 'completed').length },
+    { label: t('visits.planned'), value: monthVisits.filter((v) => v.status === 'planned').length },
+    { label: t('visits.inProgress'), value: monthVisits.filter((v) => v.status === 'in_progress').length },
+    { label: t('visits.cancelled'), value: monthVisits.filter((v) => v.status === 'cancelled').length },
   ]
 
   return (
@@ -126,6 +130,12 @@ export default function SimpleCalendar({ visits, onRefresh }: SimpleCalendarProp
             }
           }}
           value={selectedDate}
+          defaultActiveStartDate={month}
+          onActiveStartDateChange={({ activeStartDate, view }) => {
+            if (view !== 'month' || !activeStartDate) return
+            setShownMonth(activeStartDate)
+            onMonthChange?.(activeStartDate)
+          }}
           onClickDay={handleDateClick}
           tileContent={tileContent}
           className="w-full"

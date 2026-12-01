@@ -12,16 +12,24 @@ import type { VisitOut } from '../api/types'
 interface CalendarProps {
   visits: VisitOut[]
   onRefresh: () => void
+  // the month on screen; the page reads visits for it
+  month?: Date
+  onMonthChange?: (month: Date) => void
 }
 
-export default function Calendar({ visits, onRefresh }: CalendarProps) {
+export default function Calendar({ visits, onRefresh, month, onMonthChange }: CalendarProps) {
   const { t } = useTranslation()
   const locale = useLocaleStore((state) => state.locale)
   const queryClient = useQueryClient()
   const [selectedSlot, setSelectedSlot] = useState<{ start: Date; end: Date } | null>(null)
   const [editingVisitId, setEditingVisitId] = useState<number | undefined>()
   const [showForm, setShowForm] = useState(false)
-  const [currentMonth, setCurrentMonth] = useState(new Date())
+  const [ownMonth, setOwnMonth] = useState(() => month ?? new Date())
+  const currentMonth = month ?? ownMonth
+  const setCurrentMonth = (next: Date) => {
+    setOwnMonth(next)
+    onMonthChange?.(next)
+  }
   const [selectedDay, setSelectedDay] = useState<Date | null>(null)
   
   const dateLocale = locale === 'ru' ? ru : locale === 'cz' ? cs : enUS
