@@ -60,3 +60,9 @@ it('tells a specialist the finance page is closed instead of offering a retry', 
   expect(screen.queryByText('Unable to load data')).not.toBeInTheDocument()
   expect(screen.queryByRole('button', { name: 'Retry' })).not.toBeInTheDocument()
 })
+it('retries a failed collection with the shared danger button', async () => {
+  vi.mocked(api.get).mockRejectedValue(apiError(500, 'failed'))
+  renderWithProviders(<Clients />)
+  const alert = await screen.findByRole('alert')
+  expect(within(alert).getByRole('button', { name: 'Retry' })).toHaveClass('ui-button', 'ui-button-danger')
+})
