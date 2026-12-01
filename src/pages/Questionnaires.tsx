@@ -53,7 +53,7 @@ export default function Questionnaires() {
     const status = apiErrorStatus(questionnaires.error)
     if (status === 404 || status === 403) {
       return (
-        <div className="rounded-lg border border-amber-200 bg-amber-50 p-6 text-amber-900 dark:border-amber-900/40 dark:bg-amber-900/20 dark:text-amber-100">
+        <div className="rounded-lg border border-[color-mix(in_srgb,var(--tint-amber-ink)_30%,transparent)] bg-[var(--tint-amber)] p-6 text-[var(--tint-amber-ink)]">
           {status === 404 ? t('questionnaires.businessRequired') : t('questionnaires.noAccess')}
         </div>
       )

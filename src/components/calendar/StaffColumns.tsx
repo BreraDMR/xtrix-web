@@ -133,7 +133,7 @@ export default function StaffColumns({
           {hasSchedule && (
             <div className="mb-2 flex flex-wrap items-center gap-3 text-[11px] text-[var(--workspace-muted)]">
               <span className="inline-flex items-center gap-1.5">
-                <span className="h-2.5 w-4 rounded-sm border border-dashed border-emerald-400/60 bg-emerald-50/50 dark:border-emerald-700/70 dark:bg-emerald-950/25" />
+                <span className="h-2.5 w-4 rounded-sm border border-dashed border-[color-mix(in_srgb,var(--tint-green-ink)_60%,transparent)] bg-[var(--tint-green)]" />
                 {t('calendar.free')}
               </span>
               <span className="inline-flex items-center gap-1.5">

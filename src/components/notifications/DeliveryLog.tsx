@@ -121,7 +121,7 @@ export default function DeliveryLog() {
       {retry.isSuccess && (
         <p
           role="status"
-          className="mt-4 rounded-md bg-emerald-50 px-3 py-2 text-sm text-emerald-800 dark:bg-emerald-950 dark:text-emerald-200"
+          className="mt-4 rounded-md bg-[var(--tint-green)] px-3 py-2 text-sm text-[var(--tint-green-ink)]"
         >
           {t('notifications.delivery.retryQueued')}
         </p>
@@ -129,7 +129,7 @@ export default function DeliveryLog() {
       {retry.isError && (
         <p
           role="alert"
-          className="mt-4 rounded-md bg-red-50 px-3 py-2 text-sm text-red-700 dark:bg-red-950 dark:text-red-200"
+          className="mt-4 rounded-md bg-[var(--tint-red)] px-3 py-2 text-sm text-[var(--tint-red-ink)]"
         >
           {apiErrorMessage(retry.error, t('notifications.delivery.retryError'))}
         </p>
@@ -142,13 +142,13 @@ export default function DeliveryLog() {
       ) : deliveries.isError ? (
         <div
           role="alert"
-          className="mt-4 rounded-lg border border-red-200 bg-red-50 p-4 text-sm text-red-800 dark:border-red-800 dark:bg-red-950 dark:text-red-200"
+          className="mt-4 rounded-lg border border-[color-mix(in_srgb,var(--tint-red-ink)_30%,transparent)] bg-[var(--tint-red)] p-4 text-sm text-[var(--tint-red-ink)]"
         >
           <p>{t('notifications.delivery.loadError')}</p>
           <button
             type="button"
             onClick={() => void deliveries.refetch()}
-            className="mt-2 rounded-md border border-red-300 px-3 py-1.5 font-medium hover:bg-red-100 dark:border-red-700 dark:hover:bg-red-900"
+            className="mt-2 rounded-md border border-[color-mix(in_srgb,var(--tint-red-ink)_30%,transparent)] px-3 py-1.5 font-medium hover:bg-[var(--tint-red)]"
           >
             {t('common.retry')}
           </button>
@@ -180,7 +180,7 @@ export default function DeliveryLog() {
                       </p>
                       {row.last_error && (
                         <p
-                          className="mt-1 break-words text-xs text-red-700 dark:text-red-300"
+                          className="mt-1 break-words text-xs text-[var(--tint-red-ink)]"
                           title={row.last_error}
                         >
                           {t('notifications.delivery.error')}: {row.last_error}

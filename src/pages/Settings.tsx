@@ -229,10 +229,10 @@ export default function Settings() {
               </div>
             )}
             {updateCurrencyMutation.isSuccess && (
-              <div className="mt-4 text-sm text-green-600 dark:text-green-400">{t('settings.saved')}</div>
+              <div className="mt-4 text-sm text-[var(--tint-green-ink)]">{t('settings.saved')}</div>
             )}
             {updateCurrencyMutation.isError && (
-              <div className="mt-4 text-sm text-red-600 dark:text-red-400">{t('settings.error_saving')}</div>
+              <div className="mt-4 text-sm text-[var(--tint-red-ink)]">{t('settings.error_saving')}</div>
             )}
           </Card>
         )}
@@ -479,10 +479,10 @@ export default function Settings() {
             </Button>
           </div>
           {onboardingSaved && (
-            <p className="mt-3 text-sm text-green-600 dark:text-green-400">{t('onboarding.settings.saved')}</p>
+            <p className="mt-3 text-sm text-[var(--tint-green-ink)]">{t('onboarding.settings.saved')}</p>
           )}
           {updateOnboarding.isError && (
-            <p className="mt-3 text-sm text-red-600 dark:text-red-400">{apiErrorMessage(updateOnboarding.error, t('onboarding.settings.saveError'))}</p>
+            <p className="mt-3 text-sm text-[var(--tint-red-ink)]">{apiErrorMessage(updateOnboarding.error, t('onboarding.settings.saveError'))}</p>
           )}
         </Card>
 
@@ -493,10 +493,10 @@ export default function Settings() {
           </div>
         )}
         {updatePreferencesMutation.isSuccess && (
-          <div className="text-center text-sm text-green-600 dark:text-green-400">{t('settings.saved')}</div>
+          <div className="text-center text-sm text-[var(--tint-green-ink)]">{t('settings.saved')}</div>
         )}
         {updatePreferencesMutation.isError && (
-          <div className="text-center text-sm text-red-600 dark:text-red-400">{t('settings.error_saving')}</div>
+          <div className="text-center text-sm text-[var(--tint-red-ink)]">{t('settings.error_saving')}</div>
         )}
         </div>
       </div>

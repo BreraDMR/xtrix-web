@@ -76,7 +76,7 @@ function TourDialog({ update }: { update: ReturnType<typeof useUpdateOnboarding>
         <p className="mt-2 text-sm text-[var(--workspace-muted)]">{t(step.body)}</p>
 
         {update.isError && (
-          <p role="alert" className="mt-3 text-sm text-red-600 dark:text-red-400">
+          <p role="alert" className="mt-3 text-sm text-[var(--tint-red-ink)]">
             {apiErrorMessage(update.error, t('onboarding.error.save'))}
           </p>
         )}

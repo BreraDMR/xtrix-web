@@ -86,8 +86,8 @@ export default function MySalary() {
   if (user?.role !== 'employee' && user?.role !== 'specialist') {
     return (
       <div className="p-6">
-        <div className="bg-yellow-50 border border-yellow-200 rounded-lg p-4 dark:bg-yellow-900/20 dark:border-yellow-800">
-          <p className="text-yellow-800 dark:text-yellow-200">{t('salary.access_denied')}</p>
+        <div className="bg-[var(--tint-amber)] border border-[color-mix(in_srgb,var(--tint-amber-ink)_30%,transparent)] rounded-lg p-4">
+          <p className="text-[var(--tint-amber-ink)]">{t('salary.access_denied')}</p>
         </div>
       </div>
     )
@@ -106,15 +106,15 @@ export default function MySalary() {
   const getAdjustmentTypeColor = (type: string) => {
     switch (type) {
       case 'bonus':
-        return 'text-green-600'
+        return 'text-[var(--tint-green-ink)]'
       case 'penalty':
-        return 'text-red-600'
+        return 'text-[var(--tint-red-ink)]'
       case 'overtime':
         return 'text-[var(--workspace-accent)]'
       case 'allowance':
         return 'text-[var(--workspace-accent)]'
       case 'deduction':
-        return 'text-orange-600'
+        return 'text-[var(--tint-amber-ink)]'
       default:
         return 'text-gray-600'
     }
@@ -123,11 +123,11 @@ export default function MySalary() {
   const getPaymentStatusIcon = (status: string) => {
     switch (status) {
       case 'completed':
-        return <LuCircleCheck className="w-5 h-5 text-green-600" />
+        return <LuCircleCheck className="w-5 h-5 text-[var(--tint-green-ink)]" />
       case 'pending':
-        return <LuCircleAlert className="w-5 h-5 text-yellow-600" />
+        return <LuCircleAlert className="w-5 h-5 text-[var(--tint-amber-ink)]" />
       case 'failed':
-        return <LuCircleX className="w-5 h-5 text-red-600" />
+        return <LuCircleX className="w-5 h-5 text-[var(--tint-red-ink)]" />
       default:
         return null
     }
@@ -205,7 +205,7 @@ export default function MySalary() {
                     {currentSalary.adjustments_total !== 0 && (
                       <div className="flex justify-between">
                         <span className="text-gray-600 dark:text-gray-400">{t('salary.adjustments')}</span>
-                        <span className={`font-medium ${currentSalary.adjustments_total > 0 ? 'text-green-600' : 'text-red-600'}`}>
+                        <span className={`font-medium ${currentSalary.adjustments_total > 0 ? 'text-[var(--tint-green-ink)]' : 'text-[var(--tint-red-ink)]'}`}>
                           {currentSalary.adjustments_total > 0 ? '+' : ''}
                           {formatCurrency(currentSalary.adjustments_total, currency)}
                         </span>
@@ -221,13 +221,13 @@ export default function MySalary() {
                       <>
                         <div className="flex justify-between">
                           <span className="text-gray-600 dark:text-gray-400">{t('salary.paid')}</span>
-                          <span className="font-medium text-red-600">
+                          <span className="font-medium text-[var(--tint-red-ink)]">
                             -{formatCurrency(currentSalary.paid_amount, currency)}
                           </span>
                         </div>
                         <div className="flex justify-between border-t border-gray-200 pt-2 mt-2 dark:border-gray-700">
                           <span className="font-semibold text-gray-900 dark:text-gray-100">{t('salary.remaining')}</span>
-                          <span className="font-bold text-lg text-green-600">
+                          <span className="font-bold text-lg text-[var(--tint-green-ink)]">
                             {formatCurrency(remainingAmount, currency)}
                           </span>
                         </div>
@@ -281,7 +281,7 @@ export default function MySalary() {
                         <span className={`font-medium ${getAdjustmentTypeColor(adj.type)}`}>
                           {t(`salary.${adj.type}`)}
                         </span>
-                        <span className={`font-semibold ${adj.amount >= 0 ? 'text-green-600' : 'text-red-600'}`}>
+                        <span className={`font-semibold ${adj.amount >= 0 ? 'text-[var(--tint-green-ink)]' : 'text-[var(--tint-red-ink)]'}`}>
                           {adj.amount >= 0 ? '+' : ''}
                           {formatCurrency(adj.amount, currency)}
                         </span>

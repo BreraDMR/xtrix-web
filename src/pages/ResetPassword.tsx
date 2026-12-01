@@ -76,7 +76,7 @@ export default function ResetPassword() {
 
         {invalid ? (
           <div className="space-y-6">
-            <p role="alert" className="rounded-lg bg-amber-50 p-4 text-sm text-amber-800 dark:bg-amber-950 dark:text-amber-200">
+            <p role="alert" className="rounded-lg bg-[var(--tint-amber)] p-4 text-sm text-[var(--tint-amber-ink)]">
               {t('reset.invalid')}
             </p>
             <Link
@@ -93,7 +93,7 @@ export default function ResetPassword() {
           </div>
         ) : done ? (
           <div className="space-y-6">
-            <p role="status" className="rounded-lg bg-green-50 p-4 text-sm text-green-800 dark:bg-green-950 dark:text-green-200">
+            <p role="status" className="rounded-lg bg-[var(--tint-green)] p-4 text-sm text-[var(--tint-green-ink)]">
               {t('reset.success')}
             </p>
             <Link
@@ -143,7 +143,7 @@ export default function ResetPassword() {
               />
             </div>
             {error && (
-              <div role="alert" className="rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-700 dark:border-red-800 dark:bg-red-900/20 dark:text-red-400">
+              <div role="alert" className="rounded-lg border border-[color-mix(in_srgb,var(--tint-red-ink)_30%,transparent)] bg-[var(--tint-red)] p-3 text-sm text-[var(--tint-red-ink)]">
                 {error}
               </div>
             )}

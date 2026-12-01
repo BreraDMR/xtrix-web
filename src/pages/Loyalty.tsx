@@ -139,10 +139,10 @@ function TransactionsList({ clientId, transactionType }: { clientId: number; tra
                 <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900 dark:text-gray-100">
                   {t(`loyalty.transaction_${transaction.transaction_type}`)}
                 </td>
-                <td className={`px-6 py-4 whitespace-nowrap text-sm ${transaction.points_amount >= 0 ? 'text-green-600' : 'text-red-600'}`}>
+                <td className={`px-6 py-4 whitespace-nowrap text-sm ${transaction.points_amount >= 0 ? 'text-[var(--tint-green-ink)]' : 'text-[var(--tint-red-ink)]'}`}>
                   {transaction.points_amount > 0 ? '+' : ''}{transaction.points_amount.toFixed(2)}
                 </td>
-                <td className={`px-6 py-4 whitespace-nowrap text-sm ${transaction.cashback_amount && transaction.cashback_amount >= 0 ? 'text-green-600' : 'text-red-600'}`}>
+                <td className={`px-6 py-4 whitespace-nowrap text-sm ${transaction.cashback_amount && transaction.cashback_amount >= 0 ? 'text-[var(--tint-green-ink)]' : 'text-[var(--tint-red-ink)]'}`}>
                   {transaction.cashback_amount !== null && transaction.cashback_amount !== undefined
                     ? `${transaction.cashback_amount >= 0 ? '+' : ''}${transaction.cashback_amount.toFixed(2)}`
                     : '-'}
@@ -440,7 +440,7 @@ export default function Loyalty() {
               <div className="flex justify-between items-center mb-6">
                 <div>
                   <h2 className="text-2xl font-bold text-gray-900 dark:text-gray-100">{t('loyalty.program_settings')}</h2>
-                  <p className={`text-sm mt-1 ${program.is_active ? 'text-green-600' : 'text-red-600'}`}>
+                  <p className={`text-sm mt-1 ${program.is_active ? 'text-[var(--tint-green-ink)]' : 'text-[var(--tint-red-ink)]'}`}>
                     {program.is_active ? t('loyalty.is_active') : t('loyalty.program_not_active')}
                   </p>
                 </div>
@@ -891,7 +891,7 @@ export default function Loyalty() {
                           <p className="text-sm text-gray-600 dark:text-gray-400">
                             {showDay(promotion.start_date)} - {showDay(promotion.end_date)}
                           </p>
-                          <p className={`text-sm mt-1 ${promotion.is_active ? 'text-green-600' : 'text-gray-500'}`}>
+                          <p className={`text-sm mt-1 ${promotion.is_active ? 'text-[var(--tint-green-ink)]' : 'text-gray-500'}`}>
                             {promotion.is_active ? 'Active' : 'Inactive'}
                           </p>
                         </div>

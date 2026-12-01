@@ -12,7 +12,7 @@ export default function StatTile({ icon: Icon, label, value, hint, tone, classNa
 }) {
   return <div className={`x-stat ${className}`}>
     <dt className="x-stat-label"><span className="x-icon" aria-hidden="true"><Icon /></span>{label}</dt>
-    <dd className={`x-stat-value [overflow-wrap:break-word] ${tone === 'negative' ? 'text-red-600 dark:text-red-400' : ''}`}>
+    <dd className={`x-stat-value [overflow-wrap:break-word] ${tone === 'negative' ? 'text-[var(--tint-red-ink)]' : ''}`}>
       {tone === 'positive' ? <span className="x-gradient-text">{value}</span> : value}
     </dd>
     {hint != null && <dd className="mt-2 text-xs text-[var(--workspace-muted)]">{hint}</dd>}

@@ -132,7 +132,7 @@ export default function Employees() {
               { key: 'hired_at', label: t('employees.hired_at'), format: value => value ? new Date(value).toLocaleDateString() : '-' },
             ]} filename={`employees-${today()}`} title={t('export.employeesReport')} reportTypes={[t('export.employeesReport')]} dataType="filtered" /></div>}
         </div>
-        {fireEmployeeMutation.isError && <p role="alert" className="px-4 py-3 text-sm text-red-700 dark:text-red-300">{apiErrorMessage(fireEmployeeMutation.error, t('common.error_saving'))}</p>}
+        {fireEmployeeMutation.isError && <p role="alert" className="px-4 py-3 text-sm text-[var(--tint-red-ink)]">{apiErrorMessage(fireEmployeeMutation.error, t('common.error_saving'))}</p>}
         <div role="region" aria-label={t('employees.title')} tabIndex={0} className="overflow-x-auto">
           <table className="w-full min-w-[960px] table-fixed">
             <thead className="bg-[var(--workspace-bg)]">
@@ -164,7 +164,7 @@ export default function Employees() {
                       <td className="px-3 py-2 align-top"><div className="flex flex-col items-end gap-1">
                         {canEdit && <Button variant="quiet" className="min-h-8 px-2 py-1 text-xs" onClick={() => { setEditingId(employee.id); setShowForm(true) }}>{t('common.edit')}</Button>}
                         <Button variant="quiet" className="min-h-8 px-2 py-1 text-xs" onClick={() => navigate(`/employees/${employee.id}/salary`)}>{t('employees.salary')}</Button>
-                        {canEdit && employee.is_active && <Button variant="quiet" disabled={fireEmployeeMutation.isPending} className="min-h-8 px-2 py-1 text-xs text-red-600 dark:text-red-400"
+                        {canEdit && employee.is_active && <Button variant="quiet" disabled={fireEmployeeMutation.isPending} className="min-h-8 px-2 py-1 text-xs text-[var(--tint-red-ink)]"
                           onClick={() => { if (window.confirm(t('employees.confirm_fire').replace('{name}', contact(employee, 'full_name') || t('employees.unknown')))) fireEmployeeMutation.mutate(employee.id) }}>{t('employees.fire')}</Button>}
                       </div></td>
                     </tr>)}

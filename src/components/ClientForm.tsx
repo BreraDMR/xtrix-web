@@ -156,13 +156,13 @@ export default function ClientForm({ clientId, onSuccess, onCancel, onOpenExisti
   return (
     <form onSubmit={handleSubmit} className="space-y-4">
       {existing && (
-        <div role="alert" className="p-3 bg-yellow-50 border border-yellow-200 rounded-lg text-sm text-yellow-900 flex flex-wrap items-center gap-3">
+        <div role="alert" className="p-3 bg-[var(--tint-amber)] border border-[color-mix(in_srgb,var(--tint-amber-ink)_30%,transparent)] rounded-lg text-sm text-[var(--tint-amber-ink)] flex flex-wrap items-center gap-3">
           <span className="flex-1">{existing.message}</span>
           {onOpenExisting && (
             <button
               type="button"
               onClick={() => onOpenExisting(existing.id)}
-              className="px-3 py-1.5 bg-white border border-yellow-300 rounded-md font-medium hover:bg-yellow-100 dark:bg-gray-800"
+              className="px-3 py-1.5 bg-white border border-[color-mix(in_srgb,var(--tint-amber-ink)_30%,transparent)] rounded-md font-medium hover:bg-[var(--tint-amber)] dark:bg-gray-800"
             >
               {t('clientForm.openExisting')}
             </button>
@@ -170,7 +170,7 @@ export default function ClientForm({ clientId, onSuccess, onCancel, onOpenExisti
         </div>
       )}
       {errors._general && (
-        <div className="p-3 bg-red-50 border border-red-200 rounded-lg">
+        <div className="p-3 bg-[var(--tint-red)] border border-[color-mix(in_srgb,var(--tint-red-ink)_30%,transparent)] rounded-lg">
           <FormError message={errors._general} />
         </div>
       )}
@@ -190,7 +190,7 @@ export default function ClientForm({ clientId, onSuccess, onCancel, onOpenExisti
             }
           }}
           className={`w-full px-3 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-purple-500 ${
-            errors.full_name ? 'border-red-500' : 'border-gray-300'
+            errors.full_name ? 'border-[color-mix(in_srgb,var(--tint-red-ink)_60%,transparent)]' : 'border-gray-300'
           }`}
         />
       </FormField>
@@ -207,7 +207,7 @@ export default function ClientForm({ clientId, onSuccess, onCancel, onOpenExisti
               }
             }}
             className={`w-full px-3 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-purple-500 ${
-              errors.birth_date ? 'border-red-500' : 'border-gray-300'
+              errors.birth_date ? 'border-[color-mix(in_srgb,var(--tint-red-ink)_60%,transparent)]' : 'border-gray-300'
             }`}
           />
         </FormField>
@@ -221,7 +221,7 @@ export default function ClientForm({ clientId, onSuccess, onCancel, onOpenExisti
               }
             }}
             className={`w-full px-3 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-purple-500 ${
-              errors.gender ? 'border-red-500' : 'border-gray-300'
+              errors.gender ? 'border-[color-mix(in_srgb,var(--tint-red-ink)_60%,transparent)]' : 'border-gray-300'
             }`}
           >
             <option value="">{t('clientForm.select')}</option>
@@ -247,7 +247,7 @@ export default function ClientForm({ clientId, onSuccess, onCancel, onOpenExisti
             }
           }}
           className={`w-full px-3 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-purple-500 ${
-            errors.contact_phone ? 'border-red-500' : 'border-gray-300'
+            errors.contact_phone ? 'border-[color-mix(in_srgb,var(--tint-red-ink)_60%,transparent)]' : 'border-gray-300'
           }`}
         />
       </FormField>
@@ -267,7 +267,7 @@ export default function ClientForm({ clientId, onSuccess, onCancel, onOpenExisti
             }
           }}
           className={`w-full px-3 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-purple-500 ${
-            errors.contact_email ? 'border-red-500' : 'border-gray-300'
+            errors.contact_email ? 'border-[color-mix(in_srgb,var(--tint-red-ink)_60%,transparent)]' : 'border-gray-300'
           }`}
         />
       </FormField>

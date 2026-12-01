@@ -154,7 +154,7 @@ export default function LoyaltyAnalytics() {
                     <td className="px-6 py-4 whitespace-nowrap text-sm text-[var(--workspace-accent)]">
                       {client.points?.toFixed(0) || '0'}
                     </td>
-                    <td className="px-6 py-4 whitespace-nowrap text-sm text-green-600">
+                    <td className="px-6 py-4 whitespace-nowrap text-sm text-[var(--tint-green-ink)]">
                       {client.cashback == null ? '—' : `${client.cashback} ${client.cashback_currency ?? ''}`.trim()}
                     </td>
                   </tr>

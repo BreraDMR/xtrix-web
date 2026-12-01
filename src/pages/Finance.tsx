@@ -322,7 +322,7 @@ export default function Finance() {
                     </td>
                     <td className="px-3 py-3 text-right align-top text-[15px] font-semibold tabular-nums tracking-[-0.01em] [overflow-wrap:anywhere] sm:px-5">{expenseAmount(expense.amount, expense.currency)}</td>
                     {(user?.role === 'admin' || user?.role === 'business_owner') && <td className="px-1 py-3 text-right align-top sm:px-4">
-                      <Button variant="quiet" aria-label={t('common.delete')} title={t('common.delete')} className="min-h-8 px-1.5 py-1 text-red-600 dark:text-red-400"
+                      <Button variant="quiet" aria-label={t('common.delete')} title={t('common.delete')} className="min-h-8 px-1.5 py-1 text-[var(--tint-red-ink)]"
                         onClick={() => { if (confirm(t('finance.confirm_delete'))) deleteMutation.mutate(expense.id) }}><LuTrash2 /></Button>
                     </td>}
                   </tr>)}
@@ -457,10 +457,10 @@ function ExpenseForm({
                   min="0"
                   value={formData.amount}
                   onChange={(e) => setFormData({ ...formData, amount: e.target.value })}
-                  className={`ui-input ${errors.amount ? '!border-red-500' : ''}`}
+                  className={`ui-input ${errors.amount ? '!border-[color-mix(in_srgb,var(--tint-red-ink)_60%,transparent)]' : ''}`}
                   required
                 />
-                {errors.amount && <p className="text-red-500 text-xs mt-1">{errors.amount}</p>}
+                {errors.amount && <p className="text-[var(--tint-red-ink)] text-xs mt-1">{errors.amount}</p>}
               </div>
               <div>
                 <label className="mb-1.5 block text-xs font-medium text-[var(--workspace-muted)]">
@@ -486,11 +486,11 @@ function ExpenseForm({
                 type="date"
                 value={formData.expense_date}
                 onChange={(e) => setFormData({ ...formData, expense_date: e.target.value })}
-                className={`ui-input ${errors.expense_date ? '!border-red-500' : ''}`}
+                className={`ui-input ${errors.expense_date ? '!border-[color-mix(in_srgb,var(--tint-red-ink)_60%,transparent)]' : ''}`}
                 required
               />
               {errors.expense_date && (
-                <p className="text-red-500 text-xs mt-1">{errors.expense_date}</p>
+                <p className="text-[var(--tint-red-ink)] text-xs mt-1">{errors.expense_date}</p>
               )}
             </div>
 

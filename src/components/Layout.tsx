@@ -231,7 +231,7 @@ export default function Layout() {
           </div>
         </header>
         <main id="workspace-main" className="crm-main mx-auto w-full min-w-0 max-w-[1540px] flex-1 p-4 pt-6 pb-[calc(88px+env(safe-area-inset-bottom))] sm:p-6 sm:pb-[calc(88px+env(safe-area-inset-bottom))] lg:p-8">
-          {offline && <div role="status" className="mb-5 rounded-xl bg-amber-50 p-4 text-sm text-amber-900 dark:bg-amber-900/20 dark:text-amber-100">{t('common.offline')}</div>}
+          {offline && <div role="status" className="mb-5 rounded-xl bg-[var(--tint-amber)] p-4 text-sm text-[var(--tint-amber-ink)]">{t('common.offline')}</div>}
           {createdVisit && <div role="status" aria-labelledby="visit-created-title"
             className="mb-5 flex flex-wrap items-center gap-x-3 gap-y-1 rounded-xl border border-[var(--workspace-line)] bg-[var(--workspace-panel)] px-4 py-2.5 text-sm shadow-sm">
             <LuCircleCheck aria-hidden="true" className="h-4 w-4 shrink-0 text-[var(--tone-success)]" />

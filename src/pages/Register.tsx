@@ -301,7 +301,7 @@ export default function Register() {
           )}
 
           {error && (
-            <div className="p-3 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 text-red-700 dark:text-red-400 rounded-lg text-sm animate-slide-in">
+            <div className="p-3 bg-[var(--tint-red)] border border-[color-mix(in_srgb,var(--tint-red-ink)_30%,transparent)] text-[var(--tint-red-ink)] rounded-lg text-sm animate-slide-in">
               {error}
             </div>
           )}
