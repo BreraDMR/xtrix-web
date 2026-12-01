@@ -229,6 +229,17 @@ describe('client portal', () => {
     expect(screen.queryByRole('alert')).not.toBeInTheDocument()
   })
 
+  it('shows a failed section with the shared danger button', async () => {
+    sessionStorage.setItem('client_portal_token', TOKEN)
+    const read = routes({ '/public/client-portal/session': session, '/public/client-portal/visits': visits,
+      '/public/client-portal/loyalty': loyalty, '/public/client-portal/questionnaires': questionnaires })
+    vi.mocked(api.get).mockImplementation((url, config) => url === '/public/client-portal/loyalty'
+      ? Promise.reject(apiError(503, 'Unavailable')) : read(url, config))
+    renderPortal()
+    const alert = await screen.findByRole('alert')
+    expect(within(alert).getByRole('button', { name: 'Retry' })).toHaveClass('ui-button', 'ui-button-danger')
+  })
+
   it.each(['loyalty', 'questionnaires'])('does not wait for slow %s before showing visits', async section => {
     sessionStorage.setItem('client_portal_token', TOKEN)
     const read = routes({ '/public/client-portal/session': session, '/public/client-portal/visits': visits,
