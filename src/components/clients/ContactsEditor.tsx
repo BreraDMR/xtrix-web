@@ -100,7 +100,7 @@ export default function ContactsEditor({ rows, onChange, errors = {} }: Contacts
                         type="button"
                         onClick={() => remove(row)}
                         aria-label={`${t('contacts.remove')}: ${name}`}
-                        className="ml-auto text-sm text-red-600 hover:underline"
+                        className="ml-auto text-sm text-[var(--tint-red-ink)] hover:underline"
                       >
                         {t('contacts.remove')}
                       </button>
