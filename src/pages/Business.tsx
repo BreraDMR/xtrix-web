@@ -1,6 +1,6 @@
 import { useTranslation } from '../hooks/useTranslation'
 import { useEffect, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useSearchParams } from 'react-router-dom'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { LuCircleAlert, LuCircleCheck } from 'react-icons/lu'
 import api from '../api/client'
@@ -14,6 +14,8 @@ import type { BusinessOut, PublicBookingSettingsOut } from '../api/types'
 import { effectiveAssistant } from '../i18n/assistant'
 import Button from '../ui/Button'
 import StatusBadge from '../ui/StatusBadge'
+import Tabs from '../ui/Tabs'
+import FeatureSwitches from '../components/business/FeatureSwitches'
 
 export default function Business() {
   const { user } = useAuthStore()
@@ -22,6 +24,13 @@ export default function Business() {
   const [showForm, setShowForm] = useState(false)
   const [editingId, setEditingId] = useState<number | undefined>()
   const queryClient = useQueryClient()
+  // ?tab=features opens the switches directly, so other screens can link there
+  const [searchParams, setSearchParams] = useSearchParams()
+  const tab = searchParams.get('tab') === 'features' ? 'features' : 'profile'
+  const businessTabs = [
+    { id: 'profile', label: t('business.tabs.profile') },
+    { id: 'features', label: t('business.tabs.features') },
+  ] as const
 
   const { data: business, isLoading } = useQuery<BusinessOut | null>({
     queryKey: ['business', 'me'],
@@ -76,7 +85,7 @@ export default function Business() {
             {t('business.create')}
           </Button>
         )}
-        {!showForm && business && (
+        {!showForm && business && tab === 'profile' && (
           <Button
             onClick={() => {
               setEditingId(business.id)
@@ -100,6 +109,14 @@ export default function Business() {
           />
         </div>
       ) : business ? (
+        <>
+        <Tabs
+          tabs={businessTabs}
+          value={tab}
+          onChange={id => setSearchParams(id === 'features' ? { tab: id } : {}, { replace: true })}
+          label={t('business.tabs.label')}
+        />
+        {tab === 'features' ? <FeatureSwitches /> : (
         <div className="space-y-6">
           <div className="ui-card rounded-lg p-6">
             <div className="space-y-4">
@@ -142,6 +159,8 @@ export default function Business() {
           </div>
           <PublicBookingCard />
         </div>
+        )}
+        </>
       ) : (
         <div className="ui-card rounded-lg p-6 text-center">
           <p className="text-gray-500 mb-4 dark:text-gray-400">{t('business.empty')}</p>

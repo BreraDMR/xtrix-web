@@ -9,6 +9,7 @@ export type ClientCreate = Schema<'ClientCreate'>
 export type ClientUpdate = Schema<'ClientUpdate'>
 export type ClientContactIn = Schema<'ClientContactIn'>
 export type ClientContactOut = Schema<'ClientContactOut'>
+export type FeatureStateOut = Schema<'FeatureStateOut'>
 export type ClientLanguage = ClientOut['language']
 export type ClientOverviewOut = Schema<'ClientOverviewOut'>
 export type ClientOverviewVisit = Schema<'ClientOverviewVisit'>
