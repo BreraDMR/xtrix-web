@@ -10,6 +10,8 @@ vi.mock('../api/client', () => ({ default: { get: vi.fn(), post: vi.fn(), put: v
 async function openProgramForm() {
   renderWithProviders(<Loyalty />)
   await userEvent.click(await screen.findByRole('button', { name: 'Create Program' }))
+  // the rate is a required number; a real browser never sends it empty
+  fireEvent.change(document.querySelector('input[name="points_per_currency"]')!, { target: { value: '1' } })
   fireEvent.submit(document.querySelector('form')!)
 }
 
