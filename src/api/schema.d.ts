@@ -5394,6 +5394,58 @@ export interface components {
             /** Token */
             token: string;
         };
+        /** ClientListItemOut */
+        ClientListItemOut: {
+            /** Birth Date */
+            birth_date?: string | null;
+            /** Contact Email */
+            contact_email?: string | null;
+            /** Contact Phone */
+            contact_phone?: string | null;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Full Name */
+            full_name: string;
+            /**
+             * Gender
+             * @description male|female|other
+             */
+            gender?: string | null;
+            /** Id */
+            id: number;
+            /**
+             * Language
+             * @description Language of messages sent to the client: en, ru, cz
+             * @default ru
+             * @enum {string}
+             */
+            language: "en" | "ru" | "cz";
+            /** Location Lat */
+            location_lat?: number | null;
+            /** Location Lon */
+            location_lon?: number | null;
+            loyalty?: components["schemas"]["ClientListLoyalty"] | null;
+            /** Owner Id */
+            owner_id?: number | null;
+        };
+        /**
+         * ClientListLoyalty
+         * @description What the clients list shows per row; cashback stays per currency, never summed.
+         */
+        ClientListLoyalty: {
+            /** Cashback Balances */
+            cashback_balances?: components["schemas"]["CashbackBalanceOut"][];
+            /** Level Name */
+            level_name?: string | null;
+            /**
+             * Points
+             * @default 0
+             */
+            points: number;
+        };
         /** ClientLoyaltyBalance */
         ClientLoyaltyBalance: {
             /** Business Id */
@@ -8205,10 +8257,10 @@ export interface components {
             /** Total */
             total: number;
         };
-        /** PaginatedResponse[ClientOut] */
-        PaginatedResponse_ClientOut_: {
+        /** PaginatedResponse[ClientListItemOut] */
+        PaginatedResponse_ClientListItemOut_: {
             /** Items */
-            items: components["schemas"]["ClientOut"][];
+            items: components["schemas"]["ClientListItemOut"][];
             /** Page */
             page: number;
             /** Pages */
@@ -15313,7 +15365,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["PaginatedResponse_ClientOut_"];
+                    "application/json": components["schemas"]["PaginatedResponse_ClientListItemOut_"];
                 };
             };
             /** @description Validation Error */

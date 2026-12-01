@@ -8,7 +8,6 @@ import { useState, useEffect } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import api from '../api/client'
-import { apiErrorStatus } from '../api/errors'
 import ClientForm from '../components/ClientForm'
 import LoadingSpinner from '../components/LoadingSpinner'
 import TableSortHeader from '../components/TableSortHeader'
@@ -24,14 +23,14 @@ import StatTile from '../ui/StatTile'
 import Avatar from '../ui/Avatar'
 import { useTranslation } from '../hooks/useTranslation'
 import { useBusinessCurrency } from '../hooks/useBusinessCurrency'
-import { formatCurrency } from '../utils/currency'
+import { CURRENCY_SYMBOLS, formatCurrency, type Currency } from '../utils/currency'
 import { SortConfig } from '../utils/table'
-import type { ClientOut, ClientPage, Schema } from '../api/types'
+import type { ClientListItemOut, ClientListLoyalty, ClientPage, Schema } from '../api/types'
 import { showDay, today } from '../utils/dates'
 import { allPages } from '../api/allPages'
 import { useAuthStore } from '../store/authStore'
 
-type Client = ClientOut
+type Client = ClientListItemOut
 
 // the columns the directory can sort by; anything else in the URL falls back to the default order
 const SORT_KEYS = ['full_name', 'contact_phone', 'contact_email'] as const
@@ -66,48 +65,29 @@ function ClientStats() {
   </dl>
 }
 
-function ClientLoyaltyBalance({ clientId }: { clientId: number }) {
+function ClientLoyaltyBalance({ loyalty }: { loyalty: ClientListLoyalty | null | undefined }) {
   const { t } = useTranslation()
-  const currency = useBusinessCurrency()
-  const { data: balance, isLoading } = useQuery({
-    queryKey: ['client-loyalty-balance', clientId],
-    queryFn: async () => {
-      try {
-        const { data } = await api.get(`/loyalty/balance/${clientId}`)
-        return data
-      } catch (error) {
-        if (apiErrorStatus(error) === 404) {
-          return null
-        }
-        return null
-      }
-    },
-    retry: false,
-  })
-
-  if (isLoading) {
-    return <span className="text-[var(--workspace-muted)]">…</span>
-  }
-
-  if (!balance || (balance.points === 0 && balance.cashback === 0)) {
+  // wallets of unknown currency are old history waiting for review; the client card shows them
+  const wallets = (loyalty?.cashback_balances ?? []).filter(wallet => wallet.currency && Number(wallet.amount) > 0)
+  if (!loyalty || (loyalty.points <= 0 && wallets.length === 0 && !loyalty.level_name)) {
     return <span className="text-[var(--workspace-muted)]">—</span>
   }
 
   return (
     <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
-      {balance.points > 0 && (
+      {loyalty.points > 0 && (
         <span className="text-sm font-medium tabular-nums text-[var(--workspace-accent)]">
-          {balance.points.toFixed(0)} {t('loyalty.points')}
+          {loyalty.points.toFixed(0)} {t('loyalty.points')}
         </span>
       )}
-      {balance.cashback > 0 && (
-        <span className="text-sm font-medium tabular-nums text-[var(--tint-green-ink)]">
-          {formatCurrency(balance.cashback, currency)} {t('loyalty.cashback')}
+      {wallets.map(wallet => (
+        <span key={wallet.currency} className="text-sm font-medium tabular-nums text-[var(--tint-green-ink)]">
+          {Number(wallet.amount).toFixed(2)} {CURRENCY_SYMBOLS[wallet.currency as Currency] ?? wallet.currency} {t('loyalty.cashback')}
         </span>
-      )}
-      {balance.level && (
+      ))}
+      {loyalty.level_name && (
         <span className="rounded-full bg-[var(--workspace-accent-soft)] px-2 py-0.5 text-xs font-semibold text-[var(--workspace-accent)]">
-          {balance.level.name}
+          {loyalty.level_name}
         </span>
       )}
     </div>
@@ -408,7 +388,7 @@ export default function Clients() {
                     {client.contact_email || '-'}
                   </td>
                   <td className="px-4 sm:px-5 py-2 text-sm text-[var(--workspace-muted)] hidden lg:table-cell">
-                    <ClientLoyaltyBalance clientId={client.id} />
+                    <ClientLoyaltyBalance loyalty={client.loyalty} />
                   </td>
 
                 </tr>
