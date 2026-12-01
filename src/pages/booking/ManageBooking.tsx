@@ -325,9 +325,6 @@ function ManageBookingSession({ token }: { token: string | null }) {
     return formatDateTime(date.toISOString(), booking.timezone, locale)
   })()
 
-  const buttonClass =
-    'rounded-md px-4 py-2 text-sm font-medium disabled:cursor-not-allowed disabled:opacity-50'
-
   return (
     <PublicFrame>
       <section className="ui-card p-6 sm:p-8">
@@ -436,7 +433,7 @@ function ManageBookingSession({ token }: { token: string | null }) {
                       type="button"
                       disabled={busy !== null}
                       onClick={() => void handleConfirm()}
-                      className={`${buttonClass} bg-[var(--workspace-accent)] text-white hover:bg-[var(--workspace-accent-hover)]`}
+                      className="ui-button ui-button-primary"
                     >
                       {busy === 'confirm' ? t('bookingManage.confirming') : t('bookingManage.confirm')}
                     </button>
@@ -446,7 +443,7 @@ function ManageBookingSession({ token }: { token: string | null }) {
                       type="button"
                       disabled={busy !== null}
                       onClick={openReschedule}
-                      className={`${buttonClass} border border-[var(--workspace-control)] hover:bg-[var(--workspace-hover)] `}
+                      className="ui-button ui-button-secondary"
                     >
                       {t('bookingManage.reschedule')}
                     </button>
@@ -456,7 +453,7 @@ function ManageBookingSession({ token }: { token: string | null }) {
                       type="button"
                       disabled={busy !== null}
                       onClick={openCancel}
-                      className={`${buttonClass} border border-[var(--tint-red-ink)]/30 text-[var(--tint-red-ink)] hover:bg-[var(--tint-red)] `}
+                      className="ui-button ui-button-danger"
                     >
                       {t('bookingManage.cancel')}
                     </button>
@@ -492,7 +489,7 @@ function ManageBookingSession({ token }: { token: string | null }) {
                     <button
                       type="submit"
                       disabled={busy !== null}
-                      className={`${buttonClass} bg-[var(--workspace-accent)] text-white hover:bg-[var(--workspace-accent-hover)]`}
+                      className="ui-button ui-button-primary"
                     >
                       {busy === 'reschedule' ? t('bookingManage.rescheduling') : t('bookingManage.submitReschedule')}
                     </button>
@@ -503,7 +500,7 @@ function ManageBookingSession({ token }: { token: string | null }) {
                         setShowReschedule(false)
                         setRescheduleError('')
                       }}
-                      className={`${buttonClass} border border-[var(--workspace-control)] hover:bg-[var(--workspace-hover)] `}
+                      className="ui-button ui-button-secondary"
                     >
                       {t('booking.back')}
                     </button>
@@ -522,7 +519,7 @@ function ManageBookingSession({ token }: { token: string | null }) {
                       type="button"
                       disabled={busy !== null}
                       onClick={() => void handleCancel()}
-                      className={`${buttonClass} bg-[var(--tint-red-ink)] text-white hover:brightness-95`}
+                      className="ui-button ui-button-danger"
                     >
                       {busy === 'cancel' ? t('bookingManage.cancelling') : t('bookingManage.cancelConfirm')}
                     </button>
@@ -530,7 +527,7 @@ function ManageBookingSession({ token }: { token: string | null }) {
                       type="button"
                       disabled={busy !== null}
                       onClick={() => setCancelOpen(false)}
-                      className={`${buttonClass} border border-[var(--workspace-control)] bg-[var(--workspace-panel)] hover:bg-[var(--workspace-hover)] `}
+                      className="ui-button ui-button-secondary"
                     >
                       {t('bookingManage.cancelKeep')}
                     </button>
