@@ -10,6 +10,8 @@ vi.mock('../api/client', () => ({ default: { get: vi.fn(), post: vi.fn(), put: v
 async function openProgramForm() {
   renderWithProviders(<Loyalty />)
   await userEvent.click(await screen.findByRole('button', { name: 'Create Program' }))
+  // the rate is a required number; a real browser never sends it empty
+  fireEvent.change(document.querySelector('input[name="points_per_currency"]')!, { target: { value: '1' } })
   fireEvent.submit(document.querySelector('form')!)
 }
 
@@ -35,5 +37,30 @@ describe('loyalty program form errors', () => {
     expect(await screen.findByRole('alert')).toHaveTextContent('Program already exists')
     expect(api.post).toHaveBeenCalledWith(expect.any(String), expect.objectContaining({ business_id: 1 }))
     expect(vi.mocked(api.get).mock.calls.map((c) => c[0])).not.toContain('/businesses/me')
+  })
+})
+
+describe('loyalty program limits', () => {
+  beforeEach(() => {
+    vi.clearAllMocks()
+    resetStores()
+    signIn({ id: 1, role: 'business_owner', business_id: 1 })
+    vi.mocked(api.get).mockImplementation(routes({}))
+  })
+
+  it.each([
+    ['cashback_percent', '150', 'Must be at most 100'],
+    ['max_bonus_payment_percent', '-5', 'Must be at least 0'],
+    ['points_per_currency', '-1', 'Must be at least 0'],
+    ['points_expiry_days', '0', 'Must be at least 1'],
+  ])('stops %s = %s in the form before sending', async (name, value, message) => {
+    renderWithProviders(<Loyalty />)
+    await userEvent.click(await screen.findByRole('button', { name: 'Create Program' }))
+    const form = document.querySelector('form')!
+    fireEvent.change(form.querySelector('input[name="points_per_currency"]')!, { target: { value: '1' } })
+    fireEvent.change(form.querySelector(`input[name="${name}"]`)!, { target: { value } })
+    fireEvent.submit(form)
+    expect(await screen.findByRole('alert')).toHaveTextContent(message)
+    expect(api.post).not.toHaveBeenCalled()
   })
 })
