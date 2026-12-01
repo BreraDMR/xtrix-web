@@ -27,5 +27,6 @@ export function useFeatures(enabled = true) {
 
 // Screens stay while the switches are unknown or failed to load - the API still stops a switched-off feature.
 export function featureIsOn(features: FeatureStateOut[] | null | undefined, key: string) {
-  return features?.find(feature => feature.key === key)?.enabled ?? true
+  if (!Array.isArray(features)) return true
+  return features.find(feature => feature.key === key)?.enabled ?? true
 }
