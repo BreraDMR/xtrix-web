@@ -16,7 +16,7 @@ test('owner adds an employee with a login, the employee can sign in with the sho
   await expect(page.getByText('Employee Created Successfully!')).toBeVisible()
   const password = await page.getByText('Generated Password:').locator('..').getByRole('textbox').inputValue()
   expect(password.length).toBeGreaterThanOrEqual(8)
-  await page.getByRole('button', { name: 'Close' }).click()
+  await page.getByText('Close', { exact: true }).click()
 
   const row = page.getByRole('row').filter({ hasText: 'Erik Employee' })
   await expect(row).toBeVisible()
