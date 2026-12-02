@@ -2372,6 +2372,43 @@ export interface paths {
         patch: operations["update_my_onboarding_onboarding_me_patch"];
         trace?: never;
     };
+    "/payments/connect": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Connect Status */
+        get: operations["connect_status_payments_connect_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/payments/connect/onboarding": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Connect Onboarding
+         * @description A one-time Stripe-hosted onboarding link for the salon's Express account.
+         */
+        post: operations["connect_onboarding_payments_connect_onboarding_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/platform/stats": {
         parameters: {
             query?: never;
@@ -8946,6 +8983,24 @@ export interface components {
         PasswordSetupOut: {
             /** Message */
             message: string;
+        };
+        /** PaymentConnectLinkOut */
+        PaymentConnectLinkOut: {
+            /** Url */
+            url: string;
+        };
+        /** PaymentConnectStatusOut */
+        PaymentConnectStatusOut: {
+            /** Available */
+            available: boolean;
+            /** Charges Enabled */
+            charges_enabled: boolean;
+            /** Connected */
+            connected: boolean;
+            /** Details Submitted */
+            details_submitted: boolean;
+            /** Payouts Enabled */
+            payouts_enabled: boolean;
         };
         /** PaymentCurrencyValue */
         PaymentCurrencyValue: {
@@ -18893,6 +18948,68 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["OnboardingStateOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    connect_status_payments_connect_get: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaymentConnectStatusOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    connect_onboarding_payments_connect_onboarding_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaymentConnectLinkOut"];
                 };
             };
             /** @description Validation Error */
