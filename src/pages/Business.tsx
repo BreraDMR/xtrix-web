@@ -16,6 +16,7 @@ import Button from '../ui/Button'
 import StatusBadge from '../ui/StatusBadge'
 import Tabs from '../ui/Tabs'
 import FeatureSwitches from '../components/business/FeatureSwitches'
+import StripeConnectCard from '../components/business/StripeConnectCard'
 
 export default function Business() {
   const { user } = useAuthStore()
@@ -158,6 +159,7 @@ export default function Business() {
             </div>
           </div>
           <PublicBookingCard />
+          {user?.role === 'business_owner' && <StripeConnectCard />}
         </div>
         )}
         </>
