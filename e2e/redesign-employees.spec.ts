@@ -139,6 +139,20 @@ test('an empty employee directory says so on a 360 px phone', async ({ page, req
   await fits(page)
 })
 
+test('the employee form covers the phone bottom bar', async ({ page, request }) => {
+  const owner = await newOwner(request)
+  await page.setViewportSize({ width: 360, height: 800 })
+  await openAs(page, owner, '/app/employees')
+  await page.getByRole('button', { name: 'Add Employee', exact: true }).click()
+  await expect(page.getByLabel(/^Full Name/)).toBeVisible()
+  // The bottom bar used to stay on top of the form and its buttons.
+  const bar = await page.locator('nav.crm-mobile-nav').boundingBox()
+  expect(bar).not.toBeNull()
+  const onTop = await page.evaluate(([x, y]) => !!document.elementFromPoint(x, y)?.closest('nav.crm-mobile-nav'), [bar!.x + bar!.width / 2, bar!.y + bar!.height / 2])
+  expect(onTop).toBe(false)
+  await fits(page)
+})
+
 const copy = {
   en: { title: 'Employees', status: 'Status', active: 'Active', inactive: 'Inactive', salary: 'Salary', search: 'Search employees...' },
   ru: { title: 'Сотрудники', status: 'Статус', active: 'Активен', inactive: 'Неактивен', salary: 'Зарплата', search: 'Поиск сотрудников...' },
