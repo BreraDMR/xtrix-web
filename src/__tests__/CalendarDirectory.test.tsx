@@ -31,14 +31,17 @@ function serveVisits(failLegacy = false) {
     const params = config?.params as NonNullable<operations['visits_list_visits__get']['parameters']['query']> | undefined
     const page = params?.page ?? 1
     const per_page = params?.per_page ?? 20
-    if (failLegacy && !params?.date_from && page > 1) return Promise.reject(apiError(500, 'Later page unavailable'))
+    // the month views ask a range of weeks, the day view a single day
+    const days = params?.date_from && params?.date_to
+      ? (new Date(params.date_to).getTime() - new Date(params.date_from).getTime()) / 86_400_000 : 0
+    if (failLegacy && days > 7 && page > 1) return Promise.reject(apiError(500, 'Later page unavailable'))
     const data: Schema<'PaginatedResponse_VisitOut_'> = { page, per_page, total: rows.length,
       pages: Math.ceil(rows.length / per_page), items: rows.slice((page - 1) * per_page, page * per_page) }
     return Promise.resolve({ data })
   })
 }
 
-it('passes the complete history to both legacy calendar views', async () => {
+it('passes every page of the visible month to both month views', async () => {
   serveVisits()
   renderWithProviders(<CalendarPage />)
   expect(await screen.findByText('125 day visits')).toBeInTheDocument()
