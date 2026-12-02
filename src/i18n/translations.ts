@@ -326,7 +326,6 @@ export type TranslationKey =
   | 'booking.contactHint'
   | 'booking.nameRequired'
   | 'booking.contactRequired'
-  | 'booking.contactOnlyOne'
   | 'booking.invalidEmail'
   | 'booking.invalidPhone'
   | 'booking.phoneHint'
@@ -2294,6 +2293,10 @@ export type TranslationKey =
   | 'importWizard.target.fullName'
   | 'importWizard.target.phone'
   | 'importWizard.target.email'
+  | 'importWizard.target.phone2'
+  | 'importWizard.target.phone3'
+  | 'importWizard.target.phone4'
+  | 'importWizard.target.phone5'
   | 'importWizard.target.birthDate'
   | 'importWizard.target.gender'
   | 'importWizard.target.language'
@@ -2594,6 +2597,25 @@ export type TranslationKey =
   | 'audit.field.noShowCount'
   | 'audit.field.tagAdded'
   | 'audit.field.onlineBookingBlocked'
+  | 'contacts.phones'
+  | 'contacts.emails'
+  | 'contacts.addPhone'
+  | 'contacts.addEmail'
+  | 'contacts.phoneN'
+  | 'contacts.emailN'
+  | 'contacts.label'
+  | 'contacts.primary'
+  | 'contacts.notify'
+  | 'contacts.remove'
+  | 'contacts.maxPhones'
+  | 'contacts.maxEmails'
+  | 'contacts.duplicate'
+  | 'clientForm.createShared'
+  | 'validation.code.too_many_phones'
+  | 'validation.code.too_many_emails'
+  | 'validation.code.duplicate_contact'
+  | 'validation.code.multiple_primary'
+  | 'validation.code.contacts_mismatch'
 
 const translations: Record<TranslationKey, Record<'en' | 'ru' | 'cz', string>> = {
   "today.title": {"en": "Today's appointments", "ru": "Записи на сегодня", "cz": "Dnešní návštěvy"},
@@ -2842,10 +2864,9 @@ const translations: Record<TranslationKey, Record<'en' | 'ru' | 'cz', string>> =
   "booking.timezone": {"en": "Salon time zone", "ru": "Часовой пояс салона", "cz": "Časové pásmo salonu"},
   "booking.back": {"en": "Back", "ru": "Назад", "cz": "Zpět"},
   "booking.yourDetails": {"en": "Your details", "ru": "Ваши данные", "cz": "Vaše údaje"},
-  "booking.contactHint": {"en": "Leave a phone or an email — one contact is enough.", "ru": "Оставьте телефон или email — достаточно одного контакта.", "cz": "Zanechte telefon nebo e-mail — stačí jeden kontakt."},
+  "booking.contactHint": {"en": "Leave a phone, an email or both — one contact is enough.", "ru": "Оставьте телефон, email или оба — достаточно одного контакта.", "cz": "Zanechte telefon, e-mail nebo obojí — stačí jeden kontakt."},
   "booking.nameRequired": {"en": "Enter your name", "ru": "Укажите имя", "cz": "Zadejte své jméno"},
   "booking.contactRequired": {"en": "Enter a phone number or an email", "ru": "Укажите телефон или email", "cz": "Zadejte telefon nebo e-mail"},
-  "booking.contactOnlyOne": {"en": "Leave only one contact: a phone number or an email", "ru": "Оставьте только один контакт: телефон или email", "cz": "Zanechte pouze jeden kontakt: telefon nebo e-mail"},
   "booking.invalidEmail": {"en": "Check the email address", "ru": "Проверьте адрес email", "cz": "Zkontrolujte e-mailovou adresu"},
   "booking.invalidPhone": {"en": "Check the phone number", "ru": "Проверьте номер телефона", "cz": "Zkontrolujte telefonní číslo"},
   "booking.phoneHint": {"en": "International format, e.g. +420777123456", "ru": "Международный формат, например +420777123456", "cz": "Mezinárodní formát, např. +420777123456"},
@@ -5874,6 +5895,10 @@ const translations: Record<TranslationKey, Record<'en' | 'ru' | 'cz', string>> =
   'importWizard.target.fullName': { en: 'Name', ru: 'Имя', cz: 'Jméno' },
   'importWizard.target.phone': { en: 'Phone', ru: 'Телефон', cz: 'Telefon' },
   'importWizard.target.email': { en: 'Email', ru: 'Email', cz: 'E-mail' },
+  'importWizard.target.phone2': { en: 'Phone 2', ru: 'Телефон 2', cz: 'Telefon 2' },
+  'importWizard.target.phone3': { en: 'Phone 3', ru: 'Телефон 3', cz: 'Telefon 3' },
+  'importWizard.target.phone4': { en: 'Phone 4', ru: 'Телефон 4', cz: 'Telefon 4' },
+  'importWizard.target.phone5': { en: 'Phone 5', ru: 'Телефон 5', cz: 'Telefon 5' },
   'importWizard.target.birthDate': { en: 'Birth date', ru: 'Дата рождения', cz: 'Datum narození' },
   'importWizard.target.gender': { en: 'Gender', ru: 'Пол', cz: 'Pohlaví' },
   'importWizard.target.language': { en: 'Language', ru: 'Язык', cz: 'Jazyk' },
@@ -6352,6 +6377,25 @@ const translations: Record<TranslationKey, Record<'en' | 'ru' | 'cz', string>> =
   'audit.field.noShowCount': {"en": "No-shows", "ru": "Неявок", "cz": "Počet nedostavení"},
   'audit.field.tagAdded': {"en": "Tag added", "ru": "Метка добавлена", "cz": "Štítek přidán"},
   'audit.field.onlineBookingBlocked': {"en": "Online booking blocked", "ru": "Онлайн-запись закрыта", "cz": "Online rezervace zablokována"},
+  'contacts.phones': {"en":"Phones","ru":"Телефоны","cz":"Telefony"},
+  'contacts.emails': {"en":"Emails","ru":"Email-адреса","cz":"E-maily"},
+  'contacts.addPhone': {"en":"+ Another number","ru":"+ Ещё номер","cz":"+ Další číslo"},
+  'contacts.addEmail': {"en":"+ Another email","ru":"+ Ещё email","cz":"+ Další e-mail"},
+  'contacts.phoneN': {"en":"Phone {n}","ru":"Телефон {n}","cz":"Telefon {n}"},
+  'contacts.emailN': {"en":"Email {n}","ru":"Email {n}","cz":"E-mail {n}"},
+  'contacts.label': {"en":"Label, e.g. work or mum","ru":"Подпись, например «рабочий» или «мама»","cz":"Popisek, např. práce nebo máma"},
+  'contacts.primary': {"en":"Primary","ru":"Основной","cz":"Hlavní"},
+  'contacts.notify': {"en":"Send messages here","ru":"Отправлять сообщения сюда","cz":"Posílat sem zprávy"},
+  'contacts.remove': {"en":"Remove","ru":"Удалить","cz":"Odebrat"},
+  'contacts.maxPhones': {"en":"Up to 5 numbers per client","ru":"Не больше 5 номеров у клиента","cz":"Nejvýše 5 čísel na klienta"},
+  'contacts.maxEmails': {"en":"Up to 3 emails per client","ru":"Не больше 3 email у клиента","cz":"Nejvýše 3 e-maily na klienta"},
+  'contacts.duplicate': {"en":"This contact is already in the list","ru":"Этот контакт уже есть в списке","cz":"Tento kontakt už v seznamu je"},
+  'clientForm.createShared': {"en":"Create anyway: they share this contact","ru":"Всё равно создать: контакт общий","cz":"Přesto vytvořit: kontakt sdílejí"},
+  'validation.code.too_many_phones': {"en":"A client can have at most 5 phone numbers","ru":"У клиента может быть не больше 5 номеров","cz":"Klient může mít nejvýše 5 telefonních čísel"},
+  'validation.code.too_many_emails': {"en":"A client can have at most 3 emails","ru":"У клиента может быть не больше 3 email","cz":"Klient může mít nejvýše 3 e-maily"},
+  'validation.code.duplicate_contact': {"en":"The same contact is listed twice","ru":"Один и тот же контакт указан дважды","cz":"Stejný kontakt je uveden dvakrát"},
+  'validation.code.multiple_primary': {"en":"Only one phone and one email can be primary","ru":"Основным может быть только один телефон и один email","cz":"Hlavní může být jen jeden telefon a jeden e-mail"},
+  'validation.code.contacts_mismatch': {"en":"The main phone or email doesn't match the contacts list","ru":"Основной телефон или email не совпадает со списком контактов","cz":"Hlavní telefon nebo e-mail neodpovídá seznamu kontaktů"},
 }
 
 export default translations
