@@ -129,6 +129,16 @@ test('complete employee pages support searching, real create/edit, CSV and inact
   await page.screenshot({ path: '.local-checks/redesign-employees-flow-en-1280.png', animations: 'disabled' })
 })
 
+test('an empty employee directory says so on a 360 px phone', async ({ page, request }) => {
+  const owner = await newOwner(request)
+  await page.setViewportSize({ width: 360, height: 800 })
+  await openAs(page, owner, '/app/employees')
+  await expect(page.getByRole('heading', { name: 'Employees', exact: true })).toBeVisible()
+  // The message used to sit in a cell spanning the 960 px table, centred off screen.
+  await expect(page.getByText('No employees found', { exact: true })).toBeInViewport({ ratio: 1 })
+  await fits(page)
+})
+
 const copy = {
   en: { title: 'Employees', status: 'Status', active: 'Active', inactive: 'Inactive', salary: 'Salary', search: 'Search employees...' },
   ru: { title: 'Сотрудники', status: 'Статус', active: 'Активен', inactive: 'Неактивен', salary: 'Зарплата', search: 'Поиск сотрудников...' },
