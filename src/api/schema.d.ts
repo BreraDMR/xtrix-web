@@ -2372,6 +2372,23 @@ export interface paths {
         patch: operations["update_my_onboarding_onboarding_me_patch"];
         trace?: never;
     };
+    "/platform/stats": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Platform Stats */
+        get: operations["platform_stats_platform_stats_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/products/": {
         parameters: {
             query?: never;
@@ -9020,6 +9037,81 @@ export interface components {
             locale?: ("en" | "ru" | "cz") | null;
             /** Text */
             text: string;
+        };
+        /**
+         * PlatformSalonStats
+         * @description One salon's load over the asked period. Counts only - never client data.
+         */
+        PlatformSalonStats: {
+            /** Ai Failed */
+            ai_failed: number;
+            /** Ai Requests */
+            ai_requests: number;
+            /** Business Id */
+            business_id: number;
+            /** Clients */
+            clients: number;
+            /** Created At */
+            created_at?: string | null;
+            /** Errors */
+            errors: number;
+            /** File Bytes */
+            file_bytes: number;
+            /** Files */
+            files: number;
+            /** Is Demo */
+            is_demo: boolean;
+            /** Messages Failed */
+            messages_failed: number;
+            /** Messages Sent */
+            messages_sent: number;
+            /** Name */
+            name: string;
+            /** Owner Email */
+            owner_email?: string | null;
+            /** Staff */
+            staff: number;
+            /** Visits Period */
+            visits_period: number;
+            /** Visits Total */
+            visits_total: number;
+        };
+        /** PlatformStatsOut */
+        PlatformStatsOut: {
+            /** Days */
+            days: number;
+            /** Items */
+            items: components["schemas"]["PlatformSalonStats"][];
+            /** Page */
+            page: number;
+            /** Pages */
+            pages: number;
+            /** Per Page */
+            per_page: number;
+            /** Total */
+            total: number;
+            totals: components["schemas"]["PlatformTotals"];
+        };
+        /** PlatformTotals */
+        PlatformTotals: {
+            /** Ai Failed */
+            ai_failed: number;
+            /** Ai Requests */
+            ai_requests: number;
+            /** Businesses */
+            businesses: number;
+            /** Errors */
+            errors: number;
+            /** File Bytes */
+            file_bytes: number;
+            /** Files */
+            files: number;
+            /** Messages Failed */
+            messages_failed: number;
+            /** Messages Sent */
+            messages_sent: number;
+            /** Visits Period */
+            visits_period: number;
         };
         /** PointsUsageTrendItem */
         PointsUsageTrendItem: {
@@ -18801,6 +18893,43 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["OnboardingStateOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    platform_stats_platform_stats_get: {
+        parameters: {
+            query?: {
+                /** @description Period: visits booked, messages and AI requests made in the last N days */
+                days?: number;
+                sort?: "visits_period" | "messages_sent" | "messages_failed" | "ai_requests" | "errors" | "file_bytes" | "clients" | "staff" | "created_at" | "name";
+                page?: number;
+                per_page?: number;
+            };
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PlatformStatsOut"];
                 };
             };
             /** @description Validation Error */
