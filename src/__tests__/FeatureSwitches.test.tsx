@@ -1,0 +1,51 @@
+import { describe, it, expect, vi, beforeEach } from 'vitest'
+import { screen, waitFor } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
+import FeatureSwitches from '../components/business/FeatureSwitches'
+import api from '../api/client'
+import type { FeatureStateOut } from '../api/types'
+import { apiError, renderWithProviders, resetStores, routes, signIn } from '../test/render'
+
+vi.mock('../api/client', () => ({ default: { get: vi.fn(), post: vi.fn(), put: vi.fn() } }))
+
+const features: FeatureStateOut[] = [
+  { key: 'loyalty', enabled: true, default: true, requires: [], paid: false },
+  { key: 'waitlist', enabled: false, default: true, requires: [], paid: false },
+  { key: 'assistant', enabled: true, default: true, requires: [], paid: false },
+]
+
+describe('FeatureSwitches', () => {
+  beforeEach(() => {
+    vi.clearAllMocks()
+    resetStores()
+    signIn({ id: 2, role: 'business_owner', business_id: 1 })
+    vi.mocked(api.get).mockImplementation(routes({ '/businesses/me/features': features }))
+  })
+
+  it('shows every feature of the salon with its state', async () => {
+    renderWithProviders(<FeatureSwitches />)
+    expect(await screen.findByRole('checkbox', { name: /loyalty/i })).toBeChecked()
+    expect(screen.getByRole('checkbox', { name: /waitlist/i })).not.toBeChecked()
+    expect(screen.getByRole('checkbox', { name: /assistant/i })).toBeChecked()
+  })
+
+  it('switches a feature off for the salon', async () => {
+    vi.mocked(api.put).mockResolvedValue({ data: { ...features[0], enabled: false } })
+    renderWithProviders(<FeatureSwitches />)
+    await userEvent.click(await screen.findByRole('checkbox', { name: /loyalty/i }))
+    await waitFor(() => expect(api.put).toHaveBeenCalledWith('/businesses/me/features/loyalty', { enabled: false }))
+  })
+
+  it('says why a switch was refused next to the switches', async () => {
+    vi.mocked(api.put).mockRejectedValue(apiError(409, 'First switch on: public_booking'))
+    renderWithProviders(<FeatureSwitches />)
+    await userEvent.click(await screen.findByRole('checkbox', { name: /waitlist/i }))
+    expect(await screen.findByRole('alert')).toHaveTextContent('First switch on: public_booking')
+  })
+
+  it('lets staff see the switches but not flip them', async () => {
+    signIn({ id: 3, role: 'employee', employer_id: 2 })
+    renderWithProviders(<FeatureSwitches />)
+    expect(await screen.findByRole('checkbox', { name: /loyalty/i })).toBeDisabled()
+  })
+})

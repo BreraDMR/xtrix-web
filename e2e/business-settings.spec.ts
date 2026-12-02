@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test'
-import { field, loginThroughForm, newOwner, openAs, waitForFormData } from './helpers'
+import { apiUrl, field, loginThroughForm, newOwner, openAs, waitForFormData } from './helpers'
 
 test('owner without a business creates one, then renames it', async ({ page, request }) => {
   const owner = await newOwner(request, { business: false })
@@ -69,4 +69,22 @@ test('currency picked in settings is used for amounts', async ({ page, request }
   await page.getByRole('button', { name: /CZK/ }).click()
   await page.goto('/finance')
   await expect(page.getByText(/Kč/).first()).toBeVisible()
+})
+
+test('owner switches a feature off: its screen leaves the menu and the API stops it', async ({ page, request }) => {
+  const owner = await newOwner(request)
+  await openAs(page, owner, '/business?tab=features')
+  const loyalty = page.getByRole('checkbox', { name: 'Loyalty program' })
+  await expect(loyalty).toBeChecked()
+  await expect(page.getByRole('link', { name: 'Loyalty' })).toBeVisible()
+
+  const saved = page.waitForResponse((r) => r.url().includes('/businesses/me/features/loyalty') && r.request().method() === 'PUT')
+  await loyalty.click()
+  expect((await saved).ok()).toBe(true)
+  await expect(loyalty).not.toBeChecked()
+  await expect(page.getByRole('link', { name: 'Loyalty' })).toHaveCount(0)
+  expect((await request.get(`${apiUrl}/loyalty/program`, { headers: owner.headers })).status()).toBe(403)
+
+  await loyalty.click()
+  await expect(page.getByRole('link', { name: 'Loyalty' })).toBeVisible()
 })

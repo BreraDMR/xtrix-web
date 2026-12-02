@@ -824,6 +824,40 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/businesses/me/features": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The salon's feature switches */
+        get: operations["list_features_businesses_me_features_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/businesses/me/features/{key}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Switch one feature on or off for the salon */
+        put: operations["switch_feature_businesses_me_features__key__put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/businesses/me/gift-certificates": {
         parameters: {
             query?: never;
@@ -6853,6 +6887,36 @@ export interface components {
             expense_date?: string | null;
             /** Payment Method */
             payment_method?: string | null;
+        };
+        /** FeatureStateOut */
+        FeatureStateOut: {
+            /**
+             * Default
+             * @description What a salon gets before the owner touches the switch
+             */
+            default: boolean;
+            /**
+             * Enabled
+             * @description On for this salon right now, including everything it requires
+             */
+            enabled: boolean;
+            /** Key */
+            key: string;
+            /**
+             * Paid
+             * @default false
+             */
+            paid: boolean;
+            /**
+             * Requires
+             * @description Features that must be on for this one to work
+             */
+            requires?: string[];
+        };
+        /** FeatureSwitchIn */
+        FeatureSwitchIn: {
+            /** Enabled */
+            enabled: boolean;
         };
         /** FinancialClientQuote */
         FinancialClientQuote: {
@@ -14380,6 +14444,74 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["MarketingConsentOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_features_businesses_me_features_get: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FeatureStateOut"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    switch_feature_businesses_me_features__key__put: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path: {
+                key: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["FeatureSwitchIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FeatureStateOut"];
                 };
             };
             /** @description Validation Error */

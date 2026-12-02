@@ -1879,6 +1879,21 @@ export type TranslationKey =
   | 'notifications.enable'
   | 'notifications.disable'
   | 'notifications.typesTitle'
+  | 'features.title'
+  | 'features.hint'
+  | 'features.ownerOnly'
+  | 'features.requires'
+  | 'features.on'
+  | 'features.off'
+  | 'features.saveError'
+  | 'features.loyalty'
+  | 'features.waitlist'
+  | 'features.campaigns'
+  | 'features.questionnaires'
+  | 'features.assistant'
+  | 'business.tabs.label'
+  | 'business.tabs.profile'
+  | 'business.tabs.features'
   | 'notifications.typeOn'
   | 'notifications.typeOff'
   | 'notifications.crmVisits'
@@ -4912,6 +4927,21 @@ const translations: Record<TranslationKey, Record<'en' | 'ru' | 'cz', string>> =
   },
   'notifications.enable': { en: 'Enable', ru: 'Включить', cz: 'Zapnout' },
   'notifications.disable': { en: 'Disable', ru: 'Выключить', cz: 'Vypnout' },
+  'features.title': { en: 'Features', ru: 'Функции', cz: 'Funkce' },
+  'features.hint': { en: 'Switch off what the salon does not use: its screens disappear for everyone in the salon.', ru: 'Выключите то, чем салон не пользуется: эти разделы пропадут у всех в салоне.', cz: 'Vypněte, co salon nepoužívá: tyto sekce zmizí všem v salonu.' },
+  'features.ownerOnly': { en: 'Only the salon owner can switch features.', ru: 'Включать и выключать функции может только владелец салона.', cz: 'Funkce může zapínat a vypínat jen majitel salonu.' },
+  'features.requires': { en: 'Needs: {features}', ru: 'Нужно: {features}', cz: 'Vyžaduje: {features}' },
+  'features.on': { en: 'On', ru: 'Включено', cz: 'Zapnuto' },
+  'features.off': { en: 'Off', ru: 'Выключено', cz: 'Vypnuto' },
+  'features.saveError': { en: 'The switch was not saved', ru: 'Переключатель не сохранился', cz: 'Přepínač se neuložil' },
+  'features.loyalty': { en: 'Loyalty program', ru: 'Программа лояльности', cz: 'Věrnostní program' },
+  'features.waitlist': { en: 'Waitlist', ru: 'Лист ожидания', cz: 'Seznam čekatelů' },
+  'features.campaigns': { en: 'Campaigns', ru: 'Рассылки', cz: 'Kampaně' },
+  'features.questionnaires': { en: 'Questionnaires', ru: 'Анкеты', cz: 'Dotazníky' },
+  'features.assistant': { en: 'AI assistant', ru: 'ИИ-ассистент', cz: 'AI asistent' },
+  'business.tabs.label': { en: 'Business sections', ru: 'Разделы салона', cz: 'Sekce salonu' },
+  'business.tabs.profile': { en: 'Profile', ru: 'Профиль', cz: 'Profil' },
+  'business.tabs.features': { en: 'Features', ru: 'Функции', cz: 'Funkce' },
   'notifications.typesTitle': {
     en: 'Which messages to send',
     ru: 'Какие сообщения отправлять',
