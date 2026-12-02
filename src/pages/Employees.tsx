@@ -147,10 +147,7 @@ export default function Employees() {
               </tr>
             </thead>
             <tbody className="divide-y divide-[var(--workspace-line)]">
-              {isError ? <tr><td colSpan={7}><QueryError retry={refetch} /></td></tr>
-                : isLoading ? <tr><td colSpan={7} className="py-8"><LoadingSpinner /></td></tr>
-                  : paginatedData.length === 0 ? <tr><td colSpan={7} className="px-4 py-10 text-center text-sm text-[var(--workspace-muted)]">{t('employees.no_employees')}</td></tr>
-                    : paginatedData.map(employee => <tr key={employee.id} className="hover:bg-[var(--workspace-bg)]">
+              {!isError && !isLoading && paginatedData.map(employee => <tr key={employee.id} className="hover:bg-[var(--workspace-bg)]">
                       <td className="px-4 py-3 align-top">
                         <p className="text-sm font-medium [overflow-wrap:anywhere]">{contact(employee, 'full_name') || t('employees.unknown')}</p>
                         <p className="mt-0.5 text-xs text-[var(--workspace-muted)] [overflow-wrap:anywhere]">{contact(employee, 'email')}</p>
@@ -170,6 +167,10 @@ export default function Employees() {
                     </tr>)}
             </tbody>
           </table>
+          {/* states sit outside the table: centred across its 960 px they ended up off a phone screen */}
+          {isError ? <QueryError retry={refetch} />
+            : isLoading ? <div className="py-8"><LoadingSpinner /></div>
+              : paginatedData.length === 0 && <p className="px-4 py-10 text-center text-sm text-[var(--workspace-muted)]">{t('employees.no_employees')}</p>}
         </div>
         {!isLoading && !isError && totalPages > 1 && <TablePagination currentPage={currentPage} totalPages={totalPages} totalItems={totalItems}
           perPage={perPage} onPageChange={setCurrentPage} onPerPageChange={setPerPage} />}
