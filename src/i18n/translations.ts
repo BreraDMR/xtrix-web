@@ -2212,6 +2212,27 @@ export type TranslationKey =
   | 'unsubscribe.loading'
   | 'unsubscribe.home'
   | 'nav.audit'
+  | 'platform.title'
+  | 'platform.adminsOnly'
+  | 'platform.period'
+  | 'platform.days'
+  | 'platform.sort'
+  | 'platform.hint'
+  | 'platform.totals.salons'
+  | 'platform.col.salon'
+  | 'platform.col.owner'
+  | 'platform.col.staff'
+  | 'platform.col.clients'
+  | 'platform.col.visits'
+  | 'platform.col.messages'
+  | 'platform.col.ai'
+  | 'platform.col.files'
+  | 'platform.col.errors'
+  | 'platform.col.created'
+  | 'platform.demo'
+  | 'platform.visitsTotal'
+  | 'platform.filesCount'
+  | 'nav.platform'
   | 'audit.title'
   | 'audit.description'
   | 'audit.readOnly'
@@ -5789,6 +5810,27 @@ const translations: Record<TranslationKey, Record<'en' | 'ru' | 'cz', string>> =
   'unsubscribe.loading': { en: 'Checking the link...', ru: 'Проверяем ссылку...', cz: 'Kontrola odkazu...' },
   'unsubscribe.home': { en: 'Go to the website', ru: 'Перейти на сайт', cz: 'Přejít na web' },
   'nav.audit': { en: 'Action log', ru: 'Журнал действий', cz: 'Protokol akcí' },
+  "platform.title": {"en": "Platform statistics", "ru": "Статистика платформы", "cz": "Statistiky platformy"},
+  "platform.adminsOnly": {"en": "Only platform admins can see this page.", "ru": "Эта страница только для администраторов платформы.", "cz": "Tuto stránku vidí jen administrátoři platformy."},
+  "platform.period": {"en": "Period", "ru": "Период", "cz": "Období"},
+  "platform.days": {"en": "Last {n} days", "ru": "Последние {n} дн.", "cz": "Posledních {n} dní"},
+  "platform.sort": {"en": "Sort by", "ru": "Сортировка", "cz": "Řadit podle"},
+  "platform.hint": {"en": "Visits booked, messages and AI requests made in the period; sent / failed. Files and clients are all-time.", "ru": "Визиты, сообщения и запросы ИИ, созданные за период; отправлено / с ошибкой. Файлы и клиенты — за всё время.", "cz": "Návštěvy, zprávy a dotazy na AI vytvořené v období; odesláno / s chybou. Soubory a klienti za celou dobu."},
+  "platform.totals.salons": {"en": "Salons", "ru": "Салоны", "cz": "Salony"},
+  "platform.col.salon": {"en": "Salon", "ru": "Салон", "cz": "Salon"},
+  "platform.col.owner": {"en": "Owner", "ru": "Владелец", "cz": "Majitel"},
+  "platform.col.staff": {"en": "Staff", "ru": "Сотрудники", "cz": "Personál"},
+  "platform.col.clients": {"en": "Clients", "ru": "Клиенты", "cz": "Klienti"},
+  "platform.col.visits": {"en": "Visits", "ru": "Визиты", "cz": "Návštěvy"},
+  "platform.col.messages": {"en": "Messages", "ru": "Сообщения", "cz": "Zprávy"},
+  "platform.col.ai": {"en": "AI requests", "ru": "Запросы ИИ", "cz": "Dotazy na AI"},
+  "platform.col.files": {"en": "Files", "ru": "Файлы", "cz": "Soubory"},
+  "platform.col.errors": {"en": "Errors", "ru": "Ошибки", "cz": "Chyby"},
+  "platform.col.created": {"en": "Newest", "ru": "Новые", "cz": "Nejnovější"},
+  "platform.demo": {"en": "demo", "ru": "демо", "cz": "demo"},
+  "platform.visitsTotal": {"en": "{n} visits all-time", "ru": "{n} визитов за всё время", "cz": "{n} návštěv celkem"},
+  "platform.filesCount": {"en": "{n} files", "ru": "{n} файлов", "cz": "{n} souborů"},
+  "nav.platform": {"en": "Platform", "ru": "Платформа", "cz": "Platforma"},
   'audit.title': { en: 'Action log', ru: 'Журнал действий', cz: 'Protokol akcí' },
   'audit.description': {
     en: 'Who changed what in your business, and when. The log is read-only and never stores personal data, questionnaire answers or payment details.',

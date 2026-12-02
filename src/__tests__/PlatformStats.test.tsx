@@ -31,7 +31,7 @@ it('lists every salon with its load for the period', async () => {
 
   expect(await screen.findByRole('heading', { name: 'Platform statistics' })).toBeInTheDocument()
   expect(api.get).toHaveBeenCalledWith('/platform/stats', { params: { days: 30, sort: 'visits_period', page: 1, per_page: 50 } })
-  const linie = screen.getByRole('row', { name: /Linie/ })
+  const linie = await screen.findByRole('row', { name: /Linie/ })
   expect(within(linie).getByText('owner@example.com')).toBeInTheDocument()
   expect(within(linie).getByText('3 MB')).toBeInTheDocument()
   expect(within(screen.getByRole('row', { name: /Demo salon/ })).getByText('demo')).toBeInTheDocument()
