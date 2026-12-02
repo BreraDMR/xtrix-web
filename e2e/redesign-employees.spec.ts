@@ -107,7 +107,7 @@ test('complete employee pages support searching, real create/edit, CSV and inact
   const employee = await createResponse.json() as Schema<'EmployeeCreateResponse'>
   expect(employee).toMatchObject({ position: 'New Therapist', base_salary: 900, commission_percentage: 10 })
   await expect(page.getByText('Employee Created Successfully!', { exact: true })).toBeVisible()
-  await page.getByRole('button', { name: 'Close', exact: true }).click()
+  await page.getByText('Close', { exact: true }).click()
   row = page.getByRole('row').filter({ hasText: teamName(126) })
   await expect(row).toBeVisible()
   await expect(search).toHaveValue('Directory Team')
