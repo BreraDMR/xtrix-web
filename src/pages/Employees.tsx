@@ -15,6 +15,7 @@ import { useAuthStore } from '../store/authStore'
 import { useWorkspaceAccessContext } from '../hooks/useWorkspaceAccess'
 import { useBusinessCurrency } from '../hooks/useBusinessCurrency'
 import { formatCurrency } from '../utils/currency'
+import SidePanel from '../ui/SidePanel'
 import { sortData, SortConfig } from '../utils/table'
 import { today } from '../utils/dates'
 import Card from '../ui/Card'
@@ -114,7 +115,7 @@ export default function Employees() {
       <Card className="min-w-0 overflow-hidden">
         <div className="flex flex-wrap items-center gap-3 border-b border-[var(--workspace-line)] p-4">
           <div className="min-w-0 flex-1 basis-60 sm:max-w-sm">
-            <Input type="search" aria-label={t('employees.search_placeholder')} placeholder={t('employees.search_placeholder')}
+            <Input id="employee-directory-search" type="search" aria-label={t('employees.search_placeholder')} placeholder={t('employees.search_placeholder')}
               value={searchQuery} onChange={event => { setSearchQuery(event.target.value); setCurrentPage(1) }} />
           </div>
           <Select aria-label={t('employees.status')} className="w-auto max-w-full" value={activeOnly ? 'active' : 'inactive'}
@@ -175,15 +176,11 @@ export default function Employees() {
         {!isLoading && !isError && totalPages > 1 && <TablePagination currentPage={currentPage} totalPages={totalPages} totalItems={totalItems}
           perPage={perPage} onPageChange={setCurrentPage} onPerPageChange={setPerPage} />}
       </Card>
-      {canEdit && showForm && (
-        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
-          <div className="ui-card rounded-lg p-6 max-w-2xl w-full max-h-[90vh] overflow-y-auto">
-            <h2 className="text-2xl font-bold mb-4">{editingId ? t('employees.edit_employee') : t('employees.add_employee')}</h2>
-            <EmployeeForm employeeId={editingId} onSuccess={() => { setShowForm(false); setEditingId(undefined); queryClient.invalidateQueries({ queryKey: ['employees'] }) }}
-              onCancel={() => { setShowForm(false); setEditingId(undefined) }} />
-          </div>
-        </div>
-      )}
+      {canEdit && showForm && <SidePanel fallbackFocusId="employee-directory-search" title={t(editingId ? 'employees.edit_employee' : 'employees.add_employee')}
+        onClose={() => { setShowForm(false); setEditingId(undefined); queryClient.invalidateQueries({ queryKey: ['employees'] }) }}>
+        <EmployeeForm employeeId={editingId} onSuccess={() => { setShowForm(false); setEditingId(undefined); queryClient.invalidateQueries({ queryKey: ['employees'] }) }}
+          onCancel={() => { setShowForm(false); setEditingId(undefined) }} />
+      </SidePanel>}
     </div>
   )
 }
