@@ -6,6 +6,7 @@ import { signOut } from '../api/client'
 import { useTranslation } from '../hooks/useTranslation'
 import { useSyncUiLanguage } from '../hooks/useUiLanguage'
 import { useMyBusiness } from '../hooks/useMyBusiness'
+import { featureIsOn, useFeatures } from '../hooks/useFeatures'
 import { useSidebarPreference } from '../hooks/useSidebarPreference'
 import AssistantLauncher from './assistant/AssistantLauncher'
 import { useWorkspaceAccess, WorkspaceAccessContext } from '../hooks/useWorkspaceAccess'
@@ -43,6 +44,8 @@ export default function Layout() {
   const accessQuery = useWorkspaceAccess()
   const access = accessQuery.data
   const { data: business } = useMyBusiness(!!user && !!access && access.crm_mode !== 'blocked')
+  const { data: features } = useFeatures(!!business)
+  const isOn = (key: string) => featureIsOn(features, key)
   const location = useLocation()
   const navigate = useNavigate()
   const { t } = useTranslation()
@@ -110,18 +113,18 @@ export default function Layout() {
     { path: '/app/calendar', label: t('nav.calendar') },
     { path: '/app/clients', label: t('nav.clients') },
     { path: '/app/visits', label: t('nav.visits') },
-    ...(managesWaitlist ? [{ path: '/app/waitlist', label: t('nav.waitlist') }] : []),
+    ...(managesWaitlist && isOn('waitlist') ? [{ path: '/app/waitlist', label: t('nav.waitlist') }] : []),
   ]
   const manageItems = [
     { path: '/app/services', label: t('nav.services') },
     ...(managesSchedule ? [{ path: '/app/schedules', label: t('nav.schedule') }] : []),
-    ...(managesQuestionnaires && !access?.pilot_mode ? [{ path: '/app/questionnaires', label: t('nav.questionnaires') }] : []),
+    ...(managesQuestionnaires && !access?.pilot_mode && isOn('questionnaires') ? [{ path: '/app/questionnaires', label: t('nav.questionnaires') }] : []),
     ...(managesBusiness ? [
       { path: '/app/employees', label: t('nav.employees') },
       { path: '/app/inventory', label: t('nav.inventory') },
-      { path: '/app/loyalty', label: t('nav.loyalty') },
+      ...(isOn('loyalty') ? [{ path: '/app/loyalty', label: t('nav.loyalty') }] : []),
     ] : []),
-    ...(managesBusiness && !access?.pilot_mode ? [{ path: '/app/campaigns', label: t('nav.campaigns') }] : []),
+    ...(managesBusiness && !access?.pilot_mode && isOn('campaigns') ? [{ path: '/app/campaigns', label: t('nav.campaigns') }] : []),
   ]
   // money and history pages people open now and then, not every day
   const reportItems = [
@@ -225,13 +228,13 @@ export default function Layout() {
           <div className="flex shrink-0 items-center gap-2 sm:gap-4">
             {canCreateVisit && <Button aria-label={t('visits.newVisit')} title={t('visits.newVisit')} className="max-sm:!px-2.5"
               onClick={() => setIsCreatingVisit(true)}><LuPlus aria-hidden="true" /><span className="hidden sm:inline">{t('visits.newVisit')}</span></Button>}
-            {access && access.crm_mode !== 'blocked' && <AssistantLauncher />}
+            {access && access.crm_mode !== 'blocked' && isOn('assistant') && <AssistantLauncher />}
             <div className="flex items-center gap-2" title={user?.full_name}><span aria-hidden="true" className="grid h-8 w-8 place-items-center rounded-full bg-brand-gradient-diag text-[11px] font-semibold text-white">{initials(user?.full_name || 'U')}</span><span className="max-w-40 truncate text-[13px] font-medium max-xl:sr-only">{user?.full_name}</span></div>
             <button className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[13px] text-[var(--workspace-muted)] transition-colors hover:bg-[var(--workspace-hover)] hover:text-[var(--workspace-ink)]" onClick={() => { signOut(); navigate('/login', { replace: true }) }}><LuLogOut aria-hidden="true" className="h-4 w-4" />{t('nav.logout')}</button>
           </div>
         </header>
         <main id="workspace-main" className="crm-main mx-auto w-full min-w-0 max-w-[1540px] flex-1 p-4 pt-6 pb-[calc(88px+env(safe-area-inset-bottom))] sm:p-6 sm:pb-[calc(88px+env(safe-area-inset-bottom))] lg:p-8">
-          {offline && <div role="status" className="mb-5 rounded-xl bg-amber-50 p-4 text-sm text-amber-900 dark:bg-amber-900/20 dark:text-amber-100">{t('common.offline')}</div>}
+          {offline && <div role="status" className="mb-5 rounded-xl bg-[var(--tint-amber)] p-4 text-sm text-[var(--tint-amber-ink)]">{t('common.offline')}</div>}
           {createdVisit && <div role="status" aria-labelledby="visit-created-title"
             className="mb-5 flex flex-wrap items-center gap-x-3 gap-y-1 rounded-xl border border-[var(--workspace-line)] bg-[var(--workspace-panel)] px-4 py-2.5 text-sm shadow-sm">
             <LuCircleCheck aria-hidden="true" className="h-4 w-4 shrink-0 text-[var(--tone-success)]" />

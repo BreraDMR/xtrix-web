@@ -102,3 +102,23 @@ describe('client directory controls', () => {
   })
 })
 
+
+describe('client directory loyalty', () => {
+  it('shows each balance from the list itself, one request for the page', async () => {
+    vi.mocked(api.get).mockImplementation((url, config) => {
+      if (url !== '/clients/') return routes({})(url, config)
+      return Promise.resolve({ data: { items: [
+        { id: 1, full_name: 'Gold client', created_at: '2026-01-01T00:00:00Z', loyalty: { points: 50, level_name: 'Gold',
+          cashback_balances: [{ currency: 'CZK', amount: '10.50', requires_review: false }, { currency: 'EUR', amount: '2.00', requires_review: false }] } },
+        { id: 2, full_name: 'New client', created_at: '2026-01-01T00:00:00Z', loyalty: { points: 0, level_name: null, cashback_balances: [] } },
+      ], page: 1, per_page: 20, total: 2, pages: 1 } })
+    })
+    renderWithProviders(<MemoryRouter initialEntries={['/clients']}><Clients /></MemoryRouter>, { router: false })
+    expect(await screen.findByText('Gold')).toBeInTheDocument()
+    expect(screen.getByText(/^50 Points$/)).toBeInTheDocument()
+    // each wallet keeps its own currency, nothing is added up or converted
+    expect(screen.getByText(/10\.50 Kč Cashback/)).toBeInTheDocument()
+    expect(screen.getByText(/2\.00 € Cashback/)).toBeInTheDocument()
+    expect(vi.mocked(api.get).mock.calls.filter(([url]) => String(url).startsWith('/loyalty/'))).toEqual([])
+  })
+})

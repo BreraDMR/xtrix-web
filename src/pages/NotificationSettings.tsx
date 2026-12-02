@@ -19,6 +19,22 @@ import Button from '../ui/Button'
 
 const SETTINGS_KEY = ['notification-settings']
 
+// per-salon switches for single message types, on top of the main switch
+type MessageSwitch = 'crm_visit_messages_enabled' | 'birthday_greetings_enabled' | 'visit_followups_enabled'
+type Switches = Record<MessageSwitch, boolean>
+
+const MESSAGE_TYPES = [
+  { key: 'crm_visit_messages_enabled', label: 'notifications.crmVisits', hint: 'notifications.crmVisitsHint' },
+  { key: 'birthday_greetings_enabled', label: 'notifications.birthday', hint: 'notifications.birthdayHint' },
+  { key: 'visit_followups_enabled', label: 'notifications.followup', hint: 'notifications.followupHint' },
+] as const
+
+const DEFAULT_SWITCHES: Switches = {
+  crm_visit_messages_enabled: true,
+  birthday_greetings_enabled: false,
+  visit_followups_enabled: false,
+}
+
 export default function NotificationSettings() {
   const { t } = useTranslation()
   const queryClient = useQueryClient()
@@ -26,6 +42,7 @@ export default function NotificationSettings() {
   const [enabled, setEnabled] = useState(false)
   const [channel, setChannel] = useState('email')
   const [reminderTime, setReminderTime] = useState('10:00')
+  const [switches, setSwitches] = useState<Switches>(DEFAULT_SWITCHES)
 
   const settingsQuery = useQuery<NotificationSettingsOut>({
     queryKey: SETTINGS_KEY,
@@ -42,6 +59,11 @@ export default function NotificationSettings() {
     setChannel(data.channel)
     setReminderTime(data.reminder_time)
     setEnabled(data.is_enabled)
+    setSwitches({
+      crm_visit_messages_enabled: data.crm_visit_messages_enabled,
+      birthday_greetings_enabled: data.birthday_greetings_enabled,
+      visit_followups_enabled: data.visit_followups_enabled,
+    })
   }, [settingsQuery.data])
 
   const save = useMutation({
@@ -78,7 +100,7 @@ export default function NotificationSettings() {
     const status = apiErrorStatus(settingsQuery.error)
     if (status === 403 || status === 404) {
       return (
-        <div className="rounded-lg border border-amber-200 bg-amber-50 p-6 text-amber-900 dark:border-amber-900/40 dark:bg-amber-900/20 dark:text-amber-100">
+        <div className="rounded-lg border border-[color-mix(in_srgb,var(--tint-amber-ink)_30%,transparent)] bg-[var(--tint-amber)] p-6 text-[var(--tint-amber-ink)]">
           {status === 404 ? t('notifications.businessRequired') : t('notifications.noAccess')}
         </div>
       )
@@ -99,7 +121,7 @@ export default function NotificationSettings() {
   const submit = (event: FormEvent) => {
     event.preventDefault()
     if (!reminderTime) return
-    save.mutate({ channel, reminder_time: reminderTime, is_enabled: enabled })
+    save.mutate({ channel, reminder_time: reminderTime, is_enabled: enabled, ...switches })
   }
 
   return (
@@ -120,10 +142,10 @@ export default function NotificationSettings() {
         </h2>
         <div className="mt-3 flex items-start gap-2 text-sm">
           {providerReady ? (
-            <LuCircleCheck className="h-5 w-5 shrink-0 text-emerald-600" aria-hidden="true" />
+            <LuCircleCheck className="h-5 w-5 shrink-0 text-[var(--tint-green-ink)]" aria-hidden="true" />
           ) : (
             <LuCircleAlert
-              className="h-5 w-5 shrink-0 text-amber-500"
+              className="h-5 w-5 shrink-0 text-[var(--tint-amber-ink)]"
               aria-hidden="true"
             />
           )}
@@ -131,8 +153,8 @@ export default function NotificationSettings() {
             <p
               className={
                 providerReady
-                  ? 'font-medium text-emerald-700 dark:text-emerald-400'
-                  : 'font-medium text-amber-700 dark:text-amber-400'
+                  ? 'font-medium text-[var(--tint-green-ink)]'
+                  : 'font-medium text-[var(--tint-amber-ink)]'
               }
             >
               {providerReady
@@ -182,7 +204,7 @@ export default function NotificationSettings() {
                 {t('notifications.enabledHint')}
               </p>
               {!providerReady && !enabled && (
-                <p className="mt-1 text-xs text-amber-700 dark:text-amber-400">
+                <p className="mt-1 text-xs text-[var(--tint-amber-ink)]">
                   {t('notifications.providerNotReadyHint')}
                 </p>
               )}
@@ -202,6 +224,33 @@ export default function NotificationSettings() {
               {enabled ? t('notifications.disable') : t('notifications.enable')}
             </Button>
           </div>
+
+          <fieldset className="space-y-4 rounded-md border border-gray-200 p-4 dark:border-gray-700">
+            <legend className="px-1 text-sm font-medium">{t('notifications.typesTitle')}</legend>
+            {MESSAGE_TYPES.map(({ key, label, hint }) => (
+              <div key={key} className="flex flex-wrap items-start justify-between gap-3">
+                <div className="min-w-0 flex-1">
+                  <label htmlFor={`notification-${key}`} className="block text-sm font-medium">
+                    {t(label)}
+                  </label>
+                  <p className="mt-1 text-xs text-gray-500 dark:text-gray-400">{t(hint)}</p>
+                </div>
+                <Select
+                  id={`notification-${key}`}
+                  value={switches[key] ? 'on' : 'off'}
+                  disabled={save.isPending}
+                  onChange={(event) => {
+                    save.reset()
+                    setSwitches((value) => ({ ...value, [key]: event.target.value === 'on' }))
+                  }}
+                  className="w-40 shrink-0"
+                >
+                  <option value="on">{t('notifications.typeOn')}</option>
+                  <option value="off">{t('notifications.typeOff')}</option>
+                </Select>
+              </div>
+            ))}
+          </fieldset>
 
           <div>
             <label htmlFor="notification-reminder-time" className="mb-1 block text-sm font-medium">
@@ -231,12 +280,12 @@ export default function NotificationSettings() {
             >
               {save.isPending ? t('common.saving') : t('common.save')}
             </Button>
-            <span role="status" aria-live="polite" className="text-sm text-emerald-700 dark:text-emerald-400">
+            <span role="status" aria-live="polite" className="text-sm text-[var(--tint-green-ink)]">
               {save.isSuccess ? t('notifications.saved') : ''}
             </span>
           </div>
           {save.isError && (
-            <p role="alert" className="text-sm text-red-600 dark:text-red-400">
+            <p role="alert" className="text-sm text-[var(--tint-red-ink)]">
               {apiErrorMessage(save.error, t('notifications.saveError'))}
             </p>
           )}
@@ -262,13 +311,13 @@ export default function NotificationSettings() {
           {test.isPending ? t('notifications.testRunning') : t('notifications.testRun')}
         </button>
         {test.isError && (
-          <p role="alert" className="mt-3 text-sm text-red-600 dark:text-red-400">
+          <p role="alert" className="mt-3 text-sm text-[var(--tint-red-ink)]">
             {apiErrorMessage(test.error, t('notifications.testError'))}
           </p>
         )}
         {test.data && (
-          <div className="mt-4 rounded-md border border-emerald-200 bg-emerald-50 p-4 dark:border-emerald-900/40 dark:bg-emerald-900/20">
-            <p className="flex items-center gap-2 text-sm font-medium text-emerald-800 dark:text-emerald-300">
+          <div className="mt-4 rounded-md border border-[color-mix(in_srgb,var(--tint-green-ink)_30%,transparent)] bg-[var(--tint-green)] p-4">
+            <p className="flex items-center gap-2 text-sm font-medium text-[var(--tint-green-ink)]">
               <LuCircleCheck className="h-5 w-5 shrink-0" aria-hidden="true" />
               {test.data.status === 'captured'
                 ? t('notifications.testCaptured')

@@ -37,6 +37,11 @@ const TARGETS: {
   { key: 'full_name', label: 'importWizard.target.fullName', required: true },
   { key: 'phone', label: 'importWizard.target.phone' },
   { key: 'email', label: 'importWizard.target.email' },
+  // extra numbers of the same client, all optional
+  { key: 'phone2', label: 'importWizard.target.phone2' },
+  { key: 'phone3', label: 'importWizard.target.phone3' },
+  { key: 'phone4', label: 'importWizard.target.phone4' },
+  { key: 'phone5', label: 'importWizard.target.phone5' },
   { key: 'birth_date', label: 'importWizard.target.birthDate' },
   { key: 'gender', label: 'importWizard.target.gender' },
   { key: 'language', label: 'importWizard.target.language' },
@@ -190,7 +195,7 @@ export default function ImportWizard() {
 
   if (!allowed) {
     return (
-      <div className="rounded-lg border border-amber-200 bg-amber-50 p-6 text-amber-900 dark:border-amber-900/40 dark:bg-amber-900/20 dark:text-amber-100">
+      <div className="rounded-lg border border-[color-mix(in_srgb,var(--tint-amber-ink)_30%,transparent)] bg-[var(--tint-amber)] p-6 text-[var(--tint-amber-ink)]">
         {t('importWizard.noAccess')}
       </div>
     )
@@ -237,7 +242,7 @@ export default function ImportWizard() {
               </Button>
             </div>
             {fileProblem && (
-              <p role="alert" className="mt-3 text-sm text-red-600 dark:text-red-400">
+              <p role="alert" className="mt-3 text-sm text-[var(--tint-red-ink)]">
                 {t(fileProblem === 'size'
                   ? 'importWizard.fileTooLarge'
                   : fileProblem === 'empty'
@@ -246,7 +251,7 @@ export default function ImportWizard() {
               </p>
             )}
             {uploadError && (
-              <p role="alert" className="mt-3 rounded-md bg-red-50 p-3 text-sm text-red-700 dark:bg-red-950 dark:text-red-300">
+              <p role="alert" className="mt-3 rounded-md bg-[var(--tint-red)] p-3 text-sm text-[var(--tint-red-ink)]">
                 {uploadError}
               </p>
             )}
@@ -320,7 +325,7 @@ function StepIndicator({ step }: { step: number }) {
             index + 1 === step
               ? 'bg-slate-900 text-white dark:bg-white dark:text-gray-900'
               : index + 1 < step
-                ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-200'
+                ? 'bg-[var(--tint-green)] text-[var(--tint-green-ink)]'
                 : 'bg-slate-100 text-slate-500 dark:bg-gray-700 dark:text-gray-300'
           }`}
         >
@@ -359,7 +364,7 @@ function BatchPanel({ batchId, onClose }: { batchId: number; onClose: () => void
 
   if (!allowed) {
     return (
-      <div className="rounded-lg border border-amber-200 bg-amber-50 p-6 text-amber-900 dark:border-amber-900/40 dark:bg-amber-900/20 dark:text-amber-100">
+      <div className="rounded-lg border border-[color-mix(in_srgb,var(--tint-amber-ink)_30%,transparent)] bg-[var(--tint-amber)] p-6 text-[var(--tint-amber-ink)]">
         {t('importWizard.noAccess')}
       </div>
     )
@@ -372,7 +377,7 @@ function BatchPanel({ batchId, onClose }: { batchId: number; onClose: () => void
   if (batchQuery.isError && !batch) {
     const status = apiErrorStatus(batchQuery.error)
     if (status === 403) {
-      return <p className="rounded-lg border border-amber-200 bg-amber-50 p-6 text-amber-900 dark:border-amber-900/40 dark:bg-amber-900/20 dark:text-amber-100">{t('importWizard.noAccess')}</p>
+      return <p className="rounded-lg border border-[color-mix(in_srgb,var(--tint-amber-ink)_30%,transparent)] bg-[var(--tint-amber)] p-6 text-[var(--tint-amber-ink)]">{t('importWizard.noAccess')}</p>
     }
     if (status === 404) {
       return (
@@ -556,7 +561,7 @@ function MappingPanel({ batch, onBatch }: { batch: ImportBatch; onBatch: (batch:
           </select>
         </label>
       </div>
-      {error && <p role="alert" className="mt-3 rounded-md bg-red-50 p-3 text-sm text-red-700 dark:bg-red-950 dark:text-red-300">{error}</p>}
+      {error && <p role="alert" className="mt-3 rounded-md bg-[var(--tint-red)] p-3 text-sm text-[var(--tint-red-ink)]">{error}</p>}
       <div className="mt-4">
         <Button onClick={onPreview} disabled={busy}>
           {busy ? t('importWizard.previewing') : t('importWizard.buildPreview')}
@@ -731,7 +736,7 @@ function PreviewPanel({
         </div>
       </div>
 
-      {error && <p role="alert" className="mt-3 rounded-md bg-red-50 p-3 text-sm text-red-700 dark:bg-red-950 dark:text-red-300">{error}</p>}
+      {error && <p role="alert" className="mt-3 rounded-md bg-[var(--tint-red)] p-3 text-sm text-[var(--tint-red-ink)]">{error}</p>}
 
       <div className="mt-4 overflow-x-auto rounded-lg border border-slate-200 dark:border-gray-700">
         {rowsQuery.isLoading ? (
@@ -758,7 +763,7 @@ function PreviewPanel({
                   <td className="px-3 py-2">{ROW_STATUS_KEYS[row.status] ? t(ROW_STATUS_KEYS[row.status]) : row.status}</td>
                   <td className="px-3 py-2">{row.action && ACTION_KEYS[row.action] ? t(ACTION_KEYS[row.action]) : '—'}</td>
                   <td className="px-3 py-2">{rowDetails(row, batch, t)}</td>
-                  <td className="px-3 py-2 text-red-600 dark:text-red-400">
+                  <td className="px-3 py-2 text-[var(--tint-red-ink)]">
                     {row.error_code
                       ? (ERROR_KEYS[row.error_code] ? t(ERROR_KEYS[row.error_code]) : row.error_code)
                       : '—'}
@@ -841,7 +846,7 @@ function ImportingPanel({
           .replace('{created}', String(batch.created_count))
           .replace('{updated}', String(batch.updated_count))}
       </p>
-      {error && <p role="alert" className="mt-3 rounded-md bg-red-50 p-3 text-sm text-red-700 dark:bg-red-950 dark:text-red-300">{error}</p>}
+      {error && <p role="alert" className="mt-3 rounded-md bg-[var(--tint-red)] p-3 text-sm text-[var(--tint-red-ink)]">{error}</p>}
       <Button className="mt-4" onClick={resume} disabled={busy}>
         {busy ? t('importWizard.confirming') : t('importWizard.continueImport')}
       </Button>
@@ -888,7 +893,7 @@ function ResultPanel({ batch, onClose }: { batch: ImportBatch; onClose: () => vo
     <Card>
       <h2 className="text-base font-semibold">{t('importWizard.resultTitle')}</h2>
       {batch.status === 'completed_with_errors' && (
-        <p className="mt-2 rounded-md bg-amber-50 p-3 text-sm text-amber-900 dark:bg-amber-900/20 dark:text-amber-100">
+        <p className="mt-2 rounded-md bg-[var(--tint-amber)] p-3 text-sm text-[var(--tint-amber-ink)]">
           {t('importWizard.completedWithErrors')}
         </p>
       )}
@@ -904,7 +909,7 @@ function ResultPanel({ batch, onClose }: { batch: ImportBatch; onClose: () => vo
           {t('importWizard.finishedAt').replace('{when}', finished)}
         </p>
       )}
-      {error && <p role="alert" className="mt-3 rounded-md bg-red-50 p-3 text-sm text-red-700 dark:bg-red-950 dark:text-red-300">{error}</p>}
+      {error && <p role="alert" className="mt-3 rounded-md bg-[var(--tint-red)] p-3 text-sm text-[var(--tint-red-ink)]">{error}</p>}
       <div className="mt-4 flex flex-wrap gap-2">
         <Button onClick={downloadReport} disabled={downloading}>
           <LuDownload className="mr-1 inline h-4 w-4" />

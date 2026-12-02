@@ -120,12 +120,12 @@ export default function ServicePayments() {
   if (paymentsQuery.isError) {
     if (apiErrorStatus(paymentsQuery.error) === 403) return null
     return (
-      <section role="alert" className="mb-6 rounded-lg border border-red-200 bg-red-50 p-4 text-sm text-red-800 dark:border-red-800 dark:bg-red-950 dark:text-red-200">
+      <section role="alert" className="mb-6 rounded-lg border border-[color-mix(in_srgb,var(--tint-red-ink)_30%,transparent)] bg-[var(--tint-red)] p-4 text-sm text-[var(--tint-red-ink)]">
         <p>{apiErrorMessage(paymentsQuery.error, t('finance.servicePayments.loadError'))}</p>
         <button
           type="button"
           onClick={() => void paymentsQuery.refetch()}
-          className="mt-2 rounded-md border border-red-300 px-3 py-1.5 font-medium hover:bg-red-100 dark:border-red-700 dark:hover:bg-red-900"
+          className="mt-2 rounded-md border border-[color-mix(in_srgb,var(--tint-red-ink)_30%,transparent)] px-3 py-1.5 font-medium hover:bg-[var(--tint-red)]"
         >
           {t('common.retry')}
         </button>
@@ -160,7 +160,7 @@ export default function ServicePayments() {
       </div>
 
       {notice && (
-        <p role="status" className="mt-4 rounded-lg bg-emerald-50 p-3 text-sm text-emerald-800 dark:bg-emerald-950 dark:text-emerald-200">
+        <p role="status" className="mt-4 rounded-lg bg-[var(--tint-green)] p-3 text-sm text-[var(--tint-green-ink)]">
           {notice}
         </p>
       )}
@@ -277,7 +277,7 @@ export default function ServicePayments() {
             </label>
 
             {refund.isError && (
-              <p role="alert" className="mt-3 rounded-md bg-red-50 p-3 text-sm text-red-800 dark:bg-red-950 dark:text-red-200">
+              <p role="alert" className="mt-3 rounded-md bg-[var(--tint-red)] p-3 text-sm text-[var(--tint-red-ink)]">
                 {apiErrorMessage(refund.error, t('finance.servicePayments.error'))}
               </p>
             )}

@@ -14,10 +14,12 @@ export default function PublicFeatureGate({ children, feature }: { children: Rea
   if (!catalog.data) return null
   const unavailable = feature === 'email' ? !catalog.data.email_available : catalog.data.pilot_mode
   if (!unavailable) return <>{children}</>
+  const email = feature === 'email'
+  // PublicShell already prints the brand above the title, so the title says what this page is.
   return (
-    <PublicShell title="Xtrix" width="2xl">
+    <PublicShell title={t(email ? 'pilot.emailUnavailableTitle' : 'pilot.unavailableTitle')} width="2xl">
       <section className="ui-card p-8">
-        <p role="status" className="text-[var(--workspace-muted)]">{t(feature === 'email' ? 'pilot.emailUnavailable' : 'pilot.unavailable')}</p>
+        <p role="status" className="text-[var(--workspace-muted)]">{t(email ? 'pilot.emailUnavailable' : 'pilot.unavailable')}</p>
         <Link to="/login" className="mt-6 ui-button ui-button-primary">{t('forgot.backToLogin')}</Link>
       </section>
     </PublicShell>

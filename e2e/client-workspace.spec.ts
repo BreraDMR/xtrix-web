@@ -63,6 +63,18 @@ async function seedWorkspace(request: APIRequestContext): Promise<WorkspaceFixtu
     data: { answers: { allergies: 'None' } },
   })
   expect(submitted.ok(), await submitted.text()).toBeTruthy()
+  // the guest attaches a scan: reserved first, then the file goes to the API itself
+  const reserved = await request.post(`${apiUrl}/public/questionnaires/attachments`, {
+    headers: { 'X-Questionnaire-Token': issued.token },
+    data: { filename: 'intake.pdf', content_type: 'application/pdf', size_bytes: 64 },
+  })
+  expect(reserved.ok(), await reserved.text()).toBeTruthy()
+  const { upload_url: uploadUrl } = (await reserved.json()) as { upload_url: string }
+  const uploaded = await request.post(`${apiUrl}${uploadUrl}`, {
+    headers: { 'X-Questionnaire-Token': issued.token },
+    multipart: { file: { name: 'intake.pdf', mimeType: 'application/pdf', buffer: Buffer.from('%PDF-1.4 intake scan') } },
+  })
+  expect(uploaded.ok(), await uploaded.text()).toBeTruthy()
   return { owner, clientId: client.id, completedVisitId: completed.id }
 }
 
@@ -149,7 +161,10 @@ test('owner reads the card, edits notes and tags and keeps the filtered list', a
   await expect(questionnaire).toContainText('Allergies')
   await expect(questionnaire).toContainText('None')
   const files = page.getByRole('heading', { name: 'Files' }).locator('..')
-  await expect(files).toContainText('No files')
+  await expect(files).toContainText('intake.pdf')
+  const download = page.waitForEvent('download')
+  await files.getByRole('button', { name: 'Download intake.pdf' }).click()
+  expect((await download).suggestedFilename()).toBe('intake.pdf')
 
   await page.getByRole('button', { name: 'Print', exact: true }).click()
   const report = page.getByRole('heading', { name: 'Personal Report - Workspace Client' })

@@ -37,8 +37,8 @@ function clientName(action: AssistantPlannedAction): string | null | undefined {
 
 function ResultLine({ result, say }: { result: AssistantActionResult; say: Say }) {
   const Icon = result.status === 'done' ? LuCircleCheck : result.status === 'failed' ? LuCircleX : LuCircleMinus
-  const color = result.status === 'done' ? 'text-green-700 dark:text-green-400'
-    : result.status === 'failed' ? 'text-red-700 dark:text-red-400' : 'text-gray-500 dark:text-gray-400'
+  const color = result.status === 'done' ? 'text-[var(--tint-green-ink)]'
+    : result.status === 'failed' ? 'text-[var(--tint-red-ink)]' : 'text-gray-500 dark:text-gray-400'
   return (
     <div className={`mt-1 text-sm ${color}`}>
       <span className="inline-flex items-center gap-1 font-medium">
@@ -115,12 +115,12 @@ export default function PlanCard({ entry, name, locale, say, onConfirm, onCancel
       {phase === 'running' && <p className="mt-3 text-gray-600 dark:text-gray-300">{say('executing')}</p>}
       {/* every step already shows its own green line, so the summary only matters when something went wrong */}
       {phase === 'done' && result && (!result.ok || plan.actions.length === 0) && (
-        <p className={`mt-3 font-medium ${result.ok ? 'text-green-700 dark:text-green-400' : 'text-red-700 dark:text-red-400'}`}>
+        <p className={`mt-3 font-medium ${result.ok ? 'text-[var(--tint-green-ink)]' : 'text-[var(--tint-red-ink)]'}`}>
           {outcomeText(result, say)}
         </p>
       )}
       {phase === 'cancelled' && <p className="mt-3 text-gray-600 dark:text-gray-300">{say('cancelled')}</p>}
-      {(phase === 'expired' || expired) && <p className="mt-3 text-amber-700 dark:text-amber-400">{say('planExpired')}</p>}
+      {(phase === 'expired' || expired) && <p className="mt-3 text-[var(--tint-amber-ink)]">{say('planExpired')}</p>}
       {phase === 'replaced' && <p className="mt-3 text-gray-500 dark:text-gray-400">{say('replaced')}</p>}
     </>
   )
@@ -138,7 +138,7 @@ export default function PlanCard({ entry, name, locale, say, onConfirm, onCancel
               const outcome = result?.results.find((r) => r.index === index)
               return (
                 <li key={index} className="rounded-md bg-gray-50 p-2 dark:bg-gray-900/40">
-                  <p className={`flex items-center gap-1 font-medium ${outcome?.status === 'done' ? 'text-green-700 dark:text-green-400' : ''}`}>
+                  <p className={`flex items-center gap-1 font-medium ${outcome?.status === 'done' ? 'text-[var(--tint-green-ink)]' : ''}`}>
                     {outcome?.status === 'done' && <LuCircleCheck className="h-4 w-4 flex-shrink-0" aria-hidden="true" />}
                     {STEP_LABELS[action.action]
                       ? say(outcome?.status === 'done' ? STEP_LABELS[action.action].did : STEP_LABELS[action.action].will)

@@ -134,6 +134,29 @@ describe('text contrast', () => {
   }
 })
 
+// R4: in the dark theme --workspace-accent is a light lilac for text (2.0:1 under white), so
+// white text sits only on --workspace-accent-fill, the purple that is the same in both themes.
+const LIGHT_ACCENT_BG = /(?:^|\s)(?:[a-z-]+:)*bg-\[var\(--workspace-accent(?:-hover)?\)\]/
+describe('white text on the accent', () => {
+  for (const [name, themeTokens] of [['light', light], ['dark', dark]] as const) {
+    it(`reads at 4.5:1 on the accent fill in the ${name} theme`, () => {
+      expect(contrast('#ffffff', tokenValue('--workspace-accent-fill', themeTokens)!)).toBeGreaterThanOrEqual(4.5)
+    })
+  }
+  it('never sits on the text accent', () => {
+    const offenders = sources(resolve(root, 'src'))
+      .map(path => relative(root, path))
+      .filter(path => path.endsWith('.tsx') && !path.startsWith('src/__tests__/'))
+      .flatMap(path => {
+        const text = readFileSync(resolve(root, path), 'utf8')
+        const hits = [/"[^"\n]*"/g, /'[^'\n]*'/g, /`[^`]*`/g].flatMap(pattern => text.match(pattern) ?? [])
+          .filter(value => LIGHT_ACCENT_BG.test(value) && /\btext-white\b/.test(value))
+        return hits.length ? [`${path}: ${hits.length}`] : []
+      })
+    expect(offenders).toEqual([])
+  })
+})
+
 describe('status badge', () => {
   it.each(Object.entries(TONE_TOKENS))('%s tone comes from %s', (tone, token) => {
     expect(toneRule(tone)).toContain(`var(${token}-bg)`)
@@ -314,6 +337,25 @@ describe('subscription tones', () => {
       const hits = readFileSync(resolve(root, path), 'utf8').match(PALETTE) ?? []
       return hits.length ? [`${path}: ${hits.length} (${[...new Set(hits)].slice(0, 4).join(' ')})`] : []
     })
+    expect(offenders).toEqual([])
+  })
+})
+
+// DES-02g: the rest of the CRM drew success, warning and error words and boxes in raw green /
+// amber / red Tailwind shades, each with its own dark: twin or none at all (a light red box in
+// dark mode). They read the tint tokens now, which are set for both themes. Grays are not here:
+// tailwind.config maps them to the workspace tokens already.
+const TONE_PALETTE = /(?<![\w-])(?:[a-z-]+:)*(?:bg|text|border|ring|divide|from|to|via|placeholder|outline|accent|fill|stroke)-(?:green|emerald|red|rose|amber|yellow|orange|lime)-\d{2,3}\b/g
+
+describe('CRM status tones', () => {
+  it('come from the tint tokens', () => {
+    const offenders = sources(resolve(root, 'src'))
+      .map(path => relative(root, path))
+      .filter(path => !ALLOWED_DIRS.some(dir => path.startsWith(dir)))
+      .flatMap(path => {
+        const hits = readFileSync(resolve(root, path), 'utf8').match(TONE_PALETTE) ?? []
+        return hits.length ? [`${path}: ${hits.length} (${[...new Set(hits)].slice(0, 3).join(' ')})`] : []
+      })
     expect(offenders).toEqual([])
   })
 })

@@ -78,6 +78,8 @@ export ENVIRONMENT=development
 # local-only mail sink: capture mode keeps messages out of the network and writes them here
 export NOTIFICATION_TRANSPORT=capture
 export CAPTURE_MAIL_FILE="$tmp/capture-mail.jsonl"
+# questionnaire uploads land here and go away with the temp dir
+export FILES_DIR="$tmp/files"
 # synthetic sender so the email channel counts as configured; capture never dials out
 export SMTP_HOST=smtp.invalid
 export SMTP_FROM=notifications@example.com

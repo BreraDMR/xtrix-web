@@ -19,6 +19,8 @@ import ClientForm from '../ClientForm'
 import ClientPersonalReportModal from '../ClientPersonalReportModal'
 import ClientNotes from './ClientNotes'
 import ClientTags from './ClientTags'
+import ClientAttendance from './ClientAttendance'
+import QuestionnaireFiles from './QuestionnaireFiles'
 import { VISIT_STATUS_MARK, VISIT_STATUS_TONE } from '../../utils/statusPill'
 import type {
   ClientOut,
@@ -112,27 +114,7 @@ function VisitDetails({ visitId }: { visitId: number }) {
         ) : !attachments.data?.length ? (
           <p className="text-sm text-[var(--workspace-muted)]">{t('clientWorkspace.noAttachments')}</p>
         ) : (
-          <ul className="space-y-1 text-sm">
-            {attachments.data.map((file) => (
-              <li key={file.id} className="flex items-center justify-between gap-3">
-                <span className="truncate text-[var(--workspace-ink)]">{file.filename}</span>
-                {file.url ? (
-                  <a
-                    href={file.url}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="shrink-0 text-[var(--workspace-accent)] underline"
-                  >
-                    {t('common.view')}
-                  </a>
-                ) : (
-                  <span className="shrink-0 text-[var(--workspace-muted)]">
-                    {(file.size_bytes / 1024).toFixed(0)} KB
-                  </span>
-                )}
-              </li>
-            ))}
-          </ul>
+          <QuestionnaireFiles files={attachments.data} />
         )}
       </section>
     </div>
@@ -172,6 +154,9 @@ function VisitRow({
             {VISIT_STATUS_MARK[visit.status] && <span aria-hidden="true">{VISIT_STATUS_MARK[visit.status]}</span>}
             <span>{statusLabel}</span>
           </StatusBadge>
+          {visit.late_cancel && (
+            <span className="text-xs text-[var(--workspace-muted)]">{t('visits.lateCancel')}</span>
+          )}
           {visit.price !== null && visit.price !== undefined && (
             <span className="text-sm tabular-nums text-[var(--workspace-ink)]">
               {formatCurrency(visit.price, (currency as Currency) || 'EUR')}
@@ -253,7 +238,7 @@ export default function ClientWorkspace({ embeddedClientId, onClose }: {
   if (client.isError || !client.data) {
     const forbidden = apiErrorStatus(client.error) === 403
     return (
-      <div role="alert" className="rounded-lg border border-red-200 bg-red-50 p-6 text-red-800">
+      <div role="alert" className="rounded-lg border border-[color-mix(in_srgb,var(--tint-red-ink)_30%,transparent)] bg-[var(--tint-red)] p-6 text-[var(--tint-red-ink)]">
         <p>{forbidden ? t('clientWorkspace.forbidden') : apiErrorMessage(client.error, t('common.loadError'))}</p>
         <Button variant="secondary" className="mt-3" onClick={back}>
           {t('clientWorkspace.back')}
@@ -304,6 +289,13 @@ export default function ClientWorkspace({ embeddedClientId, onClose }: {
             <p className="flex flex-wrap gap-x-4 gap-y-1 text-sm text-[var(--workspace-muted)]">
               {data.contact_phone && <span>{data.contact_phone}</span>}
               {data.contact_email && <span className="break-all">{data.contact_email}</span>}
+              {/* the other numbers and emails, after the primary pair */}
+              {(data.contacts ?? []).filter((c) => !c.is_primary).map((c) => (
+                <span key={c.id} className={c.kind === 'email' ? 'break-all' : undefined}>
+                  {c.value}
+                  {c.label ? ` (${c.label})` : ''}
+                </span>
+              ))}
               {data.birth_date && <span>{showDay(data.birth_date)}</span>}
             </p>
           </div>
@@ -410,6 +402,7 @@ export default function ClientWorkspace({ embeddedClientId, onClose }: {
                 <Stat label={t('clientWorkspace.totalVisits')} value={overview.data.stats.total_visits} />
                 <Stat label={t('clientWorkspace.completedVisits')} value={overview.data.stats.completed_visits} />
                 <Stat label={t('clientWorkspace.cancelledVisits')} value={overview.data.stats.cancelled_visits} />
+                <Stat label={t('clientWorkspace.noShows')} value={overview.data.stats.no_show_visits ?? 0} />
                 <Stat label={t('clientWorkspace.lastVisit')}
                   value={overview.data.stats.last_visit_at ? formatDay(overview.data.stats.last_visit_at, timeZone) : '—'} />
                 {payments && (
@@ -420,6 +413,12 @@ export default function ClientWorkspace({ embeddedClientId, onClose }: {
                 )}
               </dl>
             </Card>
+
+            {overview.data.attendance && (
+              <Card className="p-5">
+                <ClientAttendance clientId={clientId} attendance={overview.data.attendance} canEdit={canEdit} />
+              </Card>
+            )}
 
             <Card className="p-5">
               <h2 className="mb-3 text-base font-semibold text-[var(--workspace-ink)]">

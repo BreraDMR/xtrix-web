@@ -11,7 +11,8 @@ import LoyaltyAnalytics from './LoyaltyAnalytics'
 import GiftOffers from '../components/loyalty/GiftOffers'
 import { showDay } from '../utils/dates'
 import FormError from '../components/FormError'
-import { apiErrorMessage } from '../api/errors'
+import { apiErrorMessage, validationMessage } from '../api/errors'
+import type { TranslationKey } from '../i18n/translations'
 import Button from '../ui/Button'
 
 type TabType = 'program' | 'levels' | 'promotions' | 'transactions' | 'analytics' | 'gifts'
@@ -139,10 +140,10 @@ function TransactionsList({ clientId, transactionType }: { clientId: number; tra
                 <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900 dark:text-gray-100">
                   {t(`loyalty.transaction_${transaction.transaction_type}`)}
                 </td>
-                <td className={`px-6 py-4 whitespace-nowrap text-sm ${transaction.points_amount >= 0 ? 'text-green-600' : 'text-red-600'}`}>
+                <td className={`px-6 py-4 whitespace-nowrap text-sm ${transaction.points_amount >= 0 ? 'text-[var(--tint-green-ink)]' : 'text-[var(--tint-red-ink)]'}`}>
                   {transaction.points_amount > 0 ? '+' : ''}{transaction.points_amount.toFixed(2)}
                 </td>
-                <td className={`px-6 py-4 whitespace-nowrap text-sm ${transaction.cashback_amount && transaction.cashback_amount >= 0 ? 'text-green-600' : 'text-red-600'}`}>
+                <td className={`px-6 py-4 whitespace-nowrap text-sm ${transaction.cashback_amount && transaction.cashback_amount >= 0 ? 'text-[var(--tint-green-ink)]' : 'text-[var(--tint-red-ink)]'}`}>
                   {transaction.cashback_amount !== null && transaction.cashback_amount !== undefined
                     ? `${transaction.cashback_amount >= 0 ? '+' : ''}${transaction.cashback_amount.toFixed(2)}`
                     : '-'}
@@ -183,6 +184,29 @@ function TransactionsList({ clientId, transactionType }: { clientId: number; tra
       )}
     </div>
   )
+}
+
+// Same limits as the API (app/schemas/loyalty.py), checked before sending so the owner sees
+// which field is off right in the form instead of a rejected save.
+const PROGRAM_LIMITS: [keyof LoyaltyProgram, TranslationKey, number, number][] = [
+  ['points_per_currency', 'loyalty.points_per_currency', 0, 1_000_000],
+  ['currency_per_point', 'loyalty.currency_per_point', 0, 100_000_000],
+  ['cashback_percent', 'loyalty.cashback_percent', 0, 100],
+  ['points_expiry_days', 'loyalty.points_expiry_days', 1, 36_500],
+  ['birthday_bonus_points', 'loyalty.birthday_bonus_points', 0, 1_000_000],
+  ['max_bonus_payment_percent', 'loyalty.max_bonus_payment_percent', 0, 100],
+]
+
+function programLimitError(data: Partial<LoyaltyProgram>, t: (key: TranslationKey) => string): string {
+  const say = (code: string, params?: Record<string, unknown>) => validationMessage({ field: '', message: '', code, params })
+  for (const [field, label, min, max] of PROGRAM_LIMITS) {
+    const value = data[field]
+    if (typeof value !== 'number') continue
+    if (Number.isNaN(value)) return `${t(label)}: ${say('float_parsing')}`
+    if (value < min) return `${t(label)}: ${say('greater_than_equal', { ge: min })}`
+    if (value > max) return `${t(label)}: ${say('less_than_equal', { le: max })}`
+  }
+  return ''
 }
 
 export default function Loyalty() {
@@ -373,6 +397,11 @@ export default function Loyalty() {
       is_active: formData.get('is_active') === 'on',
     }
     
+    const limitError = programLimitError(programData, t)
+    if (limitError) {
+      setProgramError(limitError)
+      return
+    }
     try {
       await programMutation.mutateAsync(programData)
       setShowProgramForm(false)
@@ -400,6 +429,11 @@ export default function Loyalty() {
       is_active: formData.get('is_active') === 'on',
     }
     
+    const limitError = programLimitError(programData, t)
+    if (limitError) {
+      setProgramError(limitError)
+      return
+    }
     try {
       await programMutation.mutateAsync(programData)
       setShowProgramForm(false)
@@ -440,7 +474,7 @@ export default function Loyalty() {
               <div className="flex justify-between items-center mb-6">
                 <div>
                   <h2 className="text-2xl font-bold text-gray-900 dark:text-gray-100">{t('loyalty.program_settings')}</h2>
-                  <p className={`text-sm mt-1 ${program.is_active ? 'text-green-600' : 'text-red-600'}`}>
+                  <p className={`text-sm mt-1 ${program.is_active ? 'text-[var(--tint-green-ink)]' : 'text-[var(--tint-red-ink)]'}`}>
                     {program.is_active ? t('loyalty.is_active') : t('loyalty.program_not_active')}
                   </p>
                 </div>
@@ -519,7 +553,7 @@ export default function Loyalty() {
             <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50" onClick={() => setShowProgramForm(false)}>
               <div className="ui-card rounded-lg p-6 max-w-2xl w-full max-h-[90vh] overflow-y-auto" onClick={(e) => e.stopPropagation()}>
                 <h3 className="text-2xl font-bold text-gray-900 mb-4 dark:text-gray-100">{program ? t('loyalty.edit_program') : t('loyalty.create_program')}</h3>
-                <form onSubmit={program ? handleUpdateProgram : handleCreateProgram}>
+                <form onSubmit={program ? handleUpdateProgram : handleCreateProgram} noValidate>
                   {programError && <div role="alert" className="mb-4"><FormError message={programError} /></div>}
                   <div className="space-y-4">
                     <div>
@@ -540,6 +574,8 @@ export default function Loyalty() {
                       <input
                         type="number"
                         name="points_per_currency"
+                        min="0"
+                        max="1000000"
                         step="0.01"
                         defaultValue={program?.points_per_currency}
                         className="w-full px-4 py-2 border border-gray-300 rounded-lg dark:border-gray-600"
@@ -560,6 +596,8 @@ export default function Loyalty() {
                       <input
                         type="number"
                         name="currency_per_point"
+                        min="0"
+                        max="100000000"
                         step="0.01"
                         defaultValue={program?.currency_per_point}
                         className="w-full px-4 py-2 border border-gray-300 rounded-lg dark:border-gray-600"
@@ -570,6 +608,8 @@ export default function Loyalty() {
                       <input
                         type="number"
                         name="cashback_percent"
+                        min="0"
+                        max="100"
                         step="0.01"
                         defaultValue={program?.cashback_percent}
                         className="w-full px-4 py-2 border border-gray-300 rounded-lg dark:border-gray-600"
@@ -589,6 +629,8 @@ export default function Loyalty() {
                       <input
                         type="number"
                         name="points_expiry_days"
+                        min="1"
+                        max="36500"
                         defaultValue={program?.points_expiry_days}
                         className="w-full px-4 py-2 border border-gray-300 rounded-lg dark:border-gray-600"
                       />
@@ -607,6 +649,8 @@ export default function Loyalty() {
                       <input
                         type="number"
                         name="birthday_bonus_points"
+                        min="0"
+                        max="1000000"
                         step="0.01"
                         defaultValue={program?.birthday_bonus_points}
                         className="w-full px-4 py-2 border border-gray-300 rounded-lg dark:border-gray-600"
@@ -617,6 +661,8 @@ export default function Loyalty() {
                       <input
                         type="number"
                         name="max_bonus_payment_percent"
+                        min="0"
+                        max="100"
                         step="0.01"
                         defaultValue={program?.max_bonus_payment_percent}
                         className="w-full px-4 py-2 border border-gray-300 rounded-lg dark:border-gray-600"
@@ -891,7 +937,7 @@ export default function Loyalty() {
                           <p className="text-sm text-gray-600 dark:text-gray-400">
                             {showDay(promotion.start_date)} - {showDay(promotion.end_date)}
                           </p>
-                          <p className={`text-sm mt-1 ${promotion.is_active ? 'text-green-600' : 'text-gray-500'}`}>
+                          <p className={`text-sm mt-1 ${promotion.is_active ? 'text-[var(--tint-green-ink)]' : 'text-gray-500'}`}>
                             {promotion.is_active ? 'Active' : 'Inactive'}
                           </p>
                         </div>

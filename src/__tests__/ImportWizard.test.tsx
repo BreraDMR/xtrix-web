@@ -231,6 +231,19 @@ describe('import wizard', () => {
     await waitFor(() => expect(screen.getByText('Created 3, updated 0, skipped 0, failed 0.')).toBeInTheDocument())
   })
 
+  it('maps extra phone columns onto the same client', async () => {
+    const user = userEvent.setup()
+    vi.mocked(api.get).mockResolvedValue({ data: batch({ headers: ['Name', 'Phone', 'Mobile', 'Work'] }) } as never)
+
+    renderAt('/app/import?batch=1')
+
+    const second = await screen.findByLabelText('Phone 2')
+    await user.selectOptions(second, 'Mobile')
+    await user.selectOptions(screen.getByLabelText('Phone 3'), 'Work')
+    expect(second).toHaveValue('Mobile')
+    expect(screen.getByLabelText('Phone 5')).toHaveValue('')
+  })
+
   it('keeps staff out of the import page', () => {
     signIn({ id: 8, role: 'employee', full_name: 'Eva Employee', employer_id: 1 })
     renderAt('/app/import')

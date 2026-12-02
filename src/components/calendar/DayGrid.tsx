@@ -118,6 +118,7 @@ const STATUS_CLASS: Record<string, string> = {
   in_progress: 'x-ev x-ev-in_progress',
   completed: 'x-ev x-ev-completed',
   cancelled: 'x-ev x-ev-cancelled',
+  no_show: 'x-ev x-ev-no_show',
 }
 
 const statusClass = (status?: string | null): string => STATUS_CLASS[status ?? ''] ?? STATUS_CLASS.planned
@@ -280,12 +281,12 @@ export default function DayGrid({
               <div
                 key={`free-${index}`}
                 aria-hidden="true"
-                className="absolute inset-x-1 rounded-md border border-dashed border-emerald-400/60 bg-emerald-50/50 dark:border-emerald-700/70 dark:bg-emerald-950/25"
+                className="absolute inset-x-1 rounded-md border border-dashed border-[color-mix(in_srgb,var(--tint-green-ink)_60%,transparent)] bg-[var(--tint-green)]"
                 style={overlayStyle(interval, hourHeight)}
                 title={t('calendar.free')}
               >
                 {interval.end - interval.start >= 30 && (
-                  <span className="absolute left-1.5 top-0.5 text-[10px] font-medium text-emerald-700 dark:text-emerald-300">
+                  <span className="absolute left-1.5 top-0.5 text-[10px] font-medium text-[var(--tint-green-ink)]">
                     {t('calendar.free')}
                   </span>
                 )}

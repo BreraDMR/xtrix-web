@@ -241,7 +241,7 @@ export default function DateExceptions({ specialistId, timeZone }: Props) {
             </label>
           </div>
           {exceptionError && (
-            <p role="alert" className="text-sm text-red-600 dark:text-red-400">{exceptionError}</p>
+            <p role="alert" className="text-sm text-[var(--tint-red-ink)]">{exceptionError}</p>
           )}
           <div className="flex gap-2">
             <Button onClick={saveException} disabled={savingException}>
@@ -339,7 +339,7 @@ export default function DateExceptions({ specialistId, timeZone }: Props) {
           </Button>
         </div>
         {blockError && (
-          <p role="alert" className="mb-2 text-sm text-red-600 dark:text-red-400">{blockError}</p>
+          <p role="alert" className="mb-2 text-sm text-[var(--tint-red-ink)]">{blockError}</p>
         )}
 
         {blocks.length === 0 ? (

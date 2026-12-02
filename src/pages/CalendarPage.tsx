@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { useQueries, useQuery, useQueryClient } from '@tanstack/react-query'
+import { useQuery, useQueryClient } from '@tanstack/react-query'
 import api from '../api/client'
 import { allPages } from '../api/allPages'
 import Calendar from '../components/Calendar'
@@ -24,13 +24,7 @@ import { useMyBusiness } from '../hooks/useMyBusiness'
 import { useAuthStore } from '../store/authStore'
 import { addCalendarDays, calendarDate, dayTimeline, timelineIso, timelineLabel } from '../components/calendar/timeline'
 import ContextHint from '../components/onboarding/ContextHint'
-import type {
-  BlockSlotOut,
-  Schema,
-  ScheduleExceptionOut,
-  VisitOut,
-  WorkScheduleOut,
-} from '../api/types'
+import type { Schema, VisitOut } from '../api/types'
 
 type CalendarView = 'day' | 'week' | 'simple' | 'advanced'
 
@@ -55,9 +49,53 @@ const visitDurationMinutes = (visit: VisitOut): number => {
 }
 
 async function fetchVisits(from?: string, to?: string, signal?: AbortSignal): Promise<VisitOut[]> {
+  // a month of a busy salon is a few dozen pages; four at a time stays well inside the API's pool
   return allPages<VisitOut>(async page => (await api.get<Schema<'PaginatedResponse_VisitOut_'>>('/visits/', {
     params: { date_from: from, date_to: to, calendar_overlap: from && to ? true : undefined, page, per_page: 100 }, signal,
-  })).data)
+  })).data, { parallel: 4 })
+}
+
+// the employees list is paged (100 at most); a salon bigger than one page still gets every column
+const EMPLOYEES_PAGE = 100
+
+async function fetchActiveEmployees(signal?: AbortSignal): Promise<EmployeeRow[]> {
+  const rows: EmployeeRow[] = []
+  for (let page = 1; ; page++) {
+    const { data } = await api.get('/employees/', { params: { is_active: true, page, per_page: EMPLOYEES_PAGE }, signal })
+    const items: EmployeeRow[] = Array.isArray(data) ? data : []
+    rows.push(...items)
+    if (items.length < EMPLOYEES_PAGE) return rows
+  }
+}
+
+// /schedules/calendar takes up to 100 masters a call
+const SCHEDULES_CHUNK = 100
+
+async function fetchDaySchedules(staffIds: number[], dayKey: string, signal?: AbortSignal) {
+  const chunks: number[][] = []
+  for (let index = 0; index < staffIds.length; index += SCHEDULES_CHUNK) chunks.push(staffIds.slice(index, index + SCHEDULES_CHUNK))
+  const byStaff = new Map<number, StaffScheduleData>()
+  // a refused or failed chunk leaves its masters without data, so the grid shades nothing it doesn't know
+  await Promise.all(chunks.map((chunk) => api.get<Schema<'SpecialistScheduleOut'>[]>('/schedules/calendar', {
+    params: { specialist_id: chunk, date_from: dayKey, date_to: dayKey },
+    paramsSerializer: { indexes: null },
+    signal,
+  }).then(({ data }) => {
+    for (const row of data) {
+      byStaff.set(row.specialist_id, { work: row.work, blocks: row.blocks, exceptions: row.exceptions, complete: true })
+    }
+  }).catch(() => undefined)))
+  return byStaff
+}
+
+// the month grids draw in the browser's time, like they group visits; six weeks around the 1st cover them
+const monthStart = (date: Date) => new Date(date.getFullYear(), date.getMonth(), 1)
+
+function monthGridRange(month: Date) {
+  return {
+    start: new Date(month.getFullYear(), month.getMonth(), 1 - 7).toISOString(),
+    end: new Date(month.getFullYear(), month.getMonth() + 1, 1 + 14).toISOString(),
+  }
 }
 
 export default function CalendarPage() {
@@ -88,11 +126,18 @@ export default function CalendarPage() {
     return { start: timelineIso(first, 0, timeZone), end: timelineIso(addCalendarDays(first, view === 'week' ? 7 : 1), 0, timeZone) }
   }, [dayKey, weekKey, view, timeZone])
 
+  // the month views read their visible grid only: the whole history of a busy salon is hundreds of pages
+  const [month, setMonth] = useState(() => monthStart(new Date()))
+  const monthRange = useMemo(() => monthGridRange(month), [month])
   const legacyQuery = useQuery<VisitOut[]>({
-    queryKey: ['visits', 'calendar', 'all', sessionRevision, user?.id, user?.business_id, user?.employer_id],
-    queryFn: ({ signal }) => fetchVisits(undefined, undefined, signal),
+    queryKey: ['visits', 'calendar', 'month', sessionRevision, user?.id, user?.business_id, user?.employer_id, monthRange.start, monthRange.end],
+    queryFn: ({ signal }) => fetchVisits(monthRange.start, monthRange.end, signal),
     enabled: !isRangeView,
   })
+  const followMonth = (date: Date) => {
+    const next = monthStart(date)
+    if (next.getTime() !== month.getTime()) setMonth(next)
+  }
   const { data: visits, refetch } = legacyQuery
 
   const rangeQuery = useQuery<VisitOut[]>({
@@ -102,12 +147,9 @@ export default function CalendarPage() {
   })
 
   const managesStaff = user?.role === 'admin' || user?.role === 'business_owner'
-  const { data: employees } = useQuery<EmployeeRow[]>({
+  const { data: employees, isPending: employeesPending } = useQuery<EmployeeRow[]>({
     queryKey: ['employees', true],
-    queryFn: async () => {
-      const { data } = await api.get('/employees/', { params: { is_active: true } })
-      return Array.isArray(data) ? data : []
-    },
+    queryFn: ({ signal }) => fetchActiveEmployees(signal),
     enabled: view === 'day' && managesStaff,
   })
 
@@ -203,44 +245,15 @@ export default function CalendarPage() {
       }
     : undefined
 
-  const scheduleQueries = useQueries({
-    queries: view === 'day'
-      ? staff.map((member) => ({
-          queryKey: ['schedules', 'calendar', member.id, dayKey],
-          queryFn: async (): Promise<StaffScheduleData> => {
-            const params = { specialist_id: member.id }
-            // each source is read on its own: a forbidden endpoint must not fake a closed day
-            const [work, blocks, exceptions] = await Promise.all([
-              api.get('/schedules/work', { params })
-                .then((response) => response.data as WorkScheduleOut[])
-                .catch(() => null),
-              api.get('/schedules/blocks', { params })
-                .then((response) => response.data as BlockSlotOut[])
-                .catch(() => null),
-              api.get('/schedules/exceptions', { params: { ...params, date_from: dayKey, date_to: dayKey } })
-                .then((response) => response.data as ScheduleExceptionOut[])
-                .catch(() => null),
-            ])
-            return {
-              work: work ?? [],
-              blocks: blocks ?? [],
-              exceptions: exceptions ?? [],
-              complete: work !== null && blocks !== null && exceptions !== null,
-            }
-          },
-          staleTime: 60_000,
-        }))
-      : [],
+  const staffIds = useMemo(() => staff.map((member) => member.id), [staff])
+  const scheduleQuery = useQuery({
+    queryKey: ['schedules', 'calendar', dayKey, staffIds],
+    queryFn: ({ signal }) => fetchDaySchedules(staffIds, dayKey, signal),
+    // wait for the employees, or the owner's own column is asked first and then everyone again
+    enabled: view === 'day' && staffIds.length > 0 && (!managesStaff || !employeesPending),
+    staleTime: 60_000,
   })
-
-  const schedules = useMemo(() => {
-    const byStaff = new Map<number, StaffScheduleData>()
-    staff.forEach((member, index) => {
-      const data = scheduleQueries[index]?.data
-      if (data) byStaff.set(member.id, data)
-    })
-    return byStaff
-  }, [staff, scheduleQueries])
+  const schedules = scheduleQuery.data
 
   const description = view === 'day'
     ? t('calendar.dayViewDescription')
@@ -251,17 +264,16 @@ export default function CalendarPage() {
         : t('calendar.advancedViewDescription')
 
   const rangeEmpty = isRangeView && !rangeQuery.isLoading && !rangeQuery.isError && (rangeQuery.data?.length ?? 0) === 0
+  const monthEmpty = !isRangeView && !legacyQuery.isLoading && !legacyQuery.isError && (visits?.length ?? 0) === 0
   // an empty day is not an empty salon: the first-visit hint waits until we know there are none at all
   const anyVisit = useQuery({
     queryKey: ['visits', 'calendar', 'any', sessionRevision, user?.id, user?.business_id, user?.employer_id],
     queryFn: async ({ signal }) => (await api.get<Schema<'PaginatedResponse_VisitOut_'>>('/visits/', {
       params: { page: 1, per_page: 1 }, signal,
     })).data.total,
-    enabled: rangeEmpty,
+    enabled: rangeEmpty || monthEmpty,
   })
-  const showHint = isRangeView
-    ? rangeEmpty && anyVisit.data === 0
-    : !legacyQuery.isLoading && !legacyQuery.isError && Array.isArray(visits) && visits.length === 0
+  const showHint = (rangeEmpty || monthEmpty) && anyVisit.data === 0
 
   const goToToday = () => setPickedDay(null)
 
@@ -349,9 +361,9 @@ export default function CalendarPage() {
         ) : legacyQuery.isLoading ? (
           <div className="flex h-64 items-center justify-center"><LoadingSpinner size="lg" /></div>
         ) : view === 'simple' ? (
-          <SimpleCalendar visits={visits || []} onRefresh={() => refetch()} />
+          <SimpleCalendar visits={visits || []} onRefresh={() => refetch()} month={month} onMonthChange={followMonth} />
         ) : (
-          <Calendar visits={visits || []} onRefresh={() => refetch()} />
+          <Calendar visits={visits || []} onRefresh={() => refetch()} month={month} onMonthChange={followMonth} />
         ))}
       </div>
 

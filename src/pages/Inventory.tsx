@@ -159,8 +159,8 @@ export default function Inventory() {
           </div>}
         </div>
 
-        {!isLoading && !isError && lowStockProducts.length > 0 && <div className="border-b border-[var(--workspace-line)] bg-amber-50/60 px-4 py-3 text-sm dark:bg-amber-950/20">
-          <p className="font-medium text-amber-800 dark:text-amber-200">{t('inventory.low_stock_warning').replace('{count}', String(lowStockProducts.length))}</p>
+        {!isLoading && !isError && lowStockProducts.length > 0 && <div className="border-b border-[var(--workspace-line)] bg-[var(--tint-amber)] px-4 py-3 text-sm">
+          <p className="font-medium text-[var(--tint-amber-ink)]">{t('inventory.low_stock_warning').replace('{count}', String(lowStockProducts.length))}</p>
           <p className="mt-0.5 text-xs text-[var(--workspace-muted)]">{t('inventory.low_stock_description')}</p>
         </div>}
 
@@ -192,7 +192,7 @@ export default function Inventory() {
                       <td className="hidden px-4 py-3 text-sm text-[var(--workspace-muted)] [overflow-wrap:anywhere] md:table-cell">{product.category || '—'}</td>
                       <td className="px-2 py-3 sm:px-4">
                         <div className="text-sm font-medium tabular-nums">{product.quantity} {labels.unit(product.unit)}</div>
-                        {product.quantity <= product.min_quantity && <span className="mt-1 inline-block rounded border border-amber-200 bg-amber-50 px-1.5 py-0.5 text-xs text-amber-800 dark:border-amber-800 dark:bg-amber-950/30 dark:text-amber-200">{t('inventory.low_stock')}</span>}
+                        {product.quantity <= product.min_quantity && <span className="mt-1 inline-block rounded border border-[color-mix(in_srgb,var(--tint-amber-ink)_30%,transparent)] bg-[var(--tint-amber)] px-1.5 py-0.5 text-xs text-[var(--tint-amber-ink)]">{t('inventory.low_stock')}</span>}
                         <p className="mt-1 text-xs text-[var(--workspace-muted)] xl:hidden">{t('inventory.min_quantity')}: {product.min_quantity} {labels.unit(product.unit)}</p>
                       </td>
                       <td className="hidden px-4 py-3 text-sm tabular-nums text-[var(--workspace-muted)] xl:table-cell">{product.min_quantity} {labels.unit(product.unit)}</td>
@@ -200,7 +200,7 @@ export default function Inventory() {
                       {canManage && <td className="px-2 py-3 sm:px-4">
                         <div className="flex flex-col items-end gap-1 sm:flex-row sm:items-center sm:justify-end">
                           <Button variant="quiet" className="min-h-8 whitespace-normal px-1.5 py-1 text-xs" onClick={() => setAddQuantityProduct(product)}>{t('inventory.add_quantity')}</Button>
-                          <Button variant="quiet" aria-label={t('inventory.delete')} title={t('inventory.delete')} className="min-h-8 px-1.5 py-1 text-red-600 dark:text-red-400"
+                          <Button variant="quiet" aria-label={t('inventory.delete')} title={t('inventory.delete')} className="min-h-8 px-1.5 py-1 text-[var(--tint-red-ink)]"
                             onClick={() => { if (window.confirm(t('inventory.confirm_delete'))) deleteMutation.mutate(product.id) }}><LuTrash2 /></Button>
                         </div>
                       </td>}
@@ -359,7 +359,7 @@ function ProductForm({
               type="text"
               value={formData.name}
               onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-              className={`w-full px-4 py-2 border rounded-lg ${nameError ? 'border-red-500' : 'border-gray-300'}`}
+              className={`w-full px-4 py-2 border rounded-lg ${nameError ? 'border-[color-mix(in_srgb,var(--tint-red-ink)_60%,transparent)]' : 'border-gray-300'}`}
               required
             />
             <FormError message={nameError} />

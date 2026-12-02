@@ -103,7 +103,7 @@ function IntervalRow({ item, onChanged }: { item: WorkScheduleOut; onChanged: ()
           {t('common.delete')}
         </Button>
       )}
-      {error && <p role="alert" className="w-full text-sm text-red-600 dark:text-red-400">{error}</p>}
+      {error && <p role="alert" className="w-full text-sm text-[var(--tint-red-ink)]">{error}</p>}
     </div>
   )
 }
@@ -211,7 +211,7 @@ export default function WeeklyEditor({ specialistId }: Props) {
                       {t('common.cancel')}
                     </Button>
                     {error && (
-                      <p role="alert" className="w-full text-sm text-red-600 dark:text-red-400">{error}</p>
+                      <p role="alert" className="w-full text-sm text-[var(--tint-red-ink)]">{error}</p>
                     )}
                   </div>
                 )}

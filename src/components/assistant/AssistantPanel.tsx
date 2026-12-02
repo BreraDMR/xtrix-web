@@ -445,9 +445,9 @@ export default function AssistantPanel({ open, onClose, status, persona }: Assis
           <Link to="/app/subscription" onClick={onClose} className="mt-3 inline-block font-semibold underline">{t('subscription.title')}</Link>
         </div>
       ) : status.isError && !data ? (
-        <div role="alert" className="m-4 rounded-lg border border-red-200 bg-red-50 p-4 text-sm text-red-800 dark:border-red-800 dark:bg-red-900/30 dark:text-red-200">
+        <div role="alert" className="m-4 rounded-lg border border-[color-mix(in_srgb,var(--tint-red-ink)_30%,transparent)] bg-[var(--tint-red)] p-4 text-sm text-[var(--tint-red-ink)]">
           <p>{say('statusError')}</p>
-          <button type="button" onClick={() => void status.refetch()} className="mt-3 rounded border border-red-300 px-3 py-1.5">
+          <button type="button" onClick={() => void status.refetch()} className="mt-3 rounded border border-[color-mix(in_srgb,var(--tint-red-ink)_30%,transparent)] px-3 py-1.5">
             {say('retry')}
           </button>
         </div>
@@ -520,18 +520,18 @@ export default function AssistantPanel({ open, onClose, status, persona }: Assis
             className="border-t border-gray-200 p-3 dark:border-gray-700"
           >
             {limitReached && resetsAt && (
-              <p role="status" className="mb-2 rounded-lg bg-amber-50 px-3 py-2 text-sm text-amber-900 dark:bg-amber-900/30 dark:text-amber-200">
+              <p role="status" className="mb-2 rounded-lg bg-[var(--tint-amber)] px-3 py-2 text-sm text-[var(--tint-amber-ink)]">
                 {say(daily ? 'limitReachedUntilDay' : 'limitReachedUntil', { date: formatDay(resetsAt, locale) })}
               </p>
             )}
             {busy?.fromModel && busySeconds > 0 && (
-              <p role="status" className="mb-2 rounded-lg bg-amber-50 px-3 py-2 text-sm text-amber-900 dark:bg-amber-900/30 dark:text-amber-200">
+              <p role="status" className="mb-2 rounded-lg bg-[var(--tint-amber)] px-3 py-2 text-sm text-[var(--tint-amber-ink)]">
                 {say('busy', { seconds: busySeconds })}
               </p>
             )}
             {voice.recording && (
-              <div className="mb-2 flex items-center gap-2 rounded-lg bg-red-50 px-3 py-2 text-sm text-red-800 dark:bg-red-900/30 dark:text-red-200">
-                <span className="h-2.5 w-2.5 flex-shrink-0 animate-pulse rounded-full bg-red-600" aria-hidden="true" />
+              <div className="mb-2 flex items-center gap-2 rounded-lg bg-[var(--tint-red)] px-3 py-2 text-sm text-[var(--tint-red-ink)]">
+                <span className="h-2.5 w-2.5 flex-shrink-0 animate-pulse rounded-full bg-current text-[var(--tint-red-ink)]" aria-hidden="true" />
                 <span role="timer" className="min-w-0 flex-1">
                   {say('voiceRecording', { time: minutesSeconds(voice.seconds), max: minutesSeconds(MAX_RECORDING_SECONDS) })}
                 </span>
@@ -539,14 +539,14 @@ export default function AssistantPanel({ open, onClose, status, persona }: Assis
                   type="button"
                   onClick={voice.discard}
                   aria-label={say('voiceDiscard')}
-                  className="rounded-lg p-2 text-red-700 hover:bg-red-100 focus:outline-none focus:ring-2 focus:ring-red-500 dark:text-red-200 dark:hover:bg-red-900/50"
+                  className="rounded-lg p-2 text-[var(--tint-red-ink)] hover:bg-[var(--tint-red)] focus:outline-none focus:ring-2 focus:ring-[var(--tint-red-ink)]"
                 >
                   <LuTrash2 className="h-5 w-5" aria-hidden="true" />
                 </button>
                 <button
                   type="button"
                   onClick={voice.stop}
-                  className="flex items-center gap-1 rounded-lg bg-red-600 px-3 py-2 font-medium text-white hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2"
+                  className="ui-button ui-button-danger"
                 >
                   <LuSquare className="h-5 w-5" aria-hidden="true" />
                   {say('voiceStop')}
@@ -555,7 +555,7 @@ export default function AssistantPanel({ open, onClose, status, persona }: Assis
             )}
             {transcribing && <p role="status" className="mb-2 text-sm text-gray-600 dark:text-gray-300">{say('voiceTranscribing')}</p>}
             {voice.problem && (
-              <p role="alert" className="mb-2 rounded-lg bg-red-50 px-3 py-2 text-sm text-red-800 dark:bg-red-900/30 dark:text-red-200">
+              <p role="alert" className="mb-2 rounded-lg bg-[var(--tint-red)] px-3 py-2 text-sm text-[var(--tint-red-ink)]">
                 {say(VOICE_PROBLEMS[voice.problem])}
               </p>
             )}

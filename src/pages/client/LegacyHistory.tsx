@@ -119,7 +119,7 @@ export default function LegacyHistory() {
           <button
             type="submit"
             disabled={loading || !qr.trim() || pin.trim().length < 4}
-            className="flex items-center justify-center gap-2 rounded-2xl bg-[var(--workspace-accent)] px-4 py-2.5 font-medium text-white hover:bg-[var(--workspace-accent-hover)] disabled:cursor-not-allowed disabled:opacity-50"
+            className="flex items-center justify-center gap-2 rounded-2xl bg-[var(--workspace-accent-fill)] px-4 py-2.5 font-medium text-white hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-50"
           >
             {loading ? (
               <>

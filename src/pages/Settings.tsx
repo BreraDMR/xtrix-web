@@ -15,6 +15,7 @@ import { useAuthStore } from '../store/authStore'
 import api from '../api/client'
 import { CURRENCIES, Currency, getCurrencySymbol } from '../utils/currency'
 import LoadingSpinner from '../components/LoadingSpinner'
+import PasswordCard from '../components/settings/PasswordCard'
 import type { TranslationKey } from '../i18n/translations'
 import type { UserPreferencesUpdate } from '../api/types'
 import { PREFERENCES_KEY, usePreferences, useSetUiLanguage } from '../hooks/useUiLanguage'
@@ -165,6 +166,7 @@ export default function Settings() {
             { id: 'notifications', label: 'settings.notifications', visible: !!preferences },
             { id: 'autosave', label: 'settings.auto_save', visible: !!preferences },
             { id: 'export', label: 'settings.export_format', visible: !!preferences },
+            { id: 'password', label: 'settings.password.title', visible: true },
             { id: 'onboarding', label: 'onboarding.settings.title', visible: true },
           ].filter(section => section.visible).map(section => <a key={section.id} href={`#settings-${section.id}`}
             className="rounded-md px-3 py-2 text-xs leading-relaxed text-[var(--workspace-muted)] hover:bg-[var(--workspace-accent-soft)] hover:text-[var(--workspace-accent)]">
@@ -229,10 +231,10 @@ export default function Settings() {
               </div>
             )}
             {updateCurrencyMutation.isSuccess && (
-              <div className="mt-4 text-sm text-green-600 dark:text-green-400">{t('settings.saved')}</div>
+              <div className="mt-4 text-sm text-[var(--tint-green-ink)]">{t('settings.saved')}</div>
             )}
             {updateCurrencyMutation.isError && (
-              <div className="mt-4 text-sm text-red-600 dark:text-red-400">{t('settings.error_saving')}</div>
+              <div className="mt-4 text-sm text-[var(--tint-red-ink)]">{t('settings.error_saving')}</div>
             )}
           </Card>
         )}
@@ -447,6 +449,8 @@ export default function Settings() {
           </Card>
         )}
 
+        <PasswordCard />
+
         <Card id="settings-onboarding" className="scroll-mt-6 p-5 sm:p-6 target:border-[var(--workspace-accent)]">
           <h2 className="text-[15px] font-semibold tracking-tight text-[var(--workspace-ink)] mb-3">{t('onboarding.settings.title')}</h2>
           <p className="text-xs leading-relaxed text-[var(--workspace-muted)] mb-4">{t('onboarding.settings.description')}</p>
@@ -479,10 +483,10 @@ export default function Settings() {
             </Button>
           </div>
           {onboardingSaved && (
-            <p className="mt-3 text-sm text-green-600 dark:text-green-400">{t('onboarding.settings.saved')}</p>
+            <p className="mt-3 text-sm text-[var(--tint-green-ink)]">{t('onboarding.settings.saved')}</p>
           )}
           {updateOnboarding.isError && (
-            <p className="mt-3 text-sm text-red-600 dark:text-red-400">{apiErrorMessage(updateOnboarding.error, t('onboarding.settings.saveError'))}</p>
+            <p className="mt-3 text-sm text-[var(--tint-red-ink)]">{apiErrorMessage(updateOnboarding.error, t('onboarding.settings.saveError'))}</p>
           )}
         </Card>
 
@@ -493,10 +497,10 @@ export default function Settings() {
           </div>
         )}
         {updatePreferencesMutation.isSuccess && (
-          <div className="text-center text-sm text-green-600 dark:text-green-400">{t('settings.saved')}</div>
+          <div className="text-center text-sm text-[var(--tint-green-ink)]">{t('settings.saved')}</div>
         )}
         {updatePreferencesMutation.isError && (
-          <div className="text-center text-sm text-red-600 dark:text-red-400">{t('settings.error_saving')}</div>
+          <div className="text-center text-sm text-[var(--tint-red-ink)]">{t('settings.error_saving')}</div>
         )}
         </div>
       </div>

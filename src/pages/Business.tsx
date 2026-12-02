@@ -1,6 +1,6 @@
 import { useTranslation } from '../hooks/useTranslation'
 import { useEffect, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useSearchParams } from 'react-router-dom'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { LuCircleAlert, LuCircleCheck } from 'react-icons/lu'
 import api from '../api/client'
@@ -14,6 +14,8 @@ import type { BusinessOut, PublicBookingSettingsOut } from '../api/types'
 import { effectiveAssistant } from '../i18n/assistant'
 import Button from '../ui/Button'
 import StatusBadge from '../ui/StatusBadge'
+import Tabs from '../ui/Tabs'
+import FeatureSwitches from '../components/business/FeatureSwitches'
 
 export default function Business() {
   const { user } = useAuthStore()
@@ -22,6 +24,13 @@ export default function Business() {
   const [showForm, setShowForm] = useState(false)
   const [editingId, setEditingId] = useState<number | undefined>()
   const queryClient = useQueryClient()
+  // ?tab=features opens the switches directly, so other screens can link there
+  const [searchParams, setSearchParams] = useSearchParams()
+  const tab = searchParams.get('tab') === 'features' ? 'features' : 'profile'
+  const businessTabs = [
+    { id: 'profile', label: t('business.tabs.profile') },
+    { id: 'features', label: t('business.tabs.features') },
+  ] as const
 
   const { data: business, isLoading } = useQuery<BusinessOut | null>({
     queryKey: ['business', 'me'],
@@ -76,7 +85,7 @@ export default function Business() {
             {t('business.create')}
           </Button>
         )}
-        {!showForm && business && (
+        {!showForm && business && tab === 'profile' && (
           <Button
             onClick={() => {
               setEditingId(business.id)
@@ -100,6 +109,14 @@ export default function Business() {
           />
         </div>
       ) : business ? (
+        <>
+        <Tabs
+          tabs={businessTabs}
+          value={tab}
+          onChange={id => setSearchParams(id === 'features' ? { tab: id } : {}, { replace: true })}
+          label={t('business.tabs.label')}
+        />
+        {tab === 'features' ? <FeatureSwitches /> : (
         <div className="space-y-6">
           <div className="ui-card rounded-lg p-6">
             <div className="space-y-4">
@@ -142,6 +159,8 @@ export default function Business() {
           </div>
           <PublicBookingCard />
         </div>
+        )}
+        </>
       ) : (
         <div className="ui-card rounded-lg p-6 text-center">
           <p className="text-gray-500 mb-4 dark:text-gray-400">{t('business.empty')}</p>
@@ -297,13 +316,13 @@ function PublicBookingCard() {
       ) : settingsQuery.isError ? (
         <div
           role="alert"
-          className="mt-4 rounded-lg border border-red-200 bg-red-50 p-4 text-sm text-red-800 dark:border-red-800 dark:bg-red-950 dark:text-red-200"
+          className="mt-4 rounded-lg border border-[color-mix(in_srgb,var(--tint-red-ink)_30%,transparent)] bg-[var(--tint-red)] p-4 text-sm text-[var(--tint-red-ink)]"
         >
           <p>{t('common.loadError')}</p>
           <button
             type="button"
             onClick={() => void settingsQuery.refetch()}
-            className="mt-2 rounded-md border border-red-300 px-3 py-1.5 font-medium hover:bg-red-100 dark:border-red-700 dark:hover:bg-red-900"
+            className="mt-2 rounded-md border border-[color-mix(in_srgb,var(--tint-red-ink)_30%,transparent)] px-3 py-1.5 font-medium hover:bg-[var(--tint-red)]"
           >
             {t('common.retry')}
           </button>
@@ -330,7 +349,7 @@ function PublicBookingCard() {
             {copied ? t('business.publicBooking.copied') : ''}
           </span>
           {copyError && (
-            <p role="alert" className="mt-2 text-sm text-red-600 dark:text-red-400">
+            <p role="alert" className="mt-2 text-sm text-[var(--tint-red-ink)]">
               {t('business.publicBooking.copyError')}
             </p>
           )}
@@ -345,13 +364,13 @@ function PublicBookingCard() {
           <ul className="mt-4 space-y-2 text-sm">
             <li className="flex items-start gap-2">
               {settings.has_bookable_service ? (
-                <LuCircleCheck className="h-5 w-5 shrink-0 text-emerald-600" aria-hidden="true" />
+                <LuCircleCheck className="h-5 w-5 shrink-0 text-[var(--tint-green-ink)]" aria-hidden="true" />
               ) : (
-                <LuCircleAlert className="h-5 w-5 shrink-0 text-amber-500" aria-hidden="true" />
+                <LuCircleAlert className="h-5 w-5 shrink-0 text-[var(--tint-amber-ink)]" aria-hidden="true" />
               )}
               {/* text and link wrap next to the icon instead of dropping below it on a phone */}
               <span className="min-w-0">
-                <span className={settings.has_bookable_service ? '' : 'text-amber-700 dark:text-amber-400'}>
+                <span className={settings.has_bookable_service ? '' : 'text-[var(--tint-amber-ink)]'}>
                   {t(
                     settings.has_bookable_service
                       ? 'business.publicBooking.servicesReady'
@@ -370,13 +389,13 @@ function PublicBookingCard() {
             </li>
             <li className="flex items-start gap-2">
               {settings.has_schedule ? (
-                <LuCircleCheck className="h-5 w-5 shrink-0 text-emerald-600" aria-hidden="true" />
+                <LuCircleCheck className="h-5 w-5 shrink-0 text-[var(--tint-green-ink)]" aria-hidden="true" />
               ) : (
-                <LuCircleAlert className="h-5 w-5 shrink-0 text-amber-500" aria-hidden="true" />
+                <LuCircleAlert className="h-5 w-5 shrink-0 text-[var(--tint-amber-ink)]" aria-hidden="true" />
               )}
               {/* text and link wrap next to the icon instead of dropping below it on a phone */}
               <span className="min-w-0">
-                <span className={settings.has_schedule ? '' : 'text-amber-700 dark:text-amber-400'}>
+                <span className={settings.has_schedule ? '' : 'text-[var(--tint-amber-ink)]'}>
                   {t(
                     settings.has_schedule
                       ? 'business.publicBooking.scheduleReady'
@@ -397,13 +416,13 @@ function PublicBookingCard() {
 
           <p
             className={`mt-3 text-sm font-medium ${
-              ready ? 'text-emerald-700 dark:text-emerald-400' : 'text-amber-700 dark:text-amber-400'
+              ready ? 'text-[var(--tint-green-ink)]' : 'text-[var(--tint-amber-ink)]'
             }`}
           >
             {ready ? t('business.publicBooking.ready') : t('business.publicBooking.notReady')}
           </p>
           {settings.is_enabled && !ready && (
-            <p className="mt-1 text-sm text-amber-700 dark:text-amber-400">
+            <p className="mt-1 text-sm text-[var(--tint-amber-ink)]">
               {t('business.publicBooking.enabledNotReady')}
             </p>
           )}
@@ -414,7 +433,7 @@ function PublicBookingCard() {
               {t('business.publicBooking.depositHint')}
             </p>
             {!settings.payments_available && (
-              <p className="mt-2 rounded-md bg-amber-50 p-3 text-sm text-amber-800 dark:bg-amber-950 dark:text-amber-200">
+              <p className="mt-2 rounded-md bg-[var(--tint-amber)] p-3 text-sm text-[var(--tint-amber-ink)]">
                 {t('business.publicBooking.depositUnavailable')}
               </p>
             )}
@@ -487,25 +506,25 @@ function PublicBookingCard() {
                   : t('business.publicBooking.depositSave')}
               </Button>
               {depositSaved && (
-                <span role="status" className="text-sm text-emerald-700 dark:text-emerald-400">
+                <span role="status" className="text-sm text-[var(--tint-green-ink)]">
                   {t('business.publicBooking.depositSaved')}
                 </span>
               )}
               {(!depositValid || !holdValid) && (
-                <span className="text-sm text-amber-700 dark:text-amber-400">
+                <span className="text-sm text-[var(--tint-amber-ink)]">
                   {t('business.publicBooking.depositInvalid')}
                 </span>
               )}
             </div>
             {depositMutation.isError && (
-              <p role="alert" className="mt-2 text-sm text-red-600 dark:text-red-400">
+              <p role="alert" className="mt-2 text-sm text-[var(--tint-red-ink)]">
                 {apiErrorMessage(depositMutation.error, t('business.publicBooking.depositInvalid'))}
               </p>
             )}
           </div>
 
           {toggle.isError && (
-            <p role="alert" className="mt-3 text-sm text-red-600 dark:text-red-400">
+            <p role="alert" className="mt-3 text-sm text-[var(--tint-red-ink)]">
               {apiErrorMessage(toggle.error, t('business.publicBooking.saveError'))}
             </p>
           )}

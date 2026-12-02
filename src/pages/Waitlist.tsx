@@ -200,7 +200,7 @@ export default function Waitlist() {
       </section>
 
       {actionError != null && (
-        <div role="alert" className="rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-800 dark:border-red-800 dark:bg-red-950 dark:text-red-200">
+        <div role="alert" className="rounded-lg border border-[color-mix(in_srgb,var(--tint-red-ink)_30%,transparent)] bg-[var(--tint-red)] p-3 text-sm text-[var(--tint-red-ink)]">
           {apiErrorMessage(actionError, t('common.error'))}
         </div>
       )}
@@ -281,7 +281,7 @@ export default function Waitlist() {
                               cancelEntry.mutate(entry.id)
                             }
                           }}
-                          className="rounded-md border border-red-300 px-3 py-1.5 text-xs font-medium text-red-700 hover:bg-red-50 disabled:opacity-50 dark:border-red-800 dark:text-red-300 dark:hover:bg-red-950"
+                          className="rounded-md border border-[color-mix(in_srgb,var(--tint-red-ink)_30%,transparent)] px-3 py-1.5 text-xs font-medium text-[var(--tint-red-ink)] hover:bg-[var(--tint-red)] disabled:opacity-50"
                         >
                           {t('waitlist.cancel')}
                         </button>

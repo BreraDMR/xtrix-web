@@ -185,15 +185,15 @@ export default function EmployeeForm({ employeeId, onSuccess, onCancel }: Employ
 
   if (generatedPassword) {
     return (
-      <div className="p-4 bg-green-50 border border-green-200 rounded-lg">
-        <h4 className="font-medium text-green-800 mb-2">{t('employeeForm.created')}</h4>
-        <p className="text-sm text-green-700 mb-2">{t('employeeForm.password')}</p>
+      <div className="p-4 bg-[var(--tint-green)] border border-[color-mix(in_srgb,var(--tint-green-ink)_30%,transparent)] rounded-lg">
+        <h4 className="font-medium text-[var(--tint-green-ink)] mb-2">{t('employeeForm.created')}</h4>
+        <p className="text-sm text-[var(--tint-green-ink)] mb-2">{t('employeeForm.password')}</p>
         <div className="flex gap-2 items-center">
           <input
             type="text"
             readOnly
             value={generatedPassword}
-            className="flex-1 bg-white p-3 rounded border border-green-300 font-mono text-lg font-bold text-center select-all cursor-text dark:bg-gray-800"
+            className="flex-1 bg-white p-3 rounded border border-[color-mix(in_srgb,var(--tint-green-ink)_30%,transparent)] font-mono text-lg font-bold text-center select-all cursor-text dark:bg-gray-800"
             onClick={(e) => (e.target as HTMLInputElement).select()}
           />
           <Button
@@ -220,7 +220,7 @@ export default function EmployeeForm({ employeeId, onSuccess, onCancel }: Employ
             {passwordCopied ? t('employeeForm.copied') : t('employeeForm.copy')}
           </Button>
         </div>
-        <p className="text-xs text-green-600 mt-2">
+        <p className="text-xs text-[var(--tint-green-ink)] mt-2">
           {t('employeeForm.passwordHint')}
         </p>
         <Button

@@ -142,7 +142,7 @@ export default function TimeStep({
                 onClick={() => onSelect(slot)}
                 className={`rounded-2xl border px-3 py-2 text-sm font-medium transition ${
                   slot.start === selectedStart
-                    ? 'border-[var(--workspace-accent)] bg-[var(--workspace-accent)] text-white'
+                    ? 'border-[var(--workspace-accent-fill)] bg-[var(--workspace-accent-fill)] text-white'
                     : 'border-[var(--workspace-line)] hover:border-[var(--workspace-accent)] hover:bg-[var(--workspace-accent-soft)]'
                 }`}
               >

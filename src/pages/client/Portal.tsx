@@ -68,7 +68,7 @@ function SectionState({ query, children }: {
   if (query.isError) return <div role="alert" className="mt-3 rounded-xl bg-[var(--tint-red)] p-4 text-sm text-[var(--tint-red-ink)]">
     <p>{t('portal.loadError')}</p>
     <button type="button" onClick={() => void query.refetch()}
-      className="mt-3 rounded-md border border-current px-4 py-2 font-medium">{t('common.retry')}</button>
+      className="mt-3 ui-button ui-button-danger">{t('common.retry')}</button>
   </div>
   return <>{children}</>
 }

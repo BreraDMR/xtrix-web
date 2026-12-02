@@ -389,7 +389,7 @@ export default function TemplateEditor({ template, services, onChanged, onClose 
         </div>
       )}
       {success && (
-        <p role="status" className="rounded-md bg-green-50 px-3 py-2 text-sm text-green-700 dark:bg-green-900/20 dark:text-green-300">
+        <p role="status" className="rounded-md bg-[var(--tint-green)] px-3 py-2 text-sm text-[var(--tint-green-ink)]">
           {success}
         </p>
       )}
@@ -502,7 +502,7 @@ export default function TemplateEditor({ template, services, onChanged, onClose 
                     aria-label={t('questionnaireEditor.remove')}
                     title={t('questionnaireEditor.remove')}
                     onClick={() => setFields((current) => current.filter((item) => item.uid !== field.uid))}
-                    className="rounded px-2 py-1 text-red-600 hover:bg-red-50 dark:hover:bg-red-900/20"
+                    className="rounded px-2 py-1 text-[var(--tint-red-ink)] hover:bg-[var(--tint-red)]"
                   >
                     ×
                   </button>
@@ -650,7 +650,7 @@ export default function TemplateEditor({ template, services, onChanged, onClose 
                 <div key={field.uid}>
                   <p className="text-sm font-medium">
                     {field.label.trim() || t('questionnaireEditor.label')}
-                    {field.required && <span className="ml-1 text-red-500">*</span>}
+                    {field.required && <span className="ml-1 text-[var(--tint-red-ink)]">*</span>}
                   </p>
                   {field.description.trim() && (
                     <p className="mt-0.5 text-xs text-gray-500 dark:text-gray-400">{field.description.trim()}</p>

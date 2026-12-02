@@ -333,34 +333,34 @@ export default function ImportClientsModal({ isOpen, onClose, onOpenClient }: Im
                   <div className="text-sm text-[var(--workspace-accent-ink)]">{t('import.totalRows')}</div>
                   <div className="text-2xl font-bold text-[var(--workspace-accent-ink)]">{parsedData.length}</div>
                 </div>
-                <div className="bg-green-50 border border-green-200 rounded-lg p-3">
-                  <div className="text-sm text-green-700">
+                <div className="bg-[var(--tint-green)] border border-[color-mix(in_srgb,var(--tint-green-ink)_30%,transparent)] rounded-lg p-3">
+                  <div className="text-sm text-[var(--tint-green-ink)]">
                     {t('import.validRows')}
                   </div>
-                  <div className="text-2xl font-bold text-green-900">{validRows}</div>
+                  <div className="text-2xl font-bold text-[var(--tint-green-ink)]">{validRows}</div>
                 </div>
-                <div className="bg-red-50 border border-red-200 rounded-lg p-3">
-                  <div className="text-sm text-red-700">
+                <div className="bg-[var(--tint-red)] border border-[color-mix(in_srgb,var(--tint-red-ink)_30%,transparent)] rounded-lg p-3">
+                  <div className="text-sm text-[var(--tint-red-ink)]">
                     {t('import.errors')}
                   </div>
-                  <div className="text-2xl font-bold text-red-900">{validationErrors.length}</div>
+                  <div className="text-2xl font-bold text-[var(--tint-red-ink)]">{validationErrors.length}</div>
                 </div>
               </div>
 
               {}
               {validationErrors.length > 0 && (
-                <div className="mb-4 bg-red-50 border border-red-200 rounded-lg p-4">
-                  <h4 className="font-medium text-red-900 mb-2">
+                <div className="mb-4 bg-[var(--tint-red)] border border-[color-mix(in_srgb,var(--tint-red-ink)_30%,transparent)] rounded-lg p-4">
+                  <h4 className="font-medium text-[var(--tint-red-ink)] mb-2">
                     {t('import.validationErrors')}
                   </h4>
                   <div className="max-h-40 overflow-y-auto space-y-1">
                     {validationErrors.slice(0, 10).map((error, idx) => (
-                      <div key={idx} className="text-sm text-red-700">
+                      <div key={idx} className="text-sm text-[var(--tint-red-ink)]">
                         {t('import.row')} {error.row}: {error.message}
                       </div>
                     ))}
                     {validationErrors.length > 10 && (
-                      <div className="text-sm text-red-600">
+                      <div className="text-sm text-[var(--tint-red-ink)]">
                         … {validationErrors.length - 10} {t('import.moreErrors')}
                       </div>
                     )}
@@ -397,7 +397,7 @@ export default function ImportClientsModal({ isOpen, onClose, onOpenClient }: Im
                         return (
                           <tr
                             key={idx}
-                            className={hasError ? 'bg-red-50' : 'bg-green-50'}
+                            className={hasError ? 'bg-[var(--tint-red)]' : 'bg-[var(--tint-green)]'}
                           >
                             <td className="px-4 py-2 text-sm text-gray-900 dark:text-gray-100">{client.row}</td>
                             <td className="px-4 py-2 text-sm text-gray-900 dark:text-gray-100">{client.full_name}</td>
@@ -409,12 +409,12 @@ export default function ImportClientsModal({ isOpen, onClose, onOpenClient }: Im
                             </td>
                             <td className="px-4 py-2 text-sm">
                               {hasError ? (
-                                <span className="text-red-600 flex items-center gap-1">
+                                <span className="text-[var(--tint-red-ink)] flex items-center gap-1">
                                   <LuCircleX className="w-4 h-4" />
                                   {t('import.error')}
                                 </span>
                               ) : (
-                                <span className="text-green-600 flex items-center gap-1">
+                                <span className="text-[var(--tint-green-ink)] flex items-center gap-1">
                                   <LuCircleCheck className="w-4 h-4" />
                                   {t('import.ready')}
                                 </span>
@@ -444,13 +444,13 @@ export default function ImportClientsModal({ isOpen, onClose, onOpenClient }: Im
                 {t('import.result')}
               </h3>
               <div className="space-y-2">
-                <div className="flex items-center gap-2 text-green-700">
+                <div className="flex items-center gap-2 text-[var(--tint-green-ink)]">
                   <LuCircleCheck className="w-5 h-5" />
                   <span>
                     {t('import.successCount')}: {importResult.success}
                   </span>
                 </div>
-                <div className="flex items-center gap-2 text-yellow-700">
+                <div className="flex items-center gap-2 text-[var(--tint-amber-ink)]">
                   <LuCircleAlert className="w-5 h-5" />
                   <span>
                     {t('import.skippedCount')}: {importResult.skipped}
@@ -458,12 +458,12 @@ export default function ImportClientsModal({ isOpen, onClose, onOpenClient }: Im
                 </div>
                 {importResult.existing.length > 0 && (
                   <div className="mt-3">
-                    <div className="font-medium text-yellow-800 mb-2">
+                    <div className="font-medium text-[var(--tint-amber-ink)] mb-2">
                       {t('import.alreadyInList')}:
                     </div>
                     <div className="max-h-32 overflow-y-auto space-y-1">
                       {importResult.existing.map((item) => (
-                        <div key={item.row} className="text-sm text-yellow-800 flex items-center gap-2">
+                        <div key={item.row} className="text-sm text-[var(--tint-amber-ink)] flex items-center gap-2">
                           <span>{t('import.row')} {item.row}</span>
                           {onOpenClient && (
                             <button
@@ -481,12 +481,12 @@ export default function ImportClientsModal({ isOpen, onClose, onOpenClient }: Im
                 )}
                 {importResult.errors.length > 0 && (
                   <div className="mt-3">
-                    <div className="font-medium text-red-700 mb-2">
+                    <div className="font-medium text-[var(--tint-red-ink)] mb-2">
                       {t('import.errors')}:
                     </div>
                     <div className="max-h-32 overflow-y-auto space-y-1">
                       {importResult.errors.slice(0, 10).map((error, idx) => (
-                        <div key={idx} className="text-sm text-red-600">
+                        <div key={idx} className="text-sm text-[var(--tint-red-ink)]">
                           {t('import.row')} {error.row}: {error.message}
                         </div>
                       ))}

@@ -7,6 +7,7 @@ import type { Schema } from '../api/types'
 // the contract says "list of dicts" for cohort_table; the rows are CohortData on the API side
 type CohortRow = { cohort_month: string; total_clients: number } & Partial<Record<`month_${number}`, number | null>>
 import LoadingSpinner from '../components/LoadingSpinner'
+import AttendanceStats from '../components/AttendanceStats'
 import Tabs from '../ui/Tabs'
 import StatusBadge from '../ui/StatusBadge'
 import { useBusinessCurrency } from '../hooks/useBusinessCurrency'
@@ -297,13 +298,13 @@ export default function Analytics() {
                 </div>
                 <div>
                   <h3 className="text-lg font-semibold text-gray-700 mb-2 dark:text-gray-300">{t('analytics.change')}</h3>
-                  <p className={`text-3xl font-bold ${(trendsData.change ?? 0) >= 0 ? 'text-green-600' : 'text-red-600'}`}>
+                  <p className={`text-3xl font-bold ${(trendsData.change ?? 0) >= 0 ? 'text-[var(--tint-green-ink)]' : 'text-[var(--tint-red-ink)]'}`}>
                     {trendsData.change == null ? '—' : `${trendsData.change >= 0 ? '+' : ''}${trendsData.change.toFixed(2)}`}
                   </p>
                 </div>
                 <div>
                   <h3 className="text-lg font-semibold text-gray-700 mb-2 dark:text-gray-300">{t('analytics.change_percent')}</h3>
-                  <p className={`text-3xl font-bold ${(trendsData.change_percent ?? 0) >= 0 ? 'text-green-600' : 'text-red-600'}`}>
+                  <p className={`text-3xl font-bold ${(trendsData.change_percent ?? 0) >= 0 ? 'text-[var(--tint-green-ink)]' : 'text-[var(--tint-red-ink)]'}`}>
                     {trendsData.change_percent == null ? '—' : `${trendsData.change_percent >= 0 ? '+' : ''}${trendsData.change_percent.toFixed(2)}%`}
                     <span className="ml-2 text-2xl">
                       {trendsData.trend_direction === 'up' ? '📈' : trendsData.trend_direction === 'down' ? '📉' : '➡️'}
@@ -390,6 +391,7 @@ export default function Analytics() {
       {}
       {activeTab === 'services' && (
         <div className="space-y-6">
+          <AttendanceStats dateFrom={dateFrom} dateTo={dateTo} />
           {isLoadingServices ? (
             <LoadingSpinner />
           ) : servicesData ? (
@@ -471,9 +473,9 @@ export default function Analytics() {
                 key={idx}
                 className={`p-6 rounded-xl shadow-md border-l-4 ${
                   insight.type === 'warning'
-                    ? 'bg-yellow-50 border-yellow-400'
+                    ? 'bg-[var(--tint-amber)] border-[color-mix(in_srgb,var(--tint-amber-ink)_60%,transparent)]'
                     : insight.type === 'success'
-                    ? 'bg-green-50 border-green-400'
+                    ? 'bg-[var(--tint-green)] border-[color-mix(in_srgb,var(--tint-green-ink)_60%,transparent)]'
                     : 'bg-[var(--workspace-accent-soft)] border-blue-400'
                 }`}
               >
@@ -524,7 +526,7 @@ export default function Analytics() {
                   </div>
                   <div>
                     <h4 className="text-sm font-medium text-gray-500 mb-1 dark:text-gray-400">{t('analytics.avg_retention_rate')}</h4>
-                    <p className="text-2xl font-bold text-orange-600">{benchmarksData.average_retention_rate?.toFixed(2)}%</p>
+                    <p className="text-2xl font-bold text-[var(--tint-amber-ink)]">{benchmarksData.average_retention_rate?.toFixed(2)}%</p>
                   </div>
                   <div>
                     <h4 className="text-sm font-medium text-gray-500 mb-1 dark:text-gray-400">{t('analytics.avg_daily_load')}</h4>

@@ -824,6 +824,40 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/businesses/me/features": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The salon's feature switches */
+        get: operations["list_features_businesses_me_features_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/businesses/me/features/{key}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Switch one feature on or off for the salon */
+        put: operations["switch_feature_businesses_me_features__key__put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/businesses/me/gift-certificates": {
         parameters: {
             query?: never;
@@ -1929,23 +1963,6 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/files/presign": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Presign Upload */
-        get: operations["presign_upload_files_presign_get"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
     "/loyalty/analytics/level-distribution": {
         parameters: {
             query?: never;
@@ -2959,8 +2976,25 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** Confirm that a reserved upload reached private storage */
+        /** Confirm that a reserved attachment has its file */
         post: operations["complete_attachment_public_questionnaires_attachments__attachment_id__complete_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/public/questionnaires/attachments/{attachment_id}/file": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Upload the file of a reserved questionnaire attachment */
+        post: operations["upload_attachment_public_questionnaires_attachments__attachment_id__file_post"];
         delete?: never;
         options?: never;
         head?: never;
@@ -3089,6 +3123,29 @@ export interface paths {
         post?: never;
         /** Delete Block */
         delete: operations["delete_block_schedules_blocks__block_id__delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/schedules/calendar": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Calendar Schedules
+         * @description Work hours, blocks and day-offs of several masters for the calendar, in one call.
+         *
+         *     The same masters as in /work, /blocks and /exceptions are visible; one that isn't refuses the
+         *     whole call. Blocks and day-offs come only for the asked days (blocks with a day of margin).
+         */
+        get: operations["calendar_schedules_schedules_calendar_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
         options?: never;
         head?: never;
         patch?: never;
@@ -3830,6 +3887,40 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/users/me/password": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Change Password */
+        post: operations["change_password_users_me_password_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/users/me/password/setup": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Request Password Setup */
+        post: operations["request_password_setup_users_me_password_setup_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/users/pending": {
         parameters: {
             query?: never;
@@ -4556,6 +4647,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/visits/{visit_id}/questionnaire/attachments/{attachment_id}/file": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Download one questionnaire file of a visit */
+        get: operations["download_visit_attachment_visits__visit_id__questionnaire_attachments__attachment_id__file_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/visits/{visit_id}/restore": {
         parameters: {
             query?: never;
@@ -4791,6 +4899,49 @@ export interface components {
              */
             voice_enabled: boolean;
         };
+        /** AttendanceSpecialistStats */
+        AttendanceSpecialistStats: {
+            /** Due Visits */
+            due_visits: number;
+            /** Late Cancel */
+            late_cancel: number;
+            /** No Show */
+            no_show: number;
+            /** No Show Rate */
+            no_show_rate?: number | null;
+            /** Specialist Id */
+            specialist_id: number;
+            /** Specialist Name */
+            specialist_name?: string | null;
+        };
+        /**
+         * AttendanceStats
+         * @description No-shows against visits that were due to happen (completed + no-show).
+         */
+        AttendanceStats: {
+            /** By Specialist */
+            by_specialist?: components["schemas"]["AttendanceSpecialistStats"][];
+            /**
+             * Due Visits
+             * @default 0
+             */
+            due_visits: number;
+            /**
+             * Late Cancel
+             * @default 0
+             */
+            late_cancel: number;
+            /**
+             * No Show
+             * @default 0
+             */
+            no_show: number;
+            /**
+             * No Show Rate
+             * @description 0..1, null when nothing was due
+             */
+            no_show_rate?: number | null;
+        };
         /** AuditLogOut */
         AuditLogOut: {
             /** Action */
@@ -4894,6 +5045,11 @@ export interface components {
              */
             file: string;
         };
+        /** Body_upload_attachment_public_questionnaires_attachments__attachment_id__file_post */
+        Body_upload_attachment_public_questionnaires_attachments__attachment_id__file_post: {
+            /** File */
+            file: string;
+        };
         /** Body_upload_import_businesses_me_imports_post */
         Body_upload_import_businesses_me_imports_post: {
             /** File */
@@ -4958,8 +5114,44 @@ export interface components {
             description?: string | null;
             /** Email */
             email?: string | null;
+            /**
+             * Late Cancel Window Hours
+             * @description A cancel closer than this to the start is a late cancel; 0 = don't track
+             * @default 24
+             */
+            late_cancel_window_hours: number;
             /** Name */
             name: string;
+            /**
+             * Noshow Rule Block Online
+             * @description Also stop the client's online booking
+             * @default false
+             */
+            noshow_rule_block_online: boolean;
+            /**
+             * Noshow Rule Enabled
+             * @description Apply the 'N no-shows within M months' rule
+             * @default false
+             */
+            noshow_rule_enabled: boolean;
+            /**
+             * Noshow Rule Period Months
+             * @description M: months to look back
+             * @default 6
+             */
+            noshow_rule_period_months: number;
+            /**
+             * Noshow Rule Tag
+             * @description Tag added to the client
+             * @default no-show
+             */
+            noshow_rule_tag: string;
+            /**
+             * Noshow Rule Threshold
+             * @description N: no-shows that trigger the rule
+             * @default 3
+             */
+            noshow_rule_threshold: number;
             /** Phone */
             phone?: string | null;
             /** @description Main specialty, one of GET /specialist-profiles/types; the front can shape the UI by its category */
@@ -5012,8 +5204,44 @@ export interface components {
             email?: string | null;
             /** Id */
             id: number;
+            /**
+             * Late Cancel Window Hours
+             * @description A cancel closer than this to the start is a late cancel; 0 = don't track
+             * @default 24
+             */
+            late_cancel_window_hours: number;
             /** Name */
             name: string;
+            /**
+             * Noshow Rule Block Online
+             * @description Also stop the client's online booking
+             * @default false
+             */
+            noshow_rule_block_online: boolean;
+            /**
+             * Noshow Rule Enabled
+             * @description Apply the 'N no-shows within M months' rule
+             * @default false
+             */
+            noshow_rule_enabled: boolean;
+            /**
+             * Noshow Rule Period Months
+             * @description M: months to look back
+             * @default 6
+             */
+            noshow_rule_period_months: number;
+            /**
+             * Noshow Rule Tag
+             * @description Tag added to the client
+             * @default no-show
+             */
+            noshow_rule_tag: string;
+            /**
+             * Noshow Rule Threshold
+             * @description N: no-shows that trigger the rule
+             * @default 3
+             */
+            noshow_rule_threshold: number;
             /** Phone */
             phone?: string | null;
             /**
@@ -5056,8 +5284,20 @@ export interface components {
             description?: string | null;
             /** Email */
             email?: string | null;
+            /** Late Cancel Window Hours */
+            late_cancel_window_hours?: number | null;
             /** Name */
             name?: string | null;
+            /** Noshow Rule Block Online */
+            noshow_rule_block_online?: boolean | null;
+            /** Noshow Rule Enabled */
+            noshow_rule_enabled?: boolean | null;
+            /** Noshow Rule Period Months */
+            noshow_rule_period_months?: number | null;
+            /** Noshow Rule Tag */
+            noshow_rule_tag?: string | null;
+            /** Noshow Rule Threshold */
+            noshow_rule_threshold?: number | null;
             /** Phone */
             phone?: string | null;
             /** @description Main specialty, one of GET /specialist-profiles/types; the front can shape the UI by its category; null clears it */
@@ -5322,14 +5562,107 @@ export interface components {
             /** Spent */
             spent: string | null;
         };
+        /**
+         * ClientAttendanceOut
+         * @description No-show counters and what they mean for booking this client.
+         */
+        ClientAttendanceOut: {
+            /**
+             * Late Cancel Count
+             * @default 0
+             */
+            late_cancel_count: number;
+            /**
+             * No Show Count
+             * @default 0
+             */
+            no_show_count: number;
+            /**
+             * Online Booking Blocked
+             * @description The client can't book online in this salon
+             * @default false
+             */
+            online_booking_blocked: boolean;
+            /**
+             * Rule Reached
+             * @description The salon's no-show rule is reached right now
+             * @default false
+             */
+            rule_reached: boolean;
+            /**
+             * Warning
+             * @description Localized note for staff about to book this client
+             */
+            warning?: string | null;
+        };
+        /** ClientContactIn */
+        ClientContactIn: {
+            /**
+             * Is Primary
+             * @default false
+             */
+            is_primary: boolean;
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "phone" | "email";
+            /**
+             * Label
+             * @description Free text like 'work' or 'mum'
+             */
+            label?: string | null;
+            /**
+             * Notify
+             * @description Reminders and other messages may go to this contact
+             * @default true
+             */
+            notify: boolean;
+            /** Value */
+            value: string;
+        };
+        /** ClientContactOut */
+        ClientContactOut: {
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Id */
+            id: number;
+            /** Is Primary */
+            is_primary: boolean;
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "phone" | "email";
+            /** Label */
+            label?: string | null;
+            /** Notify */
+            notify: boolean;
+            /** Value */
+            value: string;
+        };
         /** ClientCreate */
         ClientCreate: {
+            /**
+             * Allow Shared Contact
+             * @description Create the card even though another client already has one of these phones or emails (a family sharing a number). Name + birth date duplicates are still refused
+             * @default false
+             */
+            allow_shared_contact: boolean;
             /** Birth Date */
             birth_date?: string | null;
             /** Contact Email */
             contact_email?: string | null;
             /** Contact Phone */
             contact_phone?: string | null;
+            /**
+             * Contacts
+             * @description Every phone (up to 5) and email (up to 3). When sent, it is the whole list and contact_phone / contact_email follow its primary entries
+             */
+            contacts?: components["schemas"]["ClientContactIn"][] | null;
             /** Full Name */
             full_name: string;
             /**
@@ -5339,11 +5672,9 @@ export interface components {
             gender?: string | null;
             /**
              * Language
-             * @description Language of messages sent to the client: en, ru, cz
-             * @default ru
-             * @enum {string}
+             * @description Language of messages sent to the client: en, ru, cz; empty = the salon's language
              */
-            language: "en" | "ru" | "cz";
+            language?: ("en" | "ru" | "cz") | null;
             /** Location Lat */
             location_lat?: number | null;
             /** Location Lon */
@@ -5393,6 +5724,64 @@ export interface components {
             expires_at: string;
             /** Token */
             token: string;
+        };
+        /** ClientListItemOut */
+        ClientListItemOut: {
+            attendance?: components["schemas"]["ClientAttendanceOut"] | null;
+            /** Birth Date */
+            birth_date?: string | null;
+            /** Contact Email */
+            contact_email?: string | null;
+            /** Contact Phone */
+            contact_phone?: string | null;
+            /**
+             * Contacts
+             * @default []
+             */
+            contacts: components["schemas"]["ClientContactOut"][];
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Full Name */
+            full_name: string;
+            /**
+             * Gender
+             * @description male|female|other
+             */
+            gender?: string | null;
+            /** Id */
+            id: number;
+            /**
+             * Language
+             * @description Language of messages sent to the client: en, ru, cz
+             * @default ru
+             * @enum {string}
+             */
+            language: "en" | "ru" | "cz";
+            /** Location Lat */
+            location_lat?: number | null;
+            /** Location Lon */
+            location_lon?: number | null;
+            loyalty?: components["schemas"]["ClientListLoyalty"] | null;
+            /** Owner Id */
+            owner_id?: number | null;
+        };
+        /**
+         * ClientListLoyalty
+         * @description What the clients list shows per row; cashback stays per currency, never summed.
+         */
+        ClientListLoyalty: {
+            /** Cashback Balances */
+            cashback_balances?: components["schemas"]["CashbackBalanceOut"][];
+            /** Level Name */
+            level_name?: string | null;
+            /**
+             * Points
+             * @default 0
+             */
+            points: number;
         };
         /** ClientLoyaltyBalance */
         ClientLoyaltyBalance: {
@@ -5455,12 +5844,18 @@ export interface components {
         };
         /** ClientOut */
         ClientOut: {
+            attendance?: components["schemas"]["ClientAttendanceOut"] | null;
             /** Birth Date */
             birth_date?: string | null;
             /** Contact Email */
             contact_email?: string | null;
             /** Contact Phone */
             contact_phone?: string | null;
+            /**
+             * Contacts
+             * @default []
+             */
+            contacts: components["schemas"]["ClientContactOut"][];
             /**
              * Created At
              * Format: date-time
@@ -5491,6 +5886,7 @@ export interface components {
         };
         /** ClientOverviewOut */
         ClientOverviewOut: {
+            attendance?: components["schemas"]["ClientAttendanceOut"];
             /** Client Id */
             client_id: number;
             next_visit?: components["schemas"]["ClientOverviewVisit"] | null;
@@ -5518,8 +5914,19 @@ export interface components {
             completed_visits: number;
             /** Last Visit At */
             last_visit_at?: string | null;
+            /**
+             * Late Cancel Visits
+             * @description Cancelled visits cancelled inside the salon's window
+             * @default 0
+             */
+            late_cancel_visits: number;
             /** Next Visit At */
             next_visit_at?: string | null;
+            /**
+             * No Show Visits
+             * @default 0
+             */
+            no_show_visits: number;
             /** Total Visits */
             total_visits: number;
         };
@@ -5534,6 +5941,11 @@ export interface components {
             date_start: string;
             /** Id */
             id: number;
+            /**
+             * Late Cancel
+             * @default false
+             */
+            late_cancel: boolean;
             /** Payment Method */
             payment_method?: string | null;
             /** Price */
@@ -5708,6 +6120,13 @@ export interface components {
         ClientProfileOut: {
             /** Client Id */
             client_id: number;
+            /**
+             * Online Booking Blocked
+             * @default false
+             */
+            online_booking_blocked: boolean;
+            /** Online Booking Blocked At */
+            online_booking_blocked_at?: string | null;
             /** Preferences */
             preferences?: string | null;
             /** Tags */
@@ -5715,6 +6134,11 @@ export interface components {
         };
         /** ClientProfileUpdate */
         ClientProfileUpdate: {
+            /**
+             * Online Booking Blocked
+             * @description Stop (true) or allow again (false) this client's online booking here
+             */
+            online_booking_blocked?: boolean | null;
             /** Preferences */
             preferences?: string | null;
             /** Tags */
@@ -5729,6 +6153,11 @@ export interface components {
             contact_email?: string | null;
             /** Contact Phone */
             contact_phone?: string | null;
+            /**
+             * Contacts
+             * @default []
+             */
+            contacts: components["schemas"]["ClientContactOut"][];
             /**
              * Created At
              * Format: date-time
@@ -5816,6 +6245,11 @@ export interface components {
             contact_email?: string | null;
             /** Contact Phone */
             contact_phone?: string | null;
+            /**
+             * Contacts
+             * @description Replaces every phone and email of the card. Leave it out to keep them
+             */
+            contacts?: components["schemas"]["ClientContactIn"][] | null;
             /** Full Name */
             full_name?: string | null;
             /**
@@ -6516,6 +6950,36 @@ export interface components {
             /** Payment Method */
             payment_method?: string | null;
         };
+        /** FeatureStateOut */
+        FeatureStateOut: {
+            /**
+             * Default
+             * @description What a salon gets before the owner touches the switch
+             */
+            default: boolean;
+            /**
+             * Enabled
+             * @description On for this salon right now, including everything it requires
+             */
+            enabled: boolean;
+            /** Key */
+            key: string;
+            /**
+             * Paid
+             * @default false
+             */
+            paid: boolean;
+            /**
+             * Requires
+             * @description Features that must be on for this one to work
+             */
+            requires?: string[];
+        };
+        /** FeatureSwitchIn */
+        FeatureSwitchIn: {
+            /** Enabled */
+            enabled: boolean;
+        };
         /** FinancialClientQuote */
         FinancialClientQuote: {
             /** Amount */
@@ -7185,6 +7649,11 @@ export interface components {
             birth_date?: string | null;
             /** Email */
             email?: string | null;
+            /**
+             * Extra Phones
+             * @default []
+             */
+            extra_phones: string[];
             /** Full Name */
             full_name: string;
             /** Gender */
@@ -7961,23 +8430,44 @@ export interface components {
         NotificationSettingsOut: {
             /** Available Channels */
             available_channels: string[];
+            /**
+             * Birthday Greetings Enabled
+             * @default false
+             */
+            birthday_greetings_enabled: boolean;
             /** Channel */
             channel: string;
+            /**
+             * Crm Visit Messages Enabled
+             * @default true
+             */
+            crm_visit_messages_enabled: boolean;
             /** Is Enabled */
             is_enabled: boolean;
             /** Provider Ready */
             provider_ready: boolean;
             /** Reminder Time */
             reminder_time: string;
+            /**
+             * Visit Followups Enabled
+             * @default false
+             */
+            visit_followups_enabled: boolean;
         };
         /** NotificationSettingsUpdate */
         NotificationSettingsUpdate: {
+            /** Birthday Greetings Enabled */
+            birthday_greetings_enabled?: boolean | null;
             /** Channel */
             channel?: string | null;
+            /** Crm Visit Messages Enabled */
+            crm_visit_messages_enabled?: boolean | null;
             /** Is Enabled */
             is_enabled?: boolean | null;
             /** Reminder Time */
             reminder_time?: string | null;
+            /** Visit Followups Enabled */
+            visit_followups_enabled?: boolean | null;
         };
         /** NotificationTestOut */
         NotificationTestOut: {
@@ -8205,10 +8695,10 @@ export interface components {
             /** Total */
             total: number;
         };
-        /** PaginatedResponse[ClientOut] */
-        PaginatedResponse_ClientOut_: {
+        /** PaginatedResponse[ClientListItemOut] */
+        PaginatedResponse_ClientListItemOut_: {
             /** Items */
-            items: components["schemas"]["ClientOut"][];
+            items: components["schemas"]["ClientListItemOut"][];
             /** Page */
             page: number;
             /** Pages */
@@ -8361,6 +8851,13 @@ export interface components {
             /** Total */
             total: number;
         };
+        /** PasswordChange */
+        PasswordChange: {
+            /** Current Password */
+            current_password: string;
+            /** New Password */
+            new_password: string;
+        };
         /** PasswordResetConfirm */
         PasswordResetConfirm: {
             /** New Password */
@@ -8383,6 +8880,11 @@ export interface components {
         };
         /** PasswordResetRequestOut */
         PasswordResetRequestOut: {
+            /** Message */
+            message: string;
+        };
+        /** PasswordSetupOut */
+        PasswordSetupOut: {
             /** Message */
             message: string;
         };
@@ -8876,8 +9378,11 @@ export interface components {
              * @description Ordered services for a chain; use service_id for a single booking
              */
             service_ids?: number[] | null;
-            /** Staff Id */
-            staff_id: number;
+            /**
+             * Staff Id
+             * @description The chosen master. Leave it out with service_id to take any free master; chains need one
+             */
+            staff_id?: number | null;
             /**
              * Start
              * Format: date-time
@@ -9152,6 +9657,11 @@ export interface components {
         };
         /** PublicServiceOut */
         PublicServiceOut: {
+            /**
+             * Category
+             * @description Free-text group the salon put the service in; null when none
+             */
+            category?: string | null;
             /** Description */
             description?: string | null;
             /** Duration Minutes */
@@ -9287,18 +9797,27 @@ export interface components {
             size_bytes: number;
             /** Uploaded At */
             uploaded_at?: string | null;
-            /** Url */
+            /**
+             * Url
+             * @description API path to download the file with the staff token
+             */
             url?: string | null;
         };
         /** QuestionnaireAttachmentUploadOut */
         QuestionnaireAttachmentUploadOut: {
             /** Attachment Id */
             attachment_id: number;
-            /** Upload Fields */
-            upload_fields: {
+            /**
+             * Upload Fields
+             * @description Always empty, kept for older clients
+             */
+            upload_fields?: {
                 [key: string]: string;
             };
-            /** Upload Url */
+            /**
+             * Upload Url
+             * @description API path: POST the file there as multipart `file` with the same X-Questionnaire-Token
+             */
             upload_url: string;
         };
         /** QuestionnaireBooleanField */
@@ -10591,6 +11110,20 @@ export interface components {
             specialization?: string | null;
         };
         /**
+         * SpecialistScheduleOut
+         * @description Everything the calendar needs to draw one master's days.
+         */
+        SpecialistScheduleOut: {
+            /** Blocks */
+            blocks: components["schemas"]["BlockSlotOut"][];
+            /** Exceptions */
+            exceptions: components["schemas"]["ScheduleExceptionOut"][];
+            /** Specialist Id */
+            specialist_id: number;
+            /** Work */
+            work: components["schemas"]["WorkScheduleOut"][];
+        };
+        /**
          * SpecialistType
          * @enum {string}
          */
@@ -11066,6 +11599,65 @@ export interface components {
              */
             totp_token?: string | null;
         };
+        /** UserMeOut */
+        UserMeOut: {
+            /**
+             * Business Id
+             * @description Business the user works in: their own, or the employer's for staff
+             */
+            business_id?: number | null;
+            /** Email */
+            email?: string | null;
+            /**
+             * Employer Id
+             * @description User id of the owner who employs this user; null for owners and solo specialists
+             */
+            employer_id?: number | null;
+            /** Full Name */
+            full_name: string;
+            /**
+             * Has Password
+             * @description False for accounts made through Google that never set a password
+             * @default false
+             */
+            has_password: boolean;
+            /** Id */
+            id: number;
+            /**
+             * Is 2Fa Enabled
+             * @default false
+             */
+            is_2fa_enabled: boolean;
+            /** Moderated At */
+            moderated_at?: string | null;
+            /** Moderated By Id */
+            moderated_by_id?: number | null;
+            /** Moderation Notes */
+            moderation_notes?: string | null;
+            /**
+             * Moderation Status
+             * @description Moderation status: pending, approved, rejected
+             * @default pending
+             */
+            moderation_status: string | null;
+            /** Phone */
+            phone?: string | null;
+            /**
+             * Role
+             * @description admin|business_owner|specialist|employee|client
+             */
+            role: string;
+            /**
+             * Specialist Category
+             * @description beauty|wellness|healthcare, from specialist_type; null when unknown
+             */
+            readonly specialist_category: string | null;
+            /**
+             * Specialist Type
+             * @description Type of specialist (only for role='specialist')
+             */
+            specialist_type?: string | null;
+        };
         /** UserOut */
         UserOut: {
             /**
@@ -11276,7 +11868,7 @@ export interface components {
             specialist_id: number;
             /**
              * Status
-             * @description planned|completed|cancelled|in_progress
+             * @description planned|completed|cancelled|in_progress|no_show
              * @default planned
              */
             status: string | null;
@@ -11375,6 +11967,12 @@ export interface components {
             /** Items */
             items?: components["schemas"]["VisitItemOut"][];
             /**
+             * Late Cancel
+             * @description Cancelled inside the salon's cancellation window
+             * @default false
+             */
+            late_cancel: boolean;
+            /**
              * Loyalty Warning
              * @description Localized result warning; check bonus history before retrying
              */
@@ -11398,7 +11996,7 @@ export interface components {
             specialist_id: number;
             /**
              * Status
-             * @description planned|completed|cancelled|in_progress
+             * @description planned|completed|cancelled|in_progress|no_show
              * @default planned
              */
             status: string | null;
@@ -11619,6 +12217,7 @@ export interface components {
         };
         /** VisitStatisticsResponse */
         VisitStatisticsResponse: {
+            attendance?: components["schemas"]["AttendanceStats"];
             /** Average Duration Minutes */
             average_duration_minutes?: number | null;
             /** Monthly Visits */
@@ -11640,6 +12239,11 @@ export interface components {
             date_start?: string | null;
             /** Items */
             items?: components["schemas"]["VisitItemIn"][] | null;
+            /**
+             * Late Cancel
+             * @description Only for cancelled visits; left out = decided by the salon's cancellation window when the visit gets cancelled
+             */
+            late_cancel?: boolean | null;
             /** Note */
             note?: string | null;
             /**
@@ -11655,7 +12259,10 @@ export interface components {
             service_id?: number | null;
             /** Service Name */
             service_name?: string | null;
-            /** Status */
+            /**
+             * Status
+             * @description planned|completed|cancelled|in_progress|no_show; no_show only once the visit has started
+             */
             status?: string | null;
         };
         /** VisitorAccountOut */
@@ -13935,6 +14542,74 @@ export interface operations {
             };
         };
     };
+    list_features_businesses_me_features_get: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FeatureStateOut"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    switch_feature_businesses_me_features__key__put: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path: {
+                key: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["FeatureSwitchIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FeatureStateOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     list_gift_certificates_businesses_me_gift_certificates_get: {
         parameters: {
             query?: {
@@ -15290,6 +15965,8 @@ export interface operations {
                 name?: string | null;
                 q?: string | null;
                 gender?: ("male" | "female" | "other") | null;
+                /** @description Only clients with a no-show, a late cancel or a blocked online booking */
+                attendance?: ("no_show" | "late_cancel" | "online_booking_blocked") | null;
                 sort_by?: "id" | "full_name" | "contact_phone" | "contact_email" | "gender" | "birth_date" | "created_at";
                 sort_order?: "asc" | "desc";
                 page?: number;
@@ -15313,7 +15990,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["PaginatedResponse_ClientOut_"];
+                    "application/json": components["schemas"]["PaginatedResponse_ClientListItemOut_"];
                 };
             };
             /** @description Validation Error */
@@ -17053,41 +17730,6 @@ export interface operations {
             path: {
                 expense_id: number;
             };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": unknown;
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-        };
-    };
-    presign_upload_files_presign_get: {
-        parameters: {
-            query: {
-                filename: string;
-                prefix?: string;
-                method?: string;
-            };
-            header?: {
-                "Accept-Language"?: string | null;
-            };
-            path?: never;
             cookie?: never;
         };
         requestBody?: never;
@@ -19493,6 +20135,44 @@ export interface operations {
             };
         };
     };
+    upload_attachment_public_questionnaires_attachments__attachment_id__file_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "X-Questionnaire-Token"?: string | null;
+                "Accept-Language"?: string | null;
+            };
+            path: {
+                attachment_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": components["schemas"]["Body_upload_attachment_public_questionnaires_attachments__attachment_id__file_post"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["QuestionnaireAttachmentOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     leave_waitlist_public_waitlist_leave_post: {
         parameters: {
             query?: never;
@@ -19783,6 +20463,41 @@ export interface operations {
                 };
                 content: {
                     "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    calendar_schedules_schedules_calendar_get: {
+        parameters: {
+            query: {
+                date_from: string;
+                date_to: string;
+                specialist_id: number[];
+            };
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SpecialistScheduleOut"][];
                 };
             };
             /** @description Validation Error */
@@ -21639,7 +22354,73 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["UserOut"];
+                    "application/json": components["schemas"]["UserMeOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    change_password_users_me_password_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PasswordChange"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TokenResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    request_password_setup_users_me_password_setup_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PasswordSetupOut"];
                 };
             };
             /** @description Validation Error */
@@ -22664,7 +23445,7 @@ export interface operations {
                 date_from?: string | null;
                 date_to?: string | null;
                 q?: string | null;
-                status?: ("planned" | "completed" | "cancelled" | "in_progress") | null;
+                status?: ("planned" | "completed" | "cancelled" | "in_progress" | "no_show") | null;
                 sort_by?: "id" | "date_start" | "service_name" | "client_name" | "status" | "price";
                 sort_order?: "asc" | "desc";
                 page?: number;
@@ -22747,7 +23528,7 @@ export interface operations {
                 date_from?: string | null;
                 date_to?: string | null;
                 q?: string | null;
-                status?: ("planned" | "completed" | "cancelled" | "in_progress") | null;
+                status?: ("planned" | "completed" | "cancelled" | "in_progress" | "no_show") | null;
                 sort_by?: "id" | "date_start" | "service_name" | "client_name" | "status" | "price";
                 sort_order?: "asc" | "desc";
             };
@@ -22787,7 +23568,7 @@ export interface operations {
                 date_from?: string | null;
                 date_to?: string | null;
                 q?: string | null;
-                status?: ("planned" | "completed" | "cancelled" | "in_progress") | null;
+                status?: ("planned" | "completed" | "cancelled" | "in_progress" | "no_show") | null;
                 sort_by?: "id" | "date_start" | "service_name" | "client_name" | "status" | "price";
                 sort_order?: "asc" | "desc";
             };
@@ -23312,6 +24093,38 @@ export interface operations {
                 content: {
                     "application/json": components["schemas"]["QuestionnaireAttachmentOut"][];
                 };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    download_visit_attachment_visits__visit_id__questionnaire_attachments__attachment_id__file_get: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path: {
+                visit_id: number;
+                attachment_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
             /** @description Validation Error */
             422: {
