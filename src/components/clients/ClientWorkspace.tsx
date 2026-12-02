@@ -20,6 +20,7 @@ import ClientPersonalReportModal from '../ClientPersonalReportModal'
 import ClientNotes from './ClientNotes'
 import ClientTags from './ClientTags'
 import ClientAttendance from './ClientAttendance'
+import QuestionnaireFiles from './QuestionnaireFiles'
 import { VISIT_STATUS_MARK, VISIT_STATUS_TONE } from '../../utils/statusPill'
 import type {
   ClientOut,
@@ -113,27 +114,7 @@ function VisitDetails({ visitId }: { visitId: number }) {
         ) : !attachments.data?.length ? (
           <p className="text-sm text-[var(--workspace-muted)]">{t('clientWorkspace.noAttachments')}</p>
         ) : (
-          <ul className="space-y-1 text-sm">
-            {attachments.data.map((file) => (
-              <li key={file.id} className="flex items-center justify-between gap-3">
-                <span className="truncate text-[var(--workspace-ink)]">{file.filename}</span>
-                {file.url ? (
-                  <a
-                    href={file.url}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="shrink-0 text-[var(--workspace-accent)] underline"
-                  >
-                    {t('common.view')}
-                  </a>
-                ) : (
-                  <span className="shrink-0 text-[var(--workspace-muted)]">
-                    {(file.size_bytes / 1024).toFixed(0)} KB
-                  </span>
-                )}
-              </li>
-            ))}
-          </ul>
+          <QuestionnaireFiles files={attachments.data} />
         )}
       </section>
     </div>

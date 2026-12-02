@@ -2976,8 +2976,25 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** Confirm that a reserved upload reached private storage */
+        /** Confirm that a reserved attachment has its file */
         post: operations["complete_attachment_public_questionnaires_attachments__attachment_id__complete_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/public/questionnaires/attachments/{attachment_id}/file": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Upload the file of a reserved questionnaire attachment */
+        post: operations["upload_attachment_public_questionnaires_attachments__attachment_id__file_post"];
         delete?: never;
         options?: never;
         head?: never;
@@ -4607,6 +4624,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/visits/{visit_id}/questionnaire/attachments/{attachment_id}/file": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Download one questionnaire file of a visit */
+        get: operations["download_visit_attachment_visits__visit_id__questionnaire_attachments__attachment_id__file_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/visits/{visit_id}/restore": {
         parameters: {
             query?: never;
@@ -4986,6 +5020,11 @@ export interface components {
              * File
              * @description audio/webm, audio/ogg, audio/mp4, audio/mpeg or audio/wav, up to 5 MB
              */
+            file: string;
+        };
+        /** Body_upload_attachment_public_questionnaires_attachments__attachment_id__file_post */
+        Body_upload_attachment_public_questionnaires_attachments__attachment_id__file_post: {
+            /** File */
             file: string;
         };
         /** Body_upload_import_businesses_me_imports_post */
@@ -9735,18 +9774,27 @@ export interface components {
             size_bytes: number;
             /** Uploaded At */
             uploaded_at?: string | null;
-            /** Url */
+            /**
+             * Url
+             * @description API path to download the file with the staff token
+             */
             url?: string | null;
         };
         /** QuestionnaireAttachmentUploadOut */
         QuestionnaireAttachmentUploadOut: {
             /** Attachment Id */
             attachment_id: number;
-            /** Upload Fields */
-            upload_fields: {
+            /**
+             * Upload Fields
+             * @description Always empty, kept for older clients
+             */
+            upload_fields?: {
                 [key: string]: string;
             };
-            /** Upload Url */
+            /**
+             * Upload Url
+             * @description API path: POST the file there as multipart `file` with the same X-Questionnaire-Token
+             */
             upload_url: string;
         };
         /** QuestionnaireBooleanField */
@@ -20050,6 +20098,44 @@ export interface operations {
             };
         };
     };
+    upload_attachment_public_questionnaires_attachments__attachment_id__file_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "X-Questionnaire-Token"?: string | null;
+                "Accept-Language"?: string | null;
+            };
+            path: {
+                attachment_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": components["schemas"]["Body_upload_attachment_public_questionnaires_attachments__attachment_id__file_post"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["QuestionnaireAttachmentOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     leave_waitlist_public_waitlist_leave_post: {
         parameters: {
             query?: never;
@@ -23935,6 +24021,38 @@ export interface operations {
                 content: {
                     "application/json": components["schemas"]["QuestionnaireAttachmentOut"][];
                 };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    download_visit_attachment_visits__visit_id__questionnaire_attachments__attachment_id__file_get: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path: {
+                visit_id: number;
+                attachment_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
             /** @description Validation Error */
             422: {

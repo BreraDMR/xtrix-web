@@ -807,6 +807,8 @@ export type TranslationKey =
   | 'clientWorkspace.noQuestionnaire'
   | 'clientWorkspace.attachments'
   | 'clientWorkspace.noAttachments'
+  | 'common.download'
+  | 'clientWorkspace.fileUnavailable'
   | 'clientWorkspace.notes'
   | 'clientWorkspace.noNotes'
   | 'clientWorkspace.notePlaceholder'
@@ -3491,6 +3493,8 @@ const translations: Record<TranslationKey, Record<'en' | 'ru' | 'cz', string>> =
   'clientWorkspace.questionnaire': { en: 'Questionnaire', ru: 'Анкета', cz: 'Dotazník' },
   'clientWorkspace.noQuestionnaire': { en: 'No questionnaire filled in', ru: 'Анкета не заполнена', cz: 'Dotazník není vyplněn' },
   'clientWorkspace.attachments': { en: 'Files', ru: 'Файлы', cz: 'Soubory' },
+  'common.download': { en: 'Download', ru: 'Скачать', cz: 'Stáhnout' },
+  'clientWorkspace.fileUnavailable': { en: 'The file could not be downloaded', ru: 'Файл не удалось скачать', cz: 'Soubor se nepodařilo stáhnout' },
   'clientWorkspace.noAttachments': { en: 'No files', ru: 'Файлов нет', cz: 'Žádné soubory' },
   'clientWorkspace.notes': { en: 'Notes', ru: 'Заметки', cz: 'Poznámky' },
   'clientWorkspace.noNotes': { en: 'No notes yet', ru: 'Заметок пока нет', cz: 'Zatím žádné poznámky' },
