@@ -3695,6 +3695,47 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/telegram/2fa": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Telegram Login Codes
+         * @description Turn the login code on or off. Both ways need a fresh code from the bot: a stolen session alone
+         *     can neither drop the second factor nor point it at a chat nobody reads.
+         */
+        put: operations["telegram_login_codes_telegram_2fa_put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/telegram/2fa/code": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Telegram Settings Code
+         * @description Send a code to the linked chat; turning login codes on or off asks for it.
+         */
+        post: operations["telegram_settings_code_telegram_2fa_code_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/telegram/link": {
         parameters: {
             query?: never;
@@ -7790,6 +7831,8 @@ export interface components {
              * @default false
              */
             requires_2fa: boolean;
+            /** Second Factor */
+            second_factor?: ("totp" | "telegram") | null;
             /**
              * Token Type
              * @default bearer
@@ -11343,6 +11386,21 @@ export interface components {
             /** Url */
             url: string;
         };
+        /** TelegramLoginCodesIn */
+        TelegramLoginCodesIn: {
+            /**
+             * Code
+             * @description Six-digit code the bot sent for this change
+             */
+            code: string;
+            /** Enabled */
+            enabled: boolean;
+        };
+        /** TelegramLoginCodesOut */
+        TelegramLoginCodesOut: {
+            /** Login Codes */
+            login_codes: boolean;
+        };
         /** TelegramStatusOut */
         TelegramStatusOut: {
             /** Bot Username */
@@ -11351,6 +11409,11 @@ export interface components {
             linked: boolean;
             /** Linked At */
             linked_at?: string | null;
+            /**
+             * Login Codes
+             * @default false
+             */
+            login_codes: boolean;
             /** Username */
             username?: string | null;
         };
@@ -21925,6 +21988,70 @@ export interface operations {
             };
         };
     };
+    telegram_login_codes_telegram_2fa_put: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TelegramLoginCodesIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TelegramLoginCodesOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    telegram_settings_code_telegram_2fa_code_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     telegram_link_telegram_link_post: {
         parameters: {
             query?: never;
@@ -21979,7 +22106,9 @@ export interface operations {
     telegram_unlink_telegram_me_delete: {
         parameters: {
             query?: never;
-            header?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
             path?: never;
             cookie?: never;
         };
@@ -21991,6 +22120,15 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
             };
         };
     };
