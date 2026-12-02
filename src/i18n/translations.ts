@@ -160,6 +160,8 @@ export type TranslationKey =
   | 'login.twoFactorCode'
   | 'login.twoFactorWrong'
   | 'login.twoFactorBack'
+  | 'login.twoFactorTelegram'
+  | 'login.twoFactorResend'
   | 'login.forgotPassword'
   | 'forgot.subtitle'
   | 'forgot.email'
@@ -1114,6 +1116,14 @@ export type TranslationKey =
   | 'settings.telegram.linked'
   | 'settings.telegram.unlink'
   | 'settings.telegram.failed'
+  | 'settings.telegram.codesHint'
+  | 'settings.telegram.codesOn'
+  | 'settings.telegram.turnOn'
+  | 'settings.telegram.turnOff'
+  | 'settings.telegram.codeLabel'
+  | 'settings.telegram.codeSent'
+  | 'settings.telegram.confirm'
+  | 'settings.telegram.cancel'
   | 'settings.password.title'
   | 'settings.password.googleOnly'
   | 'settings.password.set'
@@ -2756,6 +2766,8 @@ const translations: Record<TranslationKey, Record<'en' | 'ru' | 'cz', string>> =
   "login.twoFactorCode": {"en": "Authentication code", "ru": "Код подтверждения", "cz": "Ověřovací kód"},
   "login.twoFactorWrong": {"en": "Wrong code, try again with a fresh one.", "ru": "Неверный код, попробуйте ещё раз со свежим кодом.", "cz": "Nesprávný kód, zkuste to znovu s novým kódem."},
   "login.twoFactorBack": {"en": "Use a different account", "ru": "Войти в другой аккаунт", "cz": "Použít jiný účet"},
+  "login.twoFactorTelegram": {"en": "The Xtrix bot has sent a 6-digit code to your Telegram. Enter it here, it works for 5 minutes.", "ru": "Бот Xtrix прислал 6-значный код в ваш Telegram. Введите его здесь, он действует 5 минут.", "cz": "Bot Xtrix vám poslal do Telegramu 6místný kód. Zadejte ho sem, platí 5 minut."},
+  "login.twoFactorResend": {"en": "Send a new code", "ru": "Прислать новый код", "cz": "Poslat nový kód"},
   "errors.tooManyRequests": {"en": "Too many requests. Try again in {wait}.", "ru": "Слишком много запросов. Повторите через {wait}.", "cz": "Příliš mnoho požadavků. Zkuste to znovu za {wait}."},
   "errors.tooManyRequestsLater": {"en": "Too many requests. Try again a bit later.", "ru": "Слишком много запросов. Повторите чуть позже.", "cz": "Příliš mnoho požadavků. Zkuste to o něco později."},
   "errors.loginThrottled": {"en": "Too many failed sign-in attempts. Try again in {wait}.", "ru": "Слишком много неудачных попыток входа. Повторите через {wait}.", "cz": "Příliš mnoho neúspěšných pokusů o přihlášení. Zkuste to znovu za {wait}."},
@@ -3813,6 +3825,14 @@ const translations: Record<TranslationKey, Record<'en' | 'ru' | 'cz', string>> =
   "settings.telegram.linked": {"en": "Linked", "ru": "Привязан", "cz": "Propojeno"},
   "settings.telegram.unlink": {"en": "Unlink", "ru": "Отвязать", "cz": "Odpojit"},
   "settings.telegram.failed": {"en": "Could not reach Telegram linking. Try again.", "ru": "Не удалось привязать Telegram. Попробуйте ещё раз.", "cz": "Propojení s Telegramem se nepodařilo. Zkuste to znovu."},
+  "settings.telegram.codesHint": {"en": "Login codes: after the password, Xtrix asks for a code the bot sends to this chat.", "ru": "Коды входа: после пароля Xtrix спросит код, который бот пришлёт в этот чат.", "cz": "Přihlašovací kódy: po hesle Xtrix požádá o kód, který bot pošle do tohoto chatu."},
+  "settings.telegram.codesOn": {"en": "Login codes are on: signing in needs the code from this chat.", "ru": "Коды входа включены: для входа нужен код из этого чата.", "cz": "Přihlašovací kódy jsou zapnuté: přihlášení vyžaduje kód z tohoto chatu."},
+  "settings.telegram.turnOn": {"en": "Turn on login codes", "ru": "Включить коды входа", "cz": "Zapnout přihlašovací kódy"},
+  "settings.telegram.turnOff": {"en": "Turn off login codes", "ru": "Выключить коды входа", "cz": "Vypnout přihlašovací kódy"},
+  "settings.telegram.codeLabel": {"en": "Code from the bot", "ru": "Код от бота", "cz": "Kód od bota"},
+  "settings.telegram.codeSent": {"en": "The bot has sent a 6-digit code to this chat. It works for 5 minutes.", "ru": "Бот прислал в этот чат 6-значный код. Он действует 5 минут.", "cz": "Bot poslal do tohoto chatu 6místný kód. Platí 5 minut."},
+  "settings.telegram.confirm": {"en": "Confirm", "ru": "Подтвердить", "cz": "Potvrdit"},
+  "settings.telegram.cancel": {"en": "Cancel", "ru": "Отмена", "cz": "Zrušit"},
   "settings.password.title": {"en": "Password", "ru": "Пароль", "cz": "Heslo"},
   "settings.password.googleOnly": {"en": "You sign in with Google. Add a password to sign in with your email as well.", "ru": "Вы входите через Google. Добавьте пароль, чтобы входить и по email.", "cz": "Přihlašujete se přes Google. Přidejte heslo, abyste se mohli přihlásit i e-mailem."},
   "settings.password.set": {"en": "Set password", "ru": "Установить пароль", "cz": "Nastavit heslo"},

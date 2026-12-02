@@ -13,7 +13,7 @@ let status: Schema<'TelegramStatusOut'>
 
 beforeEach(() => {
   vi.clearAllMocks(); resetStores(); signIn({ id: 2, role: 'business_owner' })
-  status = { linked: false, username: null, linked_at: null, bot_username: 'XtrixBot' }
+  status = { linked: false, username: null, linked_at: null, bot_username: 'XtrixBot', login_codes: false }
   vi.mocked(api.get).mockImplementation(async (url) => {
     if (url === '/telegram/me') return { data: status }
     throw new Error(`unexpected ${url}`)
