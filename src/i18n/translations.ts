@@ -2212,6 +2212,14 @@ export type TranslationKey =
   | 'unsubscribe.loading'
   | 'unsubscribe.home'
   | 'nav.audit'
+  | 'payments.connect.title'
+  | 'payments.connect.hint'
+  | 'payments.connect.pending'
+  | 'payments.connect.ready'
+  | 'payments.connect.on'
+  | 'payments.connect.start'
+  | 'payments.connect.continue'
+  | 'payments.connect.failed'
   | 'platform.title'
   | 'platform.adminsOnly'
   | 'platform.period'
@@ -5810,6 +5818,14 @@ const translations: Record<TranslationKey, Record<'en' | 'ru' | 'cz', string>> =
   'unsubscribe.loading': { en: 'Checking the link...', ru: 'Проверяем ссылку...', cz: 'Kontrola odkazu...' },
   'unsubscribe.home': { en: 'Go to the website', ru: 'Перейти на сайт', cz: 'Přejít na web' },
   'nav.audit': { en: 'Action log', ru: 'Журнал действий', cz: 'Protokol akcí' },
+  "payments.connect.title": {"en": "Card payments (Stripe)", "ru": "Оплата картой (Stripe)", "cz": "Platby kartou (Stripe)"},
+  "payments.connect.hint": {"en": "Connect the salon's Stripe account to take deposits and prepayments from clients online. Stripe asks for the salon's details and bank account on its own pages.", "ru": "Подключите Stripe-аккаунт салона, чтобы принимать от клиентов депозиты и предоплату онлайн. Реквизиты и счёт Stripe спросит на своих страницах.", "cz": "Připojte účet Stripe salonu a přijímejte od klientů zálohy a platby předem online. Údaje salonu a bankovní účet si Stripe vyžádá na svých stránkách."},
+  "payments.connect.pending": {"en": "Stripe is still checking the account or needs more details.", "ru": "Stripe ещё проверяет аккаунт или просит дополнительные данные.", "cz": "Stripe účet ještě ověřuje nebo potřebuje další údaje."},
+  "payments.connect.ready": {"en": "Deposits go to the salon's Stripe account. Payouts and receipts are in Stripe.", "ru": "Депозиты идут на Stripe-аккаунт салона. Выплаты и чеки — в Stripe.", "cz": "Zálohy jdou na účet Stripe salonu. Výplaty a doklady jsou ve Stripe."},
+  "payments.connect.on": {"en": "Connected", "ru": "Подключено", "cz": "Připojeno"},
+  "payments.connect.start": {"en": "Connect Stripe", "ru": "Подключить Stripe", "cz": "Připojit Stripe"},
+  "payments.connect.continue": {"en": "Continue in Stripe", "ru": "Продолжить в Stripe", "cz": "Pokračovat ve Stripe"},
+  "payments.connect.failed": {"en": "Could not open Stripe. Try again.", "ru": "Не удалось открыть Stripe. Попробуйте ещё раз.", "cz": "Stripe se nepodařilo otevřít. Zkuste to znovu."},
   "platform.title": {"en": "Platform statistics", "ru": "Статистика платформы", "cz": "Statistiky platformy"},
   "platform.adminsOnly": {"en": "Only platform admins can see this page.", "ru": "Эта страница только для администраторов платформы.", "cz": "Tuto stránku vidí jen administrátoři platformy."},
   "platform.period": {"en": "Period", "ru": "Период", "cz": "Období"},
