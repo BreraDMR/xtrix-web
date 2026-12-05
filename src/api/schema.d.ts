@@ -1132,6 +1132,48 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/businesses/me/message-templates": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Templates */
+        get: operations["list_templates_businesses_me_message_templates_get"];
+        /** Save Template */
+        put: operations["save_template_businesses_me_message_templates_put"];
+        post?: never;
+        /**
+         * Reset Template
+         * @description Back to the built-in text; nothing to reset is fine too.
+         */
+        delete: operations["reset_template_businesses_me_message_templates_delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/businesses/me/message-templates/preview": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Preview Template
+         * @description The text as a client would get it, with sample values; nothing is saved or sent.
+         */
+        post: operations["preview_template_businesses_me_message_templates_preview_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/businesses/me/notification-deliveries": {
         parameters: {
             query?: never;
@@ -8935,6 +8977,75 @@ export interface components {
             /** Next Before */
             next_before?: number | null;
         };
+        /** MessageTemplateOut */
+        MessageTemplateOut: {
+            /** Body */
+            body: string;
+            /** Customized */
+            customized: boolean;
+            /** Default Body */
+            default_body: string;
+            /** Default Subject */
+            default_subject: string;
+            /** Kind */
+            kind: string;
+            /** Language */
+            language: string;
+            /** Subject */
+            subject: string;
+        };
+        /** MessageTemplatePreviewIn */
+        MessageTemplatePreviewIn: {
+            /** Body */
+            body: string;
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "booking_created" | "booking_reminder" | "booking_changed" | "booking_cancelled";
+            /**
+             * Language
+             * @enum {string}
+             */
+            language: "en" | "ru" | "cz";
+            /** Subject */
+            subject: string;
+        };
+        /** MessageTemplatePreviewOut */
+        MessageTemplatePreviewOut: {
+            /** Subject */
+            subject: string;
+            /** Text */
+            text: string;
+        };
+        /** MessageTemplateSaveIn */
+        MessageTemplateSaveIn: {
+            /** Body */
+            body: string;
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "booking_created" | "booking_reminder" | "booking_changed" | "booking_cancelled";
+            /**
+             * Language
+             * @enum {string}
+             */
+            language: "en" | "ru" | "cz";
+            /** Subject */
+            subject: string;
+        };
+        /** MessageTemplatesOut */
+        MessageTemplatesOut: {
+            /** Footer */
+            footer: {
+                [key: string]: string;
+            };
+            /** Templates */
+            templates: components["schemas"]["MessageTemplateOut"][];
+            /** Variables */
+            variables: string[];
+        };
         /** ModerationRequest */
         ModerationRequest: {
             /**
@@ -15985,6 +16096,139 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_templates_businesses_me_message_templates_get: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MessageTemplatesOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    save_template_businesses_me_message_templates_put: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["MessageTemplateSaveIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MessageTemplateOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    reset_template_businesses_me_message_templates_delete: {
+        parameters: {
+            query: {
+                kind: "booking_created" | "booking_reminder" | "booking_changed" | "booking_cancelled";
+                language: "en" | "ru" | "cz";
+            };
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    preview_template_businesses_me_message_templates_preview_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["MessageTemplatePreviewIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MessageTemplatePreviewOut"];
+                };
             };
             /** @description Validation Error */
             422: {
