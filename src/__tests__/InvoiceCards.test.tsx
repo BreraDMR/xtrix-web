@@ -13,7 +13,7 @@ vi.mock('../api/client', () => ({ default: { get: vi.fn(), put: vi.fn() } }))
 const party = { name: 'Xtrix s.r.o.', address: 'Praha', ico: '12345678', dic: null, registry: null, vat_payer: false }
 const paid: Schema<'InvoiceOut'> = {
   id: 5, number: '2026000001', issued_on: '2026-12-05', supplied_on: '2026-12-05', due_on: '2026-12-05',
-  currency: 'EUR', total: '62.00', seller: party, buyer: { ...party, name: 'Růže s.r.o.' }, lines: [],
+  currency: 'EUR', total: '62.00', seller: party, buyer: { ...party, name: 'Růže s.r.o.' }, lines: [], method: 'card', paid_at: '2026-12-05T10:00:00Z',
 }
 let invoices: Schema<'InvoiceOut'>[]
 

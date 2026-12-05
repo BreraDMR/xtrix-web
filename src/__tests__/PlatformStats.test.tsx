@@ -23,7 +23,9 @@ const page = (items: Schema<'PlatformSalonStats'>[]): Schema<'PlatformStatsOut'>
 
 beforeEach(() => {
   vi.clearAllMocks(); resetStores(); signIn({ id: 1, role: 'admin' })
-  vi.mocked(api.get).mockResolvedValue({ data: page([row({}), row({ business_id: 2, name: 'Demo salon', is_demo: true, errors: 0 })]) })
+  const stats = page([row({}), row({ business_id: 2, name: 'Demo salon', is_demo: true, errors: 0 })])
+  // the page also asks for transfer invoices waiting for the money; none here
+  vi.mocked(api.get).mockImplementation(async (url) => ({ data: url === '/platform/invoices/unpaid' ? [] : stats }))
 })
 
 it('lists every salon with its load for the period', async () => {
