@@ -5379,6 +5379,10 @@ export interface components {
             assistant_gender: string;
             /** Assistant Name */
             assistant_name?: string | null;
+            /** Billing Address */
+            billing_address?: string | null;
+            /** Billing Name */
+            billing_name?: string | null;
             /**
              * Booking Horizon Days
              * @description How many days ahead clients can book
@@ -5405,8 +5409,12 @@ export interface components {
             currency: string;
             /** Description */
             description?: string | null;
+            /** Dic */
+            dic?: string | null;
             /** Email */
             email?: string | null;
+            /** Ico */
+            ico?: string | null;
             /** Id */
             id: number;
             /**
@@ -5482,6 +5490,16 @@ export interface components {
              * @description Empty = default name for the interface language
              */
             assistant_name?: string | null;
+            /**
+             * Billing Address
+             * @description Address on invoices; empty = the salon address
+             */
+            billing_address?: string | null;
+            /**
+             * Billing Name
+             * @description Legal name on invoices; empty = the salon name
+             */
+            billing_name?: string | null;
             /** Booking Horizon Days */
             booking_horizon_days?: number | null;
             /** Booking Lead Time Minutes */
@@ -5492,8 +5510,18 @@ export interface components {
             currency?: string | null;
             /** Description */
             description?: string | null;
+            /**
+             * Dic
+             * @description VAT id (DIČ)
+             */
+            dic?: string | null;
             /** Email */
             email?: string | null;
+            /**
+             * Ico
+             * @description Company id (IČO)
+             */
+            ico?: string | null;
             /** Late Cancel Window Hours */
             late_cancel_window_hours?: number | null;
             /** Name */
