@@ -2486,6 +2486,43 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/platform/invoices/unpaid": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Unpaid Invoices */
+        get: operations["unpaid_invoices_platform_invoices_unpaid_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/platform/invoices/{invoice_id}/paid": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Mark Invoice Paid
+         * @description The transfer arrived: the invoice is paid and the plan runs its full period from the issue date.
+         */
+        post: operations["mark_invoice_paid_platform_invoices__invoice_id__paid_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/platform/stats": {
         parameters: {
             query?: never;
@@ -3558,6 +3595,27 @@ export interface paths {
         get: operations["get_access_state_subscriptions_access_get"];
         put?: never;
         post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/subscriptions/bank-transfer": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Pay By Bank Transfer
+         * @description An invoice to pay by transfer instead of a card (I3). The plan works until the invoice is due,
+         *     then the CRM is read-only until a platform admin marks the money as received.
+         */
+        post: operations["pay_by_bank_transfer_subscriptions_bank_transfer_post"];
         delete?: never;
         options?: never;
         head?: never;
@@ -5181,6 +5239,59 @@ export interface components {
             user_id?: number | null;
             /** User Name */
             user_name?: string | null;
+        };
+        /** BankTransferIn */
+        BankTransferIn: {
+            /** Plan Id */
+            plan_id: number;
+        };
+        /**
+         * BankTransferOut
+         * @description The invoice to pay by transfer, with the account to send the money to.
+         */
+        BankTransferOut: {
+            /** Bank Account */
+            bank_account: string;
+            /** Base */
+            base?: string | null;
+            buyer: components["schemas"]["InvoiceParty"];
+            /** Currency */
+            currency: string;
+            /**
+             * Due On
+             * Format: date
+             */
+            due_on: string;
+            /** Id */
+            id: number;
+            /**
+             * Issued On
+             * Format: date
+             */
+            issued_on: string;
+            /** Lines */
+            lines: components["schemas"]["InvoiceLine"][];
+            /**
+             * Method
+             * @default card
+             */
+            method: string;
+            /** Number */
+            number: string;
+            /** Paid At */
+            paid_at?: string | null;
+            seller: components["schemas"]["InvoiceParty"];
+            /**
+             * Supplied On
+             * Format: date
+             */
+            supplied_on: string;
+            /** Total */
+            total: string;
+            /** Vat */
+            vat?: string | null;
+            /** Vat Rate */
+            vat_rate?: string | null;
         };
         /** BasicMedicalInfo */
         BasicMedicalInfo: {
@@ -8008,8 +8119,15 @@ export interface components {
             issued_on: string;
             /** Lines */
             lines: components["schemas"]["InvoiceLine"][];
+            /**
+             * Method
+             * @default card
+             */
+            method: string;
             /** Number */
             number: string;
+            /** Paid At */
+            paid_at?: string | null;
             seller: components["schemas"]["InvoiceParty"];
             /**
              * Supplied On
@@ -8027,6 +8145,8 @@ export interface components {
         InvoiceParty: {
             /** Address */
             address?: string | null;
+            /** Bank Account */
+            bank_account?: string | null;
             /** Dic */
             dic?: string | null;
             /** Ico */
@@ -11961,6 +12081,33 @@ export interface components {
              * @description 6-digit TOTP code
              */
             token: string;
+        };
+        /**
+         * UnpaidInvoiceOut
+         * @description A bank transfer invoice waiting for the money, for platform admins (I3).
+         */
+        UnpaidInvoiceOut: {
+            buyer: components["schemas"]["InvoiceParty"];
+            /** Currency */
+            currency: string;
+            /**
+             * Due On
+             * Format: date
+             */
+            due_on: string;
+            /** Id */
+            id: number;
+            /**
+             * Issued On
+             * Format: date
+             */
+            issued_on: string;
+            /** Number */
+            number: string;
+            /** Payer Email */
+            payer_email?: string | null;
+            /** Total */
+            total: string;
         };
         /** UnsubscribeIn */
         UnsubscribeIn: {
@@ -19377,6 +19524,70 @@ export interface operations {
             };
         };
     };
+    unpaid_invoices_platform_invoices_unpaid_get: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["UnpaidInvoiceOut"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    mark_invoice_paid_platform_invoices__invoice_id__paid_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path: {
+                invoice_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InvoiceOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     platform_stats_platform_stats_get: {
         parameters: {
             query?: {
@@ -22064,6 +22275,41 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["SubscriptionAccessOut"];
+                };
+            };
+        };
+    };
+    pay_by_bank_transfer_subscriptions_bank_transfer_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["BankTransferIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BankTransferOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
                 };
             };
         };
