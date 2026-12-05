@@ -1309,6 +1309,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/businesses/mine": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Salons of the owner
+         * @description The owner's salons; `active` is the one they work in now (everything else in the CRM is about it).
+         */
+        get: operations["list_my_salons_businesses_mine_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/businesses/{business_id}": {
         parameters: {
             query?: never;
@@ -1323,6 +1343,23 @@ export interface paths {
         post?: never;
         /** Delete business */
         delete: operations["delete_business_businesses__business_id__delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/businesses/{business_id}/activate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Work in another salon of the owner */
+        post: operations["activate_salon_businesses__business_id__activate_post"];
+        delete?: never;
         options?: never;
         head?: never;
         patch?: never;
@@ -3530,6 +3567,40 @@ export interface paths {
         };
         /** Get Subscription History */
         get: operations["get_subscription_history_subscriptions_history_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/subscriptions/invoices": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Invoices */
+        get: operations["list_invoices_subscriptions_invoices_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/subscriptions/invoices/{invoice_id}/pdf": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Invoice Pdf */
+        get: operations["invoice_pdf_subscriptions_invoices__invoice_id__pdf_get"];
         put?: never;
         post?: never;
         delete?: never;
@@ -7829,6 +7900,66 @@ export interface components {
             /** Type */
             type: string;
         };
+        /** InvoiceLine */
+        InvoiceLine: {
+            /** Description */
+            description: string;
+            /** Period */
+            period?: string | null;
+            /** Total */
+            total: string;
+        };
+        /** InvoiceOut */
+        InvoiceOut: {
+            /** Base */
+            base?: string | null;
+            buyer: components["schemas"]["InvoiceParty"];
+            /** Currency */
+            currency: string;
+            /**
+             * Due On
+             * Format: date
+             */
+            due_on: string;
+            /** Id */
+            id: number;
+            /**
+             * Issued On
+             * Format: date
+             */
+            issued_on: string;
+            /** Lines */
+            lines: components["schemas"]["InvoiceLine"][];
+            /** Number */
+            number: string;
+            seller: components["schemas"]["InvoiceParty"];
+            /**
+             * Supplied On
+             * Format: date
+             */
+            supplied_on: string;
+            /** Total */
+            total: string;
+            /** Vat */
+            vat?: string | null;
+            /** Vat Rate */
+            vat_rate?: string | null;
+        };
+        /** InvoiceParty */
+        InvoiceParty: {
+            /** Address */
+            address?: string | null;
+            /** Dic */
+            dic?: string | null;
+            /** Ico */
+            ico?: string | null;
+            /** Name */
+            name: string;
+            /** Registry */
+            registry?: string | null;
+            /** Vat Payer */
+            vat_payer?: boolean | null;
+        };
         /** LegacyVisitCurrencyConfirmIn */
         LegacyVisitCurrencyConfirmIn: {
             /** Currency */
@@ -8751,6 +8882,18 @@ export interface components {
             tour_dismissed?: boolean | null;
             /** Welcome Dismissed */
             welcome_dismissed?: boolean | null;
+        };
+        /**
+         * OwnedSalonOut
+         * @description One of the owner's salons (N3); active = the one the owner works in now.
+         */
+        OwnedSalonOut: {
+            /** Active */
+            active: boolean;
+            /** Id */
+            id: number;
+            /** Name */
+            name: string;
         };
         /** PaginatedResponse[AuditLogOut] */
         PaginatedResponse_AuditLogOut_: {
@@ -15940,6 +16083,26 @@ export interface operations {
             };
         };
     };
+    list_my_salons_businesses_mine_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OwnedSalonOut"][];
+                };
+            };
+        };
+    };
     get_business_businesses__business_id__get: {
         parameters: {
             query?: never;
@@ -16011,6 +16174,39 @@ export interface operations {
         };
     };
     delete_business_businesses__business_id__delete: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path: {
+                business_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BusinessOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    activate_salon_businesses__business_id__activate_post: {
         parameters: {
             query?: never;
             header?: {
@@ -21799,6 +21995,70 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["SubscriptionOut"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_invoices_subscriptions_invoices_get: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InvoiceOut"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    invoice_pdf_subscriptions_invoices__invoice_id__pdf_get: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path: {
+                invoice_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/pdf": unknown;
                 };
             };
             /** @description Validation Error */
