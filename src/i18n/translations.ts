@@ -2744,6 +2744,42 @@ export type TranslationKey =
   | 'validation.code.duplicate_contact'
   | 'validation.code.multiple_primary'
   | 'validation.code.contacts_mismatch'
+  | 'channels.title'
+  | 'channels.hint'
+  | 'channels.choose'
+  | 'channels.choosePlaceholder'
+  | 'channels.sender'
+  | 'channels.senderHint.email'
+  | 'channels.senderHint.sms'
+  | 'channels.senderHint.whatsapp'
+  | 'channels.senderHint.telegram'
+  | 'channels.channel.email'
+  | 'channels.channel.sms'
+  | 'channels.channel.whatsapp'
+  | 'channels.channel.telegram'
+  | 'channels.provider.smtp'
+  | 'channels.provider.twilio'
+  | 'channels.provider.telegram_bot'
+  | 'channels.field.host'
+  | 'channels.field.port'
+  | 'channels.field.username'
+  | 'channels.field.password'
+  | 'channels.field.account_sid'
+  | 'channels.field.auth_token'
+  | 'channels.field.bot_token'
+  | 'channels.keysHidden'
+  | 'channels.save'
+  | 'channels.saveFailed'
+  | 'channels.remove'
+  | 'channels.removeFailed'
+  | 'channels.status.verified'
+  | 'channels.status.unverified'
+  | 'channels.status.failed'
+  | 'channels.test.button'
+  | 'channels.test.sent'
+  | 'channels.test.captured'
+  | 'channels.test.notSent'
+  | 'channels.test.failed'
 
 const translations: Record<TranslationKey, Record<'en' | 'ru' | 'cz', string>> = {
   "today.title": {"en": "Today's appointments", "ru": "Записи на сегодня", "cz": "Dnešní návštěvy"},
@@ -6652,6 +6688,42 @@ const translations: Record<TranslationKey, Record<'en' | 'ru' | 'cz', string>> =
   'validation.code.duplicate_contact': {"en":"The same contact is listed twice","ru":"Один и тот же контакт указан дважды","cz":"Stejný kontakt je uveden dvakrát"},
   'validation.code.multiple_primary': {"en":"Only one phone and one email can be primary","ru":"Основным может быть только один телефон и один email","cz":"Hlavní může být jen jeden telefon a jeden e-mail"},
   'validation.code.contacts_mismatch': {"en":"The main phone or email doesn't match the contacts list","ru":"Основной телефон или email не совпадает со списком контактов","cz":"Hlavní telefon nebo e-mail neodpovídá seznamu kontaktů"},
+  "channels.title": {"en": "Salon channels", "ru": "Каналы салона", "cz": "Kanály salonu"},
+  "channels.hint": {"en": "Messages to clients can leave from the salon's own mail server or phone number. An account is used only after its test message arrives; until then Xtrix sends as before.", "ru": "Сообщения клиентам могут уходить с почтового сервера или номера самого салона. Подключение начинает работать только после того, как дошло проверочное сообщение; до этого отправляет Xtrix, как раньше.", "cz": "Zprávy klientům mohou odcházet z vlastního poštovního serveru nebo čísla salonu. Připojení se použije až poté, co dorazí testovací zpráva; do té doby posílá Xtrix jako dosud."},
+  "channels.choose": {"en": "Channel", "ru": "Канал", "cz": "Kanál"},
+  "channels.choosePlaceholder": {"en": "Add a channel…", "ru": "Добавить канал…", "cz": "Přidat kanál…"},
+  "channels.sender": {"en": "Sender", "ru": "Отправитель", "cz": "Odesílatel"},
+  "channels.senderHint.email": {"en": "hello@your-salon.cz", "ru": "hello@vash-salon.cz", "cz": "hello@vas-salon.cz"},
+  "channels.senderHint.sms": {"en": "+420 number in Twilio", "ru": "+420 номер в Twilio", "cz": "+420 číslo v Twilio"},
+  "channels.senderHint.whatsapp": {"en": "+420 WhatsApp number in Twilio", "ru": "+420 номер WhatsApp в Twilio", "cz": "+420 číslo WhatsApp v Twilio"},
+  "channels.senderHint.telegram": {"en": "@your_salon_bot", "ru": "@vash_salon_bot", "cz": "@vas_salon_bot"},
+  "channels.channel.email": {"en": "Email", "ru": "Почта", "cz": "E-mail"},
+  "channels.channel.sms": {"en": "SMS", "ru": "SMS", "cz": "SMS"},
+  "channels.channel.whatsapp": {"en": "WhatsApp", "ru": "WhatsApp", "cz": "WhatsApp"},
+  "channels.channel.telegram": {"en": "Telegram", "ru": "Telegram", "cz": "Telegram"},
+  "channels.provider.smtp": {"en": "own SMTP server", "ru": "свой SMTP-сервер", "cz": "vlastní SMTP server"},
+  "channels.provider.twilio": {"en": "Twilio", "ru": "Twilio", "cz": "Twilio"},
+  "channels.provider.telegram_bot": {"en": "salon's bot", "ru": "бот салона", "cz": "bot salonu"},
+  "channels.field.host": {"en": "SMTP server", "ru": "SMTP-сервер", "cz": "SMTP server"},
+  "channels.field.port": {"en": "Port", "ru": "Порт", "cz": "Port"},
+  "channels.field.username": {"en": "Login", "ru": "Логин", "cz": "Přihlašovací jméno"},
+  "channels.field.password": {"en": "Password", "ru": "Пароль", "cz": "Heslo"},
+  "channels.field.account_sid": {"en": "Account SID", "ru": "Account SID", "cz": "Account SID"},
+  "channels.field.auth_token": {"en": "Auth token", "ru": "Auth token", "cz": "Auth token"},
+  "channels.field.bot_token": {"en": "Bot token", "ru": "Токен бота", "cz": "Token bota"},
+  "channels.keysHidden": {"en": "Keys are stored encrypted and are never shown again. To change them, save the channel anew.", "ru": "Ключи хранятся зашифрованными и больше не показываются. Чтобы поменять — сохраните канал заново.", "cz": "Klíče se ukládají šifrovaně a už se nezobrazí. Chcete-li je změnit, uložte kanál znovu."},
+  "channels.save": {"en": "Save", "ru": "Сохранить", "cz": "Uložit"},
+  "channels.saveFailed": {"en": "Could not save the channel", "ru": "Не удалось сохранить канал", "cz": "Kanál se nepodařilo uložit"},
+  "channels.remove": {"en": "Remove", "ru": "Удалить", "cz": "Odebrat"},
+  "channels.removeFailed": {"en": "Could not remove the channel", "ru": "Не удалось удалить канал", "cz": "Kanál se nepodařilo odebrat"},
+  "channels.status.verified": {"en": "Works", "ru": "Работает", "cz": "Funguje"},
+  "channels.status.unverified": {"en": "Not checked", "ru": "Не проверен", "cz": "Neověřeno"},
+  "channels.status.failed": {"en": "Error", "ru": "Ошибка", "cz": "Chyba"},
+  "channels.test.button": {"en": "Send a test", "ru": "Отправить проверку", "cz": "Poslat test"},
+  "channels.test.sent": {"en": "The test message went to your own email or phone. The channel is in use now.", "ru": "Проверочное сообщение ушло на вашу почту или телефон. Канал работает.", "cz": "Testovací zpráva odešla na váš e-mail nebo telefon. Kanál se teď používá."},
+  "channels.test.captured": {"en": "This server keeps messages instead of sending them, so the channel stays unchecked.", "ru": "Этот сервер не отправляет сообщения, а оставляет у себя, поэтому канал остаётся непроверенным.", "cz": "Tento server zprávy neodesílá, jen je uchovává, takže kanál zůstává neověřený."},
+  "channels.test.notSent": {"en": "The test message did not go out:", "ru": "Проверочное сообщение не ушло:", "cz": "Testovací zpráva neodešla:"},
+  "channels.test.failed": {"en": "Could not send the test message", "ru": "Не удалось отправить проверку", "cz": "Test se nepodařilo odeslat"},
 }
 
 export default translations

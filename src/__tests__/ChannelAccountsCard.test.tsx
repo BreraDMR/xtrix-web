@@ -34,7 +34,8 @@ it('saves the salon SMTP with its keys and never shows them back', async () => {
   vi.mocked(api.put).mockImplementation(async () => { accounts = { ...accounts, accounts: [smtp] }; return { data: smtp } })
   renderWithProviders(<ChannelAccountsCard />)
 
-  await userEvent.selectOptions(await screen.findByLabelText('Channel'), 'email:smtp')
+  await screen.findByRole('option', { name: 'Email · own SMTP server' })
+  await userEvent.selectOptions(screen.getByLabelText('Channel'), 'email:smtp')
   await userEvent.type(screen.getByLabelText('Sender'), 'hello@linie.cz')
   await userEvent.type(screen.getByLabelText('SMTP server'), 'smtp.linie.cz')
   await userEvent.type(screen.getByLabelText('Port'), '587')
