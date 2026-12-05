@@ -2231,6 +2231,19 @@ export type TranslationKey =
   | 'business.sharedClients.bring'
   | 'business.sharedClients.added'
   | 'business.sharedClients.failed'
+  | 'subscription.invoices.title'
+  | 'subscription.invoices.empty'
+  | 'subscription.invoices.download'
+  | 'subscription.invoices.downloadFailed'
+  | 'subscription.invoiceDetails.title'
+  | 'subscription.invoiceDetails.hint'
+  | 'subscription.invoiceDetails.name'
+  | 'subscription.invoiceDetails.address'
+  | 'subscription.invoiceDetails.ico'
+  | 'subscription.invoiceDetails.dic'
+  | 'subscription.invoiceDetails.save'
+  | 'subscription.invoiceDetails.saved'
+  | 'subscription.invoiceDetails.failed'
   | 'payments.connect.title'
   | 'payments.connect.hint'
   | 'payments.connect.pending'
@@ -5856,6 +5869,19 @@ const translations: Record<TranslationKey, Record<'en' | 'ru' | 'cz', string>> =
   "business.sharedClients.bring": {"en": "Bring here", "ru": "Добавить сюда", "cz": "Přidat sem"},
   "business.sharedClients.added": {"en": "{name} is now a client here", "ru": "{name} теперь клиент этого салона", "cz": "{name} je teď klientem tohoto salonu"},
   "business.sharedClients.failed": {"en": "Could not change the shared client base", "ru": "Не удалось изменить общую базу клиентов", "cz": "Sdílenou databázi klientů se nepodařilo změnit"},
+  "subscription.invoices.title": {"en": "Invoices", "ru": "Счета-фактуры", "cz": "Faktury"},
+  "subscription.invoices.empty": {"en": "No invoices yet. One comes with every payment.", "ru": "Фактур пока нет. Она выставляется на каждую оплату.", "cz": "Zatím žádné faktury. Ke každé platbě přijde jedna."},
+  "subscription.invoices.download": {"en": "Download PDF", "ru": "Скачать PDF", "cz": "Stáhnout PDF"},
+  "subscription.invoices.downloadFailed": {"en": "Could not download the invoice", "ru": "Не удалось скачать фактуру", "cz": "Fakturu se nepodařilo stáhnout"},
+  "subscription.invoiceDetails.title": {"en": "Details for invoices", "ru": "Реквизиты для фактур", "cz": "Údaje pro faktury"},
+  "subscription.invoiceDetails.hint": {"en": "How your salon appears on invoices for the subscription. Empty fields use the salon name and address. Invoices already issued stay as they are.", "ru": "Как ваш салон указан в фактурах за подписку. Пустые поля — название и адрес салона. Уже выставленные фактуры не меняются.", "cz": "Jak je váš salon uveden na fakturách za předplatné. Prázdná pole použijí název a adresu salonu. Již vystavené faktury se nemění."},
+  "subscription.invoiceDetails.name": {"en": "Company name", "ru": "Название компании", "cz": "Název firmy"},
+  "subscription.invoiceDetails.address": {"en": "Billing address", "ru": "Адрес для фактур", "cz": "Fakturační adresa"},
+  "subscription.invoiceDetails.ico": {"en": "Company ID (IČO)", "ru": "Рег. номер (IČO)", "cz": "IČO"},
+  "subscription.invoiceDetails.dic": {"en": "VAT ID (DIČ)", "ru": "Налоговый номер (DIČ)", "cz": "DIČ"},
+  "subscription.invoiceDetails.save": {"en": "Save details", "ru": "Сохранить реквизиты", "cz": "Uložit údaje"},
+  "subscription.invoiceDetails.saved": {"en": "Saved. New invoices will carry these details.", "ru": "Сохранено. Новые фактуры будут с этими реквизитами.", "cz": "Uloženo. Nové faktury ponesou tyto údaje."},
+  "subscription.invoiceDetails.failed": {"en": "Could not save the details", "ru": "Не удалось сохранить реквизиты", "cz": "Údaje se nepodařilo uložit"},
   "payments.connect.title": {"en": "Card payments (Stripe)", "ru": "Оплата картой (Stripe)", "cz": "Platby kartou (Stripe)"},
   "payments.connect.hint": {"en": "Connect the salon's Stripe account to take deposits and prepayments from clients online. Stripe asks for the salon's details and bank account on its own pages.", "ru": "Подключите Stripe-аккаунт салона, чтобы принимать от клиентов депозиты и предоплату онлайн. Реквизиты и счёт Stripe спросит на своих страницах.", "cz": "Připojte účet Stripe salonu a přijímejte od klientů zálohy a platby předem online. Údaje salonu a bankovní účet si Stripe vyžádá na svých stránkách."},
   "payments.connect.pending": {"en": "Stripe is still checking the account or needs more details.", "ru": "Stripe ещё проверяет аккаунт или просит дополнительные данные.", "cz": "Stripe účet ještě ověřuje nebo potřebuje další údaje."},
