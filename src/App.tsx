@@ -29,6 +29,7 @@ import NotificationSettings from './pages/NotificationSettings'
 import Waitlist from './pages/Waitlist'
 import Campaigns from './pages/Campaigns'
 import AuditLog from './pages/AuditLog'
+import PlatformStats from './pages/PlatformStats'
 import ImportWizard from './components/import/ImportWizard'
 import Privacy from './pages/Privacy'
 import Unsubscribe from './pages/Unsubscribe'
@@ -146,6 +147,7 @@ function App() {
           <Route path="waitlist" element={<Waitlist />} />
           <Route path="campaigns" element={<Campaigns />} />
           <Route path="audit" element={<AuditLog />} />
+          <Route path="platform" element={<PlatformStats />} />
           <Route path="import" element={<ImportWizard />} />
           <Route path="settings" element={<Settings />} />
         </Route>
