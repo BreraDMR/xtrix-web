@@ -1309,6 +1309,46 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/businesses/me/shared-clients": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Clients of the owner's other salons
+         * @description Cards from the owner's other salons, when this salon and that one both share; not yet in this salon.
+         */
+        get: operations["search_shared_clients_businesses_me_shared_clients_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/businesses/me/shared-clients/{client_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Bring a shared client into this salon
+         * @description Adds the card to this salon; visits, notes, loyalty and consents of the other salon stay there.
+         */
+        post: operations["link_shared_client_businesses_me_shared_clients__client_id__post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/businesses/mine": {
         parameters: {
             query?: never;
@@ -5410,6 +5450,11 @@ export interface components {
             /** Phone */
             phone?: string | null;
             /**
+             * Share Clients
+             * @default false
+             */
+            share_clients: boolean;
+            /**
              * Specialist Category
              * @description beauty|wellness|healthcare, from specialist_type; null when not picked
              */
@@ -5465,6 +5510,11 @@ export interface components {
             noshow_rule_threshold?: number | null;
             /** Phone */
             phone?: string | null;
+            /**
+             * Share Clients
+             * @description Share client cards with the owner's other salons that share too
+             */
+            share_clients?: boolean | null;
             /** @description Main specialty, one of GET /specialist-profiles/types; the front can shape the UI by its category; null clears it */
             specialist_type?: components["schemas"]["SpecialistType"] | null;
             /**
@@ -11263,6 +11313,22 @@ export interface components {
              */
             specialist_ids?: number[] | null;
         };
+        /**
+         * SharedClientOut
+         * @description A client card from another salon of the same owner, offered to bring over (N3).
+         */
+        SharedClientOut: {
+            /** Contact Email */
+            contact_email?: string | null;
+            /** Contact Phone */
+            contact_phone?: string | null;
+            /** Full Name */
+            full_name?: string | null;
+            /** Id */
+            id: number;
+            /** Salon Name */
+            salon_name: string;
+        };
         /** SmartInsightsResponse */
         SmartInsightsResponse: {
             /** Insights */
@@ -16071,6 +16137,70 @@ export interface operations {
                 content: {
                     "application/json": components["schemas"]["ServicePaymentRefundOut"];
                 };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    search_shared_clients_businesses_me_shared_clients_get: {
+        parameters: {
+            query?: {
+                search?: string;
+            };
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SharedClientOut"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    link_shared_client_businesses_me_shared_clients__client_id__post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path: {
+                client_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
             /** @description Validation Error */
             422: {
