@@ -2212,6 +2212,15 @@ export type TranslationKey =
   | 'unsubscribe.loading'
   | 'unsubscribe.home'
   | 'nav.audit'
+  | 'business.salons.title'
+  | 'business.salons.hint'
+  | 'business.salons.current'
+  | 'business.salons.switch'
+  | 'business.salons.add'
+  | 'business.salons.newName'
+  | 'business.salons.create'
+  | 'business.salons.switchFailed'
+  | 'business.salons.openFailed'
   | 'payments.connect.title'
   | 'payments.connect.hint'
   | 'payments.connect.pending'
@@ -5818,6 +5827,15 @@ const translations: Record<TranslationKey, Record<'en' | 'ru' | 'cz', string>> =
   'unsubscribe.loading': { en: 'Checking the link...', ru: 'Проверяем ссылку...', cz: 'Kontrola odkazu...' },
   'unsubscribe.home': { en: 'Go to the website', ru: 'Перейти на сайт', cz: 'Přejít na web' },
   'nav.audit': { en: 'Action log', ru: 'Журнал действий', cz: 'Protokol akcí' },
+  "business.salons.title": {"en": "Your salons", "ru": "Ваши салоны", "cz": "Vaše salony"},
+  "business.salons.hint": {"en": "Everything in Xtrix is about the salon you are in. Clients and staff stay with their salon.", "ru": "Всё в Xtrix — про салон, в котором вы сейчас. Клиенты и сотрудники остаются в своём салоне.", "cz": "Vše v Xtrix se týká salonu, ve kterém právě jste. Klienti a zaměstnanci zůstávají ve svém salonu."},
+  "business.salons.current": {"en": "You are here", "ru": "Вы здесь", "cz": "Jste zde"},
+  "business.salons.switch": {"en": "Switch", "ru": "Перейти", "cz": "Přepnout"},
+  "business.salons.add": {"en": "Open another salon", "ru": "Открыть ещё салон", "cz": "Otevřít další salon"},
+  "business.salons.newName": {"en": "Name of the new salon", "ru": "Название нового салона", "cz": "Název nového salonu"},
+  "business.salons.create": {"en": "Open salon", "ru": "Открыть салон", "cz": "Otevřít salon"},
+  "business.salons.switchFailed": {"en": "Could not switch the salon", "ru": "Не удалось перейти в салон", "cz": "Salon se nepodařilo přepnout"},
+  "business.salons.openFailed": {"en": "Could not open the salon", "ru": "Не удалось открыть салон", "cz": "Salon se nepodařilo otevřít"},
   "payments.connect.title": {"en": "Card payments (Stripe)", "ru": "Оплата картой (Stripe)", "cz": "Platby kartou (Stripe)"},
   "payments.connect.hint": {"en": "Connect the salon's Stripe account to take deposits and prepayments from clients online. Stripe asks for the salon's details and bank account on its own pages.", "ru": "Подключите Stripe-аккаунт салона, чтобы принимать от клиентов депозиты и предоплату онлайн. Реквизиты и счёт Stripe спросит на своих страницах.", "cz": "Připojte účet Stripe salonu a přijímejte od klientů zálohy a platby předem online. Údaje salonu a bankovní účet si Stripe vyžádá na svých stránkách."},
   "payments.connect.pending": {"en": "Stripe is still checking the account or needs more details.", "ru": "Stripe ещё проверяет аккаунт или просит дополнительные данные.", "cz": "Stripe účet ještě ověřuje nebo potřebuje další údaje."},
