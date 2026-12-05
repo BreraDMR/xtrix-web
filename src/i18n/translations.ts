@@ -2221,6 +2221,16 @@ export type TranslationKey =
   | 'business.salons.create'
   | 'business.salons.switchFailed'
   | 'business.salons.openFailed'
+  | 'business.sharedClients.title'
+  | 'business.sharedClients.hint'
+  | 'business.sharedClients.switch'
+  | 'business.sharedClients.on'
+  | 'business.sharedClients.off'
+  | 'business.sharedClients.search'
+  | 'business.sharedClients.none'
+  | 'business.sharedClients.bring'
+  | 'business.sharedClients.added'
+  | 'business.sharedClients.failed'
   | 'payments.connect.title'
   | 'payments.connect.hint'
   | 'payments.connect.pending'
@@ -5836,6 +5846,16 @@ const translations: Record<TranslationKey, Record<'en' | 'ru' | 'cz', string>> =
   "business.salons.create": {"en": "Open salon", "ru": "Открыть салон", "cz": "Otevřít salon"},
   "business.salons.switchFailed": {"en": "Could not switch the salon", "ru": "Не удалось перейти в салон", "cz": "Salon se nepodařilo přepnout"},
   "business.salons.openFailed": {"en": "Could not open the salon", "ru": "Не удалось открыть салон", "cz": "Salon se nepodařilo otevřít"},
+  "business.sharedClients.title": {"en": "Shared client base", "ru": "Общая база клиентов", "cz": "Sdílená databáze klientů"},
+  "business.sharedClients.hint": {"en": "When this salon and another of your salons both share, you can bring a client card over. Visits, notes, loyalty and consents stay in the salon where they happened. If your salons are separate companies, make sure you may share client data.", "ru": "Если этот и другой ваш салон оба делятся, карточку клиента можно перенести сюда. Визиты, заметки, лояльность и согласия остаются в салоне, где они были. Если салоны — разные юрлица, убедитесь, что вправе делиться данными клиентов.", "cz": "Když tento a jiný váš salon sdílejí, můžete sem převzít kartu klienta. Návštěvy, poznámky, věrnostní program a souhlasy zůstávají v salonu, kde vznikly. Pokud jsou vaše salony různé firmy, ověřte si, že smíte údaje klientů sdílet."},
+  "business.sharedClients.switch": {"en": "Share client cards with my other salons", "ru": "Делиться карточками клиентов с моими другими салонами", "cz": "Sdílet karty klientů s mými dalšími salony"},
+  "business.sharedClients.on": {"en": "Turn on", "ru": "Включить", "cz": "Zapnout"},
+  "business.sharedClients.off": {"en": "Turn off", "ru": "Выключить", "cz": "Vypnout"},
+  "business.sharedClients.search": {"en": "Find a client of your other salons", "ru": "Найти клиента ваших других салонов", "cz": "Najít klienta vašich dalších salonů"},
+  "business.sharedClients.none": {"en": "Nobody found in the salons that share.", "ru": "В салонах, которые делятся, никого не нашлось.", "cz": "V salonech, které sdílejí, se nikdo nenašel."},
+  "business.sharedClients.bring": {"en": "Bring here", "ru": "Добавить сюда", "cz": "Přidat sem"},
+  "business.sharedClients.added": {"en": "{name} is now a client here", "ru": "{name} теперь клиент этого салона", "cz": "{name} je teď klientem tohoto salonu"},
+  "business.sharedClients.failed": {"en": "Could not change the shared client base", "ru": "Не удалось изменить общую базу клиентов", "cz": "Sdílenou databázi klientů se nepodařilo změnit"},
   "payments.connect.title": {"en": "Card payments (Stripe)", "ru": "Оплата картой (Stripe)", "cz": "Platby kartou (Stripe)"},
   "payments.connect.hint": {"en": "Connect the salon's Stripe account to take deposits and prepayments from clients online. Stripe asks for the salon's details and bank account on its own pages.", "ru": "Подключите Stripe-аккаунт салона, чтобы принимать от клиентов депозиты и предоплату онлайн. Реквизиты и счёт Stripe спросит на своих страницах.", "cz": "Připojte účet Stripe salonu a přijímejte od klientů zálohy a platby předem online. Údaje salonu a bankovní účet si Stripe vyžádá na svých stránkách."},
   "payments.connect.pending": {"en": "Stripe is still checking the account or needs more details.", "ru": "Stripe ещё проверяет аккаунт или просит дополнительные данные.", "cz": "Stripe účet ještě ověřuje nebo potřebuje další údaje."},
