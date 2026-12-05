@@ -2244,6 +2244,22 @@ export type TranslationKey =
   | 'subscription.invoiceDetails.save'
   | 'subscription.invoiceDetails.saved'
   | 'subscription.invoiceDetails.failed'
+  | 'subscription.bankTransfer.ask'
+  | 'subscription.bankTransfer.issued'
+  | 'subscription.bankTransfer.account'
+  | 'subscription.bankTransfer.reference'
+  | 'subscription.bankTransfer.amount'
+  | 'subscription.bankTransfer.due'
+  | 'subscription.bankTransfer.openInvoice'
+  | 'subscription.bankTransfer.unavailable'
+  | 'subscription.bankTransfer.failed'
+  | 'subscription.invoices.unpaid'
+  | 'platform.unpaid.title'
+  | 'platform.unpaid.hint'
+  | 'platform.unpaid.empty'
+  | 'platform.unpaid.due'
+  | 'platform.unpaid.markPaid'
+  | 'platform.unpaid.failed'
   | 'payments.connect.title'
   | 'payments.connect.hint'
   | 'payments.connect.pending'
@@ -5882,6 +5898,22 @@ const translations: Record<TranslationKey, Record<'en' | 'ru' | 'cz', string>> =
   "subscription.invoiceDetails.save": {"en": "Save details", "ru": "Сохранить реквизиты", "cz": "Uložit údaje"},
   "subscription.invoiceDetails.saved": {"en": "Saved. New invoices will carry these details.", "ru": "Сохранено. Новые фактуры будут с этими реквизитами.", "cz": "Uloženo. Nové faktury ponesou tyto údaje."},
   "subscription.invoiceDetails.failed": {"en": "Could not save the details", "ru": "Не удалось сохранить реквизиты", "cz": "Údaje se nepodařilo uložit"},
+  "subscription.bankTransfer.ask": {"en": "Pay by invoice", "ru": "Оплатить по фактуре", "cz": "Zaplatit na fakturu"},
+  "subscription.bankTransfer.issued": {"en": "Invoice issued. The plan works now; pay by the due date, after it Xtrix is read-only until the money arrives.", "ru": "Фактура выставлена. Тариф уже работает; оплатите до срока, после него Xtrix только для чтения, пока не придут деньги.", "cz": "Faktura je vystavena. Tarif už funguje; zaplaťte do splatnosti, potom je Xtrix jen pro čtení, dokud peníze nepřijdou."},
+  "subscription.bankTransfer.account": {"en": "Account", "ru": "Счёт", "cz": "Účet"},
+  "subscription.bankTransfer.reference": {"en": "Reference (variable symbol)", "ru": "Назначение платежа (VS)", "cz": "Variabilní symbol"},
+  "subscription.bankTransfer.amount": {"en": "Amount", "ru": "Сумма", "cz": "Částka"},
+  "subscription.bankTransfer.due": {"en": "Due", "ru": "Оплатить до", "cz": "Splatnost"},
+  "subscription.bankTransfer.openInvoice": {"en": "Pay the open invoice first", "ru": "Сначала оплатите открытую фактуру", "cz": "Nejdřív zaplaťte otevřenou fakturu"},
+  "subscription.bankTransfer.unavailable": {"en": "Paying by invoice is not available now", "ru": "Оплата по фактуре сейчас недоступна", "cz": "Platba na fakturu teď není k dispozici"},
+  "subscription.bankTransfer.failed": {"en": "Could not issue the invoice", "ru": "Не удалось выставить фактуру", "cz": "Fakturu se nepodařilo vystavit"},
+  "subscription.invoices.unpaid": {"en": "unpaid, due {date}", "ru": "не оплачена, срок {date}", "cz": "nezaplaceno, splatnost {date}"},
+  "platform.unpaid.title": {"en": "Invoices waiting for a transfer", "ru": "Фактуры, ждущие перевода", "cz": "Faktury čekající na převod"},
+  "platform.unpaid.hint": {"en": "Check the bank statement first: the reference is the invoice number. Marking it paid opens the plan for its full period.", "ru": "Сначала проверьте выписку: назначение платежа — номер фактуры. Отметка открывает тариф на весь период.", "cz": "Nejdřív zkontrolujte výpis: variabilní symbol je číslo faktury. Označení otevře tarif na celé období."},
+  "platform.unpaid.empty": {"en": "No invoices are waiting.", "ru": "Неоплаченных фактур нет.", "cz": "Žádné faktury nečekají."},
+  "platform.unpaid.due": {"en": "due", "ru": "срок", "cz": "splatnost"},
+  "platform.unpaid.markPaid": {"en": "Money arrived", "ru": "Деньги пришли", "cz": "Peníze přišly"},
+  "platform.unpaid.failed": {"en": "Could not mark the invoice paid", "ru": "Не удалось отметить оплату", "cz": "Platbu se nepodařilo označit"},
   "payments.connect.title": {"en": "Card payments (Stripe)", "ru": "Оплата картой (Stripe)", "cz": "Platby kartou (Stripe)"},
   "payments.connect.hint": {"en": "Connect the salon's Stripe account to take deposits and prepayments from clients online. Stripe asks for the salon's details and bank account on its own pages.", "ru": "Подключите Stripe-аккаунт салона, чтобы принимать от клиентов депозиты и предоплату онлайн. Реквизиты и счёт Stripe спросит на своих страницах.", "cz": "Připojte účet Stripe salonu a přijímejte od klientů zálohy a platby předem online. Údaje salonu a bankovní účet si Stripe vyžádá na svých stránkách."},
   "payments.connect.pending": {"en": "Stripe is still checking the account or needs more details.", "ru": "Stripe ещё проверяет аккаунт или просит дополнительные данные.", "cz": "Stripe účet ještě ověřuje nebo potřebuje další údaje."},

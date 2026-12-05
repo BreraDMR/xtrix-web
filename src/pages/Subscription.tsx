@@ -16,6 +16,7 @@ import type { Schema, EntitlementsUsageOut } from '../api/types'
 import Button from '../ui/Button'
 import StatusBadge from '../ui/StatusBadge'
 import InvoicesCard from '../components/subscription/InvoicesCard'
+import BankTransferButton from '../components/subscription/BankTransferButton'
 import InvoiceDetailsCard from '../components/subscription/InvoiceDetailsCard'
 
 type Subscription = Schema<'SubscriptionOut'>
@@ -492,6 +493,9 @@ function LegacySubscription() {
                 >
                   {isCurrentPlan(plan) ? t('subscription.currentPlan') : t('subscription.subscribe')}
                 </Button>
+                {user?.role === 'business_owner' && !isCurrentPlan(plan) && (
+                  <BankTransferButton planId={plan.id} disabled={loading} />
+                )}
               </div>
             ))}
           </div>

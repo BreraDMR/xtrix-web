@@ -53,6 +53,11 @@ export default function InvoicesCard() {
                 <span className="font-medium text-[var(--workspace-ink)]">{invoice.number}</span>
                 <span className="ml-2 text-sm text-[var(--workspace-muted)]">{day(invoice.issued_on)}</span>
                 <span className="ml-2 text-sm text-[var(--workspace-ink)]">{invoice.total} {invoice.currency}</span>
+                {invoice.method === 'bank_transfer' && !invoice.paid_at && (
+                  <span className="ml-2 text-sm text-[var(--tint-amber-ink)]">
+                    {t('subscription.invoices.unpaid').replace('{date}', day(invoice.due_on))}
+                  </span>
+                )}
               </span>
               <Button
                 variant="secondary"
