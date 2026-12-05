@@ -2780,6 +2780,25 @@ export type TranslationKey =
   | 'channels.test.captured'
   | 'channels.test.notSent'
   | 'channels.test.failed'
+  | 'templates.title'
+  | 'templates.hint'
+  | 'templates.customized'
+  | 'templates.message'
+  | 'templates.language'
+  | 'templates.subject'
+  | 'templates.body'
+  | 'templates.footer'
+  | 'templates.save'
+  | 'templates.saved'
+  | 'templates.saveFailed'
+  | 'templates.preview'
+  | 'templates.previewFailed'
+  | 'templates.reset'
+  | 'templates.resetFailed'
+  | 'templates.kind.booking_created'
+  | 'templates.kind.booking_reminder'
+  | 'templates.kind.booking_changed'
+  | 'templates.kind.booking_cancelled'
 
 const translations: Record<TranslationKey, Record<'en' | 'ru' | 'cz', string>> = {
   "today.title": {"en": "Today's appointments", "ru": "Записи на сегодня", "cz": "Dnešní návštěvy"},
@@ -6724,6 +6743,25 @@ const translations: Record<TranslationKey, Record<'en' | 'ru' | 'cz', string>> =
   "channels.test.captured": {"en": "This server keeps messages instead of sending them, so the channel stays unchecked.", "ru": "Этот сервер не отправляет сообщения, а оставляет у себя, поэтому канал остаётся непроверенным.", "cz": "Tento server zprávy neodesílá, jen je uchovává, takže kanál zůstává neověřený."},
   "channels.test.notSent": {"en": "The test message did not go out:", "ru": "Проверочное сообщение не ушло:", "cz": "Testovací zpráva neodešla:"},
   "channels.test.failed": {"en": "Could not send the test message", "ru": "Не удалось отправить проверку", "cz": "Test se nepodařilo odeslat"},
+  "templates.title": {"en": "Message texts", "ru": "Тексты сообщений", "cz": "Texty zpráv"},
+  "templates.hint": {"en": "Write visit messages in your own words for each language. Placeholders you can use:", "ru": "Напишите сообщения о визитах своими словами для каждого языка. Можно вставлять:", "cz": "Napište zprávy o návštěvách vlastními slovy pro každý jazyk. Můžete vložit:"},
+  "templates.customized": {"en": "Salon text", "ru": "Текст салона", "cz": "Text salonu"},
+  "templates.message": {"en": "Message", "ru": "Сообщение", "cz": "Zpráva"},
+  "templates.language": {"en": "Language", "ru": "Язык", "cz": "Jazyk"},
+  "templates.subject": {"en": "Subject", "ru": "Тема", "cz": "Předmět"},
+  "templates.body": {"en": "Text", "ru": "Текст", "cz": "Text"},
+  "templates.footer": {"en": "Xtrix adds a line under every message:", "ru": "Xtrix добавляет под каждым сообщением строку:", "cz": "Xtrix přidá pod každou zprávu řádek:"},
+  "templates.save": {"en": "Save text", "ru": "Сохранить текст", "cz": "Uložit text"},
+  "templates.saved": {"en": "Saved. New messages use this text.", "ru": "Сохранено. Новые сообщения пойдут с этим текстом.", "cz": "Uloženo. Nové zprávy použijí tento text."},
+  "templates.saveFailed": {"en": "Could not save the text", "ru": "Не удалось сохранить текст", "cz": "Text se nepodařilo uložit"},
+  "templates.preview": {"en": "Preview", "ru": "Предпросмотр", "cz": "Náhled"},
+  "templates.previewFailed": {"en": "Could not build the preview", "ru": "Не удалось показать предпросмотр", "cz": "Náhled se nepodařilo zobrazit"},
+  "templates.reset": {"en": "Back to the default", "ru": "Вернуть стандартный", "cz": "Vrátit výchozí"},
+  "templates.resetFailed": {"en": "Could not bring the default back", "ru": "Не удалось вернуть стандартный текст", "cz": "Výchozí text se nepodařilo vrátit"},
+  "templates.kind.booking_created": {"en": "Booking received", "ru": "Запись принята", "cz": "Rezervace přijata"},
+  "templates.kind.booking_reminder": {"en": "Reminder", "ru": "Напоминание", "cz": "Připomínka"},
+  "templates.kind.booking_changed": {"en": "Booking moved", "ru": "Запись перенесена", "cz": "Rezervace přesunuta"},
+  "templates.kind.booking_cancelled": {"en": "Booking cancelled", "ru": "Запись отменена", "cz": "Rezervace zrušena"},
 }
 
 export default translations

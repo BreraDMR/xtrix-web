@@ -51,7 +51,7 @@ it('saves the salon text for the chosen message and language', async () => {
 it('says Xtrix signs every message and lists the placeholders', async () => {
   renderWithProviders(<MessageTemplatesCard />)
   expect(await screen.findByText(/Sent from Xtrix/)).toBeInTheDocument()
-  expect(screen.getByText(/\{name\}/)).toBeInTheDocument()
+  expect(screen.getByText(/you can use: \{name\}, \{when\}/)).toBeInTheDocument()
 })
 
 it('brings a changed text back to the default', async () => {
