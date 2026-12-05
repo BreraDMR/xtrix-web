@@ -1405,6 +1405,84 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/channels/accounts": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Accounts */
+        get: operations["list_accounts_channels_accounts_get"];
+        /**
+         * Save Account
+         * @description Store or replace the salon's account for this channel; the keys are encrypted first.
+         */
+        put: operations["save_account_channels_accounts_put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/channels/accounts/{channel_account_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Delete Account */
+        delete: operations["delete_account_channels_accounts__channel_account_id__delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/channels/accounts/{channel_account_id}/test": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Test Account
+         * @description A test message to the owner's own email or phone; only a real send verifies the account.
+         */
+        post: operations["test_account_channels_accounts__channel_account_id__test_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/channels/providers": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List Providers
+         * @description What a salon can plug in, the keys each provider needs and what its channel allows.
+         */
+        get: operations["list_providers_channels_providers_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/client-relations/": {
         parameters: {
             query?: never;
@@ -5915,6 +5993,78 @@ export interface components {
             earned: string | null;
             /** Spent */
             spent: string | null;
+        };
+        /** ChannelAccountIn */
+        ChannelAccountIn: {
+            /**
+             * Channel
+             * @enum {string}
+             */
+            channel: "email" | "sms" | "whatsapp" | "telegram";
+            /** Credentials */
+            credentials: {
+                [key: string]: string;
+            };
+            /**
+             * Provider
+             * @enum {string}
+             */
+            provider: "smtp" | "twilio" | "telegram_bot";
+            /** Sender */
+            sender: string;
+        };
+        /** ChannelAccountOut */
+        ChannelAccountOut: {
+            /** Channel */
+            channel: string;
+            /** Credential Fields */
+            credential_fields: string[];
+            /** Id */
+            id: number;
+            /** Last Error */
+            last_error?: string | null;
+            /** Provider */
+            provider: string;
+            /** Sender */
+            sender: string;
+            /** Status */
+            status: string;
+        };
+        /** ChannelAccountTestOut */
+        ChannelAccountTestOut: {
+            account: components["schemas"]["ChannelAccountOut"];
+            /** Error */
+            error?: string | null;
+            /** Result */
+            result: string;
+        };
+        /** ChannelAccountsOut */
+        ChannelAccountsOut: {
+            /** Accounts */
+            accounts: components["schemas"]["ChannelAccountOut"][];
+            /** Keys Available */
+            keys_available: boolean;
+        };
+        /** ChannelCapabilitiesOut */
+        ChannelCapabilitiesOut: {
+            /** Can Start Conversation */
+            can_start_conversation: boolean;
+            /** Max Length */
+            max_length: number | null;
+            /** Needs Template */
+            needs_template: boolean;
+            /** Reply Window Hours */
+            reply_window_hours: number | null;
+        };
+        /** ChannelProviderOut */
+        ChannelProviderOut: {
+            capabilities: components["schemas"]["ChannelCapabilitiesOut"];
+            /** Channel */
+            channel: string;
+            /** Credential Fields */
+            credential_fields: string[];
+            /** Provider */
+            provider: string;
         };
         /**
          * ClientAttendanceOut
@@ -16540,6 +16690,156 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_accounts_channels_accounts_get: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ChannelAccountsOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    save_account_channels_accounts_put: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ChannelAccountIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ChannelAccountOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    delete_account_channels_accounts__channel_account_id__delete: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path: {
+                channel_account_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    test_account_channels_accounts__channel_account_id__test_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path: {
+                channel_account_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ChannelAccountTestOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_providers_channels_providers_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ChannelProviderOut"][];
                 };
             };
         };
