@@ -6365,10 +6365,20 @@ export interface components {
         /** ClientFieldCreate */
         ClientFieldCreate: {
             /**
+             * In Booking
+             * @default false
+             */
+            in_booking: boolean;
+            /**
              * In Card
              * @default true
              */
             in_card: boolean;
+            /**
+             * In Visit
+             * @default false
+             */
+            in_visit: boolean;
             /**
              * Kind
              * @enum {string}
@@ -6388,8 +6398,12 @@ export interface components {
         ClientFieldOut: {
             /** Id */
             id: number;
+            /** In Booking */
+            in_booking: boolean;
             /** In Card */
             in_card: boolean;
+            /** In Visit */
+            in_visit: boolean;
             /**
              * Kind
              * @enum {string}
@@ -6409,8 +6423,12 @@ export interface components {
          * @description The type stays: values already saved were checked against it.
          */
         ClientFieldUpdate: {
+            /** In Booking */
+            in_booking?: boolean | null;
             /** In Card */
             in_card?: boolean | null;
+            /** In Visit */
+            in_visit?: boolean | null;
             /** Label */
             label?: string | null;
             /** Options */
@@ -10407,6 +10425,13 @@ export interface components {
             client_request_id: string;
             /** Email */
             email?: string | null;
+            /**
+             * Fields
+             * @description Answers to the salon's booking fields: field id -> value
+             */
+            fields?: {
+                [key: string]: unknown;
+            } | null;
             /** Full Name */
             full_name: string;
             /**
@@ -10624,6 +10649,11 @@ export interface components {
             description?: string | null;
             /** Email */
             email?: string | null;
+            /**
+             * Fields
+             * @default []
+             */
+            fields: components["schemas"]["PublicClientFieldOut"][];
             /** Name */
             name: string;
             /** Phone */
@@ -10632,6 +10662,25 @@ export interface components {
             slug: string;
             /** Timezone */
             timezone: string;
+        };
+        /**
+         * PublicClientFieldOut
+         * @description What a guest sees of a booking field: no salon id, no position, no other flags.
+         */
+        PublicClientFieldOut: {
+            /** Id */
+            id: number;
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "text" | "number" | "select" | "multiselect" | "date" | "datetime" | "checkbox";
+            /** Label */
+            label: string;
+            /** Options */
+            options?: string[] | null;
+            /** Required */
+            required: boolean;
         };
         /** PublicDaySlotsOut */
         PublicDaySlotsOut: {
