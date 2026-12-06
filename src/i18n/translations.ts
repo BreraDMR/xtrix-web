@@ -160,6 +160,8 @@ export type TranslationKey =
   | 'login.twoFactorCode'
   | 'login.twoFactorWrong'
   | 'login.twoFactorBack'
+  | 'login.twoFactorTelegram'
+  | 'login.twoFactorResend'
   | 'login.forgotPassword'
   | 'forgot.subtitle'
   | 'forgot.email'
@@ -1106,6 +1108,24 @@ export type TranslationKey =
   | 'nav.system'
   | 'nav.reports'
   | 'settings.title'
+  | 'settings.telegram.title'
+  | 'settings.telegram.hint'
+  | 'settings.telegram.link'
+  | 'settings.telegram.open'
+  | 'settings.telegram.pressStart'
+  | 'settings.telegram.check'
+  | 'settings.telegram.linkedAs'
+  | 'settings.telegram.linked'
+  | 'settings.telegram.unlink'
+  | 'settings.telegram.failed'
+  | 'settings.telegram.codesHint'
+  | 'settings.telegram.codesOn'
+  | 'settings.telegram.turnOn'
+  | 'settings.telegram.turnOff'
+  | 'settings.telegram.codeLabel'
+  | 'settings.telegram.codeSent'
+  | 'settings.telegram.confirm'
+  | 'settings.telegram.cancel'
   | 'settings.password.title'
   | 'settings.password.googleOnly'
   | 'settings.password.set'
@@ -2194,6 +2214,83 @@ export type TranslationKey =
   | 'unsubscribe.loading'
   | 'unsubscribe.home'
   | 'nav.audit'
+  | 'business.salons.title'
+  | 'business.salons.hint'
+  | 'business.salons.current'
+  | 'business.salons.switch'
+  | 'business.salons.add'
+  | 'business.salons.newName'
+  | 'business.salons.create'
+  | 'business.salons.switchFailed'
+  | 'business.salons.openFailed'
+  | 'business.sharedClients.title'
+  | 'business.sharedClients.hint'
+  | 'business.sharedClients.switch'
+  | 'business.sharedClients.on'
+  | 'business.sharedClients.off'
+  | 'business.sharedClients.search'
+  | 'business.sharedClients.none'
+  | 'business.sharedClients.bring'
+  | 'business.sharedClients.added'
+  | 'business.sharedClients.failed'
+  | 'subscription.invoices.title'
+  | 'subscription.invoices.empty'
+  | 'subscription.invoices.download'
+  | 'subscription.invoices.downloadFailed'
+  | 'subscription.invoiceDetails.title'
+  | 'subscription.invoiceDetails.hint'
+  | 'subscription.invoiceDetails.name'
+  | 'subscription.invoiceDetails.address'
+  | 'subscription.invoiceDetails.ico'
+  | 'subscription.invoiceDetails.dic'
+  | 'subscription.invoiceDetails.save'
+  | 'subscription.invoiceDetails.saved'
+  | 'subscription.invoiceDetails.failed'
+  | 'subscription.bankTransfer.ask'
+  | 'subscription.bankTransfer.issued'
+  | 'subscription.bankTransfer.account'
+  | 'subscription.bankTransfer.reference'
+  | 'subscription.bankTransfer.amount'
+  | 'subscription.bankTransfer.due'
+  | 'subscription.bankTransfer.openInvoice'
+  | 'subscription.bankTransfer.unavailable'
+  | 'subscription.bankTransfer.failed'
+  | 'subscription.invoices.unpaid'
+  | 'platform.unpaid.title'
+  | 'platform.unpaid.hint'
+  | 'platform.unpaid.empty'
+  | 'platform.unpaid.due'
+  | 'platform.unpaid.markPaid'
+  | 'platform.unpaid.failed'
+  | 'payments.connect.title'
+  | 'payments.connect.hint'
+  | 'payments.connect.pending'
+  | 'payments.connect.ready'
+  | 'payments.connect.on'
+  | 'payments.connect.start'
+  | 'payments.connect.continue'
+  | 'payments.connect.failed'
+  | 'platform.title'
+  | 'platform.adminsOnly'
+  | 'platform.period'
+  | 'platform.days'
+  | 'platform.sort'
+  | 'platform.hint'
+  | 'platform.totals.salons'
+  | 'platform.col.salon'
+  | 'platform.col.owner'
+  | 'platform.col.staff'
+  | 'platform.col.clients'
+  | 'platform.col.visits'
+  | 'platform.col.messages'
+  | 'platform.col.ai'
+  | 'platform.col.files'
+  | 'platform.col.errors'
+  | 'platform.col.created'
+  | 'platform.demo'
+  | 'platform.visitsTotal'
+  | 'platform.filesCount'
+  | 'nav.platform'
   | 'audit.title'
   | 'audit.description'
   | 'audit.readOnly'
@@ -2649,6 +2746,76 @@ export type TranslationKey =
   | 'validation.code.duplicate_contact'
   | 'validation.code.multiple_primary'
   | 'validation.code.contacts_mismatch'
+  | 'channels.title'
+  | 'channels.hint'
+  | 'channels.choose'
+  | 'channels.choosePlaceholder'
+  | 'channels.sender'
+  | 'channels.senderHint.email'
+  | 'channels.senderHint.sms'
+  | 'channels.senderHint.whatsapp'
+  | 'channels.senderHint.telegram'
+  | 'channels.channel.email'
+  | 'channels.channel.sms'
+  | 'channels.channel.whatsapp'
+  | 'channels.channel.telegram'
+  | 'channels.provider.smtp'
+  | 'channels.provider.twilio'
+  | 'channels.provider.telegram_bot'
+  | 'channels.field.host'
+  | 'channels.field.port'
+  | 'channels.field.username'
+  | 'channels.field.password'
+  | 'channels.field.account_sid'
+  | 'channels.field.auth_token'
+  | 'channels.field.bot_token'
+  | 'channels.keysHidden'
+  | 'channels.save'
+  | 'channels.saveFailed'
+  | 'channels.remove'
+  | 'channels.removeFailed'
+  | 'channels.status.verified'
+  | 'channels.status.unverified'
+  | 'channels.status.failed'
+  | 'channels.test.button'
+  | 'channels.test.sent'
+  | 'channels.test.captured'
+  | 'channels.test.notSent'
+  | 'channels.test.failed'
+  | 'templates.title'
+  | 'templates.hint'
+  | 'templates.customized'
+  | 'templates.message'
+  | 'templates.language'
+  | 'templates.subject'
+  | 'templates.body'
+  | 'templates.footer'
+  | 'templates.save'
+  | 'templates.saved'
+  | 'templates.saveFailed'
+  | 'templates.preview'
+  | 'templates.previewFailed'
+  | 'templates.reset'
+  | 'templates.resetFailed'
+  | 'templates.kind.booking_created'
+  | 'templates.kind.booking_reminder'
+  | 'templates.kind.booking_changed'
+  | 'templates.kind.booking_cancelled'
+  | 'bookingManage.telegram.title'
+  | 'bookingManage.telegram.text'
+  | 'bookingManage.telegram.action'
+  | 'bookingManage.telegram.failed'
+  | 'nav.inbox'
+  | 'inbox.title'
+  | 'inbox.subtitle'
+  | 'inbox.empty'
+  | 'inbox.lead'
+  | 'inbox.pick'
+  | 'inbox.answer'
+  | 'inbox.send'
+  | 'inbox.notSent'
+  | 'inbox.notSentShort'
+  | 'inbox.sendFailed'
 
 const translations: Record<TranslationKey, Record<'en' | 'ru' | 'cz', string>> = {
   "today.title": {"en": "Today's appointments", "ru": "Записи на сегодня", "cz": "Dnešní návštěvy"},
@@ -2748,6 +2915,8 @@ const translations: Record<TranslationKey, Record<'en' | 'ru' | 'cz', string>> =
   "login.twoFactorCode": {"en": "Authentication code", "ru": "Код подтверждения", "cz": "Ověřovací kód"},
   "login.twoFactorWrong": {"en": "Wrong code, try again with a fresh one.", "ru": "Неверный код, попробуйте ещё раз со свежим кодом.", "cz": "Nesprávný kód, zkuste to znovu s novým kódem."},
   "login.twoFactorBack": {"en": "Use a different account", "ru": "Войти в другой аккаунт", "cz": "Použít jiný účet"},
+  "login.twoFactorTelegram": {"en": "The Xtrix bot has sent a 6-digit code to your Telegram. Enter it here, it works for 5 minutes.", "ru": "Бот Xtrix прислал 6-значный код в ваш Telegram. Введите его здесь, он действует 5 минут.", "cz": "Bot Xtrix vám poslal do Telegramu 6místný kód. Zadejte ho sem, platí 5 minut."},
+  "login.twoFactorResend": {"en": "Send a new code", "ru": "Прислать новый код", "cz": "Poslat nový kód"},
   "errors.tooManyRequests": {"en": "Too many requests. Try again in {wait}.", "ru": "Слишком много запросов. Повторите через {wait}.", "cz": "Příliš mnoho požadavků. Zkuste to znovu za {wait}."},
   "errors.tooManyRequestsLater": {"en": "Too many requests. Try again a bit later.", "ru": "Слишком много запросов. Повторите чуть позже.", "cz": "Příliš mnoho požadavků. Zkuste to o něco později."},
   "errors.loginThrottled": {"en": "Too many failed sign-in attempts. Try again in {wait}.", "ru": "Слишком много неудачных попыток входа. Повторите через {wait}.", "cz": "Příliš mnoho neúspěšných pokusů o přihlášení. Zkuste to znovu za {wait}."},
@@ -3797,6 +3966,24 @@ const translations: Record<TranslationKey, Record<'en' | 'ru' | 'cz', string>> =
   'nav.reports': { en: 'REPORTS', ru: 'ОТЧЁТЫ', cz: 'REPORTY' },
   
   'settings.title': { en: 'Settings', ru: 'Настройки', cz: 'Nastavení' },
+  "settings.telegram.title": {"en": "Telegram", "ru": "Telegram", "cz": "Telegram"},
+  "settings.telegram.hint": {"en": "Service messages from Xtrix in Telegram. The link works once, for 15 minutes.", "ru": "Служебные сообщения Xtrix в Telegram. Ссылка одноразовая и действует 15 минут.", "cz": "Servisní zprávy Xtrix v Telegramu. Odkaz funguje jednou, 15 minut."},
+  "settings.telegram.link": {"en": "Link Telegram", "ru": "Привязать Telegram", "cz": "Propojit Telegram"},
+  "settings.telegram.open": {"en": "Open the bot in Telegram", "ru": "Открыть бота в Telegram", "cz": "Otevřít bota v Telegramu"},
+  "settings.telegram.pressStart": {"en": "Press Start in the bot, then come back here.", "ru": "Нажмите в боте «Start» и вернитесь сюда.", "cz": "V botovi stiskněte Start a vraťte se sem."},
+  "settings.telegram.check": {"en": "I pressed Start", "ru": "Я нажал «Start»", "cz": "Stiskl jsem Start"},
+  "settings.telegram.linkedAs": {"en": "Linked: @{username}", "ru": "Привязан: @{username}", "cz": "Propojeno: @{username}"},
+  "settings.telegram.linked": {"en": "Linked", "ru": "Привязан", "cz": "Propojeno"},
+  "settings.telegram.unlink": {"en": "Unlink", "ru": "Отвязать", "cz": "Odpojit"},
+  "settings.telegram.failed": {"en": "Could not reach Telegram linking. Try again.", "ru": "Не удалось привязать Telegram. Попробуйте ещё раз.", "cz": "Propojení s Telegramem se nepodařilo. Zkuste to znovu."},
+  "settings.telegram.codesHint": {"en": "Login codes: after the password, Xtrix asks for a code the bot sends to this chat.", "ru": "Коды входа: после пароля Xtrix спросит код, который бот пришлёт в этот чат.", "cz": "Přihlašovací kódy: po hesle Xtrix požádá o kód, který bot pošle do tohoto chatu."},
+  "settings.telegram.codesOn": {"en": "Login codes are on: signing in needs the code from this chat.", "ru": "Коды входа включены: для входа нужен код из этого чата.", "cz": "Přihlašovací kódy jsou zapnuté: přihlášení vyžaduje kód z tohoto chatu."},
+  "settings.telegram.turnOn": {"en": "Turn on login codes", "ru": "Включить коды входа", "cz": "Zapnout přihlašovací kódy"},
+  "settings.telegram.turnOff": {"en": "Turn off login codes", "ru": "Выключить коды входа", "cz": "Vypnout přihlašovací kódy"},
+  "settings.telegram.codeLabel": {"en": "Code from the bot", "ru": "Код от бота", "cz": "Kód od bota"},
+  "settings.telegram.codeSent": {"en": "The bot has sent a 6-digit code to this chat. It works for 5 minutes.", "ru": "Бот прислал в этот чат 6-значный код. Он действует 5 минут.", "cz": "Bot poslal do tohoto chatu 6místný kód. Platí 5 minut."},
+  "settings.telegram.confirm": {"en": "Confirm", "ru": "Подтвердить", "cz": "Potvrdit"},
+  "settings.telegram.cancel": {"en": "Cancel", "ru": "Отмена", "cz": "Zrušit"},
   "settings.password.title": {"en": "Password", "ru": "Пароль", "cz": "Heslo"},
   "settings.password.googleOnly": {"en": "You sign in with Google. Add a password to sign in with your email as well.", "ru": "Вы входите через Google. Добавьте пароль, чтобы входить и по email.", "cz": "Přihlašujete se přes Google. Přidejte heslo, abyste se mohli přihlásit i e-mailem."},
   "settings.password.set": {"en": "Set password", "ru": "Установить пароль", "cz": "Nastavit heslo"},
@@ -5753,6 +5940,83 @@ const translations: Record<TranslationKey, Record<'en' | 'ru' | 'cz', string>> =
   'unsubscribe.loading': { en: 'Checking the link...', ru: 'Проверяем ссылку...', cz: 'Kontrola odkazu...' },
   'unsubscribe.home': { en: 'Go to the website', ru: 'Перейти на сайт', cz: 'Přejít na web' },
   'nav.audit': { en: 'Action log', ru: 'Журнал действий', cz: 'Protokol akcí' },
+  "business.salons.title": {"en": "Your salons", "ru": "Ваши салоны", "cz": "Vaše salony"},
+  "business.salons.hint": {"en": "Everything in Xtrix is about the salon you are in. Clients and staff stay with their salon.", "ru": "Всё в Xtrix — про салон, в котором вы сейчас. Клиенты и сотрудники остаются в своём салоне.", "cz": "Vše v Xtrix se týká salonu, ve kterém právě jste. Klienti a zaměstnanci zůstávají ve svém salonu."},
+  "business.salons.current": {"en": "You are here", "ru": "Вы здесь", "cz": "Jste zde"},
+  "business.salons.switch": {"en": "Switch", "ru": "Перейти", "cz": "Přepnout"},
+  "business.salons.add": {"en": "Open another salon", "ru": "Открыть ещё салон", "cz": "Otevřít další salon"},
+  "business.salons.newName": {"en": "Name of the new salon", "ru": "Название нового салона", "cz": "Název nového salonu"},
+  "business.salons.create": {"en": "Open salon", "ru": "Открыть салон", "cz": "Otevřít salon"},
+  "business.salons.switchFailed": {"en": "Could not switch the salon", "ru": "Не удалось перейти в салон", "cz": "Salon se nepodařilo přepnout"},
+  "business.salons.openFailed": {"en": "Could not open the salon", "ru": "Не удалось открыть салон", "cz": "Salon se nepodařilo otevřít"},
+  "business.sharedClients.title": {"en": "Shared client base", "ru": "Общая база клиентов", "cz": "Sdílená databáze klientů"},
+  "business.sharedClients.hint": {"en": "When this salon and another of your salons both share, you can bring a client card over. Visits, notes, loyalty and consents stay in the salon where they happened. If your salons are separate companies, make sure you may share client data.", "ru": "Если этот и другой ваш салон оба делятся, карточку клиента можно перенести сюда. Визиты, заметки, лояльность и согласия остаются в салоне, где они были. Если салоны — разные юрлица, убедитесь, что вправе делиться данными клиентов.", "cz": "Když tento a jiný váš salon sdílejí, můžete sem převzít kartu klienta. Návštěvy, poznámky, věrnostní program a souhlasy zůstávají v salonu, kde vznikly. Pokud jsou vaše salony různé firmy, ověřte si, že smíte údaje klientů sdílet."},
+  "business.sharedClients.switch": {"en": "Share client cards with my other salons", "ru": "Делиться карточками клиентов с моими другими салонами", "cz": "Sdílet karty klientů s mými dalšími salony"},
+  "business.sharedClients.on": {"en": "Turn on", "ru": "Включить", "cz": "Zapnout"},
+  "business.sharedClients.off": {"en": "Turn off", "ru": "Выключить", "cz": "Vypnout"},
+  "business.sharedClients.search": {"en": "Find a client of your other salons", "ru": "Найти клиента ваших других салонов", "cz": "Najít klienta vašich dalších salonů"},
+  "business.sharedClients.none": {"en": "Nobody found in the salons that share.", "ru": "В салонах, которые делятся, никого не нашлось.", "cz": "V salonech, které sdílejí, se nikdo nenašel."},
+  "business.sharedClients.bring": {"en": "Bring here", "ru": "Добавить сюда", "cz": "Přidat sem"},
+  "business.sharedClients.added": {"en": "{name} is now a client here", "ru": "{name} теперь клиент этого салона", "cz": "{name} je teď klientem tohoto salonu"},
+  "business.sharedClients.failed": {"en": "Could not change the shared client base", "ru": "Не удалось изменить общую базу клиентов", "cz": "Sdílenou databázi klientů se nepodařilo změnit"},
+  "subscription.invoices.title": {"en": "Invoices", "ru": "Счета-фактуры", "cz": "Faktury"},
+  "subscription.invoices.empty": {"en": "No invoices yet. One comes with every payment.", "ru": "Фактур пока нет. Она выставляется на каждую оплату.", "cz": "Zatím žádné faktury. Ke každé platbě přijde jedna."},
+  "subscription.invoices.download": {"en": "Download PDF", "ru": "Скачать PDF", "cz": "Stáhnout PDF"},
+  "subscription.invoices.downloadFailed": {"en": "Could not download the invoice", "ru": "Не удалось скачать фактуру", "cz": "Fakturu se nepodařilo stáhnout"},
+  "subscription.invoiceDetails.title": {"en": "Details for invoices", "ru": "Реквизиты для фактур", "cz": "Údaje pro faktury"},
+  "subscription.invoiceDetails.hint": {"en": "How your salon appears on invoices for the subscription. Empty fields use the salon name and address. Invoices already issued stay as they are.", "ru": "Как ваш салон указан в фактурах за подписку. Пустые поля — название и адрес салона. Уже выставленные фактуры не меняются.", "cz": "Jak je váš salon uveden na fakturách za předplatné. Prázdná pole použijí název a adresu salonu. Již vystavené faktury se nemění."},
+  "subscription.invoiceDetails.name": {"en": "Company name", "ru": "Название компании", "cz": "Název firmy"},
+  "subscription.invoiceDetails.address": {"en": "Billing address", "ru": "Адрес для фактур", "cz": "Fakturační adresa"},
+  "subscription.invoiceDetails.ico": {"en": "Company ID (IČO)", "ru": "Рег. номер (IČO)", "cz": "IČO"},
+  "subscription.invoiceDetails.dic": {"en": "VAT ID (DIČ)", "ru": "Налоговый номер (DIČ)", "cz": "DIČ"},
+  "subscription.invoiceDetails.save": {"en": "Save details", "ru": "Сохранить реквизиты", "cz": "Uložit údaje"},
+  "subscription.invoiceDetails.saved": {"en": "Saved. New invoices will carry these details.", "ru": "Сохранено. Новые фактуры будут с этими реквизитами.", "cz": "Uloženo. Nové faktury ponesou tyto údaje."},
+  "subscription.invoiceDetails.failed": {"en": "Could not save the details", "ru": "Не удалось сохранить реквизиты", "cz": "Údaje se nepodařilo uložit"},
+  "subscription.bankTransfer.ask": {"en": "Pay by invoice", "ru": "Оплатить по фактуре", "cz": "Zaplatit na fakturu"},
+  "subscription.bankTransfer.issued": {"en": "Invoice issued. The plan works now; pay by the due date, after it Xtrix is read-only until the money arrives.", "ru": "Фактура выставлена. Тариф уже работает; оплатите до срока, после него Xtrix только для чтения, пока не придут деньги.", "cz": "Faktura je vystavena. Tarif už funguje; zaplaťte do splatnosti, potom je Xtrix jen pro čtení, dokud peníze nepřijdou."},
+  "subscription.bankTransfer.account": {"en": "Account", "ru": "Счёт", "cz": "Účet"},
+  "subscription.bankTransfer.reference": {"en": "Reference (variable symbol)", "ru": "Назначение платежа (VS)", "cz": "Variabilní symbol"},
+  "subscription.bankTransfer.amount": {"en": "Amount", "ru": "Сумма", "cz": "Částka"},
+  "subscription.bankTransfer.due": {"en": "Due", "ru": "Оплатить до", "cz": "Splatnost"},
+  "subscription.bankTransfer.openInvoice": {"en": "Pay the open invoice first", "ru": "Сначала оплатите открытую фактуру", "cz": "Nejdřív zaplaťte otevřenou fakturu"},
+  "subscription.bankTransfer.unavailable": {"en": "Paying by invoice is not available now", "ru": "Оплата по фактуре сейчас недоступна", "cz": "Platba na fakturu teď není k dispozici"},
+  "subscription.bankTransfer.failed": {"en": "Could not issue the invoice", "ru": "Не удалось выставить фактуру", "cz": "Fakturu se nepodařilo vystavit"},
+  "subscription.invoices.unpaid": {"en": "unpaid, due {date}", "ru": "не оплачена, срок {date}", "cz": "nezaplaceno, splatnost {date}"},
+  "platform.unpaid.title": {"en": "Invoices waiting for a transfer", "ru": "Фактуры, ждущие перевода", "cz": "Faktury čekající na převod"},
+  "platform.unpaid.hint": {"en": "Check the bank statement first: the reference is the invoice number. Marking it paid opens the plan for its full period.", "ru": "Сначала проверьте выписку: назначение платежа — номер фактуры. Отметка открывает тариф на весь период.", "cz": "Nejdřív zkontrolujte výpis: variabilní symbol je číslo faktury. Označení otevře tarif na celé období."},
+  "platform.unpaid.empty": {"en": "No invoices are waiting.", "ru": "Неоплаченных фактур нет.", "cz": "Žádné faktury nečekají."},
+  "platform.unpaid.due": {"en": "due", "ru": "срок", "cz": "splatnost"},
+  "platform.unpaid.markPaid": {"en": "Money arrived", "ru": "Деньги пришли", "cz": "Peníze přišly"},
+  "platform.unpaid.failed": {"en": "Could not mark the invoice paid", "ru": "Не удалось отметить оплату", "cz": "Platbu se nepodařilo označit"},
+  "payments.connect.title": {"en": "Card payments (Stripe)", "ru": "Оплата картой (Stripe)", "cz": "Platby kartou (Stripe)"},
+  "payments.connect.hint": {"en": "Connect the salon's Stripe account to take deposits and prepayments from clients online. Stripe asks for the salon's details and bank account on its own pages.", "ru": "Подключите Stripe-аккаунт салона, чтобы принимать от клиентов депозиты и предоплату онлайн. Реквизиты и счёт Stripe спросит на своих страницах.", "cz": "Připojte účet Stripe salonu a přijímejte od klientů zálohy a platby předem online. Údaje salonu a bankovní účet si Stripe vyžádá na svých stránkách."},
+  "payments.connect.pending": {"en": "Stripe is still checking the account or needs more details.", "ru": "Stripe ещё проверяет аккаунт или просит дополнительные данные.", "cz": "Stripe účet ještě ověřuje nebo potřebuje další údaje."},
+  "payments.connect.ready": {"en": "Deposits go to the salon's Stripe account. Payouts and receipts are in Stripe.", "ru": "Депозиты идут на Stripe-аккаунт салона. Выплаты и чеки — в Stripe.", "cz": "Zálohy jdou na účet Stripe salonu. Výplaty a doklady jsou ve Stripe."},
+  "payments.connect.on": {"en": "Connected", "ru": "Подключено", "cz": "Připojeno"},
+  "payments.connect.start": {"en": "Connect Stripe", "ru": "Подключить Stripe", "cz": "Připojit Stripe"},
+  "payments.connect.continue": {"en": "Continue in Stripe", "ru": "Продолжить в Stripe", "cz": "Pokračovat ve Stripe"},
+  "payments.connect.failed": {"en": "Could not open Stripe. Try again.", "ru": "Не удалось открыть Stripe. Попробуйте ещё раз.", "cz": "Stripe se nepodařilo otevřít. Zkuste to znovu."},
+  "platform.title": {"en": "Platform statistics", "ru": "Статистика платформы", "cz": "Statistiky platformy"},
+  "platform.adminsOnly": {"en": "Only platform admins can see this page.", "ru": "Эта страница только для администраторов платформы.", "cz": "Tuto stránku vidí jen administrátoři platformy."},
+  "platform.period": {"en": "Period", "ru": "Период", "cz": "Období"},
+  "platform.days": {"en": "Last {n} days", "ru": "Последние {n} дн.", "cz": "Posledních {n} dní"},
+  "platform.sort": {"en": "Sort by", "ru": "Сортировка", "cz": "Řadit podle"},
+  "platform.hint": {"en": "Visits booked, messages and AI requests made in the period; sent / failed. Files and clients are all-time.", "ru": "Визиты, сообщения и запросы ИИ, созданные за период; отправлено / с ошибкой. Файлы и клиенты — за всё время.", "cz": "Návštěvy, zprávy a dotazy na AI vytvořené v období; odesláno / s chybou. Soubory a klienti za celou dobu."},
+  "platform.totals.salons": {"en": "Salons", "ru": "Салоны", "cz": "Salony"},
+  "platform.col.salon": {"en": "Salon", "ru": "Салон", "cz": "Salon"},
+  "platform.col.owner": {"en": "Owner", "ru": "Владелец", "cz": "Majitel"},
+  "platform.col.staff": {"en": "Staff", "ru": "Сотрудники", "cz": "Personál"},
+  "platform.col.clients": {"en": "Clients", "ru": "Клиенты", "cz": "Klienti"},
+  "platform.col.visits": {"en": "Visits", "ru": "Визиты", "cz": "Návštěvy"},
+  "platform.col.messages": {"en": "Messages", "ru": "Сообщения", "cz": "Zprávy"},
+  "platform.col.ai": {"en": "AI requests", "ru": "Запросы ИИ", "cz": "Dotazy na AI"},
+  "platform.col.files": {"en": "Files", "ru": "Файлы", "cz": "Soubory"},
+  "platform.col.errors": {"en": "Errors", "ru": "Ошибки", "cz": "Chyby"},
+  "platform.col.created": {"en": "Newest", "ru": "Новые", "cz": "Nejnovější"},
+  "platform.demo": {"en": "demo", "ru": "демо", "cz": "demo"},
+  "platform.visitsTotal": {"en": "{n} visits all-time", "ru": "{n} визитов за всё время", "cz": "{n} návštěv celkem"},
+  "platform.filesCount": {"en": "{n} files", "ru": "{n} файлов", "cz": "{n} souborů"},
+  "nav.platform": {"en": "Platform", "ru": "Платформа", "cz": "Platforma"},
   'audit.title': { en: 'Action log', ru: 'Журнал действий', cz: 'Protokol akcí' },
   'audit.description': {
     en: 'Who changed what in your business, and when. The log is read-only and never stores personal data, questionnaire answers or payment details.',
@@ -6462,6 +6726,76 @@ const translations: Record<TranslationKey, Record<'en' | 'ru' | 'cz', string>> =
   'validation.code.duplicate_contact': {"en":"The same contact is listed twice","ru":"Один и тот же контакт указан дважды","cz":"Stejný kontakt je uveden dvakrát"},
   'validation.code.multiple_primary': {"en":"Only one phone and one email can be primary","ru":"Основным может быть только один телефон и один email","cz":"Hlavní může být jen jeden telefon a jeden e-mail"},
   'validation.code.contacts_mismatch': {"en":"The main phone or email doesn't match the contacts list","ru":"Основной телефон или email не совпадает со списком контактов","cz":"Hlavní telefon nebo e-mail neodpovídá seznamu kontaktů"},
+  "channels.title": {"en": "Salon channels", "ru": "Каналы салона", "cz": "Kanály salonu"},
+  "channels.hint": {"en": "Messages to clients can leave from the salon's own mail server or phone number. An account is used only after its test message arrives; until then Xtrix sends as before.", "ru": "Сообщения клиентам могут уходить с почтового сервера или номера самого салона. Подключение начинает работать только после того, как дошло проверочное сообщение; до этого отправляет Xtrix, как раньше.", "cz": "Zprávy klientům mohou odcházet z vlastního poštovního serveru nebo čísla salonu. Připojení se použije až poté, co dorazí testovací zpráva; do té doby posílá Xtrix jako dosud."},
+  "channels.choose": {"en": "Channel", "ru": "Канал", "cz": "Kanál"},
+  "channels.choosePlaceholder": {"en": "Add a channel…", "ru": "Добавить канал…", "cz": "Přidat kanál…"},
+  "channels.sender": {"en": "Sender", "ru": "Отправитель", "cz": "Odesílatel"},
+  "channels.senderHint.email": {"en": "hello@your-salon.cz", "ru": "hello@vash-salon.cz", "cz": "hello@vas-salon.cz"},
+  "channels.senderHint.sms": {"en": "+420 number in Twilio", "ru": "+420 номер в Twilio", "cz": "+420 číslo v Twilio"},
+  "channels.senderHint.whatsapp": {"en": "+420 WhatsApp number in Twilio", "ru": "+420 номер WhatsApp в Twilio", "cz": "+420 číslo WhatsApp v Twilio"},
+  "channels.senderHint.telegram": {"en": "@your_salon_bot", "ru": "@vash_salon_bot", "cz": "@vas_salon_bot"},
+  "channels.channel.email": {"en": "Email", "ru": "Почта", "cz": "E-mail"},
+  "channels.channel.sms": {"en": "SMS", "ru": "SMS", "cz": "SMS"},
+  "channels.channel.whatsapp": {"en": "WhatsApp", "ru": "WhatsApp", "cz": "WhatsApp"},
+  "channels.channel.telegram": {"en": "Telegram", "ru": "Telegram", "cz": "Telegram"},
+  "channels.provider.smtp": {"en": "own SMTP server", "ru": "свой SMTP-сервер", "cz": "vlastní SMTP server"},
+  "channels.provider.twilio": {"en": "Twilio", "ru": "Twilio", "cz": "Twilio"},
+  "channels.provider.telegram_bot": {"en": "salon's bot", "ru": "бот салона", "cz": "bot salonu"},
+  "channels.field.host": {"en": "SMTP server", "ru": "SMTP-сервер", "cz": "SMTP server"},
+  "channels.field.port": {"en": "Port", "ru": "Порт", "cz": "Port"},
+  "channels.field.username": {"en": "Login", "ru": "Логин", "cz": "Přihlašovací jméno"},
+  "channels.field.password": {"en": "Password", "ru": "Пароль", "cz": "Heslo"},
+  "channels.field.account_sid": {"en": "Account SID", "ru": "Account SID", "cz": "Account SID"},
+  "channels.field.auth_token": {"en": "Auth token", "ru": "Auth token", "cz": "Auth token"},
+  "channels.field.bot_token": {"en": "Bot token", "ru": "Токен бота", "cz": "Token bota"},
+  "channels.keysHidden": {"en": "Keys are stored encrypted and are never shown again. To change them, save the channel anew.", "ru": "Ключи хранятся зашифрованными и больше не показываются. Чтобы поменять — сохраните канал заново.", "cz": "Klíče se ukládají šifrovaně a už se nezobrazí. Chcete-li je změnit, uložte kanál znovu."},
+  "channels.save": {"en": "Save", "ru": "Сохранить", "cz": "Uložit"},
+  "channels.saveFailed": {"en": "Could not save the channel", "ru": "Не удалось сохранить канал", "cz": "Kanál se nepodařilo uložit"},
+  "channels.remove": {"en": "Remove", "ru": "Удалить", "cz": "Odebrat"},
+  "channels.removeFailed": {"en": "Could not remove the channel", "ru": "Не удалось удалить канал", "cz": "Kanál se nepodařilo odebrat"},
+  "channels.status.verified": {"en": "Works", "ru": "Работает", "cz": "Funguje"},
+  "channels.status.unverified": {"en": "Not checked", "ru": "Не проверен", "cz": "Neověřeno"},
+  "channels.status.failed": {"en": "Error", "ru": "Ошибка", "cz": "Chyba"},
+  "channels.test.button": {"en": "Send a test", "ru": "Отправить проверку", "cz": "Poslat test"},
+  "channels.test.sent": {"en": "The test message went to your own email or phone. The channel is in use now.", "ru": "Проверочное сообщение ушло на вашу почту или телефон. Канал работает.", "cz": "Testovací zpráva odešla na váš e-mail nebo telefon. Kanál se teď používá."},
+  "channels.test.captured": {"en": "This server keeps messages instead of sending them, so the channel stays unchecked.", "ru": "Этот сервер не отправляет сообщения, а оставляет у себя, поэтому канал остаётся непроверенным.", "cz": "Tento server zprávy neodesílá, jen je uchovává, takže kanál zůstává neověřený."},
+  "channels.test.notSent": {"en": "The test message did not go out:", "ru": "Проверочное сообщение не ушло:", "cz": "Testovací zpráva neodešla:"},
+  "channels.test.failed": {"en": "Could not send the test message", "ru": "Не удалось отправить проверку", "cz": "Test se nepodařilo odeslat"},
+  "templates.title": {"en": "Message texts", "ru": "Тексты сообщений", "cz": "Texty zpráv"},
+  "templates.hint": {"en": "Write visit messages in your own words for each language. Placeholders you can use:", "ru": "Напишите сообщения о визитах своими словами для каждого языка. Можно вставлять:", "cz": "Napište zprávy o návštěvách vlastními slovy pro každý jazyk. Můžete vložit:"},
+  "templates.customized": {"en": "Salon text", "ru": "Текст салона", "cz": "Text salonu"},
+  "templates.message": {"en": "Message", "ru": "Сообщение", "cz": "Zpráva"},
+  "templates.language": {"en": "Language", "ru": "Язык", "cz": "Jazyk"},
+  "templates.subject": {"en": "Subject", "ru": "Тема", "cz": "Předmět"},
+  "templates.body": {"en": "Text", "ru": "Текст", "cz": "Text"},
+  "templates.footer": {"en": "Xtrix adds a line under every message:", "ru": "Xtrix добавляет под каждым сообщением строку:", "cz": "Xtrix přidá pod každou zprávu řádek:"},
+  "templates.save": {"en": "Save text", "ru": "Сохранить текст", "cz": "Uložit text"},
+  "templates.saved": {"en": "Saved. New messages use this text.", "ru": "Сохранено. Новые сообщения пойдут с этим текстом.", "cz": "Uloženo. Nové zprávy použijí tento text."},
+  "templates.saveFailed": {"en": "Could not save the text", "ru": "Не удалось сохранить текст", "cz": "Text se nepodařilo uložit"},
+  "templates.preview": {"en": "Preview", "ru": "Предпросмотр", "cz": "Náhled"},
+  "templates.previewFailed": {"en": "Could not build the preview", "ru": "Не удалось показать предпросмотр", "cz": "Náhled se nepodařilo zobrazit"},
+  "templates.reset": {"en": "Back to the default", "ru": "Вернуть стандартный", "cz": "Vrátit výchozí"},
+  "templates.resetFailed": {"en": "Could not bring the default back", "ru": "Не удалось вернуть стандартный текст", "cz": "Výchozí text se nepodařilo vrátit"},
+  "templates.kind.booking_created": {"en": "Booking received", "ru": "Запись принята", "cz": "Rezervace přijata"},
+  "templates.kind.booking_reminder": {"en": "Reminder", "ru": "Напоминание", "cz": "Připomínka"},
+  "templates.kind.booking_changed": {"en": "Booking moved", "ru": "Запись перенесена", "cz": "Rezervace přesunuta"},
+  "templates.kind.booking_cancelled": {"en": "Booking cancelled", "ru": "Запись отменена", "cz": "Rezervace zrušena"},
+  "bookingManage.telegram.title": {"en": "Messages in Telegram", "ru": "Сообщения в Telegram", "cz": "Zprávy v Telegramu"},
+  "bookingManage.telegram.text": {"en": "Open the salon's bot and press Start: reminders and changes to your booking will come there too.", "ru": "Откройте бота салона и нажмите «Старт»: напоминания и изменения записи будут приходить и туда.", "cz": "Otevřete bota salonu a stiskněte Start: připomínky a změny rezervace vám budou chodit i tam."},
+  "bookingManage.telegram.action": {"en": "Open Telegram", "ru": "Открыть Telegram", "cz": "Otevřít Telegram"},
+  "bookingManage.telegram.failed": {"en": "Could not open Telegram. Try again.", "ru": "Не удалось открыть Telegram. Попробуйте ещё раз.", "cz": "Telegram se nepodařilo otevřít. Zkuste to znovu."},
+  "nav.inbox": {"en": "Inbox", "ru": "Входящие", "cz": "Doručené"},
+  "inbox.title": {"en": "Inbox", "ru": "Входящие", "cz": "Doručené"},
+  "inbox.subtitle": {"en": "What clients write to the salon's Telegram bot. Answers go out through the same bot.", "ru": "Что клиенты пишут в Telegram-бота салона. Ответы уходят через этого же бота.", "cz": "Co klienti píšou Telegram botovi salonu. Odpovědi odcházejí přes stejného bota."},
+  "inbox.empty": {"en": "No messages yet.", "ru": "Сообщений пока нет.", "cz": "Zatím žádné zprávy."},
+  "inbox.lead": {"en": "New contact", "ru": "Новый контакт", "cz": "Nový kontakt"},
+  "inbox.pick": {"en": "Pick a conversation on the left.", "ru": "Выберите разговор слева.", "cz": "Vyberte konverzaci vlevo."},
+  "inbox.answer": {"en": "Answer", "ru": "Ответ", "cz": "Odpověď"},
+  "inbox.send": {"en": "Send", "ru": "Отправить", "cz": "Odeslat"},
+  "inbox.notSent": {"en": "The answer did not go out:", "ru": "Ответ не ушёл:", "cz": "Odpověď neodešla:"},
+  "inbox.notSentShort": {"en": "not sent", "ru": "не отправлено", "cz": "neodesláno"},
+  "inbox.sendFailed": {"en": "Could not send the answer", "ru": "Не удалось отправить ответ", "cz": "Odpověď se nepodařilo odeslat"},
 }
 
 export default translations
