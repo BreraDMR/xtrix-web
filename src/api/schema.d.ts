@@ -1734,6 +1734,41 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/employees/{employee_id}/payroll-schemes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The employee's payroll schemes by date */
+        get: operations["list_assignments_employees__employee_id__payroll_schemes_get"];
+        put?: never;
+        /** Put the employee on a payroll scheme from a date */
+        post: operations["create_assignment_employees__employee_id__payroll_schemes_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/employees/{employee_id}/payroll-schemes/{assignment_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Remove a scheme assignment no counted period depends on */
+        delete: operations["delete_assignment_employees__employee_id__payroll_schemes__assignment_id__delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/employees/{employee_id}/salary/calculate": {
         parameters: {
             query?: never;
@@ -2388,6 +2423,78 @@ export interface paths {
         head?: never;
         /** Save my first-run choices */
         patch: operations["update_my_onboarding_onboarding_me_patch"];
+        trace?: never;
+    };
+    "/payroll/rules": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The salon's payroll rules */
+        get: operations["list_rules_payroll_rules_get"];
+        put?: never;
+        /** Create a payroll rule */
+        post: operations["create_rule_payroll_rules_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/payroll/rules/{rule_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Change a payroll rule; periods already counted keep their snapshot */
+        put: operations["update_rule_payroll_rules__rule_id__put"];
+        post?: never;
+        /** Archive a payroll rule no scheme uses */
+        delete: operations["archive_rule_payroll_rules__rule_id__delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/payroll/schemes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The salon's payroll schemes */
+        get: operations["list_schemes_payroll_schemes_get"];
+        put?: never;
+        /** Create a payroll scheme */
+        post: operations["create_scheme_payroll_schemes_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/payroll/schemes/{scheme_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Change a payroll scheme */
+        put: operations["update_scheme_payroll_schemes__scheme_id__put"];
+        post?: never;
+        /** Archive a payroll scheme nobody is on */
+        delete: operations["archive_scheme_payroll_schemes__scheme_id__delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
         trace?: never;
     };
     "/products/": {
@@ -4891,6 +4998,35 @@ export interface components {
             /** Reason */
             reason?: string | null;
         };
+        /** AssignmentIn */
+        AssignmentIn: {
+            /** Scheme Id */
+            scheme_id: number;
+            /**
+             * Valid From
+             * Format: date-time
+             */
+            valid_from: string;
+        };
+        /** AssignmentOut */
+        AssignmentOut: {
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Employee Id */
+            employee_id: number;
+            /** Id */
+            id: number;
+            /** Scheme Id */
+            scheme_id: number;
+            /**
+             * Valid From
+             * Format: date-time
+             */
+            valid_from: string;
+        };
         /** AssistantPersonaOut */
         AssistantPersonaOut: {
             /**
@@ -4934,6 +5070,32 @@ export interface components {
              * @description A speech provider is configured, so /assistant/transcribe can work
              */
             voice_enabled: boolean;
+        };
+        /**
+         * Attendance
+         * @description F1.2c: pay for coming to work by the work schedule - per scheduled hour or per scheduled day (shift).
+         */
+        "Attendance-Input": {
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "hour" | "shift";
+            /** Value */
+            value: number | string;
+        };
+        /**
+         * Attendance
+         * @description F1.2c: pay for coming to work by the work schedule - per scheduled hour or per scheduled day (shift).
+         */
+        "Attendance-Output": {
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "hour" | "shift";
+            /** Value */
+            value: string;
         };
         /** AttendanceSpecialistStats */
         AttendanceSpecialistStats: {
@@ -6439,6 +6601,48 @@ export interface components {
             specialist_id?: number | null;
             /** Start */
             start?: string | null;
+        };
+        /**
+         * Criterion
+         * @description Met when the period's metric is above the threshold. Revenue is the base the pay is counted from
+         *     (the employee's) or the quoted price after discounts of the completed visits (the salon's), in one currency.
+         */
+        "Criterion-Input": {
+            /** Above */
+            above: number | string;
+            /** Currency */
+            currency?: string | null;
+            /**
+             * Metric
+             * @enum {string}
+             */
+            metric: "revenue" | "services";
+            /**
+             * Scope
+             * @enum {string}
+             */
+            scope: "employee" | "salon";
+        };
+        /**
+         * Criterion
+         * @description Met when the period's metric is above the threshold. Revenue is the base the pay is counted from
+         *     (the employee's) or the quoted price after discounts of the completed visits (the salon's), in one currency.
+         */
+        "Criterion-Output": {
+            /** Above */
+            above: string;
+            /** Currency */
+            currency?: string | null;
+            /**
+             * Metric
+             * @enum {string}
+             */
+            metric: "revenue" | "services";
+            /**
+             * Scope
+             * @enum {string}
+             */
+            scope: "employee" | "salon";
         };
         /** CrmUsageOut */
         CrmUsageOut: {
@@ -8692,6 +8896,34 @@ export interface components {
             /** Welcome Dismissed */
             welcome_dismissed?: boolean | null;
         };
+        /** Override */
+        "Override-Input": {
+            /** Category */
+            category?: string | null;
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "percent" | "fixed";
+            /** Service Id */
+            service_id?: number | null;
+            /** Value */
+            value: number | string;
+        };
+        /** Override */
+        "Override-Output": {
+            /** Category */
+            category?: string | null;
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "percent" | "fixed";
+            /** Service Id */
+            service_id?: number | null;
+            /** Value */
+            value: string;
+        };
         /** PaginatedResponse[AuditLogOut] */
         PaginatedResponse_AuditLogOut_: {
             /** Items */
@@ -8924,6 +9156,26 @@ export interface components {
             /** Message */
             message: string;
         };
+        /** Pay */
+        "Pay-Input": {
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "percent" | "fixed";
+            /** Value */
+            value: number | string;
+        };
+        /** Pay */
+        "Pay-Output": {
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "percent" | "fixed";
+            /** Value */
+            value: string;
+        };
         /** PaymentCurrencyValue */
         PaymentCurrencyValue: {
             /** Count */
@@ -9020,6 +9272,8 @@ export interface components {
             payment_missing?: number[];
             /** Payment Review */
             payment_review?: number[];
+            /** Rule Currency */
+            rule_currency?: number[];
         };
         /** PlanOut */
         PlanOut: {
@@ -10221,6 +10475,83 @@ export interface components {
             /** Total Clients */
             total_clients: number;
         };
+        /**
+         * RuleApplied
+         * @description F1.2b: the rule a count took - step is the planned scheme's criterion met (0 = the first), null - the default;
+         *     metric is that criterion's value in the period.
+         */
+        RuleApplied: {
+            /** Metric */
+            metric?: string | null;
+            /** Rule Id */
+            rule_id: number;
+            /** Rule Name */
+            rule_name: string;
+            /** Step */
+            step?: number | null;
+        };
+        /** RuleDefinition */
+        "RuleDefinition-Input": {
+            attendance?: components["schemas"]["Attendance-Input"] | null;
+            /**
+             * Base Salary
+             * @default 0
+             */
+            base_salary: number | string;
+            /**
+             * Minimum
+             * @default 0
+             */
+            minimum: number | string;
+            /** Overrides */
+            overrides?: components["schemas"]["Override-Input"][];
+            services: components["schemas"]["Pay-Input"];
+        };
+        /** RuleDefinition */
+        "RuleDefinition-Output": {
+            attendance?: components["schemas"]["Attendance-Output"] | null;
+            /**
+             * Base Salary
+             * @default 0
+             */
+            base_salary: string;
+            /**
+             * Minimum
+             * @default 0
+             */
+            minimum: string;
+            /** Overrides */
+            overrides?: components["schemas"]["Override-Output"][];
+            services: components["schemas"]["Pay-Output"];
+        };
+        /** RuleIn */
+        RuleIn: {
+            /** Currency */
+            currency?: string | null;
+            definition: components["schemas"]["RuleDefinition-Input"];
+            /** Name */
+            name: string;
+        };
+        /** RuleOut */
+        RuleOut: {
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Currency */
+            currency?: string | null;
+            definition: components["schemas"]["RuleDefinition-Output"];
+            /** Id */
+            id: number;
+            /** Name */
+            name: string;
+            /**
+             * Updated At
+             * Format: date-time
+             */
+            updated_at: string;
+        };
         /** SalaryAdjustmentCreate */
         SalaryAdjustmentCreate: {
             /** Amount */
@@ -10392,6 +10723,8 @@ export interface components {
              * @description Period start
              */
             period_start: string;
+            /** @description The rule the last count took; null - the employee's percent */
+            rule_applied?: components["schemas"]["RuleApplied"] | null;
             salary_period?: components["schemas"]["SalaryPeriodOut"] | null;
             /** Salary Period Id */
             salary_period_id?: number | null;
@@ -10544,6 +10877,8 @@ export interface components {
              * @description Period start
              */
             period_start: string;
+            /** @description The rule the last count took; null - the employee's percent */
+            rule_applied?: components["schemas"]["RuleApplied"] | null;
             salary_period?: components["schemas"]["SalaryPeriodOut"] | null;
             /** Salary Period Id */
             salary_period_id?: number | null;
@@ -10737,6 +11072,12 @@ export interface components {
              * @enum {string}
              */
             revenue_basis: "paid" | "price";
+            /** Rule Snapshot */
+            rule_snapshot?: {
+                [key: string]: unknown;
+            } | null;
+            /** Scheme Id */
+            scheme_id?: number | null;
             /** Tips Share */
             tips_share?: number | null;
         };
@@ -10804,6 +11145,39 @@ export interface components {
             reason?: string | null;
             /** Start Time */
             start_time?: string | null;
+        };
+        /** SchemeIn */
+        SchemeIn: {
+            /**
+             * Kind
+             * @default normal
+             * @enum {string}
+             */
+            kind: "normal" | "planned";
+            /** Name */
+            name: string;
+            /** Rule Id */
+            rule_id: number;
+            /** Steps */
+            steps?: components["schemas"]["Step-Input"][];
+        };
+        /** SchemeOut */
+        SchemeOut: {
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Id */
+            id: number;
+            /** Kind */
+            kind: string;
+            /** Name */
+            name: string;
+            /** Rule Id */
+            rule_id: number;
+            /** Steps */
+            steps?: components["schemas"]["Step-Output"][];
         };
         /** ServiceAnalytics */
         ServiceAnalytics: {
@@ -11234,6 +11608,18 @@ export interface components {
          * @enum {string}
          */
         SpecialistType: "massage" | "cosmetologist" | "barber" | "hairdresser" | "physiotherapist" | "nutritionist" | "therapist" | "dentist" | "dermatologist" | "doctor" | "esthetician" | "nail_technician" | "lash_technician" | "makeup_artist" | "pmu_artist" | "depilation_specialist" | "aromatherapist" | "fitness_coach" | "yoga_instructor" | "psychologist" | "psychotherapist" | "cardiologist" | "neurologist" | "orthopedist" | "gynecologist" | "urologist" | "ophthalmologist" | "endocrinologist" | "pediatrician" | "surgeon" | "oncologist";
+        /** Step */
+        "Step-Input": {
+            criterion: components["schemas"]["Criterion-Input"];
+            /** Rule Id */
+            rule_id: number;
+        };
+        /** Step */
+        "Step-Output": {
+            criterion: components["schemas"]["Criterion-Output"];
+            /** Rule Id */
+            rule_id: number;
+        };
         /** SubscriptionAccessOut */
         SubscriptionAccessOut: {
             /** Ai Daily Limit */
@@ -17117,6 +17503,108 @@ export interface operations {
             };
         };
     };
+    list_assignments_employees__employee_id__payroll_schemes_get: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path: {
+                employee_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AssignmentOut"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    create_assignment_employees__employee_id__payroll_schemes_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path: {
+                employee_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AssignmentIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AssignmentOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    delete_assignment_employees__employee_id__payroll_schemes__assignment_id__delete: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path: {
+                employee_id: number;
+                assignment_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     calculate_employee_salary_employees__employee_id__salary_calculate_post: {
         parameters: {
             query?: never;
@@ -18917,6 +19405,274 @@ export interface operations {
                 content: {
                     "application/json": components["schemas"]["OnboardingStateOut"];
                 };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_rules_payroll_rules_get: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RuleOut"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    create_rule_payroll_rules_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RuleIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RuleOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    update_rule_payroll_rules__rule_id__put: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path: {
+                rule_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RuleIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RuleOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    archive_rule_payroll_rules__rule_id__delete: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path: {
+                rule_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_schemes_payroll_schemes_get: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SchemeOut"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    create_scheme_payroll_schemes_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SchemeIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SchemeOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    update_scheme_payroll_schemes__scheme_id__put: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path: {
+                scheme_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SchemeIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SchemeOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    archive_scheme_payroll_schemes__scheme_id__delete: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path: {
+                scheme_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
             /** @description Validation Error */
             422: {
