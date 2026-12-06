@@ -18,7 +18,7 @@ type Provider = Schema<'ChannelProviderOut'>
 type TestResult = Schema<'ChannelAccountTestOut'>
 
 // keys typed once and never shown again: these fields hide what is typed
-const SECRET_FIELDS = new Set(['password', 'auth_token', 'bot_token'])
+const SECRET_FIELDS = new Set(['password', 'auth_token', 'bot_token', 'application_token'])
 const STATUS_TONE: Record<string, StatusTone> = { verified: 'success', unverified: 'warning', failed: 'danger' }
 const ACCOUNTS_KEY = ['channel-accounts']
 // names from the api; an unknown one shows as it is
@@ -128,6 +128,15 @@ export default function ChannelAccountsCard() {
                 <p className="break-all text-sm text-[var(--workspace-muted)]">{account.sender}</p>
                 {account.status === 'failed' && account.last_error && (
                   <p className="text-xs text-[var(--tint-red-ink)]">{account.last_error}</p>
+                )}
+                {account.delivery_report_url && (
+                  <div className="mt-2 grid gap-1">
+                    <label htmlFor={`channel-report-${account.id}`} className="text-xs text-[var(--workspace-muted)]">
+                      {t('channels.reportUrl')}
+                    </label>
+                    <Input id={`channel-report-${account.id}`} readOnly value={account.delivery_report_url}
+                      onFocus={(event) => event.currentTarget.select()} />
+                  </div>
                 )}
               </div>
               <StatusBadge tone={STATUS_TONE[account.status] ?? 'neutral'} dot>

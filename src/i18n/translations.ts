@@ -2816,6 +2816,10 @@ export type TranslationKey =
   | 'inbox.sendFailed'
   | 'inbox.findClient'
   | 'inbox.attachFailed'
+  | 'channels.provider.bulkgate'
+  | 'channels.field.application_id'
+  | 'channels.field.application_token'
+  | 'channels.reportUrl'
 
 const translations: Record<TranslationKey, Record<'en' | 'ru' | 'cz', string>> = {
   "today.title": {"en": "Today's appointments", "ru": "Записи на сегодня", "cz": "Dnešní návštěvy"},
@@ -6730,7 +6734,7 @@ const translations: Record<TranslationKey, Record<'en' | 'ru' | 'cz', string>> =
   "channels.choosePlaceholder": {"en": "Add a channel…", "ru": "Добавить канал…", "cz": "Přidat kanál…"},
   "channels.sender": {"en": "Sender", "ru": "Отправитель", "cz": "Odesílatel"},
   "channels.senderHint.email": {"en": "hello@your-salon.cz", "ru": "hello@vash-salon.cz", "cz": "hello@vas-salon.cz"},
-  "channels.senderHint.sms": {"en": "+420 number in Twilio", "ru": "+420 номер в Twilio", "cz": "+420 číslo v Twilio"},
+  "channels.senderHint.sms": {"en": "+420 number or the registered sender name", "ru": "+420 номер или зарегистрированное имя отправителя", "cz": "+420 číslo nebo registrovaný název odesílatele"},
   "channels.senderHint.whatsapp": {"en": "+420 WhatsApp number in Twilio", "ru": "+420 номер WhatsApp в Twilio", "cz": "+420 číslo WhatsApp v Twilio"},
   "channels.senderHint.telegram": {"en": "@your_salon_bot", "ru": "@vash_salon_bot", "cz": "@vas_salon_bot"},
   "channels.channel.email": {"en": "Email", "ru": "Почта", "cz": "E-mail"},
@@ -6796,6 +6800,10 @@ const translations: Record<TranslationKey, Record<'en' | 'ru' | 'cz', string>> =
   "inbox.sendFailed": {"en": "Could not send the answer", "ru": "Не удалось отправить ответ", "cz": "Odpověď se nepodařilo odeslat"},
   "inbox.findClient": {"en": "Find the client", "ru": "Найти клиента", "cz": "Najít klienta"},
   "inbox.attachFailed": {"en": "Could not attach the conversation", "ru": "Не удалось привязать разговор", "cz": "Konverzaci se nepodařilo přiřadit"},
+  "channels.provider.bulkgate": {"en": "BulkGate", "ru": "BulkGate", "cz": "BulkGate"},
+  "channels.field.application_id": {"en": "Application ID", "ru": "Application ID", "cz": "Application ID"},
+  "channels.field.application_token": {"en": "Application token", "ru": "Application token", "cz": "Application token"},
+  "channels.reportUrl": {"en": "Address for delivery reports", "ru": "Адрес для отчётов о доставке", "cz": "Adresa pro doručenky"},
 }
 
 export default translations
