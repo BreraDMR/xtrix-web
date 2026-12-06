@@ -95,3 +95,14 @@ it('stays hidden when the server can not keep keys', async () => {
   await waitFor(() => expect(api.get).toHaveBeenCalled())
   expect(container).toBeEmptyDOMElement()
 })
+
+it('shows where BulkGate sends its delivery reports', async () => {
+  accounts = { ...accounts, accounts: [{
+    id: 8, channel: 'sms', provider: 'bulkgate', sender: 'Linie', status: 'verified',
+    credential_fields: ['application_id', 'application_token'], last_error: null,
+    delivery_report_url: 'https://api.xtrix.cz/public/bulkgate/8/abc',
+  }] }
+  renderWithProviders(<ChannelAccountsCard />)
+  expect(await screen.findByText(/SMS · BulkGate/)).toBeInTheDocument()
+  expect(screen.getByLabelText('Address for delivery reports')).toHaveValue('https://api.xtrix.cz/public/bulkgate/8/abc')
+})
