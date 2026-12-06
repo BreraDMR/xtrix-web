@@ -2803,6 +2803,17 @@ export type TranslationKey =
   | 'bookingManage.telegram.text'
   | 'bookingManage.telegram.action'
   | 'bookingManage.telegram.failed'
+  | 'nav.inbox'
+  | 'inbox.title'
+  | 'inbox.subtitle'
+  | 'inbox.empty'
+  | 'inbox.lead'
+  | 'inbox.pick'
+  | 'inbox.answer'
+  | 'inbox.send'
+  | 'inbox.notSent'
+  | 'inbox.notSentShort'
+  | 'inbox.sendFailed'
 
 const translations: Record<TranslationKey, Record<'en' | 'ru' | 'cz', string>> = {
   "today.title": {"en": "Today's appointments", "ru": "Записи на сегодня", "cz": "Dnešní návštěvy"},
@@ -6770,6 +6781,17 @@ const translations: Record<TranslationKey, Record<'en' | 'ru' | 'cz', string>> =
   "bookingManage.telegram.text": {"en": "Open the salon's bot and press Start: reminders and changes to your booking will come there too.", "ru": "Откройте бота салона и нажмите «Старт»: напоминания и изменения записи будут приходить и туда.", "cz": "Otevřete bota salonu a stiskněte Start: připomínky a změny rezervace vám budou chodit i tam."},
   "bookingManage.telegram.action": {"en": "Open Telegram", "ru": "Открыть Telegram", "cz": "Otevřít Telegram"},
   "bookingManage.telegram.failed": {"en": "Could not open Telegram. Try again.", "ru": "Не удалось открыть Telegram. Попробуйте ещё раз.", "cz": "Telegram se nepodařilo otevřít. Zkuste to znovu."},
+  "nav.inbox": {"en": "Inbox", "ru": "Входящие", "cz": "Doručené"},
+  "inbox.title": {"en": "Inbox", "ru": "Входящие", "cz": "Doručené"},
+  "inbox.subtitle": {"en": "What clients write to the salon's Telegram bot. Answers go out through the same bot.", "ru": "Что клиенты пишут в Telegram-бота салона. Ответы уходят через этого же бота.", "cz": "Co klienti píšou Telegram botovi salonu. Odpovědi odcházejí přes stejného bota."},
+  "inbox.empty": {"en": "No messages yet.", "ru": "Сообщений пока нет.", "cz": "Zatím žádné zprávy."},
+  "inbox.lead": {"en": "New contact", "ru": "Новый контакт", "cz": "Nový kontakt"},
+  "inbox.pick": {"en": "Pick a conversation on the left.", "ru": "Выберите разговор слева.", "cz": "Vyberte konverzaci vlevo."},
+  "inbox.answer": {"en": "Answer", "ru": "Ответ", "cz": "Odpověď"},
+  "inbox.send": {"en": "Send", "ru": "Отправить", "cz": "Odeslat"},
+  "inbox.notSent": {"en": "The answer did not go out:", "ru": "Ответ не ушёл:", "cz": "Odpověď neodešla:"},
+  "inbox.notSentShort": {"en": "not sent", "ru": "не отправлено", "cz": "neodesláno"},
+  "inbox.sendFailed": {"en": "Could not send the answer", "ru": "Не удалось отправить ответ", "cz": "Odpověď se nepodařilo odeslat"},
 }
 
 export default translations

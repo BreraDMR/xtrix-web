@@ -26,6 +26,7 @@ import Analytics from './pages/Analytics'
 import Loyalty from './pages/Loyalty'
 import Settings from './pages/Settings'
 import NotificationSettings from './pages/NotificationSettings'
+import Inbox from './pages/Inbox'
 import Waitlist from './pages/Waitlist'
 import Campaigns from './pages/Campaigns'
 import AuditLog from './pages/AuditLog'
@@ -144,6 +145,7 @@ function App() {
           <Route path="loyalty" element={<Loyalty />} />
           <Route path="subscription" element={<Subscription />} />
           <Route path="notifications" element={<NotificationSettings />} />
+          <Route path="inbox" element={<Inbox />} />
           <Route path="waitlist" element={<Waitlist />} />
           <Route path="campaigns" element={<Campaigns />} />
           <Route path="audit" element={<AuditLog />} />

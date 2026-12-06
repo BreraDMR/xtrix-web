@@ -9,13 +9,13 @@ import { renderWithProviders, resetStores, signIn } from '../test/render'
 
 vi.mock('../api/client', () => ({ default: { get: vi.fn(), post: vi.fn() } }))
 
-const conversations: Schema<'ConversationOut'>[] = [
+const conversations: Schema<'InboxConversationOut'>[] = [
   { id: 1, channel: 'telegram', client_id: 5, client_name: 'Jana Nova', title: 'Jana', last_text: 'Can I come at 10?',
     last_message_at: '2026-12-06T09:00:00Z', unread: 2 },
   { id: 2, channel: 'telegram', client_id: null, client_name: null, title: 'Olga', last_text: 'Do you do lashes?',
     last_message_at: '2026-12-06T08:00:00Z', unread: 0 },
 ]
-let messages: Schema<'ConversationMessageOut'>[]
+let messages: Schema<'InboxMessageOut'>[]
 
 beforeEach(() => {
   vi.clearAllMocks(); resetStores(); signIn({ id: 2, role: 'business_owner' })
