@@ -62,3 +62,21 @@ it('says when an answer did not go out', async () => {
   await userEvent.click(screen.getByRole('button', { name: 'Send' }))
   expect(await screen.findByText(/did not go out/i)).toBeInTheDocument()
 })
+
+it('attaches a new contact to a client card', async () => {
+  vi.mocked(api.get).mockImplementation(async (url, config) => {
+    if (url === '/inbox/conversations') return { data: conversations }
+    if (url === '/inbox/conversations/2/messages') return { data: [] }
+    if (url === '/clients/') {
+      expect(config?.params).toMatchObject({ name: 'Olg' })
+      return { data: { items: [{ id: 9, full_name: 'Olga Kral' }], total: 1, page: 1, per_page: 10, pages: 1 } }
+    }
+    throw new Error(`unexpected ${url}`)
+  })
+  vi.mocked(api.post).mockResolvedValue({ data: { ...conversations[1], client_id: 9, client_name: 'Olga Kral' } })
+  renderWithProviders(<Inbox />)
+  await userEvent.click(await screen.findByRole('button', { name: /Olga/ }))
+  await userEvent.type(await screen.findByLabelText('Find the client'), 'Olg')
+  await userEvent.click(await screen.findByRole('button', { name: 'Olga Kral' }))
+  expect(api.post).toHaveBeenCalledWith('/inbox/conversations/2/client', { client_id: 9 })
+})
