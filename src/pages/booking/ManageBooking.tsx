@@ -11,6 +11,7 @@ import { INTL_LOCALE } from '../../components/booking/intl'
 import { useTranslation } from '../../hooks/useTranslation'
 import type { TranslationKey } from '../../i18n/translations'
 import type { PublicBookingManageOut, PublicBookingRescheduleIn } from '../../api/types'
+import TelegramOptIn from '../../components/booking/TelegramOptIn'
 import SaveToCabinet from '../../components/visitor/SaveToCabinet'
 import { formatCurrency, type Currency } from '../../utils/currency'
 import StatusBadge from '../../ui/StatusBadge'
@@ -393,6 +394,7 @@ function ManageBookingSession({ token }: { token: string | null }) {
       </section>
 
       <SaveToCabinet manageToken={token} />
+      {booking.telegram_available && booking.status === 'planned' && <TelegramOptIn manageToken={token} />}
 
       {notice && (
         <div

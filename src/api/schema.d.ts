@@ -1132,6 +1132,48 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/businesses/me/message-templates": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Templates */
+        get: operations["list_templates_businesses_me_message_templates_get"];
+        /** Save Template */
+        put: operations["save_template_businesses_me_message_templates_put"];
+        post?: never;
+        /**
+         * Reset Template
+         * @description Back to the built-in text; nothing to reset is fine too.
+         */
+        delete: operations["reset_template_businesses_me_message_templates_delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/businesses/me/message-templates/preview": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Preview Template
+         * @description The text as a client would get it, with sample values; nothing is saved or sent.
+         */
+        post: operations["preview_template_businesses_me_message_templates_preview_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/businesses/me/notification-deliveries": {
         parameters: {
             query?: never;
@@ -1309,6 +1351,66 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/businesses/me/shared-clients": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Clients of the owner's other salons
+         * @description Cards from the owner's other salons, when this salon and that one both share; not yet in this salon.
+         */
+        get: operations["search_shared_clients_businesses_me_shared_clients_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/businesses/me/shared-clients/{client_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Bring a shared client into this salon
+         * @description Adds the card to this salon; visits, notes, loyalty and consents of the other salon stay there.
+         */
+        post: operations["link_shared_client_businesses_me_shared_clients__client_id__post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/businesses/mine": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Salons of the owner
+         * @description The owner's salons; `active` is the one they work in now (everything else in the CRM is about it).
+         */
+        get: operations["list_my_salons_businesses_mine_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/businesses/{business_id}": {
         parameters: {
             query?: never;
@@ -1323,6 +1425,101 @@ export interface paths {
         post?: never;
         /** Delete business */
         delete: operations["delete_business_businesses__business_id__delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/businesses/{business_id}/activate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Work in another salon of the owner */
+        post: operations["activate_salon_businesses__business_id__activate_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/channels/accounts": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Accounts */
+        get: operations["list_accounts_channels_accounts_get"];
+        /**
+         * Save Account
+         * @description Store or replace the salon's account for this channel; the keys are encrypted first.
+         */
+        put: operations["save_account_channels_accounts_put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/channels/accounts/{channel_account_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Delete Account */
+        delete: operations["delete_account_channels_accounts__channel_account_id__delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/channels/accounts/{channel_account_id}/test": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Test Account
+         * @description A test message to the owner's own email or phone; only a real send verifies the account.
+         */
+        post: operations["test_account_channels_accounts__channel_account_id__test_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/channels/providers": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List Providers
+         * @description What a salon can plug in, the keys each provider needs and what its channel allows.
+         */
+        get: operations["list_providers_channels_providers_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
         options?: never;
         head?: never;
         patch?: never;
@@ -2372,6 +2569,97 @@ export interface paths {
         patch: operations["update_my_onboarding_onboarding_me_patch"];
         trace?: never;
     };
+    "/payments/connect": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Connect Status */
+        get: operations["connect_status_payments_connect_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/payments/connect/onboarding": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Connect Onboarding
+         * @description A one-time Stripe-hosted onboarding link for the salon's Express account.
+         */
+        post: operations["connect_onboarding_payments_connect_onboarding_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/platform/invoices/unpaid": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Unpaid Invoices */
+        get: operations["unpaid_invoices_platform_invoices_unpaid_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/platform/invoices/{invoice_id}/paid": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Mark Invoice Paid
+         * @description The transfer arrived: the invoice is paid and the plan runs its full period from the issue date.
+         */
+        post: operations["mark_invoice_paid_platform_invoices__invoice_id__paid_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/platform/stats": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Platform Stats */
+        get: operations["platform_stats_platform_stats_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/products/": {
         parameters: {
             query?: never;
@@ -2549,6 +2837,23 @@ export interface paths {
          * @description The visit keeps its service and master. The target is checked against the same availability rules as public booking while both rows are locked; on a conflict the old time stays unchanged. Repeating the request for the time already stored returns the booking without a second move or event.
          */
         post: operations["reschedule_managed_booking_public_booking_management_reschedule_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/public/booking-management/telegram": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** A one-time link that ties the guest's Telegram chat to the salon's bot */
+        post: operations["telegram_link_for_booking_public_booking_management_telegram_post"];
         delete?: never;
         options?: never;
         head?: never;
@@ -3450,6 +3755,27 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/subscriptions/bank-transfer": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Pay By Bank Transfer
+         * @description An invoice to pay by transfer instead of a card (I3). The plan works until the invoice is due,
+         *     then the CRM is read-only until a platform admin marks the money as received.
+         */
+        post: operations["pay_by_bank_transfer_subscriptions_bank_transfer_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/subscriptions/checkout/create-session": {
         parameters: {
             query?: never;
@@ -3493,6 +3819,40 @@ export interface paths {
         };
         /** Get Subscription History */
         get: operations["get_subscription_history_subscriptions_history_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/subscriptions/invoices": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Invoices */
+        get: operations["list_invoices_subscriptions_invoices_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/subscriptions/invoices/{invoice_id}/pdf": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Invoice Pdf */
+        get: operations["invoice_pdf_subscriptions_invoices__invoice_id__pdf_get"];
         put?: never;
         post?: never;
         delete?: never;
@@ -3707,6 +4067,85 @@ export interface paths {
         put?: never;
         post?: never;
         delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/telegram/2fa": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Telegram Login Codes
+         * @description Turn the login code on or off. Both ways need a fresh code from the bot: a stolen session alone
+         *     can neither drop the second factor nor point it at a chat nobody reads.
+         */
+        put: operations["telegram_login_codes_telegram_2fa_put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/telegram/2fa/code": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Telegram Settings Code
+         * @description Send a code to the linked chat; turning login codes on or off asks for it.
+         */
+        post: operations["telegram_settings_code_telegram_2fa_code_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/telegram/link": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Telegram Link
+         * @description A one-time link for the bot, good for 15 minutes; opening it in Telegram links that chat.
+         */
+        post: operations["telegram_link_telegram_link_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/telegram/me": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Telegram Status */
+        get: operations["telegram_status_telegram_me_get"];
+        put?: never;
+        post?: never;
+        /** Telegram Unlink */
+        delete: operations["telegram_unlink_telegram_me_delete"];
         options?: never;
         head?: never;
         patch?: never;
@@ -4972,6 +5411,59 @@ export interface components {
             /** User Name */
             user_name?: string | null;
         };
+        /** BankTransferIn */
+        BankTransferIn: {
+            /** Plan Id */
+            plan_id: number;
+        };
+        /**
+         * BankTransferOut
+         * @description The invoice to pay by transfer, with the account to send the money to.
+         */
+        BankTransferOut: {
+            /** Bank Account */
+            bank_account: string;
+            /** Base */
+            base?: string | null;
+            buyer: components["schemas"]["InvoiceParty"];
+            /** Currency */
+            currency: string;
+            /**
+             * Due On
+             * Format: date
+             */
+            due_on: string;
+            /** Id */
+            id: number;
+            /**
+             * Issued On
+             * Format: date
+             */
+            issued_on: string;
+            /** Lines */
+            lines: components["schemas"]["InvoiceLine"][];
+            /**
+             * Method
+             * @default card
+             */
+            method: string;
+            /** Number */
+            number: string;
+            /** Paid At */
+            paid_at?: string | null;
+            seller: components["schemas"]["InvoiceParty"];
+            /**
+             * Supplied On
+             * Format: date
+             */
+            supplied_on: string;
+            /** Total */
+            total: string;
+            /** Vat */
+            vat?: string | null;
+            /** Vat Rate */
+            vat_rate?: string | null;
+        };
         /** BasicMedicalInfo */
         BasicMedicalInfo: {
             /** Allergies */
@@ -5174,6 +5666,10 @@ export interface components {
             assistant_gender: string;
             /** Assistant Name */
             assistant_name?: string | null;
+            /** Billing Address */
+            billing_address?: string | null;
+            /** Billing Name */
+            billing_name?: string | null;
             /**
              * Booking Horizon Days
              * @description How many days ahead clients can book
@@ -5200,8 +5696,12 @@ export interface components {
             currency: string;
             /** Description */
             description?: string | null;
+            /** Dic */
+            dic?: string | null;
             /** Email */
             email?: string | null;
+            /** Ico */
+            ico?: string | null;
             /** Id */
             id: number;
             /**
@@ -5245,6 +5745,11 @@ export interface components {
             /** Phone */
             phone?: string | null;
             /**
+             * Share Clients
+             * @default false
+             */
+            share_clients: boolean;
+            /**
              * Specialist Category
              * @description beauty|wellness|healthcare, from specialist_type; null when not picked
              */
@@ -5272,6 +5777,16 @@ export interface components {
              * @description Empty = default name for the interface language
              */
             assistant_name?: string | null;
+            /**
+             * Billing Address
+             * @description Address on invoices; empty = the salon address
+             */
+            billing_address?: string | null;
+            /**
+             * Billing Name
+             * @description Legal name on invoices; empty = the salon name
+             */
+            billing_name?: string | null;
             /** Booking Horizon Days */
             booking_horizon_days?: number | null;
             /** Booking Lead Time Minutes */
@@ -5282,8 +5797,18 @@ export interface components {
             currency?: string | null;
             /** Description */
             description?: string | null;
+            /**
+             * Dic
+             * @description VAT id (DIČ)
+             */
+            dic?: string | null;
             /** Email */
             email?: string | null;
+            /**
+             * Ico
+             * @description Company id (IČO)
+             */
+            ico?: string | null;
             /** Late Cancel Window Hours */
             late_cancel_window_hours?: number | null;
             /** Name */
@@ -5300,6 +5825,11 @@ export interface components {
             noshow_rule_threshold?: number | null;
             /** Phone */
             phone?: string | null;
+            /**
+             * Share Clients
+             * @description Share client cards with the owner's other salons that share too
+             */
+            share_clients?: boolean | null;
             /** @description Main specialty, one of GET /specialist-profiles/types; the front can shape the UI by its category; null clears it */
             specialist_type?: components["schemas"]["SpecialistType"] | null;
             /**
@@ -5561,6 +6091,78 @@ export interface components {
             earned: string | null;
             /** Spent */
             spent: string | null;
+        };
+        /** ChannelAccountIn */
+        ChannelAccountIn: {
+            /**
+             * Channel
+             * @enum {string}
+             */
+            channel: "email" | "sms" | "whatsapp" | "telegram";
+            /** Credentials */
+            credentials: {
+                [key: string]: string;
+            };
+            /**
+             * Provider
+             * @enum {string}
+             */
+            provider: "smtp" | "twilio" | "telegram_bot";
+            /** Sender */
+            sender: string;
+        };
+        /** ChannelAccountOut */
+        ChannelAccountOut: {
+            /** Channel */
+            channel: string;
+            /** Credential Fields */
+            credential_fields: string[];
+            /** Id */
+            id: number;
+            /** Last Error */
+            last_error?: string | null;
+            /** Provider */
+            provider: string;
+            /** Sender */
+            sender: string;
+            /** Status */
+            status: string;
+        };
+        /** ChannelAccountTestOut */
+        ChannelAccountTestOut: {
+            account: components["schemas"]["ChannelAccountOut"];
+            /** Error */
+            error?: string | null;
+            /** Result */
+            result: string;
+        };
+        /** ChannelAccountsOut */
+        ChannelAccountsOut: {
+            /** Accounts */
+            accounts: components["schemas"]["ChannelAccountOut"][];
+            /** Keys Available */
+            keys_available: boolean;
+        };
+        /** ChannelCapabilitiesOut */
+        ChannelCapabilitiesOut: {
+            /** Can Start Conversation */
+            can_start_conversation: boolean;
+            /** Max Length */
+            max_length: number | null;
+            /** Needs Template */
+            needs_template: boolean;
+            /** Reply Window Hours */
+            reply_window_hours: number | null;
+        };
+        /** ChannelProviderOut */
+        ChannelProviderOut: {
+            capabilities: components["schemas"]["ChannelCapabilitiesOut"];
+            /** Channel */
+            channel: string;
+            /** Credential Fields */
+            credential_fields: string[];
+            /** Provider */
+            provider: string;
         };
         /**
          * ClientAttendanceOut
@@ -7735,6 +8337,75 @@ export interface components {
             /** Type */
             type: string;
         };
+        /** InvoiceLine */
+        InvoiceLine: {
+            /** Description */
+            description: string;
+            /** Period */
+            period?: string | null;
+            /** Total */
+            total: string;
+        };
+        /** InvoiceOut */
+        InvoiceOut: {
+            /** Base */
+            base?: string | null;
+            buyer: components["schemas"]["InvoiceParty"];
+            /** Currency */
+            currency: string;
+            /**
+             * Due On
+             * Format: date
+             */
+            due_on: string;
+            /** Id */
+            id: number;
+            /**
+             * Issued On
+             * Format: date
+             */
+            issued_on: string;
+            /** Lines */
+            lines: components["schemas"]["InvoiceLine"][];
+            /**
+             * Method
+             * @default card
+             */
+            method: string;
+            /** Number */
+            number: string;
+            /** Paid At */
+            paid_at?: string | null;
+            seller: components["schemas"]["InvoiceParty"];
+            /**
+             * Supplied On
+             * Format: date
+             */
+            supplied_on: string;
+            /** Total */
+            total: string;
+            /** Vat */
+            vat?: string | null;
+            /** Vat Rate */
+            vat_rate?: string | null;
+        };
+        /** InvoiceParty */
+        InvoiceParty: {
+            /** Address */
+            address?: string | null;
+            /** Bank Account */
+            bank_account?: string | null;
+            /** Dic */
+            dic?: string | null;
+            /** Ico */
+            ico?: string | null;
+            /** Name */
+            name: string;
+            /** Registry */
+            registry?: string | null;
+            /** Vat Payer */
+            vat_payer?: boolean | null;
+        };
         /** LegacyVisitCurrencyConfirmIn */
         LegacyVisitCurrencyConfirmIn: {
             /** Currency */
@@ -7791,6 +8462,8 @@ export interface components {
              * @default false
              */
             requires_2fa: boolean;
+            /** Second Factor */
+            second_factor?: ("totp" | "telegram") | null;
             /**
              * Token Type
              * @default bearer
@@ -8360,6 +9033,75 @@ export interface components {
             /** Next Before */
             next_before?: number | null;
         };
+        /** MessageTemplateOut */
+        MessageTemplateOut: {
+            /** Body */
+            body: string;
+            /** Customized */
+            customized: boolean;
+            /** Default Body */
+            default_body: string;
+            /** Default Subject */
+            default_subject: string;
+            /** Kind */
+            kind: string;
+            /** Language */
+            language: string;
+            /** Subject */
+            subject: string;
+        };
+        /** MessageTemplatePreviewIn */
+        MessageTemplatePreviewIn: {
+            /** Body */
+            body: string;
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "booking_created" | "booking_reminder" | "booking_changed" | "booking_cancelled";
+            /**
+             * Language
+             * @enum {string}
+             */
+            language: "en" | "ru" | "cz";
+            /** Subject */
+            subject: string;
+        };
+        /** MessageTemplatePreviewOut */
+        MessageTemplatePreviewOut: {
+            /** Subject */
+            subject: string;
+            /** Text */
+            text: string;
+        };
+        /** MessageTemplateSaveIn */
+        MessageTemplateSaveIn: {
+            /** Body */
+            body: string;
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "booking_created" | "booking_reminder" | "booking_changed" | "booking_cancelled";
+            /**
+             * Language
+             * @enum {string}
+             */
+            language: "en" | "ru" | "cz";
+            /** Subject */
+            subject: string;
+        };
+        /** MessageTemplatesOut */
+        MessageTemplatesOut: {
+            /** Footer */
+            footer: {
+                [key: string]: string;
+            };
+            /** Templates */
+            templates: components["schemas"]["MessageTemplateOut"][];
+            /** Variables */
+            variables: string[];
+        };
         /** ModerationRequest */
         ModerationRequest: {
             /**
@@ -8656,6 +9398,18 @@ export interface components {
             /** Welcome Dismissed */
             welcome_dismissed?: boolean | null;
         };
+        /**
+         * OwnedSalonOut
+         * @description One of the owner's salons (N3); active = the one the owner works in now.
+         */
+        OwnedSalonOut: {
+            /** Active */
+            active: boolean;
+            /** Id */
+            id: number;
+            /** Name */
+            name: string;
+        };
         /** PaginatedResponse[AuditLogOut] */
         PaginatedResponse_AuditLogOut_: {
             /** Items */
@@ -8888,6 +9642,24 @@ export interface components {
             /** Message */
             message: string;
         };
+        /** PaymentConnectLinkOut */
+        PaymentConnectLinkOut: {
+            /** Url */
+            url: string;
+        };
+        /** PaymentConnectStatusOut */
+        PaymentConnectStatusOut: {
+            /** Available */
+            available: boolean;
+            /** Charges Enabled */
+            charges_enabled: boolean;
+            /** Connected */
+            connected: boolean;
+            /** Details Submitted */
+            details_submitted: boolean;
+            /** Payouts Enabled */
+            payouts_enabled: boolean;
+        };
         /** PaymentCurrencyValue */
         PaymentCurrencyValue: {
             /** Count */
@@ -8978,6 +9750,81 @@ export interface components {
             locale?: ("en" | "ru" | "cz") | null;
             /** Text */
             text: string;
+        };
+        /**
+         * PlatformSalonStats
+         * @description One salon's load over the asked period. Counts only - never client data.
+         */
+        PlatformSalonStats: {
+            /** Ai Failed */
+            ai_failed: number;
+            /** Ai Requests */
+            ai_requests: number;
+            /** Business Id */
+            business_id: number;
+            /** Clients */
+            clients: number;
+            /** Created At */
+            created_at?: string | null;
+            /** Errors */
+            errors: number;
+            /** File Bytes */
+            file_bytes: number;
+            /** Files */
+            files: number;
+            /** Is Demo */
+            is_demo: boolean;
+            /** Messages Failed */
+            messages_failed: number;
+            /** Messages Sent */
+            messages_sent: number;
+            /** Name */
+            name: string;
+            /** Owner Email */
+            owner_email?: string | null;
+            /** Staff */
+            staff: number;
+            /** Visits Period */
+            visits_period: number;
+            /** Visits Total */
+            visits_total: number;
+        };
+        /** PlatformStatsOut */
+        PlatformStatsOut: {
+            /** Days */
+            days: number;
+            /** Items */
+            items: components["schemas"]["PlatformSalonStats"][];
+            /** Page */
+            page: number;
+            /** Pages */
+            pages: number;
+            /** Per Page */
+            per_page: number;
+            /** Total */
+            total: number;
+            totals: components["schemas"]["PlatformTotals"];
+        };
+        /** PlatformTotals */
+        PlatformTotals: {
+            /** Ai Failed */
+            ai_failed: number;
+            /** Ai Requests */
+            ai_requests: number;
+            /** Businesses */
+            businesses: number;
+            /** Errors */
+            errors: number;
+            /** File Bytes */
+            file_bytes: number;
+            /** Files */
+            files: number;
+            /** Messages Failed */
+            messages_failed: number;
+            /** Messages Sent */
+            messages_sent: number;
+            /** Visits Period */
+            visits_period: number;
         };
         /** PointsUsageTrendItem */
         PointsUsageTrendItem: {
@@ -9442,6 +10289,11 @@ export interface components {
             start: string;
             /** Status */
             status: string;
+            /**
+             * Telegram Available
+             * @default false
+             */
+            telegram_available: boolean;
             /** Timezone */
             timezone: string;
             /**
@@ -9698,6 +10550,11 @@ export interface components {
             id: number;
             /** Position */
             position?: string | null;
+        };
+        /** PublicTelegramLinkOut */
+        PublicTelegramLinkOut: {
+            /** Url */
+            url: string;
         };
         /** PublicUnsubscribeOut */
         PublicUnsubscribeOut: {
@@ -10940,6 +11797,22 @@ export interface components {
              */
             specialist_ids?: number[] | null;
         };
+        /**
+         * SharedClientOut
+         * @description A client card from another salon of the same owner, offered to bring over (N3).
+         */
+        SharedClientOut: {
+            /** Contact Email */
+            contact_email?: string | null;
+            /** Contact Phone */
+            contact_phone?: string | null;
+            /** Full Name */
+            full_name?: string | null;
+            /** Id */
+            id: number;
+            /** Salon Name */
+            salon_name: string;
+        };
         /** SmartInsightsResponse */
         SmartInsightsResponse: {
             /** Insights */
@@ -11343,6 +12216,47 @@ export interface components {
              */
             plan_id?: number | null;
         };
+        /** TelegramLinkOut */
+        TelegramLinkOut: {
+            /**
+             * Expires At
+             * Format: date-time
+             */
+            expires_at: string;
+            /** Url */
+            url: string;
+        };
+        /** TelegramLoginCodesIn */
+        TelegramLoginCodesIn: {
+            /**
+             * Code
+             * @description Six-digit code the bot sent for this change
+             */
+            code: string;
+            /** Enabled */
+            enabled: boolean;
+        };
+        /** TelegramLoginCodesOut */
+        TelegramLoginCodesOut: {
+            /** Login Codes */
+            login_codes: boolean;
+        };
+        /** TelegramStatusOut */
+        TelegramStatusOut: {
+            /** Bot Username */
+            bot_username?: string | null;
+            /** Linked */
+            linked: boolean;
+            /** Linked At */
+            linked_at?: string | null;
+            /**
+             * Login Codes
+             * @default false
+             */
+            login_codes: boolean;
+            /** Username */
+            username?: string | null;
+        };
         /** TokenRefresh */
         TokenRefresh: {
             /** Refresh Token */
@@ -11503,6 +12417,33 @@ export interface components {
              * @description 6-digit TOTP code
              */
             token: string;
+        };
+        /**
+         * UnpaidInvoiceOut
+         * @description A bank transfer invoice waiting for the money, for platform admins (I3).
+         */
+        UnpaidInvoiceOut: {
+            buyer: components["schemas"]["InvoiceParty"];
+            /** Currency */
+            currency: string;
+            /**
+             * Due On
+             * Format: date
+             */
+            due_on: string;
+            /** Id */
+            id: number;
+            /**
+             * Issued On
+             * Format: date
+             */
+            issued_on: string;
+            /** Number */
+            number: string;
+            /** Payer Email */
+            payer_email?: string | null;
+            /** Total */
+            total: string;
         };
         /** UnsubscribeIn */
         UnsubscribeIn: {
@@ -15242,6 +16183,139 @@ export interface operations {
             };
         };
     };
+    list_templates_businesses_me_message_templates_get: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MessageTemplatesOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    save_template_businesses_me_message_templates_put: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["MessageTemplateSaveIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MessageTemplateOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    reset_template_businesses_me_message_templates_delete: {
+        parameters: {
+            query: {
+                kind: "booking_created" | "booking_reminder" | "booking_changed" | "booking_cancelled";
+                language: "en" | "ru" | "cz";
+            };
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    preview_template_businesses_me_message_templates_preview_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["MessageTemplatePreviewIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MessageTemplatePreviewOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     list_notification_deliveries_businesses_me_notification_deliveries_get: {
         parameters: {
             query?: {
@@ -15719,6 +16793,90 @@ export interface operations {
             };
         };
     };
+    search_shared_clients_businesses_me_shared_clients_get: {
+        parameters: {
+            query?: {
+                search?: string;
+            };
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SharedClientOut"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    link_shared_client_businesses_me_shared_clients__client_id__post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path: {
+                client_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_my_salons_businesses_mine_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OwnedSalonOut"][];
+                };
+            };
+        };
+    };
     get_business_businesses__business_id__get: {
         parameters: {
             query?: never;
@@ -15818,6 +16976,189 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    activate_salon_businesses__business_id__activate_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path: {
+                business_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BusinessOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_accounts_channels_accounts_get: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ChannelAccountsOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    save_account_channels_accounts_put: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ChannelAccountIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ChannelAccountOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    delete_account_channels_accounts__channel_account_id__delete: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path: {
+                channel_account_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    test_account_channels_accounts__channel_account_id__test_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path: {
+                channel_account_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ChannelAccountTestOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_providers_channels_providers_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ChannelProviderOut"][];
                 };
             };
         };
@@ -18740,6 +20081,169 @@ export interface operations {
             };
         };
     };
+    connect_status_payments_connect_get: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaymentConnectStatusOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    connect_onboarding_payments_connect_onboarding_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaymentConnectLinkOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    unpaid_invoices_platform_invoices_unpaid_get: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["UnpaidInvoiceOut"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    mark_invoice_paid_platform_invoices__invoice_id__paid_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path: {
+                invoice_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InvoiceOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    platform_stats_platform_stats_get: {
+        parameters: {
+            query?: {
+                /** @description Period: visits booked, messages and AI requests made in the last N days */
+                days?: number;
+                sort?: "visits_period" | "messages_sent" | "messages_failed" | "ai_requests" | "errors" | "file_bytes" | "clients" | "staff" | "created_at" | "name";
+                page?: number;
+                per_page?: number;
+            };
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PlatformStatsOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     list_products_products__get: {
         parameters: {
             query?: {
@@ -19219,6 +20723,38 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["PublicBookingManageOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    telegram_link_for_booking_public_booking_management_telegram_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "X-Booking-Token"?: string | null;
+                "Accept-Language"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PublicTelegramLinkOut"];
                 };
             };
             /** @description Validation Error */
@@ -21432,6 +22968,41 @@ export interface operations {
             };
         };
     };
+    pay_by_bank_transfer_subscriptions_bank_transfer_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["BankTransferIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BankTransferOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     create_checkout_session_subscriptions_checkout_create_session_post: {
         parameters: {
             query?: {
@@ -21517,6 +23088,70 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["SubscriptionOut"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_invoices_subscriptions_invoices_get: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InvoiceOut"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    invoice_pdf_subscriptions_invoices__invoice_id__pdf_get: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path: {
+                invoice_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/pdf": unknown;
                 };
             };
             /** @description Validation Error */
@@ -21940,6 +23575,150 @@ export interface operations {
                 content: {
                     "application/json": components["schemas"]["TransactionOut"][];
                 };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    telegram_login_codes_telegram_2fa_put: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TelegramLoginCodesIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TelegramLoginCodesOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    telegram_settings_code_telegram_2fa_code_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    telegram_link_telegram_link_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TelegramLinkOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    telegram_status_telegram_me_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TelegramStatusOut"];
+                };
+            };
+        };
+    };
+    telegram_unlink_telegram_me_delete: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
             /** @description Validation Error */
             422: {
