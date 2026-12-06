@@ -1055,6 +1055,28 @@ export type TranslationKey =
   | 'salary.completed'
   | 'salary.pending'
   | 'salary.failed'
+  | 'settings.payroll'
+  | 'settings.payroll_description'
+  | 'settings.payroll_materials'
+  | 'settings.payroll_materials_none'
+  | 'settings.payroll_materials_full'
+  | 'settings.payroll_materials_commission'
+  | 'settings.payroll_tips'
+  | 'settings.payroll_tips_description'
+  | 'settings.payroll_tips_share'
+  | 'visits.tip'
+  | 'visits.tip_given'
+  | 'visits.tip_amount'
+  | 'visits.tip_save'
+  | 'visits.tip_saved'
+  | 'visits.tip_error'
+  | 'salary.materials'
+  | 'salary.tips'
+  | 'salary.warning_payment_missing'
+  | 'salary.warning_payment_review'
+  | 'salary.warning_materials_currency'
+  | 'inventory.currency'
+  | 'inventory.currency_salon'
   | 'salary.deleteAdjustmentConfirm'
   | 'salary.noAdjustments'
   | 'salary.noPayments'
@@ -3746,6 +3768,28 @@ const translations: Record<TranslationKey, Record<'en' | 'ru' | 'cz', string>> =
   'salary.remainingAmount': { en: 'Remaining Amount', ru: 'Остаток к выплате', cz: 'Zbývající částka' },
   'salary.exceedsRemaining': { en: 'Amount exceeds remaining amount', ru: 'Сумма превышает остаток', cz: 'Částka překračuje zbývající částku' },
   'salary.paymentNotes': { en: 'Payment notes', ru: 'Дополнительная информация о выплате', cz: 'Poznámky k platbě' },
+  'settings.payroll': { en: 'Payroll', ru: 'Зарплата', cz: 'Mzdy' },
+  'settings.payroll_description': { en: 'How materials and tips count in the masters\' pay. A period keeps the rules it was first calculated with.', ru: 'Как материалы и чаевые идут в зарплату мастеров. Период сохраняет правила, с которыми его посчитали впервые.', cz: 'Jak se materiál a spropitné promítají do mezd. Období si ponechá pravidla, se kterými bylo poprvé spočítáno.' },
+  'settings.payroll_materials': { en: 'Materials written off on visits', ru: 'Материалы, списанные на визитах', cz: 'Materiál odepsaný při návštěvách' },
+  'settings.payroll_materials_none': { en: 'Do not deduct', ru: 'Не вычитать', cz: 'Neodečítat' },
+  'settings.payroll_materials_full': { en: 'Deduct the full cost from the master', ru: 'Вычитать всю стоимость с мастера', cz: 'Odečíst celou cenu od mistra' },
+  'settings.payroll_materials_commission': { en: 'Deduct in proportion to the master\'s percentage', ru: 'Вычитать пропорционально проценту мастера', cz: 'Odečíst poměrně podle procenta mistra' },
+  'settings.payroll_tips': { en: 'Tips', ru: 'Чаевые', cz: 'Spropitné' },
+  'settings.payroll_tips_description': { en: 'Adds a tip field to completed visits; tips go to the masters\' pay', ru: 'Поле «чаевые» в завершённом визите; чаевые идут в зарплату мастеров', cz: 'Pole „spropitné“ u dokončené návštěvy; spropitné jde do mezd mistrů' },
+  'settings.payroll_tips_share': { en: 'Master\'s part of a tip, %', ru: 'Доля мастера в чаевых, %', cz: 'Podíl mistra na spropitném, %' },
+  'visits.tip': { en: 'Tip', ru: 'Чаевые', cz: 'Spropitné' },
+  'visits.tip_given': { en: 'There was a tip', ru: 'Были чаевые', cz: 'Bylo spropitné' },
+  'visits.tip_amount': { en: 'Tip amount', ru: 'Сумма чаевых', cz: 'Částka spropitného' },
+  'visits.tip_save': { en: 'Save tip', ru: 'Сохранить чаевые', cz: 'Uložit spropitné' },
+  'visits.tip_saved': { en: 'Tip saved', ru: 'Чаевые сохранены', cz: 'Spropitné uloženo' },
+  'visits.tip_error': { en: 'Could not save the tip', ru: 'Не удалось сохранить чаевые', cz: 'Spropitné se nepodařilo uložit' },
+  'salary.materials': { en: 'Materials', ru: 'Материалы', cz: 'Materiál' },
+  'salary.tips': { en: 'Tips', ru: 'Чаевые', cz: 'Spropitné' },
+  'salary.warning_payment_missing': { en: 'Attention: payment data not entered, counted at the price after discounts', ru: 'Внимание: данные об оплате не внесены, посчитано по цене после скидок', cz: 'Pozor: údaje o platbě nejsou zadány, počítáno z ceny po slevách' },
+  'salary.warning_payment_review': { en: 'The payment needs checking, counted at the price after discounts', ru: 'Оплату нужно проверить, посчитано по цене после скидок', cz: 'Platbu je třeba zkontrolovat, počítáno z ceny po slevách' },
+  'salary.warning_materials_currency': { en: 'Materials priced in another currency were not deducted', ru: 'Материалы в другой валюте не вычтены', cz: 'Materiál v jiné měně nebyl odečten' },
+  'inventory.currency': { en: 'Price currency', ru: 'Валюта цены', cz: 'Měna ceny' },
+  'inventory.currency_salon': { en: 'Salon currency', ru: 'Валюта салона', cz: 'Měna salonu' },
   'salary.deleteAdjustmentConfirm': { en: 'Delete this adjustment?', ru: 'Удалить начисление?', cz: 'Smazat tento příplatek?' },
   'salary.noAdjustments': { en: 'No adjustments', ru: 'Нет начислений/удержаний', cz: 'Žádné příplatky ani srážky' },
   'salary.noPayments': { en: 'No payments', ru: 'Нет выплат', cz: 'Žádné platby' },

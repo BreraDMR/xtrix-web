@@ -1,4 +1,5 @@
 import { format } from 'date-fns'
+import VisitTipField from './VisitTipField'
 import { useState, useEffect, useId, useRef } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import api from '../api/client'
@@ -1227,6 +1228,8 @@ export default function VisitForm({ visitId, onSuccess, onCancel, initialDateSta
           {fieldError('payment_method')}
         </div>
       )}
+
+      {visitId && formData.status === 'completed' && <VisitTipField visitId={visitId} />}
 
       <div>
         <label htmlFor={fid('note')} className={labelClass}>{t('visits.notes')}</label>

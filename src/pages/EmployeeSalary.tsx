@@ -18,10 +18,12 @@ import Button from '../ui/Button'
 import Tabs from '../ui/Tabs'
 import StatusBadge from '../ui/StatusBadge'
 import { paymentMethodTone, salaryPaymentTone, salaryStatusTone } from '../utils/statusPill'
+import type { PayrollWarnings } from '../api/types'
 
 interface SalaryAdjustment {
   id: number
-  type: 'bonus' | 'penalty' | 'overtime' | 'allowance' | 'deduction'
+  // materials and tips are lines the calculation writes itself and replaces on every recount (F1.1)
+  type: 'bonus' | 'penalty' | 'overtime' | 'allowance' | 'deduction' | 'materials' | 'tips'
   amount: number
   description?: string
   created_at: string
@@ -63,7 +65,11 @@ interface SalaryCalculation {
   calculated_by_id?: number
   adjustments?: SalaryAdjustment[]
   payments?: SalaryPayment[]
+  warnings?: PayrollWarnings
 }
+
+const AUTO_ADJUSTMENTS = new Set(['materials', 'tips'])
+const WARNINGS = ['payment_missing', 'payment_review', 'materials_currency'] as const
 
 export default function EmployeeSalary() {
   const { id } = useParams<{ id: string }>()
@@ -202,7 +208,10 @@ export default function EmployeeSalary() {
       case 'allowance':
         return 'text-[var(--workspace-accent)]'
       case 'deduction':
+      case 'materials':
         return 'text-[var(--tint-amber-ink)]'
+      case 'tips':
+        return 'text-[var(--tint-green-ink)]'
       default:
         return 'text-gray-600'
     }
@@ -295,7 +304,19 @@ export default function EmployeeSalary() {
                   </div>
                 </div>
 
-                {}
+                {WARNINGS.some((kind) => currentSalary.warnings?.[kind]?.length) && (
+                  <div role="status" className="mb-4 space-y-1 rounded-md border border-[var(--tint-amber-ink)] p-3 text-sm text-[var(--tint-amber-ink)]">
+                    {WARNINGS.map((kind) => {
+                      const ids = currentSalary.warnings?.[kind] ?? []
+                      return ids.length ? (
+                        <p key={kind}>
+                          {t(`salary.warning_${kind}`)}: {ids.map((visitId) => `#${visitId}`).join(', ')}
+                        </p>
+                      ) : null
+                    })}
+                  </div>
+                )}
+
                 <div className="border-t border-gray-200 pt-4 mt-4 dark:border-gray-700">
                   <h3 className="font-semibold text-gray-900 mb-3 dark:text-gray-100">{t('salary.breakdown')}</h3>
                   <div className="space-y-2">
@@ -549,14 +570,15 @@ export default function EmployeeSalary() {
                         {formatCurrency(adj.amount, currency)}
                       </span>
                     </div>
-                    {adj.description && (
+                    {/* the automatic lines carry an English service note - the type label says it all */}
+                    {adj.description && !AUTO_ADJUSTMENTS.has(adj.type) && (
                       <p className="text-sm text-gray-600 mt-1 dark:text-gray-400">{adj.description}</p>
                     )}
                     <p className="text-xs text-gray-500 mt-1 dark:text-gray-400">
                       {new Date(adj.created_at).toLocaleString()}
                     </p>
                   </div>
-                  <button
+                  {!AUTO_ADJUSTMENTS.has(adj.type) && <button
                     onClick={() => {
                       if (confirm(t('salary.deleteAdjustmentConfirm'))) {
                         deleteAdjustmentMutation.mutate(adj.id)
@@ -566,7 +588,7 @@ export default function EmployeeSalary() {
                     disabled={deleteAdjustmentMutation.isPending}
                   >
                     <LuTrash2 className="w-5 h-5" />
-                  </button>
+                  </button>}
                 </div>
               ))}
             </div>

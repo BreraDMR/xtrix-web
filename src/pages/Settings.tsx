@@ -16,6 +16,7 @@ import api from '../api/client'
 import { CURRENCIES, Currency, getCurrencySymbol } from '../utils/currency'
 import LoadingSpinner from '../components/LoadingSpinner'
 import PasswordCard from '../components/settings/PasswordCard'
+import PayrollSettingsCard from '../components/settings/PayrollSettingsCard'
 import type { TranslationKey } from '../i18n/translations'
 import type { UserPreferencesUpdate } from '../api/types'
 import { PREFERENCES_KEY, usePreferences, useSetUiLanguage } from '../hooks/useUiLanguage'
@@ -326,6 +327,7 @@ export default function Settings() {
             </div>
           </Card>
         )}
+        {business && user?.role === 'business_owner' && <PayrollSettingsCard />}
 
         {preferences && (
         <Card id="settings-notifications" className="scroll-mt-6 p-5 sm:p-6 target:border-[var(--workspace-accent)]">
