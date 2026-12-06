@@ -12,6 +12,8 @@ export default function LanguageSwitcher() {
 
   const languages = [
     { code: 'cs' as const, label: 'CZ' },
+    { code: 'pl' as const, label: 'PL' },
+    { code: 'de' as const, label: 'DE' },
     { code: 'ru' as const, label: 'RU' },
     { code: 'en' as const, label: 'EN' },
   ]

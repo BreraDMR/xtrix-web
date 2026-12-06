@@ -21,7 +21,7 @@ const business = (assistant_name: string | null, assistant_gender = 'female') =>
 
 describe('effective assistant name', () => {
   it('has a default name per UI language, same as the API', () => {
-    expect(DEFAULT_ASSISTANT_NAMES).toEqual({ ru: 'Сашенька', cs: 'Saška', en: 'Sasha' })
+    expect(DEFAULT_ASSISTANT_NAMES).toEqual({ ru: 'Сашенька', cs: 'Saška', en: 'Sasha', pl: 'Sasza', de: 'Sascha' })
   })
 
   it("takes the business's own name and gender", () => {

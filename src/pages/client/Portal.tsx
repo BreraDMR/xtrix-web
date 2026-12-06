@@ -22,6 +22,7 @@ import { formatCurrency, type Currency } from '../../utils/currency'
 import { clearPortalToken, portalHeaders, readPortalToken } from '../../utils/portalSession'
 import StatusBadge from '../../ui/StatusBadge'
 import { VISIT_STATUS_TONE } from '../../utils/statusPill'
+import type { Locale } from '../../store/localeStore'
 
 const STATUS_KEYS: Record<string, TranslationKey> = {
   planned: 'bookingManage.status.planned',
@@ -30,7 +31,7 @@ const STATUS_KEYS: Record<string, TranslationKey> = {
   in_progress: 'bookingManage.status.in_progress',
 }
 
-function formatDateTime(iso: string, timeZone: string, locale: 'en' | 'ru' | 'cs'): string {
+function formatDateTime(iso: string, timeZone: string, locale: Locale): string {
   return new Intl.DateTimeFormat(INTL_LOCALE[locale], {
     dateStyle: 'full',
     timeStyle: 'short',
@@ -38,7 +39,7 @@ function formatDateTime(iso: string, timeZone: string, locale: 'en' | 'ru' | 'cs
   }).format(new Date(iso))
 }
 
-function formatDate(iso: string, locale: 'en' | 'ru' | 'cs'): string {
+function formatDate(iso: string, locale: Locale): string {
   return new Intl.DateTimeFormat(INTL_LOCALE[locale], { dateStyle: 'medium' }).format(new Date(iso))
 }
 

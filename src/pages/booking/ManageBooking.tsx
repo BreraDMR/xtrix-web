@@ -16,6 +16,7 @@ import SaveToCabinet from '../../components/visitor/SaveToCabinet'
 import { formatCurrency, type Currency } from '../../utils/currency'
 import StatusBadge from '../../ui/StatusBadge'
 import { VISIT_STATUS_TONE } from '../../utils/statusPill'
+import type { Locale } from '../../store/localeStore'
 
 const TOKEN_KEY = 'booking_manage_token'
 const CUTOFF_MS = 24 * 60 * 60 * 1000
@@ -73,7 +74,7 @@ function localInputValue(iso: string): string {
   return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}T${pad(date.getHours())}:${pad(date.getMinutes())}`
 }
 
-function formatDateTime(iso: string, timeZone: string, locale: 'en' | 'ru' | 'cs'): string {
+function formatDateTime(iso: string, timeZone: string, locale: Locale): string {
   return new Intl.DateTimeFormat(INTL_LOCALE[locale], {
     dateStyle: 'full',
     timeStyle: 'short',
@@ -81,7 +82,7 @@ function formatDateTime(iso: string, timeZone: string, locale: 'en' | 'ru' | 'cs
   }).format(new Date(iso))
 }
 
-function formatDate(iso: string, locale: 'en' | 'ru' | 'cs'): string {
+function formatDate(iso: string, locale: Locale): string {
   return new Intl.DateTimeFormat(INTL_LOCALE[locale], { dateStyle: 'medium' }).format(new Date(iso))
 }
 

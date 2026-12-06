@@ -1,4 +1,4 @@
-import { useLocaleStore } from '../store/localeStore'
+import { useLocaleStore, type Locale } from '../store/localeStore'
 import translations, { TranslationKey } from '../i18n/translations'
 
 export function useTranslation() {
@@ -51,7 +51,7 @@ const SPECIALIST_TYPE_MAP: Record<string, TranslationKey> = {
   'oncologist': 'specialistType.oncologist',
 }
 
-export function getTranslatedSpecialistType(type: string, locale: 'en' | 'ru' | 'cs' = 'en'): string {
+export function getTranslatedSpecialistType(type: string, locale: Locale = 'en'): string {
   const key = SPECIALIST_TYPE_MAP[type]
   if (key) {
     return translations[key]?.[locale] || translations[key]?.en || type

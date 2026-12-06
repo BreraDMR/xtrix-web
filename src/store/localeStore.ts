@@ -1,6 +1,6 @@
 import { create } from 'zustand'
 
-export type Locale = 'en' | 'ru' | 'cs'
+export type Locale = 'en' | 'ru' | 'cs' | 'pl' | 'de'
 
 const getInitialLocale = (): Locale => {
   if (typeof window === 'undefined') return 'en'
@@ -11,13 +11,15 @@ const getInitialLocale = (): Locale => {
     localStorage.setItem('app_locale', 'cs')
     return 'cs'
   }
-  if (saved && (saved === 'en' || saved === 'ru' || saved === 'cs')) {
+  if (saved && ['en', 'ru', 'cs', 'pl', 'de'].includes(saved)) {
     return saved as Locale
   }
   
   const browserLang = navigator.language.split('-')[0].toLowerCase()
   if (browserLang === 'ru') return 'ru'
   if (browserLang === 'cs') return 'cs'
+  if (browserLang === 'pl') return 'pl'
+  if (browserLang === 'de') return 'de'
   
   return 'en'
 }
