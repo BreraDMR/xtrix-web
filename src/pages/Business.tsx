@@ -16,6 +16,10 @@ import Button from '../ui/Button'
 import StatusBadge from '../ui/StatusBadge'
 import Tabs from '../ui/Tabs'
 import FeatureSwitches from '../components/business/FeatureSwitches'
+import StripeConnectCard from '../components/business/StripeConnectCard'
+import ChannelAccountsCard from '../components/business/ChannelAccountsCard'
+import SalonsCard from '../components/business/SalonsCard'
+import SharedClientsCard from '../components/business/SharedClientsCard'
 
 export default function Business() {
   const { user } = useAuthStore()
@@ -158,6 +162,10 @@ export default function Business() {
             </div>
           </div>
           <PublicBookingCard />
+          {user?.role === 'business_owner' && <StripeConnectCard />}
+          {user?.role === 'business_owner' && <ChannelAccountsCard />}
+          {user?.role === 'business_owner' && <SalonsCard />}
+          {user?.role === 'business_owner' && <SharedClientsCard />}
         </div>
         )}
         </>

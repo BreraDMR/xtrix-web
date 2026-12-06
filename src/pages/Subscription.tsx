@@ -15,6 +15,9 @@ import { formatDays } from '../utils/plural'
 import type { Schema, EntitlementsUsageOut } from '../api/types'
 import Button from '../ui/Button'
 import StatusBadge from '../ui/StatusBadge'
+import InvoicesCard from '../components/subscription/InvoicesCard'
+import BankTransferButton from '../components/subscription/BankTransferButton'
+import InvoiceDetailsCard from '../components/subscription/InvoiceDetailsCard'
 
 type Subscription = Schema<'SubscriptionOut'>
 type SubscriptionPlan = Schema<'SubscriptionPlanOut'>
@@ -490,6 +493,9 @@ function LegacySubscription() {
                 >
                   {isCurrentPlan(plan) ? t('subscription.currentPlan') : t('subscription.subscribe')}
                 </Button>
+                {user?.role === 'business_owner' && !isCurrentPlan(plan) && (
+                  <BankTransferButton planId={plan.id} disabled={loading} />
+                )}
               </div>
             ))}
           </div>
@@ -524,7 +530,12 @@ function LegacySubscription() {
         </div>
       )}
 
-      {}
+      {user?.role === 'business_owner' && (
+        <div className="mt-8 grid gap-6">
+          <InvoicesCard />
+          <InvoiceDetailsCard />
+        </div>
+      )}
       {subscriptionHistory && subscriptionHistory.length > 1 && (
         <div className="mt-8">
           <h2 className="text-xl font-semibold mb-4">
