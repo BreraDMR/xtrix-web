@@ -6129,7 +6129,7 @@ export interface components {
              * Provider
              * @enum {string}
              */
-            provider: "smtp" | "twilio" | "telegram_bot";
+            provider: "smtp" | "twilio" | "bulkgate" | "telegram_bot";
             /** Sender */
             sender: string;
         };
@@ -6139,6 +6139,8 @@ export interface components {
             channel: string;
             /** Credential Fields */
             credential_fields: string[];
+            /** Delivery Report Url */
+            delivery_report_url?: string | null;
             /** Id */
             id: number;
             /** Last Error */
