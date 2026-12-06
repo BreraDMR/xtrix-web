@@ -113,6 +113,8 @@ export default function Settings() {
     { code: 'en', label: 'English', native: 'English' },
     { code: 'ru', label: 'Russian', native: 'Русский' },
     { code: 'cs', label: 'Czech', native: 'Čeština' },
+    { code: 'pl', label: 'Polish', native: 'Polski' },
+    { code: 'de', label: 'German', native: 'Deutsch' },
   ]
 
   // saved to the account, not just this browser - e-mails to you use it as well

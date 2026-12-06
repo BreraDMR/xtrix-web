@@ -18,6 +18,8 @@ const CLIENT_LANGUAGES: { code: ClientLanguage; label: string }[] = [
   { code: 'cs', label: 'Čeština' },
   { code: 'en', label: 'English' },
   { code: 'ru', label: 'Русский' },
+  { code: 'pl', label: 'Polski' },
+  { code: 'de', label: 'Deutsch' },
 ]
 
 interface ClientFormProps {
