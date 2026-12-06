@@ -75,3 +75,15 @@ it('shows a preview with sample values', async () => {
   })
   expect(await screen.findByText(/Hello Anna Smith/)).toBeInTheDocument()
 })
+
+it('edits the Polish and German texts too', async () => {
+  list.templates = ['en', 'ru', 'cs', 'pl', 'de'].map((language) => item('booking_created', language))
+  list.footer = { ...list.footer, pl: 'Wysłano z Xtrix', de: 'Gesendet mit Xtrix' }
+  renderWithProviders(<MessageTemplatesCard />)
+  await screen.findByLabelText('Subject')
+  for (const language of ['pl', 'de']) {
+    await userEvent.selectOptions(screen.getByLabelText('Language'), language)
+    expect(screen.getByLabelText('Subject')).toHaveValue(`Default booking_created ${language}`)
+  }
+  expect(screen.getByText(/Gesendet mit Xtrix/)).toBeInTheDocument()
+})
