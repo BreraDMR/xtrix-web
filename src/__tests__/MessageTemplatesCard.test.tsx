@@ -21,9 +21,9 @@ beforeEach(() => {
   vi.clearAllMocks(); resetStores(); signIn({ id: 2, role: 'business_owner' })
   list = {
     variables: ['name', 'when', 'service', 'team', 'link', 'sign'],
-    footer: { en: 'Sent from Xtrix', ru: 'Отправлено из Xtrix', cz: 'Odesláno z Xtrix' },
+    footer: { en: 'Sent from Xtrix', ru: 'Отправлено из Xtrix', cs: 'Odesláno z Xtrix' },
     templates: ['booking_created', 'booking_reminder'].flatMap((kind) =>
-      ['en', 'ru', 'cz'].map((language) => item(kind, language, kind === 'booking_reminder' && language === 'cz'))),
+      ['en', 'ru', 'cs'].map((language) => item(kind, language, kind === 'booking_reminder' && language === 'cs'))),
   }
   vi.mocked(api.get).mockImplementation(async (url) => {
     if (url === '/businesses/me/message-templates') return { data: list }
@@ -58,11 +58,11 @@ it('brings a changed text back to the default', async () => {
   vi.mocked(api.delete).mockResolvedValue({ data: null })
   renderWithProviders(<MessageTemplatesCard />)
   await userEvent.selectOptions(await screen.findByLabelText('Message'), 'booking_reminder')
-  await userEvent.selectOptions(screen.getByLabelText('Language'), 'cz')
-  expect(screen.getByLabelText('Subject')).toHaveValue('My booking_reminder cz')
+  await userEvent.selectOptions(screen.getByLabelText('Language'), 'cs')
+  expect(screen.getByLabelText('Subject')).toHaveValue('My booking_reminder cs')
   await userEvent.click(screen.getByRole('button', { name: 'Back to the default' }))
   expect(api.delete).toHaveBeenCalledWith('/businesses/me/message-templates',
-    { params: { kind: 'booking_reminder', language: 'cz' } })
+    { params: { kind: 'booking_reminder', language: 'cs' } })
 })
 
 it('shows a preview with sample values', async () => {

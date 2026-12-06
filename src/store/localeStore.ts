@@ -1,18 +1,23 @@
 import { create } from 'zustand'
 
-export type Locale = 'en' | 'ru' | 'cz'
+export type Locale = 'en' | 'ru' | 'cs'
 
 const getInitialLocale = (): Locale => {
   if (typeof window === 'undefined') return 'en'
   
   const saved = localStorage.getItem('app_locale')
-  if (saved && (saved === 'en' || saved === 'ru' || saved === 'cz')) {
+  if (saved === 'cz') {
+    // Czech was saved as "cz" before the switch to the ISO code
+    localStorage.setItem('app_locale', 'cs')
+    return 'cs'
+  }
+  if (saved && (saved === 'en' || saved === 'ru' || saved === 'cs')) {
     return saved as Locale
   }
   
   const browserLang = navigator.language.split('-')[0].toLowerCase()
   if (browserLang === 'ru') return 'ru'
-  if (browserLang === 'cs') return 'cz'
+  if (browserLang === 'cs') return 'cs'
   
   return 'en'
 }

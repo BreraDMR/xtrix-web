@@ -244,7 +244,7 @@ export default function Layout() {
             <span id="visit-created-title" className="font-semibold">{t('visits.created')}</span>
             <span className="min-w-0 text-[var(--workspace-muted)] [overflow-wrap:anywhere]">
               {[createdVisit.client_name, createdVisit.date_start && format(new Date(createdVisit.date_start), 'PPp',
-                { locale: locale === 'ru' ? ru : locale === 'cz' ? cs : enUS })].filter(Boolean).join(' · ')}
+                { locale: locale === 'ru' ? ru : locale === 'cs' ? cs : enUS })].filter(Boolean).join(' · ')}
             </span>
             <span className="ml-auto flex items-center gap-1">
               {canCreateVisit && <Button variant="quiet" className="!min-h-0 !py-1" onClick={() => setOpenedVisit(createdVisit.id)}>{t('visits.openVisit')}</Button>}

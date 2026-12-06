@@ -262,13 +262,13 @@ describe('plan card', () => {
   })
 
   it('sends the UI language with the request', async () => {
-    useLocaleStore.setState({ locale: 'cz' })
+    useLocaleStore.setState({ locale: 'cs' })
     vi.mocked(api.post).mockResolvedValue({ data: bookingPlan() })
     renderWithProviders(<AssistantLauncher />)
     await openPanel()
     await ask('Zapiš Kláru')
     await waitFor(() => expect(api.post).toHaveBeenCalledWith('/assistant/plan', expect.objectContaining({
-      text: 'Zapiš Kláru', locale: 'cz', conversation_id: 'conv-1', client_request_id: expect.any(String),
+      text: 'Zapiš Kláru', locale: 'cs', conversation_id: 'conv-1', client_request_id: expect.any(String),
     })))
   })
 

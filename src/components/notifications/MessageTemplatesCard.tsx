@@ -16,7 +16,7 @@ type Template = Schema<'MessageTemplateOut'>
 type Preview = Schema<'MessageTemplatePreviewOut'>
 
 const QUERY_KEY = ['message-templates']
-const LANGUAGES = ['en', 'ru', 'cz'] as const
+const LANGUAGES = ['en', 'ru', 'cs'] as const
 const kindLabel = (kind: string) => `templates.kind.${kind}` as TranslationKey
 
 // The salon's own wording of visit messages. Xtrix adds its line under every one of them, so the

@@ -183,8 +183,8 @@ export default function DayGrid({
   const zone = timeZone || Intl.DateTimeFormat().resolvedOptions().timeZone
   const dayKey = zonedDayKey(day, zone)
   const timeline = dayTimeline(dayKey, zone)
-  const dateLocale = locale === 'ru' ? ru : locale === 'cz' ? cs : enUS
-  const title = format(parseISO(dayKey), locale === 'cz' ? 'EEEE d. MMMM' : 'EEEE, d MMMM', { locale: dateLocale })
+  const dateLocale = locale === 'ru' ? ru : locale === 'cs' ? cs : enUS
+  const title = format(parseISO(dayKey), locale === 'cs' ? 'EEEE d. MMMM' : 'EEEE, d MMMM', { locale: dateLocale })
   const now = useNow()
   const nowTop = now >= timeline.start && now < timeline.end
     ? ((now - timeline.start) / 3_600_000) * hourHeight

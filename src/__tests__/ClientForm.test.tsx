@@ -19,14 +19,14 @@ describe('ClientForm', () => {
   })
 
   it('creates a client with the language of their messages', async () => {
-    useLocaleStore.setState({ locale: 'cz' })
+    useLocaleStore.setState({ locale: 'cs' })
     vi.mocked(api.post).mockResolvedValue({ data: {} })
     const onSuccess = vi.fn()
     renderWithProviders(<ClientForm onSuccess={onSuccess} onCancel={() => {}} />)
 
     // a new client starts with the staff's UI language
     const language = screen.getByLabelText(/jazyk zpráv/i) as HTMLSelectElement
-    expect(language.value).toBe('cz')
+    expect(language.value).toBe('cs')
 
     await userEvent.type(screen.getByLabelText(/jméno a příjmení/i), 'John Doe')
     await userEvent.selectOptions(language, 'en')

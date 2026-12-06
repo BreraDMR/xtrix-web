@@ -20,7 +20,7 @@ describe('language switcher', () => {
   })
 
   it('closes on Escape and gives focus back to the toggle', async () => {
-    act(() => useLocaleStore.getState().setLocale('cz'))
+    act(() => useLocaleStore.getState().setLocale('cs'))
     renderWithProviders(<LanguageSwitcher />)
     const toggle = screen.getByRole('button', { name: 'CZ, Jazyk' })
     await userEvent.click(toggle)

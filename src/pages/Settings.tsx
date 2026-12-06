@@ -31,7 +31,7 @@ const TIMEZONES = ['UTC', 'Europe/Prague', 'Europe/Moscow', 'Europe/Kiev', 'Euro
 function timeZoneLabel(timeZone: string, locale: Locale): string {
   if (timeZone === 'UTC') return 'UTC'
   try {
-    const name = new Intl.DateTimeFormat(locale === 'cz' ? 'cs' : locale, { timeZone, timeZoneName: 'longGeneric' })
+    const name = new Intl.DateTimeFormat(locale === 'cs' ? 'cs' : locale, { timeZone, timeZoneName: 'longGeneric' })
       .formatToParts(new Date()).find((part) => part.type === 'timeZoneName')?.value
     return name ? `${timeZone} — ${name}` : timeZone
   } catch {
@@ -112,7 +112,7 @@ export default function Settings() {
   const languages: { code: Locale; label: string; native: string }[] = [
     { code: 'en', label: 'English', native: 'English' },
     { code: 'ru', label: 'Russian', native: 'Русский' },
-    { code: 'cz', label: 'Czech', native: 'Čeština' },
+    { code: 'cs', label: 'Czech', native: 'Čeština' },
   ]
 
   // saved to the account, not just this browser - e-mails to you use it as well

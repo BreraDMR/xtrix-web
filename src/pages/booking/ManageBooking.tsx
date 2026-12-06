@@ -73,7 +73,7 @@ function localInputValue(iso: string): string {
   return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}T${pad(date.getHours())}:${pad(date.getMinutes())}`
 }
 
-function formatDateTime(iso: string, timeZone: string, locale: 'en' | 'ru' | 'cz'): string {
+function formatDateTime(iso: string, timeZone: string, locale: 'en' | 'ru' | 'cs'): string {
   return new Intl.DateTimeFormat(INTL_LOCALE[locale], {
     dateStyle: 'full',
     timeStyle: 'short',
@@ -81,7 +81,7 @@ function formatDateTime(iso: string, timeZone: string, locale: 'en' | 'ru' | 'cz
   }).format(new Date(iso))
 }
 
-function formatDate(iso: string, locale: 'en' | 'ru' | 'cz'): string {
+function formatDate(iso: string, locale: 'en' | 'ru' | 'cs'): string {
   return new Intl.DateTimeFormat(INTL_LOCALE[locale], { dateStyle: 'medium' }).format(new Date(iso))
 }
 

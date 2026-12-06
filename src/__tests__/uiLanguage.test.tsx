@@ -36,10 +36,10 @@ describe('UI language', () => {
   })
 
   it('saves the login-page language for an account without one', async () => {
-    useLocaleStore.setState({ locale: 'cz' })
+    useLocaleStore.setState({ locale: 'cs' })
     vi.mocked(api.get).mockImplementation(routes({ '/user-preferences/me': preferences(null) }))
     renderWithProviders(<SyncProbe />)
-    await waitFor(() => expect(api.put).toHaveBeenCalledWith('/user-preferences/me', { language: 'cz' }))
+    await waitFor(() => expect(api.put).toHaveBeenCalledWith('/user-preferences/me', { language: 'cs' }))
   })
 
   it('switching language in Settings saves it to the account', async () => {
@@ -48,7 +48,7 @@ describe('UI language', () => {
 
     await userEvent.click(await screen.findByRole('button', { name: /čeština/i }))
 
-    expect(useLocaleStore.getState().locale).toBe('cz')
-    await waitFor(() => expect(api.put).toHaveBeenCalledWith('/user-preferences/me', { language: 'cz' }))
+    expect(useLocaleStore.getState().locale).toBe('cs')
+    await waitFor(() => expect(api.put).toHaveBeenCalledWith('/user-preferences/me', { language: 'cs' }))
   })
 })

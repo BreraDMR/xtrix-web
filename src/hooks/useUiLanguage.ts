@@ -8,7 +8,7 @@ import { useLocaleStore, type Locale } from '../store/localeStore'
 // e-mails to the user go out in it too. The locale store just mirrors it for this tab.
 export const PREFERENCES_KEY = ['user-preferences']
 
-const isLocale = (value: unknown): value is Locale => value === 'en' || value === 'ru' || value === 'cz'
+const isLocale = (value: unknown): value is Locale => value === 'en' || value === 'ru' || value === 'cs'
 
 export function usePreferences(enabled = true) {
   return useQuery<UserPreferencesOut>({

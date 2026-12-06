@@ -15,7 +15,7 @@ import { contactErrors, contactsFromClient, contactsPayload, type ContactRow } f
 
 // native names on purpose - this is the client's language, not ours
 const CLIENT_LANGUAGES: { code: ClientLanguage; label: string }[] = [
-  { code: 'cz', label: 'Čeština' },
+  { code: 'cs', label: 'Čeština' },
   { code: 'en', label: 'English' },
   { code: 'ru', label: 'Русский' },
 ]

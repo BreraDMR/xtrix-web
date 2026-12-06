@@ -42,7 +42,7 @@ const STATUS_TONE: Record<string, StatusTone> = {
   conflict: 'danger',
 }
 
-function formatDateTime(value: string, locale: 'en' | 'ru' | 'cz', timeZone?: string) {
+function formatDateTime(value: string, locale: 'en' | 'ru' | 'cs', timeZone?: string) {
   return new Intl.DateTimeFormat(INTL_LOCALE[locale], {
     dateStyle: 'medium',
     timeStyle: 'short',
@@ -50,7 +50,7 @@ function formatDateTime(value: string, locale: 'en' | 'ru' | 'cz', timeZone?: st
   }).format(new Date(value))
 }
 
-function formatDateRange(entry: WaitlistEntryOut, locale: 'en' | 'ru' | 'cz') {
+function formatDateRange(entry: WaitlistEntryOut, locale: 'en' | 'ru' | 'cs') {
   const formatter = new Intl.DateTimeFormat(INTL_LOCALE[locale], { dateStyle: 'medium', timeZone: 'UTC' })
   const from = formatter.format(new Date(`${entry.preferred_date_from}T00:00:00Z`))
   if (!entry.preferred_date_to) return from

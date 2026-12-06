@@ -67,8 +67,8 @@ export default function VisitDetailsDialog({
   const offsets = dayTimeline(current.day, timeZone).minutes !== 1440
   const label = (iso: string) => timelineLabel(iso, timeZone, offsets)
   const endIso = span !== null ? new Date(new Date(visit.date_start).getTime() + span).toISOString() : null
-  const dateLocale = locale === 'ru' ? ru : locale === 'cz' ? cs : enUS
-  const dayLabel = format(parseISO(current.day), locale === 'cz' ? 'EEEE d. MMMM' : 'EEEE, d MMMM', { locale: dateLocale })
+  const dateLocale = locale === 'ru' ? ru : locale === 'cs' ? cs : enUS
+  const dayLabel = format(parseISO(current.day), locale === 'cs' ? 'EEEE d. MMMM' : 'EEEE, d MMMM', { locale: dateLocale })
   const services = [...(visit.items ?? [])].sort((a, b) => a.position - b.position)
   const price = visit.price === null || visit.price === undefined ? '—' : formatCurrency(visit.price, currency)
 

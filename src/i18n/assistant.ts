@@ -6,7 +6,7 @@ import type { BusinessOut } from '../api/types'
 export type AssistantGender = 'female' | 'male' | 'neuter'
 export const ASSISTANT_GENDERS: AssistantGender[] = ['female', 'male', 'neuter']
 export const DEFAULT_ASSISTANT_GENDER: AssistantGender = 'female'
-export const DEFAULT_ASSISTANT_NAMES: Record<Locale, string> = { ru: 'Сашенька', cz: 'Saška', en: 'Sasha' }
+export const DEFAULT_ASSISTANT_NAMES: Record<Locale, string> = { ru: 'Сашенька', cs: 'Saška', en: 'Sasha' }
 export const ASSISTANT_NAME_MAX = 30
 
 export type AssistantPersona = { name: string; gender: AssistantGender; isDefault: boolean }
@@ -25,7 +25,7 @@ export function effectiveAssistant(
 
 // Phrases for the chat, laid out like an i18next namespace: {{var}} placeholders and the gender
 // as context (key_female / key_male / key_neuter), so it can move to i18next as is.
-// English has one form; ru and cz need the verb in the assistant's gender.
+// English has one form; ru and cs need the verb in the assistant's gender.
 const en = {
   visitBooked: '{{name}} booked the visit',
   visitMoved: '{{name}} moved the visit',
@@ -256,7 +256,7 @@ const ru: Record<string, string> = {
   audio_too_large: 'Запись слишком большая, уложитесь в минуту',
 }
 
-const cz: Record<string, string> = {
+const cs: Record<string, string> = {
   visitBooked_female: '{{name}} zapsala návštěvu',
   visitBooked_male: '{{name}} zapsal návštěvu',
   visitBooked_neuter: '{{name}} zapsalo návštěvu',
@@ -389,7 +389,7 @@ const cz: Record<string, string> = {
   audio_too_large: 'Nahrávka je moc velká, vejděte se do minuty',
 }
 
-export const assistantResources: Record<Locale, Record<string, string>> = { en, ru, cz }
+export const assistantResources: Record<Locale, Record<string, string>> = { en, ru, cs }
 
 export type AssistantTextOptions = { name?: string; gender?: AssistantGender } & Record<string, string | number | undefined>
 

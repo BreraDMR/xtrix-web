@@ -69,7 +69,7 @@ describe('NotificationSettings message types', () => {
     const { unmount } = renderWithProviders(<NotificationSettings />)
     expect(await screen.findByLabelText(/поздравления с днём рождения/i)).toBeInTheDocument()
     unmount()
-    useLocaleStore.setState({ locale: 'cz' })
+    useLocaleStore.setState({ locale: 'cs' })
     renderWithProviders(<NotificationSettings />)
     expect(await screen.findByLabelText(/přání k narozeninám/i)).toBeInTheDocument()
   })

@@ -5791,7 +5791,7 @@ export interface components {
             address?: string | null;
             /**
              * Assistant Gender
-             * @description female|male|neuter, for verb forms in ru/cz
+             * @description female|male|neuter, for verb forms in ru/cs
              */
             assistant_gender?: ("female" | "male" | "neuter") | null;
             /**
@@ -6298,9 +6298,9 @@ export interface components {
             gender?: string | null;
             /**
              * Language
-             * @description Language of messages sent to the client: en, ru, cz; empty = the salon's language
+             * @description Language of messages sent to the client: en, ru, cs; empty = the salon's language
              */
-            language?: ("en" | "ru" | "cz") | null;
+            language?: ("en" | "ru" | "cs") | null;
             /** Location Lat */
             location_lat?: number | null;
             /** Location Lon */
@@ -6381,11 +6381,11 @@ export interface components {
             id: number;
             /**
              * Language
-             * @description Language of messages sent to the client: en, ru, cz
+             * @description Language of messages sent to the client: en, ru, cs
              * @default ru
              * @enum {string}
              */
-            language: "en" | "ru" | "cz";
+            language: "en" | "ru" | "cs";
             /** Location Lat */
             location_lat?: number | null;
             /** Location Lon */
@@ -6498,11 +6498,11 @@ export interface components {
             id: number;
             /**
              * Language
-             * @description Language of messages sent to the client: en, ru, cz
+             * @description Language of messages sent to the client: en, ru, cs
              * @default ru
              * @enum {string}
              */
-            language: "en" | "ru" | "cz";
+            language: "en" | "ru" | "cs";
             /** Location Lat */
             location_lat?: number | null;
             /** Location Lon */
@@ -6884,7 +6884,7 @@ export interface components {
              */
             gender?: string | null;
             /** Language */
-            language?: ("en" | "ru" | "cz") | null;
+            language?: ("en" | "ru" | "cs") | null;
             /** Location Lat */
             location_lat?: number | null;
             /** Location Lon */
@@ -7001,7 +7001,7 @@ export interface components {
             /** Gender */
             gender?: ("male" | "female" | "other") | null;
             /** Language */
-            language?: ("en" | "ru" | "cz") | null;
+            language?: ("en" | "ru" | "cs") | null;
             /** Ref */
             ref?: string | null;
         };
@@ -9137,7 +9137,7 @@ export interface components {
              * Language
              * @enum {string}
              */
-            language: "en" | "ru" | "cz";
+            language: "en" | "ru" | "cs";
             /** Subject */
             subject: string;
         };
@@ -9161,7 +9161,7 @@ export interface components {
              * Language
              * @enum {string}
              */
-            language: "en" | "ru" | "cz";
+            language: "en" | "ru" | "cs";
             /** Subject */
             subject: string;
         };
@@ -9821,7 +9821,7 @@ export interface components {
              * Locale
              * @description Language of the answer; Accept-Language when left out
              */
-            locale?: ("en" | "ru" | "cz") | null;
+            locale?: ("en" | "ru" | "cs") | null;
             /** Text */
             text: string;
         };
@@ -12538,7 +12538,7 @@ export interface components {
             /** Gender */
             gender?: ("male" | "female" | "other") | null;
             /** Language */
-            language?: ("en" | "ru" | "cz") | null;
+            language?: ("en" | "ru" | "cs") | null;
         };
         /** UsePointsRequest */
         UsePointsRequest: {
@@ -12758,7 +12758,7 @@ export interface components {
             id: number;
             /**
              * Language
-             * @description UI language (en, ru, cz) - e-mails to this user use it
+             * @description UI language (en, ru, cs) - e-mails to this user use it
              */
             language?: string | null;
             /**
@@ -12814,7 +12814,7 @@ export interface components {
             /** Export Format */
             export_format?: ("csv" | "excel" | "json") | null;
             /** Language */
-            language?: ("en" | "ru" | "cz") | null;
+            language?: ("en" | "ru" | "cs") | null;
             /** Notification Email */
             notification_email?: string | null;
             /** Push Notifications */
@@ -16318,7 +16318,7 @@ export interface operations {
         parameters: {
             query: {
                 kind: "booking_created" | "booking_reminder" | "booking_changed" | "booking_cancelled";
-                language: "en" | "ru" | "cz";
+                language: "en" | "ru" | "cs";
             };
             header?: {
                 "Accept-Language"?: string | null;

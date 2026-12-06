@@ -30,7 +30,7 @@ const STATUS_KEYS: Record<string, TranslationKey> = {
   in_progress: 'bookingManage.status.in_progress',
 }
 
-function formatDateTime(iso: string, timeZone: string, locale: 'en' | 'ru' | 'cz'): string {
+function formatDateTime(iso: string, timeZone: string, locale: 'en' | 'ru' | 'cs'): string {
   return new Intl.DateTimeFormat(INTL_LOCALE[locale], {
     dateStyle: 'full',
     timeStyle: 'short',
@@ -38,7 +38,7 @@ function formatDateTime(iso: string, timeZone: string, locale: 'en' | 'ru' | 'cz
   }).format(new Date(iso))
 }
 
-function formatDate(iso: string, locale: 'en' | 'ru' | 'cz'): string {
+function formatDate(iso: string, locale: 'en' | 'ru' | 'cs'): string {
   return new Intl.DateTimeFormat(INTL_LOCALE[locale], { dateStyle: 'medium' }).format(new Date(iso))
 }
 

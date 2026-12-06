@@ -51,7 +51,7 @@ const SPECIALIST_TYPE_MAP: Record<string, TranslationKey> = {
   'oncologist': 'specialistType.oncologist',
 }
 
-export function getTranslatedSpecialistType(type: string, locale: 'en' | 'ru' | 'cz' = 'en'): string {
+export function getTranslatedSpecialistType(type: string, locale: 'en' | 'ru' | 'cs' = 'en'): string {
   const key = SPECIALIST_TYPE_MAP[type]
   if (key) {
     return translations[key]?.[locale] || translations[key]?.en || type
