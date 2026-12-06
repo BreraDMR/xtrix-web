@@ -207,6 +207,7 @@ export default function BookingPage() {
   const [selectedStaffId, setSelectedStaffId] = useState<number | null>(null)
   const [selectedSlot, setSelectedSlot] = useState<PublicSlotOut | null>(null)
   const [details, setDetails] = useState<ContactDetails>(EMPTY_DETAILS)
+  const [answers, setAnswers] = useState<Record<string, unknown>>({})
   const [requestId, setRequestId] = useState<string | null>(null)
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [submitError, setSubmitError] = useState<unknown>(null)
@@ -377,6 +378,7 @@ export default function BookingPage() {
       marketing_consent: details.marketingConsent,
       processing_consent: details.processingConsent,
       client_request_id: id,
+      ...(Object.keys(answers).length > 0 ? { fields: answers } : {}),
     }
 
     setIsSubmitting(true)
@@ -402,6 +404,7 @@ export default function BookingPage() {
     setSelectedStaffId(null)
     setSelectedSlot(null)
     setDetails(EMPTY_DETAILS)
+    setAnswers({})
     setRequestId(null)
     setIsSubmitting(false)
     setSubmitError(null)
@@ -578,6 +581,9 @@ export default function BookingPage() {
               <ContactStep
                 value={details}
                 onChange={setDetails}
+                fields={business.fields}
+                answers={answers}
+                onAnswersChange={setAnswers}
                 onSubmit={handleContactSubmit}
                 onBack={() => setStep('time')}
               />

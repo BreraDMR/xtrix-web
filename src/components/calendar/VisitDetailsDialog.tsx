@@ -4,6 +4,7 @@ import { cs, enUS, ru } from 'date-fns/locale'
 import api from '../../api/client'
 import { apiErrorMessage, apiErrorStatus } from '../../api/errors'
 import FormError from '../FormError'
+import ClientFields from '../clients/ClientFields'
 import Button from '../../ui/Button'
 import { useTranslation } from '../../hooks/useTranslation'
 import { useLabels } from '../../i18n/labels'
@@ -199,6 +200,11 @@ export default function VisitDetailsDialog({
             <dd className="min-w-0 tabular-nums">{price}</dd>
           </div>
         </dl>
+
+        {visit.client_id != null && (
+          <ClientFields clientId={visit.client_id} where="visit"
+            className="mt-4 border-t border-[var(--workspace-line)] pt-4" />
+        )}
 
         {canManage && (
           <section aria-label={t('calendar.attendanceTitle')} className="mt-4 border-t border-[var(--workspace-line)] pt-4">

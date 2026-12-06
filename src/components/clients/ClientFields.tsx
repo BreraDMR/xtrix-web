@@ -7,30 +7,23 @@ import type { Schema } from '../../api/types'
 import { useWorkspaceAccessContext } from '../../hooks/useWorkspaceAccess'
 import { useTranslation } from '../../hooks/useTranslation'
 import Button from '../../ui/Button'
-import Input from '../../ui/Input'
-import Select from '../../ui/Select'
 import { CLIENT_FIELDS_KEY } from '../business/clientFields'
+import FieldInput from './FieldInput'
+import { emptyValue as empty, type FieldValue as Value } from './fieldValue'
 
 type Field = Schema<'ClientFieldOut'>
 type FieldValue = Schema<'ClientFieldValueOut'>
-type Value = string | number | boolean | string[] | null
+// the client card shows the card fields, the visit window the ones marked for the visit
+type Where = 'card' | 'visit'
 
-const empty = (value: Value | undefined) =>
-  value === undefined || value === null || value === '' || (Array.isArray(value) && value.length === 0)
+// The salon's own fields of a client (D1.2, D1.4). Values are this salon's; a cleared value is sent as null.
+type Props = { clientId: number; where?: Where; className?: string }
 
-// what an <input> shows; the api keeps ISO date-times with seconds, datetime-local wants minutes
-function inputValue(field: Field, value: Value | undefined): string {
-  if (empty(value)) return ''
-  if (field.kind === 'datetime') return String(value).slice(0, 16)
-  return String(value)
+export default function ClientFields({ clientId, where = 'card', className = '' }: Props) {
+  return <ClientFieldsEditor key={clientId} clientId={clientId} where={where} className={className} />
 }
 
-// The salon's own fields in the client card (D1.2). Values are this salon's; a cleared value is sent as null.
-export default function ClientFields({ clientId }: { clientId: number }) {
-  return <ClientFieldsEditor key={clientId} clientId={clientId} />
-}
-
-function ClientFieldsEditor({ clientId }: { clientId: number }) {
+function ClientFieldsEditor({ clientId, where, className }: Required<Props>) {
   const { t } = useTranslation()
   const queryClient = useQueryClient()
   const access = useWorkspaceAccessContext()
@@ -40,9 +33,12 @@ function ClientFieldsEditor({ clientId }: { clientId: number }) {
     queryKey: CLIENT_FIELDS_KEY,
     queryFn: async () => (await api.get<Field[]>('/businesses/me/client-fields')).data,
   })
+  const shown = (fields.data ?? []).filter((field) => (where === 'visit' ? field.in_visit : field.in_card))
+  // no field to show here, no need for the values (the visit window opens on every visit)
   const values = useQuery<FieldValue[]>({
     queryKey: valuesKey,
     queryFn: async () => (await api.get<FieldValue[]>(`/clients/${clientId}/fields`)).data,
+    enabled: shown.length > 0,
   })
   const [draft, setDraft] = useState<Record<number, Value>>({})
   const [error, setError] = useState('')
@@ -79,69 +75,15 @@ function ClientFieldsEditor({ clientId }: { clientId: number }) {
     },
   })
 
-  const shown = (fields.data ?? []).filter((field) => field.in_card)
   if (!fields.data || !values.data || shown.length === 0) return null
 
   return (
-    <div className="space-y-3">
+    <div className={`space-y-3 ${className}`.trim()}>
       <h2 className="text-base font-semibold text-[var(--workspace-ink)]">{t('clientFields.title')}</h2>
-      {shown.map((field) => {
-        const id = `client-field-${field.id}`
-        const value = current(field.id)
-        const title = field.required ? `${field.label} *` : field.label
-        if (field.kind === 'checkbox') {
-          return (
-            <label key={field.id} className="flex items-center gap-2 text-sm text-[var(--workspace-ink)]">
-              <input type="checkbox" disabled={!canEdit} checked={value === true}
-                onChange={(e) => change(field.id, e.target.checked)} />
-              {title}
-            </label>
-          )
-        }
-        if (field.kind === 'multiselect') {
-          const picked = Array.isArray(value) ? value : []
-          return (
-            <fieldset key={field.id}>
-              <legend className="text-sm font-medium text-[var(--workspace-ink)]">{title}</legend>
-              <div className="mt-1 flex flex-wrap gap-3">
-                {(field.options ?? []).map((option) => (
-                  <label key={option} className="flex items-center gap-1 text-sm">
-                    <input type="checkbox" disabled={!canEdit} checked={picked.includes(option)}
-                      onChange={(e) => change(field.id, e.target.checked
-                        ? [...picked, option] : picked.filter((item) => item !== option))} />
-                    {option}
-                  </label>
-                ))}
-              </div>
-            </fieldset>
-          )
-        }
-        return (
-          <div key={field.id}>
-            <label htmlFor={id} className="text-sm font-medium text-[var(--workspace-ink)]">{title}</label>
-            {field.kind === 'select' ? (
-              <Select id={id} disabled={!canEdit} value={inputValue(field, value)}
-                onChange={(e) => change(field.id, e.target.value || null)}>
-                <option value="">—</option>
-                {(field.options ?? []).map((option) => <option key={option} value={option}>{option}</option>)}
-              </Select>
-            ) : (
-              <Input
-                id={id}
-                disabled={!canEdit}
-                type={field.kind === 'number' ? 'number' : field.kind === 'date' ? 'date'
-                  : field.kind === 'datetime' ? 'datetime-local' : 'text'}
-                maxLength={field.kind === 'text' ? 1000 : undefined}
-                value={inputValue(field, value)}
-                onChange={(e) => {
-                  const text = e.target.value
-                  change(field.id, field.kind === 'number' ? (text === '' ? null : Number(text)) : text)
-                }}
-              />
-            )}
-          </div>
-        )
-      })}
+      {shown.map((field) => (
+        <FieldInput key={field.id} field={field} idPrefix={where === 'card' ? 'client-field' : 'visit-field'} disabled={!canEdit}
+          value={current(field.id)} onChange={(value) => change(field.id, value)} />
+      ))}
       {canEdit && (
         <div className="flex flex-wrap items-center gap-3">
           <Button disabled={save.isPending || Object.keys(draft).length === 0} onClick={() => save.mutate()}>

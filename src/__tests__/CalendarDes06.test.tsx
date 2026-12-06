@@ -33,7 +33,9 @@ const visit = (patch: Partial<CalendarVisit> = {}): CalendarVisit => ({
 
 beforeEach(() => {
   vi.clearAllMocks(); resetStores(); signIn({ id: 7, role: 'specialist' })
-  vi.mocked(api.get).mockResolvedValue({ data: { items: [], page: 1, per_page: 100, pages: 1, total: 0 } })
+  // the visit window asks for the salon's own fields (D1.4); none here
+  vi.mocked(api.get).mockImplementation(async (url) => (url === '/businesses/me/client-fields'
+    ? { data: [] } : { data: { items: [], page: 1, per_page: 100, pages: 1, total: 0 } }))
 })
 afterEach(() => { vi.useRealTimers() })
 

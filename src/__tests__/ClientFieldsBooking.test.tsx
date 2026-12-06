@@ -45,8 +45,8 @@ describe('field settings', () => {
     renderWithProviders(<ClientFieldsCard />)
     await screen.findByText('Allergy')
     await userEvent.type(screen.getByLabelText('Field name'), 'Skin type')
-    await userEvent.click(screen.getByLabelText('Ask in online booking'))
-    await userEvent.click(screen.getByLabelText('Show in the visit'))
+    await userEvent.click(screen.getByRole('checkbox', { name: 'Ask in online booking' }))
+    await userEvent.click(screen.getByRole('checkbox', { name: 'Show in the visit' }))
     await userEvent.click(screen.getByRole('button', { name: 'Add field' }))
     await waitFor(() => expect(api.post).toHaveBeenCalledWith('/businesses/me/client-fields', {
       label: 'Skin type', kind: 'text', required: false, in_booking: true, in_visit: true,

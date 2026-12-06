@@ -13,6 +13,7 @@ import Select from '../../ui/Select'
 import { CLIENT_FIELDS_KEY, FIELD_KINDS, LIST_KINDS } from './clientFields'
 
 type Field = Schema<'ClientFieldOut'>
+type ClientFieldUpdate = Schema<'ClientFieldUpdate'>
 type Kind = Field['kind']
 
 
@@ -28,6 +29,8 @@ export default function ClientFieldsCard() {
   const [kind, setKind] = useState<Kind>('text')
   const [choices, setChoices] = useState('')
   const [required, setRequired] = useState(false)
+  const [inBooking, setInBooking] = useState(false)
+  const [inVisit, setInVisit] = useState(false)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
 
@@ -42,11 +45,26 @@ export default function ClientFieldsCard() {
     setError('')
     try {
       await api.post('/businesses/me/client-fields', {
-        label: label.trim(), kind, ...(isList ? { options } : {}), required,
+        label: label.trim(), kind, ...(isList ? { options } : {}), required, in_booking: inBooking, in_visit: inVisit,
       })
       setLabel('')
       setChoices('')
       setRequired(false)
+      setInBooking(false)
+      setInVisit(false)
+      await refresh()
+    } catch (err) {
+      setError(apiErrorMessage(err, t('business.clientFields.failed')))
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  const flag = async (field: Field, change: Pick<ClientFieldUpdate, 'in_booking' | 'in_visit'>) => {
+    setBusy(true)
+    setError('')
+    try {
+      await api.put(`/businesses/me/client-fields/${field.id}`, change)
       await refresh()
     } catch (err) {
       setError(apiErrorMessage(err, t('business.clientFields.failed')))
@@ -90,6 +108,20 @@ export default function ClientFieldsCard() {
                   {field.options?.length ? `: ${field.options.join(', ')}` : ''}
                   {field.required ? ` · ${t('business.clientFields.requiredBadge')}` : ''}
                 </span>
+                <div className="mt-1 flex flex-wrap gap-x-4 gap-y-1 text-sm text-[var(--workspace-muted)]">
+                  <label className="flex items-center gap-1">
+                    <input type="checkbox" disabled={busy} checked={field.in_booking}
+                      aria-label={t('business.clientFields.inBookingOf').replace('{label}', field.label)}
+                      onChange={(e) => flag(field, { in_booking: e.target.checked })} />
+                    {t('business.clientFields.inBooking')}
+                  </label>
+                  <label className="flex items-center gap-1">
+                    <input type="checkbox" disabled={busy} checked={field.in_visit}
+                      aria-label={t('business.clientFields.inVisitOf').replace('{label}', field.label)}
+                      onChange={(e) => flag(field, { in_visit: e.target.checked })} />
+                    {t('business.clientFields.inVisit')}
+                  </label>
+                </div>
               </div>
               <Button
                 variant="secondary"
@@ -133,6 +165,14 @@ export default function ClientFieldsCard() {
         <label className="flex items-center gap-2 text-sm text-[var(--workspace-ink)]">
           <input type="checkbox" checked={required} onChange={(e) => setRequired(e.target.checked)} />
           {t('business.clientFields.required')}
+        </label>
+        <label className="flex items-center gap-2 text-sm text-[var(--workspace-ink)]">
+          <input type="checkbox" checked={inBooking} onChange={(e) => setInBooking(e.target.checked)} />
+          {t('business.clientFields.inBooking')}
+        </label>
+        <label className="flex items-center gap-2 text-sm text-[var(--workspace-ink)]">
+          <input type="checkbox" checked={inVisit} onChange={(e) => setInVisit(e.target.checked)} />
+          {t('business.clientFields.inVisit')}
         </label>
       </div>
       <div className="mt-3">

@@ -10,7 +10,7 @@ import { renderWithProviders, resetStores, signIn } from '../test/render'
 vi.mock('../api/client', () => ({ default: { get: vi.fn(), put: vi.fn(), post: vi.fn(), delete: vi.fn() } }))
 
 const field = (id: number, label: string, kind: Schema<'ClientFieldOut'>['kind'], extra = {}): Schema<'ClientFieldOut'> => ({
-  id, label, kind, options: null, required: false, in_card: true, position: id, ...extra,
+  id, label, kind, options: null, required: false, in_card: true, in_visit: false, in_booking: false, position: id, ...extra,
 })
 let fields: Schema<'ClientFieldOut'>[]
 
@@ -40,7 +40,7 @@ it('adds a list field with its choices', async () => {
   await userEvent.click(screen.getByLabelText('Required'))
   await userEvent.click(screen.getByRole('button', { name: 'Add field' }))
   await waitFor(() => expect(api.post).toHaveBeenCalledWith('/businesses/me/client-fields', {
-    label: 'Tools', kind: 'multiselect', options: ['file', 'drill'], required: true,
+    label: 'Tools', kind: 'multiselect', options: ['file', 'drill'], required: true, in_booking: false, in_visit: false,
   }))
 })
 

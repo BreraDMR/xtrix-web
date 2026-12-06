@@ -20,6 +20,11 @@ export type TranslationKey =
   | 'business.clientFields.remove'
   | 'business.clientFields.confirmRemove'
   | 'business.clientFields.failed'
+  | 'business.clientFields.inBooking'
+  | 'business.clientFields.inVisit'
+  | 'business.clientFields.inBookingOf'
+  | 'business.clientFields.inVisitOf'
+  | 'booking.fieldRequired'
   | 'business.clientFields.kind.text'
   | 'business.clientFields.kind.number'
   | 'business.clientFields.kind.select'
@@ -7408,6 +7413,11 @@ const translations: Record<TranslationKey, Record<Locale, string>> = {
   "business.clientFields.remove": {"en": "Remove {label}", "ru": "Удалить {label}", "cs": "Odebrat {label}", "pl": "Usuń {label}", "de": "{label} entfernen"},
   "business.clientFields.confirmRemove": {"en": "Remove the field \"{label}\"? It disappears from client cards.", "ru": "Удалить поле «{label}»? Оно пропадёт из карточек клиентов.", "cs": "Odebrat pole „{label}“? Zmizí z karet klientů.", "pl": "Usunąć pole „{label}”? Zniknie z kart klientów.", "de": "Feld „{label}“ entfernen? Es verschwindet aus den Kundenkarten."},
   "business.clientFields.failed": {"en": "Could not save the field", "ru": "Не удалось сохранить поле", "cs": "Pole se nepodařilo uložit", "pl": "Nie udało się zapisać pola", "de": "Das Feld konnte nicht gespeichert werden"},
+  "business.clientFields.inBooking": {"en": "Ask in online booking", "ru": "Спрашивать в онлайн-записи", "cs": "Ptát se v online rezervaci", "pl": "Pytaj w rezerwacji online", "de": "Bei der Online-Buchung abfragen"},
+  "business.clientFields.inVisit": {"en": "Show in the visit", "ru": "Показывать в записи", "cs": "Zobrazit u návštěvy", "pl": "Pokazuj przy wizycie", "de": "Beim Termin anzeigen"},
+  "business.clientFields.inBookingOf": {"en": "Ask {label} in online booking", "ru": "Спрашивать «{label}» в онлайн-записи", "cs": "Ptát se na „{label}“ v online rezervaci", "pl": "Pytaj o „{label}” w rezerwacji online", "de": "„{label}“ bei der Online-Buchung abfragen"},
+  "business.clientFields.inVisitOf": {"en": "Show {label} in the visit", "ru": "Показывать «{label}» в записи", "cs": "Zobrazit „{label}“ u návštěvy", "pl": "Pokazuj „{label}” przy wizycie", "de": "„{label}“ beim Termin anzeigen"},
+  "booking.fieldRequired": {"en": "Fill in this field", "ru": "Заполните это поле", "cs": "Vyplňte toto pole", "pl": "Wypełnij to pole", "de": "Bitte füllen Sie dieses Feld aus"},
   "business.clientFields.kind.text": {"en": "Text", "ru": "Текст", "cs": "Text", "pl": "Tekst", "de": "Text"},
   "business.clientFields.kind.number": {"en": "Number", "ru": "Число", "cs": "Číslo", "pl": "Liczba", "de": "Zahl"},
   "business.clientFields.kind.select": {"en": "List", "ru": "Список", "cs": "Seznam", "pl": "Lista", "de": "Liste"},
