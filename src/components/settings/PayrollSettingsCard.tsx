@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { Link } from 'react-router-dom'
 import Card from '../../ui/Card'
 import Select from '../../ui/Select'
 import Input from '../../ui/Input'
@@ -29,7 +30,10 @@ export default function PayrollSettingsCard() {
   return (
     <Card id="settings-payroll" className="scroll-mt-6 p-5 sm:p-6 target:border-[var(--workspace-accent)]">
       <h2 className="text-[15px] font-semibold tracking-tight text-[var(--workspace-ink)] mb-3">{t('settings.payroll')}</h2>
-      <p className="text-xs leading-relaxed text-[var(--workspace-muted)] mb-4">{t('settings.payroll_description')}</p>
+      <p className="text-xs leading-relaxed text-[var(--workspace-muted)] mb-2">{t('settings.payroll_description')}</p>
+      <Link to="/app/payroll-rules" className="mb-4 inline-block text-sm font-medium text-[var(--workspace-accent)]">
+        {t('settings.payroll_rules_link')}
+      </Link>
       <div className="space-y-4">
         <div>
           <label htmlFor="payroll-materials" className="text-sm font-medium text-[var(--workspace-ink)]">

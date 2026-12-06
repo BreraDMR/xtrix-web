@@ -1077,6 +1077,65 @@ export type TranslationKey =
   | 'salary.warning_materials_currency'
   | 'inventory.currency'
   | 'inventory.currency_salon'
+  | 'payroll.title'
+  | 'payroll.intro'
+  | 'payroll.rules'
+  | 'payroll.schemes'
+  | 'payroll.add_rule'
+  | 'payroll.add_scheme'
+  | 'payroll.no_rules'
+  | 'payroll.no_schemes'
+  | 'payroll.archive'
+  | 'payroll.archive_confirm'
+  | 'payroll.name'
+  | 'payroll.currency'
+  | 'payroll.currency_none'
+  | 'payroll.services'
+  | 'payroll.services_kind'
+  | 'payroll.services_value'
+  | 'payroll.kind_percent'
+  | 'payroll.kind_fixed'
+  | 'payroll.per_service'
+  | 'payroll.own_values'
+  | 'payroll.add_own_value'
+  | 'payroll.target'
+  | 'payroll.target_category'
+  | 'payroll.target_service'
+  | 'payroll.remove'
+  | 'payroll.base_salary'
+  | 'payroll.attendance'
+  | 'payroll.attendance_none'
+  | 'payroll.attendance_hour'
+  | 'payroll.attendance_shift'
+  | 'payroll.attendance_value'
+  | 'payroll.minimum'
+  | 'payroll.rule_hint'
+  | 'payroll.save_error'
+  | 'payroll.scheme_kind'
+  | 'payroll.kind_normal'
+  | 'payroll.kind_planned'
+  | 'payroll.default_rule'
+  | 'payroll.criteria'
+  | 'payroll.criteria_hint'
+  | 'payroll.metric'
+  | 'payroll.metric_revenue'
+  | 'payroll.metric_services'
+  | 'payroll.scope'
+  | 'payroll.scope_employee'
+  | 'payroll.scope_salon'
+  | 'payroll.above'
+  | 'payroll.step_rule'
+  | 'payroll.add_criterion'
+  | 'payroll.employee_scheme'
+  | 'payroll.no_scheme'
+  | 'payroll.from_date'
+  | 'payroll.scheme'
+  | 'payroll.choose_scheme'
+  | 'payroll.assign'
+  | 'payroll.unassign_confirm'
+  | 'payroll.rule_applied'
+  | 'payroll.criterion_met'
+  | 'settings.payroll_rules_link'
   | 'salary.deleteAdjustmentConfirm'
   | 'salary.noAdjustments'
   | 'salary.noPayments'
@@ -3790,6 +3849,65 @@ const translations: Record<TranslationKey, Record<'en' | 'ru' | 'cz', string>> =
   'salary.warning_materials_currency': { en: 'Materials priced in another currency were not deducted', ru: 'Материалы в другой валюте не вычтены', cz: 'Materiál v jiné měně nebyl odečten' },
   'inventory.currency': { en: 'Price currency', ru: 'Валюта цены', cz: 'Měna ceny' },
   'inventory.currency_salon': { en: 'Salon currency', ru: 'Валюта салона', cz: 'Měna salonu' },
+  'payroll.title': { en: 'Payroll rules and schemes', ru: 'Правила и схемы зарплаты', cz: 'Mzdová pravidla a schémata' },
+  'payroll.intro': { en: 'A rule says how a master is paid; a scheme carries one rule or picks one by criteria; a master is put on a scheme from a date. A counted period keeps its rules.', ru: 'Правило — как платить мастеру; схема — одно правило или выбор правила по критериям; мастера ставят на схему с даты. Посчитанный период сохраняет свои правила.', cz: 'Pravidlo určuje, jak se mistrovi platí; schéma nese jedno pravidlo nebo ho vybírá podle kritérií; mistr se na schéma zařadí od data. Spočítané období si pravidla ponechá.' },
+  'payroll.rules': { en: 'Rules', ru: 'Правила', cz: 'Pravidla' },
+  'payroll.schemes': { en: 'Schemes', ru: 'Схемы', cz: 'Schémata' },
+  'payroll.add_rule': { en: 'Add rule', ru: 'Добавить правило', cz: 'Přidat pravidlo' },
+  'payroll.add_scheme': { en: 'Add scheme', ru: 'Добавить схему', cz: 'Přidat schéma' },
+  'payroll.no_rules': { en: 'No rules yet', ru: 'Правил пока нет', cz: 'Zatím žádná pravidla' },
+  'payroll.no_schemes': { en: 'No schemes yet', ru: 'Схем пока нет', cz: 'Zatím žádná schémata' },
+  'payroll.archive': { en: 'Archive', ru: 'В архив', cz: 'Archivovat' },
+  'payroll.archive_confirm': { en: 'Archive it? Counted periods keep it.', ru: 'Убрать в архив? Посчитанные периоды его сохранят.', cz: 'Archivovat? Spočítaná období si ho ponechají.' },
+  'payroll.name': { en: 'Name', ru: 'Название', cz: 'Název' },
+  'payroll.currency': { en: 'Currency', ru: 'Валюта', cz: 'Měna' },
+  'payroll.currency_none': { en: 'Percents only', ru: 'Только проценты', cz: 'Jen procenta' },
+  'payroll.services': { en: 'Services rendered', ru: 'Оказанные услуги', cz: 'Provedené služby' },
+  'payroll.services_kind': { en: 'How to pay', ru: 'Как платить', cz: 'Jak platit' },
+  'payroll.services_value': { en: 'Value', ru: 'Значение', cz: 'Hodnota' },
+  'payroll.kind_percent': { en: 'Percent of the paid amount', ru: 'Процент от оплаченного', cz: 'Procento z uhrazeného' },
+  'payroll.kind_fixed': { en: 'Fixed sum per service', ru: 'Сумма за услугу', cz: 'Pevná částka za službu' },
+  'payroll.per_service': { en: 'per service', ru: 'за услугу', cz: 'za službu' },
+  'payroll.own_values': { en: 'Own values', ru: 'Свои значения', cz: 'Vlastní hodnoty' },
+  'payroll.add_own_value': { en: 'Add own value', ru: 'Добавить своё значение', cz: 'Přidat vlastní hodnotu' },
+  'payroll.target': { en: 'For', ru: 'Для', cz: 'Pro' },
+  'payroll.target_category': { en: 'Category', ru: 'Категория', cz: 'Kategorie' },
+  'payroll.target_service': { en: 'Service', ru: 'Услуга', cz: 'Služba' },
+  'payroll.remove': { en: 'Remove', ru: 'Убрать', cz: 'Odebrat' },
+  'payroll.base_salary': { en: 'Base salary for the period', ru: 'Оклад за период', cz: 'Základní mzda za období' },
+  'payroll.attendance': { en: 'Attendance by the schedule', ru: 'Выходы по графику', cz: 'Docházka podle rozvrhu' },
+  'payroll.attendance_none': { en: 'Not paid', ru: 'Не оплачиваются', cz: 'Neplatí se' },
+  'payroll.attendance_hour': { en: 'Per hour', ru: 'За час', cz: 'Za hodinu' },
+  'payroll.attendance_shift': { en: 'Per shift', ru: 'За смену', cz: 'Za směnu' },
+  'payroll.attendance_value': { en: 'Pay per hour or shift', ru: 'Оплата за час или смену', cz: 'Platba za hodinu nebo směnu' },
+  'payroll.minimum': { en: 'Guaranteed minimum', ru: 'Гарантированный минимум', cz: 'Garantované minimum' },
+  'payroll.rule_hint': { en: 'A service value wins over its category, a category over the default. Sums, base, attendance and the minimum are in the rule\'s currency.', ru: 'Значение услуги важнее категории, категория — значения по умолчанию. Суммы, оклад, выходы и минимум — в валюте правила.', cz: 'Hodnota služby má přednost před kategorií, kategorie před výchozí. Částky, mzda, docházka a minimum jsou v měně pravidla.' },
+  'payroll.save_error': { en: 'Could not save', ru: 'Не удалось сохранить', cz: 'Nepodařilo se uložit' },
+  'payroll.scheme_kind': { en: 'Kind', ru: 'Вид', cz: 'Druh' },
+  'payroll.kind_normal': { en: 'Normal - one rule', ru: 'Обычная — одно правило', cz: 'Běžné — jedno pravidlo' },
+  'payroll.kind_planned': { en: 'Planned - rule by criteria', ru: 'Плановая — правило по критериям', cz: 'Plánované — pravidlo podle kritérií' },
+  'payroll.default_rule': { en: 'Rule', ru: 'Правило', cz: 'Pravidlo' },
+  'payroll.criteria': { en: 'Criteria', ru: 'Критерии', cz: 'Kritéria' },
+  'payroll.criteria_hint': { en: 'From the hardest to the easiest: the first met decides, otherwise the scheme\'s rule. Counted over the period on every recount.', ru: 'От трудного к лёгкому: решает первый выполненный, иначе правило схемы. Считается по периоду при каждом пересчёте.', cz: 'Od nejtěžšího po nejlehčí: rozhoduje první splněné, jinak pravidlo schématu. Počítá se za období při každém přepočtu.' },
+  'payroll.metric': { en: 'What', ru: 'Что', cz: 'Co' },
+  'payroll.metric_revenue': { en: 'Revenue', ru: 'Выручка', cz: 'Tržba' },
+  'payroll.metric_services': { en: 'Services', ru: 'Услуги', cz: 'Služby' },
+  'payroll.scope': { en: 'Whose', ru: 'Чья', cz: 'Čí' },
+  'payroll.scope_employee': { en: 'The master\'s', ru: 'Мастера', cz: 'Mistra' },
+  'payroll.scope_salon': { en: 'The salon\'s', ru: 'Салона', cz: 'Salonu' },
+  'payroll.above': { en: 'Above', ru: 'Больше', cz: 'Více než' },
+  'payroll.step_rule': { en: 'Then the rule', ru: 'Тогда правило', cz: 'Pak pravidlo' },
+  'payroll.add_criterion': { en: 'Add criterion', ru: 'Добавить критерий', cz: 'Přidat kritérium' },
+  'payroll.employee_scheme': { en: 'Payroll scheme', ru: 'Схема зарплаты', cz: 'Mzdové schéma' },
+  'payroll.no_scheme': { en: 'No scheme: the master\'s own percent and base salary count', ru: 'Без схемы: считаются процент и оклад мастера', cz: 'Bez schématu: počítá se procento a mzda mistra' },
+  'payroll.from_date': { en: 'From', ru: 'С', cz: 'Od' },
+  'payroll.scheme': { en: 'Scheme', ru: 'Схема', cz: 'Schéma' },
+  'payroll.choose_scheme': { en: 'Choose a scheme', ru: 'Выберите схему', cz: 'Vyberte schéma' },
+  'payroll.assign': { en: 'Put on the scheme', ru: 'Поставить на схему', cz: 'Zařadit na schéma' },
+  'payroll.unassign_confirm': { en: 'Remove this scheme from the master?', ru: 'Снять мастера с этой схемы?', cz: 'Odebrat mistra z tohoto schématu?' },
+  'payroll.rule_applied': { en: 'Rule', ru: 'Правило', cz: 'Pravidlo' },
+  'payroll.criterion_met': { en: 'criterion', ru: 'критерий', cz: 'kritérium' },
+  'settings.payroll_rules_link': { en: 'Payroll rules and schemes →', ru: 'Правила и схемы зарплаты →', cz: 'Mzdová pravidla a schémata →' },
   'salary.deleteAdjustmentConfirm': { en: 'Delete this adjustment?', ru: 'Удалить начисление?', cz: 'Smazat tento příplatek?' },
   'salary.noAdjustments': { en: 'No adjustments', ru: 'Нет начислений/удержаний', cz: 'Žádné příplatky ani srážky' },
   'salary.noPayments': { en: 'No payments', ru: 'Нет выплат', cz: 'Žádné platby' },

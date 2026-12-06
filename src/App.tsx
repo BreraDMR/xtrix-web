@@ -18,6 +18,7 @@ import SpecialistProfile from './pages/SpecialistProfile'
 import Employees from './pages/Employees'
 import MySalary from './pages/MySalary'
 import EmployeeSalary from './pages/EmployeeSalary'
+import PayrollRules from './pages/PayrollRules'
 import Business from './pages/Business'
 import Subscription from './pages/Subscription'
 import Inventory from './pages/Inventory'
@@ -135,6 +136,7 @@ function App() {
           <Route path="profile" element={<SpecialistProfile />} />
           <Route path="employees" element={<Employees />} />
           <Route path="employees/:id/salary" element={<EmployeeSalary />} />
+          <Route path="payroll-rules" element={<PayrollRules />} />
           <Route path="my-salary" element={<MySalary />} />
           <Route path="business" element={<Business />} />
           <Route path="inventory" element={<Inventory />} />

@@ -18,7 +18,8 @@ import Button from '../ui/Button'
 import Tabs from '../ui/Tabs'
 import StatusBadge from '../ui/StatusBadge'
 import { paymentMethodTone, salaryPaymentTone, salaryStatusTone } from '../utils/statusPill'
-import type { PayrollWarnings } from '../api/types'
+import type { PayrollRuleApplied, PayrollWarnings } from '../api/types'
+import PayrollSchemeCard from '../components/PayrollSchemeCard'
 
 interface SalaryAdjustment {
   id: number
@@ -66,6 +67,7 @@ interface SalaryCalculation {
   adjustments?: SalaryAdjustment[]
   payments?: SalaryPayment[]
   warnings?: PayrollWarnings
+  rule_applied?: PayrollRuleApplied | null
 }
 
 const AUTO_ADJUSTMENTS = new Set(['materials', 'tips'])
@@ -275,6 +277,9 @@ export default function EmployeeSalary() {
       {}
       {activeTab === 'current' && (
         <>
+          {user?.role === 'business_owner' && employeeId ? (
+            <div className="mb-6"><PayrollSchemeCard employeeId={employeeId} /></div>
+          ) : null}
           {currentSalary ? (
             <div className="space-y-6">
               {}
@@ -332,6 +337,13 @@ export default function EmployeeSalary() {
                         {formatCurrency(currentSalary.commission_amount, currency)}
                       </span>
                     </div>
+                    {currentSalary.rule_applied && (
+                      <p className="text-xs text-[var(--workspace-muted)]">
+                        {t('payroll.rule_applied')}: {currentSalary.rule_applied.rule_name}
+                        {currentSalary.rule_applied.step != null
+                          ? ` (${t('payroll.criterion_met')} ${currentSalary.rule_applied.step + 1})` : ''}
+                      </p>
+                    )}
                     {currentSalary.adjustments_total !== 0 && (
                       <>
                         <div className="flex justify-between">
