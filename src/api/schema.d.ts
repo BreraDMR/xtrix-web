@@ -2177,6 +2177,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/inbox/conversations/{conversation_id}/client": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Attach Client
+         * @description Attach a lead (or move a conversation) to a client card of this salon; the chat gets linked too.
+         */
+        post: operations["attach_client_inbox_conversations__conversation_id__client_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/inbox/conversations/{conversation_id}/messages": {
         parameters: {
             query?: never;
@@ -8327,6 +8347,11 @@ export interface components {
              */
             already_completed: boolean;
             batch: components["schemas"]["ImportBatchOut"];
+        };
+        /** InboxAttachClientIn */
+        InboxAttachClientIn: {
+            /** Client Id */
+            client_id: number;
         };
         /** InboxConversationOut */
         InboxConversationOut: {
@@ -19151,6 +19176,43 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["InboxConversationOut"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    attach_client_inbox_conversations__conversation_id__client_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path: {
+                conversation_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["InboxAttachClientIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InboxConversationOut"];
                 };
             };
             /** @description Validation Error */
