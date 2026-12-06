@@ -30,6 +30,7 @@ import type { ClientListItemOut, ClientListLoyalty, ClientPage, Schema } from '.
 import { showDay, today } from '../utils/dates'
 import { allPages } from '../api/allPages'
 import { useAuthStore } from '../store/authStore'
+import ClientFieldFilter from '../components/clients/ClientFieldFilter'
 
 type Client = ClientListItemOut
 
@@ -107,6 +108,12 @@ export default function Clients() {
   const [searchQuery, setSearchQuery] = useState(() => searchParams.get('q') ?? '')
   const [genderFilter, setGenderFilter] = useState<string | null>(() => searchParams.get('gender'))
   const [attendanceFilter, setAttendanceFilter] = useState<string | null>(() => searchParams.get('attendance'))
+  // the salon's own field (D1.3): which one, and the value it should have ("" = filled in at all)
+  const [fieldFilter, setFieldFilter] = useState<number | null>(() => {
+    const id = Number(searchParams.get('field'))
+    return Number.isInteger(id) && id > 0 ? id : null
+  })
+  const [fieldValue, setFieldValue] = useState(() => searchParams.get('field_value') ?? '')
   const [sortConfig, setSortConfig] = useState<SortConfig<Client>>(() => sortFromUrl(searchParams))
   const [currentPage, setCurrentPage] = useState(() => {
     const page = Number(searchParams.get('page'))
@@ -126,6 +133,8 @@ export default function Clients() {
     if (searchQuery) next.set('q', searchQuery)
     if (genderFilter) next.set('gender', genderFilter)
     if (attendanceFilter) next.set('attendance', attendanceFilter)
+    if (fieldFilter) next.set('field', String(fieldFilter))
+    if (fieldFilter && fieldValue) next.set('field_value', fieldValue)
     if (currentPage > 1) next.set('page', String(currentPage))
     if (perPage !== 20) next.set('per_page', String(perPage))
     if (sortConfig.key && sortConfig.direction) {
@@ -137,7 +146,8 @@ export default function Clients() {
     if (next.toString() !== searchParams.toString()) {
       setSearchParams(next, { replace: true })
     }
-  }, [searchQuery, genderFilter, attendanceFilter, currentPage, perPage, sortConfig, selectedId, searchParams, setSearchParams])
+  }, [searchQuery, genderFilter, attendanceFilter, fieldFilter, fieldValue, currentPage, perPage, sortConfig, selectedId,
+    searchParams, setSearchParams])
 
   const openWorkspace = (id: number) => setSelectedId(id)
   useEffect(() => {
@@ -151,6 +161,8 @@ export default function Clients() {
     q: searchQuery || undefined,
     gender: genderFilter || undefined,
     attendance: attendanceFilter || undefined,
+    field_id: fieldFilter ?? undefined,
+    field_value: (fieldFilter && fieldValue) || undefined,
     sort_by: sortConfig.key ?? 'id',
     sort_order: sortConfig.direction ?? 'asc',
   }
@@ -230,7 +242,7 @@ export default function Clients() {
 
       {!showForm && <ClientStats />}
 
-      {!showForm && canEdit && !isLoading && !isError && totalItems === 0 && !searchQuery && !genderFilter && !attendanceFilter && (
+      {!showForm && canEdit && !isLoading && !isError && totalItems === 0 && !searchQuery && !genderFilter && !attendanceFilter && !fieldFilter && (
         <ContextHint
           hint="clients"
           onAction={() => {
@@ -339,12 +351,23 @@ export default function Clients() {
                   <option value="late_cancel">{t('clients.attendanceLateCancel')}</option>
                   <option value="online_booking_blocked">{t('clients.attendanceBlocked')}</option>
                 </Select>
-                {(searchQuery || genderFilter || attendanceFilter) && (
+                <ClientFieldFilter
+                  fieldId={fieldFilter}
+                  value={fieldValue}
+                  onChange={(id, value) => {
+                    setFieldFilter(id)
+                    setFieldValue(value)
+                    setCurrentPage(1)
+                  }}
+                />
+                {(searchQuery || genderFilter || attendanceFilter || fieldFilter) && (
                   <Button
                     onClick={() => {
                       setSearchQuery('')
                       setGenderFilter(null)
                       setAttendanceFilter(null)
+                      setFieldFilter(null)
+                      setFieldValue('')
                       setCurrentPage(1)
                     }}
                     variant="quiet"

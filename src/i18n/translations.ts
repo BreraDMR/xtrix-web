@@ -1,6 +1,13 @@
 import type { Locale } from '../store/localeStore'
 
 export type TranslationKey =
+  | 'clients.fieldFilter'
+  | 'clients.fieldFilterAll'
+  | 'clients.fieldValue'
+  | 'clients.fieldFilled'
+  | 'clients.fieldYes'
+  | 'clients.fieldNo'
+  | 'importWizard.salonFields'
   | 'business.clientFields.title'
   | 'business.clientFields.hint'
   | 'business.clientFields.empty'
@@ -7412,6 +7419,13 @@ const translations: Record<TranslationKey, Record<Locale, string>> = {
   "clientFields.save": {"en": "Save fields", "ru": "Сохранить поля", "cs": "Uložit pole", "pl": "Zapisz pola", "de": "Felder speichern"},
   "clientFields.saved": {"en": "Saved", "ru": "Сохранено", "cs": "Uloženo", "pl": "Zapisano", "de": "Gespeichert"},
   "clientFields.error": {"en": "Could not save the fields", "ru": "Не удалось сохранить поля", "cs": "Pole se nepodařilo uložit", "pl": "Nie udało się zapisać pól", "de": "Die Felder konnten nicht gespeichert werden"},
+  "clients.fieldFilter": {"en": "Salon field", "ru": "Поле салона", "cs": "Pole salonu", "pl": "Pole salonu", "de": "Salonfeld"},
+  "clients.fieldFilterAll": {"en": "Any salon field", "ru": "Любое поле салона", "cs": "Libovolné pole salonu", "pl": "Dowolne pole salonu", "de": "Beliebiges Salonfeld"},
+  "clients.fieldValue": {"en": "Value", "ru": "Значение", "cs": "Hodnota", "pl": "Wartość", "de": "Wert"},
+  "clients.fieldFilled": {"en": "Filled in", "ru": "Заполнено", "cs": "Vyplněno", "pl": "Wypełnione", "de": "Ausgefüllt"},
+  "clients.fieldYes": {"en": "Yes", "ru": "Да", "cs": "Ano", "pl": "Tak", "de": "Ja"},
+  "clients.fieldNo": {"en": "No", "ru": "Нет", "cs": "Ne", "pl": "Nie", "de": "Nein"},
+  "importWizard.salonFields": {"en": "Salon fields", "ru": "Поля салона", "cs": "Pole salonu", "pl": "Pola salonu", "de": "Salonfelder"},
 }
 
 export default translations
