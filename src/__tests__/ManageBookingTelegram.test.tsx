@@ -13,11 +13,12 @@ const assign = vi.fn()
 beforeEach(() => {
   vi.clearAllMocks(); resetStores(); sessionStorage.clear()
   vi.mocked(api.get).mockResolvedValue({ data: booking })
-  vi.stubGlobal('location', { ...window.location, assign })
 })
 
 function mount() {
   window.history.replaceState(null, '', '/manage#token=token-A')
+  // only after the hash is set: the page reads the token from it
+  vi.stubGlobal('location', { ...window.location, hash: '#token=token-A', assign })
   return renderWithProviders(<BrowserRouter><Routes><Route path="/manage" element={<ManageBookingPage />} /></Routes></BrowserRouter>, { router: false })
 }
 

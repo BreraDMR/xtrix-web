@@ -2799,6 +2799,10 @@ export type TranslationKey =
   | 'templates.kind.booking_reminder'
   | 'templates.kind.booking_changed'
   | 'templates.kind.booking_cancelled'
+  | 'bookingManage.telegram.title'
+  | 'bookingManage.telegram.text'
+  | 'bookingManage.telegram.action'
+  | 'bookingManage.telegram.failed'
 
 const translations: Record<TranslationKey, Record<'en' | 'ru' | 'cz', string>> = {
   "today.title": {"en": "Today's appointments", "ru": "Записи на сегодня", "cz": "Dnešní návštěvy"},
@@ -6762,6 +6766,10 @@ const translations: Record<TranslationKey, Record<'en' | 'ru' | 'cz', string>> =
   "templates.kind.booking_reminder": {"en": "Reminder", "ru": "Напоминание", "cz": "Připomínka"},
   "templates.kind.booking_changed": {"en": "Booking moved", "ru": "Запись перенесена", "cz": "Rezervace přesunuta"},
   "templates.kind.booking_cancelled": {"en": "Booking cancelled", "ru": "Запись отменена", "cz": "Rezervace zrušena"},
+  "bookingManage.telegram.title": {"en": "Messages in Telegram", "ru": "Сообщения в Telegram", "cz": "Zprávy v Telegramu"},
+  "bookingManage.telegram.text": {"en": "Open the salon's bot and press Start: reminders and changes to your booking will come there too.", "ru": "Откройте бота салона и нажмите «Старт»: напоминания и изменения записи будут приходить и туда.", "cz": "Otevřete bota salonu a stiskněte Start: připomínky a změny rezervace vám budou chodit i tam."},
+  "bookingManage.telegram.action": {"en": "Open Telegram", "ru": "Открыть Telegram", "cz": "Otevřít Telegram"},
+  "bookingManage.telegram.failed": {"en": "Could not open Telegram. Try again.", "ru": "Не удалось открыть Telegram. Попробуйте ещё раз.", "cz": "Telegram se nepodařilo otevřít. Zkuste to znovu."},
 }
 
 export default translations
