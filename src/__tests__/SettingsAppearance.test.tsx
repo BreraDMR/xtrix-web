@@ -39,6 +39,19 @@ describe('appearance controls', () => {
   })
 })
 
+describe('interface language', () => {
+  it('offers Polish and German next to the other languages', async () => {
+    vi.mocked(api.get).mockImplementation(routes({ '/user-preferences/me': {
+      id: 1, user_id: 2, language: 'en', theme: 'light', email_notifications: true,
+      push_notifications: false, auto_save_enabled: false, auto_save_interval: 30,
+    } }))
+    renderWithProviders(<Settings />)
+    for (const name of ['English', 'Русский', 'Čeština', 'Polski', 'Deutsch']) {
+      expect(await screen.findByRole('button', { name })).toBeInTheDocument()
+    }
+  })
+})
+
 describe('time zone list', () => {
   it('names the zones in the interface language and keeps the saved id', async () => {
     const preferences = {

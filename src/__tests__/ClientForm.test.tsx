@@ -36,6 +36,22 @@ describe('ClientForm', () => {
     expect(api.post).toHaveBeenCalledWith('/clients/', expect.objectContaining({ full_name: 'John Doe', language: 'en' }))
   })
 
+  it('writes to a client in Polish or German', async () => {
+    vi.mocked(api.post).mockResolvedValue({ data: {} })
+    const onSuccess = vi.fn()
+    renderWithProviders(<ClientForm onSuccess={onSuccess} onCancel={() => {}} />)
+
+    const language = screen.getByLabelText(/language of messages/i) as HTMLSelectElement
+    expect([...language.options].map((option) => option.textContent)).toEqual(
+      expect.arrayContaining(['Polski', 'Deutsch']))
+    await userEvent.type(screen.getByLabelText(/full name/i), 'Anna Nowak')
+    await userEvent.selectOptions(language, 'pl')
+    await userEvent.click(screen.getByRole('button', { name: /create client/i }))
+
+    await waitFor(() => expect(onSuccess).toHaveBeenCalled())
+    expect(api.post).toHaveBeenCalledWith('/clients/', expect.objectContaining({ language: 'pl' }))
+  })
+
   it('does not collect medical details that the API cannot save', async () => {
     signIn({ id: 2, role: 'specialist' })
     vi.mocked(api.post).mockResolvedValue({ data: {} })
