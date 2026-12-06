@@ -2160,6 +2160,47 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/inbox/conversations": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Conversations */
+        get: operations["list_conversations_inbox_conversations_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/inbox/conversations/{conversation_id}/messages": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Conversation Messages
+         * @description The last 200 messages, oldest first; reading them marks the conversation read.
+         */
+        get: operations["conversation_messages_inbox_conversations__conversation_id__messages_get"];
+        put?: never;
+        /**
+         * Answer Conversation
+         * @description Send an answer through the salon's own account; what happened is kept with it.
+         */
+        post: operations["answer_conversation_inbox_conversations__conversation_id__messages_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/loyalty/analytics/level-distribution": {
         parameters: {
             query?: never;
@@ -6875,32 +6916,28 @@ export interface components {
             /** Title */
             title?: string | null;
         };
-        /** ConversationOut */
-        ConversationOut: {
-            /** Archived At */
-            archived_at?: string | null;
+        /** ConversationMessageOut */
+        ConversationMessageOut: {
             /**
              * Created At
              * Format: date-time
              */
             created_at: string;
-            /**
-             * Id
-             * Format: uuid
-             */
-            id: string;
-            /** Title */
-            title: string;
-            /**
-             * Updated At
-             * Format: date-time
-             */
-            updated_at: string;
+            /** Direction */
+            direction: string;
+            /** Error */
+            error?: string | null;
+            /** Id */
+            id: number;
+            /** Status */
+            status: string;
+            /** Text */
+            text: string;
         };
         /** ConversationPage */
         ConversationPage: {
             /** Items */
-            items: components["schemas"]["ConversationOut"][];
+            items: components["schemas"]["app__schemas__assistant_conversation__ConversationOut"][];
             /**
              * Limit
              * @default 50
@@ -6918,6 +6955,11 @@ export interface components {
         ConversationRename: {
             /** Title */
             title: string;
+        };
+        /** ConversationReplyIn */
+        ConversationReplyIn: {
+            /** Text */
+            text: string;
         };
         /** CreateClientPlanned */
         CreateClientPlanned: {
@@ -13638,6 +13680,50 @@ export interface components {
             /** Start Time */
             start_time?: string | null;
         };
+        /** ConversationOut */
+        app__schemas__assistant_conversation__ConversationOut: {
+            /** Archived At */
+            archived_at?: string | null;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Title */
+            title: string;
+            /**
+             * Updated At
+             * Format: date-time
+             */
+            updated_at: string;
+        };
+        /** ConversationOut */
+        app__schemas__inbox__ConversationOut: {
+            /** Channel */
+            channel: string;
+            /** Client Id */
+            client_id?: number | null;
+            /** Client Name */
+            client_name?: string | null;
+            /** Id */
+            id: number;
+            /**
+             * Last Message At
+             * Format: date-time
+             */
+            last_message_at: string;
+            /** Last Text */
+            last_text: string;
+            /** Title */
+            title: string;
+            /** Unread */
+            unread: number;
+        };
     };
     responses: never;
     parameters: never;
@@ -14375,7 +14461,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["ConversationOut"];
+                    "application/json": components["schemas"]["app__schemas__assistant_conversation__ConversationOut"];
                 };
             };
             /** @description Validation Error */
@@ -14412,7 +14498,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["ConversationOut"];
+                    "application/json": components["schemas"]["app__schemas__assistant_conversation__ConversationOut"];
                 };
             };
             /** @description Validation Error */
@@ -14445,7 +14531,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["ConversationOut"];
+                    "application/json": components["schemas"]["app__schemas__assistant_conversation__ConversationOut"];
                 };
             };
             /** @description Validation Error */
@@ -19034,6 +19120,107 @@ export interface operations {
                 };
                 content: {
                     "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_conversations_inbox_conversations_get: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["app__schemas__inbox__ConversationOut"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    conversation_messages_inbox_conversations__conversation_id__messages_get: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path: {
+                conversation_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ConversationMessageOut"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    answer_conversation_inbox_conversations__conversation_id__messages_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path: {
+                conversation_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ConversationReplyIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ConversationMessageOut"];
                 };
             };
             /** @description Validation Error */
