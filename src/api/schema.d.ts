@@ -17641,6 +17641,10 @@ export interface operations {
                 include_deleted?: boolean;
                 /** @description Include archived clients */
                 include_archived?: boolean;
+                /** @description Only clients with this salon field filled */
+                field_id?: number | null;
+                /** @description ...and matching this value */
+                field_value?: string | null;
             };
             header?: {
                 "Accept-Language"?: string | null;
@@ -17746,6 +17750,8 @@ export interface operations {
                 gender?: ("male" | "female" | "other") | null;
                 sort_by?: "id" | "full_name" | "contact_phone" | "contact_email" | "gender" | "birth_date" | "created_at";
                 sort_order?: "asc" | "desc";
+                field_id?: number | null;
+                field_value?: string | null;
             };
             header?: {
                 "Accept-Language"?: string | null;
@@ -17784,6 +17790,8 @@ export interface operations {
                 gender?: ("male" | "female" | "other") | null;
                 sort_by?: "id" | "full_name" | "contact_phone" | "contact_email" | "gender" | "birth_date" | "created_at";
                 sort_order?: "asc" | "desc";
+                field_id?: number | null;
+                field_value?: string | null;
             };
             header?: {
                 "Accept-Language"?: string | null;
