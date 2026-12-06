@@ -2843,6 +2843,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/public/booking-management/telegram": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** A one-time link that ties the guest's Telegram chat to the salon's bot */
+        post: operations["telegram_link_for_booking_public_booking_management_telegram_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/public/booking/payments/{public_ref}": {
         parameters: {
             query?: never;
@@ -10233,6 +10250,11 @@ export interface components {
             start: string;
             /** Status */
             status: string;
+            /**
+             * Telegram Available
+             * @default false
+             */
+            telegram_available: boolean;
             /** Timezone */
             timezone: string;
             /**
@@ -10489,6 +10511,11 @@ export interface components {
             id: number;
             /** Position */
             position?: string | null;
+        };
+        /** PublicTelegramLinkOut */
+        PublicTelegramLinkOut: {
+            /** Url */
+            url: string;
         };
         /** PublicUnsubscribeOut */
         PublicUnsubscribeOut: {
@@ -20648,6 +20675,38 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["PublicBookingManageOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    telegram_link_for_booking_public_booking_management_telegram_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "X-Booking-Token"?: string | null;
+                "Accept-Language"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PublicTelegramLinkOut"];
                 };
             };
             /** @description Validation Error */
