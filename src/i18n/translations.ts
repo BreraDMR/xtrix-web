@@ -2814,6 +2814,8 @@ export type TranslationKey =
   | 'inbox.notSent'
   | 'inbox.notSentShort'
   | 'inbox.sendFailed'
+  | 'inbox.findClient'
+  | 'inbox.attachFailed'
 
 const translations: Record<TranslationKey, Record<'en' | 'ru' | 'cz', string>> = {
   "today.title": {"en": "Today's appointments", "ru": "Записи на сегодня", "cz": "Dnešní návštěvy"},
@@ -6792,6 +6794,8 @@ const translations: Record<TranslationKey, Record<'en' | 'ru' | 'cz', string>> =
   "inbox.notSent": {"en": "The answer did not go out:", "ru": "Ответ не ушёл:", "cz": "Odpověď neodešla:"},
   "inbox.notSentShort": {"en": "not sent", "ru": "не отправлено", "cz": "neodesláno"},
   "inbox.sendFailed": {"en": "Could not send the answer", "ru": "Не удалось отправить ответ", "cz": "Odpověď se nepodařilo odeslat"},
+  "inbox.findClient": {"en": "Find the client", "ru": "Найти клиента", "cz": "Najít klienta"},
+  "inbox.attachFailed": {"en": "Could not attach the conversation", "ru": "Не удалось привязать разговор", "cz": "Konverzaci se nepodařilo přiřadit"},
 }
 
 export default translations

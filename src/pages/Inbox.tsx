@@ -3,7 +3,7 @@ import { useQuery, useQueryClient } from '@tanstack/react-query'
 
 import api from '../api/client'
 import { apiErrorMessage } from '../api/errors'
-import type { Schema } from '../api/types'
+import type { ClientPage, Schema } from '../api/types'
 import QueryError from '../components/QueryError'
 import { useTranslation } from '../hooks/useTranslation'
 import Button from '../ui/Button'
@@ -102,6 +102,9 @@ export default function Inbox() {
           {current ? (
             <>
               <h2 className="mb-3 text-[15px] font-semibold text-[var(--workspace-ink)]">{current.client_name ?? current.title}</h2>
+              {current.client_id === null && (
+                <AttachClient conversationId={current.id} onDone={() => queryClient.invalidateQueries({ queryKey: LIST_KEY })} />
+              )}
               <div className="flex-1 space-y-2 overflow-y-auto">
                 {(messages.data ?? []).map((message) => (
                   <div key={message.id} className={message.direction === 'out' ? 'flex justify-end' : 'flex'}>
@@ -131,6 +134,44 @@ export default function Inbox() {
           )}
         </section>
       </div>
+    </div>
+  )
+}
+
+
+// A new contact becomes one of the salon's clients: the chat gets linked, visit messages reach it.
+function AttachClient({ conversationId, onDone }: { conversationId: number; onDone: () => unknown }) {
+  const { t } = useTranslation()
+  const [name, setName] = useState('')
+  const [error, setError] = useState('')
+  const found = useQuery<ClientPage>({
+    queryKey: ['inbox-client-search', name],
+    queryFn: async () => (await api.get<ClientPage>('/clients/', { params: { name, per_page: 10 } })).data,
+    enabled: name.trim().length >= 2,
+  })
+
+  const attach = async (clientId: number) => {
+    setError('')
+    try {
+      await api.post(`/inbox/conversations/${conversationId}/client`, { client_id: clientId })
+      setName('')
+      await onDone()
+    } catch (err) {
+      setError(apiErrorMessage(err, t('inbox.attachFailed')))
+    }
+  }
+
+  return (
+    <div className="mb-3 grid gap-1 rounded-lg border border-[var(--workspace-line)] p-3">
+      <label htmlFor="inbox-client" className="text-sm font-medium text-[var(--workspace-ink)]">{t('inbox.findClient')}</label>
+      <input id="inbox-client" value={name} className="ui-input" autoComplete="off"
+        onChange={(event) => setName(event.target.value)} />
+      <div className="flex flex-wrap gap-2">
+        {(found.data?.items ?? []).map((item) => (
+          <Button key={item.id} variant="secondary" onClick={() => attach(item.id)}>{item.full_name}</Button>
+        ))}
+      </div>
+      {error && <p role="alert" className="text-sm text-[var(--tint-red-ink)]">{error}</p>}
     </div>
   )
 }
