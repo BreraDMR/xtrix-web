@@ -19,6 +19,7 @@ import ClientForm from '../ClientForm'
 import ClientPersonalReportModal from '../ClientPersonalReportModal'
 import ClientNotes from './ClientNotes'
 import ClientTags from './ClientTags'
+import ClientFields from './ClientFields'
 import ClientAttendance from './ClientAttendance'
 import { VISIT_STATUS_MARK, VISIT_STATUS_TONE } from '../../utils/statusPill'
 import type {
@@ -445,6 +446,8 @@ export default function ClientWorkspace({ embeddedClientId, onClose }: {
               </h2>
               <ClientTags clientId={clientId} />
             </Card>
+
+            <ClientFieldsPanel clientId={clientId} />
           </div>
         </div>
       )}
@@ -457,5 +460,14 @@ export default function ClientWorkspace({ embeddedClientId, onClose }: {
         />
       )}
     </div>
+  )
+}
+
+// the card only shows up when the salon has fields for it
+function ClientFieldsPanel({ clientId }: { clientId: number }) {
+  return (
+    <Card className="p-5 empty:hidden">
+      <ClientFields clientId={clientId} />
+    </Card>
   )
 }

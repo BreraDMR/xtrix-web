@@ -20,6 +20,7 @@ import StripeConnectCard from '../components/business/StripeConnectCard'
 import ChannelAccountsCard from '../components/business/ChannelAccountsCard'
 import SalonsCard from '../components/business/SalonsCard'
 import SharedClientsCard from '../components/business/SharedClientsCard'
+import ClientFieldsCard from '../components/business/ClientFieldsCard'
 
 export default function Business() {
   const { user } = useAuthStore()
@@ -166,6 +167,7 @@ export default function Business() {
           {user?.role === 'business_owner' && <ChannelAccountsCard />}
           {user?.role === 'business_owner' && <SalonsCard />}
           {user?.role === 'business_owner' && <SharedClientsCard />}
+          {user?.role === 'business_owner' && <ClientFieldsCard />}
         </div>
         )}
         </>

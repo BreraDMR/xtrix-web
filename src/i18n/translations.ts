@@ -1,6 +1,29 @@
 import type { Locale } from '../store/localeStore'
 
 export type TranslationKey =
+  | 'business.clientFields.title'
+  | 'business.clientFields.hint'
+  | 'business.clientFields.empty'
+  | 'business.clientFields.name'
+  | 'business.clientFields.type'
+  | 'business.clientFields.choices'
+  | 'business.clientFields.required'
+  | 'business.clientFields.requiredBadge'
+  | 'business.clientFields.add'
+  | 'business.clientFields.remove'
+  | 'business.clientFields.confirmRemove'
+  | 'business.clientFields.failed'
+  | 'business.clientFields.kind.text'
+  | 'business.clientFields.kind.number'
+  | 'business.clientFields.kind.select'
+  | 'business.clientFields.kind.multiselect'
+  | 'business.clientFields.kind.date'
+  | 'business.clientFields.kind.datetime'
+  | 'business.clientFields.kind.checkbox'
+  | 'clientFields.title'
+  | 'clientFields.save'
+  | 'clientFields.saved'
+  | 'clientFields.error'
   | 'today.title'
   | 'today.empty'
   | 'today.noService'
@@ -7366,6 +7389,29 @@ const translations: Record<TranslationKey, Record<Locale, string>> = {
   "channels.field.application_id": {"en": "Application ID", "ru": "Application ID", "cs": "Application ID", "pl": "Application ID", "de": "Application ID"},
   "channels.field.application_token": {"en": "Application token", "ru": "Application token", "cs": "Application token", "pl": "Application token", "de": "Application token"},
   "channels.reportUrl": {"en": "Address for delivery reports", "ru": "Адрес для отчётов о доставке", "cs": "Adresa pro doručenky", "pl": "Adres raportów doręczenia", "de": "Adresse für Zustellberichte"},
+  "business.clientFields.title": {"en": "Client fields", "ru": "Поля клиента", "cs": "Pole klienta", "pl": "Pola klienta", "de": "Kundenfelder"},
+  "business.clientFields.hint": {"en": "Your own fields in the client card: allergies, skin type, preferences.", "ru": "Свои поля в карточке клиента: аллергии, тип кожи, предпочтения.", "cs": "Vlastní pole v kartě klienta: alergie, typ pleti, preference.", "pl": "Własne pola w karcie klienta: alergie, typ skóry, preferencje.", "de": "Eigene Felder in der Kundenkarte: Allergien, Hauttyp, Vorlieben."},
+  "business.clientFields.empty": {"en": "No fields yet.", "ru": "Полей пока нет.", "cs": "Zatím žádná pole.", "pl": "Nie ma jeszcze pól.", "de": "Noch keine Felder."},
+  "business.clientFields.name": {"en": "Field name", "ru": "Название поля", "cs": "Název pole", "pl": "Nazwa pola", "de": "Feldname"},
+  "business.clientFields.type": {"en": "Type", "ru": "Тип", "cs": "Typ", "pl": "Typ", "de": "Typ"},
+  "business.clientFields.choices": {"en": "Choices, one per line", "ru": "Варианты, по одному в строке", "cs": "Možnosti, každá na samostatném řádku", "pl": "Opcje, każda w osobnej linii", "de": "Auswahlmöglichkeiten, eine pro Zeile"},
+  "business.clientFields.required": {"en": "Required", "ru": "Обязательное", "cs": "Povinné", "pl": "Wymagane", "de": "Pflichtfeld"},
+  "business.clientFields.requiredBadge": {"en": "required", "ru": "обязательное", "cs": "povinné", "pl": "wymagane", "de": "Pflicht"},
+  "business.clientFields.add": {"en": "Add field", "ru": "Добавить поле", "cs": "Přidat pole", "pl": "Dodaj pole", "de": "Feld hinzufügen"},
+  "business.clientFields.remove": {"en": "Remove {label}", "ru": "Удалить {label}", "cs": "Odebrat {label}", "pl": "Usuń {label}", "de": "{label} entfernen"},
+  "business.clientFields.confirmRemove": {"en": "Remove the field \"{label}\"? It disappears from client cards.", "ru": "Удалить поле «{label}»? Оно пропадёт из карточек клиентов.", "cs": "Odebrat pole „{label}“? Zmizí z karet klientů.", "pl": "Usunąć pole „{label}”? Zniknie z kart klientów.", "de": "Feld „{label}“ entfernen? Es verschwindet aus den Kundenkarten."},
+  "business.clientFields.failed": {"en": "Could not save the field", "ru": "Не удалось сохранить поле", "cs": "Pole se nepodařilo uložit", "pl": "Nie udało się zapisać pola", "de": "Das Feld konnte nicht gespeichert werden"},
+  "business.clientFields.kind.text": {"en": "Text", "ru": "Текст", "cs": "Text", "pl": "Tekst", "de": "Text"},
+  "business.clientFields.kind.number": {"en": "Number", "ru": "Число", "cs": "Číslo", "pl": "Liczba", "de": "Zahl"},
+  "business.clientFields.kind.select": {"en": "List", "ru": "Список", "cs": "Seznam", "pl": "Lista", "de": "Liste"},
+  "business.clientFields.kind.multiselect": {"en": "Several from a list", "ru": "Несколько из списка", "cs": "Více ze seznamu", "pl": "Kilka z listy", "de": "Mehrere aus einer Liste"},
+  "business.clientFields.kind.date": {"en": "Date", "ru": "Дата", "cs": "Datum", "pl": "Data", "de": "Datum"},
+  "business.clientFields.kind.datetime": {"en": "Date and time", "ru": "Дата и время", "cs": "Datum a čas", "pl": "Data i godzina", "de": "Datum und Uhrzeit"},
+  "business.clientFields.kind.checkbox": {"en": "Yes or no", "ru": "Да или нет", "cs": "Ano nebo ne", "pl": "Tak lub nie", "de": "Ja oder nein"},
+  "clientFields.title": {"en": "Salon fields", "ru": "Поля салона", "cs": "Pole salonu", "pl": "Pola salonu", "de": "Salonfelder"},
+  "clientFields.save": {"en": "Save fields", "ru": "Сохранить поля", "cs": "Uložit pole", "pl": "Zapisz pola", "de": "Felder speichern"},
+  "clientFields.saved": {"en": "Saved", "ru": "Сохранено", "cs": "Uloženo", "pl": "Zapisano", "de": "Gespeichert"},
+  "clientFields.error": {"en": "Could not save the fields", "ru": "Не удалось сохранить поля", "cs": "Pole se nepodařilo uložit", "pl": "Nie udało się zapisać pól", "de": "Die Felder konnten nicht gespeichert werden"},
 }
 
 export default translations
