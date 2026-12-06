@@ -1204,6 +1204,24 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/businesses/me/payroll-settings": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The salon's payroll settings */
+        get: operations["get_settings_businesses_me_payroll_settings_get"];
+        /** Change the salon's payroll settings; only the fields sent */
+        put: operations["put_settings_businesses_me_payroll_settings_put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/businesses/me/public-booking": {
         parameters: {
             query?: never;
@@ -4716,6 +4734,24 @@ export interface paths {
          * @description The amount must be in the currency of the current visit price. Retrying with the same idempotency_key and body returns the saved entry.
          */
         post: operations["record_visit_settlement_entry_visits__visit_id__settlement_entries_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/visits/{visit_id}/tip": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The visit's tip (F1.1) */
+        get: operations["read_visit_tip_visits__visit_id__tip_get"];
+        /** Record or remove the visit's tip (F1.1) */
+        put: operations["write_visit_tip_visits__visit_id__tip_put"];
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -8942,6 +8978,49 @@ export interface components {
             /** Total Payments */
             total_payments: number | null;
         };
+        /**
+         * PayrollSettingsIn
+         * @description Only the fields sent change. A field sent as null is refused (the defaults are not validated).
+         */
+        PayrollSettingsIn: {
+            /**
+             * Materials Mode
+             * @description none | full | commission
+             * @enum {string}
+             */
+            materials_mode?: "none" | "full" | "commission";
+            /**
+             * Tips Enabled
+             * @description Show the tip field on visits and count tips in payroll
+             */
+            tips_enabled?: boolean;
+            /**
+             * Tips Share
+             * @description The master's part of a tip, %
+             */
+            tips_share?: number;
+        };
+        /** PayrollSettingsOut */
+        PayrollSettingsOut: {
+            /**
+             * Materials Mode
+             * @enum {string}
+             */
+            materials_mode: "none" | "full" | "commission";
+            /** Tips Enabled */
+            tips_enabled: boolean;
+            /** Tips Share */
+            tips_share: number;
+        };
+        /** PayrollWarnings */
+        PayrollWarnings: {
+            /** Materials Currency */
+            materials_currency?: number[];
+            /** Payment Missing */
+            payment_missing?: number[];
+            /** Payment Review */
+            payment_review?: number[];
+        };
         /** PlanOut */
         PlanOut: {
             /** Actions */
@@ -9051,6 +9130,11 @@ export interface components {
             business_id: number;
             /** Category */
             category?: string | null;
+            /**
+             * Currency
+             * @description Currency of price_per_unit; the salon's when left out
+             */
+            currency?: string | null;
             /** Description */
             description?: string | null;
             /**
@@ -9096,6 +9180,8 @@ export interface components {
              * Format: date-time
              */
             created_at: string;
+            /** Currency */
+            currency: string;
             /** Description */
             description?: string | null;
             /** Id */
@@ -9156,6 +9242,8 @@ export interface components {
             barcode?: string | null;
             /** Category */
             category?: string | null;
+            /** Currency */
+            currency?: string | null;
             /** Description */
             description?: string | null;
             /** Is Active */
@@ -10342,6 +10430,8 @@ export interface components {
              * Format: date-time
              */
             updated_at: string;
+            /** @description Visits counted without a recorded payment or with one to review */
+            warnings?: components["schemas"]["PayrollWarnings"];
         };
         /** SalaryCalculationOut */
         SalaryCalculationOut: {
@@ -10492,6 +10582,8 @@ export interface components {
              * Format: date-time
              */
             updated_at: string;
+            /** @description Visits counted without a recorded payment or with one to review */
+            warnings?: components["schemas"]["PayrollWarnings"];
         };
         /** SalaryCalculationUpdate */
         SalaryCalculationUpdate: {
@@ -10624,6 +10716,12 @@ export interface components {
             /** Id */
             id: number;
             /**
+             * Materials Mode
+             * @default none
+             * @enum {string}
+             */
+            materials_mode: "none" | "full" | "commission";
+            /**
              * Period End
              * Format: date-time
              */
@@ -10633,6 +10731,14 @@ export interface components {
              * Format: date-time
              */
             period_start: string;
+            /**
+             * Revenue Basis
+             * @default price
+             * @enum {string}
+             */
+            revenue_basis: "paid" | "price";
+            /** Tips Share */
+            tips_share?: number | null;
         };
         /** SandboxPaymentOutcomeIn */
         SandboxPaymentOutcomeIn: {
@@ -12230,6 +12336,23 @@ export interface components {
             visits_by_status: {
                 [key: string]: number;
             };
+        };
+        /** VisitTipIn */
+        VisitTipIn: {
+            /**
+             * Amount
+             * @description The tip in the visit's currency; null - no tip
+             */
+            amount: number | null;
+        };
+        /** VisitTipOut */
+        VisitTipOut: {
+            /** Amount */
+            amount?: number | null;
+            /** Currency */
+            currency?: string | null;
+            /** Visit Id */
+            visit_id: number;
         };
         /** VisitUpdate */
         VisitUpdate: {
@@ -15395,6 +15518,72 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["NotificationTestOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_settings_businesses_me_payroll_settings_get: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PayrollSettingsOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    put_settings_businesses_me_payroll_settings_put: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PayrollSettingsIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PayrollSettingsOut"];
                 };
             };
             /** @description Validation Error */
@@ -24263,6 +24452,83 @@ export interface operations {
                 };
             };
             /** @description Currency differs or is unknown, the key was reused, or the visit is busy. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    read_visit_tip_visits__visit_id__tip_get: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path: {
+                visit_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["VisitTipOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    write_visit_tip_visits__visit_id__tip_put: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path: {
+                visit_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["VisitTipIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["VisitTipOut"];
+                };
+            };
+            /** @description Tips are off in the salon's payroll settings, or the visit has no currency. */
             409: {
                 headers: {
                     [name: string]: unknown;
