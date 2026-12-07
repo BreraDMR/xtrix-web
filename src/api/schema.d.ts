@@ -3297,7 +3297,10 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Free slots for a chain of services with one master */
+        /**
+         * Free slots for a chain of services
+         * @description With staff_id (or neither) the whole chain goes to one master. With staff_ids each service gets its own: an id, or 0 for any master who does it; each slot then lists them in staff_ids.
+         */
         get: operations["list_public_chain_slots_public_booking__slug__chain_slots_get"];
         put?: never;
         post?: never;
@@ -11094,6 +11097,11 @@ export interface components {
              */
             staff_id?: number | null;
             /**
+             * Staff Ids
+             * @description A master per item of service_ids (null: any master who does that service); replaces staff_id
+             */
+            staff_ids?: (number | null)[] | null;
+            /**
              * Start
              * Format: date-time
              */
@@ -11440,6 +11448,11 @@ export interface components {
         PublicSlotOut: {
             /** Staff Id */
             staff_id: number;
+            /**
+             * Staff Ids
+             * @description With a master per item: who would do each item of the chain, in order
+             */
+            staff_ids?: number[] | null;
             /**
              * Start
              * Format: date-time
@@ -22875,6 +22888,7 @@ export interface operations {
             query: {
                 service_ids: number[];
                 staff_id?: number | null;
+                staff_ids?: number[] | null;
                 date_from: string;
                 date_to?: string | null;
             };
