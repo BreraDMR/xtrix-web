@@ -166,7 +166,7 @@ export default function ServiceStep({ services, currency, selectedIds, onToggle,
                 </li>
               ))}
             </ol>
-            <p className="mt-2 text-xs text-[var(--workspace-muted)]">{t('booking.chainForOneMaster')}</p>
+            <p className="mt-2 text-xs text-[var(--workspace-muted)]">{t('booking.chainBackToBack')}</p>
             <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-[var(--workspace-line)] pt-3 text-sm">
               <span>
                 <span className="text-[var(--workspace-muted)]">{t('booking.chainDuration')}: </span>

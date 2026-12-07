@@ -352,7 +352,8 @@ export type TranslationKey =
   | 'booking.selectedCount'
   | 'booking.chainTotal'
   | 'booking.chainDuration'
-  | 'booking.chainForOneMaster'
+  | 'booking.chainBackToBack'
+  | 'booking.chooseMasterEach'
   | 'booking.chooseMaster'
   | 'booking.chooseTime'
   | 'booking.anyMaster'
@@ -3224,7 +3225,8 @@ const translations: Record<TranslationKey, Record<Locale, string>> = {
   "booking.selectedCount": {"en": "{n} selected", "ru": "Выбрано: {n}", "cs": "Vybráno: {n}", "pl": "Wybrano: {n}", "de": "{n} ausgewählt"},
   "booking.chainTotal": {"en": "Total", "ru": "Итого", "cs": "Celkem", "pl": "Razem", "de": "Gesamt"},
   "booking.chainDuration": {"en": "Total duration", "ru": "Общая длительность", "cs": "Celková délka", "pl": "Łączny czas trwania", "de": "Gesamtdauer"},
-  "booking.chainForOneMaster": {"en": "All selected services are performed by one master, back to back.", "ru": "Все выбранные услуги выполняет один мастер подряд.", "cs": "Všechny vybrané služby provádí jeden specialista po sobě.", "pl": "Wszystkie wybrane usługi wykonuje jeden specjalista, jedna po drugiej.", "de": "Alle ausgewählten Leistungen werden von einem Spezialisten direkt nacheinander durchgeführt."},
+  "booking.chainBackToBack": {"en": "The selected services run back to back; on the next step you choose a master for each.", "ru": "Выбранные услуги идут подряд; на следующем шаге выберете мастера для каждой.", "cs": "Vybrané služby proběhnou po sobě; v dalším kroku vyberete specialistu pro každou.", "pl": "Wybrane usługi odbędą się jedna po drugiej; w następnym kroku wybierzesz specjalistę do każdej.", "de": "Die ausgewählten Leistungen finden direkt nacheinander statt; im nächsten Schritt wählen Sie für jede einen Spezialisten."},
+  "booking.chooseMasterEach": {"en": "Choose a master for each service", "ru": "Выберите мастера для каждой услуги", "cs": "Vyberte specialistu pro každou službu", "pl": "Wybierz specjalistę do każdej usługi", "de": "Wählen Sie für jede Leistung einen Spezialisten"},
   "booking.chooseMaster": {"en": "Choose a master", "ru": "Выберите мастера", "cs": "Vyberte specialistu", "pl": "Wybierz specjalistę", "de": "Spezialisten auswählen"},
   "booking.chooseTime": {"en": "Choose a date and time", "ru": "Выберите дату и время", "cs": "Vyberte datum a čas", "pl": "Wybierz datę i godzinę", "de": "Datum und Uhrzeit auswählen"},
   "booking.anyMaster": {"en": "Any available master", "ru": "Любой свободный мастер", "cs": "Jakýkoli volný specialista", "pl": "Dowolny wolny specjalista", "de": "Beliebiger verfügbarer Spezialist"},
