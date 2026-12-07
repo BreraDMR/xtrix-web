@@ -14,7 +14,7 @@ const hidden: VisitOut = {
   id: 21, client_id: 3, specialist_id: 7, late_cancel: false, service_id: 5, service_name: 'Massage',
   date_start: '2030-05-06T08:00:00Z', date_end: '2030-05-06T09:00:00Z',
   created_at: '2030-05-01T08:00:00Z', status: 'completed', note: 'Before', price: null, payment_method: null,
-  items: [{ id: 101, position: 1, service_id: 5, service_name: 'Massage', specialist_id: 7,
+  items: [{ id: 101, position: 1, service_id: 5, service_name: 'Massage', specialist_id: 7, parallel: false,
     duration_minutes: 60, price: null, date_start: '2030-05-06T08:00:00Z', date_end: '2030-05-06T09:00:00Z' }],
 }
 const chain: VisitOut = { ...hidden, service_id: null, date_end: '2030-05-06T09:40:00Z', items: [

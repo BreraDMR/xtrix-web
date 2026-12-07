@@ -60,8 +60,8 @@ describe('visit details dialog', () => {
 
   it('lists every service of a chain in order', () => {
     open({ visit: visit({ items: [
-      { id: 2, position: 2, service_name: 'Colour', date_start: '2030-05-06T09:00:00Z', date_end: '2030-05-06T10:00:00Z', duration_minutes: 60 },
-      { id: 1, position: 1, service_name: 'Wash', date_start: '2030-05-06T08:00:00Z', date_end: '2030-05-06T09:00:00Z', duration_minutes: 60 },
+      { id: 2, position: 2, service_name: 'Colour', date_start: '2030-05-06T09:00:00Z', date_end: '2030-05-06T10:00:00Z', duration_minutes: 60, parallel: false },
+      { id: 1, position: 1, service_name: 'Wash', date_start: '2030-05-06T08:00:00Z', date_end: '2030-05-06T09:00:00Z', duration_minutes: 60, parallel: false },
     ] }) })
     const services = within(screen.getByRole('list', { name: 'Services' })).getAllByRole('listitem')
     expect(services.map(item => item.textContent)).toEqual([
