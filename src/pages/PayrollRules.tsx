@@ -6,6 +6,7 @@ import Button from '../ui/Button'
 import Input from '../ui/Input'
 import Select from '../ui/Select'
 import LoadingSpinner from '../components/LoadingSpinner'
+import AdjustmentTemplatesCard from '../components/AdjustmentTemplatesCard'
 import { fetchAllServices } from '../api/services'
 import { apiErrorMessage } from '../api/errors'
 import { useTranslation } from '../hooks/useTranslation'
@@ -313,6 +314,8 @@ export default function PayrollRules() {
           </form>
         )}
       </Card>
+
+      <AdjustmentTemplatesCard />
     </div>
   )
 }

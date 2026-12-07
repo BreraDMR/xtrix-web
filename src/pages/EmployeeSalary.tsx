@@ -20,6 +20,7 @@ import StatusBadge from '../ui/StatusBadge'
 import { paymentMethodTone, salaryPaymentTone, salaryStatusTone } from '../utils/statusPill'
 import type { PayrollRuleApplied, PayrollWarnings } from '../api/types'
 import PayrollSchemeCard from '../components/PayrollSchemeCard'
+import SalaryStatement from '../components/SalaryStatement'
 
 interface SalaryAdjustment {
   id: number
@@ -44,6 +45,10 @@ interface SalaryPayment {
 
 interface SalaryCalculation {
   id: number
+  // F3a / F4
+  currency?: string | null
+  status?: 'draft' | 'accrued'
+  accrued_at?: string | null
   employee_id: number
   period_start: string
   period_end: string
@@ -321,6 +326,12 @@ export default function EmployeeSalary() {
                     })}
                   </div>
                 )}
+
+                <div className="border-t border-gray-200 pt-4 mt-4 dark:border-gray-700">
+
+                  <SalaryStatement salary={currentSalary} manager={true} onChanged={() => { refetchCurrentSalary(); refetchHistory() }} />
+
+                </div>
 
                 <div className="border-t border-gray-200 pt-4 mt-4 dark:border-gray-700">
                   <h3 className="font-semibold text-gray-900 mb-3 dark:text-gray-100">{t('salary.breakdown')}</h3>

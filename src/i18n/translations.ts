@@ -1136,6 +1136,38 @@ export type TranslationKey =
   | 'payroll.rule_applied'
   | 'payroll.criterion_met'
   | 'settings.payroll_rules_link'
+  | 'statement.title'
+  | 'statement.draft'
+  | 'statement.accrued'
+  | 'statement.accrue'
+  | 'statement.accrue_confirm'
+  | 'statement.check'
+  | 'statement.changed'
+  | 'statement.no_changes'
+  | 'statement.change_added'
+  | 'statement.change_removed'
+  | 'statement.change_changed'
+  | 'statement.recount'
+  | 'statement.recount_confirm'
+  | 'statement.pdf'
+  | 'statement.pdf_error'
+  | 'statement.error'
+  | 'statement.date'
+  | 'statement.service'
+  | 'statement.price'
+  | 'statement.base'
+  | 'statement.rate'
+  | 'statement.amount'
+  | 'statement.no_lines'
+  | 'statement.mark_payment_missing'
+  | 'statement.mark_payment_review'
+  | 'statement.mark_rule_currency'
+  | 'salary.template'
+  | 'salary.template_none'
+  | 'payroll.templates'
+  | 'payroll.add_template'
+  | 'payroll.no_templates'
+  | 'payroll.template_currency_calc'
   | 'salary.deleteAdjustmentConfirm'
   | 'salary.noAdjustments'
   | 'salary.noPayments'
@@ -3908,6 +3940,38 @@ const translations: Record<TranslationKey, Record<'en' | 'ru' | 'cz', string>> =
   'payroll.rule_applied': { en: 'Rule', ru: 'Правило', cz: 'Pravidlo' },
   'payroll.criterion_met': { en: 'criterion', ru: 'критерий', cz: 'kritérium' },
   'settings.payroll_rules_link': { en: 'Payroll rules and schemes →', ru: 'Правила и схемы зарплаты →', cz: 'Mzdová pravidla a schémata →' },
+  'statement.title': { en: 'Statement', ru: 'Ведомость', cz: 'Výplatní list' },
+  'statement.draft': { en: 'Draft', ru: 'Черновик', cz: 'Koncept' },
+  'statement.accrued': { en: 'Accrued', ru: 'Начислено', cz: 'Zaúčtováno' },
+  'statement.accrue': { en: 'Save and accrue', ru: 'Сохранить и начислить', cz: 'Uložit a zaúčtovat' },
+  'statement.accrue_confirm': { en: 'Accrue this calculation? Later changes of the visits will show as discrepancies.', ru: 'Начислить расчёт? Последующие изменения визитов покажутся как расхождения.', cz: 'Zaúčtovat výpočet? Pozdější změny návštěv se ukážou jako rozdíly.' },
+  'statement.check': { en: 'Check for changes', ru: 'Проверить расхождения', cz: 'Zkontrolovat rozdíly' },
+  'statement.changed': { en: 'Visits changed after the accrual', ru: 'Визиты изменились после начисления', cz: 'Návštěvy se po zaúčtování změnily' },
+  'statement.no_changes': { en: 'Nothing changed since the accrual', ru: 'С начисления ничего не изменилось', cz: 'Od zaúčtování se nic nezměnilo' },
+  'statement.change_added': { en: 'added', ru: 'добавлен', cz: 'přidána' },
+  'statement.change_removed': { en: 'removed', ru: 'убран', cz: 'odebrána' },
+  'statement.change_changed': { en: 'changed', ru: 'изменён', cz: 'změněna' },
+  'statement.recount': { en: 'Recount', ru: 'Пересчитать', cz: 'Přepočítat' },
+  'statement.recount_confirm': { en: 'Recount? The calculation becomes a draft and has to be accrued again.', ru: 'Пересчитать? Расчёт станет черновиком, его нужно будет начислить заново.', cz: 'Přepočítat? Výpočet se stane konceptem a bude třeba ho znovu zaúčtovat.' },
+  'statement.pdf': { en: 'Download PDF', ru: 'Скачать PDF', cz: 'Stáhnout PDF' },
+  'statement.pdf_error': { en: 'Could not download the PDF', ru: 'Не удалось скачать PDF', cz: 'PDF se nepodařilo stáhnout' },
+  'statement.error': { en: 'Could not do it', ru: 'Не получилось', cz: 'Nepodařilo se' },
+  'statement.date': { en: 'Date', ru: 'Дата', cz: 'Datum' },
+  'statement.service': { en: 'Service', ru: 'Услуга', cz: 'Služba' },
+  'statement.price': { en: 'Price', ru: 'Цена', cz: 'Cena' },
+  'statement.base': { en: 'Base', ru: 'База', cz: 'Základ' },
+  'statement.rate': { en: 'Rate', ru: 'Ставка', cz: 'Sazba' },
+  'statement.amount': { en: 'Pay', ru: 'Начислено', cz: 'Mzda' },
+  'statement.no_lines': { en: 'No services in this calculation', ru: 'В расчёте нет услуг', cz: 'Ve výpočtu nejsou služby' },
+  'statement.mark_payment_missing': { en: 'payment not entered', ru: 'оплата не внесена', cz: 'platba nezadána' },
+  'statement.mark_payment_review': { en: 'payment to check', ru: 'проверить оплату', cz: 'zkontrolovat platbu' },
+  'statement.mark_rule_currency': { en: 'other currency', ru: 'другая валюта', cz: 'jiná měna' },
+  'salary.template': { en: 'Template', ru: 'Шаблон', cz: 'Šablona' },
+  'salary.template_none': { en: 'Without a template', ru: 'Без шаблона', cz: 'Bez šablony' },
+  'payroll.templates': { en: 'Bonus and deduction templates', ru: 'Шаблоны бонусов и удержаний', cz: 'Šablony prémií a srážek' },
+  'payroll.add_template': { en: 'Add template', ru: 'Добавить шаблон', cz: 'Přidat šablonu' },
+  'payroll.no_templates': { en: 'No templates yet', ru: 'Шаблонов пока нет', cz: 'Zatím žádné šablony' },
+  'payroll.template_currency_calc': { en: 'The calculation\'s currency', ru: 'Валюта расчёта', cz: 'Měna výpočtu' },
   'salary.deleteAdjustmentConfirm': { en: 'Delete this adjustment?', ru: 'Удалить начисление?', cz: 'Smazat tento příplatek?' },
   'salary.noAdjustments': { en: 'No adjustments', ru: 'Нет начислений/удержаний', cz: 'Žádné příplatky ani srážky' },
   'salary.noPayments': { en: 'No payments', ru: 'Нет выплат', cz: 'Žádné platby' },
