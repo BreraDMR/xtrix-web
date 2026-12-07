@@ -826,6 +826,75 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/businesses/me/client-tags": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Tags */
+        get: operations["list_tags_businesses_me_client_tags_get"];
+        /** Set Color */
+        put: operations["set_color_businesses_me_client_tags_put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/businesses/me/client-tags/apply": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Apply Tags */
+        post: operations["apply_tags_businesses_me_client_tags_apply_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/businesses/me/client-tags/remove": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Remove Tag */
+        post: operations["remove_tag_businesses_me_client_tags_remove_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/businesses/me/client-tags/rename": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Rename Tag */
+        post: operations["rename_tag_businesses_me_client_tags_rename_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/businesses/me/clients/{client_id}/marketing-consent": {
         parameters: {
             query?: never;
@@ -7006,6 +7075,54 @@ export interface components {
             top_spenders_by_currency?: components["schemas"]["FinancialCurrencyClients"][];
             /** Total Clients */
             total_clients: number;
+        };
+        /** ClientTagApplyIn */
+        ClientTagApplyIn: {
+            /** Add */
+            add?: string[];
+            /** Client Ids */
+            client_ids: number[];
+            /** Remove */
+            remove?: string[];
+        };
+        /** ClientTagChangedOut */
+        ClientTagChangedOut: {
+            /** Changed */
+            changed: number;
+        };
+        /** ClientTagColorIn */
+        ClientTagColorIn: {
+            /**
+             * Color
+             * @description null clears the colour
+             */
+            color: ("amber" | "blue" | "green" | "pink" | "red") | null;
+            /** Name */
+            name: string;
+        };
+        /** ClientTagOut */
+        ClientTagOut: {
+            /**
+             * Clients
+             * @description Clients with this tag among those the user can see
+             */
+            clients: number;
+            /** Color */
+            color?: ("amber" | "blue" | "green" | "pink" | "red") | null;
+            /** Name */
+            name: string;
+        };
+        /** ClientTagRemoveIn */
+        ClientTagRemoveIn: {
+            /** Name */
+            name: string;
+        };
+        /** ClientTagRenameIn */
+        ClientTagRenameIn: {
+            /** Name */
+            name: string;
+            /** New Name */
+            new_name: string;
         };
         /** ClientUpdate */
         ClientUpdate: {
@@ -15791,6 +15908,177 @@ export interface operations {
             };
         };
     };
+    list_tags_businesses_me_client_tags_get: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ClientTagOut"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    set_color_businesses_me_client_tags_put: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ClientTagColorIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ClientTagOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    apply_tags_businesses_me_client_tags_apply_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ClientTagApplyIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ClientTagChangedOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    remove_tag_businesses_me_client_tags_remove_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ClientTagRemoveIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ClientTagChangedOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    rename_tag_businesses_me_client_tags_rename_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ClientTagRenameIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ClientTagChangedOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     get_marketing_consent_businesses_me_clients__client_id__marketing_consent_get: {
         parameters: {
             query?: never;
@@ -17694,6 +17982,8 @@ export interface operations {
                 field_id?: number | null;
                 /** @description ...and matching this value */
                 field_value?: string | null;
+                /** @description Only clients with this tag, any case */
+                tag?: string | null;
             };
             header?: {
                 "Accept-Language"?: string | null;
@@ -17801,6 +18091,7 @@ export interface operations {
                 sort_order?: "asc" | "desc";
                 field_id?: number | null;
                 field_value?: string | null;
+                tag?: string | null;
             };
             header?: {
                 "Accept-Language"?: string | null;
@@ -17841,6 +18132,7 @@ export interface operations {
                 sort_order?: "asc" | "desc";
                 field_id?: number | null;
                 field_value?: string | null;
+                tag?: string | null;
             };
             header?: {
                 "Accept-Language"?: string | null;
