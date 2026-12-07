@@ -853,6 +853,19 @@ export type TranslationKey =
   | 'clientWorkspace.deleteNoteConfirm'
   | 'clientWorkspace.noteError'
   | 'clientWorkspace.tags'
+  | 'clientConsent.title'
+  | 'clientConsent.subscribed'
+  | 'clientConsent.unsubscribed'
+  | 'clientConsent.never'
+  | 'clientConsent.withdraw'
+  | 'clientConsent.withdrawFailed'
+  | 'clientConsent.history'
+  | 'clientConsent.agreed'
+  | 'clientConsent.withdrew'
+  | 'clientConsent.source.public_booking'
+  | 'clientConsent.source.waitlist'
+  | 'clientConsent.source.unsubscribe_link'
+  | 'clientConsent.source.owner_request'
   | 'clientDuplicates.title'
   | 'clientDuplicates.hint'
   | 'clientDuplicates.none'
@@ -3802,6 +3815,19 @@ const translations: Record<TranslationKey, Record<Locale, string>> = {
   'clientWorkspace.deleteNoteConfirm': { en: 'Delete this note?', ru: 'Удалить эту заметку?', cs: 'Smazat tuto poznámku?', pl: 'Usunąć tę notatkę?', de: 'Diese Notiz löschen?' },
   'clientWorkspace.noteError': { en: 'Could not save the note', ru: 'Не удалось сохранить заметку', cs: 'Poznámku se nepodařilo uložit', pl: 'Nie udało się zapisać notatki', de: 'Die Notiz konnte nicht gespeichert werden' },
   'clientWorkspace.tags': { en: 'Tags', ru: 'Теги', cs: 'Štítky', pl: 'Tagi', de: 'Tags' },
+  'clientConsent.title': {"en": "Marketing consent", "ru": "Согласие на рекламу", "cs": "Marketingový souhlas", "pl": "Zgoda marketingowa", "de": "Marketing-Einwilligung"},
+  'clientConsent.subscribed': {"en": "Agreed to marketing emails", "ru": "Согласен(на) на рекламные письма", "cs": "Souhlasí s marketingovými e-maily", "pl": "Zgoda na e-maile marketingowe", "de": "Hat Marketing-E-Mails zugestimmt"},
+  'clientConsent.unsubscribed': {"en": "No marketing emails", "ru": "Рекламные письма отключены", "cs": "Bez marketingových e-mailů", "pl": "Bez e-maili marketingowych", "de": "Keine Marketing-E-Mails"},
+  'clientConsent.never': {"en": "Never agreed to marketing emails", "ru": "Согласия на рекламу не давал(а)", "cs": "Nikdy nesouhlasil(a) s marketingovými e-maily", "pl": "Nigdy nie wyraził(a) zgody na e-maile marketingowe", "de": "Hat Marketing-E-Mails nie zugestimmt"},
+  'clientConsent.withdraw': {"en": "Withdraw consent", "ru": "Отозвать согласие", "cs": "Odvolat souhlas", "pl": "Wycofaj zgodę", "de": "Einwilligung widerrufen"},
+  'clientConsent.withdrawFailed': {"en": "Could not withdraw the consent", "ru": "Не удалось отозвать согласие", "cs": "Souhlas se nepodařilo odvolat", "pl": "Nie udało się wycofać zgody", "de": "Einwilligung konnte nicht widerrufen werden"},
+  'clientConsent.history': {"en": "Consent history", "ru": "История согласия", "cs": "Historie souhlasu", "pl": "Historia zgody", "de": "Verlauf der Einwilligung"},
+  'clientConsent.agreed': {"en": "Agreed", "ru": "Дал(а) согласие", "cs": "Souhlasil(a)", "pl": "Wyraził(a) zgodę", "de": "Zugestimmt"},
+  'clientConsent.withdrew': {"en": "Withdrew", "ru": "Отозвал(а)", "cs": "Odvolal(a)", "pl": "Wycofał(a)", "de": "Widerrufen"},
+  'clientConsent.source.public_booking': {"en": "online booking", "ru": "онлайн-запись", "cs": "online rezervace", "pl": "rezerwacja online", "de": "Online-Buchung"},
+  'clientConsent.source.waitlist': {"en": "waiting list", "ru": "лист ожидания", "cs": "čekací listina", "pl": "lista oczekujących", "de": "Warteliste"},
+  'clientConsent.source.unsubscribe_link': {"en": "link in an email", "ru": "ссылка в письме", "cs": "odkaz v e-mailu", "pl": "link w e-mailu", "de": "Link in einer E-Mail"},
+  'clientConsent.source.owner_request': {"en": "by the salon", "ru": "салоном", "cs": "salonem", "pl": "przez salon", "de": "durch den Salon"},
   'clientDuplicates.title': {"en": "Duplicates", "ru": "Дубли", "cs": "Duplicity", "pl": "Duplikaty", "de": "Duplikate"},
   'clientDuplicates.hint': {"en": "Cards that look like the same person. Choose the card that stays: the other one brings over its visits, notes, loyalty and everything else in this salon. A merge can be undone.", "ru": "Карточки, похожие на одного человека. Выберите, какая остаётся: вторая перенесёт в неё визиты, заметки, лояльность и всё остальное в этом салоне. Слияние можно отменить.", "cs": "Karty, které vypadají jako jeden člověk. Vyberte kartu, která zůstane: druhá do ní přenese návštěvy, poznámky, věrnost a vše ostatní v tomto salonu. Sloučení lze vrátit.", "pl": "Karty, które wyglądają na jedną osobę. Wybierz kartę, która zostaje: druga przeniesie do niej wizyty, notatki, lojalność i resztę w tym salonie. Scalenie można cofnąć.", "de": "Karten, die nach derselben Person aussehen. Wählen Sie die bleibende Karte: Die andere bringt Termine, Notizen, Treue und alles andere in diesem Salon mit. Die Zusammenführung lässt sich rückgängig machen."},
   'clientDuplicates.none': {"en": "No duplicates found.", "ru": "Дублей не найдено.", "cs": "Žádné duplicity.", "pl": "Nie znaleziono duplikatów.", "de": "Keine Duplikate gefunden."},

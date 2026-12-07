@@ -20,6 +20,8 @@ import ClientPersonalReportModal from '../ClientPersonalReportModal'
 import ClientNotes from './ClientNotes'
 import ClientTags from './ClientTags'
 import ClientFields from './ClientFields'
+import ClientConsent from './ClientConsent'
+import { useAuthStore } from '../../store/authStore'
 import ClientAttendance from './ClientAttendance'
 import { VISIT_STATUS_MARK, VISIT_STATUS_TONE } from '../../utils/statusPill'
 import type {
@@ -207,6 +209,9 @@ export default function ClientWorkspace({ embeddedClientId, onClose }: {
 } = {}) {
   const { t } = useTranslation()
   const { visitStatus } = useLabels()
+  // marketing consent is the owner's (the api checks it too)
+  const authUser = useAuthStore((state) => state.user)
+  const isOwner = authUser?.role === 'business_owner' && !authUser?.employer_id
   const navigate = useNavigate()
   const location = useLocation()
   const params = useParams()
@@ -448,6 +453,12 @@ export default function ClientWorkspace({ embeddedClientId, onClose }: {
             </Card>
 
             <ClientFieldsPanel clientId={clientId} />
+
+            {isOwner && (
+              <Card className="p-5">
+                <ClientConsent clientId={clientId} />
+              </Card>
+            )}
           </div>
         </div>
       )}
