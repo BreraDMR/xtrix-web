@@ -1021,6 +1021,7 @@ export type TranslationKey =
   | 'visits.moveServiceUp'
   | 'visits.moveServiceDown'
   | 'visits.chainHint'
+  | 'visits.sameTimeAsPrevious'
   | 'visits.moreOptions'
   | 'visits.moreOptionsHint'
   | 'visits.created'
@@ -4029,6 +4030,7 @@ const translations: Record<TranslationKey, Record<Locale, string>> = {
   'visits.moveServiceUp': { en: 'Move up', ru: 'Выше', cs: 'Nahoru', pl: 'W górę', de: 'Nach oben' },
   'visits.moveServiceDown': { en: 'Move down', ru: 'Ниже', cs: 'Dolů', pl: 'W dół', de: 'Nach unten' },
   'visits.chainHint': { en: 'Services run one after another from the start time. The server calculates the end, duration and total.', ru: 'Услуги идут подряд от времени начала. Конец, длительность и сумму считает сервер.', cs: 'Služby jdou po sobě od času začátku. Konec, délku a celkovou cenu počítá server.', pl: 'Usługi następują jedna po drugiej od godziny rozpoczęcia. Koniec, czas trwania i łączną cenę wylicza serwer.', de: 'Die Leistungen folgen ab der Startzeit nacheinander. Ende, Dauer und Gesamtpreis berechnet der Server.' },
+  'visits.sameTimeAsPrevious': { en: 'At the same time as the previous service', ru: 'Одновременно с предыдущей услугой', cs: 'Současně s předchozí službou', pl: 'Jednocześnie z poprzednią usługą', de: 'Gleichzeitig mit der vorherigen Leistung' },
   'visits.moreOptions': { en: 'More options', ru: 'Дополнительно', cs: 'Další možnosti', pl: 'Więcej opcji', de: 'Weitere Optionen' },
   'visits.moreOptionsHint': { en: 'Own service name, gift certificate, loyalty points', ru: 'Своё название услуги, подарочный сертификат, баллы', cs: 'Vlastní název služby, dárkový poukaz, body', pl: 'Własna nazwa usługi, bon podarunkowy, punkty', de: 'Eigener Leistungsname, Geschenkgutschein, Punkte' },
   'visits.created': { en: 'Visit created', ru: 'Визит создан', cs: 'Návštěva vytvořena', pl: 'Wizyta została utworzona', de: 'Termin erstellt' },

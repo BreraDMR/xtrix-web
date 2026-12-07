@@ -1,6 +1,7 @@
 import { format } from 'date-fns'
 import { useState, useEffect, useId, useRef } from 'react'
 import { useQuery } from '@tanstack/react-query'
+import { chainMinutes } from '../utils/chainLayout'
 import api from '../api/client'
 import FormError from './FormError'
 import { apiErrorMessage, apiErrorStatus, apiFormErrors } from '../api/errors'
@@ -45,6 +46,8 @@ interface VisitItemDraft {
   service_name?: string
   duration_minutes?: number
   price?: number
+  // "four hands": runs together with the row before it, with another specialist
+  parallel?: boolean
   specialists: ServiceSpecialistOut[]
 }
 
@@ -129,7 +132,7 @@ export default function VisitForm({ visitId, onSuccess, onCancel, initialDateSta
   const [availableSpecialists, setAvailableSpecialists] = useState<ServiceSpecialistOut[]>([])
   const [itemsMode, setItemsMode] = useState(false)
   const [items, setItems] = useState<VisitItemDraft[]>([])
-  const initialItems = useRef<Pick<VisitItemDraft, 'service_id' | 'specialist_id'>[] | null>(null)
+  const initialItems = useRef<Pick<VisitItemDraft, 'service_id' | 'specialist_id' | 'parallel'>[] | null>(null)
   const existingPricesUnknown = useRef(false)
   const [clientSearchQuery, setClientSearchQuery] = useState('')
   const [selectedClient, setSelectedClient] = useState<SelectedClient | null>(null)
@@ -321,7 +324,7 @@ export default function VisitForm({ visitId, onSuccess, onCancel, initialDateSta
 
       if (Array.isArray(data.items) && data.items.length > 1) {
         const drafts = await Promise.all(
-          data.items.map(async (item: { service_id?: number | null; specialist_id?: number | null; service_name?: string | null; duration_minutes?: number; price?: number | null }) => {
+          data.items.map(async (item: { service_id?: number | null; specialist_id?: number | null; service_name?: string | null; duration_minutes?: number; price?: number | null; parallel?: boolean }) => {
             let specialists: ServiceSpecialistOut[] = []
             if (item.service_id) {
               try {
@@ -340,11 +343,12 @@ export default function VisitForm({ visitId, onSuccess, onCancel, initialDateSta
               service_name: item.service_name ?? undefined,
               duration_minutes: item.duration_minutes,
               price: item.price ?? undefined,
+              parallel: Boolean(item.parallel),
               specialists,
             }
           }),
         )
-        initialItems.current = drafts.map(({ service_id, specialist_id }) => ({ service_id, specialist_id }))
+        initialItems.current = drafts.map(({ service_id, specialist_id, parallel }) => ({ service_id, specialist_id, parallel }))
         setItems(drafts)
         setItemsMode(true)
       }
@@ -378,7 +382,7 @@ export default function VisitForm({ visitId, onSuccess, onCancel, initialDateSta
   }
 
   const itemsComplete = items.length > 0 && items.every((item) => item.service_id && item.duration_minutes && item.specialist_id)
-  const itemsTotalMinutes = items.reduce((sum, item) => sum + (item.duration_minutes ?? 0), 0)
+  const itemsTotalMinutes = chainMinutes(items.map((item) => ({ duration: item.duration_minutes ?? 0, parallel: item.parallel })))
   const itemsHavePrice = items.every((item) => item.price !== undefined && item.price !== null)
   const itemsTotalPrice = items.reduce((sum, item) => sum + (item.price ?? 0), 0)
   const chainEnd = itemsMode && itemsTotalMinutes > 0 ? calculateDateEnd(formData.date_start, itemsTotalMinutes) : undefined
@@ -686,14 +690,16 @@ export default function VisitForm({ visitId, onSuccess, onCancel, initialDateSta
     setLoading(true)
 
     try {
-      const itemPayload = items.map((item) => ({
+      const itemPayload = items.map((item, index) => ({
         service_id: item.service_id!,
         specialist_id: item.specialist_id,
+        ...(index > 0 && item.parallel ? { parallel: true } : {}),
       }))
       // Unchanged items must keep their saved prices, not today's catalogue prices.
       const itemsChanged = !initialItems.current || initialItems.current.length !== itemPayload.length ||
         itemPayload.some((item, index) => item.service_id !== initialItems.current![index].service_id ||
-          item.specialist_id !== initialItems.current![index].specialist_id)
+          item.specialist_id !== initialItems.current![index].specialist_id ||
+          Boolean(item.parallel) !== Boolean(initialItems.current![index].parallel))
       const { price, payment_method, ...details } = formData
       const payment = payment_method !== undefined ? { payment_method } : {}
       const draftPayload = itemsMode
@@ -1065,6 +1071,23 @@ export default function VisitForm({ visitId, onSuccess, onCancel, initialDateSta
                     </option>
                   ))}
                 </select>
+              )}
+
+              {index > 0 && (
+                <label className="flex items-center gap-2 text-sm">
+                  <input
+                    type="checkbox"
+                    aria-label={`${t('visits.sameTimeAsPrevious')} ${index + 1}`}
+                    checked={Boolean(item.parallel)}
+                    onChange={(e) => {
+                      const parallel = e.target.checked
+                      setItems((previous) => previous.map((row, position) => position === index
+                        ? { ...row, parallel }
+                        : row))
+                    }}
+                  />
+                  {t('visits.sameTimeAsPrevious')}
+                </label>
               )}
 
               {item.service_id && (

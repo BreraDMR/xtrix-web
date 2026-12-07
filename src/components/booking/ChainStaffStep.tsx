@@ -7,10 +7,13 @@ type ChainStaffStepProps = {
   // masters of each service, in the order of services
   staff: PublicStaffOut[][]
   value: (number | null)[]
+  // per service: runs at the same time as the one before it ("four hands")
+  parallel: boolean[]
   isLoading: boolean
   isError: boolean
   onRetry: () => unknown
   onChange: (value: (number | null)[]) => void
+  onParallelChange: (parallel: boolean[]) => void
   onContinue: () => void
   onBack: () => void
 }
@@ -20,10 +23,12 @@ export default function ChainStaffStep({
   services,
   staff,
   value,
+  parallel,
   isLoading,
   isError,
   onRetry,
   onChange,
+  onParallelChange,
   onContinue,
   onBack,
 }: ChainStaffStepProps) {
@@ -71,6 +76,21 @@ export default function ChainStaffStep({
                       <option key={person.id} value={person.id}>{person.full_name}</option>
                     ))}
                   </select>
+                )}
+                {index > 0 && (
+                  <label className="mt-2 flex items-center gap-2 text-sm">
+                    <input
+                      type="checkbox"
+                      aria-label={`${t('visits.sameTimeAsPrevious')}: ${service.name}`}
+                      checked={Boolean(parallel[index])}
+                      onChange={(event) => {
+                        const next = services.map((_s, i) => Boolean(parallel[i]))
+                        next[index] = event.target.checked
+                        onParallelChange(next)
+                      }}
+                    />
+                    {t('visits.sameTimeAsPrevious')}
+                  </label>
                 )}
               </div>
             )
