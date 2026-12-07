@@ -21,6 +21,7 @@ import ChannelAccountsCard from '../components/business/ChannelAccountsCard'
 import SalonsCard from '../components/business/SalonsCard'
 import SharedClientsCard from '../components/business/SharedClientsCard'
 import ClientFieldsCard from '../components/business/ClientFieldsCard'
+import ResourcesCard from '../components/business/ResourcesCard'
 import ClientTagsCard from '../components/business/ClientTagsCard'
 
 export default function Business() {
@@ -170,6 +171,7 @@ export default function Business() {
           {user?.role === 'business_owner' && <SharedClientsCard />}
           {user?.role === 'business_owner' && <ClientFieldsCard />}
           {user?.role === 'business_owner' && <ClientTagsCard />}
+          {user?.role === 'business_owner' && <ResourcesCard />}
         </div>
         )}
         </>

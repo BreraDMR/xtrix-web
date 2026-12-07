@@ -9,6 +9,17 @@ export type TranslationKey =
   | 'clients.fieldNo'
   | 'importWizard.salonFields'
   | 'business.clientFields.title'
+  | 'business.resources.title'
+  | 'business.resources.hint'
+  | 'business.resources.empty'
+  | 'business.resources.name'
+  | 'business.resources.quantity'
+  | 'business.resources.add'
+  | 'business.resources.newResource'
+  | 'business.resources.services'
+  | 'business.resources.remove'
+  | 'business.resources.confirmRemove'
+  | 'business.resources.failed'
   | 'business.clientFields.hint'
   | 'business.clientFields.empty'
   | 'business.clientFields.name'
@@ -7659,6 +7670,17 @@ const translations: Record<TranslationKey, Record<Locale, string>> = {
   "channels.field.application_id": {"en": "Application ID", "ru": "Application ID", "cs": "Application ID", "pl": "Application ID", "de": "Application ID"},
   "channels.field.application_token": {"en": "Application token", "ru": "Application token", "cs": "Application token", "pl": "Application token", "de": "Application token"},
   "channels.reportUrl": {"en": "Address for delivery reports", "ru": "Адрес для отчётов о доставке", "cs": "Adresa pro doručenky", "pl": "Adres raportów doręczenia", "de": "Adresse für Zustellberichte"},
+  "business.resources.title": {"en": "Rooms and equipment", "ru": "Кабинеты и оборудование", "cs": "Místnosti a vybavení", "pl": "Pokoje i sprzęt", "de": "Räume und Geräte"},
+  "business.resources.hint": {"en": "A service linked here takes one unit for its time, so no more visits run at once than you have.", "ru": "Услуга, привязанная здесь, занимает одну штуку на своё время, поэтому одновременно идёт не больше визитов, чем у вас штук.", "cs": "Služba propojená zde zabere na svou dobu jeden kus, takže najednou neběží víc návštěv, než kolik kusů máte.", "pl": "Usługa powiązana tutaj zajmuje jedną sztukę na swój czas, więc jednocześnie nie odbywa się więcej wizyt, niż masz sztuk.", "de": "Eine hier verknüpfte Leistung belegt für ihre Dauer ein Stück, daher laufen nie mehr Termine gleichzeitig, als Sie Stück haben."},
+  "business.resources.empty": {"en": "No rooms or equipment yet.", "ru": "Кабинетов и оборудования пока нет.", "cs": "Zatím žádné místnosti ani vybavení.", "pl": "Brak pokoi i sprzętu.", "de": "Noch keine Räume oder Geräte."},
+  "business.resources.name": {"en": "Resource name", "ru": "Название ресурса", "cs": "Název zdroje", "pl": "Nazwa zasobu", "de": "Name der Ressource"},
+  "business.resources.quantity": {"en": "How many", "ru": "Сколько штук", "cs": "Kolik kusů", "pl": "Ile sztuk", "de": "Wie viele"},
+  "business.resources.add": {"en": "Add resource", "ru": "Добавить ресурс", "cs": "Přidat zdroj", "pl": "Dodaj zasób", "de": "Ressource hinzufügen"},
+  "business.resources.newResource": {"en": "New resource", "ru": "Новый ресурс", "cs": "Nový zdroj", "pl": "Nowy zasób", "de": "Neue Ressource"},
+  "business.resources.services": {"en": "Services that use it", "ru": "Какие услуги его занимают", "cs": "Služby, které ho používají", "pl": "Usługi, które go używają", "de": "Leistungen, die sie nutzen"},
+  "business.resources.remove": {"en": "Remove {name}", "ru": "Удалить {name}", "cs": "Odebrat {name}", "pl": "Usuń {name}", "de": "{name} entfernen"},
+  "business.resources.confirmRemove": {"en": "Remove {name}? It will stop limiting visits; booked visits stay.", "ru": "Удалить {name}? Он перестанет ограничивать визиты; записанные останутся.", "cs": "Odebrat {name}? Přestane omezovat návštěvy; objednané zůstanou.", "pl": "Usunąć {name}? Przestanie ograniczać wizyty; zapisane zostaną.", "de": "{name} entfernen? Sie begrenzt dann keine Termine mehr; gebuchte bleiben."},
+  "business.resources.failed": {"en": "Could not save the resource", "ru": "Не удалось сохранить ресурс", "cs": "Zdroj se nepodařilo uložit", "pl": "Nie udało się zapisać zasobu", "de": "Die Ressource konnte nicht gespeichert werden"},
   "business.clientFields.title": {"en": "Client fields", "ru": "Поля клиента", "cs": "Pole klienta", "pl": "Pola klienta", "de": "Kundenfelder"},
   "business.clientFields.hint": {"en": "Your own fields in the client card: allergies, skin type, preferences.", "ru": "Свои поля в карточке клиента: аллергии, тип кожи, предпочтения.", "cs": "Vlastní pole v kartě klienta: alergie, typ pleti, preference.", "pl": "Własne pola w karcie klienta: alergie, typ skóry, preferencje.", "de": "Eigene Felder in der Kundenkarte: Allergien, Hauttyp, Vorlieben."},
   "business.clientFields.empty": {"en": "No fields yet.", "ru": "Полей пока нет.", "cs": "Zatím žádná pole.", "pl": "Nie ma jeszcze pól.", "de": "Noch keine Felder."},
