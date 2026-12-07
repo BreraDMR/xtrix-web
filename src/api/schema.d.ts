@@ -2177,6 +2177,24 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/inbox/ai-settings": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The AI administrator's mode (C10) */
+        get: operations["get_ai_settings_inbox_ai_settings_get"];
+        /** Change the AI administrator's mode (C10) */
+        put: operations["put_ai_settings_inbox_ai_settings_put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/inbox/conversations": {
         parameters: {
             query?: never;
@@ -2188,6 +2206,23 @@ export interface paths {
         get: operations["list_conversations_inbox_conversations_get"];
         put?: never;
         post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/inbox/conversations/{conversation_id}/ai": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Take the conversation over from the AI, or give it back (C10) */
+        post: operations["pause_ai_inbox_conversations__conversation_id__ai_post"];
         delete?: never;
         options?: never;
         head?: never;
@@ -2232,6 +2267,23 @@ export interface paths {
          * @description Send an answer through the salon's own account; what happened is kept with it.
          */
         post: operations["answer_conversation_inbox_conversations__conversation_id__messages_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/inbox/conversations/{conversation_id}/messages/{message_id}/send": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Send the AI's suggested answer, as it is or edited (C10) */
+        post: operations["send_suggestion_inbox_conversations__conversation_id__messages__message_id__send_post"];
         delete?: never;
         options?: never;
         head?: never;
@@ -5300,6 +5352,29 @@ export interface components {
             text: string;
             /** Visit Id */
             visit_id: number;
+        };
+        /** AiPauseIn */
+        AiPauseIn: {
+            /** Paused */
+            paused: boolean;
+        };
+        /**
+         * AiSettingsIn
+         * @description C10: suggest - the staff send what the AI wrote; auto - the AI sends.
+         */
+        AiSettingsIn: {
+            /**
+             * Mode
+             * @enum {string}
+             */
+            mode: "suggest" | "auto";
+        };
+        /** AiSettingsOut */
+        AiSettingsOut: {
+            /** Enabled */
+            enabled: boolean;
+            /** Mode */
+            mode: string;
         };
         /** AiUsageOut */
         AiUsageOut: {
@@ -8378,6 +8453,11 @@ export interface components {
         };
         /** InboxConversationOut */
         InboxConversationOut: {
+            /**
+             * Ai Paused
+             * @default false
+             */
+            ai_paused: boolean;
             /** Channel */
             channel: string;
             /** Client Id */
@@ -12301,6 +12381,11 @@ export interface components {
              * @description Optional: change plan when reactivating
              */
             plan_id?: number | null;
+        };
+        /** SuggestionSendIn */
+        SuggestionSendIn: {
+            /** Text */
+            text?: string | null;
         };
         /** TelegramLinkOut */
         TelegramLinkOut: {
@@ -19235,6 +19320,72 @@ export interface operations {
             };
         };
     };
+    get_ai_settings_inbox_ai_settings_get: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AiSettingsOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    put_ai_settings_inbox_ai_settings_put: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AiSettingsIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AiSettingsOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     list_conversations_inbox_conversations_get: {
         parameters: {
             query?: never;
@@ -19253,6 +19404,43 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["InboxConversationOut"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    pause_ai_inbox_conversations__conversation_id__ai_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path: {
+                conversation_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AiPauseIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InboxConversationOut"];
                 };
             };
             /** @description Validation Error */
@@ -19350,6 +19538,44 @@ export interface operations {
         requestBody: {
             content: {
                 "application/json": components["schemas"]["InboxReplyIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InboxMessageOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    send_suggestion_inbox_conversations__conversation_id__messages__message_id__send_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path: {
+                conversation_id: number;
+                message_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SuggestionSendIn"];
             };
         };
         responses: {
