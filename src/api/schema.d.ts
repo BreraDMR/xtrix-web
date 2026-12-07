@@ -5548,12 +5548,24 @@ export interface components {
          *     Never phones, e-mails, birth dates or medical data.
          */
         ActionDisplay: {
+            /** Channel */
+            channel?: string | null;
             /** Client Name */
             client_name?: string | null;
             /** End Time */
             end_time?: string | null;
+            /** Estimated Cost */
+            estimated_cost?: string | null;
+            /** Excluded Count */
+            excluded_count?: number | null;
+            /** Message Text */
+            message_text?: string | null;
             /** Note */
             note?: string | null;
+            /** Recipient Count */
+            recipient_count?: number | null;
+            /** Segment */
+            segment?: string | null;
             /** Service Name */
             service_name?: string | null;
             /** Specialist Name */
@@ -10462,7 +10474,7 @@ export interface components {
         /** PlanOut */
         PlanOut: {
             /** Actions */
-            actions: (components["schemas"]["FindClientPlanned"] | components["schemas"]["CreateClientPlanned"] | components["schemas"]["UpdateClientPlanned"] | components["schemas"]["FindFreeSlotPlanned"] | components["schemas"]["CreateVisitPlanned"] | components["schemas"]["RescheduleVisitPlanned"] | components["schemas"]["CancelVisitPlanned"] | components["schemas"]["AddNotePlanned"])[];
+            actions: (components["schemas"]["FindClientPlanned"] | components["schemas"]["CreateClientPlanned"] | components["schemas"]["UpdateClientPlanned"] | components["schemas"]["FindFreeSlotPlanned"] | components["schemas"]["CreateVisitPlanned"] | components["schemas"]["RescheduleVisitPlanned"] | components["schemas"]["CancelVisitPlanned"] | components["schemas"]["AddNotePlanned"] | components["schemas"]["SendMessagePlanned"])[];
             assistant: components["schemas"]["AssistantPersonaOut"];
             /**
              * Expires At
@@ -12370,6 +12382,31 @@ export interface components {
             reason?: string | null;
             /** Start Time */
             start_time?: string | null;
+        };
+        /** SendMessagePlanned */
+        SendMessagePlanned: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            action: "send_message";
+            /**
+             * Channel
+             * @default auto
+             * @enum {string}
+             */
+            channel: "auto" | "email" | "telegram";
+            /** Client Id */
+            client_id?: number | null;
+            /** Client Ref */
+            client_ref?: string | null;
+            display?: components["schemas"]["ActionDisplay"];
+            /** Segment */
+            segment?: ("new" | "returning" | "lost" | "sleeping" | "no_next_visit" | "birthday_week" | "vip" | "no_show") | null;
+            /** Subject */
+            subject?: string | null;
+            /** Text */
+            text: string;
         };
         /** ServiceAnalytics */
         ServiceAnalytics: {
