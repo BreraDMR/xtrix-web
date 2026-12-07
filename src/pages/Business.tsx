@@ -20,6 +20,7 @@ import StripeConnectCard from '../components/business/StripeConnectCard'
 import ChannelAccountsCard from '../components/business/ChannelAccountsCard'
 import SalonsCard from '../components/business/SalonsCard'
 import OwnersCard from '../components/business/OwnersCard'
+import RolesCard from '../components/business/RolesCard'
 import SharedClientsCard from '../components/business/SharedClientsCard'
 import ClientFieldsCard from '../components/business/ClientFieldsCard'
 import ResourcesCard from '../components/business/ResourcesCard'
@@ -170,6 +171,7 @@ export default function Business() {
           {user?.role === 'business_owner' && <ChannelAccountsCard />}
           {user?.role === 'business_owner' && <SalonsCard />}
           {user?.role === 'business_owner' && <OwnersCard />}
+          {user?.role === 'business_owner' && <RolesCard />}
           {user?.role === 'business_owner' && <SharedClientsCard />}
           {user?.role === 'business_owner' && <ClientFieldsCard />}
           {user?.role === 'business_owner' && <ClientTagsCard />}

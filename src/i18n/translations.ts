@@ -2393,6 +2393,38 @@ export type TranslationKey =
   | 'unsubscribe.home'
   | 'nav.audit'
   | 'business.salons.title'
+  | 'roles.title'
+  | 'roles.hint'
+  | 'roles.role'
+  | 'roles.none'
+  | 'roles.decides'
+  | 'roles.ready.admin'
+  | 'roles.ready.master'
+  | 'roles.ready.accountant'
+  | 'roles.ready.readonly'
+  | 'roles.section.visits'
+  | 'roles.section.clients'
+  | 'roles.section.contacts'
+  | 'roles.section.money'
+  | 'roles.section.payroll'
+  | 'roles.section.reports'
+  | 'roles.section.export'
+  | 'roles.section.campaigns'
+  | 'roles.section.settings'
+  | 'roles.section.stock'
+  | 'roles.level.none'
+  | 'roles.level.view'
+  | 'roles.level.edit'
+  | 'roles.nothing'
+  | 'roles.new'
+  | 'roles.name'
+  | 'roles.save'
+  | 'roles.edit'
+  | 'roles.remove'
+  | 'roles.hideContacts'
+  | 'roles.hideAmounts'
+  | 'roles.saveFailed'
+  | 'roles.confirmRemove'
   | 'business.owners.title'
   | 'business.owners.hint'
   | 'business.owners.hintCoOwner'
@@ -6766,6 +6798,38 @@ const translations: Record<TranslationKey, Record<Locale, string>> = {
   'unsubscribe.home': { en: 'Go to the website', ru: 'Перейти на сайт', cs: 'Přejít na web', pl: 'Przejdź do strony', de: 'Zur Website' },
   'nav.audit': { en: 'Action log', ru: 'Журнал действий', cs: 'Protokol akcí', pl: 'Dziennik działań', de: 'Aktionsprotokoll' },
   "business.salons.title": {"en": "Your salons", "ru": "Ваши салоны", "cs": "Vaše salony", "pl": "Twoje salony", "de": "Ihre Salons"},
+  "roles.title": {"en": "Roles", "ru": "Роли", "cs": "Role", "pl": "Role", "de": "Rollen"},
+  "roles.hint": {"en": "What staff may do, by section. Give a staff member a role in their card; without one the old checkboxes decide.", "ru": "Что сотрудникам можно, по разделам. Роль назначается в карточке сотрудника; без роли решают прежние галочки.", "cs": "Co smějí zaměstnanci, po sekcích. Roli přidělíte v kartě zaměstnance; bez role rozhodují dosavadní zaškrtávátka.", "pl": "Co mogą pracownicy, według sekcji. Rolę przypisujesz w karcie pracownika; bez roli decydują dotychczasowe pola wyboru.", "de": "Was Mitarbeiter dürfen, nach Bereichen. Die Rolle vergeben Sie in der Mitarbeiterkarte; ohne Rolle entscheiden die bisherigen Häkchen."},
+  "roles.role": {"en": "Role", "ru": "Роль", "cs": "Role", "pl": "Rola", "de": "Rolle"},
+  "roles.none": {"en": "No role — the checkboxes below", "ru": "Без роли — галочки ниже", "cs": "Bez role — zaškrtávátka níže", "pl": "Bez roli — pola wyboru poniżej", "de": "Keine Rolle — die Häkchen unten"},
+  "roles.decides": {"en": "The role decides what this staff member may do.", "ru": "Что можно сотруднику, решает роль.", "cs": "Co zaměstnanec smí, určuje role.", "pl": "O tym, co może pracownik, decyduje rola.", "de": "Die Rolle bestimmt, was dieser Mitarbeiter darf."},
+  "roles.ready.admin": {"en": "Administrator", "ru": "Администратор", "cs": "Administrátor", "pl": "Administrator", "de": "Administrator"},
+  "roles.ready.master": {"en": "Master", "ru": "Мастер", "cs": "Specialista", "pl": "Specjalista", "de": "Fachkraft"},
+  "roles.ready.accountant": {"en": "Accountant", "ru": "Бухгалтер", "cs": "Účetní", "pl": "Księgowy", "de": "Buchhalter"},
+  "roles.ready.readonly": {"en": "Read only", "ru": "Только чтение", "cs": "Jen čtení", "pl": "Tylko odczyt", "de": "Nur lesen"},
+  "roles.section.visits": {"en": "Visits", "ru": "Визиты", "cs": "Návštěvy", "pl": "Wizyty", "de": "Termine"},
+  "roles.section.clients": {"en": "Clients", "ru": "Клиенты", "cs": "Klienti", "pl": "Klienci", "de": "Kunden"},
+  "roles.section.contacts": {"en": "Contacts", "ru": "Контакты", "cs": "Kontakty", "pl": "Kontakty", "de": "Kontakte"},
+  "roles.section.money": {"en": "Money", "ru": "Деньги", "cs": "Peníze", "pl": "Pieniądze", "de": "Geld"},
+  "roles.section.payroll": {"en": "Payroll", "ru": "Зарплата", "cs": "Mzdy", "pl": "Wynagrodzenia", "de": "Gehälter"},
+  "roles.section.reports": {"en": "Reports", "ru": "Отчёты", "cs": "Přehledy", "pl": "Raporty", "de": "Berichte"},
+  "roles.section.export": {"en": "Export", "ru": "Экспорт", "cs": "Export", "pl": "Eksport", "de": "Export"},
+  "roles.section.campaigns": {"en": "Campaigns", "ru": "Рассылки", "cs": "Kampaně", "pl": "Kampanie", "de": "Kampagnen"},
+  "roles.section.settings": {"en": "Settings", "ru": "Настройки", "cs": "Nastavení", "pl": "Ustawienia", "de": "Einstellungen"},
+  "roles.section.stock": {"en": "Stock", "ru": "Склад", "cs": "Sklad", "pl": "Magazyn", "de": "Lager"},
+  "roles.level.none": {"en": "none", "ru": "нет", "cs": "žádný", "pl": "brak", "de": "keine"},
+  "roles.level.view": {"en": "view", "ru": "смотреть", "cs": "zobrazit", "pl": "podgląd", "de": "ansehen"},
+  "roles.level.edit": {"en": "edit", "ru": "менять", "cs": "upravit", "pl": "edycja", "de": "bearbeiten"},
+  "roles.nothing": {"en": "Nothing", "ru": "Ничего", "cs": "Nic", "pl": "Nic", "de": "Nichts"},
+  "roles.new": {"en": "New role", "ru": "Новая роль", "cs": "Nová role", "pl": "Nowa rola", "de": "Neue Rolle"},
+  "roles.name": {"en": "Role name", "ru": "Название роли", "cs": "Název role", "pl": "Nazwa roli", "de": "Name der Rolle"},
+  "roles.save": {"en": "Save role", "ru": "Сохранить роль", "cs": "Uložit roli", "pl": "Zapisz rolę", "de": "Rolle speichern"},
+  "roles.edit": {"en": "Edit", "ru": "Изменить", "cs": "Upravit", "pl": "Edytuj", "de": "Bearbeiten"},
+  "roles.remove": {"en": "Remove", "ru": "Удалить", "cs": "Odebrat", "pl": "Usuń", "de": "Entfernen"},
+  "roles.hideContacts": {"en": "Hide phone and e-mail", "ru": "Скрыть телефон и почту", "cs": "Skrýt telefon a e-mail", "pl": "Ukryj telefon i e-mail", "de": "Telefon und E-Mail verbergen"},
+  "roles.hideAmounts": {"en": "Hide amounts", "ru": "Скрыть суммы", "cs": "Skrýt částky", "pl": "Ukryj kwoty", "de": "Beträge verbergen"},
+  "roles.saveFailed": {"en": "Could not save the role", "ru": "Не удалось сохранить роль", "cs": "Roli se nepodařilo uložit", "pl": "Nie udało się zapisać roli", "de": "Die Rolle konnte nicht gespeichert werden"},
+  "roles.confirmRemove": {"en": "Remove the role {name}?", "ru": "Удалить роль {name}?", "cs": "Odebrat roli {name}?", "pl": "Usunąć rolę {name}?", "de": "Rolle {name} entfernen?"},
   "business.owners.title": {"en": "Owners", "ru": "Владельцы", "cs": "Majitelé", "pl": "Właściciele", "de": "Inhaber"},
   "business.owners.hint": {"en": "Co-owners work in the salon with the same rights as you. Only you, the main owner, add and remove owners and pay for the subscription. A co-owner needs their own owner account first.", "ru": "Совладельцы работают в салоне с теми же правами, что и вы. Добавлять и убирать владельцев и платить за подписку можете только вы, главный владелец. Совладельцу сначала нужен свой аккаунт владельца.", "cs": "Spolumajitelé pracují v salonu se stejnými právy jako vy. Majitele přidáváte a odebíráte a předplatné platíte jen vy jako hlavní majitel. Spolumajitel si nejdřív musí založit vlastní účet majitele.", "pl": "Współwłaściciele pracują w salonie z takimi samymi prawami jak Ty. Tylko Ty, główny właściciel, dodajesz i usuwasz właścicieli oraz płacisz za subskrypcję. Współwłaściciel potrzebuje najpierw własnego konta właściciela.", "de": "Mitinhaber arbeiten im Salon mit denselben Rechten wie Sie. Nur Sie als Hauptinhaber fügen Inhaber hinzu, entfernen sie und bezahlen das Abo. Ein Mitinhaber braucht zuerst ein eigenes Inhaberkonto."},
   "business.owners.hintCoOwner": {"en": "You are a co-owner. Only the main owner manages the owners and the subscription.", "ru": "Вы совладелец. Владельцами и подпиской управляет только главный владелец.", "cs": "Jste spolumajitel. Majitele a předplatné spravuje jen hlavní majitel.", "pl": "Jesteś współwłaścicielem. Tylko główny właściciel zarządza właścicielami i subskrypcją.", "de": "Sie sind Mitinhaber. Nur der Hauptinhaber verwaltet die Inhaber und das Abo."},
