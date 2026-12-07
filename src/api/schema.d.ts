@@ -2334,6 +2334,28 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/offers/messaging": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get the public messaging catalog
+         * @description Every kind of message Xtrix sends, the channels and what a message costs (K1).
+         *
+         *     Paid channels are billed by the salon's own provider account at the provider's price; nothing tenant-specific.
+         */
+        get: operations["messaging_catalog_offers_messaging_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/offers/{code}": {
         parameters: {
             query?: never;
@@ -8312,6 +8334,43 @@ export interface components {
             /** Subscribed At */
             subscribed_at?: string | null;
         };
+        /** MessageChannelOut */
+        MessageChannelOut: {
+            /**
+             * Billing
+             * @enum {string}
+             */
+            billing: "included" | "provider_account";
+            /**
+             * Channel
+             * @enum {string}
+             */
+            channel: "email" | "telegram" | "whatsapp" | "sms";
+            /**
+             * Provider
+             * @description Provider whose account the salon connects
+             */
+            provider?: string | null;
+            provider_fee?: components["schemas"]["ProviderFeeOut"] | null;
+            /** Unit Costs */
+            unit_costs?: components["schemas"]["MessageUnitCostOut"][];
+        };
+        /** MessageKindOut */
+        MessageKindOut: {
+            /** Channels */
+            channels: ("email" | "telegram" | "whatsapp" | "sms")[];
+            /**
+             * Kind
+             * @description Message kind; the client translates it
+             */
+            kind: string;
+            /**
+             * Purpose
+             * @description service needs no marketing consent; marketing does
+             * @enum {string}
+             */
+            purpose: "service" | "marketing";
+        };
         /** MessageOut */
         MessageOut: {
             /**
@@ -8359,6 +8418,40 @@ export interface components {
             items: components["schemas"]["MessageOut"][];
             /** Next Before */
             next_before?: number | null;
+        };
+        /** MessageUnitCostOut */
+        MessageUnitCostOut: {
+            /**
+             * Country
+             * @description ISO country of the recipient's number
+             */
+            country: string;
+            /** Currency */
+            currency: string;
+            /**
+             * Price From
+             * @description Provider's price per message, lower end
+             */
+            price_from: string;
+            /**
+             * Price To
+             * @description Provider's price per message, upper end
+             */
+            price_to: string;
+            /**
+             * Purpose
+             * @description Set when the price depends on the purpose
+             */
+            purpose?: ("service" | "marketing") | null;
+        };
+        /** MessagingCatalogOut */
+        MessagingCatalogOut: {
+            /** Channels */
+            channels: components["schemas"]["MessageChannelOut"][];
+            /** Kinds */
+            kinds: components["schemas"]["MessageKindOut"][];
+            /** Version */
+            version: string;
         };
         /** ModerationRequest */
         ModerationRequest: {
@@ -9347,6 +9440,16 @@ export interface components {
         PromotionEffectivenessResponse: {
             /** Promotions */
             promotions: components["schemas"]["PromotionEffectivenessItem"][];
+        };
+        /** ProviderFeeOut */
+        ProviderFeeOut: {
+            /** Currency */
+            currency: string;
+            /**
+             * Price
+             * @description Provider's own fee per message on top of the unit cost
+             */
+            price: string;
         };
         /**
          * PublicBookingCreate
@@ -18652,6 +18755,26 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    messaging_catalog_offers_messaging_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MessagingCatalogOut"];
                 };
             };
         };
