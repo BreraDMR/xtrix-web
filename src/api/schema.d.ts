@@ -1685,6 +1685,59 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/businesses/me/roles": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Roles of the salon */
+        get: operations["list_roles_businesses_me_roles_get"];
+        put?: never;
+        /** Make a salon role */
+        post: operations["create_role_businesses_me_roles_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/businesses/me/roles/mine": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** What I may do, by section */
+        get: operations["my_permissions_businesses_me_roles_mine_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/businesses/me/roles/{role_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Change a salon role */
+        put: operations["update_role_businesses_me_roles__role_id__put"];
+        post?: never;
+        /** Remove a salon role */
+        delete: operations["delete_role_businesses_me_roles__role_id__delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/businesses/me/service-payments": {
         parameters: {
             query?: never;
@@ -7998,6 +8051,8 @@ export interface components {
              * @description Position, e.g. 'masseur', 'receptionist'
              */
             position?: string | null;
+            /** Role */
+            role?: string | null;
             /**
              * User Id
              * @description ID of the created user
@@ -8119,6 +8174,8 @@ export interface components {
              * @description Position, e.g. 'masseur', 'receptionist'
              */
             position?: string | null;
+            /** Role */
+            role?: string | null;
         };
         /** EmployeeUpdate */
         EmployeeUpdate: {
@@ -8138,6 +8195,11 @@ export interface components {
             } | null;
             /** Position */
             position?: string | null;
+            /**
+             * Role
+             * @description A ready role ("admin", "master", "accountant", "readonly"), "custom:<id>" of a salon role, or null for the old flags (I1)
+             */
+            role?: string | null;
         };
         /** EntitlementsUsageOut */
         EntitlementsUsageOut: {
@@ -10063,6 +10125,28 @@ export interface components {
             moderation_notes?: string | null;
             /** Moderation Status */
             moderation_status: string;
+        };
+        /**
+         * MyPermissionsOut
+         * @description What the current user may do, by section; role "owner" for owners and solo specialists.
+         */
+        MyPermissionsOut: {
+            /**
+             * Hide Amounts
+             * @default false
+             */
+            hide_amounts: boolean;
+            /**
+             * Hide Contacts
+             * @default false
+             */
+            hide_contacts: boolean;
+            /** Role */
+            role?: string | null;
+            /** Sections */
+            sections: {
+                [key: string]: string;
+            };
         };
         /** NotificationDeliveryOut */
         NotificationDeliveryOut: {
@@ -12570,6 +12654,76 @@ export interface components {
             visit_id: number;
             /** Visit Start */
             visit_start?: string | null;
+        };
+        /** SalonRoleCreate */
+        SalonRoleCreate: {
+            /**
+             * Hide Amounts
+             * @default false
+             */
+            hide_amounts: boolean;
+            /**
+             * Hide Contacts
+             * @default false
+             */
+            hide_contacts: boolean;
+            /** Name */
+            name: string;
+            /**
+             * Sections
+             * @description section -> none | view | edit; missing = none
+             */
+            sections?: {
+                [key: string]: string;
+            };
+        };
+        /**
+         * SalonRoleOut
+         * @description A role (I1): ready ones have `ref` = their key and no id; a salon's own has `ref` = "custom:<id>".
+         */
+        SalonRoleOut: {
+            /** Builtin */
+            builtin: boolean;
+            /**
+             * Hide Amounts
+             * @default false
+             */
+            hide_amounts: boolean;
+            /**
+             * Hide Contacts
+             * @default false
+             */
+            hide_contacts: boolean;
+            /** Id */
+            id?: number | null;
+            /** Name */
+            name: string;
+            /** Ref */
+            ref: string;
+            /** Sections */
+            sections: {
+                [key: string]: string;
+            };
+        };
+        /** SalonRoleUpdate */
+        SalonRoleUpdate: {
+            /** Hide Amounts */
+            hide_amounts?: boolean | null;
+            /** Hide Contacts */
+            hide_contacts?: boolean | null;
+            /** Name */
+            name?: string | null;
+            /** Sections */
+            sections?: {
+                [key: string]: string;
+            } | null;
+        };
+        /** SalonRolesOut */
+        SalonRolesOut: {
+            /** Roles */
+            roles: components["schemas"]["SalonRoleOut"][];
+            /** Sections */
+            sections: string[];
         };
         /** SandboxPaymentOutcomeIn */
         SandboxPaymentOutcomeIn: {
@@ -18891,6 +19045,171 @@ export interface operations {
                 content: {
                     "application/json": components["schemas"]["SalonReviewOut"][];
                 };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_roles_businesses_me_roles_get: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SalonRolesOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    create_role_businesses_me_roles_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SalonRoleCreate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SalonRoleOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    my_permissions_businesses_me_roles_mine_get: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MyPermissionsOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    update_role_businesses_me_roles__role_id__put: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path: {
+                role_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SalonRoleUpdate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SalonRoleOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    delete_role_businesses_me_roles__role_id__delete: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path: {
+                role_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
             /** @description Validation Error */
             422: {
