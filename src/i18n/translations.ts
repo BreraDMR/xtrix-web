@@ -569,6 +569,9 @@ export type TranslationKey =
   | 'serviceForm.additional'
   | 'serviceForm.hint'
   | 'serviceForm.primaryBadge'
+  | 'serviceForm.seats'
+  | 'serviceForm.seatsHint'
+  | 'serviceForm.seatsGroup'
   | 'serviceForm.placeholder'
   | 'serviceForm.create'
   | 'serviceForm.update'
@@ -3500,6 +3503,9 @@ const translations: Record<TranslationKey, Record<Locale, string>> = {
   "serviceForm.additional": {"en": "Additional Specialists (Optional)", "ru": "Дополнительные специалисты (необязательно)", "cs": "Další specialisté (nepovinné)", "pl": "Dodatkowi specjaliści (opcjonalnie)", "de": "Weitere Spezialisten (optional)"},
   "serviceForm.hint": {"en": "Select all specialists who can provide this service", "ru": "Выберите всех специалистов, которые оказывают эту услугу", "cs": "Vyberte všechny specialisty, kteří poskytují tuto službu", "pl": "Wybierz wszystkich specjalistów, którzy wykonują tę usługę", "de": "Wählen Sie alle Spezialisten aus, die diese Leistung erbringen"},
   "serviceForm.primaryBadge": {"en": "(Primary)", "ru": "(Основной)", "cs": "(Hlavní)", "pl": "(Główny)", "de": "(Haupt)"},
+  "serviceForm.seats": {"en": "Seats", "ru": "Мест", "cs": "Počet míst", "pl": "Liczba miejsc", "de": "Plätze"},
+  "serviceForm.seatsHint": {"en": "1 for an individual service; more makes it a group class", "ru": "1 — индивидуальная услуга; больше — групповое занятие", "cs": "1 pro individuální službu; víc z ní udělá skupinovou lekci", "pl": "1 dla usługi indywidualnej; więcej to zajęcia grupowe", "de": "1 für eine Einzelleistung; mehr macht daraus einen Gruppenkurs"},
+  "serviceForm.seatsGroup": {"en": "Group class: clients booked at the same time with the same master share one session until the seats run out. It is booked on its own, not together with other services.", "ru": "Групповое занятие: клиенты, записанные на одно время к одному мастеру, занимаются вместе, пока есть места. Записывается отдельно, не вместе с другими услугами.", "cs": "Skupinová lekce: klienti objednaní na stejný čas ke stejnému specialistovi jsou na jedné lekci, dokud jsou volná místa. Rezervuje se samostatně, ne spolu s jinými službami.", "pl": "Zajęcia grupowe: klienci zapisani na tę samą godzinę do tego samego specjalisty ćwiczą razem, dopóki są wolne miejsca. Rezerwuje się je osobno, nie razem z innymi usługami.", "de": "Gruppenkurs: Kunden, die zur selben Zeit beim selben Mitarbeiter gebucht sind, nehmen an einem Termin teil, solange Plätze frei sind. Er wird einzeln gebucht, nicht zusammen mit anderen Leistungen."},
   "serviceForm.placeholder": {"en": "e.g., Facial Treatment", "ru": "Например, уход за лицом", "cs": "Např. ošetření pleti", "pl": "np. zabieg na twarz", "de": "z. B. Gesichtsbehandlung"},
   "serviceForm.create": {"en": "Create Service", "ru": "Создать услугу", "cs": "Vytvořit službu", "pl": "Utwórz usługę", "de": "Leistung erstellen"},
   "serviceForm.update": {"en": "Update Service", "ru": "Сохранить услугу", "cs": "Uložit službu", "pl": "Zapisz usługę", "de": "Leistung speichern"},

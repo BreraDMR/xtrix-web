@@ -29,6 +29,7 @@ interface ServiceData {
   specialist_ids?: number[]
   buffer_before_minutes: number
   buffer_after_minutes: number
+  capacity: number
 }
 
 interface Specialist {
@@ -86,6 +87,7 @@ export default function ServiceForm({ serviceId, onSuccess, onCancel, draftKey }
       specialist_ids: currentUser?.id ? [currentUser.id] : [],
       buffer_before_minutes: 0,
       buffer_after_minutes: 0,
+      capacity: 1,
       ...draft,
     }
   })
@@ -167,6 +169,7 @@ export default function ServiceForm({ serviceId, onSuccess, onCancel, draftKey }
         specialist_ids: data.specialist_ids || [data.specialist_id],
         buffer_before_minutes: data.buffer_before_minutes ?? 0,
         buffer_after_minutes: data.buffer_after_minutes ?? 0,
+        capacity: data.capacity ?? 1,
       })
     } catch {
       setServiceFailed(true)
@@ -199,6 +202,7 @@ export default function ServiceForm({ serviceId, onSuccess, onCancel, draftKey }
         specialist_ids: (formData.specialist_ids || []).filter(id => id !== formData.specialist_id),
         buffer_before_minutes: formData.buffer_before_minutes,
         buffer_after_minutes: formData.buffer_after_minutes,
+        capacity: Math.min(200, Math.max(1, formData.capacity || 1)),
       }
       
       if (serviceId) {
@@ -266,6 +270,17 @@ export default function ServiceForm({ serviceId, onSuccess, onCancel, draftKey }
             value={formData.description || ''} onChange={event => setFormData({ ...formData, description: event.target.value })}
             rows={3} className="ui-input resize-y" />
           {fieldErrors.description && <div id={`${formId}-description-error`}><FormError message={fieldErrors.description} /></div>}
+        </div>
+        <div>
+          <label htmlFor={`${formId}-capacity`} className="mb-1.5 block text-xs font-medium">{t('serviceForm.seats')}</label>
+          <Input id={`${formId}-capacity`} aria-invalid={fieldErrors.capacity ? true : undefined}
+            aria-describedby={`${formId}-capacity-hint${fieldErrors.capacity ? ` ${formId}-capacity-error` : ''}`}
+            type="number" min="1" max="200" value={formData.capacity || ''} className="max-w-28"
+            onChange={event => setFormData({ ...formData, capacity: parseInt(event.target.value) || 0 })} />
+          <p id={`${formId}-capacity-hint`} className="mt-1 text-xs text-[var(--workspace-muted)]">
+            {formData.capacity > 1 ? t('serviceForm.seatsGroup') : t('serviceForm.seatsHint')}
+          </p>
+          {fieldErrors.capacity && <div id={`${formId}-capacity-error`}><FormError message={fieldErrors.capacity} /></div>}
         </div>
         <label className="inline-flex min-h-8 items-center gap-2 text-sm">
           <input type="checkbox" checked={formData.is_active} onChange={event => setFormData({ ...formData, is_active: event.target.checked })} className="h-4 w-4 accent-[var(--workspace-accent)]" />
