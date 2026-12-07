@@ -1585,6 +1585,13 @@ export type TranslationKey =
   | 'loyalty.service_ids_placeholder'
   | 'common.currency'
   | 'common.close'
+  | 'settings.calendar.title'
+  | 'settings.calendar.hint'
+  | 'settings.calendar.create'
+  | 'settings.calendar.rotate'
+  | 'settings.calendar.off'
+  | 'settings.calendar.copy'
+  | 'settings.calendar.failed'
   | 'visits.repeat'
   | 'visits.repeatNone'
   | 'visits.repeatWeekly'
@@ -4584,6 +4591,13 @@ const translations: Record<TranslationKey, Record<Locale, string>> = {
   
   'common.currency': { en: 'CZK', ru: 'CZK', cs: 'CZK', pl: 'CZK', de: 'CZK' },
   'common.close': { en: 'Close', ru: 'Закрыть', cs: 'Zavřít', pl: 'Zamknij', de: 'Schließen' },
+  'settings.calendar.title': {"en": "Calendar on your phone", "ru": "Календарь в телефоне", "cs": "Kalendář v telefonu", "pl": "Kalendarz w telefonie", "de": "Kalender auf dem Handy"},
+  'settings.calendar.hint': {"en": "A link with your visits for Google or Apple calendar: service and time only, client names never go into it. Anyone with the link sees your schedule, so keep it to yourself; a new link replaces the old one.", "ru": "Ссылка с вашими визитами для календаря Google или Apple: только услуга и время, имена клиентов туда не попадают. Кто знает ссылку, видит ваше расписание — не делитесь ею; новая ссылка заменяет старую.", "cs": "Odkaz s vašimi návštěvami pro kalendář Google nebo Apple: jen služba a čas, jména klientů se tam nedostanou. Kdo zná odkaz, vidí váš rozvrh, nesdílejte ho; nový odkaz nahradí starý.", "pl": "Link z Twoimi wizytami do kalendarza Google lub Apple: tylko usługa i czas, imiona klientów nigdy tam nie trafiają. Kto zna link, widzi Twój grafik, nie udostępniaj go; nowy link zastępuje stary.", "de": "Ein Link mit Ihren Terminen für den Google- oder Apple-Kalender: nur Leistung und Uhrzeit, Kundennamen kommen nie hinein. Wer den Link kennt, sieht Ihren Plan, geben Sie ihn nicht weiter; ein neuer Link ersetzt den alten."},
+  'settings.calendar.create': {"en": "Create calendar link", "ru": "Создать ссылку на календарь", "cs": "Vytvořit odkaz na kalendář", "pl": "Utwórz link do kalendarza", "de": "Kalenderlink erstellen"},
+  'settings.calendar.rotate': {"en": "New link", "ru": "Новая ссылка", "cs": "Nový odkaz", "pl": "Nowy link", "de": "Neuer Link"},
+  'settings.calendar.off': {"en": "Turn off", "ru": "Отключить", "cs": "Vypnout", "pl": "Wyłącz", "de": "Ausschalten"},
+  'settings.calendar.copy': {"en": "Add this address to your calendar (shown once)", "ru": "Добавьте этот адрес в календарь (показывается один раз)", "cs": "Přidejte tuto adresu do kalendáře (zobrazí se jen jednou)", "pl": "Dodaj ten adres do kalendarza (pokazany tylko raz)", "de": "Fügen Sie diese Adresse Ihrem Kalender hinzu (nur einmal angezeigt)"},
+  'settings.calendar.failed': {"en": "Could not change the calendar link", "ru": "Не удалось изменить ссылку на календарь", "cs": "Odkaz na kalendář se nepodařilo změnit", "pl": "Nie udało się zmienić linku do kalendarza", "de": "Kalenderlink konnte nicht geändert werden"},
   'visits.repeat': {"en": "Repeat", "ru": "Повторять", "cs": "Opakovat", "pl": "Powtarzaj", "de": "Wiederholen"},
   'visits.repeatNone': {"en": "Don't repeat", "ru": "Не повторять", "cs": "Neopakovat", "pl": "Nie powtarzaj", "de": "Nicht wiederholen"},
   'visits.repeatWeekly': {"en": "Every week", "ru": "Каждую неделю", "cs": "Každý týden", "pl": "Co tydzień", "de": "Jede Woche"},
