@@ -2816,6 +2816,20 @@ export type TranslationKey =
   | 'inbox.sendFailed'
   | 'inbox.findClient'
   | 'inbox.attachFailed'
+  | 'inbox.aiTitle'
+  | 'inbox.aiModeSuggest'
+  | 'inbox.aiModeSuggestHint'
+  | 'inbox.aiModeAuto'
+  | 'inbox.aiModeAutoHint'
+  | 'inbox.aiModeFailed'
+  | 'inbox.aiSuggestion'
+  | 'inbox.aiSend'
+  | 'inbox.aiEdit'
+  | 'inbox.aiEditCancel'
+  | 'inbox.aiTakeOver'
+  | 'inbox.aiGiveBack'
+  | 'inbox.aiPaused'
+  | 'inbox.aiPauseFailed'
   | 'channels.provider.bulkgate'
   | 'channels.field.application_id'
   | 'channels.field.application_token'
@@ -6812,6 +6826,20 @@ const translations: Record<TranslationKey, Record<'en' | 'ru' | 'cz', string>> =
   "inbox.sendFailed": {"en": "Could not send the answer", "ru": "Не удалось отправить ответ", "cz": "Odpověď se nepodařilo odeslat"},
   "inbox.findClient": {"en": "Find the client", "ru": "Найти клиента", "cz": "Najít klienta"},
   "inbox.attachFailed": {"en": "Could not attach the conversation", "ru": "Не удалось привязать разговор", "cz": "Konverzaci se nepodařilo přiřadit"},
+  "inbox.aiTitle": {"en": "AI administrator", "ru": "ИИ-администратор", "cz": "AI administrátor"},
+  "inbox.aiModeSuggest": {"en": "Suggests answers", "ru": "Предлагает ответы", "cz": "Navrhuje odpovědi"},
+  "inbox.aiModeSuggestHint": {"en": "The AI writes an answer, a colleague sends it as it is or edited.", "ru": "ИИ пишет ответ, сотрудник отправляет его как есть или поправив.", "cz": "AI napíše odpověď, kolega ji odešle tak, jak je, nebo upravenou."},
+  "inbox.aiModeAuto": {"en": "Answers by itself", "ru": "Отвечает сам", "cz": "Odpovídá sám"},
+  "inbox.aiModeAutoHint": {"en": "The AI answers clients and books visits after the client says yes. Answer in the chat yourself and it stops in that conversation.", "ru": "ИИ отвечает клиентам и записывает после согласия клиента. Ответите в чате сами — в этом разговоре он замолкает.", "cz": "AI odpovídá klientům a po jejich souhlasu je objedná. Když v chatu odpovíte sami, v této konverzaci se odmlčí."},
+  "inbox.aiModeFailed": {"en": "Could not change the AI mode", "ru": "Не удалось сменить режим ИИ", "cz": "Režim AI se nepodařilo změnit"},
+  "inbox.aiSuggestion": {"en": "AI suggestion", "ru": "Предложение ИИ", "cz": "Návrh AI"},
+  "inbox.aiSend": {"en": "Send suggestion", "ru": "Отправить предложение", "cz": "Odeslat návrh"},
+  "inbox.aiEdit": {"en": "Edit suggestion", "ru": "Поправить предложение", "cz": "Upravit návrh"},
+  "inbox.aiEditCancel": {"en": "Cancel editing", "ru": "Отменить правку", "cz": "Zrušit úpravu"},
+  "inbox.aiTakeOver": {"en": "Take over from the AI", "ru": "Забрать у ИИ", "cz": "Převzít od AI"},
+  "inbox.aiGiveBack": {"en": "Give back to the AI", "ru": "Вернуть ИИ", "cz": "Vrátit AI"},
+  "inbox.aiPaused": {"en": "The AI does not answer in this conversation: a colleague is on it.", "ru": "ИИ в этом разговоре не отвечает: ведёт сотрудник.", "cz": "AI v této konverzaci neodpovídá: vede ji kolega."},
+  "inbox.aiPauseFailed": {"en": "Could not change who answers this conversation", "ru": "Не удалось сменить, кто ведёт разговор", "cz": "Nepodařilo se změnit, kdo konverzaci vede"},
   "channels.provider.bulkgate": {"en": "BulkGate", "ru": "BulkGate", "cz": "BulkGate"},
   "channels.field.application_id": {"en": "Application ID", "ru": "Application ID", "cz": "Application ID"},
   "channels.field.application_token": {"en": "Application token", "ru": "Application token", "cz": "Application token"},
