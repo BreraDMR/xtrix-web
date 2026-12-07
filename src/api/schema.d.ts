@@ -790,6 +790,94 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/businesses/me/client-duplicates": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Duplicates */
+        get: operations["list_duplicates_businesses_me_client_duplicates_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/businesses/me/client-duplicates/merge": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Merge Clients
+         * @description Move this salon's records of the duplicate to the kept card and take the duplicate out of the salon.
+         */
+        post: operations["merge_clients_businesses_me_client_duplicates_merge_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/businesses/me/client-duplicates/merges": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Merges */
+        get: operations["list_merges_businesses_me_client_duplicates_merges_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/businesses/me/client-duplicates/merges/{merge_record_id}/undo": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Undo Merge */
+        post: operations["undo_merge_businesses_me_client_duplicates_merges__merge_record_id__undo_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/businesses/me/client-duplicates/preview": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Preview Merge */
+        get: operations["preview_merge_businesses_me_client_duplicates_preview_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/businesses/me/client-fields": {
         parameters: {
             query?: never;
@@ -6722,6 +6810,42 @@ export interface components {
             /** Points */
             points: number;
         };
+        /** ClientMergeIn */
+        ClientMergeIn: {
+            /**
+             * Keep
+             * @description The card that stays
+             */
+            keep: number;
+            /**
+             * Merge
+             * @description The duplicate merged into it
+             */
+            merge: number;
+        };
+        /** ClientMergeOut */
+        ClientMergeOut: {
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Id */
+            id: number;
+            /** Keep Id */
+            keep_id?: number | null;
+            /**
+             * Left
+             * @description Rows that stayed with the duplicate: the kept card has its own
+             */
+            left?: components["schemas"]["MergeMoveOut"][];
+            /** Merge Id */
+            merge_id?: number | null;
+            /** Moved */
+            moved: components["schemas"]["MergeMoveOut"][];
+            /** Undone At */
+            undone_at?: string | null;
+        };
         /** ClientNoteCreate */
         ClientNoteCreate: {
             /**
@@ -7486,6 +7610,27 @@ export interface components {
              * @default false
              */
             requires_review: boolean;
+        };
+        /** DuplicateClientOut */
+        DuplicateClientOut: {
+            /** Contact Email */
+            contact_email?: string | null;
+            /** Contact Phone */
+            contact_phone?: string | null;
+            /** Full Name */
+            full_name: string;
+            /** Id */
+            id: number;
+        };
+        /** DuplicateGroupOut */
+        DuplicateGroupOut: {
+            /** Clients */
+            clients: components["schemas"]["DuplicateClientOut"][];
+            /**
+             * Reason
+             * @enum {string}
+             */
+            reason: "phone" | "email" | "name_birthday";
         };
         /** EmployeeCreate */
         EmployeeCreate: {
@@ -9470,6 +9615,28 @@ export interface components {
             status: string;
             /** Subscribed At */
             subscribed_at?: string | null;
+        };
+        /** MergeMoveOut */
+        MergeMoveOut: {
+            /** Area */
+            area: string;
+            /** Count */
+            count: number;
+        };
+        /** MergePreviewOut */
+        MergePreviewOut: {
+            /** Contacts To Add */
+            contacts_to_add: string[];
+            keep: components["schemas"]["DuplicateClientOut"];
+            /** Keep Card Shared */
+            keep_card_shared: boolean;
+            merge: components["schemas"]["DuplicateClientOut"];
+            /** Merge Card Shared */
+            merge_card_shared: boolean;
+            /** Moves */
+            moves: components["schemas"]["MergeMoveOut"][];
+            /** Tags After */
+            tags_after: string[];
         };
         /** MessageOut */
         MessageOut: {
@@ -15912,6 +16079,172 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["CampaignStatsOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_duplicates_businesses_me_client_duplicates_get: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DuplicateGroupOut"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    merge_clients_businesses_me_client_duplicates_merge_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ClientMergeIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ClientMergeOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_merges_businesses_me_client_duplicates_merges_get: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ClientMergeOut"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    undo_merge_businesses_me_client_duplicates_merges__merge_record_id__undo_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path: {
+                merge_record_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ClientMergeOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    preview_merge_businesses_me_client_duplicates_preview_get: {
+        parameters: {
+            query: {
+                /** @description The card that stays */
+                keep: number;
+                /** @description The duplicate merged into it */
+                merge: number;
+            };
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MergePreviewOut"];
                 };
             };
             /** @description Validation Error */
