@@ -43,6 +43,33 @@ export type TranslationKey =
   | 'pricing.business'
   | 'pricing.largeBusiness'
   | 'pricing.product'
+  | 'messaging.tab'
+  | 'messaging.intro'
+  | 'messaging.included'
+  | 'messaging.providerAccount'
+  | 'messaging.perMessage'
+  | 'messaging.providerFee'
+  | 'messaging.whatsappWindow'
+  | 'messaging.kindsTitle'
+  | 'messaging.kind'
+  | 'messaging.purpose'
+  | 'messaging.channels'
+  | 'messaging.purpose.service'
+  | 'messaging.purpose.marketing'
+  | 'messaging.channel.email'
+  | 'messaging.channel.telegram'
+  | 'messaging.channel.whatsapp'
+  | 'messaging.channel.sms'
+  | 'messaging.kind.booking_created'
+  | 'messaging.kind.booking_reminder'
+  | 'messaging.kind.booking_changed'
+  | 'messaging.kind.booking_cancelled'
+  | 'messaging.kind.waitlist_offer'
+  | 'messaging.kind.client_portal_login'
+  | 'messaging.kind.chat_reply'
+  | 'messaging.kind.campaign'
+  | 'messaging.howToBuy'
+  | 'messaging.howToBuyLink'
   | 'pricing.more'
   | 'pricing.less'
   | 'pricing.visits'
@@ -2694,6 +2721,33 @@ const translations: Record<TranslationKey, Record<'en' | 'ru' | 'cz', string>> =
   'pricing.business': {"en": "Business", "ru": "Бизнес", "cz": "Business"},
   'pricing.largeBusiness': {"en": "Large business", "ru": "Большой бизнес", "cz": "Velký podnik"},
   'pricing.product': {"en": "Choose a product", "ru": "Выберите продукт", "cz": "Vyberte produkt"},
+  'messaging.tab': {"en": "Messaging", "ru": "Рассылки", "cz": "Rozesílání"},
+  'messaging.intro': {"en": "SMS and WhatsApp are paid apart from the subscription, at the provider's price per message: Xtrix adds nothing. Email and Telegram are included.", "ru": "SMS и WhatsApp оплачиваются отдельно от подписки, по цене провайдера за сообщение: Xtrix ничего не добавляет. Почта и Telegram входят в подписку.", "cz": "SMS a WhatsApp se platí zvlášť od předplatného, za cenu poskytovatele za zprávu: Xtrix nic nepřidává. E-mail a Telegram jsou v předplatném."},
+  'messaging.included': {"en": "Included in the subscription", "ru": "Входит в подписку", "cz": "Součást předplatného"},
+  'messaging.providerAccount': {"en": "Through the salon's own {provider} account; {provider} bills the salon directly.", "ru": "Через собственный аккаунт салона в {provider}; счёт салону выставляет {provider}.", "cz": "Přes vlastní účet salonu u {provider}; {provider} fakturuje salonu přímo."},
+  'messaging.perMessage': {"en": "Price per message", "ru": "Цена за сообщение", "cz": "Cena za zprávu"},
+  'messaging.providerFee': {"en": "Plus the provider's fee {fee} per message.", "ru": "Плюс сбор провайдера {fee} за сообщение.", "cz": "Plus poplatek poskytovatele {fee} za zprávu."},
+  'messaging.whatsappWindow': {"en": "Notifications by approved templates. Answers within 24 hours of the client's message are free on Meta's side.", "ru": "Уведомления — по одобренным шаблонам. Ответы в течение 24 часов после сообщения клиента у Meta бесплатны.", "cz": "Upozornění podle schválených šablon. Odpovědi do 24 hodin od zprávy klienta jsou u Meta zdarma."},
+  'messaging.kindsTitle': {"en": "What Xtrix sends", "ru": "Что отправляет Xtrix", "cz": "Co Xtrix posílá"},
+  'messaging.kind': {"en": "Message", "ru": "Сообщение", "cz": "Zpráva"},
+  'messaging.purpose': {"en": "Purpose", "ru": "Назначение", "cz": "Účel"},
+  'messaging.channels': {"en": "Channels", "ru": "Каналы", "cz": "Kanály"},
+  'messaging.purpose.service': {"en": "Service", "ru": "Служебное", "cz": "Servisní"},
+  'messaging.purpose.marketing': {"en": "Marketing, with the client's consent", "ru": "Рекламное, с согласия клиента", "cz": "Marketingové, se souhlasem klienta"},
+  'messaging.channel.email': {"en": "Email", "ru": "Эл. почта", "cz": "E-mail"},
+  'messaging.channel.telegram': {"en": "Telegram", "ru": "Telegram", "cz": "Telegram"},
+  'messaging.channel.whatsapp': {"en": "WhatsApp", "ru": "WhatsApp", "cz": "WhatsApp"},
+  'messaging.channel.sms': {"en": "SMS", "ru": "SMS", "cz": "SMS"},
+  'messaging.kind.booking_created': {"en": "Booking confirmation", "ru": "Подтверждение записи", "cz": "Potvrzení rezervace"},
+  'messaging.kind.booking_reminder': {"en": "Visit reminder", "ru": "Напоминание о визите", "cz": "Připomínka návštěvy"},
+  'messaging.kind.booking_changed': {"en": "Visit moved", "ru": "Перенос визита", "cz": "Přesunutí návštěvy"},
+  'messaging.kind.booking_cancelled': {"en": "Visit cancelled", "ru": "Отмена визита", "cz": "Zrušení návštěvy"},
+  'messaging.kind.waitlist_offer': {"en": "Free slot from the waiting list", "ru": "Свободное окно из листа ожидания", "cz": "Volný termín z čekací listiny"},
+  'messaging.kind.client_portal_login': {"en": "Client account sign-in link", "ru": "Ссылка входа в кабинет клиента", "cz": "Odkaz pro přihlášení klienta"},
+  'messaging.kind.chat_reply': {"en": "Answers in chats", "ru": "Ответы в чатах", "cz": "Odpovědi v chatech"},
+  'messaging.kind.campaign': {"en": "Campaign", "ru": "Рассылка", "cz": "Kampaň"},
+  'messaging.howToBuy': {"en": "To buy messages, connect your own account with the provider on the salon page, under channels, and top it up there.", "ru": "Чтобы покупать сообщения, подключите свой аккаунт провайдера на странице салона, в каналах, и пополняйте его там.", "cz": "Pro nákup zpráv připojte vlastní účet u poskytovatele na stránce salonu v kanálech a dobíjejte ho tam."},
+  'messaging.howToBuyLink': {"en": "Open the salon page", "ru": "Открыть страницу салона", "cz": "Otevřít stránku salonu"},
   'pricing.more': {"en": "Show more", "ru": "Показать больше", "cz": "Zobrazit více"},
   'pricing.less': {"en": "Show less", "ru": "Скрыть", "cz": "Zobrazit méně"},
   'pricing.visits': {"en": "Up to {count} visits per month", "ru": "До {count} визитов в месяц", "cz": "Až {count} návštěv měsíčně"},
