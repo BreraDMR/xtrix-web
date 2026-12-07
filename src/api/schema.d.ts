@@ -826,6 +826,59 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/businesses/me/client-segments": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Segments */
+        get: operations["list_segments_businesses_me_client_segments_get"];
+        put?: never;
+        /** Create Segment */
+        post: operations["create_segment_businesses_me_client_segments_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/businesses/me/client-segments/builtin": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Builtin Counts */
+        get: operations["builtin_counts_businesses_me_client_segments_builtin_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/businesses/me/client-segments/{segment_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Update Segment */
+        put: operations["update_segment_businesses_me_client_segments__segment_id__put"];
+        post?: never;
+        /** Delete Segment */
+        delete: operations["delete_segment_businesses_me_client_segments__segment_id__delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/businesses/me/client-tags": {
         parameters: {
             query?: never;
@@ -7013,6 +7066,71 @@ export interface components {
              * @default false
              */
             is_linked_to_my_business: boolean;
+        };
+        /** ClientSegmentCountOut */
+        ClientSegmentCountOut: {
+            /**
+             * Clients
+             * @description Clients in the segment among those the user can see
+             */
+            clients: number;
+            /**
+             * Key
+             * @enum {string}
+             */
+            key: "new" | "returning" | "lost" | "sleeping" | "no_next_visit" | "birthday_week" | "vip" | "no_show";
+        };
+        /**
+         * ClientSegmentFilters
+         * @description The client list's own filters (GET /clients/), saved under a name.
+         */
+        ClientSegmentFilters: {
+            /** Attendance */
+            attendance?: ("no_show" | "late_cancel" | "online_booking_blocked") | null;
+            /** Field Id */
+            field_id?: number | null;
+            /** Field Value */
+            field_value?: string | null;
+            /** Gender */
+            gender?: ("male" | "female" | "other") | null;
+            /** Q */
+            q?: string | null;
+            /** Segment */
+            segment?: ("new" | "returning" | "lost" | "sleeping" | "no_next_visit" | "birthday_week" | "vip" | "no_show") | null;
+            /** Tag */
+            tag?: string | null;
+        };
+        /** ClientSegmentIn */
+        ClientSegmentIn: {
+            filters?: components["schemas"]["ClientSegmentFilters"];
+            /** Name */
+            name: string;
+        };
+        /** ClientSegmentOut */
+        ClientSegmentOut: {
+            /**
+             * Clients
+             * @description Clients matching now, among those the user can see
+             */
+            clients: number;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Filters */
+            filters: {
+                [key: string]: unknown;
+            };
+            /** Id */
+            id: number;
+            /** Name */
+            name: string;
+            /**
+             * Updated At
+             * Format: date-time
+             */
+            updated_at: string;
         };
         /** ClientSpecialistRelationCreate */
         ClientSpecialistRelationCreate: {
@@ -15908,6 +16026,171 @@ export interface operations {
             };
         };
     };
+    list_segments_businesses_me_client_segments_get: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ClientSegmentOut"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    create_segment_businesses_me_client_segments_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ClientSegmentIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ClientSegmentOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    builtin_counts_businesses_me_client_segments_builtin_get: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ClientSegmentCountOut"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    update_segment_businesses_me_client_segments__segment_id__put: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path: {
+                segment_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ClientSegmentIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ClientSegmentOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    delete_segment_businesses_me_client_segments__segment_id__delete: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path: {
+                segment_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     list_tags_businesses_me_client_tags_get: {
         parameters: {
             query?: never;
@@ -17984,6 +18267,8 @@ export interface operations {
                 field_value?: string | null;
                 /** @description Only clients with this tag, any case */
                 tag?: string | null;
+                /** @description Only clients in this ready-made segment */
+                segment?: ("new" | "returning" | "lost" | "sleeping" | "no_next_visit" | "birthday_week" | "vip" | "no_show") | null;
             };
             header?: {
                 "Accept-Language"?: string | null;
@@ -18092,6 +18377,7 @@ export interface operations {
                 field_id?: number | null;
                 field_value?: string | null;
                 tag?: string | null;
+                segment?: ("new" | "returning" | "lost" | "sleeping" | "no_next_visit" | "birthday_week" | "vip" | "no_show") | null;
             };
             header?: {
                 "Accept-Language"?: string | null;
@@ -18133,6 +18419,7 @@ export interface operations {
                 field_id?: number | null;
                 field_value?: string | null;
                 tag?: string | null;
+                segment?: ("new" | "returning" | "lost" | "sleeping" | "no_next_visit" | "birthday_week" | "vip" | "no_show") | null;
             };
             header?: {
                 "Accept-Language"?: string | null;
