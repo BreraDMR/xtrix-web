@@ -42,7 +42,7 @@ it('shows messaging next to CRM and AI with what each channel costs and how it i
   await userEvent.selectOptions(await screen.findByRole('combobox', { name: 'Choose a product' }), 'messaging')
 
   const whatsapp = (await screen.findByRole('heading', { name: 'WhatsApp' })).closest('article')!
-  expect(within(whatsapp).getByText(/Twilio/)).toBeInTheDocument()
+  expect(within(whatsapp).getByText(/own Twilio account; Twilio bills/)).toBeInTheDocument()
   expect(within(whatsapp).getByText(/Czechia/)).toBeInTheDocument()
   expect(within(whatsapp).getByText(/€0\.0175/)).toBeInTheDocument()
   expect(within(whatsapp).getByText(/\$0\.005/)).toBeInTheDocument()
