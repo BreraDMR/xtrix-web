@@ -12668,6 +12668,12 @@ export interface components {
              */
             buffer_before_minutes: number;
             /**
+             * Capacity
+             * @description Seats; more than one makes it a group class (one session, several clients)
+             * @default 1
+             */
+            capacity: number;
+            /**
              * Category
              * @description Category of service: beauty, wellness, healthcare. If not provided, will be determined from specialist type.
              */
@@ -12707,6 +12713,12 @@ export interface components {
              * @default 0
              */
             buffer_before_minutes: number;
+            /**
+             * Capacity
+             * @description Seats; more than one makes it a group class (one session, several clients)
+             * @default 1
+             */
+            capacity: number;
             /**
              * Category
              * @description Category of service: beauty, wellness, healthcare. If not provided, will be determined from specialist type.
@@ -12844,6 +12856,11 @@ export interface components {
              * @default 0
              */
             buffer_before_minutes: number;
+            /**
+             * Capacity
+             * @description Seats of a group class; 1 for an ordinary service
+             */
+            capacity?: number | null;
             /** Category */
             category?: string | null;
             /** Description */
