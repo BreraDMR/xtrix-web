@@ -3299,7 +3299,7 @@ export interface paths {
         };
         /**
          * Free slots for a chain of services
-         * @description With staff_id (or neither) the whole chain goes to one master. With staff_ids each service gets its own: an id, or 0 for any master who does it; each slot then lists them in staff_ids.
+         * @description With staff_id (or neither) the whole chain goes to one master. With staff_ids each service gets its own: an id, or 0 for any master who does it; each slot then lists them in staff_ids. parallel (with staff_ids) marks items that run together with the one before them.
          */
         get: operations["list_public_chain_slots_public_booking__slug__chain_slots_get"];
         put?: never;
@@ -11080,6 +11080,11 @@ export interface components {
              * @default false
              */
             marketing_consent: boolean;
+            /**
+             * Parallel
+             * @description Per item of service_ids: runs together with the item before it (four hands); needs staff_ids
+             */
+            parallel?: boolean[] | null;
             /** Phone */
             phone?: string | null;
             /** Processing Consent */
@@ -13823,6 +13828,12 @@ export interface components {
          * @description One service in a chain. Price, duration and time are snapshotted by the server.
          */
         VisitItemIn: {
+            /**
+             * Parallel
+             * @description Runs together with the item before it, with another master
+             * @default false
+             */
+            parallel: boolean;
             /** Service Id */
             service_id: number;
             /** Specialist Id */
@@ -13844,6 +13855,11 @@ export interface components {
             duration_minutes: number;
             /** Id */
             id: number;
+            /**
+             * Parallel
+             * @default false
+             */
+            parallel: boolean;
             /** Position */
             position: number;
             /** Price */
@@ -22889,6 +22905,7 @@ export interface operations {
                 service_ids: number[];
                 staff_id?: number | null;
                 staff_ids?: number[] | null;
+                parallel?: boolean[] | null;
                 date_from: string;
                 date_to?: string | null;
             };
