@@ -34,6 +34,7 @@ import PlatformStats from './pages/PlatformStats'
 import ImportWizard from './components/import/ImportWizard'
 import Privacy from './pages/Privacy'
 import Unsubscribe from './pages/Unsubscribe'
+import ReviewPage from './pages/ReviewPage'
 import NotFound from './pages/NotFound'
 import BookingPage from './pages/booking/BookingPage'
 import ManageBookingPage from './pages/booking/ManageBooking'
@@ -91,6 +92,7 @@ function App() {
         <Route path="/visitor/register" element={<VisitorRegister />} />
         <Route path="/visitor/reset-password" element={<VisitorResetPassword />} />
         <Route path="/unsubscribe" element={<Unsubscribe />} />
+        <Route path="/review" element={<ReviewPage />} />
         <Route path="/privacy" element={<Privacy />} />
 
         {/* Legacy CRM routes redirecting to /app/... while preserving query and hash */}

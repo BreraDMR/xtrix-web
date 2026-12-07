@@ -866,6 +866,25 @@ export type TranslationKey =
   | 'clientConsent.source.waitlist'
   | 'clientConsent.source.unsubscribe_link'
   | 'clientConsent.source.owner_request'
+  | 'notifications.reviews'
+  | 'notifications.reviewsHint'
+  | 'notifications.googleReviewUrl'
+  | 'notifications.googleReviewUrlHint'
+  | 'reviews.title'
+  | 'reviews.onlyLow'
+  | 'reviews.empty'
+  | 'reviews.loadError'
+  | 'reviewPage.title'
+  | 'reviewPage.rating'
+  | 'reviewPage.comment'
+  | 'reviewPage.send'
+  | 'reviewPage.sending'
+  | 'reviewPage.thanks'
+  | 'reviewPage.google'
+  | 'reviewPage.invalid'
+  | 'reviewPage.missing'
+  | 'reviewPage.error'
+  | 'validation.code.invalid_url'
   | 'clientDuplicates.title'
   | 'clientDuplicates.hint'
   | 'clientDuplicates.none'
@@ -3821,6 +3840,25 @@ const translations: Record<TranslationKey, Record<Locale, string>> = {
   'clientConsent.never': {"en": "Never agreed to marketing emails", "ru": "Согласия на рекламу не давал(а)", "cs": "Nikdy nesouhlasil(a) s marketingovými e-maily", "pl": "Nigdy nie wyraził(a) zgody na e-maile marketingowe", "de": "Hat Marketing-E-Mails nie zugestimmt"},
   'clientConsent.withdraw': {"en": "Withdraw consent", "ru": "Отозвать согласие", "cs": "Odvolat souhlas", "pl": "Wycofaj zgodę", "de": "Einwilligung widerrufen"},
   'clientConsent.withdrawFailed': {"en": "Could not withdraw the consent", "ru": "Не удалось отозвать согласие", "cs": "Souhlas se nepodařilo odvolat", "pl": "Nie udało się wycofać zgody", "de": "Einwilligung konnte nicht widerrufen werden"},
+  'notifications.reviews': {"en": "Ask for a review after the visit", "ru": "Просить отзыв после визита", "cs": "Žádat o hodnocení po návštěvě", "pl": "Proś o opinię po wizycie", "de": "Nach dem Besuch um eine Bewertung bitten"},
+  'notifications.reviewsHint': {"en": "Two hours after a completed visit the client gets an email to rate it 1–5. Everyone also gets your Google link, whatever the rating. At most once in 30 days per client.", "ru": "Через два часа после завершённого визита клиент получает письмо с просьбой оценить его от 1 до 5. Ссылку на Google получают все, независимо от оценки. Не чаще раза в 30 дней на клиента.", "cs": "Dvě hodiny po dokončené návštěvě dostane klient e-mail s prosbou o hodnocení 1–5. Odkaz na Google dostanou všichni bez ohledu na hodnocení. Nejvýše jednou za 30 dní na klienta.", "pl": "Dwie godziny po zakończonej wizycie klient dostaje e-mail z prośbą o ocenę 1–5. Link do Google dostają wszyscy, niezależnie od oceny. Najwyżej raz na 30 dni na klienta.", "de": "Zwei Stunden nach einem abgeschlossenen Besuch erhält der Kunde eine E-Mail mit der Bitte um eine Bewertung von 1–5. Ihren Google-Link erhalten alle, unabhängig von der Bewertung. Höchstens einmal in 30 Tagen pro Kunde."},
+  'notifications.googleReviewUrl': {"en": "Google review link", "ru": "Ссылка на отзывы в Google", "cs": "Odkaz na recenze Google", "pl": "Link do opinii Google", "de": "Google-Bewertungslink"},
+  'notifications.googleReviewUrlHint': {"en": "From your Google Business Profile («Ask for reviews»). Every client who answers sees it.", "ru": "Из профиля компании в Google («Попросить отзывы»). Её видит каждый ответивший клиент.", "cs": "Z firemního profilu Google („Požádat o recenze“). Uvidí ho každý klient, který odpoví.", "pl": "Z Profilu Firmy w Google („Poproś o opinie”). Zobaczy go każdy klient, który odpowie.", "de": "Aus Ihrem Google-Unternehmensprofil („Rezensionen anfordern“). Jeder Kunde, der antwortet, sieht ihn."},
+  'reviews.title': {"en": "Visit ratings", "ru": "Оценки визитов", "cs": "Hodnocení návštěv", "pl": "Oceny wizyt", "de": "Besuchsbewertungen"},
+  'reviews.onlyLow': {"en": "Only low ratings (3 or less)", "ru": "Только низкие (3 и ниже)", "cs": "Jen nízká hodnocení (3 a méně)", "pl": "Tylko niskie oceny (3 i mniej)", "de": "Nur niedrige Bewertungen (3 oder weniger)"},
+  'reviews.empty': {"en": "No ratings yet", "ru": "Оценок пока нет", "cs": "Zatím žádná hodnocení", "pl": "Brak ocen", "de": "Noch keine Bewertungen"},
+  'reviews.loadError': {"en": "Could not load the ratings", "ru": "Не удалось загрузить оценки", "cs": "Hodnocení se nepodařilo načíst", "pl": "Nie udało się wczytać ocen", "de": "Bewertungen konnten nicht geladen werden"},
+  'reviewPage.title': {"en": "Rate your visit", "ru": "Оцените визит", "cs": "Ohodnoťte návštěvu", "pl": "Oceń wizytę", "de": "Bewerten Sie Ihren Besuch"},
+  'reviewPage.rating': {"en": "Your rating", "ru": "Ваша оценка", "cs": "Vaše hodnocení", "pl": "Twoja ocena", "de": "Ihre Bewertung"},
+  'reviewPage.comment': {"en": "Comment (optional)", "ru": "Комментарий (необязательно)", "cs": "Komentář (nepovinné)", "pl": "Komentarz (opcjonalnie)", "de": "Kommentar (optional)"},
+  'reviewPage.send': {"en": "Send", "ru": "Отправить", "cs": "Odeslat", "pl": "Wyślij", "de": "Senden"},
+  'reviewPage.sending': {"en": "Sending…", "ru": "Отправляем…", "cs": "Odesílám…", "pl": "Wysyłanie…", "de": "Wird gesendet…"},
+  'reviewPage.thanks': {"en": "Thank you for your rating!", "ru": "Спасибо за оценку!", "cs": "Děkujeme za hodnocení!", "pl": "Dziękujemy za ocenę!", "de": "Vielen Dank für Ihre Bewertung!"},
+  'reviewPage.google': {"en": "Leave a review on Google", "ru": "Оставить отзыв в Google", "cs": "Napsat recenzi na Googlu", "pl": "Wystaw opinię w Google", "de": "Bewertung bei Google schreiben"},
+  'reviewPage.invalid': {"en": "This review link is invalid or has expired.", "ru": "Ссылка на отзыв недействительна или устарела.", "cs": "Odkaz na hodnocení je neplatný nebo vypršel.", "pl": "Link do opinii jest nieprawidłowy lub wygasł.", "de": "Dieser Bewertungslink ist ungültig oder abgelaufen."},
+  'reviewPage.missing': {"en": "The link is incomplete. Open it from the email.", "ru": "Ссылка неполная. Откройте её из письма.", "cs": "Odkaz je neúplný. Otevřete ho z e-mailu.", "pl": "Link jest niepełny. Otwórz go z e-maila.", "de": "Der Link ist unvollständig. Öffnen Sie ihn aus der E-Mail."},
+  'reviewPage.error': {"en": "Something went wrong. Please try again.", "ru": "Что-то пошло не так. Попробуйте ещё раз.", "cs": "Něco se pokazilo. Zkuste to znovu.", "pl": "Coś poszło nie tak. Spróbuj ponownie.", "de": "Etwas ist schiefgelaufen. Bitte versuchen Sie es erneut."},
+  'validation.code.invalid_url': {"en": "Enter a web address starting with https://", "ru": "Введите адрес, начинающийся с https://", "cs": "Zadejte adresu začínající https://", "pl": "Podaj adres zaczynający się od https://", "de": "Geben Sie eine Adresse ein, die mit https:// beginnt"},
   'clientConsent.history': {"en": "Consent history", "ru": "История согласия", "cs": "Historie souhlasu", "pl": "Historia zgody", "de": "Verlauf der Einwilligung"},
   'clientConsent.agreed': {"en": "Agreed", "ru": "Дал(а) согласие", "cs": "Souhlasil(a)", "pl": "Wyraził(a) zgodę", "de": "Zugestimmt"},
   'clientConsent.withdrew': {"en": "Withdrew", "ru": "Отозвал(а)", "cs": "Odvolal(a)", "pl": "Wycofał(a)", "de": "Widerrufen"},

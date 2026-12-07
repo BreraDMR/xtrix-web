@@ -16,6 +16,7 @@ const settings: NotificationSettingsOut = {
   birthday_greetings_enabled: false,
   visit_followups_enabled: false,
   crm_visit_messages_enabled: true,
+  review_requests_enabled: false,
   provider_ready: true,
   available_channels: ['email'],
 }
@@ -61,6 +62,8 @@ describe('NotificationSettings message types', () => {
       birthday_greetings_enabled: true,
       visit_followups_enabled: false,
       crm_visit_messages_enabled: false,
+      review_requests_enabled: false,
+      google_review_url: '',
     })
   })
 
