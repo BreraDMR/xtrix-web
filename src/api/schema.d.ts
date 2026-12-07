@@ -1838,6 +1838,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/employees/{employee_id}/salary/{salary_id}/accrue": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Accrue a draft salary calculation: keep its total and lines (F3a) */
+        post: operations["accrue_salary_employees__employee_id__salary__salary_id__accrue_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/employees/{employee_id}/salary/{salary_id}/adjustments": {
         parameters: {
             query?: never;
@@ -1868,6 +1885,40 @@ export interface paths {
         post?: never;
         /** Delete salary adjustment */
         delete: operations["delete_salary_adjustment_employees__employee_id__salary__salary_id__adjustments__adjustment_id__delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/employees/{employee_id}/salary/{salary_id}/discrepancies": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** What a recount would change against the accrual, without saving (F3a) */
+        get: operations["salary_discrepancies_employees__employee_id__salary__salary_id__discrepancies_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/employees/{employee_id}/salary/{salary_id}/lines": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The lines of a salary calculation: one per own service of a counted visit (F2) */
+        get: operations["get_salary_lines_employees__employee_id__salary__salary_id__lines_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
         options?: never;
         head?: never;
         patch?: never;
@@ -1904,6 +1955,23 @@ export interface paths {
         post?: never;
         /** Delete salary payment */
         delete: operations["delete_salary_payment_employees__employee_id__salary__salary_id__payments__payment_id__delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/employees/{employee_id}/salary/{salary_id}/pdf": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** A salary calculation as a PDF (F4) */
+        get: operations["get_salary_pdf_employees__employee_id__salary__salary_id__pdf_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
         options?: never;
         head?: never;
         patch?: never;
@@ -2423,6 +2491,42 @@ export interface paths {
         head?: never;
         /** Save my first-run choices */
         patch: operations["update_my_onboarding_onboarding_me_patch"];
+        trace?: never;
+    };
+    "/payroll/adjustment-templates": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The salon's bonus and deduction templates (F3b) */
+        get: operations["list_templates_payroll_adjustment_templates_get"];
+        put?: never;
+        /** Create a bonus or deduction template */
+        post: operations["create_template_payroll_adjustment_templates_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/payroll/adjustment-templates/{template_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Change a bonus or deduction template */
+        put: operations["update_template_payroll_adjustment_templates__template_id__put"];
+        post?: never;
+        /** Archive a bonus or deduction template */
+        delete: operations["archive_template_payroll_adjustment_templates__template_id__delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
         trace?: never;
     };
     "/payroll/rules": {
@@ -4961,6 +5065,41 @@ export interface components {
             /** Visit Id */
             visit_id: number;
         };
+        /**
+         * AdjustmentTemplateIn
+         * @description F3b: a bonus or deduction template. The sum is positive; penalty and deduction take it off when used.
+         */
+        AdjustmentTemplateIn: {
+            /** Amount */
+            amount: number | string;
+            /** Currency */
+            currency?: string | null;
+            /** Name */
+            name: string;
+            /**
+             * Type
+             * @enum {string}
+             */
+            type: "bonus" | "penalty" | "overtime" | "allowance" | "deduction";
+        };
+        /** AdjustmentTemplateOut */
+        AdjustmentTemplateOut: {
+            /** Amount */
+            amount: number;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Currency */
+            currency?: string | null;
+            /** Id */
+            id: number;
+            /** Name */
+            name: string;
+            /** Type */
+            type: string;
+        };
         /** AiUsageOut */
         AiUsageOut: {
             /** Daily Requests Limit */
@@ -5527,6 +5666,12 @@ export interface components {
              * @description Period start
              */
             period_start: string;
+            /**
+             * Recount Accrued
+             * @description Recount an accrued calculation; it becomes a draft again
+             * @default false
+             */
+            recount_accrued: boolean;
         };
         /**
          * CampaignConfirmIn
@@ -6688,6 +6833,20 @@ export interface components {
              * @default false
              */
             requires_review: boolean;
+        };
+        /** DiscrepancyVisit */
+        DiscrepancyVisit: {
+            /** Accrued */
+            accrued: number;
+            /**
+             * Change
+             * @enum {string}
+             */
+            change: "added" | "removed" | "changed";
+            /** Now */
+            now: number;
+            /** Visit Id */
+            visit_id: number;
         };
         /** EmployeeCreate */
         EmployeeCreate: {
@@ -10604,6 +10763,13 @@ export interface components {
         };
         /** SalaryCalculationDetail */
         SalaryCalculationDetail: {
+            /** Accrued At */
+            accrued_at?: string | null;
+            /**
+             * Accrued Total
+             * @description The total with adjustments when it was accrued
+             */
+            accrued_total?: number | null;
             /**
              * Adjustments
              * @description Bonuses/penalties
@@ -10729,6 +10895,12 @@ export interface components {
             /** Salary Period Id */
             salary_period_id?: number | null;
             /**
+             * Status
+             * @default draft
+             * @enum {string}
+             */
+            status: "draft" | "accrued";
+            /**
              * Total Revenue
              * @description Total visit revenue
              * @default 0
@@ -10768,6 +10940,13 @@ export interface components {
         };
         /** SalaryCalculationOut */
         SalaryCalculationOut: {
+            /** Accrued At */
+            accrued_at?: string | null;
+            /**
+             * Accrued Total
+             * @description The total with adjustments when it was accrued
+             */
+            accrued_total?: number | null;
             /**
              * Adjustments Total
              * @description Sum of bonuses/penalties
@@ -10883,6 +11062,12 @@ export interface components {
             /** Salary Period Id */
             salary_period_id?: number | null;
             /**
+             * Status
+             * @default draft
+             * @enum {string}
+             */
+            status: "draft" | "accrued";
+            /**
              * Total Revenue
              * @description Total visit revenue
              * @default 0
@@ -10932,6 +11117,67 @@ export interface components {
              * @description Calculation notes
              */
             notes?: string | null;
+        };
+        /**
+         * SalaryDiscrepancies
+         * @description F3a: what a recount would change against the accrual - per visit, and the total with adjustments.
+         */
+        SalaryDiscrepancies: {
+            /** Accrued Total */
+            accrued_total: number;
+            /** Changed */
+            changed: boolean;
+            /** Total Now */
+            total_now: number;
+            /** Visits */
+            visits?: components["schemas"]["DiscrepancyVisit"][];
+        };
+        /**
+         * SalaryLineOut
+         * @description F2: one own service of a completed visit in a payroll calculation.
+         */
+        SalaryLineOut: {
+            /** Amount */
+            amount: number;
+            /**
+             * Base
+             * @description The service's part of what the visit was paid, or its price when marked
+             */
+            base: number;
+            /** Currency */
+            currency: string;
+            /** Id */
+            id: number;
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "percent" | "fixed";
+            /**
+             * Marks
+             * @description payment_missing, payment_review, rule_currency
+             */
+            marks?: string[];
+            /** Price */
+            price: number;
+            /** Service Id */
+            service_id?: number | null;
+            /** Service Name */
+            service_name?: string | null;
+            /**
+             * Value
+             * @description The percent, or the fixed sum per service
+             */
+            value: number;
+            /**
+             * Visit Date
+             * Format: date-time
+             */
+            visit_date: string;
+            /** Visit Id */
+            visit_id?: number | null;
+            /** Visit Item Id */
+            visit_item_id?: number | null;
         };
         /** SalaryPaymentCreate */
         SalaryPaymentCreate: {
@@ -17787,6 +18033,40 @@ export interface operations {
             };
         };
     };
+    accrue_salary_employees__employee_id__salary__salary_id__accrue_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path: {
+                employee_id: number;
+                salary_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SalaryCalculationOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     get_salary_adjustments_employees__employee_id__salary__salary_id__adjustments_get: {
         parameters: {
             query?: {
@@ -17884,6 +18164,74 @@ export interface operations {
                 };
                 content: {
                     "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    salary_discrepancies_employees__employee_id__salary__salary_id__discrepancies_get: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path: {
+                employee_id: number;
+                salary_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SalaryDiscrepancies"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_salary_lines_employees__employee_id__salary__salary_id__lines_get: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path: {
+                employee_id: number;
+                salary_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SalaryLineOut"][];
                 };
             };
             /** @description Validation Error */
@@ -18033,6 +18381,40 @@ export interface operations {
                 };
                 content: {
                     "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_salary_pdf_employees__employee_id__salary__salary_id__pdf_get: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path: {
+                employee_id: number;
+                salary_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/pdf": unknown;
                 };
             };
             /** @description Validation Error */
@@ -19405,6 +19787,140 @@ export interface operations {
                 content: {
                     "application/json": components["schemas"]["OnboardingStateOut"];
                 };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_templates_payroll_adjustment_templates_get: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdjustmentTemplateOut"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    create_template_payroll_adjustment_templates_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AdjustmentTemplateIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdjustmentTemplateOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    update_template_payroll_adjustment_templates__template_id__put: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path: {
+                template_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AdjustmentTemplateIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdjustmentTemplateOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    archive_template_payroll_adjustment_templates__template_id__delete: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path: {
+                template_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
             /** @description Validation Error */
             422: {
