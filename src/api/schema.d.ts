@@ -6070,6 +6070,7 @@ export interface components {
         };
         /** CampaignIn */
         CampaignIn: {
+            audience_filters?: components["schemas"]["ClientSegmentFilters"] | null;
             /** Body */
             body: string;
             /**
@@ -6084,14 +6085,18 @@ export interface components {
             /**
              * Segment Kind
              * @default no_visits
-             * @constant
+             * @enum {string}
              */
-            segment_kind: "no_visits";
+            segment_kind: "no_visits" | "client_filters";
             /** Subject */
             subject: string;
         };
         /** CampaignOut */
         CampaignOut: {
+            /** Audience Filters */
+            audience_filters?: {
+                [key: string]: unknown;
+            } | null;
             /** Audience Hash */
             audience_hash?: string | null;
             /** Body */
@@ -6146,10 +6151,28 @@ export interface components {
             audience_source: "draft" | "frozen";
             /** Campaign Id */
             campaign_id: number;
+            /**
+             * Channel
+             * @default email
+             * @constant
+             */
+            channel: "email";
             /** Content Hash */
             content_hash: string;
+            /**
+             * Estimated Cost
+             * @description Provider cost of sending, in the provider's currency; email is free
+             * @default 0
+             */
+            estimated_cost: string;
             /** Excluded After Confirmation */
             excluded_after_confirmation: number;
+            /**
+             * Excluded Count
+             * @description In the segment but left out: no marketing consent or no email
+             * @default 0
+             */
+            excluded_count: number;
             /** Limit */
             limit: number;
             /** Notifications Enabled */
@@ -6164,6 +6187,11 @@ export interface components {
             recipients?: components["schemas"]["CampaignPreviewRecipient"][];
             /** Requires Confirmation */
             requires_confirmation: boolean;
+            /**
+             * Segment Count
+             * @description Clients in the segment before consent and email (client_filters)
+             */
+            segment_count?: number | null;
             /** Send Ready */
             send_ready: boolean;
             /** Status */
@@ -6225,6 +6253,7 @@ export interface components {
         };
         /** CampaignUpdate */
         CampaignUpdate: {
+            audience_filters?: components["schemas"]["ClientSegmentFilters"] | null;
             /** Body */
             body?: string | null;
             /** Inactive Days */
@@ -6234,7 +6263,7 @@ export interface components {
             /** Scheduled At */
             scheduled_at?: string | null;
             /** Segment Kind */
-            segment_kind?: "no_visits" | null;
+            segment_kind?: ("no_visits" | "client_filters") | null;
             /** Subject */
             subject?: string | null;
         };
@@ -7194,12 +7223,16 @@ export interface components {
             /** Total Clients */
             total_clients: number;
         };
-        /** ClientTagApplyIn */
+        /**
+         * ClientTagApplyIn
+         * @description Either the ticked clients or everyone the list's filters match (a segment, D4) - never both.
+         */
         ClientTagApplyIn: {
             /** Add */
             add?: string[];
             /** Client Ids */
-            client_ids: number[];
+            client_ids?: number[] | null;
+            filters?: components["schemas"]["ClientSegmentFilters"] | null;
             /** Remove */
             remove?: string[];
         };
