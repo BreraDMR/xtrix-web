@@ -1505,6 +1505,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/channels/accounts/{channel_account_id}/whatsapp-templates": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** The salon's approved WhatsApp templates per notification kind (C6, Twilio) */
+        put: operations["save_whatsapp_templates_channels_accounts__channel_account_id__whatsapp_templates_put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/channels/providers": {
         parameters: {
             query?: never;
@@ -6151,6 +6168,10 @@ export interface components {
             sender: string;
             /** Status */
             status: string;
+            /** Whatsapp Templates */
+            whatsapp_templates?: {
+                [key: string]: components["schemas"]["WhatsAppTemplate"];
+            } | null;
         };
         /** ChannelAccountTestOut */
         ChannelAccountTestOut: {
@@ -13702,6 +13723,23 @@ export interface components {
             /** Status */
             status: string;
         };
+        /**
+         * WhatsAppTemplate
+         * @description An approved Twilio content template (C6): its ContentSid and which values fill {{1}}, {{2}}... in order.
+         */
+        WhatsAppTemplate: {
+            /** Content Sid */
+            content_sid: string;
+            /** Variables */
+            variables?: ("name" | "when" | "service" | "team" | "link")[];
+        };
+        /** WhatsAppTemplatesIn */
+        WhatsAppTemplatesIn: {
+            /** Templates */
+            templates?: {
+                [key: string]: components["schemas"]["WhatsAppTemplate"];
+            };
+        };
         /** WorkScheduleCreate */
         WorkScheduleCreate: {
             /**
@@ -17195,6 +17233,43 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ChannelAccountTestOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    save_whatsapp_templates_channels_accounts__channel_account_id__whatsapp_templates_put: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path: {
+                channel_account_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["WhatsAppTemplatesIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ChannelAccountOut"];
                 };
             };
             /** @description Validation Error */
