@@ -96,4 +96,39 @@ describe('a chain with a master per service', () => {
     expect(body.staff_ids).toEqual([3, null])
     expect(body).not.toHaveProperty('staff_id')
   })
+  it('books two services at the same time with two masters', async () => {
+    vi.mocked(api.post).mockResolvedValue({ data: {
+      id: 9, start: START, end: '2026-11-02T10:00:00Z', service_name: 'Ladies cut', staff_id: 3,
+      staff_name: 'Mia Master', price: 55, currency: 'EUR', status: 'planned', timezone: 'Europe/Prague',
+      items: [], payment: null, manage_token: null,
+    } })
+    renderPage()
+    await userEvent.click(await screen.findByRole('button', { name: /Ladies cut/ }))
+    await userEvent.click(screen.getByRole('button', { name: /Gel polish/ }))
+    await userEvent.click(screen.getByRole('button', { name: 'Continue' }))
+    await userEvent.selectOptions(await screen.findByRole('combobox', { name: 'Ladies cut' }), 'Mia Master')
+    await userEvent.selectOptions(screen.getByRole('combobox', { name: 'Gel polish' }), 'Zoe Nails')
+    // the first service has nothing to run together with
+    expect(screen.queryByRole('checkbox', { name: /Ladies cut/ })).not.toBeInTheDocument()
+    await userEvent.click(screen.getByRole('checkbox', { name: 'At the same time as the previous service: Gel polish' }))
+    // 45 and 60 minutes side by side take 60, not 105
+    expect(screen.getByText(/^60 min/)).toBeInTheDocument()
+    await userEvent.click(screen.getByRole('button', { name: 'Continue' }))
+
+    await userEvent.click(await screen.findByRole('button', { name: /\d{2}:\d{2}/ }))
+    const slotsUrl = vi.mocked(api.get).mock.calls.map(([url]) => String(url)).find((url) => url.includes('chain-slots'))
+    expect(slotsUrl).toContain('staff_ids=3&staff_ids=7')
+    expect(slotsUrl).toContain('parallel=false&parallel=true')
+
+    await userEvent.type(screen.getByLabelText(/Name/), 'Nora Guest')
+    await userEvent.type(screen.getByLabelText('Email'), 'nora@example.com')
+    await userEvent.click(
+      screen.getByLabelText(/I agree that the salon may process my details to create and manage this booking/i),
+    )
+    await userEvent.click(screen.getByRole('button', { name: 'Continue' }))
+    await userEvent.click(await screen.findByRole('button', { name: 'Confirm booking' }))
+    const body = vi.mocked(api.post).mock.calls[0][1] as Record<string, unknown>
+    expect(body.staff_ids).toEqual([3, 7])
+    expect(body.parallel).toEqual([false, true])
+  })
 })
