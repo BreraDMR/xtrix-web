@@ -33,6 +33,7 @@ import { useAuthStore } from '../store/authStore'
 import ClientFieldFilter from '../components/clients/ClientFieldFilter'
 import ClientTagBulk from '../components/clients/ClientTagBulk'
 import ClientTagFilter from '../components/clients/ClientTagFilter'
+import { ClientSegmentPicker, SavedSegments, type SegmentFilters } from '../components/clients/ClientSegments'
 
 type Client = ClientListItemOut
 
@@ -117,6 +118,7 @@ export default function Clients() {
   })
   const [fieldValue, setFieldValue] = useState(() => searchParams.get('field_value') ?? '')
   const [tagFilter, setTagFilter] = useState(() => searchParams.get('tag') ?? '')
+  const [segmentFilter, setSegmentFilter] = useState(() => searchParams.get('segment') ?? '')
   // clients ticked for a bulk tag change (D2); only those still on the page count
   const [selected, setSelected] = useState<number[]>([])
   const [sortConfig, setSortConfig] = useState<SortConfig<Client>>(() => sortFromUrl(searchParams))
@@ -141,6 +143,7 @@ export default function Clients() {
     if (fieldFilter) next.set('field', String(fieldFilter))
     if (fieldFilter && fieldValue) next.set('field_value', fieldValue)
     if (tagFilter) next.set('tag', tagFilter)
+    if (segmentFilter) next.set('segment', segmentFilter)
     if (currentPage > 1) next.set('page', String(currentPage))
     if (perPage !== 20) next.set('per_page', String(perPage))
     if (sortConfig.key && sortConfig.direction) {
@@ -152,7 +155,7 @@ export default function Clients() {
     if (next.toString() !== searchParams.toString()) {
       setSearchParams(next, { replace: true })
     }
-  }, [searchQuery, genderFilter, attendanceFilter, fieldFilter, fieldValue, tagFilter, currentPage, perPage, sortConfig, selectedId,
+  }, [searchQuery, genderFilter, attendanceFilter, fieldFilter, fieldValue, tagFilter, segmentFilter, currentPage, perPage, sortConfig, selectedId,
     searchParams, setSearchParams])
 
   const openWorkspace = (id: number) => setSelectedId(id)
@@ -170,6 +173,7 @@ export default function Clients() {
     field_id: fieldFilter ?? undefined,
     field_value: (fieldFilter && fieldValue) || undefined,
     tag: tagFilter || undefined,
+    segment: (segmentFilter || undefined) as SegmentFilters['segment'],
     sort_by: sortConfig.key ?? 'id',
     sort_order: sortConfig.direction ?? 'asc',
   }
@@ -181,6 +185,21 @@ export default function Clients() {
     })).data,
   })
   const clients = result?.items ?? []
+  // what "Save as segment" stores: the list's own filters, without sorting and paging
+  const savedFilters: SegmentFilters = Object.fromEntries(Object.entries({
+    q: filters.q, gender: filters.gender, attendance: filters.attendance, field_id: filters.field_id,
+    field_value: filters.field_value, tag: filters.tag, segment: filters.segment,
+  }).filter(([, value]) => value !== undefined)) as SegmentFilters
+  const applySegment = (saved: SegmentFilters) => {
+    setSearchQuery(saved.q ?? '')
+    setGenderFilter(saved.gender ?? null)
+    setAttendanceFilter(saved.attendance ?? null)
+    setFieldFilter(saved.field_id ?? null)
+    setFieldValue(saved.field_value ?? '')
+    setTagFilter(saved.tag ?? '')
+    setSegmentFilter(saved.segment ?? '')
+    setCurrentPage(1)
+  }
   const selectedOnPage = selected.filter((id) => clients.some((client) => client.id === id))
   const allSelected = clients.length > 0 && selectedOnPage.length === clients.length
   const toggle = (id: number) => setSelected((prev) => (prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]))
@@ -316,6 +335,7 @@ export default function Clients() {
       ) : (
       <Card className="overflow-hidden">
           <div className="space-y-4 border-b border-[var(--workspace-line)] p-4 sm:p-6">
+            <SavedSegments current={savedFilters} onApply={applySegment} />
             <div className="flex flex-col sm:flex-row gap-4 items-start sm:items-center justify-between">
               <div className="flex-1 w-full">
                 <Input
@@ -361,6 +381,13 @@ export default function Clients() {
                   <option value="late_cancel">{t('clients.attendanceLateCancel')}</option>
                   <option value="online_booking_blocked">{t('clients.attendanceBlocked')}</option>
                 </Select>
+                <ClientSegmentPicker
+                  value={segmentFilter}
+                  onChange={(segment) => {
+                    setSegmentFilter(segment)
+                    setCurrentPage(1)
+                  }}
+                />
                 <ClientTagFilter
                   value={tagFilter}
                   onChange={(tag) => {
@@ -377,7 +404,7 @@ export default function Clients() {
                     setCurrentPage(1)
                   }}
                 />
-                {(searchQuery || genderFilter || attendanceFilter || fieldFilter || tagFilter) && (
+                {(searchQuery || genderFilter || attendanceFilter || fieldFilter || tagFilter || segmentFilter) && (
                   <Button
                     onClick={() => {
                       setSearchQuery('')
@@ -386,6 +413,7 @@ export default function Clients() {
                       setFieldFilter(null)
                       setFieldValue('')
                       setTagFilter('')
+                      setSegmentFilter('')
                       setCurrentPage(1)
                     }}
                     variant="quiet"
@@ -480,7 +508,7 @@ export default function Clients() {
             : isLoading ? <div className="py-8"><LoadingSpinner /></div>
               : paginatedData.length === 0 && (
                 <p className="px-4 py-4 text-center text-[var(--workspace-muted)] sm:px-5">
-                  {searchQuery || genderFilter || attendanceFilter || tagFilter ? t('clients.noClientsMatch') : t('clients.noClientsFound')}
+                  {searchQuery || genderFilter || attendanceFilter || tagFilter || segmentFilter ? t('clients.noClientsMatch') : t('clients.noClientsFound')}
                 </p>
               )}
         </div>

@@ -853,6 +853,21 @@ export type TranslationKey =
   | 'clientWorkspace.deleteNoteConfirm'
   | 'clientWorkspace.noteError'
   | 'clientWorkspace.tags'
+  | 'clientSegments.segment'
+  | 'clientSegments.all'
+  | 'clientSegments.new'
+  | 'clientSegments.returning'
+  | 'clientSegments.lost'
+  | 'clientSegments.sleeping'
+  | 'clientSegments.no_next_visit'
+  | 'clientSegments.birthday_week'
+  | 'clientSegments.vip'
+  | 'clientSegments.no_show'
+  | 'clientSegments.saved'
+  | 'clientSegments.saveAs'
+  | 'clientSegments.name'
+  | 'clientSegments.delete'
+  | 'clientSegments.saveFailed'
   | 'clients.tagFilter'
   | 'clients.tagFilterAll'
   | 'clients.select'
@@ -3748,6 +3763,21 @@ const translations: Record<TranslationKey, Record<Locale, string>> = {
   'clientWorkspace.deleteNoteConfirm': { en: 'Delete this note?', ru: 'Удалить эту заметку?', cs: 'Smazat tuto poznámku?', pl: 'Usunąć tę notatkę?', de: 'Diese Notiz löschen?' },
   'clientWorkspace.noteError': { en: 'Could not save the note', ru: 'Не удалось сохранить заметку', cs: 'Poznámku se nepodařilo uložit', pl: 'Nie udało się zapisać notatki', de: 'Die Notiz konnte nicht gespeichert werden' },
   'clientWorkspace.tags': { en: 'Tags', ru: 'Теги', cs: 'Štítky', pl: 'Tagi', de: 'Tags' },
+  'clientSegments.segment': {"en": "Segment", "ru": "Сегмент", "cs": "Segment", "pl": "Segment", "de": "Segment"},
+  'clientSegments.all': {"en": "All clients", "ru": "Все клиенты", "cs": "Všichni klienti", "pl": "Wszyscy klienci", "de": "Alle Kunden"},
+  'clientSegments.new': {"en": "New", "ru": "Новые", "cs": "Noví", "pl": "Nowi", "de": "Neu"},
+  'clientSegments.returning': {"en": "Coming back", "ru": "Вернувшиеся", "cs": "Vracející se", "pl": "Powracający", "de": "Wiederkehrend"},
+  'clientSegments.lost': {"en": "Lost (60 days)", "ru": "Потерянные (60 дней)", "cs": "Ztracení (60 dní)", "pl": "Utraceni (60 dni)", "de": "Verloren (60 Tage)"},
+  'clientSegments.sleeping': {"en": "Asleep by their rhythm", "ru": "Спящие по своему ритму", "cs": "Spící podle svého rytmu", "pl": "Uśpieni według swojego rytmu", "de": "Nach eigenem Rhythmus eingeschlafen"},
+  'clientSegments.no_next_visit': {"en": "No next visit", "ru": "Без следующей записи", "cs": "Bez další návštěvy", "pl": "Bez kolejnej wizyty", "de": "Ohne nächsten Termin"},
+  'clientSegments.birthday_week': {"en": "Birthday this week", "ru": "ДР на этой неделе", "cs": "Narozeniny tento týden", "pl": "Urodziny w tym tygodniu", "de": "Geburtstag diese Woche"},
+  'clientSegments.vip': {"en": "VIP", "ru": "VIP", "cs": "VIP", "pl": "VIP", "de": "VIP"},
+  'clientSegments.no_show': {"en": "With a no-show", "ru": "С неявкой", "cs": "S nedostavením", "pl": "Z nieobecnością", "de": "Mit Nichterscheinen"},
+  'clientSegments.saved': {"en": "Saved segments", "ru": "Сохранённые сегменты", "cs": "Uložené segmenty", "pl": "Zapisane segmenty", "de": "Gespeicherte Segmente"},
+  'clientSegments.saveAs': {"en": "Save as segment", "ru": "Сохранить как сегмент", "cs": "Uložit jako segment", "pl": "Zapisz jako segment", "de": "Als Segment speichern"},
+  'clientSegments.name': {"en": "Segment name", "ru": "Название сегмента", "cs": "Název segmentu", "pl": "Nazwa segmentu", "de": "Segmentname"},
+  'clientSegments.delete': {"en": "Delete segment", "ru": "Удалить сегмент", "cs": "Smazat segment", "pl": "Usuń segment", "de": "Segment löschen"},
+  'clientSegments.saveFailed': {"en": "Could not save the segment", "ru": "Не удалось сохранить сегмент", "cs": "Segment se nepodařilo uložit", "pl": "Nie udało się zapisać segmentu", "de": "Segment konnte nicht gespeichert werden"},
   'clients.tagFilter': {"en": "Tag", "ru": "Тег", "cs": "Štítek", "pl": "Tag", "de": "Tag"},
   'clients.tagFilterAll': {"en": "All tags", "ru": "Все теги", "cs": "Všechny štítky", "pl": "Wszystkie tagi", "de": "Alle Tags"},
   'clients.select': {"en": "Select", "ru": "Выбрать", "cs": "Vybrat", "pl": "Zaznacz", "de": "Auswählen"},
