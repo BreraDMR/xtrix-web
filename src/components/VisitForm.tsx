@@ -4,7 +4,7 @@ import { useQuery } from '@tanstack/react-query'
 import api from '../api/client'
 import FormError from './FormError'
 import { apiErrorMessage, apiErrorStatus, apiFormErrors } from '../api/errors'
-import type { ClientLoyaltyBalance, ClientOut, ClientPage, GiftCertificateDetailOut, Schema, ServiceOut, ServiceSpecialistOut, VisitOut } from '../api/types'
+import type { ClientLoyaltyBalance, ClientOut, ClientPage, GiftCertificateDetailOut, Schema, ServiceOut, ServiceSpecialistOut, VisitOut, VisitSeriesOut } from '../api/types'
 import { fetchAllServices } from '../api/services'
 import { allPages } from '../api/allPages'
 import QueryError from './QueryError'
@@ -97,6 +97,12 @@ export default function VisitForm({ visitId, onSuccess, onCancel, initialDateSta
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({})
   const [savedWithLoyaltyError, setSavedWithLoyaltyError] = useState(false)
   const [savedWithGiftError, setSavedWithGiftError] = useState(false)
+  // H1: a new visit can repeat; an existing one may belong to a series
+  const [repeat, setRepeat] = useState<'' | 'day' | 'week' | 'week2'>('')
+  const [repeatCount, setRepeatCount] = useState('4')
+  const [seriesNote, setSeriesNote] = useState<string | null>(null)
+  const [seriesId, setSeriesId] = useState<number | null>(null)
+  const [seriesCancelling, setSeriesCancelling] = useState(false)
   const [giftLookupCode, setGiftLookupCode] = useState('')
   const [giftCode, setGiftCode] = useState('')
   const [giftCertificate, setGiftCertificate] = useState<GiftCertificateDetailOut | null>(null)
@@ -283,6 +289,7 @@ export default function VisitForm({ visitId, onSuccess, onCancel, initialDateSta
       const { data } = await api.get<VisitOut>(`/visits/${visitId}`)
       // Null can mean redacted, so don't replace an unknown saved price from the catalogue.
       existingPricesUnknown.current = data.price == null || Boolean(data.items?.some(item => item.price == null))
+      setSeriesId(data.series_id ?? null)
       initialItems.current = null
       setItems([])
       setItemsMode(false)
@@ -714,6 +721,21 @@ export default function VisitForm({ visitId, onSuccess, onCancel, initialDateSta
         const { data } = await api.put<VisitOut>(`/visits/${visitId}`, submitData)
         savedVisitId = data.id || visitId
         savedVisit.current = data
+      } else if (repeat) {
+        const { data: series } = await api.post<VisitSeriesOut>('/visits/series', {
+          visit: submitData, every: repeat === 'day' ? 'day' : 'week', interval: repeat === 'week2' ? 2 : 1,
+          count: Math.min(52, Math.max(2, Number.parseInt(repeatCount, 10) || 2)),
+        })
+        savedVisitId = series.created[0]
+        savedVisit.current = (await api.get<VisitOut>(`/visits/${savedVisitId}`)).data
+        if (series.skipped.length) {
+          // the booked ones stay; say which times were taken before closing
+          visitSaved.current = true
+          setSeriesNote(t('visits.seriesSkipped')
+            .replace('{booked}', String(series.created.length))
+            .replace('{dates}', series.skipped.map(item => format(new Date(item.date_start), 'dd.MM.yyyy HH:mm')).join(', ')))
+          return
+        }
       } else {
         const { data } = await api.post<VisitOut>('/visits/', submitData)
         savedVisitId = data.id
@@ -1409,6 +1431,55 @@ export default function VisitForm({ visitId, onSuccess, onCancel, initialDateSta
         </div>
       )}
 
+      {!visitId && (
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+          <div>
+            <label htmlFor={fid('repeat')} className={labelClass}>{t('visits.repeat')}</label>
+            <select id={fid('repeat')} value={repeat} className="ui-input"
+              disabled={Boolean(giftCertificate) || pointsToUse > 0 || cashbackToUse > 0}
+              onChange={(e) => setRepeat(e.target.value as typeof repeat)}>
+              <option value="">{t('visits.repeatNone')}</option>
+              <option value="week">{t('visits.repeatWeekly')}</option>
+              <option value="week2">{t('visits.repeatTwoWeeks')}</option>
+              <option value="day">{t('visits.repeatDaily')}</option>
+            </select>
+          </div>
+          {repeat && (
+            <div>
+              <label htmlFor={fid('repeat-count')} className={labelClass}>{t('visits.repeatCount')}</label>
+              <input id={fid('repeat-count')} type="number" min={2} max={52} value={repeatCount} className="ui-input"
+                onChange={(e) => setRepeatCount(e.target.value)} />
+            </div>
+          )}
+        </div>
+      )}
+
+      {visitId && seriesId != null && (
+        <div className="flex flex-wrap items-center justify-between gap-2 rounded-md border border-[var(--workspace-line)] p-3 text-sm">
+          <span>{t('visits.inSeries')}</span>
+          <Button variant="secondary" disabled={seriesCancelling} onClick={async () => {
+            setSeriesCancelling(true)
+            try {
+              await api.post(`/visits/series/${seriesId}/cancel`, { from_visit_id: visitId })
+              onSuccess(savedVisit.current ?? undefined)
+            } catch (error) {
+              setFormError(apiErrorMessage(error, t('visits.saveError')))
+            } finally {
+              setSeriesCancelling(false)
+            }
+          }}>
+            {t('visits.cancelFollowing')}
+          </Button>
+        </div>
+      )}
+
+      {seriesNote && (
+        <div role="status" className="flex flex-wrap items-center justify-between gap-2 rounded-md bg-[var(--tint-amber)] p-3 text-sm text-[var(--tint-amber-ink)]">
+          <span>{seriesNote}</span>
+          <Button onClick={() => onSuccess(savedVisit.current ?? undefined)}>{t('common.close')}</Button>
+        </div>
+      )}
+
       {visitId && <QuestionnaireAnswers visitId={visitId} serviceId={formData.service_id} />}
 
       <div className="flex justify-end gap-3 border-t border-[var(--workspace-line)] pt-4">
@@ -1417,7 +1488,7 @@ export default function VisitForm({ visitId, onSuccess, onCancel, initialDateSta
         </Button>
         <Button
           type="submit"
-          disabled={loading || clientsLoading || clientsFailed || servicesLoading || servicesFailed}
+          disabled={loading || clientsLoading || clientsFailed || servicesLoading || servicesFailed || Boolean(seriesNote)}
         >
           {loading ? (
             <>

@@ -1585,6 +1585,15 @@ export type TranslationKey =
   | 'loyalty.service_ids_placeholder'
   | 'common.currency'
   | 'common.close'
+  | 'visits.repeat'
+  | 'visits.repeatNone'
+  | 'visits.repeatWeekly'
+  | 'visits.repeatTwoWeeks'
+  | 'visits.repeatDaily'
+  | 'visits.repeatCount'
+  | 'visits.inSeries'
+  | 'visits.cancelFollowing'
+  | 'visits.seriesSkipped'
   | 'common.days'
   | 'common.actions'
   | 'common.moreActions'
@@ -4575,6 +4584,15 @@ const translations: Record<TranslationKey, Record<Locale, string>> = {
   
   'common.currency': { en: 'CZK', ru: 'CZK', cs: 'CZK', pl: 'CZK', de: 'CZK' },
   'common.close': { en: 'Close', ru: 'Закрыть', cs: 'Zavřít', pl: 'Zamknij', de: 'Schließen' },
+  'visits.repeat': {"en": "Repeat", "ru": "Повторять", "cs": "Opakovat", "pl": "Powtarzaj", "de": "Wiederholen"},
+  'visits.repeatNone': {"en": "Don't repeat", "ru": "Не повторять", "cs": "Neopakovat", "pl": "Nie powtarzaj", "de": "Nicht wiederholen"},
+  'visits.repeatWeekly': {"en": "Every week", "ru": "Каждую неделю", "cs": "Každý týden", "pl": "Co tydzień", "de": "Jede Woche"},
+  'visits.repeatTwoWeeks': {"en": "Every 2 weeks", "ru": "Каждые 2 недели", "cs": "Každé 2 týdny", "pl": "Co 2 tygodnie", "de": "Alle 2 Wochen"},
+  'visits.repeatDaily': {"en": "Every day", "ru": "Каждый день", "cs": "Každý den", "pl": "Codziennie", "de": "Jeden Tag"},
+  'visits.repeatCount': {"en": "Visits in all", "ru": "Всего визитов", "cs": "Návštěv celkem", "pl": "Wizyt łącznie", "de": "Termine insgesamt"},
+  'visits.inSeries': {"en": "This visit is part of a recurring series", "ru": "Визит из серии повторяющихся", "cs": "Návštěva je součástí opakované série", "pl": "Wizyta należy do serii cyklicznej", "de": "Dieser Termin gehört zu einer Serie"},
+  'visits.cancelFollowing': {"en": "Cancel this and the following", "ru": "Отменить этот и следующие", "cs": "Zrušit tuto a následující", "pl": "Anuluj tę i następne", "de": "Diesen und die folgenden stornieren"},
+  'visits.seriesSkipped': {"en": "Booked {booked}. These times were taken and skipped: {dates}", "ru": "Записано {booked}. Эти времена заняты и пропущены: {dates}", "cs": "Rezervováno {booked}. Tyto časy byly obsazené a vynechané: {dates}", "pl": "Zarezerwowano {booked}. Te terminy były zajęte i pominięte: {dates}", "de": "Gebucht: {booked}. Diese Zeiten waren belegt und wurden übersprungen: {dates}"},
   'common.days': { en: 'days', ru: 'дней', cs: 'dny', pl: 'dni', de: 'Tage' },
   'common.actions': { en: 'Actions', ru: 'Действия', cs: 'Akce', pl: 'Akcje', de: 'Aktionen' },
   'common.moreActions': { en: 'More actions', ru: 'Другие действия', cs: 'Další akce', pl: 'Więcej akcji', de: 'Weitere Aktionen' },
