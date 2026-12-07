@@ -2393,6 +2393,19 @@ export type TranslationKey =
   | 'unsubscribe.home'
   | 'nav.audit'
   | 'business.salons.title'
+  | 'business.owners.title'
+  | 'business.owners.hint'
+  | 'business.owners.hintCoOwner'
+  | 'business.owners.main'
+  | 'business.owners.you'
+  | 'business.owners.email'
+  | 'business.owners.add'
+  | 'business.owners.addFailed'
+  | 'business.owners.changeFailed'
+  | 'business.owners.remove'
+  | 'business.owners.makeMain'
+  | 'business.owners.confirmRemove'
+  | 'business.owners.confirmSuper'
   | 'business.salons.hint'
   | 'business.salons.current'
   | 'business.salons.switch'
@@ -6753,6 +6766,19 @@ const translations: Record<TranslationKey, Record<Locale, string>> = {
   'unsubscribe.home': { en: 'Go to the website', ru: 'Перейти на сайт', cs: 'Přejít na web', pl: 'Przejdź do strony', de: 'Zur Website' },
   'nav.audit': { en: 'Action log', ru: 'Журнал действий', cs: 'Protokol akcí', pl: 'Dziennik działań', de: 'Aktionsprotokoll' },
   "business.salons.title": {"en": "Your salons", "ru": "Ваши салоны", "cs": "Vaše salony", "pl": "Twoje salony", "de": "Ihre Salons"},
+  "business.owners.title": {"en": "Owners", "ru": "Владельцы", "cs": "Majitelé", "pl": "Właściciele", "de": "Inhaber"},
+  "business.owners.hint": {"en": "Co-owners work in the salon with the same rights as you. Only you, the main owner, add and remove owners and pay for the subscription. A co-owner needs their own owner account first.", "ru": "Совладельцы работают в салоне с теми же правами, что и вы. Добавлять и убирать владельцев и платить за подписку можете только вы, главный владелец. Совладельцу сначала нужен свой аккаунт владельца.", "cs": "Spolumajitelé pracují v salonu se stejnými právy jako vy. Majitele přidáváte a odebíráte a předplatné platíte jen vy jako hlavní majitel. Spolumajitel si nejdřív musí založit vlastní účet majitele.", "pl": "Współwłaściciele pracują w salonie z takimi samymi prawami jak Ty. Tylko Ty, główny właściciel, dodajesz i usuwasz właścicieli oraz płacisz za subskrypcję. Współwłaściciel potrzebuje najpierw własnego konta właściciela.", "de": "Mitinhaber arbeiten im Salon mit denselben Rechten wie Sie. Nur Sie als Hauptinhaber fügen Inhaber hinzu, entfernen sie und bezahlen das Abo. Ein Mitinhaber braucht zuerst ein eigenes Inhaberkonto."},
+  "business.owners.hintCoOwner": {"en": "You are a co-owner. Only the main owner manages the owners and the subscription.", "ru": "Вы совладелец. Владельцами и подпиской управляет только главный владелец.", "cs": "Jste spolumajitel. Majitele a předplatné spravuje jen hlavní majitel.", "pl": "Jesteś współwłaścicielem. Tylko główny właściciel zarządza właścicielami i subskrypcją.", "de": "Sie sind Mitinhaber. Nur der Hauptinhaber verwaltet die Inhaber und das Abo."},
+  "business.owners.main": {"en": "Main owner", "ru": "Главный владелец", "cs": "Hlavní majitel", "pl": "Główny właściciel", "de": "Hauptinhaber"},
+  "business.owners.you": {"en": "(you)", "ru": "(вы)", "cs": "(vy)", "pl": "(Ty)", "de": "(Sie)"},
+  "business.owners.email": {"en": "Owner e-mail", "ru": "Почта владельца", "cs": "E-mail majitele", "pl": "E-mail właściciela", "de": "E-Mail des Inhabers"},
+  "business.owners.add": {"en": "Add owner", "ru": "Добавить владельца", "cs": "Přidat majitele", "pl": "Dodaj właściciela", "de": "Inhaber hinzufügen"},
+  "business.owners.addFailed": {"en": "Could not add the owner", "ru": "Не удалось добавить владельца", "cs": "Majitele se nepodařilo přidat", "pl": "Nie udało się dodać właściciela", "de": "Der Inhaber konnte nicht hinzugefügt werden"},
+  "business.owners.changeFailed": {"en": "Could not change the owners", "ru": "Не удалось изменить владельцев", "cs": "Majitele se nepodařilo změnit", "pl": "Nie udało się zmienić właścicieli", "de": "Die Inhaber konnten nicht geändert werden"},
+  "business.owners.remove": {"en": "Remove", "ru": "Убрать", "cs": "Odebrat", "pl": "Usuń", "de": "Entfernen"},
+  "business.owners.makeMain": {"en": "Make main owner", "ru": "Сделать главным", "cs": "Udělat hlavním", "pl": "Ustaw jako głównego", "de": "Zum Hauptinhaber machen"},
+  "business.owners.confirmRemove": {"en": "Remove {name} from the owners? They lose access to the salon.", "ru": "Убрать {name} из владельцев? Доступ к салону пропадёт.", "cs": "Odebrat {name} z majitelů? Ztratí přístup k salonu.", "pl": "Usunąć {name} z właścicieli? Straci dostęp do salonu.", "de": "{name} als Inhaber entfernen? Der Zugang zum Salon geht verloren."},
+  "business.owners.confirmSuper": {"en": "Make {name} the main owner? From then on only they manage the owners and pay; you stay a co-owner.", "ru": "Сделать {name} главным владельцем? Дальше владельцами и оплатой управляет только он(а), вы остаётесь совладельцем.", "cs": "Udělat z {name} hlavního majitele? Pak majitele a platby spravuje jen on(a), vy zůstanete spolumajitelem.", "pl": "Ustawić {name} jako głównego właściciela? Od tej chwili tylko ta osoba zarządza właścicielami i płatnościami; Ty pozostajesz współwłaścicielem.", "de": "{name} zum Hauptinhaber machen? Danach verwaltet nur diese Person die Inhaber und die Zahlungen; Sie bleiben Mitinhaber."},
   "business.salons.hint": {"en": "Everything in Xtrix is about the salon you are in. Clients and staff stay with their salon.", "ru": "Всё в Xtrix — про салон, в котором вы сейчас. Клиенты и сотрудники остаются в своём салоне.", "cs": "Vše v Xtrix se týká salonu, ve kterém právě jste. Klienti a zaměstnanci zůstávají ve svém salonu.", "pl": "Wszystko w Xtrix dotyczy salonu, w którym aktualnie jesteś. Klienci i personel pozostają w swoim salonie.", "de": "Alles in Xtrix bezieht sich auf den Salon, in dem Sie sich gerade befinden. Kunden und Mitarbeiter bleiben ihrem Salon zugeordnet."},
   "business.salons.current": {"en": "You are here", "ru": "Вы здесь", "cs": "Jste zde", "pl": "Jesteś tutaj", "de": "Sie sind hier"},
   "business.salons.switch": {"en": "Switch", "ru": "Перейти", "cs": "Přepnout", "pl": "Przełącz", "de": "Wechseln"},
