@@ -5320,6 +5320,57 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/visits/series": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Book a series of recurring visits */
+        post: operations["create_series_visits_series_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/visits/series/{series_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** A series and its visits */
+        get: operations["show_series_visits_series__series_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/visits/series/{series_id}/cancel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Cancel this visit and the following */
+        post: operations["cancel_series_visits_series__series_id__cancel_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/visits/{visit_id}": {
         parameters: {
             query?: never;
@@ -12408,6 +12459,41 @@ export interface components {
             /** Text */
             text: string;
         };
+        /** SeriesCancelIn */
+        SeriesCancelIn: {
+            /**
+             * From Visit Id
+             * @description This visit and the following; default: from now
+             */
+            from_visit_id?: number | null;
+        };
+        /** SeriesCancelOut */
+        SeriesCancelOut: {
+            /** Cancelled */
+            cancelled: number[];
+        };
+        /** SeriesSkipOut */
+        SeriesSkipOut: {
+            /** Code */
+            code: string;
+            /**
+             * Date Start
+             * Format: date-time
+             */
+            date_start: string;
+        };
+        /** SeriesVisitOut */
+        SeriesVisitOut: {
+            /**
+             * Date Start
+             * Format: date-time
+             */
+            date_start: string;
+            /** Id */
+            id: number;
+            /** Status */
+            status?: string | null;
+        };
         /** ServiceAnalytics */
         ServiceAnalytics: {
             /** Average Price */
@@ -13781,6 +13867,11 @@ export interface components {
             photo_url?: string | null;
             /** Price */
             price?: number | null;
+            /**
+             * Series Id
+             * @description The recurring series this visit was booked in (H1)
+             */
+            series_id?: number | null;
             /** Service Id */
             service_id?: number | null;
             /** Service Name */
@@ -13889,6 +13980,48 @@ export interface components {
             total: string | null;
             /** Visit Id */
             visit_id: number;
+        };
+        /**
+         * VisitSeriesIn
+         * @description H1: book the same visit again and again - every `interval` days or weeks, `count` times in all.
+         */
+        VisitSeriesIn: {
+            /** Count */
+            count: number;
+            /**
+             * Every
+             * @default week
+             * @enum {string}
+             */
+            every: "day" | "week";
+            /**
+             * Interval
+             * @default 1
+             */
+            interval: number;
+            visit: components["schemas"]["VisitCreate"];
+        };
+        /** VisitSeriesOut */
+        VisitSeriesOut: {
+            /** Created */
+            created: number[];
+            /** Series Id */
+            series_id: number;
+            /** Skipped */
+            skipped: components["schemas"]["SeriesSkipOut"][];
+        };
+        /** VisitSeriesShowOut */
+        VisitSeriesShowOut: {
+            /** Count */
+            count: number;
+            /** Every */
+            every: string;
+            /** Id */
+            id: number;
+            /** Interval */
+            interval: number;
+            /** Visits */
+            visits: components["schemas"]["SeriesVisitOut"][];
         };
         /**
          * VisitSettlementEntryIn
@@ -27278,6 +27411,111 @@ export interface operations {
                 };
                 content: {
                     "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    create_series_visits_series_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["VisitSeriesIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["VisitSeriesOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    show_series_visits_series__series_id__get: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path: {
+                series_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["VisitSeriesShowOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    cancel_series_visits_series__series_id__cancel_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path: {
+                series_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SeriesCancelIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SeriesCancelOut"];
                 };
             };
             /** @description Validation Error */
