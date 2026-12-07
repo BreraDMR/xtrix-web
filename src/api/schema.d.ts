@@ -1053,6 +1053,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/businesses/me/clients/{client_id}/marketing-consent/history": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Every marketing opt-in and opt-out of a client in this salon, newest first */
+        get: operations["marketing_consent_history_businesses_me_clients__client_id__marketing_consent_history_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/businesses/me/clients/{client_id}/marketing-consent/revoke": {
         parameters: {
             query?: never;
@@ -9599,6 +9616,35 @@ export interface components {
             /** Visit Id */
             visit_id: number | null;
         };
+        /**
+         * MarketingConsentEventOut
+         * @description One opt-in or opt-out (D6).
+         */
+        MarketingConsentEventOut: {
+            /**
+             * Action
+             * @enum {string}
+             */
+            action: "subscribed" | "unsubscribed";
+            /** Campaign Id */
+            campaign_id?: number | null;
+            /** Channel */
+            channel: string;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Source */
+            source: string;
+            /** Source Ref */
+            source_ref?: string | null;
+            /**
+             * Wording
+             * @description Translation key of the consent text the client ticked
+             */
+            wording?: string | null;
+        };
         /** MarketingConsentOut */
         MarketingConsentOut: {
             /** Channel */
@@ -16748,6 +16794,39 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["MarketingConsentOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    marketing_consent_history_businesses_me_clients__client_id__marketing_consent_history_get: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path: {
+                client_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MarketingConsentEventOut"][];
                 };
             };
             /** @description Validation Error */
