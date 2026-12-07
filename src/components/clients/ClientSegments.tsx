@@ -1,36 +1,20 @@
 import { useState } from 'react'
-import { useQuery, useQueryClient } from '@tanstack/react-query'
+import { useQueryClient } from '@tanstack/react-query'
 
 import api from '../../api/client'
 import { apiErrorMessage } from '../../api/errors'
-import type { Schema } from '../../api/types'
 import { useTranslation } from '../../hooks/useTranslation'
-import type { TranslationKey } from '../../i18n/translations'
 import { useAuthStore } from '../../store/authStore'
 import Button from '../../ui/Button'
 import Input from '../../ui/Input'
 import Select from '../../ui/Select'
 
-type SegmentCount = Schema<'ClientSegmentCountOut'>
-type SavedSegment = Schema<'ClientSegmentOut'>
-export type SegmentKey = SegmentCount['key']
-export type SegmentFilters = Schema<'ClientSegmentFilters'>
-
-const SEGMENTS_KEY = ['client-segments']
-const segmentNames: Record<SegmentKey, TranslationKey> = {
-  new: 'clientSegments.new', returning: 'clientSegments.returning', lost: 'clientSegments.lost',
-  sleeping: 'clientSegments.sleeping', no_next_visit: 'clientSegments.no_next_visit',
-  birthday_week: 'clientSegments.birthday_week', vip: 'clientSegments.vip', no_show: 'clientSegments.no_show',
-}
+import { SEGMENTS_KEY, segmentNames, useBuiltinSegments, useSavedSegments, type SegmentFilters } from './clientSegments'
 
 // Ready-made segments (D3) with how many clients each has right now.
 export function ClientSegmentPicker({ value, onChange }: { value: string; onChange: (segment: string) => void }) {
   const { t } = useTranslation()
-  const counts = useQuery<SegmentCount[]>({
-    queryKey: [...SEGMENTS_KEY, 'builtin'],
-    queryFn: async () => (await api.get<SegmentCount[]>('/businesses/me/client-segments/builtin')).data,
-    staleTime: 60_000,
-  })
+  const counts = useBuiltinSegments()
   const list = Array.isArray(counts.data) ? counts.data : []
   if (list.length === 0) return null
   return (
@@ -47,10 +31,7 @@ export function SavedSegments({ current, onApply }: { current: SegmentFilters; o
   const queryClient = useQueryClient()
   const user = useAuthStore((state) => state.user)
   const isOwner = user?.role === 'business_owner' && !user?.employer_id
-  const saved = useQuery<SavedSegment[]>({
-    queryKey: SEGMENTS_KEY,
-    queryFn: async () => (await api.get<SavedSegment[]>('/businesses/me/client-segments')).data,
-  })
+  const saved = useSavedSegments()
   const [naming, setNaming] = useState(false)
   const [name, setName] = useState('')
   const [error, setError] = useState('')

@@ -33,7 +33,8 @@ import { useAuthStore } from '../store/authStore'
 import ClientFieldFilter from '../components/clients/ClientFieldFilter'
 import ClientTagBulk from '../components/clients/ClientTagBulk'
 import ClientTagFilter from '../components/clients/ClientTagFilter'
-import { ClientSegmentPicker, SavedSegments, type SegmentFilters } from '../components/clients/ClientSegments'
+import { ClientSegmentPicker, SavedSegments } from '../components/clients/ClientSegments'
+import type { SegmentFilters } from '../components/clients/clientSegments'
 
 type Client = ClientListItemOut
 
@@ -424,7 +425,8 @@ export default function Clients() {
               </div>
             </div>
           </div>
-        {canEdit && <ClientTagBulk clientIds={selectedOnPage} onDone={() => setSelected([])} />}
+        {canEdit && <ClientTagBulk clientIds={selectedOnPage} onDone={() => setSelected([])}
+          filters={savedFilters as Record<string, unknown>} total={totalItems} />}
         <div className="overflow-x-auto">
           <table className="w-full table-fixed divide-y divide-[var(--workspace-line)]">
             <thead className="bg-[var(--workspace-bg)]">

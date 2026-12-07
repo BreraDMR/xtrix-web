@@ -10,7 +10,10 @@ import Input from '../../ui/Input'
 import { CLIENT_TAGS_KEY } from '../business/clientTags'
 
 // Add or remove one tag on the clients ticked in the list (D2). The api checks the right to edit clients.
-export default function ClientTagBulk({ clientIds, onDone }: { clientIds: number[]; onDone: () => void }) {
+// With nothing ticked but filters on, it tags everyone the filters find (D4) - the api narrows to the user's clients.
+export default function ClientTagBulk({ clientIds, onDone, filters, total = 0 }: {
+  clientIds: number[]; onDone: () => void; filters?: Record<string, unknown>; total?: number
+}) {
   const { t } = useTranslation()
   const queryClient = useQueryClient()
   const [tag, setTag] = useState('')
@@ -25,8 +28,9 @@ export default function ClientTagBulk({ clientIds, onDone }: { clientIds: number
     setError('')
     setMessage('')
     try {
+      const target = clientIds.length > 0 ? { client_ids: clientIds } : { filters }
       const { data } = await api.post<Schema<'ClientTagChangedOut'>>('/businesses/me/client-tags/apply',
-        { client_ids: clientIds, [action]: [cleaned] })
+        { ...target, [action]: [cleaned] })
       setMessage(t('clients.tagBulkDone').replace('{count}', String(data.changed)))
       setTag('')
       await Promise.all([
@@ -42,10 +46,13 @@ export default function ClientTagBulk({ clientIds, onDone }: { clientIds: number
     }
   }
 
-  if (clientIds.length === 0) {
+  const byFilters = clientIds.length === 0 && !!filters && Object.keys(filters).length > 0 && total > 0
+  if (clientIds.length === 0 && !byFilters) {
     return message ? <p role="status" className="px-4 py-2 text-sm text-[var(--workspace-muted)] sm:px-5">{message}</p> : null
   }
-  const label = t('booking.selectedCount').replace('{n}', String(clientIds.length))
+  const label = byFilters
+    ? t('clients.tagBulkAllFound').replace('{n}', String(total))
+    : t('booking.selectedCount').replace('{n}', String(clientIds.length))
   return (
     <div role="group" aria-label={label}
       className="flex flex-wrap items-center gap-2 border-b border-[var(--workspace-line)] px-4 py-3 sm:px-5">

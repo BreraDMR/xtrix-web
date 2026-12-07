@@ -2211,6 +2211,13 @@ export type TranslationKey =
   | 'campaigns.body'
   | 'campaigns.bodyHint'
   | 'campaigns.inactiveDays'
+  | 'campaigns.audienceWho'
+  | 'campaigns.audienceNoVisits'
+  | 'campaigns.audienceSegment'
+  | 'campaigns.inSegment'
+  | 'campaigns.leftOut'
+  | 'campaigns.costFree'
+  | 'clients.tagBulkAllFound'
   | 'campaigns.inactiveDaysHint'
   | 'campaigns.schedule'
   | 'campaigns.scheduleHint'
@@ -6251,6 +6258,13 @@ const translations: Record<TranslationKey, Record<Locale, string>> = {
     de: 'Verwenden Sie {name} für den Kundennamen und {business} für den Firmennamen.',
   },
   'campaigns.inactiveDays': { en: 'No visits for, days', ru: 'Нет визитов, дней', cs: 'Bez návštěvy, dní', pl: 'Bez wizyty od, dni', de: 'Ohne Termin seit, Tage' },
+  'campaigns.audienceWho': {"en": "Who gets it", "ru": "Кому", "cs": "Komu", "pl": "Do kogo", "de": "Empfänger"},
+  'campaigns.audienceNoVisits': {"en": "Clients without a visit for a number of days", "ru": "Клиенты без визита N дней", "cs": "Klienti bez návštěvy N dní", "pl": "Klienci bez wizyty od N dni", "de": "Kunden ohne Termin seit N Tagen"},
+  'campaigns.audienceSegment': {"en": "Segment", "ru": "Сегмент", "cs": "Segment", "pl": "Segment", "de": "Segment"},
+  'campaigns.inSegment': {"en": "In the segment: {n}", "ru": "В сегменте: {n}", "cs": "V segmentu: {n}", "pl": "W segmencie: {n}", "de": "Im Segment: {n}"},
+  'campaigns.leftOut': {"en": "Left out without marketing consent or email: {n}", "ru": "Исключено без согласия на рассылку или почты: {n}", "cs": "Vynecháno bez marketingového souhlasu nebo e-mailu: {n}", "pl": "Pominięto bez zgody marketingowej lub e-maila: {n}", "de": "Ohne Marketing-Einwilligung oder E-Mail ausgelassen: {n}"},
+  'campaigns.costFree': {"en": "Cost: free (email)", "ru": "Стоимость: бесплатно (почта)", "cs": "Cena: zdarma (e-mail)", "pl": "Koszt: bezpłatnie (e-mail)", "de": "Kosten: kostenlos (E-Mail)"},
+  'clients.tagBulkAllFound': {"en": "All {n} found", "ru": "Все найденные: {n}", "cs": "Všichni nalezení: {n}", "pl": "Wszyscy znalezieni: {n}", "de": "Alle {n} gefundenen"},
   'campaigns.inactiveDaysHint': {
     en: 'Only clients whose last completed visit (or first appearance in the client list) is older than this period are included.',
     ru: 'Включаются клиенты, у которых последний завершённый визит (или появление в списке клиентов) был раньше этого срока.',
