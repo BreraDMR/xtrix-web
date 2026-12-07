@@ -3358,6 +3358,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/public/calendar/{token}.ics": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** A specialist's visits as ICS (the link is the key) */
+        get: operations["feed_public_calendar__token__ics_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/public/campaigns/unsubscribe": {
         parameters: {
             query?: never;
@@ -4681,6 +4698,25 @@ export interface paths {
         put?: never;
         post?: never;
         delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/users/me/calendar-feed": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Is my calendar link on */
+        get: operations["my_feed_users_me_calendar_feed_get"];
+        put?: never;
+        /** Make a new calendar link (the old one stops working) */
+        post: operations["rotate_feed_users_me_calendar_feed_post"];
+        /** Turn my calendar link off */
+        delete: operations["revoke_feed_users_me_calendar_feed_delete"];
         options?: never;
         head?: never;
         patch?: never;
@@ -6260,6 +6296,18 @@ export interface components {
              * @description Period start
              */
             period_start: string;
+        };
+        /** CalendarFeedLinkOut */
+        CalendarFeedLinkOut: {
+            /** Url */
+            url: string;
+        };
+        /** CalendarFeedOut */
+        CalendarFeedOut: {
+            /** Active */
+            active: boolean;
+            /** Created At */
+            created_at?: string | null;
         };
         /**
          * CampaignConfirmIn
@@ -22966,6 +23014,39 @@ export interface operations {
             };
         };
     };
+    feed_public_calendar__token__ics_get: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path: {
+                token: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     preview_unsubscribe_public_campaigns_unsubscribe_get: {
         parameters: {
             query: {
@@ -26076,6 +26157,99 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["UserMeOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    my_feed_users_me_calendar_feed_get: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CalendarFeedOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    rotate_feed_users_me_calendar_feed_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CalendarFeedLinkOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    revoke_feed_users_me_calendar_feed_delete: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CalendarFeedOut"];
                 };
             };
             /** @description Validation Error */
