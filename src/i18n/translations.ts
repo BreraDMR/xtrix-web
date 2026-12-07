@@ -853,6 +853,38 @@ export type TranslationKey =
   | 'clientWorkspace.deleteNoteConfirm'
   | 'clientWorkspace.noteError'
   | 'clientWorkspace.tags'
+  | 'clientDuplicates.title'
+  | 'clientDuplicates.hint'
+  | 'clientDuplicates.none'
+  | 'clientDuplicates.reason.phone'
+  | 'clientDuplicates.reason.email'
+  | 'clientDuplicates.reason.name_birthday'
+  | 'clientDuplicates.mergeInto'
+  | 'clientDuplicates.preview'
+  | 'clientDuplicates.nothingMoves'
+  | 'clientDuplicates.tagsAfter'
+  | 'clientDuplicates.contactsAdded'
+  | 'clientDuplicates.contactsNotAdded'
+  | 'clientDuplicates.mergeShared'
+  | 'clientDuplicates.merge'
+  | 'clientDuplicates.mergeFailed'
+  | 'clientDuplicates.recent'
+  | 'clientDuplicates.merged'
+  | 'clientDuplicates.undo'
+  | 'clientDuplicates.undoFailed'
+  | 'clientDuplicates.area.visits'
+  | 'clientDuplicates.area.notes'
+  | 'clientDuplicates.area.field_values'
+  | 'clientDuplicates.area.consents'
+  | 'clientDuplicates.area.loyalty'
+  | 'clientDuplicates.area.cashback'
+  | 'clientDuplicates.area.conversations'
+  | 'clientDuplicates.area.telegram'
+  | 'clientDuplicates.area.waitlist'
+  | 'clientDuplicates.area.questionnaires'
+  | 'clientDuplicates.area.online_bookings'
+  | 'clientDuplicates.area.product_usage'
+  | 'clientDuplicates.area.specialists'
   | 'clientSegments.segment'
   | 'clientSegments.all'
   | 'clientSegments.new'
@@ -3770,6 +3802,38 @@ const translations: Record<TranslationKey, Record<Locale, string>> = {
   'clientWorkspace.deleteNoteConfirm': { en: 'Delete this note?', ru: 'Удалить эту заметку?', cs: 'Smazat tuto poznámku?', pl: 'Usunąć tę notatkę?', de: 'Diese Notiz löschen?' },
   'clientWorkspace.noteError': { en: 'Could not save the note', ru: 'Не удалось сохранить заметку', cs: 'Poznámku se nepodařilo uložit', pl: 'Nie udało się zapisać notatki', de: 'Die Notiz konnte nicht gespeichert werden' },
   'clientWorkspace.tags': { en: 'Tags', ru: 'Теги', cs: 'Štítky', pl: 'Tagi', de: 'Tags' },
+  'clientDuplicates.title': {"en": "Duplicates", "ru": "Дубли", "cs": "Duplicity", "pl": "Duplikaty", "de": "Duplikate"},
+  'clientDuplicates.hint': {"en": "Cards that look like the same person. Choose the card that stays: the other one brings over its visits, notes, loyalty and everything else in this salon. A merge can be undone.", "ru": "Карточки, похожие на одного человека. Выберите, какая остаётся: вторая перенесёт в неё визиты, заметки, лояльность и всё остальное в этом салоне. Слияние можно отменить.", "cs": "Karty, které vypadají jako jeden člověk. Vyberte kartu, která zůstane: druhá do ní přenese návštěvy, poznámky, věrnost a vše ostatní v tomto salonu. Sloučení lze vrátit.", "pl": "Karty, które wyglądają na jedną osobę. Wybierz kartę, która zostaje: druga przeniesie do niej wizyty, notatki, lojalność i resztę w tym salonie. Scalenie można cofnąć.", "de": "Karten, die nach derselben Person aussehen. Wählen Sie die bleibende Karte: Die andere bringt Termine, Notizen, Treue und alles andere in diesem Salon mit. Die Zusammenführung lässt sich rückgängig machen."},
+  'clientDuplicates.none': {"en": "No duplicates found.", "ru": "Дублей не найдено.", "cs": "Žádné duplicity.", "pl": "Nie znaleziono duplikatów.", "de": "Keine Duplikate gefunden."},
+  'clientDuplicates.reason.phone': {"en": "Same phone", "ru": "Один телефон", "cs": "Stejný telefon", "pl": "Ten sam telefon", "de": "Gleiche Telefonnummer"},
+  'clientDuplicates.reason.email': {"en": "Same email", "ru": "Одна почта", "cs": "Stejný e-mail", "pl": "Ten sam e-mail", "de": "Gleiche E-Mail"},
+  'clientDuplicates.reason.name_birthday': {"en": "Same name and birthday", "ru": "Одно имя и день рождения", "cs": "Stejné jméno a narozeniny", "pl": "To samo imię i data urodzenia", "de": "Gleicher Name und Geburtstag"},
+  'clientDuplicates.mergeInto': {"en": "Merge {merge} into {keep}", "ru": "Слить {merge} в {keep}", "cs": "Sloučit {merge} do {keep}", "pl": "Scal {merge} z {keep}", "de": "{merge} in {keep} zusammenführen"},
+  'clientDuplicates.preview': {"en": "What moves", "ru": "Что переедет", "cs": "Co se přesune", "pl": "Co zostanie przeniesione", "de": "Was übertragen wird"},
+  'clientDuplicates.nothingMoves': {"en": "The duplicate has no records here yet.", "ru": "У дубля здесь пока нет записей.", "cs": "Duplicita tu zatím nemá žádné záznamy.", "pl": "Duplikat nie ma tu jeszcze żadnych wpisów.", "de": "Das Duplikat hat hier noch keine Einträge."},
+  'clientDuplicates.tagsAfter': {"en": "Tags after the merge", "ru": "Теги после слияния", "cs": "Štítky po sloučení", "pl": "Tagi po scaleniu", "de": "Tags nach der Zusammenführung"},
+  'clientDuplicates.contactsAdded': {"en": "Added to the kept card", "ru": "Добавятся в карточку", "cs": "Přidá se do zachované karty", "pl": "Zostaną dodane do karty", "de": "Werden der Karte hinzugefügt"},
+  'clientDuplicates.contactsNotAdded': {"en": "Not added: the kept card is shared with another salon", "ru": "Не добавятся: карточка общая с другим салоном", "cs": "Nepřidá se: karta je sdílená s jiným salonem", "pl": "Nie zostaną dodane: karta jest wspólna z innym salonem", "de": "Nicht hinzugefügt: Die Karte wird mit einem anderen Salon geteilt"},
+  'clientDuplicates.mergeShared': {"en": "The duplicate is also a client of another salon: it stays there as it is.", "ru": "Дубль — клиент и другого салона: там он останется как есть.", "cs": "Duplicita je i klientem jiného salonu: tam zůstane beze změny.", "pl": "Duplikat jest też klientem innego salonu: tam zostanie bez zmian.", "de": "Das Duplikat ist auch Kunde eines anderen Salons: Dort bleibt es unverändert."},
+  'clientDuplicates.merge': {"en": "Merge", "ru": "Слить", "cs": "Sloučit", "pl": "Scal", "de": "Zusammenführen"},
+  'clientDuplicates.mergeFailed': {"en": "Could not merge the clients", "ru": "Не удалось слить клиентов", "cs": "Klienty se nepodařilo sloučit", "pl": "Nie udało się scalić klientów", "de": "Kunden konnten nicht zusammengeführt werden"},
+  'clientDuplicates.recent': {"en": "Recent merges", "ru": "Последние слияния", "cs": "Poslední sloučení", "pl": "Ostatnie scalenia", "de": "Letzte Zusammenführungen"},
+  'clientDuplicates.merged': {"en": "{merge} merged into {keep}", "ru": "{merge} слит в {keep}", "cs": "{merge} sloučen do {keep}", "pl": "{merge} scalony z {keep}", "de": "{merge} in {keep} zusammengeführt"},
+  'clientDuplicates.undo': {"en": "Undo", "ru": "Отменить", "cs": "Vrátit", "pl": "Cofnij", "de": "Rückgängig"},
+  'clientDuplicates.undoFailed': {"en": "Could not undo the merge", "ru": "Не удалось отменить слияние", "cs": "Sloučení se nepodařilo vrátit", "pl": "Nie udało się cofnąć scalenia", "de": "Zusammenführung konnte nicht rückgängig gemacht werden"},
+  'clientDuplicates.area.visits': {"en": "Visits", "ru": "Визиты", "cs": "Návštěvy", "pl": "Wizyty", "de": "Termine"},
+  'clientDuplicates.area.notes': {"en": "Notes", "ru": "Заметки", "cs": "Poznámky", "pl": "Notatki", "de": "Notizen"},
+  'clientDuplicates.area.field_values': {"en": "Salon fields", "ru": "Поля салона", "cs": "Pole salonu", "pl": "Pola salonu", "de": "Salonfelder"},
+  'clientDuplicates.area.consents': {"en": "Consents", "ru": "Согласия", "cs": "Souhlasy", "pl": "Zgody", "de": "Einwilligungen"},
+  'clientDuplicates.area.loyalty': {"en": "Loyalty records", "ru": "Операции лояльности", "cs": "Záznamy věrnosti", "pl": "Operacje lojalnościowe", "de": "Treuebuchungen"},
+  'clientDuplicates.area.cashback': {"en": "Cashback balances", "ru": "Балансы кэшбэка", "cs": "Zůstatky cashbacku", "pl": "Salda cashbacku", "de": "Cashback-Guthaben"},
+  'clientDuplicates.area.conversations': {"en": "Chats", "ru": "Чаты", "cs": "Chaty", "pl": "Czaty", "de": "Chats"},
+  'clientDuplicates.area.telegram': {"en": "Telegram links", "ru": "Привязки Telegram", "cs": "Propojení Telegramu", "pl": "Powiązania Telegrama", "de": "Telegram-Verknüpfungen"},
+  'clientDuplicates.area.waitlist': {"en": "Waiting list", "ru": "Лист ожидания", "cs": "Čekací listina", "pl": "Lista oczekujących", "de": "Warteliste"},
+  'clientDuplicates.area.questionnaires': {"en": "Questionnaires", "ru": "Анкеты", "cs": "Dotazníky", "pl": "Ankiety", "de": "Fragebögen"},
+  'clientDuplicates.area.online_bookings': {"en": "Online bookings", "ru": "Онлайн-записи", "cs": "Online rezervace", "pl": "Rezerwacje online", "de": "Online-Buchungen"},
+  'clientDuplicates.area.product_usage': {"en": "Product usage", "ru": "Расход материалов", "cs": "Spotřeba materiálu", "pl": "Zużycie materiałów", "de": "Materialverbrauch"},
+  'clientDuplicates.area.specialists': {"en": "Specialist links", "ru": "Связи со специалистами", "cs": "Vazby na specialisty", "pl": "Powiązania ze specjalistami", "de": "Spezialisten-Verknüpfungen"},
   'clientSegments.segment': {"en": "Segment", "ru": "Сегмент", "cs": "Segment", "pl": "Segment", "de": "Segment"},
   'clientSegments.all': {"en": "All clients", "ru": "Все клиенты", "cs": "Všichni klienti", "pl": "Wszyscy klienci", "de": "Alle Kunden"},
   'clientSegments.new': {"en": "New", "ru": "Новые", "cs": "Noví", "pl": "Nowi", "de": "Neu"},

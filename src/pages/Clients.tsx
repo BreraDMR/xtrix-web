@@ -32,6 +32,7 @@ import { allPages } from '../api/allPages'
 import { useAuthStore } from '../store/authStore'
 import ClientFieldFilter from '../components/clients/ClientFieldFilter'
 import ClientTagBulk from '../components/clients/ClientTagBulk'
+import ClientDuplicates from '../components/clients/ClientDuplicates'
 import ClientTagFilter from '../components/clients/ClientTagFilter'
 import { ClientSegmentPicker, SavedSegments } from '../components/clients/ClientSegments'
 import type { SegmentFilters } from '../components/clients/clientSegments'
@@ -134,6 +135,7 @@ export default function Clients() {
   const [selectedId, setSelectedId] = useState<number | null>(() => clientFromUrl(searchParams))
   const [showImportModal, setShowImportModal] = useState(false)
   const [showExport, setShowExport] = useState(false)
+  const [showDuplicates, setShowDuplicates] = useState(false)
   const queryClient = useQueryClient()
 
   useEffect(() => {
@@ -239,6 +241,9 @@ export default function Clients() {
   const moreActions: ActionMenuItem[] = [
     ...(canEdit ? [{ key: 'import', label: t('import.title'), icon: LuUpload, onSelect: () => setShowImportModal(true) }] : []),
     ...(canExport && totalItems > 0 ? [{ key: 'export', label: t('common.export'), icon: LuDownload, onSelect: () => setShowExport(true) }] : []),
+    // merging rewrites the salon's records: the owner's call (the api checks it too)
+    ...(canEdit && user?.role === 'business_owner' && !user?.employer_id
+      ? [{ key: 'duplicates', label: t('clientDuplicates.title'), icon: LuUsers, onSelect: () => setShowDuplicates(true) }] : []),
   ]
 
   const handleEdit = (id: number) => {
@@ -282,6 +287,10 @@ export default function Clients() {
         />
       )}
 
+
+      {showDuplicates && <SidePanel title={t('clientDuplicates.title')} onClose={() => setShowDuplicates(false)} fallbackFocusId="client-directory-search">
+        <ClientDuplicates />
+      </SidePanel>}
 
       {selectedId !== null && <SidePanel title={t('clientWorkspace.record')} onClose={() => setSelectedId(null)} fallbackFocusId="client-directory-search">
         <ClientWorkspace key={selectedId} embeddedClientId={selectedId} onClose={() => setSelectedId(null)} />
