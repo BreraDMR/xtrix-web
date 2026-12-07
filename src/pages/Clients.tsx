@@ -31,6 +31,8 @@ import { showDay, today } from '../utils/dates'
 import { allPages } from '../api/allPages'
 import { useAuthStore } from '../store/authStore'
 import ClientFieldFilter from '../components/clients/ClientFieldFilter'
+import ClientTagBulk from '../components/clients/ClientTagBulk'
+import ClientTagFilter from '../components/clients/ClientTagFilter'
 
 type Client = ClientListItemOut
 
@@ -114,6 +116,9 @@ export default function Clients() {
     return Number.isInteger(id) && id > 0 ? id : null
   })
   const [fieldValue, setFieldValue] = useState(() => searchParams.get('field_value') ?? '')
+  const [tagFilter, setTagFilter] = useState(() => searchParams.get('tag') ?? '')
+  // clients ticked for a bulk tag change (D2); only those still on the page count
+  const [selected, setSelected] = useState<number[]>([])
   const [sortConfig, setSortConfig] = useState<SortConfig<Client>>(() => sortFromUrl(searchParams))
   const [currentPage, setCurrentPage] = useState(() => {
     const page = Number(searchParams.get('page'))
@@ -135,6 +140,7 @@ export default function Clients() {
     if (attendanceFilter) next.set('attendance', attendanceFilter)
     if (fieldFilter) next.set('field', String(fieldFilter))
     if (fieldFilter && fieldValue) next.set('field_value', fieldValue)
+    if (tagFilter) next.set('tag', tagFilter)
     if (currentPage > 1) next.set('page', String(currentPage))
     if (perPage !== 20) next.set('per_page', String(perPage))
     if (sortConfig.key && sortConfig.direction) {
@@ -146,7 +152,7 @@ export default function Clients() {
     if (next.toString() !== searchParams.toString()) {
       setSearchParams(next, { replace: true })
     }
-  }, [searchQuery, genderFilter, attendanceFilter, fieldFilter, fieldValue, currentPage, perPage, sortConfig, selectedId,
+  }, [searchQuery, genderFilter, attendanceFilter, fieldFilter, fieldValue, tagFilter, currentPage, perPage, sortConfig, selectedId,
     searchParams, setSearchParams])
 
   const openWorkspace = (id: number) => setSelectedId(id)
@@ -163,6 +169,7 @@ export default function Clients() {
     attendance: attendanceFilter || undefined,
     field_id: fieldFilter ?? undefined,
     field_value: (fieldFilter && fieldValue) || undefined,
+    tag: tagFilter || undefined,
     sort_by: sortConfig.key ?? 'id',
     sort_order: sortConfig.direction ?? 'asc',
   }
@@ -174,6 +181,9 @@ export default function Clients() {
     })).data,
   })
   const clients = result?.items ?? []
+  const selectedOnPage = selected.filter((id) => clients.some((client) => client.id === id))
+  const allSelected = clients.length > 0 && selectedOnPage.length === clients.length
+  const toggle = (id: number) => setSelected((prev) => (prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]))
   const paginatedData = clients
   const totalItems = result?.total ?? 0
   const totalPages = result?.pages ?? 0
@@ -351,6 +361,13 @@ export default function Clients() {
                   <option value="late_cancel">{t('clients.attendanceLateCancel')}</option>
                   <option value="online_booking_blocked">{t('clients.attendanceBlocked')}</option>
                 </Select>
+                <ClientTagFilter
+                  value={tagFilter}
+                  onChange={(tag) => {
+                    setTagFilter(tag)
+                    setCurrentPage(1)
+                  }}
+                />
                 <ClientFieldFilter
                   fieldId={fieldFilter}
                   value={fieldValue}
@@ -360,7 +377,7 @@ export default function Clients() {
                     setCurrentPage(1)
                   }}
                 />
-                {(searchQuery || genderFilter || attendanceFilter || fieldFilter) && (
+                {(searchQuery || genderFilter || attendanceFilter || fieldFilter || tagFilter) && (
                   <Button
                     onClick={() => {
                       setSearchQuery('')
@@ -368,6 +385,7 @@ export default function Clients() {
                       setAttendanceFilter(null)
                       setFieldFilter(null)
                       setFieldValue('')
+                      setTagFilter('')
                       setCurrentPage(1)
                     }}
                     variant="quiet"
@@ -378,10 +396,18 @@ export default function Clients() {
               </div>
             </div>
           </div>
+        {canEdit && <ClientTagBulk clientIds={selectedOnPage} onDone={() => setSelected([])} />}
         <div className="overflow-x-auto">
           <table className="w-full table-fixed divide-y divide-[var(--workspace-line)]">
             <thead className="bg-[var(--workspace-bg)]">
               <tr>
+                {canEdit && (
+                  <th className="w-10 pl-4 sm:pl-5">
+                    <input type="checkbox" aria-label={t('clients.selectAll')} checked={allSelected}
+                      disabled={clients.length === 0}
+                      onChange={() => setSelected(allSelected ? [] : clients.map((client) => client.id))} />
+                  </th>
+                )}
                 <TableSortHeader
                   columnKey="full_name"
                   label={t('clients.name')}
@@ -413,6 +439,12 @@ export default function Clients() {
               {!isError && !isLoading && (
                 paginatedData.map((client) => (
                 <tr key={client.id} className="hover:bg-[var(--workspace-bg)]">
+                  {canEdit && (
+                    <td className="w-10 pl-4 sm:pl-5">
+                      <input type="checkbox" aria-label={`${t('clients.select')}: ${client.full_name}`}
+                        checked={selectedOnPage.includes(client.id)} onChange={() => toggle(client.id)} />
+                    </td>
+                  )}
                   <td className="px-4 py-2 text-sm font-semibold sm:px-5">
                     <button type="button" onClick={() => openWorkspace(client.id)} aria-label={`${t('clients.open')}: ${client.full_name}`}
                       className="group flex w-full min-w-0 items-center gap-3 text-left hover:text-[var(--workspace-accent)]">
@@ -448,7 +480,7 @@ export default function Clients() {
             : isLoading ? <div className="py-8"><LoadingSpinner /></div>
               : paginatedData.length === 0 && (
                 <p className="px-4 py-4 text-center text-[var(--workspace-muted)] sm:px-5">
-                  {searchQuery || genderFilter || attendanceFilter ? t('clients.noClientsMatch') : t('clients.noClientsFound')}
+                  {searchQuery || genderFilter || attendanceFilter || tagFilter ? t('clients.noClientsMatch') : t('clients.noClientsFound')}
                 </p>
               )}
         </div>

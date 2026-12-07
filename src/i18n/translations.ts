@@ -853,6 +853,31 @@ export type TranslationKey =
   | 'clientWorkspace.deleteNoteConfirm'
   | 'clientWorkspace.noteError'
   | 'clientWorkspace.tags'
+  | 'clients.tagFilter'
+  | 'clients.tagFilterAll'
+  | 'clients.select'
+  | 'clients.selectAll'
+  | 'clients.tagBulkInput'
+  | 'clients.tagBulkAdd'
+  | 'clients.tagBulkRemove'
+  | 'clients.tagBulkDone'
+  | 'clients.tagBulkFailed'
+  | 'clientTags.title'
+  | 'clientTags.hint'
+  | 'clientTags.empty'
+  | 'clientTags.clients'
+  | 'clientTags.colour'
+  | 'clientTags.noColour'
+  | 'clientTags.color.amber'
+  | 'clientTags.color.blue'
+  | 'clientTags.color.green'
+  | 'clientTags.color.pink'
+  | 'clientTags.color.red'
+  | 'clientTags.rename'
+  | 'clientTags.newName'
+  | 'clientTags.remove'
+  | 'clientTags.removeConfirm'
+  | 'clientTags.saveFailed'
   | 'clientWorkspace.noTags'
   | 'clientWorkspace.tagPlaceholder'
   | 'clientWorkspace.addTag'
@@ -3723,6 +3748,31 @@ const translations: Record<TranslationKey, Record<Locale, string>> = {
   'clientWorkspace.deleteNoteConfirm': { en: 'Delete this note?', ru: 'Удалить эту заметку?', cs: 'Smazat tuto poznámku?', pl: 'Usunąć tę notatkę?', de: 'Diese Notiz löschen?' },
   'clientWorkspace.noteError': { en: 'Could not save the note', ru: 'Не удалось сохранить заметку', cs: 'Poznámku se nepodařilo uložit', pl: 'Nie udało się zapisać notatki', de: 'Die Notiz konnte nicht gespeichert werden' },
   'clientWorkspace.tags': { en: 'Tags', ru: 'Теги', cs: 'Štítky', pl: 'Tagi', de: 'Tags' },
+  'clients.tagFilter': {"en": "Tag", "ru": "Тег", "cs": "Štítek", "pl": "Tag", "de": "Tag"},
+  'clients.tagFilterAll': {"en": "All tags", "ru": "Все теги", "cs": "Všechny štítky", "pl": "Wszystkie tagi", "de": "Alle Tags"},
+  'clients.select': {"en": "Select", "ru": "Выбрать", "cs": "Vybrat", "pl": "Zaznacz", "de": "Auswählen"},
+  'clients.selectAll': {"en": "Select all on this page", "ru": "Выбрать всех на странице", "cs": "Vybrat vše na stránce", "pl": "Zaznacz wszystkich na stronie", "de": "Alle auf dieser Seite auswählen"},
+  'clients.tagBulkInput': {"en": "Tag for the selected clients", "ru": "Тег для выбранных клиентов", "cs": "Štítek pro vybrané klienty", "pl": "Tag dla zaznaczonych klientów", "de": "Tag für die ausgewählten Kunden"},
+  'clients.tagBulkAdd': {"en": "Add tag", "ru": "Добавить тег", "cs": "Přidat štítek", "pl": "Dodaj tag", "de": "Tag hinzufügen"},
+  'clients.tagBulkRemove': {"en": "Remove tag", "ru": "Снять тег", "cs": "Odebrat štítek", "pl": "Usuń tag", "de": "Tag entfernen"},
+  'clients.tagBulkDone': {"en": "Changed {count} clients", "ru": "Изменено клиентов: {count}", "cs": "Změněno klientů: {count}", "pl": "Zmieniono klientów: {count}", "de": "{count} Kunden geändert"},
+  'clients.tagBulkFailed': {"en": "Could not change the tags", "ru": "Не удалось изменить теги", "cs": "Štítky se nepodařilo změnit", "pl": "Nie udało się zmienić tagów", "de": "Tags konnten nicht geändert werden"},
+  'clientTags.title': {"en": "Client tags", "ru": "Теги клиентов", "cs": "Štítky klientů", "pl": "Tagi klientów", "de": "Kunden-Tags"},
+  'clientTags.hint': {"en": "Colours show in the client card. Rename or remove a tag here and it changes for every client.", "ru": "Цвет виден в карточке клиента. Переименование и удаление тега здесь меняют его у всех клиентов.", "cs": "Barva se zobrazuje v kartě klienta. Přejmenování nebo odebrání štítku zde ho změní u všech klientů.", "pl": "Kolor widać w karcie klienta. Zmiana nazwy lub usunięcie tagu tutaj zmienia go u wszystkich klientów.", "de": "Die Farbe erscheint in der Kundenkarte. Umbenennen oder Entfernen hier ändert den Tag bei allen Kunden."},
+  'clientTags.empty': {"en": "No tags yet: add them in a client card or to several clients in the list.", "ru": "Тегов пока нет: добавьте их в карточке клиента или сразу нескольким в списке.", "cs": "Zatím žádné štítky: přidejte je v kartě klienta nebo více klientům v seznamu.", "pl": "Brak tagów: dodaj je w karcie klienta lub kilku klientom na liście.", "de": "Noch keine Tags: fügen Sie sie in der Kundenkarte oder mehreren Kunden in der Liste hinzu."},
+  'clientTags.clients': {"en": "{count} clients", "ru": "Клиентов: {count}", "cs": "Klientů: {count}", "pl": "Klientów: {count}", "de": "{count} Kunden"},
+  'clientTags.colour': {"en": "Colour", "ru": "Цвет", "cs": "Barva", "pl": "Kolor", "de": "Farbe"},
+  'clientTags.noColour': {"en": "No colour", "ru": "Без цвета", "cs": "Bez barvy", "pl": "Bez koloru", "de": "Ohne Farbe"},
+  'clientTags.color.amber': {"en": "Amber", "ru": "Янтарный", "cs": "Jantarová", "pl": "Bursztynowy", "de": "Bernstein"},
+  'clientTags.color.blue': {"en": "Blue", "ru": "Синий", "cs": "Modrá", "pl": "Niebieski", "de": "Blau"},
+  'clientTags.color.green': {"en": "Green", "ru": "Зелёный", "cs": "Zelená", "pl": "Zielony", "de": "Grün"},
+  'clientTags.color.pink': {"en": "Pink", "ru": "Розовый", "cs": "Růžová", "pl": "Różowy", "de": "Rosa"},
+  'clientTags.color.red': {"en": "Red", "ru": "Красный", "cs": "Červená", "pl": "Czerwony", "de": "Rot"},
+  'clientTags.rename': {"en": "Rename", "ru": "Переименовать", "cs": "Přejmenovat", "pl": "Zmień nazwę", "de": "Umbenennen"},
+  'clientTags.newName': {"en": "New name", "ru": "Новое название", "cs": "Nový název", "pl": "Nowa nazwa", "de": "Neuer Name"},
+  'clientTags.remove': {"en": "Remove", "ru": "Удалить", "cs": "Odebrat", "pl": "Usuń", "de": "Entfernen"},
+  'clientTags.removeConfirm': {"en": "Remove from {count} clients", "ru": "Снять у клиентов: {count}", "cs": "Odebrat u klientů: {count}", "pl": "Usuń u klientów: {count}", "de": "Bei {count} Kunden entfernen"},
+  'clientTags.saveFailed': {"en": "Could not change the tag", "ru": "Не удалось изменить тег", "cs": "Štítek se nepodařilo změnit", "pl": "Nie udało się zmienić tagu", "de": "Tag konnte nicht geändert werden"},
   'clientWorkspace.noTags': { en: 'No tags yet', ru: 'Тегов пока нет', cs: 'Zatím žádné štítky', pl: 'Brak tagów', de: 'Noch keine Tags' },
   'clientWorkspace.tagPlaceholder': { en: 'Add a tag', ru: 'Добавить тег', cs: 'Přidat štítek', pl: 'Dodaj tag', de: 'Tag hinzufügen' },
   'clientWorkspace.addTag': { en: 'Add', ru: 'Добавить', cs: 'Přidat', pl: 'Dodaj', de: 'Hinzufügen' },
