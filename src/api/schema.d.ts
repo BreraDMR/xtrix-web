@@ -1580,6 +1580,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/businesses/me/reviews": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Clients' ratings of their visits, newest first */
+        get: operations["salon_reviews_businesses_me_reviews_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/businesses/me/service-payments": {
         parameters: {
             query?: never;
@@ -3625,6 +3642,24 @@ export interface paths {
         put?: never;
         /** Confirm that a reserved upload reached private storage */
         post: operations["complete_attachment_public_questionnaires_attachments__attachment_id__complete_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/public/reviews": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The visit a review link is about */
+        get: operations["review_page_public_reviews_get"];
+        put?: never;
+        /** Rate the visit (can be changed while the link works) */
+        post: operations["answer_review_public_reviews_post"];
         delete?: never;
         options?: never;
         head?: never;
@@ -9883,12 +9918,19 @@ export interface components {
              * @default true
              */
             crm_visit_messages_enabled: boolean;
+            /** Google Review Url */
+            google_review_url?: string | null;
             /** Is Enabled */
             is_enabled: boolean;
             /** Provider Ready */
             provider_ready: boolean;
             /** Reminder Time */
             reminder_time: string;
+            /**
+             * Review Requests Enabled
+             * @default false
+             */
+            review_requests_enabled: boolean;
             /**
              * Visit Followups Enabled
              * @default false
@@ -9903,10 +9945,14 @@ export interface components {
             channel?: string | null;
             /** Crm Visit Messages Enabled */
             crm_visit_messages_enabled?: boolean | null;
+            /** Google Review Url */
+            google_review_url?: string | null;
             /** Is Enabled */
             is_enabled?: boolean | null;
             /** Reminder Time */
             reminder_time?: string | null;
+            /** Review Requests Enabled */
+            review_requests_enabled?: boolean | null;
             /** Visit Followups Enabled */
             visit_followups_enabled?: boolean | null;
         };
@@ -11237,6 +11283,30 @@ export interface components {
             /** Visit Status */
             visit_status: string;
         };
+        /** PublicReviewIn */
+        PublicReviewIn: {
+            /** Comment */
+            comment?: string | null;
+            /** Rating */
+            rating: number;
+            /** Token */
+            token: string;
+        };
+        /** PublicReviewOut */
+        PublicReviewOut: {
+            /** Business Name */
+            business_name: string;
+            /** Comment */
+            comment?: string | null;
+            /** Google Review Url */
+            google_review_url?: string | null;
+            /** Rating */
+            rating?: number | null;
+            /** Service Name */
+            service_name?: string | null;
+            /** Visit Time */
+            visit_time: string;
+        };
         /** PublicServiceOut */
         PublicServiceOut: {
             /**
@@ -12211,6 +12281,30 @@ export interface components {
              * Format: date-time
              */
             period_start: string;
+        };
+        /** SalonReviewOut */
+        SalonReviewOut: {
+            /**
+             * Answered At
+             * Format: date-time
+             */
+            answered_at: string;
+            /** Client Id */
+            client_id: number;
+            /** Client Name */
+            client_name?: string | null;
+            /** Comment */
+            comment?: string | null;
+            /** Id */
+            id: number;
+            /** Rating */
+            rating: number;
+            /** Service Name */
+            service_name?: string | null;
+            /** Visit Id */
+            visit_id: number;
+            /** Visit Start */
+            visit_start?: string | null;
         };
         /** SandboxPaymentOutcomeIn */
         SandboxPaymentOutcomeIn: {
@@ -18111,6 +18205,40 @@ export interface operations {
             };
         };
     };
+    salon_reviews_businesses_me_reviews_get: {
+        parameters: {
+            query?: {
+                /** @description Only ratings of 3 or less */
+                low?: boolean;
+            };
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SalonReviewOut"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     list_service_payments_businesses_me_service_payments_get: {
         parameters: {
             query?: {
@@ -23272,6 +23400,74 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["QuestionnaireAttachmentOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    review_page_public_reviews_get: {
+        parameters: {
+            query: {
+                token: string;
+            };
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PublicReviewOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    answer_review_public_reviews_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PublicReviewIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PublicReviewOut"];
                 };
             };
             /** @description Validation Error */
