@@ -2393,6 +2393,38 @@ export type TranslationKey =
   | 'unsubscribe.home'
   | 'nav.audit'
   | 'business.salons.title'
+  | 'accounts.title'
+  | 'accounts.hint'
+  | 'accounts.kind.cash'
+  | 'accounts.kind.bank'
+  | 'accounts.kind.card'
+  | 'accounts.kind.other'
+  | 'accounts.method.cash'
+  | 'accounts.method.card'
+  | 'accounts.method.transfer'
+  | 'accounts.method.other'
+  | 'accounts.statement'
+  | 'accounts.correction'
+  | 'accounts.entryAmount'
+  | 'accounts.reason'
+  | 'accounts.record'
+  | 'accounts.openingBalance'
+  | 'accounts.new'
+  | 'accounts.transfer'
+  | 'accounts.name'
+  | 'accounts.kindLabel'
+  | 'accounts.methods'
+  | 'accounts.open'
+  | 'accounts.from'
+  | 'accounts.to'
+  | 'accounts.amount'
+  | 'accounts.note'
+  | 'accounts.move'
+  | 'accounts.failed'
+  | 'accounts.line.visit'
+  | 'accounts.line.expense'
+  | 'accounts.line.transfer'
+  | 'accounts.line.entry'
   | 'roles.title'
   | 'roles.hint'
   | 'roles.role'
@@ -6798,6 +6830,38 @@ const translations: Record<TranslationKey, Record<Locale, string>> = {
   'unsubscribe.home': { en: 'Go to the website', ru: 'Перейти на сайт', cs: 'Přejít na web', pl: 'Przejdź do strony', de: 'Zur Website' },
   'nav.audit': { en: 'Action log', ru: 'Журнал действий', cs: 'Protokol akcí', pl: 'Dziennik działań', de: 'Aktionsprotokoll' },
   "business.salons.title": {"en": "Your salons", "ru": "Ваши салоны", "cs": "Vaše salony", "pl": "Twoje salony", "de": "Ihre Salons"},
+  "accounts.title": {"en": "Accounts and cash desk", "ru": "Счета и касса", "cs": "Účty a pokladna", "pl": "Konta i kasa", "de": "Konten und Kasse"},
+  "accounts.hint": {"en": "Completed visits and expenses land on the account of their payment method. Transfers and corrections are recorded here.", "ru": "Завершённые визиты и расходы попадают на счёт своего способа оплаты. Переводы и поправки записываются здесь.", "cs": "Dokončené návštěvy a výdaje se připisují na účet podle způsobu platby. Převody a opravy zapisujete zde.", "pl": "Zakończone wizyty i wydatki trafiają na konto według metody płatności. Przelewy i korekty zapisujesz tutaj.", "de": "Abgeschlossene Termine und Ausgaben landen auf dem Konto ihrer Zahlungsart. Überträge und Korrekturen erfassen Sie hier."},
+  "accounts.kind.cash": {"en": "Cash desk", "ru": "Касса", "cs": "Pokladna", "pl": "Kasa", "de": "Kasse"},
+  "accounts.kind.bank": {"en": "Bank account", "ru": "Банковский счёт", "cs": "Bankovní účet", "pl": "Konto bankowe", "de": "Bankkonto"},
+  "accounts.kind.card": {"en": "Card terminal", "ru": "Терминал", "cs": "Platební terminál", "pl": "Terminal płatniczy", "de": "Kartenterminal"},
+  "accounts.kind.other": {"en": "Other", "ru": "Другое", "cs": "Jiné", "pl": "Inne", "de": "Sonstiges"},
+  "accounts.method.cash": {"en": "Cash", "ru": "Наличные", "cs": "Hotovost", "pl": "Gotówka", "de": "Bar"},
+  "accounts.method.card": {"en": "Card", "ru": "Карта", "cs": "Karta", "pl": "Karta", "de": "Karte"},
+  "accounts.method.transfer": {"en": "Bank transfer", "ru": "Перевод", "cs": "Převod", "pl": "Przelew", "de": "Überweisung"},
+  "accounts.method.other": {"en": "Other", "ru": "Другое", "cs": "Jiné", "pl": "Inne", "de": "Sonstiges"},
+  "accounts.statement": {"en": "Statement", "ru": "Выписка", "cs": "Výpis", "pl": "Wyciąg", "de": "Auszug"},
+  "accounts.correction": {"en": "Correction", "ru": "Поправка", "cs": "Oprava", "pl": "Korekta", "de": "Korrektur"},
+  "accounts.entryAmount": {"en": "Amount (− for outgoing)", "ru": "Сумма (− для расхода)", "cs": "Částka (− pro výdej)", "pl": "Kwota (− dla wypłaty)", "de": "Betrag (− für Ausgang)"},
+  "accounts.reason": {"en": "Reason", "ru": "Причина", "cs": "Důvod", "pl": "Powód", "de": "Grund"},
+  "accounts.record": {"en": "Record", "ru": "Записать", "cs": "Zapsat", "pl": "Zapisz", "de": "Erfassen"},
+  "accounts.openingBalance": {"en": "Opening balance", "ru": "Начальный остаток", "cs": "Počáteční zůstatek", "pl": "Saldo początkowe", "de": "Anfangssaldo"},
+  "accounts.new": {"en": "New account", "ru": "Новый счёт", "cs": "Nový účet", "pl": "Nowe konto", "de": "Neues Konto"},
+  "accounts.transfer": {"en": "Transfer", "ru": "Перевод", "cs": "Převod", "pl": "Przelew", "de": "Übertrag"},
+  "accounts.name": {"en": "Account name", "ru": "Название счёта", "cs": "Název účtu", "pl": "Nazwa konta", "de": "Kontoname"},
+  "accounts.kindLabel": {"en": "Kind", "ru": "Вид", "cs": "Druh", "pl": "Rodzaj", "de": "Art"},
+  "accounts.methods": {"en": "Payment methods that land here", "ru": "Способы оплаты, которые идут сюда", "cs": "Způsoby platby, které sem patří", "pl": "Metody płatności trafiające tutaj", "de": "Zahlungsarten, die hier landen"},
+  "accounts.open": {"en": "Open account", "ru": "Открыть счёт", "cs": "Založit účet", "pl": "Otwórz konto", "de": "Konto anlegen"},
+  "accounts.from": {"en": "From", "ru": "Откуда", "cs": "Z účtu", "pl": "Z konta", "de": "Von"},
+  "accounts.to": {"en": "To", "ru": "Куда", "cs": "Na účet", "pl": "Na konto", "de": "Nach"},
+  "accounts.amount": {"en": "Amount", "ru": "Сумма", "cs": "Částka", "pl": "Kwota", "de": "Betrag"},
+  "accounts.note": {"en": "Note", "ru": "Комментарий", "cs": "Poznámka", "pl": "Notatka", "de": "Notiz"},
+  "accounts.move": {"en": "Move money", "ru": "Перевести", "cs": "Převést", "pl": "Przelej", "de": "Übertragen"},
+  "accounts.failed": {"en": "Could not save", "ru": "Не удалось сохранить", "cs": "Nepodařilo se uložit", "pl": "Nie udało się zapisać", "de": "Konnte nicht gespeichert werden"},
+  "accounts.line.visit": {"en": "Visit #{id}", "ru": "Визит №{id}", "cs": "Návštěva č. {id}", "pl": "Wizyta nr {id}", "de": "Termin Nr. {id}"},
+  "accounts.line.expense": {"en": "Expense #{id}", "ru": "Расход №{id}", "cs": "Výdaj č. {id}", "pl": "Wydatek nr {id}", "de": "Ausgabe Nr. {id}"},
+  "accounts.line.transfer": {"en": "Transfer", "ru": "Перевод", "cs": "Převod", "pl": "Przelew", "de": "Übertrag"},
+  "accounts.line.entry": {"en": "Correction", "ru": "Поправка", "cs": "Oprava", "pl": "Korekta", "de": "Korrektur"},
   "roles.title": {"en": "Roles", "ru": "Роли", "cs": "Role", "pl": "Role", "de": "Rollen"},
   "roles.hint": {"en": "What staff may do, by section. Give a staff member a role in their card; without one the old checkboxes decide.", "ru": "Что сотрудникам можно, по разделам. Роль назначается в карточке сотрудника; без роли решают прежние галочки.", "cs": "Co smějí zaměstnanci, po sekcích. Roli přidělíte v kartě zaměstnance; bez role rozhodují dosavadní zaškrtávátka.", "pl": "Co mogą pracownicy, według sekcji. Rolę przypisujesz w karcie pracownika; bez roli decydują dotychczasowe pola wyboru.", "de": "Was Mitarbeiter dürfen, nach Bereichen. Die Rolle vergeben Sie in der Mitarbeiterkarte; ohne Rolle entscheiden die bisherigen Häkchen."},
   "roles.role": {"en": "Role", "ru": "Роль", "cs": "Role", "pl": "Rola", "de": "Rolle"},

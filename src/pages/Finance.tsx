@@ -13,6 +13,7 @@ import { useBusinessCurrency } from '../hooks/useBusinessCurrency'
 import { CURRENCY_SYMBOLS, formatCurrency, type Currency } from '../utils/currency'
 import ExportButton from '../components/ExportButton'
 import ServicePayments from '../components/payments/ServicePayments'
+import MoneyAccountsCard from '../components/finance/MoneyAccountsCard'
 import { dayEnd, dayNoon, dayStart, today } from '../utils/dates'
 import { useLabels } from '../i18n/labels'
 import type { Schema } from '../api/types'
@@ -270,6 +271,8 @@ export default function Finance() {
           </Card>
         )}
       </div>
+
+      {user?.role === 'business_owner' && <MoneyAccountsCard />}
 
       <Card className="overflow-hidden" role="region" aria-labelledby={`${pageId}-expenses`}>
         <div className="flex flex-wrap items-center gap-3 border-b border-[var(--workspace-line)] p-4 sm:p-5">
