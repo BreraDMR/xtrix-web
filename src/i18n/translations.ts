@@ -2819,6 +2819,18 @@ export type TranslationKey =
   | 'channels.provider.bulkgate'
   | 'channels.field.application_id'
   | 'channels.field.application_token'
+  | 'channels.webhookUrl'
+  | 'channels.whatsapp.title'
+  | 'channels.whatsapp.hint'
+  | 'channels.whatsapp.variables'
+  | 'channels.whatsapp.invalid'
+  | 'channels.whatsapp.save'
+  | 'channels.whatsapp.saved'
+  | 'channels.whatsapp.error'
+  | 'channels.whatsapp.kind.booking_created'
+  | 'channels.whatsapp.kind.booking_reminder'
+  | 'channels.whatsapp.kind.booking_changed'
+  | 'channels.whatsapp.kind.booking_cancelled'
   | 'channels.reportUrl'
 
 const translations: Record<TranslationKey, Record<'en' | 'ru' | 'cz', string>> = {
@@ -6803,6 +6815,18 @@ const translations: Record<TranslationKey, Record<'en' | 'ru' | 'cz', string>> =
   "channels.provider.bulkgate": {"en": "BulkGate", "ru": "BulkGate", "cz": "BulkGate"},
   "channels.field.application_id": {"en": "Application ID", "ru": "Application ID", "cz": "Application ID"},
   "channels.field.application_token": {"en": "Application token", "ru": "Application token", "cz": "Application token"},
+  "channels.webhookUrl": {"en": "Address for incoming messages and statuses (Twilio: “When a message comes in”)", "ru": "Адрес для входящих и статусов (Twilio: «When a message comes in»)", "cz": "Adresa pro příchozí zprávy a stavy (Twilio: „When a message comes in“)"},
+  "channels.whatsapp.title": {"en": "WhatsApp templates", "ru": "Шаблоны WhatsApp", "cz": "Šablony WhatsApp"},
+  "channels.whatsapp.hint": {"en": "More than 24 hours after the client's last message WhatsApp takes only approved templates. Approve them in Twilio and put each one's ContentSid here, with the values for {{1}}, {{2}}… in order: name, when, service, team, link. A notification without a template is not sent to WhatsApp.", "ru": "Через 24 часа после последнего сообщения клиента WhatsApp принимает только одобренные шаблоны. Одобрите их в Twilio и укажите здесь ContentSid каждого и значения для {{1}}, {{2}}… по порядку: name, when, service, team, link. Уведомление без шаблона в WhatsApp не уходит.", "cz": "Po 24 hodinách od poslední zprávy klienta přijímá WhatsApp jen schválené šablony. Schvalte je v Twiliu a zadejte sem ContentSid každé a hodnoty pro {{1}}, {{2}}… v pořadí: name, when, service, team, link. Oznámení bez šablony do WhatsAppu neodejde."},
+  "channels.whatsapp.variables": {"en": "values in order", "ru": "значения по порядку", "cz": "hodnoty v pořadí"},
+  "channels.whatsapp.invalid": {"en": "A ContentSid is HX and 32 letters or digits; values: name, when, service, team, link", "ru": "ContentSid — HX и 32 буквы или цифры; значения: name, when, service, team, link", "cz": "ContentSid je HX a 32 písmen nebo číslic; hodnoty: name, when, service, team, link"},
+  "channels.whatsapp.save": {"en": "Save templates", "ru": "Сохранить шаблоны", "cz": "Uložit šablony"},
+  "channels.whatsapp.saved": {"en": "Templates saved", "ru": "Шаблоны сохранены", "cz": "Šablony uloženy"},
+  "channels.whatsapp.error": {"en": "Could not save the templates", "ru": "Не удалось сохранить шаблоны", "cz": "Šablony se nepodařilo uložit"},
+  "channels.whatsapp.kind.booking_created": {"en": "Booking made", "ru": "Запись создана", "cz": "Rezervace vytvořena"},
+  "channels.whatsapp.kind.booking_reminder": {"en": "Reminder", "ru": "Напоминание", "cz": "Připomínka"},
+  "channels.whatsapp.kind.booking_changed": {"en": "Booking moved", "ru": "Запись перенесена", "cz": "Rezervace změněna"},
+  "channels.whatsapp.kind.booking_cancelled": {"en": "Booking cancelled", "ru": "Запись отменена", "cz": "Rezervace zrušena"},
   "channels.reportUrl": {"en": "Address for delivery reports", "ru": "Адрес для отчётов о доставке", "cz": "Adresa pro doručenky"},
 }
 
