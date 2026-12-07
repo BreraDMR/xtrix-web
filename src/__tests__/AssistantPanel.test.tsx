@@ -261,6 +261,31 @@ describe('plan card', () => {
     expect(screen.getByText('Sasha prepared a plan, check it and confirm')).toBeInTheDocument()
   })
 
+  it('says what message goes, how, to how many and what it costs (send_message)', async () => {
+    vi.mocked(api.post).mockResolvedValue({ data: bookingPlan({
+      summary: 'Write to the VIP clients',
+      actions: [
+        { action: 'send_message', client_id: 7, channel: 'auto', text: 'See you tomorrow!',
+          display: display({ client_name: 'Clara Client', message_text: 'See you tomorrow!', channel: 'telegram',
+            recipient_count: 1, excluded_count: 0, estimated_cost: '0' }) },
+        { action: 'send_message', segment: 'vip', channel: 'auto', text: 'A gift for you',
+          display: display({ message_text: 'A gift for you', channel: 'email', segment: 'vip',
+            recipient_count: 12, excluded_count: 3, estimated_cost: '0' }) },
+      ],
+    }) })
+    renderWithProviders(<AssistantLauncher />)
+    await openPanel()
+    await ask('Write to Clara and to all VIPs')
+
+    const card = await screen.findByRole('article', { name: /Write to the VIP clients/ })
+    expect(within(card).getAllByText('Sasha will send a message')).toHaveLength(2)
+    expect(within(card).getByText('See you tomorrow!')).toBeInTheDocument()
+    expect(within(card).getByText('Telegram chat')).toBeInTheDocument()
+    expect(within(card).getByText('Email')).toBeInTheDocument()
+    expect(within(card).getByText('12 · left out without consent or contact: 3')).toBeInTheDocument()
+    expect(within(card).getAllByText('free')).toHaveLength(2)
+  })
+
   it('sends the UI language with the request', async () => {
     useLocaleStore.setState({ locale: 'cs' })
     vi.mocked(api.post).mockResolvedValue({ data: bookingPlan() })
