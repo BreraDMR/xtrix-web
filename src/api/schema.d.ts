@@ -123,6 +123,40 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/analytics/plan": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The salon's plan for a month against the fact */
+        get: operations["get_plan_analytics_plan_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/analytics/plan/{month}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Set the salon's plan for a month */
+        put: operations["set_plan_analytics_plan__month__put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/analytics/reports/export": {
         parameters: {
             query?: never;
@@ -200,6 +234,23 @@ export interface paths {
         };
         /** Get Popular Services Endpoint */
         get: operations["get_popular_services_endpoint_analytics_services_popular_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/analytics/sources": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Visits and revenue by source and the UTM of the booking link */
+        get: operations["get_source_report_analytics_sources_get"];
         put?: never;
         post?: never;
         delete?: never;
@@ -11745,6 +11796,12 @@ export interface components {
              * Format: date-time
              */
             start: string;
+            /** Utm Campaign */
+            utm_campaign?: string | null;
+            /** Utm Medium */
+            utm_medium?: string | null;
+            /** Utm Source */
+            utm_source?: string | null;
         };
         /** PublicBookingItemOut */
         PublicBookingItemOut: {
@@ -13093,6 +13150,39 @@ export interface components {
             /** Is Super */
             is_super: boolean;
         };
+        /** SalonPlanIn */
+        SalonPlanIn: {
+            /**
+             * Revenue Target
+             * @description In the salon currency; null = no revenue plan
+             */
+            revenue_target?: number | string | null;
+            /** Visits Target */
+            visits_target?: number | null;
+        };
+        /** SalonPlanOut */
+        SalonPlanOut: {
+            /** Currency */
+            currency: string;
+            /** Month */
+            month: string;
+            /**
+             * Other Currency Visits
+             * @description Completed visits not in the plan currency (not in revenue)
+             */
+            other_currency_visits: number;
+            /** Revenue Fact */
+            revenue_fact: string;
+            /** Revenue Target */
+            revenue_target?: string | null;
+            /**
+             * Visits Fact
+             * @description Completed visits of the month, any currency
+             */
+            visits_fact: number;
+            /** Visits Target */
+            visits_target?: number | null;
+        };
         /** SalonReviewOut */
         SalonReviewOut: {
             /**
@@ -13590,6 +13680,51 @@ export interface components {
         SmartInsightsResponse: {
             /** Insights */
             insights: components["schemas"]["InsightData"][];
+        };
+        /** SourceReportResponse */
+        SourceReportResponse: {
+            /** Rows */
+            rows: components["schemas"]["SourceReportRow"][];
+        };
+        /** SourceReportRow */
+        SourceReportRow: {
+            /** Completed */
+            completed: number;
+            /**
+             * Lost
+             * @description Cancelled or no-show
+             */
+            lost: number;
+            /**
+             * Revenue
+             * @description Completed visits, per currency
+             */
+            revenue?: components["schemas"]["SourceRevenue"][];
+            /**
+             * Source
+             * @description null = unknown (older visits)
+             */
+            source?: ("online" | "staff" | "import") | null;
+            /** Utm Campaign */
+            utm_campaign?: string | null;
+            /** Utm Source */
+            utm_source?: string | null;
+            /**
+             * Visits
+             * @description Booked, not deleted
+             */
+            visits: number;
+        };
+        /** SourceRevenue */
+        SourceRevenue: {
+            /** Amount */
+            amount?: string | null;
+            /** Count */
+            count: number;
+            /** Currency */
+            currency?: string | null;
+            /** Requires Review */
+            requires_review: boolean;
         };
         /** SpecialistAnalytics */
         SpecialistAnalytics: {
@@ -15923,6 +16058,78 @@ export interface operations {
             };
         };
     };
+    get_plan_analytics_plan_get: {
+        parameters: {
+            query: {
+                /** @description YYYY-MM */
+                month: string;
+            };
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SalonPlanOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    set_plan_analytics_plan__month__put: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path: {
+                /** @description YYYY-MM */
+                month: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SalonPlanIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SalonPlanOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     export_report_analytics_reports_export_post: {
         parameters: {
             query?: never;
@@ -16083,6 +16290,40 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["PopularServicesResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_source_report_analytics_sources_get: {
+        parameters: {
+            query?: {
+                date_from?: string | null;
+                date_to?: string | null;
+            };
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SourceReportResponse"];
                 };
             };
             /** @description Validation Error */
