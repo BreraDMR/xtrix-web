@@ -74,3 +74,25 @@ it('records a manual entry with a reason and shows the statement', async () => {
   await waitFor(() => expect(api.post).toHaveBeenCalledWith('/businesses/me/accounts/1/entries',
     { amount: '-50', reason: 'Shortage' }))
 })
+
+it('imports a bank statement: shows what matched and adds only the new lines', async () => {
+  const preview = { format: 'csv', matched: 1, new: 1, duplicates: 1, created: 0, lines: [
+    { date: '2030-05-03', amount: '500', note: 'Haircut', external_ref: 'A-1', status: 'matched', match_kind: 'visit', match_ref_id: 5 },
+    { date: '2030-05-04', amount: '-35.90', note: 'Bank fee', external_ref: 'A-2', status: 'new' },
+    { date: '2030-05-05', amount: '100', note: 'Old one', external_ref: 'A-0', status: 'duplicate' },
+  ] }
+  vi.mocked(api.post).mockResolvedValueOnce({ data: preview }).mockResolvedValueOnce({ data: { ...preview, created: 1 } })
+  renderWithProviders(<MoneyAccountsCard />)
+  await userEvent.click(within(await screen.findByText('Bank').then((el) => el.closest('li') as HTMLElement))
+    .getByRole('button', { name: 'Import statement' }))
+  const file = new File(['date;amount\n'], 'vypis.csv', { type: 'text/csv' })
+  await userEvent.upload(screen.getByLabelText('Statement file (CSV or ABO/GPC)'), file)
+  await waitFor(() => expect(api.post).toHaveBeenCalledWith('/businesses/me/accounts/2/import', expect.any(FormData),
+    expect.objectContaining({ params: { apply: false } })))
+  expect(await screen.findByText('Matches visit #5')).toBeInTheDocument()
+  expect(screen.getByText('New')).toBeInTheDocument()
+  expect(screen.getByText('Already imported')).toBeInTheDocument()
+  await userEvent.click(screen.getByRole('button', { name: 'Add 1 new line(s)' }))
+  await waitFor(() => expect(api.post).toHaveBeenLastCalledWith('/businesses/me/accounts/2/import', expect.any(FormData),
+    expect.objectContaining({ params: { apply: true } })))
+})
