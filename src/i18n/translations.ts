@@ -2425,6 +2425,40 @@ export type TranslationKey =
   | 'accounts.line.expense'
   | 'accounts.line.transfer'
   | 'accounts.line.entry'
+  | 'stock.title'
+  | 'stock.hint'
+  | 'stock.locations'
+  | 'stock.main'
+  | 'stock.newLocation'
+  | 'stock.addLocation'
+  | 'stock.removeLocation'
+  | 'stock.byLocation'
+  | 'stock.product'
+  | 'stock.operation'
+  | 'stock.op.receipt'
+  | 'stock.op.transfer'
+  | 'stock.op.count'
+  | 'stock.op.sale'
+  | 'stock.kind.receipt'
+  | 'stock.kind.transfer'
+  | 'stock.kind.count'
+  | 'stock.kind.sale'
+  | 'stock.kind.return'
+  | 'stock.from'
+  | 'stock.to'
+  | 'stock.location'
+  | 'stock.quantity'
+  | 'stock.counted'
+  | 'stock.unitCost'
+  | 'stock.salePrice'
+  | 'stock.supplier'
+  | 'stock.paymentMethod'
+  | 'stock.save'
+  | 'stock.sales'
+  | 'stock.void'
+  | 'stock.voidReason'
+  | 'stock.journal'
+  | 'stock.failed'
   | 'accounts.line.import'
   | 'accounts.import'
   | 'accounts.importFile'
@@ -6872,6 +6906,40 @@ const translations: Record<TranslationKey, Record<Locale, string>> = {
   "accounts.line.expense": {"en": "Expense #{id}", "ru": "Расход №{id}", "cs": "Výdaj č. {id}", "pl": "Wydatek nr {id}", "de": "Ausgabe Nr. {id}"},
   "accounts.line.transfer": {"en": "Transfer", "ru": "Перевод", "cs": "Převod", "pl": "Przelew", "de": "Übertrag"},
   "accounts.line.entry": {"en": "Correction", "ru": "Поправка", "cs": "Oprava", "pl": "Korekta", "de": "Korrektur"},
+  "stock.title": {"en": "Stock by location", "ru": "Склад по местам", "cs": "Sklad podle míst", "pl": "Magazyn według miejsc", "de": "Lager nach Orten"},
+  "stock.hint": {"en": "The main location holds whatever the other locations do not. Receipts, transfers, counts and sales go to the journal.", "ru": "На основном складе — всё, что не лежит на других. Приходы, перемещения, пересчёты и продажи попадают в журнал.", "cs": "Na hlavním skladu je vše, co není na ostatních. Příjmy, přesuny, inventury a prodeje jdou do deníku.", "pl": "W głównym magazynie jest wszystko, czego nie ma w innych. Przyjęcia, przesunięcia, inwentaryzacje i sprzedaż trafiają do dziennika.", "de": "Im Hauptlager liegt alles, was nicht in anderen Lagern ist. Eingänge, Umlagerungen, Inventuren und Verkäufe kommen ins Journal."},
+  "stock.locations": {"en": "Locations", "ru": "Склады", "cs": "Sklady", "pl": "Magazyny", "de": "Lager"},
+  "stock.main": {"en": "Main location", "ru": "Основной склад", "cs": "Hlavní sklad", "pl": "Magazyn główny", "de": "Hauptlager"},
+  "stock.newLocation": {"en": "New location", "ru": "Новый склад", "cs": "Nový sklad", "pl": "Nowy magazyn", "de": "Neues Lager"},
+  "stock.addLocation": {"en": "Add location", "ru": "Добавить склад", "cs": "Přidat sklad", "pl": "Dodaj magazyn", "de": "Lager hinzufügen"},
+  "stock.removeLocation": {"en": "Remove location", "ru": "Убрать склад", "cs": "Odebrat sklad", "pl": "Usuń magazyn", "de": "Lager entfernen"},
+  "stock.byLocation": {"en": "Stock of a product", "ru": "Остаток товара", "cs": "Zásoba zboží", "pl": "Stan produktu", "de": "Bestand eines Produkts"},
+  "stock.product": {"en": "Product", "ru": "Товар", "cs": "Zboží", "pl": "Produkt", "de": "Produkt"},
+  "stock.operation": {"en": "Operation", "ru": "Операция", "cs": "Operace", "pl": "Operacja", "de": "Vorgang"},
+  "stock.op.receipt": {"en": "Receipt", "ru": "Приход", "cs": "Příjem", "pl": "Przyjęcie", "de": "Eingang"},
+  "stock.op.transfer": {"en": "Transfer", "ru": "Перемещение", "cs": "Přesun", "pl": "Przesunięcie", "de": "Umlagerung"},
+  "stock.op.count": {"en": "Count", "ru": "Пересчёт", "cs": "Inventura", "pl": "Inwentaryzacja", "de": "Inventur"},
+  "stock.op.sale": {"en": "Sale", "ru": "Продажа", "cs": "Prodej", "pl": "Sprzedaż", "de": "Verkauf"},
+  "stock.kind.receipt": {"en": "Receipt", "ru": "Приход", "cs": "Příjem", "pl": "Przyjęcie", "de": "Eingang"},
+  "stock.kind.transfer": {"en": "Transfer", "ru": "Перемещение", "cs": "Přesun", "pl": "Przesunięcie", "de": "Umlagerung"},
+  "stock.kind.count": {"en": "Count", "ru": "Пересчёт", "cs": "Inventura", "pl": "Inwentaryzacja", "de": "Inventur"},
+  "stock.kind.sale": {"en": "Sale", "ru": "Продажа", "cs": "Prodej", "pl": "Sprzedaż", "de": "Verkauf"},
+  "stock.kind.return": {"en": "Sale voided", "ru": "Отмена продажи", "cs": "Zrušený prodej", "pl": "Anulowana sprzedaż", "de": "Storno"},
+  "stock.from": {"en": "From", "ru": "Откуда", "cs": "Odkud", "pl": "Skąd", "de": "Von"},
+  "stock.to": {"en": "To", "ru": "Куда", "cs": "Kam", "pl": "Dokąd", "de": "Nach"},
+  "stock.location": {"en": "Location", "ru": "Склад", "cs": "Sklad", "pl": "Magazyn", "de": "Lager"},
+  "stock.quantity": {"en": "Quantity", "ru": "Количество", "cs": "Množství", "pl": "Ilość", "de": "Menge"},
+  "stock.counted": {"en": "Counted", "ru": "Насчитано", "cs": "Napočítáno", "pl": "Policzono", "de": "Gezählt"},
+  "stock.unitCost": {"en": "Price per unit", "ru": "Цена за единицу", "cs": "Cena za jednotku", "pl": "Cena za jednostkę", "de": "Preis pro Einheit"},
+  "stock.salePrice": {"en": "Sale price per unit (empty = product price)", "ru": "Цена продажи за единицу (пусто — цена товара)", "cs": "Prodejní cena za jednotku (prázdné = cena zboží)", "pl": "Cena sprzedaży za jednostkę (puste = cena produktu)", "de": "Verkaufspreis pro Einheit (leer = Produktpreis)"},
+  "stock.supplier": {"en": "Supplier", "ru": "Поставщик", "cs": "Dodavatel", "pl": "Dostawca", "de": "Lieferant"},
+  "stock.paymentMethod": {"en": "Payment method", "ru": "Способ оплаты", "cs": "Způsob platby", "pl": "Metoda płatności", "de": "Zahlungsart"},
+  "stock.save": {"en": "Save", "ru": "Сохранить", "cs": "Uložit", "pl": "Zapisz", "de": "Speichern"},
+  "stock.sales": {"en": "Sales", "ru": "Продажи", "cs": "Prodeje", "pl": "Sprzedaż", "de": "Verkäufe"},
+  "stock.void": {"en": "Void", "ru": "Отменить", "cs": "Zrušit", "pl": "Anuluj", "de": "Stornieren"},
+  "stock.voidReason": {"en": "Why is the sale voided?", "ru": "Почему отменяется продажа?", "cs": "Proč se prodej ruší?", "pl": "Dlaczego sprzedaż jest anulowana?", "de": "Warum wird der Verkauf storniert?"},
+  "stock.journal": {"en": "Stock journal", "ru": "Журнал склада", "cs": "Skladový deník", "pl": "Dziennik magazynu", "de": "Lagerjournal"},
+  "stock.failed": {"en": "Could not save", "ru": "Не удалось сохранить", "cs": "Nepodařilo se uložit", "pl": "Nie udało się zapisać", "de": "Konnte nicht gespeichert werden"},
   "accounts.line.import": {"en": "Bank line", "ru": "Строка банка", "cs": "Řádek z banky", "pl": "Pozycja z banku", "de": "Bankzeile"},
   "accounts.import": {"en": "Import statement", "ru": "Загрузить выписку", "cs": "Nahrát výpis", "pl": "Wczytaj wyciąg", "de": "Auszug importieren"},
   "accounts.importFile": {"en": "Statement file (CSV or ABO/GPC)", "ru": "Файл выписки (CSV или ABO/GPC)", "cs": "Soubor výpisu (CSV nebo ABO/GPC)", "pl": "Plik wyciągu (CSV lub ABO/GPC)", "de": "Auszugsdatei (CSV oder ABO/GPC)"},

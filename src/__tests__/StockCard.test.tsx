@@ -32,7 +32,7 @@ it('shows the locations, the journal and the sales', async () => {
   renderWithProviders(<StockCard products={products} canManage />)
   expect(await screen.findByText('Reception')).toBeInTheDocument()
   expect(await screen.findByText(/Wella/)).toBeInTheDocument()
-  expect(screen.getByText(/Receipt/)).toBeInTheDocument()
+  expect(within(screen.getByRole('region', { name: 'Stock journal' })).getByText(/Receipt/)).toBeInTheDocument()
   const sales = screen.getByRole('region', { name: 'Sales' })
   expect(within(sales).getByText(/Hair oil/)).toBeInTheDocument()
 })
