@@ -8,6 +8,7 @@ import LoadingSpinner from '../components/LoadingSpinner'
 import Tabs from '../ui/Tabs'
 import { formatDays } from '../utils/plural'
 import LoyaltyAnalytics from './LoyaltyAnalytics'
+import PromoCodesCard from '../components/loyalty/PromoCodesCard'
 import GiftOffers from '../components/loyalty/GiftOffers'
 import { showDay } from '../utils/dates'
 import FormError from '../components/FormError'
@@ -15,7 +16,7 @@ import { apiErrorMessage, validationMessage } from '../api/errors'
 import type { TranslationKey } from '../i18n/translations'
 import Button from '../ui/Button'
 
-type TabType = 'program' | 'levels' | 'promotions' | 'transactions' | 'analytics' | 'gifts'
+type TabType = 'program' | 'levels' | 'promotions' | 'promo' | 'transactions' | 'analytics' | 'gifts'
 
 interface LoyaltyProgram {
   id: number
@@ -221,6 +222,7 @@ export default function Loyalty() {
     { id: 'program', label: t('loyalty.program_settings') },
     { id: 'levels', label: t('loyalty.levels') },
     { id: 'promotions', label: t('loyalty.promotions') },
+    ...(isAdmin ? [{ id: 'promo' as TabType, label: t('loyalty.promoCodes') }] : []),
     { id: 'transactions', label: t('loyalty.transactions') },
     { id: 'analytics', label: t('analytics.title') },
     ...(isAdmin ? [{ id: 'gifts' as TabType, label: t('gift.tab') }] : []),
@@ -1253,6 +1255,7 @@ export default function Loyalty() {
       )}
 
       {}
+      {activeTab === 'promo' && isAdmin && <PromoCodesCard />}
       {activeTab === 'gifts' && isAdmin && <GiftOffers canReverse={isAdmin} />}
     </div>
   )

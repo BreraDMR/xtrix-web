@@ -1046,6 +1046,23 @@ export type TranslationKey =
   | 'visits.chainEnd'
   | 'visits.selectPaymentMethod'
   | 'visits.promoCode'
+  | 'promoCodes.title'
+  | 'promoCodes.hint'
+  | 'promoCodes.empty'
+  | 'promoCodes.failed'
+  | 'promoCodes.uses'
+  | 'promoCodes.until'
+  | 'promoCodes.active'
+  | 'promoCodes.code'
+  | 'promoCodes.kind'
+  | 'promoCodes.kindPercent'
+  | 'promoCodes.kindAmount'
+  | 'promoCodes.value'
+  | 'promoCodes.endsOn'
+  | 'promoCodes.maxUses'
+  | 'promoCodes.oncePerClient'
+  | 'promoCodes.add'
+  | 'loyalty.promoCodes'
   | 'visits.promoCodeHint'
   | 'visits.paymentOther'
   | 'visits.clientList'
@@ -4201,6 +4218,23 @@ const translations: Record<TranslationKey, Record<Locale, string>> = {
   'visits.chainTotal': { en: 'Total', ru: 'Итого', cs: 'Celkem', pl: 'Razem', de: 'Gesamt' },
   'visits.chainDuration': { en: 'Total duration', ru: 'Общая длительность', cs: 'Celková délka', pl: 'Łączny czas trwania', de: 'Gesamtdauer' },
   'visits.chainEnd': { en: 'Ends around', ru: 'Окончание около', cs: 'Konec kolem', pl: 'Zakończenie około', de: 'Ende ca.' },
+  'promoCodes.title': { en: 'Promo codes', ru: 'Промокоды', cs: 'Promo kódy', pl: 'Kody rabatowe', de: 'Aktionscodes' },
+  'promoCodes.hint': { en: 'A code takes its discount off a visit at payment. Codes and bonuses together stay under the program limit; one code per visit.', ru: 'Код снимает скидку с визита при оплате. Коды и бонусы вместе — не больше лимита программы; один код на визит.', cs: 'Kód odečte slevu z návštěvy při platbě. Kódy a bonusy dohromady nepřesáhnou limit programu; jeden kód na návštěvu.', pl: 'Kod odejmuje rabat od wizyty przy płatności. Kody i bonusy razem nie przekraczają limitu programu; jeden kod na wizytę.', de: 'Ein Code zieht beim Bezahlen einen Rabatt vom Termin ab. Codes und Boni zusammen bleiben im Programmlimit; ein Code pro Termin.' },
+  'promoCodes.empty': { en: 'No codes yet.', ru: 'Кодов пока нет.', cs: 'Zatím žádné kódy.', pl: 'Na razie brak kodów.', de: 'Noch keine Codes.' },
+  'promoCodes.failed': { en: 'The code was not saved', ru: 'Код не сохранился', cs: 'Kód se neuložil', pl: 'Kod nie został zapisany', de: 'Der Code wurde nicht gespeichert' },
+  'promoCodes.uses': { en: 'Used', ru: 'Применён', cs: 'Použit', pl: 'Użyty', de: 'Benutzt' },
+  'promoCodes.until': { en: 'until', ru: 'до', cs: 'do', pl: 'do', de: 'bis' },
+  'promoCodes.active': { en: 'Active', ru: 'Действует', cs: 'Aktivní', pl: 'Aktywny', de: 'Aktiv' },
+  'promoCodes.code': { en: 'Code', ru: 'Код', cs: 'Kód', pl: 'Kod', de: 'Code' },
+  'promoCodes.kind': { en: 'Kind', ru: 'Вид', cs: 'Druh', pl: 'Rodzaj', de: 'Art' },
+  'promoCodes.kindPercent': { en: 'Percent of the price', ru: 'Процент от цены', cs: 'Procento z ceny', pl: 'Procent ceny', de: 'Prozent vom Preis' },
+  'promoCodes.kindAmount': { en: 'Amount in the salon currency', ru: 'Сумма в валюте салона', cs: 'Částka v měně salonu', pl: 'Kwota w walucie salonu', de: 'Betrag in Salonwährung' },
+  'promoCodes.value': { en: 'Discount', ru: 'Скидка', cs: 'Sleva', pl: 'Rabat', de: 'Rabatt' },
+  'promoCodes.endsOn': { en: 'Valid until', ru: 'Действует до', cs: 'Platí do', pl: 'Ważny do', de: 'Gültig bis' },
+  'promoCodes.maxUses': { en: 'Uses in total', ru: 'Всего применений', cs: 'Použití celkem', pl: 'Użyć łącznie', de: 'Einlösungen insgesamt' },
+  'promoCodes.oncePerClient': { en: 'Once per client', ru: 'Один раз на клиента', cs: 'Jednou na klienta', pl: 'Raz na klienta', de: 'Einmal pro Kunde' },
+  'promoCodes.add': { en: 'Add code', ru: 'Добавить код', cs: 'Přidat kód', pl: 'Dodaj kod', de: 'Code hinzufügen' },
+  'loyalty.promoCodes': { en: 'Promo codes', ru: 'Промокоды', cs: 'Promo kódy', pl: 'Kody rabatowe', de: 'Aktionscodes' },
   'visits.promoCode': { en: 'Promo code', ru: 'Промокод', cs: 'Promo kód', pl: 'Kod rabatowy', de: 'Aktionscode' },
   'visits.promoCodeHint': { en: 'Applied when the visit is saved, before bonuses; both together stay under the loyalty limit', ru: 'Применится при сохранении, до бонусов; вместе они не больше лимита лояльности', cs: 'Uplatní se při uložení, před bonusy; dohromady nepřesáhnou limit věrnostního programu', pl: 'Zostanie zastosowany przy zapisie, przed bonusami; razem nie przekroczą limitu lojalności', de: 'Wird beim Speichern vor den Boni angewendet; zusammen bleiben sie im Treue-Limit' },
   'visits.selectPaymentMethod': { en: 'Select payment method', ru: 'Выберите способ оплаты', cs: 'Vyberte způsob platby', pl: 'Wybierz metodę płatności', de: 'Zahlungsart auswählen' },
