@@ -4346,6 +4346,161 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/stock/counts": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** A stock count at one location: the differences go to the journal */
+        post: operations["count_stock_counts_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/stock/locations": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The salon's extra stock locations */
+        get: operations["list_locations_stock_locations_get"];
+        put?: never;
+        /** Add a stock location */
+        post: operations["create_location_stock_locations_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/stock/locations/{location_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Archive an empty stock location */
+        delete: operations["archive_location_stock_locations__location_id__delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/stock/movements": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The stock journal, newest first */
+        get: operations["movements_stock_movements_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/stock/products/{product_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** A product's stock by location */
+        get: operations["product_levels_stock_products__product_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/stock/receipts": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Receive stock (a purchase) */
+        post: operations["receive_stock_receipts_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/stock/sales": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Product sales, newest first */
+        get: operations["list_sales_stock_sales_get"];
+        put?: never;
+        /** Sell a product: stock off a location, money onto the account of the payment method */
+        post: operations["sell_stock_sales_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/stock/sales/{sale_id}/void": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Void a sale: stock back, money off */
+        post: operations["void_sale_stock_sales__sale_id__void_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/stock/transfers": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Move stock between locations */
+        post: operations["transfer_stock_transfers_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/subscriptions/": {
         parameters: {
             query?: never;
@@ -9253,7 +9408,7 @@ export interface components {
              */
             external_ref: string;
             /** Match Kind */
-            match_kind?: ("visit" | "expense" | "transfer" | "entry") | null;
+            match_kind?: ("visit" | "sale" | "expense" | "transfer" | "entry") | null;
             /** Match Ref Id */
             match_ref_id?: number | null;
             /** Note */
@@ -11238,6 +11393,87 @@ export interface components {
              * Format: date-time
              */
             updated_at: string;
+        };
+        /** ProductSaleIn */
+        ProductSaleIn: {
+            /** Client Id */
+            client_id?: number | null;
+            /**
+             * Client Request Id
+             * @description The same id with the same body returns the same sale
+             */
+            client_request_id?: string | null;
+            /**
+             * Location Id
+             * @description null = the main location
+             */
+            location_id?: number | null;
+            /** Note */
+            note?: string | null;
+            /**
+             * Payment Method
+             * @enum {string}
+             */
+            payment_method: "cash" | "card" | "transfer" | "other";
+            /** Product Id */
+            product_id: number;
+            /** Quantity */
+            quantity: number | string;
+            /**
+             * Unit Price
+             * @description Defaults to the product's price; required when it has none
+             */
+            unit_price?: number | string | null;
+            /** Visit Id */
+            visit_id?: number | null;
+        };
+        /** ProductSaleOut */
+        ProductSaleOut: {
+            /** Client Id */
+            client_id?: number | null;
+            /** Currency */
+            currency: string;
+            /** Id */
+            id: number;
+            /** Location Id */
+            location_id?: number | null;
+            /** Note */
+            note?: string | null;
+            /** Payment Method */
+            payment_method: string;
+            /** Product Id */
+            product_id: number;
+            /** Quantity */
+            quantity: string;
+            /**
+             * Sold At
+             * Format: date-time
+             */
+            sold_at: string;
+            /** Total */
+            total: string;
+            /** Unit Price */
+            unit_price: string;
+            /** Visit Id */
+            visit_id?: number | null;
+            /** Void Reason */
+            void_reason?: string | null;
+            /** Voided */
+            voided: boolean;
+        };
+        /** ProductSaleVoidIn */
+        ProductSaleVoidIn: {
+            /** Reason */
+            reason: string;
+        };
+        /** ProductStockLevelsOut */
+        ProductStockLevelsOut: {
+            /** Levels */
+            levels: components["schemas"]["StockLevelOut"][];
+            /** Product Id */
+            product_id: number;
+            /** Total */
+            total: string;
         };
         /** ProductStockOut */
         ProductStockOut: {
@@ -13576,7 +13812,7 @@ export interface components {
              * Kind
              * @enum {string}
              */
-            kind: "visit" | "expense" | "transfer" | "entry" | "import";
+            kind: "visit" | "sale" | "expense" | "transfer" | "entry" | "import";
             /** Note */
             note?: string | null;
             /** Ref Id */
@@ -13590,6 +13826,125 @@ export interface components {
             lines: components["schemas"]["StatementLine"][];
             /** Opening Balance */
             opening_balance: string;
+        };
+        /** StockCountIn */
+        StockCountIn: {
+            /** Lines */
+            lines: components["schemas"]["StockCountLine"][];
+            /**
+             * Location Id
+             * @description null = the main location
+             */
+            location_id?: number | null;
+            /** Note */
+            note?: string | null;
+        };
+        /** StockCountLine */
+        StockCountLine: {
+            /** Counted */
+            counted: number | string;
+            /** Product Id */
+            product_id: number;
+        };
+        /** StockCountResult */
+        StockCountResult: {
+            /** Before */
+            before: string;
+            /** Counted */
+            counted: string;
+            /** Difference */
+            difference: string;
+            /** Product Id */
+            product_id: number;
+        };
+        /** StockLevelOut */
+        StockLevelOut: {
+            /**
+             * Location Id
+             * @description null = the main location
+             */
+            location_id?: number | null;
+            /** Name */
+            name?: string | null;
+            /** Quantity */
+            quantity: string;
+        };
+        /** StockLocationIn */
+        StockLocationIn: {
+            /** Name */
+            name: string;
+        };
+        /** StockLocationOut */
+        StockLocationOut: {
+            /** Id */
+            id: number;
+            /** Name */
+            name: string;
+        };
+        /** StockMovementOut */
+        StockMovementOut: {
+            /** Currency */
+            currency?: string | null;
+            /** From Location Id */
+            from_location_id?: number | null;
+            /** Id */
+            id: number;
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "receipt" | "transfer" | "count" | "sale" | "return";
+            /** Note */
+            note?: string | null;
+            /**
+             * Occurred At
+             * Format: date-time
+             */
+            occurred_at: string;
+            /** Product Id */
+            product_id: number;
+            /** Quantity */
+            quantity: string;
+            /** Supplier */
+            supplier?: string | null;
+            /** To Location Id */
+            to_location_id?: number | null;
+            /** Unit Cost */
+            unit_cost?: string | null;
+        };
+        /** StockReceiptIn */
+        StockReceiptIn: {
+            /**
+             * Location Id
+             * @description null = the main location
+             */
+            location_id?: number | null;
+            /** Note */
+            note?: string | null;
+            /** Product Id */
+            product_id: number;
+            /** Quantity */
+            quantity: number | string;
+            /** Supplier */
+            supplier?: string | null;
+            /**
+             * Unit Cost
+             * @description Purchase price per unit, in the salon currency
+             */
+            unit_cost?: number | string | null;
+        };
+        /** StockTransferIn */
+        StockTransferIn: {
+            /** From Location Id */
+            from_location_id?: number | null;
+            /** Note */
+            note?: string | null;
+            /** Product Id */
+            product_id: number;
+            /** Quantity */
+            quantity: number | string;
+            /** To Location Id */
+            to_location_id?: number | null;
         };
         /** SubscriptionAccessOut */
         SubscriptionAccessOut: {
@@ -26255,6 +26610,389 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["SpecialistProfileOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    count_stock_counts_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["StockCountIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StockCountResult"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_locations_stock_locations_get: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StockLocationOut"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    create_location_stock_locations_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["StockLocationIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StockLocationOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    archive_location_stock_locations__location_id__delete: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path: {
+                location_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    movements_stock_movements_get: {
+        parameters: {
+            query?: {
+                product_id?: number | null;
+                limit?: number;
+            };
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StockMovementOut"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    product_levels_stock_products__product_id__get: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path: {
+                product_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProductStockLevelsOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    receive_stock_receipts_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["StockReceiptIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StockMovementOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_sales_stock_sales_get: {
+        parameters: {
+            query?: {
+                date_from?: string | null;
+                date_to?: string | null;
+                limit?: number;
+            };
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProductSaleOut"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    sell_stock_sales_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ProductSaleIn"];
+            };
+        };
+        responses: {
+            /** @description The same client_request_id again: the sale made before */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProductSaleOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    void_sale_stock_sales__sale_id__void_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path: {
+                sale_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ProductSaleVoidIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProductSaleOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    transfer_stock_transfers_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["StockTransferIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StockMovementOut"];
                 };
             };
             /** @description Validation Error */
