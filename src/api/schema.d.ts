@@ -2973,6 +2973,58 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/loyalty/promo-codes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The salon's promo codes with their uses */
+        get: operations["list_codes_loyalty_promo_codes_get"];
+        put?: never;
+        /** Make a promo code */
+        post: operations["create_code_loyalty_promo_codes_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/loyalty/promo-codes/apply": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Take a code's discount off a visit */
+        post: operations["apply_code_loyalty_promo_codes_apply_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/loyalty/promo-codes/{code_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** Switch a code off or change its end and limit */
+        patch: operations["update_code_loyalty_promo_codes__code_id__patch"];
+        trace?: never;
+    };
     "/loyalty/promotions": {
         parameters: {
             query?: never;
@@ -11706,6 +11758,90 @@ export interface components {
              * @constant
              */
             value_basis: "quoted_service_price";
+        };
+        /** PromoCodeApplied */
+        PromoCodeApplied: {
+            /** Currency */
+            currency: string;
+            /** Discount Amount */
+            discount_amount: string;
+            /** Promo Code Id */
+            promo_code_id: number;
+        };
+        /** PromoCodeApply */
+        PromoCodeApply: {
+            /** Client Id */
+            client_id: number;
+            /** Code */
+            code: string;
+            /** Visit Id */
+            visit_id: number;
+        };
+        /** PromoCodeCreate */
+        PromoCodeCreate: {
+            /**
+             * Amount
+             * @description Discount in the salon currency
+             */
+            amount?: number | string | null;
+            /**
+             * Code
+             * @description Letters, digits, - and _; case does not matter
+             */
+            code: string;
+            /** Ends On */
+            ends_on?: string | null;
+            /**
+             * Max Uses
+             * @description Across all clients; empty = no limit
+             */
+            max_uses?: number | null;
+            /**
+             * Once Per Client
+             * @default true
+             */
+            once_per_client: boolean;
+            /**
+             * Percent
+             * @description Discount in % of the visit price
+             */
+            percent?: number | string | null;
+            /** Starts On */
+            starts_on?: string | null;
+        };
+        /** PromoCodeOut */
+        PromoCodeOut: {
+            /** Amount */
+            amount: string | null;
+            /** Code */
+            code: string;
+            /** Currency */
+            currency: string | null;
+            /** Ends On */
+            ends_on: string | null;
+            /** Id */
+            id: number;
+            /** Is Active */
+            is_active: boolean;
+            /** Max Uses */
+            max_uses: number | null;
+            /** Once Per Client */
+            once_per_client: boolean;
+            /** Percent */
+            percent: string | null;
+            /** Starts On */
+            starts_on: string | null;
+            /** Uses */
+            uses: number;
+        };
+        /** PromoCodeUpdate */
+        PromoCodeUpdate: {
+            /** Ends On */
+            ends_on?: string | null;
+            /** Is Active */
+            is_active?: boolean | null;
+            /** Max Uses */
+            max_uses?: number | null;
         };
         /** PromotionEffectivenessItem */
         PromotionEffectivenessItem: {
@@ -23436,6 +23572,144 @@ export interface operations {
                 };
                 content: {
                     "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_codes_loyalty_promo_codes_get: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PromoCodeOut"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    create_code_loyalty_promo_codes_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PromoCodeCreate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PromoCodeOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    apply_code_loyalty_promo_codes_apply_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PromoCodeApply"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PromoCodeApplied"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    update_code_loyalty_promo_codes__code_id__patch: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path: {
+                code_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PromoCodeUpdate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PromoCodeOut"];
                 };
             };
             /** @description Validation Error */
