@@ -250,3 +250,12 @@ it.each(['start','end'] as const)('rejects a manually entered spring-gap %s inst
  await waitFor(()=>expect(screen.getByRole('alert')).toHaveTextContent('This local time does not exist. Choose another time.'));
  expect(api.post).not.toHaveBeenCalled();
 })
+
+it('records a visit paid by bank transfer as a transfer', async () => {
+  serve()
+  renderWithProviders(<VisitForm visitId={21} onSuccess={() => {}} onCancel={() => {}} />)
+  await noteEdit()
+  await userEvent.type(priceInput(), '25')
+  await userEvent.selectOptions(screen.getByRole('option', { name: 'Bank Transfer' }).closest('select')!, 'transfer')
+  expect(await save()).toMatchObject({ price: 25, payment_method: 'transfer' })
+})
