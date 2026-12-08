@@ -2425,6 +2425,27 @@ export type TranslationKey =
   | 'accounts.line.expense'
   | 'accounts.line.transfer'
   | 'accounts.line.entry'
+  | 'plan.title'
+  | 'plan.revenue'
+  | 'plan.visits'
+  | 'plan.otherCurrency'
+  | 'plan.revenueTarget'
+  | 'plan.visitsTarget'
+  | 'plan.save'
+  | 'plan.failed'
+  | 'sources.title'
+  | 'sources.tab'
+  | 'sources.source'
+  | 'sources.campaign'
+  | 'sources.visits'
+  | 'sources.completed'
+  | 'sources.lost'
+  | 'sources.revenue'
+  | 'sources.review'
+  | 'sources.kind.online'
+  | 'sources.kind.staff'
+  | 'sources.kind.import'
+  | 'sources.kind.unknown'
   | 'accounts.line.sale'
   | 'stock.title'
   | 'stock.hint'
@@ -6907,6 +6928,27 @@ const translations: Record<TranslationKey, Record<Locale, string>> = {
   "accounts.line.expense": {"en": "Expense #{id}", "ru": "Расход №{id}", "cs": "Výdaj č. {id}", "pl": "Wydatek nr {id}", "de": "Ausgabe Nr. {id}"},
   "accounts.line.transfer": {"en": "Transfer", "ru": "Перевод", "cs": "Převod", "pl": "Przelew", "de": "Übertrag"},
   "accounts.line.entry": {"en": "Correction", "ru": "Поправка", "cs": "Oprava", "pl": "Korekta", "de": "Korrektur"},
+  "plan.title": {"en": "Plan and fact", "ru": "План и факт", "cs": "Plán a skutečnost", "pl": "Plan i wykonanie", "de": "Plan und Ist"},
+  "plan.revenue": {"en": "Revenue", "ru": "Выручка", "cs": "Tržby", "pl": "Przychód", "de": "Umsatz"},
+  "plan.visits": {"en": "Completed visits", "ru": "Пришедшие визиты", "cs": "Uskutečněné návštěvy", "pl": "Zrealizowane wizyty", "de": "Durchgeführte Termine"},
+  "plan.otherCurrency": {"en": "{n} visit(s) in another currency are not in the revenue", "ru": "Визитов в другой валюте: {n} — в выручку не входят", "cs": "Návštěvy v jiné měně: {n} — nejsou v tržbách", "pl": "Wizyty w innej walucie: {n} — nie wliczone w przychód", "de": "{n} Termin(e) in anderer Währung sind nicht im Umsatz"},
+  "plan.revenueTarget": {"en": "Revenue plan", "ru": "План выручки", "cs": "Plán tržeb", "pl": "Plan przychodu", "de": "Umsatzplan"},
+  "plan.visitsTarget": {"en": "Visits plan", "ru": "План визитов", "cs": "Plán návštěv", "pl": "Plan wizyt", "de": "Terminplan"},
+  "plan.save": {"en": "Save plan", "ru": "Сохранить план", "cs": "Uložit plán", "pl": "Zapisz plan", "de": "Plan speichern"},
+  "plan.failed": {"en": "Could not save the plan", "ru": "Не удалось сохранить план", "cs": "Plán se nepodařilo uložit", "pl": "Nie udało się zapisać planu", "de": "Plan konnte nicht gespeichert werden"},
+  "sources.title": {"en": "Where visits came from", "ru": "Откуда пришли визиты", "cs": "Odkud přišly návštěvy", "pl": "Skąd przyszły wizyty", "de": "Woher die Termine kamen"},
+  "sources.tab": {"en": "Sources and plan", "ru": "Источники и план", "cs": "Zdroje a plán", "pl": "Źródła i plan", "de": "Quellen und Plan"},
+  "sources.source": {"en": "Source", "ru": "Источник", "cs": "Zdroj", "pl": "Źródło", "de": "Quelle"},
+  "sources.campaign": {"en": "Campaign (UTM)", "ru": "Кампания (UTM)", "cs": "Kampaň (UTM)", "pl": "Kampania (UTM)", "de": "Kampagne (UTM)"},
+  "sources.visits": {"en": "Booked", "ru": "Записано", "cs": "Rezervováno", "pl": "Zarezerwowano", "de": "Gebucht"},
+  "sources.completed": {"en": "Came", "ru": "Пришли", "cs": "Přišli", "pl": "Przyszli", "de": "Gekommen"},
+  "sources.lost": {"en": "Cancelled or no-show", "ru": "Отмены и неявки", "cs": "Zrušeno nebo nepřišli", "pl": "Odwołane lub nieobecni", "de": "Storniert oder nicht erschienen"},
+  "sources.revenue": {"en": "Revenue", "ru": "Выручка", "cs": "Tržby", "pl": "Przychód", "de": "Umsatz"},
+  "sources.review": {"en": "needs review", "ru": "нужна проверка", "cs": "nutná kontrola", "pl": "do sprawdzenia", "de": "prüfen"},
+  "sources.kind.online": {"en": "Online booking", "ru": "Онлайн-запись", "cs": "Online rezervace", "pl": "Rezerwacja online", "de": "Online-Buchung"},
+  "sources.kind.staff": {"en": "Made in the CRM", "ru": "Заведено в CRM", "cs": "Zadáno v CRM", "pl": "Dodane w CRM", "de": "Im CRM angelegt"},
+  "sources.kind.import": {"en": "Imported", "ru": "Импорт", "cs": "Import", "pl": "Import", "de": "Import"},
+  "sources.kind.unknown": {"en": "Unknown", "ru": "Неизвестно", "cs": "Neznámé", "pl": "Nieznane", "de": "Unbekannt"},
   "accounts.line.sale": {"en": "Product sale #{id}", "ru": "Продажа товара №{id}", "cs": "Prodej zboží č. {id}", "pl": "Sprzedaż produktu nr {id}", "de": "Produktverkauf Nr. {id}"},
   "stock.title": {"en": "Stock by location", "ru": "Склад по местам", "cs": "Sklad podle míst", "pl": "Magazyn według miejsc", "de": "Lager nach Orten"},
   "stock.hint": {"en": "The main location holds whatever the other locations do not. Receipts, transfers, counts and sales go to the journal.", "ru": "На основном складе — всё, что не лежит на других. Приходы, перемещения, пересчёты и продажи попадают в журнал.", "cs": "Na hlavním skladu je vše, co není na ostatních. Příjmy, přesuny, inventury a prodeje jdou do deníku.", "pl": "W głównym magazynie jest wszystko, czego nie ma w innych. Przyjęcia, przesunięcia, inwentaryzacje i sprzedaż trafiają do dziennika.", "de": "Im Hauptlager liegt alles, was nicht in anderen Lagern ist. Eingänge, Umlagerungen, Inventuren und Verkäufe kommen ins Journal."},
