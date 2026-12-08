@@ -2084,6 +2084,12 @@ export type TranslationKey =
   | 'features.campaigns'
   | 'features.questionnaires'
   | 'features.assistant'
+  | 'features.client_fields'
+  | 'features.client_segments'
+  | 'features.reviews'
+  | 'features.visit_series'
+  | 'features.resources'
+  | 'features.group_classes'
   | 'business.tabs.label'
   | 'business.tabs.profile'
   | 'business.tabs.features'
@@ -5826,6 +5832,12 @@ const translations: Record<TranslationKey, Record<Locale, string>> = {
   'features.campaigns': { en: 'Campaigns', ru: 'Рассылки', cs: 'Kampaně', pl: 'Kampanie', de: 'Kampagnen' },
   'features.questionnaires': { en: 'Questionnaires', ru: 'Анкеты', cs: 'Dotazníky', pl: 'Kwestionariusze', de: 'Fragebögen' },
   'features.assistant': { en: 'AI assistant', ru: 'ИИ-ассистент', cs: 'AI asistent', pl: 'Asystent AI', de: 'KI-Assistent' },
+  'features.client_fields': { en: 'Custom client fields', ru: 'Свои поля клиента', cs: 'Vlastní pole klienta', pl: 'Własne pola klienta', de: 'Eigene Kundenfelder' },
+  'features.client_segments': { en: 'Client segments', ru: 'Сегменты клиентов', cs: 'Segmenty klientů', pl: 'Segmenty klientów', de: 'Kundensegmente' },
+  'features.reviews': { en: 'Reviews', ru: 'Отзывы', cs: 'Recenze', pl: 'Opinie', de: 'Bewertungen' },
+  'features.visit_series': { en: 'Recurring visits', ru: 'Повторяющиеся записи', cs: 'Opakované návštěvy', pl: 'Wizyty cykliczne', de: 'Wiederkehrende Termine' },
+  'features.resources': { en: 'Rooms and equipment', ru: 'Кабинеты и оборудование', cs: 'Místnosti a vybavení', pl: 'Gabinety i sprzęt', de: 'Räume und Ausstattung' },
+  'features.group_classes': { en: 'Group classes', ru: 'Групповые занятия', cs: 'Skupinové lekce', pl: 'Zajęcia grupowe', de: 'Gruppenkurse' },
   'business.tabs.label': { en: 'Business sections', ru: 'Разделы салона', cs: 'Sekce salonu', pl: 'Sekcje salonu', de: 'Salonbereiche' },
   'business.tabs.profile': { en: 'Profile', ru: 'Профиль', cs: 'Profil', pl: 'Profil', de: 'Profil' },
   'business.tabs.features': { en: 'Features', ru: 'Функции', cs: 'Funkce', pl: 'Funkcje', de: 'Funktionen' },
