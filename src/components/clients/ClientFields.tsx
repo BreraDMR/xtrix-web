@@ -10,6 +10,7 @@ import Button from '../../ui/Button'
 import { CLIENT_FIELDS_KEY } from '../business/clientFields'
 import FieldInput from './FieldInput'
 import { emptyValue as empty, type FieldValue as Value } from './fieldValue'
+import { useFeatureOn } from '../../hooks/useFeatures'
 
 type Field = Schema<'ClientFieldOut'>
 type FieldValue = Schema<'ClientFieldValueOut'>
@@ -20,7 +21,8 @@ type Where = 'card' | 'visit'
 type Props = { clientId: number; where?: Where; className?: string }
 
 export default function ClientFields({ clientId, where = 'card', className = '' }: Props) {
-  return <ClientFieldsEditor key={clientId} clientId={clientId} where={where} className={className} />
+  const on = useFeatureOn('client_fields')
+  return on ? <ClientFieldsEditor key={clientId} clientId={clientId} where={where} className={className} /> : null
 }
 
 function ClientFieldsEditor({ clientId, where, className }: Required<Props>) {

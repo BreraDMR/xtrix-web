@@ -18,6 +18,7 @@ import type {
   NotificationTestOut,
 } from '../api/types'
 import Button from '../ui/Button'
+import { useFeatureOn } from '../hooks/useFeatures'
 
 const SETTINGS_KEY = ['notification-settings']
 
@@ -41,6 +42,7 @@ const DEFAULT_SWITCHES: Switches = {
 }
 
 export default function NotificationSettings() {
+  const reviewsOn = useFeatureOn('reviews')
   const { t } = useTranslation()
   const queryClient = useQueryClient()
   const { data: business } = useMyBusiness()
@@ -379,7 +381,7 @@ export default function NotificationSettings() {
 
       <MessageTemplatesCard />
 
-      <ReviewsCard />
+      {reviewsOn && <ReviewsCard />}
 
       <DeliveryLog />
     </div>

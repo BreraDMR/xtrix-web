@@ -17,6 +17,7 @@ import QuestionnaireAnswers from './clients/QuestionnaireAnswers'
 import { useTranslation } from '../hooks/useTranslation'
 import Button from '../ui/Button'
 import { LuChevronDown } from 'react-icons/lu'
+import { useFeatureOn } from '../hooks/useFeatures'
 
 interface VisitFormProps {
   visitId?: number
@@ -102,6 +103,7 @@ export default function VisitForm({ visitId, onSuccess, onCancel, initialDateSta
   const [savedWithGiftError, setSavedWithGiftError] = useState(false)
   // H1: a new visit can repeat; an existing one may belong to a series
   const [repeat, setRepeat] = useState<'' | 'day' | 'week' | 'week2'>('')
+  const seriesOn = useFeatureOn('visit_series')
   const [repeatCount, setRepeatCount] = useState('4')
   const [seriesNote, setSeriesNote] = useState<string | null>(null)
   const [seriesId, setSeriesId] = useState<number | null>(null)
@@ -1454,7 +1456,7 @@ export default function VisitForm({ visitId, onSuccess, onCancel, initialDateSta
         </div>
       )}
 
-      {!visitId && (
+      {!visitId && seriesOn && (
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
           <div>
             <label htmlFor={fid('repeat')} className={labelClass}>{t('visits.repeat')}</label>
@@ -1477,7 +1479,7 @@ export default function VisitForm({ visitId, onSuccess, onCancel, initialDateSta
         </div>
       )}
 
-      {visitId && seriesId != null && (
+      {visitId && seriesId != null && seriesOn && (
         <div className="flex flex-wrap items-center justify-between gap-2 rounded-md border border-[var(--workspace-line)] p-3 text-sm">
           <span>{t('visits.inSeries')}</span>
           <Button variant="secondary" disabled={seriesCancelling} onClick={async () => {

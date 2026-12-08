@@ -30,3 +30,9 @@ export function featureIsOn(features: FeatureStateOut[] | null | undefined, key:
   if (!Array.isArray(features)) return true
   return features.find(feature => feature.key === key)?.enabled ?? true
 }
+
+// One switch for a screen part: hide it instead of letting it run into the API's 403.
+export function useFeatureOn(key: string) {
+  const { data } = useFeatures()
+  return featureIsOn(data, key)
+}

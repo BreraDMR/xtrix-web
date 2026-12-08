@@ -25,8 +25,11 @@ import SharedClientsCard from '../components/business/SharedClientsCard'
 import ClientFieldsCard from '../components/business/ClientFieldsCard'
 import ResourcesCard from '../components/business/ResourcesCard'
 import ClientTagsCard from '../components/business/ClientTagsCard'
+import { useFeatureOn } from '../hooks/useFeatures'
 
 export default function Business() {
+  const fieldsOn = useFeatureOn('client_fields')
+  const resourcesOn = useFeatureOn('resources')
   const { user } = useAuthStore()
   const { t } = useTranslation()
   const labels = useLabels()
@@ -173,9 +176,9 @@ export default function Business() {
           {user?.role === 'business_owner' && <OwnersCard />}
           {user?.role === 'business_owner' && <RolesCard />}
           {user?.role === 'business_owner' && <SharedClientsCard />}
-          {user?.role === 'business_owner' && <ClientFieldsCard />}
+          {user?.role === 'business_owner' && fieldsOn && <ClientFieldsCard />}
           {user?.role === 'business_owner' && <ClientTagsCard />}
-          {user?.role === 'business_owner' && <ResourcesCard />}
+          {user?.role === 'business_owner' && resourcesOn && <ResourcesCard />}
         </div>
         )}
         </>
