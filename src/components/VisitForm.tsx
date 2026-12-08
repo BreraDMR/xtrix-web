@@ -11,6 +11,7 @@ import { allPages } from '../api/allPages'
 import QueryError from './QueryError'
 import { useAuthStore } from '../store/authStore'
 import { useBusinessCurrency } from '../hooks/useBusinessCurrency'
+import { featureIsOn, useFeatures } from '../hooks/useFeatures'
 import { formatCurrency } from '../utils/currency'
 import LoadingSpinner from './LoadingSpinner'
 import QuestionnaireAnswers from './clients/QuestionnaireAnswers'
@@ -160,6 +161,10 @@ export default function VisitForm({ visitId, onSuccess, onCancel, initialDateSta
 
   const [pointsToUse, setPointsToUse] = useState<number>(0)
   const [cashbackToUse, setCashbackToUse] = useState<number>(0)
+  // I6a: a salon promo code, applied to the saved visit before the bonuses (they share one cap)
+  const [promoCode, setPromoCode] = useState('')
+  const { data: features } = useFeatures()
+  const loyaltyOn = featureIsOn(features, 'loyalty')
   
   const currentClientId = formData.client_id || selectedClient?.id
   // the client list carries the no-show counters, so staff see them before booking
@@ -760,9 +765,12 @@ export default function VisitForm({ visitId, onSuccess, onCancel, initialDateSta
           setSavedWithGiftError(true)
           return
         }
-      } else if (currentClientId && (pointsToUse > 0 || cashbackToUse > 0)) {
+      } else if (currentClientId && (promoCode.trim() || pointsToUse > 0 || cashbackToUse > 0)) {
         try {
-          await api.post('/loyalty/use-points', {
+          if (promoCode.trim()) {
+            await api.post('/loyalty/promo-codes/apply', { code: promoCode.trim(), visit_id: savedVisitId, client_id: currentClientId })
+          }
+          if (pointsToUse > 0 || cashbackToUse > 0) await api.post('/loyalty/use-points', {
             points_to_use: pointsToUse > 0 ? pointsToUse : undefined,
             cashback_to_use: cashbackToUse > 0 ? cashbackToUse : undefined,
             visit_id: savedVisitId,
@@ -793,7 +801,7 @@ export default function VisitForm({ visitId, onSuccess, onCancel, initialDateSta
   const customNameDiffers = customNameIsRare && Boolean(formData.service_name) && formData.service_name !== catalogName
   const hasMore = customNameIsRare || Boolean(currentClientId)
   // something in there is applied or broken - keep it in sight, don't let it fold away
-  const morePinned = Boolean(giftCertificate || giftError || pointsToUse > 0 || cashbackToUse > 0 ||
+  const morePinned = Boolean(giftCertificate || giftError || pointsToUse > 0 || cashbackToUse > 0 || promoCode ||
     (customNameIsRare && fieldErrors.service_name))
   const showMore = hasMore && (moreOpen || morePinned)
 
@@ -1451,6 +1459,14 @@ export default function VisitForm({ visitId, onSuccess, onCancel, initialDateSta
               </div>
             </div>
           )}
+          {currentClientId && loyaltyOn && !giftCertificate && (
+            <div className={sectionClass}>
+              <label htmlFor={fid('promo')} className={labelClass}>{t('visits.promoCode')}</label>
+              <input id={fid('promo')} value={promoCode} maxLength={32} autoComplete="off" className="ui-input max-w-60"
+                onChange={(e) => setPromoCode(e.target.value.replace(/\s/g, ''))} />
+              <p className={`mt-1 ${hintClass}`}>{t('visits.promoCodeHint')}</p>
+            </div>
+          )}
         </div>
       )}
 
@@ -1459,7 +1475,7 @@ export default function VisitForm({ visitId, onSuccess, onCancel, initialDateSta
           <div>
             <label htmlFor={fid('repeat')} className={labelClass}>{t('visits.repeat')}</label>
             <select id={fid('repeat')} value={repeat} className="ui-input"
-              disabled={Boolean(giftCertificate) || pointsToUse > 0 || cashbackToUse > 0}
+              disabled={Boolean(giftCertificate) || pointsToUse > 0 || cashbackToUse > 0 || Boolean(promoCode)}
               onChange={(e) => setRepeat(e.target.value as typeof repeat)}>
               <option value="">{t('visits.repeatNone')}</option>
               <option value="week">{t('visits.repeatWeekly')}</option>

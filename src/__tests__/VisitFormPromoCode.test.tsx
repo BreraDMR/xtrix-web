@@ -24,6 +24,7 @@ async function newVisitFor(code: string, points = 0) {
   await userEvent.selectOptions(client.closest('select')!, '3')
   const service = await screen.findByRole('option', { name: 'Massage (60 min)' })
   await userEvent.selectOptions(service.closest('select')!, '5')
+  await userEvent.click(screen.getByRole('button', { name: /more options/i }))
   const promo = await screen.findByLabelText('Promo code')
   await userEvent.type(promo, code)
   if (points) await userEvent.type(screen.getByLabelText(/points to use/i), String(points))

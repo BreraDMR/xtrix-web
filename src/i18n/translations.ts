@@ -1045,6 +1045,8 @@ export type TranslationKey =
   | 'visits.chainDuration'
   | 'visits.chainEnd'
   | 'visits.selectPaymentMethod'
+  | 'visits.promoCode'
+  | 'visits.promoCodeHint'
   | 'visits.paymentOther'
   | 'visits.clientList'
   | 'visits.clientSearch'
@@ -4199,6 +4201,8 @@ const translations: Record<TranslationKey, Record<Locale, string>> = {
   'visits.chainTotal': { en: 'Total', ru: 'Итого', cs: 'Celkem', pl: 'Razem', de: 'Gesamt' },
   'visits.chainDuration': { en: 'Total duration', ru: 'Общая длительность', cs: 'Celková délka', pl: 'Łączny czas trwania', de: 'Gesamtdauer' },
   'visits.chainEnd': { en: 'Ends around', ru: 'Окончание около', cs: 'Konec kolem', pl: 'Zakończenie około', de: 'Ende ca.' },
+  'visits.promoCode': { en: 'Promo code', ru: 'Промокод', cs: 'Promo kód', pl: 'Kod rabatowy', de: 'Aktionscode' },
+  'visits.promoCodeHint': { en: 'Applied when the visit is saved, before bonuses; both together stay under the loyalty limit', ru: 'Применится при сохранении, до бонусов; вместе они не больше лимита лояльности', cs: 'Uplatní se při uložení, před bonusy; dohromady nepřesáhnou limit věrnostního programu', pl: 'Zostanie zastosowany przy zapisie, przed bonusami; razem nie przekroczą limitu lojalności', de: 'Wird beim Speichern vor den Boni angewendet; zusammen bleiben sie im Treue-Limit' },
   'visits.selectPaymentMethod': { en: 'Select payment method', ru: 'Выберите способ оплаты', cs: 'Vyberte způsob platby', pl: 'Wybierz metodę płatności', de: 'Zahlungsart auswählen' },
   'visits.paymentOther': { en: 'Other', ru: 'Другое', cs: 'Jiné', pl: 'Inna', de: 'Andere' },
   
