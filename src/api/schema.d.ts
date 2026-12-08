@@ -3061,6 +3061,24 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/loyalty/referrals/{client_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Who brought the client and whom they brought */
+        get: operations["get_referrals_loyalty_referrals__client_id__get"];
+        /** Note who brought the client (null clears it) */
+        put: operations["set_referrer_loyalty_referrals__client_id__put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/loyalty/transactions/{client_id}": {
         parameters: {
             query?: never;
@@ -9981,6 +9999,11 @@ export interface components {
              */
             program_type: "points" | "cashback" | "hybrid";
             /**
+             * Referral Cashback
+             * @description Cashback in the salon currency for the client who brought a friend, after the friend's first completed visit; cashback and hybrid programs only
+             */
+            referral_cashback?: number | null;
+            /**
              * Use Levels
              * @description Enable loyalty levels
              * @default false
@@ -10060,6 +10083,11 @@ export interface components {
              */
             program_type: "points" | "cashback" | "hybrid";
             /**
+             * Referral Cashback
+             * @description Cashback in the salon currency for the client who brought a friend, after the friend's first completed visit; cashback and hybrid programs only
+             */
+            referral_cashback?: number | null;
+            /**
              * Updated At
              * Format: date-time
              */
@@ -10095,6 +10123,8 @@ export interface components {
             points_per_currency?: number | null;
             /** Program Type */
             program_type?: ("points" | "cashback" | "hybrid") | null;
+            /** Referral Cashback */
+            referral_cashback?: number | null;
             /** Use Levels */
             use_levels?: boolean | null;
         };
@@ -12678,6 +12708,33 @@ export interface components {
             template_id: number;
             /** Version */
             version: number;
+        };
+        /** ReferralClient */
+        ReferralClient: {
+            /** Full Name */
+            full_name: string;
+            /** Id */
+            id: number;
+        };
+        /** ReferralFriend */
+        ReferralFriend: {
+            /** Full Name */
+            full_name: string;
+            /** Id */
+            id: number;
+            /** Rewarded At */
+            rewarded_at?: string | null;
+        };
+        /** ReferralsOut */
+        ReferralsOut: {
+            /** Friends */
+            friends: components["schemas"]["ReferralFriend"][];
+            referred_by?: components["schemas"]["ReferralClient"] | null;
+        };
+        /** ReferrerIn */
+        ReferrerIn: {
+            /** Referred By Client Id */
+            referred_by_client_id?: number | null;
         };
         /** ReportExportRequest */
         ReportExportRequest: {
@@ -23849,6 +23906,76 @@ export interface operations {
                 };
                 content: {
                     "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_referrals_loyalty_referrals__client_id__get: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path: {
+                client_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ReferralsOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    set_referrer_loyalty_referrals__client_id__put: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path: {
+                client_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReferrerIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ReferralsOut"];
                 };
             };
             /** @description Validation Error */
