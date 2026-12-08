@@ -118,7 +118,7 @@ export default function MoneyAccountsCard() {
 
   const importStatus = (line: ImportResult['lines'][number]) => {
     if (line.status !== 'matched') return t(`accounts.importStatus.${line.status}` as TranslationKey)
-    const what = line.match_kind === 'visit' || line.match_kind === 'expense'
+    const what = line.match_kind === 'visit' || line.match_kind === 'expense' || line.match_kind === 'sale'
       ? t(`accounts.line.${line.match_kind}`).replace('{id}', String(line.match_ref_id)).toLowerCase()
       : t(`accounts.line.${line.match_kind ?? 'entry'}` as TranslationKey).toLowerCase()
     return t('accounts.importStatus.matched').replace('{what}', what)
@@ -127,6 +127,7 @@ export default function MoneyAccountsCard() {
   const lineLabel = (line: Statement['lines'][number]) => {
     if (line.kind === 'visit') return t('accounts.line.visit').replace('{id}', String(line.ref_id))
     if (line.kind === 'expense') return t('accounts.line.expense').replace('{id}', String(line.ref_id))
+    if (line.kind === 'sale') return t('accounts.line.sale').replace('{id}', String(line.ref_id))
     if (line.kind === 'transfer') return line.note || t('accounts.line.transfer')
     if (line.kind === 'import') return line.note || t('accounts.line.import')
     return line.note || t('accounts.line.entry')
