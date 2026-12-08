@@ -11176,6 +11176,7 @@ export interface components {
             total_count: number;
             /** Total Payments */
             total_payments: number | null;
+            transfer_payments: components["schemas"]["PaymentMethodStats"];
         };
         /** PlanOut */
         PlanOut: {
@@ -14874,7 +14875,7 @@ export interface components {
             note?: string | null;
             /**
              * Payment Method
-             * @description Payment method: card|cash|other
+             * @description Payment method: card|cash|transfer|other
              */
             payment_method?: string | null;
             /** Photo Url */
@@ -15013,7 +15014,7 @@ export interface components {
             note?: string | null;
             /**
              * Payment Method
-             * @description Payment method: card|cash|other
+             * @description Payment method: card|cash|transfer|other
              */
             payment_method?: string | null;
             /** Photo Url */
@@ -15327,7 +15328,7 @@ export interface components {
             note?: string | null;
             /**
              * Payment Method
-             * @description Payment method: card|cash|other
+             * @description Payment method: card|cash|transfer|other
              */
             payment_method?: string | null;
             /** Photo Url */
