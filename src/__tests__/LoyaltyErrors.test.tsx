@@ -64,3 +64,23 @@ describe('loyalty program limits', () => {
     expect(api.post).not.toHaveBeenCalled()
   })
 })
+
+describe('referral cashback', () => {
+  beforeEach(() => {
+    vi.clearAllMocks()
+    resetStores()
+    signIn({ id: 1, role: 'business_owner', business_id: 1 })
+    vi.mocked(api.get).mockImplementation(routes({}))
+    vi.mocked(api.post).mockResolvedValue({ data: {} })
+  })
+
+  it('sends the cashback for a brought friend with the program', async () => {
+    renderWithProviders(<Loyalty />)
+    await userEvent.click(await screen.findByRole('button', { name: 'Create Program' }))
+    const form = document.querySelector('form')!
+    fireEvent.change(form.querySelector('input[name="points_per_currency"]')!, { target: { value: '1' } })
+    fireEvent.change(screen.getByLabelText('Cashback for bringing a friend'), { target: { value: '150' } })
+    fireEvent.submit(form)
+    await vi.waitFor(() => expect(api.post).toHaveBeenCalledWith(expect.any(String), expect.objectContaining({ referral_cashback: 150 })))
+  })
+})

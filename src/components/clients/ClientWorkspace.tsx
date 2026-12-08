@@ -20,6 +20,7 @@ import ClientPersonalReportModal from '../ClientPersonalReportModal'
 import ClientNotes from './ClientNotes'
 import ClientTags from './ClientTags'
 import ClientFields from './ClientFields'
+import ClientReferral from './ClientReferral'
 import ClientConsent from './ClientConsent'
 import { useAuthStore } from '../../store/authStore'
 import ClientAttendance from './ClientAttendance'
@@ -453,6 +454,10 @@ export default function ClientWorkspace({ embeddedClientId, onClose }: {
             </Card>
 
             <ClientFieldsPanel clientId={clientId} />
+
+            <Card className="p-5 empty:hidden">
+              <ClientReferral clientId={clientId} />
+            </Card>
 
             {isOwner && (
               <Card className="p-5">

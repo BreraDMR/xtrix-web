@@ -1046,6 +1046,16 @@ export type TranslationKey =
   | 'visits.chainEnd'
   | 'visits.selectPaymentMethod'
   | 'visits.promoCode'
+  | 'referrals.title'
+  | 'referrals.whoBrought'
+  | 'referrals.broughtBy'
+  | 'referrals.clear'
+  | 'referrals.brought'
+  | 'referrals.rewarded'
+  | 'referrals.waiting'
+  | 'referrals.failed'
+  | 'loyalty.referral_cashback'
+  | 'loyalty.referral_cashback_hint'
   | 'promoCodes.title'
   | 'promoCodes.hint'
   | 'promoCodes.empty'
@@ -4235,6 +4245,16 @@ const translations: Record<TranslationKey, Record<Locale, string>> = {
   'promoCodes.oncePerClient': { en: 'Once per client', ru: 'Один раз на клиента', cs: 'Jednou na klienta', pl: 'Raz na klienta', de: 'Einmal pro Kunde' },
   'promoCodes.add': { en: 'Add code', ru: 'Добавить код', cs: 'Přidat kód', pl: 'Dodaj kod', de: 'Code hinzufügen' },
   'loyalty.promoCodes': { en: 'Promo codes', ru: 'Промокоды', cs: 'Promo kódy', pl: 'Kody rabatowe', de: 'Aktionscodes' },
+  'referrals.title': { en: 'Referral', ru: 'Приглашение', cs: 'Doporučení', pl: 'Polecenie', de: 'Empfehlung' },
+  'referrals.whoBrought': { en: 'Who brought them', ru: 'Кто привёл', cs: 'Kdo přivedl', pl: 'Kto polecił', de: 'Wer hat geworben' },
+  'referrals.broughtBy': { en: 'Brought by', ru: 'Привёл(а)', cs: 'Přivedl(a)', pl: 'Polecił(a)', de: 'Geworben von' },
+  'referrals.clear': { en: 'Clear', ru: 'Убрать', cs: 'Odebrat', pl: 'Usuń', de: 'Entfernen' },
+  'referrals.brought': { en: 'Brought to the salon', ru: 'Привёл(а) в салон', cs: 'Přivedl(a) do salonu', pl: 'Polecił(a) do salonu', de: 'In den Salon gebracht' },
+  'referrals.rewarded': { en: 'reward paid', ru: 'награда начислена', cs: 'odměna připsána', pl: 'nagroda przyznana', de: 'Prämie gutgeschrieben' },
+  'referrals.waiting': { en: 'waiting for the first visit', ru: 'ждём первого визита', cs: 'čeká se na první návštěvu', pl: 'czekamy na pierwszą wizytę', de: 'wartet auf den ersten Termin' },
+  'referrals.failed': { en: 'The referral was not saved', ru: 'Приглашение не сохранилось', cs: 'Doporučení se neuložilo', pl: 'Polecenie nie zostało zapisane', de: 'Die Empfehlung wurde nicht gespeichert' },
+  'loyalty.referral_cashback': { en: 'Cashback for bringing a friend', ru: 'Кешбэк за приглашённого друга', cs: 'Cashback za přivedeného přítele', pl: 'Cashback za poleconego znajomego', de: 'Cashback für geworbene Freunde' },
+  'loyalty.referral_cashback_hint': { en: 'In the salon currency, paid to whoever brought a client after that client’s first completed visit. Cashback and hybrid programs only.', ru: 'В валюте салона; начисляется пригласившему после первого пришедшего визита друга. Только для программ с кешбэком.', cs: 'V měně salonu; připíše se doporučiteli po první dokončené návštěvě přítele. Jen pro programy s cashbackem.', pl: 'W walucie salonu; przyznawany polecającemu po pierwszej odbytej wizycie znajomego. Tylko programy z cashbackiem.', de: 'In Salonwährung; wird dem Werber nach dem ersten abgeschlossenen Termin gutgeschrieben. Nur Programme mit Cashback.' },
   'visits.promoCode': { en: 'Promo code', ru: 'Промокод', cs: 'Promo kód', pl: 'Kod rabatowy', de: 'Aktionscode' },
   'visits.promoCodeHint': { en: 'Applied when the visit is saved, before bonuses; both together stay under the loyalty limit', ru: 'Применится при сохранении, до бонусов; вместе они не больше лимита лояльности', cs: 'Uplatní se při uložení, před bonusy; dohromady nepřesáhnou limit věrnostního programu', pl: 'Zostanie zastosowany przy zapisie, przed bonusami; razem nie przekroczą limitu lojalności', de: 'Wird beim Speichern vor den Boni angewendet; zusammen bleiben sie im Treue-Limit' },
   'visits.selectPaymentMethod': { en: 'Select payment method', ru: 'Выберите способ оплаты', cs: 'Vyberte způsob platby', pl: 'Wybierz metodę płatności', de: 'Zahlungsart auswählen' },
