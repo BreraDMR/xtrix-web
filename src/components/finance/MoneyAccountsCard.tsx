@@ -13,14 +13,15 @@ import { formatCurrency, type Currency } from '../../utils/currency'
 
 type Account = Schema<'MoneyAccountOut'>
 type Statement = Schema<'StatementOut'>
+type ImportResult = Schema<'StatementImportOut'>
 const KINDS = ['cash', 'bank', 'card', 'other'] as const
 const METHODS = ['cash', 'card', 'transfer', 'other'] as const
 const ACCOUNTS_KEY = ['money-accounts']
 
-type Panel = { type: 'new' } | { type: 'transfer' } | { type: 'entry'; account: Account } | null
+type Panel = { type: 'new' } | { type: 'transfer' } | { type: 'entry'; account: Account } | { type: 'import'; account: Account } | null
 
 // The salon's money accounts (I3): cash desk, bank, terminal. Completed visits and expenses land on the
-// account of their payment method; transfers and corrections are recorded here.
+// account of their payment method; transfers and corrections are recorded here, bank statements imported.
 export default function MoneyAccountsCard() {
   const { t } = useTranslation()
   const queryClient = useQueryClient()
@@ -46,6 +47,8 @@ export default function MoneyAccountsCard() {
   const [to, setTo] = useState('')
   const [amount, setAmount] = useState('')
   const [note, setNote] = useState('')
+  const [statementFile, setStatementFile] = useState<File | null>(null)
+  const [imported, setImported] = useState<ImportResult | null>(null)
 
   if (!Array.isArray(accounts.data)) return null
   const money = (value: string | number, currency: string) => formatCurrency(Number(value), currency as Currency)
@@ -54,6 +57,8 @@ export default function MoneyAccountsCard() {
     setError('')
     setAmount('')
     setNote('')
+    setStatementFile(null)
+    setImported(null)
     setPanel(next)
   }
 
@@ -90,10 +95,40 @@ export default function MoneyAccountsCard() {
     void run(() => api.post(`/businesses/me/accounts/${account.id}/entries`, { amount, reason: note.trim() }))
   }
 
+  const sendStatement = async (account: Account, file: File, apply: boolean) => {
+    const form = new FormData()
+    form.append('file', file)
+    return (await api.post<ImportResult>(`/businesses/me/accounts/${account.id}/import`, form, { params: { apply } })).data
+  }
+
+  const preview = async (account: Account, file: File | undefined) => {
+    if (!file) return
+    setStatementFile(file)
+    setImported(null)
+    setBusy(true)
+    setError('')
+    try {
+      setImported(await sendStatement(account, file, false))
+    } catch (err) {
+      setError(apiErrorMessage(err, t('accounts.failed')))
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  const importStatus = (line: ImportResult['lines'][number]) => {
+    if (line.status !== 'matched') return t(`accounts.importStatus.${line.status}` as TranslationKey)
+    const what = line.match_kind === 'visit' || line.match_kind === 'expense'
+      ? t(`accounts.line.${line.match_kind}`).replace('{id}', String(line.match_ref_id)).toLowerCase()
+      : t(`accounts.line.${line.match_kind ?? 'entry'}` as TranslationKey).toLowerCase()
+    return t('accounts.importStatus.matched').replace('{what}', what)
+  }
+
   const lineLabel = (line: Statement['lines'][number]) => {
     if (line.kind === 'visit') return t('accounts.line.visit').replace('{id}', String(line.ref_id))
     if (line.kind === 'expense') return t('accounts.line.expense').replace('{id}', String(line.ref_id))
     if (line.kind === 'transfer') return line.note || t('accounts.line.transfer')
+    if (line.kind === 'import') return line.note || t('accounts.line.import')
     return line.note || t('accounts.line.entry')
   }
 
@@ -119,7 +154,39 @@ export default function MoneyAccountsCard() {
                 {t('accounts.statement')}
               </Button>
               <Button variant="secondary" onClick={() => open({ type: 'entry', account })}>{t('accounts.correction')}</Button>
+              <Button variant="secondary" onClick={() => open({ type: 'import', account })}>{t('accounts.import')}</Button>
             </div>
+            {panel?.type === 'import' && panel.account.id === account.id && (
+              <div className="mt-3 grid gap-2">
+                <label htmlFor={`statement-file-${account.id}`} className="text-sm">{t('accounts.importFile')}</label>
+                <input id={`statement-file-${account.id}`} type="file" accept=".csv,.gpc,.txt,text/csv" disabled={busy}
+                  onChange={(e) => void preview(account, e.target.files?.[0])} />
+                <p className="text-xs text-[var(--workspace-muted)]">{t('accounts.importHint')}</p>
+                {imported && (
+                  <>
+                    <table className="w-full text-sm">
+                      <tbody>
+                        {imported.lines.map((line, index) => (
+                          <tr key={`${index}-${line.external_ref}`}>
+                            <td className="pr-2 text-xs text-[var(--workspace-muted)]">{new Date(line.date).toLocaleDateString()}</td>
+                            <td>{line.note}</td>
+                            <td className="text-right tabular-nums">{money(line.amount, account.currency)}</td>
+                            <td className="pl-2 text-xs">{importStatus(line)}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                    {imported.new > 0 && statementFile ? (
+                      <div>
+                        <Button disabled={busy} onClick={() => void run(() => sendStatement(account, statementFile, true))}>
+                          {t('accounts.importApply').replace('{n}', String(imported.new))}
+                        </Button>
+                      </div>
+                    ) : <p className="text-sm">{t('accounts.importNothing')}</p>}
+                  </>
+                )}
+              </div>
+            )}
             {panel?.type === 'entry' && panel.account.id === account.id && (
               <form onSubmit={(e) => correct(e, account)} className="mt-3 grid max-w-md gap-2">
                 <label htmlFor={`entry-amount-${account.id}`} className="text-sm">{t('accounts.entryAmount')}</label>

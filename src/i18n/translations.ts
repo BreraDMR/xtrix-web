@@ -2425,6 +2425,16 @@ export type TranslationKey =
   | 'accounts.line.expense'
   | 'accounts.line.transfer'
   | 'accounts.line.entry'
+  | 'accounts.line.import'
+  | 'accounts.import'
+  | 'accounts.importFile'
+  | 'accounts.importHint'
+  | 'accounts.importStatus.matched'
+  | 'accounts.importStatus.new'
+  | 'accounts.importStatus.duplicate'
+  | 'accounts.importStatus.other_currency'
+  | 'accounts.importApply'
+  | 'accounts.importNothing'
   | 'roles.title'
   | 'roles.hint'
   | 'roles.role'
@@ -6862,6 +6872,16 @@ const translations: Record<TranslationKey, Record<Locale, string>> = {
   "accounts.line.expense": {"en": "Expense #{id}", "ru": "Расход №{id}", "cs": "Výdaj č. {id}", "pl": "Wydatek nr {id}", "de": "Ausgabe Nr. {id}"},
   "accounts.line.transfer": {"en": "Transfer", "ru": "Перевод", "cs": "Převod", "pl": "Przelew", "de": "Übertrag"},
   "accounts.line.entry": {"en": "Correction", "ru": "Поправка", "cs": "Oprava", "pl": "Korekta", "de": "Korrektur"},
+  "accounts.line.import": {"en": "Bank line", "ru": "Строка банка", "cs": "Řádek z banky", "pl": "Pozycja z banku", "de": "Bankzeile"},
+  "accounts.import": {"en": "Import statement", "ru": "Загрузить выписку", "cs": "Nahrát výpis", "pl": "Wczytaj wyciąg", "de": "Auszug importieren"},
+  "accounts.importFile": {"en": "Statement file (CSV or ABO/GPC)", "ru": "Файл выписки (CSV или ABO/GPC)", "cs": "Soubor výpisu (CSV nebo ABO/GPC)", "pl": "Plik wyciągu (CSV lub ABO/GPC)", "de": "Auszugsdatei (CSV oder ABO/GPC)"},
+  "accounts.importHint": {"en": "Lines that match a visit, expense or entry already on the account are not added again.", "ru": "Строки, совпавшие с визитом, расходом или записью на счёте, повторно не добавляются.", "cs": "Řádky, které odpovídají návštěvě, výdaji nebo záznamu na účtu, se znovu nepřidají.", "pl": "Pozycje zgodne z wizytą, wydatkiem lub wpisem na koncie nie są dodawane ponownie.", "de": "Zeilen, die zu einem Termin, einer Ausgabe oder einer Buchung auf dem Konto passen, werden nicht erneut hinzugefügt."},
+  "accounts.importStatus.matched": {"en": "Matches {what}", "ru": "Совпало: {what}", "cs": "Odpovídá: {what}", "pl": "Pasuje: {what}", "de": "Passt zu: {what}"},
+  "accounts.importStatus.new": {"en": "New", "ru": "Новое", "cs": "Nové", "pl": "Nowe", "de": "Neu"},
+  "accounts.importStatus.duplicate": {"en": "Already imported", "ru": "Уже загружено", "cs": "Už nahráno", "pl": "Już wczytane", "de": "Bereits importiert"},
+  "accounts.importStatus.other_currency": {"en": "Another currency", "ru": "Другая валюта", "cs": "Jiná měna", "pl": "Inna waluta", "de": "Andere Währung"},
+  "accounts.importApply": {"en": "Add {n} new line(s)", "ru": "Добавить новых строк: {n}", "cs": "Přidat nové řádky: {n}", "pl": "Dodaj nowe pozycje: {n}", "de": "{n} neue Zeile(n) hinzufügen"},
+  "accounts.importNothing": {"en": "Nothing new to add", "ru": "Нового нет", "cs": "Nic nového", "pl": "Nic nowego", "de": "Nichts Neues"},
   "roles.title": {"en": "Roles", "ru": "Роли", "cs": "Role", "pl": "Role", "de": "Rollen"},
   "roles.hint": {"en": "What staff may do, by section. Give a staff member a role in their card; without one the old checkboxes decide.", "ru": "Что сотрудникам можно, по разделам. Роль назначается в карточке сотрудника; без роли решают прежние галочки.", "cs": "Co smějí zaměstnanci, po sekcích. Roli přidělíte v kartě zaměstnance; bez role rozhodují dosavadní zaškrtávátka.", "pl": "Co mogą pracownicy, według sekcji. Rolę przypisujesz w karcie pracownika; bez roli decydują dotychczasowe pola wyboru.", "de": "Was Mitarbeiter dürfen, nach Bereichen. Die Rolle vergeben Sie in der Mitarbeiterkarte; ohne Rolle entscheiden die bisherigen Häkchen."},
   "roles.role": {"en": "Role", "ru": "Роль", "cs": "Role", "pl": "Rola", "de": "Rolle"},
