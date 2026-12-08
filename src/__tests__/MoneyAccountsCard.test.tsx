@@ -18,7 +18,8 @@ beforeEach(() => {
     if (url === '/businesses/me/accounts') return { data: [cash, bank] }
     if (url === '/businesses/me/accounts/1/statement') return { data: { opening_balance: '1000', closing_balance: '1380',
       lines: [{ kind: 'visit', ref_id: 5, date: '2030-05-03T10:00:00Z', amount: '500', balance: '1500' },
-              { kind: 'expense', ref_id: 6, date: '2030-05-04T10:00:00Z', amount: '-120', balance: '1380' }] } }
+              { kind: 'expense', ref_id: 6, date: '2030-05-04T10:00:00Z', amount: '-120', balance: '1380' },
+              { kind: 'sale', ref_id: 9, date: '2030-05-05T10:00:00Z', amount: '250', balance: '1630' }] } }
     throw new Error(`unexpected ${url}`)
   })
 })
@@ -67,6 +68,7 @@ it('records a manual entry with a reason and shows the statement', async () => {
   await userEvent.click(within(await screen.findByText('Cash desk').then((el) => el.closest('li') as HTMLElement)).getByRole('button', { name: 'Statement' }))
   expect(await screen.findByText('Visit #5')).toBeInTheDocument()
   expect(screen.getByText('Expense #6')).toBeInTheDocument()
+  expect(screen.getByText('Product sale #9')).toBeInTheDocument()
   await userEvent.click(within(row('Cash desk')).getByRole('button', { name: 'Correction' }))
   await userEvent.type(screen.getByLabelText('Amount (− for outgoing)'), '-50')
   await userEvent.type(screen.getByLabelText('Reason'), 'Shortage')
