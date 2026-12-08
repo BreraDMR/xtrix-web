@@ -705,6 +705,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/businesses/me/accounts/{account_id}/import": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Reconcile a bank statement (CSV or ABO/GPC) and, when applied, store the unexplained lines */
+        post: operations["import_statement_businesses_me_accounts__account_id__import_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/businesses/me/accounts/{account_id}/statement": {
         parameters: {
             query?: never;
@@ -6202,6 +6219,14 @@ export interface components {
             /** Start */
             start?: string | null;
         };
+        /** Body_import_statement_businesses_me_accounts__account_id__import_post */
+        Body_import_statement_businesses_me_accounts__account_id__import_post: {
+            /**
+             * File
+             * @description CSV or GPC, up to 1 MB
+             */
+            file: string;
+        };
         /** Body_transcribe_assistant_transcribe_post */
         Body_transcribe_assistant_transcribe_post: {
             /**
@@ -9212,6 +9237,32 @@ export interface components {
             preview_version: number;
             /** Source Hash */
             source_hash: string;
+        };
+        /** ImportLine */
+        ImportLine: {
+            /** Amount */
+            amount: string;
+            /**
+             * Date
+             * Format: date
+             */
+            date: string;
+            /**
+             * External Ref
+             * @description The bank's id of the line, or a fingerprint when the file has none
+             */
+            external_ref: string;
+            /** Match Kind */
+            match_kind?: ("visit" | "expense" | "transfer" | "entry") | null;
+            /** Match Ref Id */
+            match_ref_id?: number | null;
+            /** Note */
+            note?: string | null;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "matched" | "new" | "duplicate" | "other_currency";
         };
         /** ImportMappingIn */
         ImportMappingIn: {
@@ -13487,6 +13538,27 @@ export interface components {
          * @enum {string}
          */
         SpecialistType: "massage" | "cosmetologist" | "barber" | "hairdresser" | "physiotherapist" | "nutritionist" | "therapist" | "dentist" | "dermatologist" | "doctor" | "esthetician" | "nail_technician" | "lash_technician" | "makeup_artist" | "pmu_artist" | "depilation_specialist" | "aromatherapist" | "fitness_coach" | "yoga_instructor" | "psychologist" | "psychotherapist" | "cardiologist" | "neurologist" | "orthopedist" | "gynecologist" | "urologist" | "ophthalmologist" | "endocrinologist" | "pediatrician" | "surgeon" | "oncologist";
+        /** StatementImportOut */
+        StatementImportOut: {
+            /**
+             * Created
+             * @description Entries stored now (only when applied)
+             */
+            created: number;
+            /** Duplicates */
+            duplicates: number;
+            /**
+             * Format
+             * @enum {string}
+             */
+            format: "csv" | "gpc";
+            /** Lines */
+            lines: components["schemas"]["ImportLine"][];
+            /** Matched */
+            matched: number;
+            /** New */
+            new: number;
+        };
         /** StatementLine */
         StatementLine: {
             /** Amount */
@@ -13504,7 +13576,7 @@ export interface components {
              * Kind
              * @enum {string}
              */
-            kind: "visit" | "expense" | "transfer" | "entry";
+            kind: "visit" | "expense" | "transfer" | "entry" | "import";
             /** Note */
             note?: string | null;
             /** Ref Id */
@@ -16805,6 +16877,46 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["MoneyAccountOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    import_statement_businesses_me_accounts__account_id__import_post: {
+        parameters: {
+            query?: {
+                /** @description Store the `new` lines as the account's entries */
+                apply?: boolean;
+            };
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path: {
+                account_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": components["schemas"]["Body_import_statement_businesses_me_accounts__account_id__import_post"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StatementImportOut"];
                 };
             };
             /** @description Validation Error */
