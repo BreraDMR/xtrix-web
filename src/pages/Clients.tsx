@@ -36,6 +36,7 @@ import ClientDuplicates from '../components/clients/ClientDuplicates'
 import ClientTagFilter from '../components/clients/ClientTagFilter'
 import { ClientSegmentPicker, SavedSegments } from '../components/clients/ClientSegments'
 import type { SegmentFilters } from '../components/clients/clientSegments'
+import { useFeatureOn } from '../hooks/useFeatures'
 
 type Client = ClientListItemOut
 
@@ -102,6 +103,8 @@ function ClientLoyaltyBalance({ loyalty }: { loyalty: ClientListLoyalty | null |
 }
 
 export default function Clients() {
+  const segmentsOn = useFeatureOn('client_segments')
+  const fieldsOn = useFeatureOn('client_fields')
   const { t } = useTranslation()
   const access = useWorkspaceAccessContext()
   const canEdit = !access || access.crm_mode === 'full'
@@ -345,7 +348,7 @@ export default function Clients() {
       ) : (
       <Card className="overflow-hidden">
           <div className="space-y-4 border-b border-[var(--workspace-line)] p-4 sm:p-6">
-            <SavedSegments current={savedFilters} onApply={applySegment} />
+            {segmentsOn && <SavedSegments current={savedFilters} onApply={applySegment} />}
             <div className="flex flex-col sm:flex-row gap-4 items-start sm:items-center justify-between">
               <div className="flex-1 w-full">
                 <Input
@@ -391,13 +394,13 @@ export default function Clients() {
                   <option value="late_cancel">{t('clients.attendanceLateCancel')}</option>
                   <option value="online_booking_blocked">{t('clients.attendanceBlocked')}</option>
                 </Select>
-                <ClientSegmentPicker
+                {segmentsOn && <ClientSegmentPicker
                   value={segmentFilter}
                   onChange={(segment) => {
                     setSegmentFilter(segment)
                     setCurrentPage(1)
                   }}
-                />
+                />}
                 <ClientTagFilter
                   value={tagFilter}
                   onChange={(tag) => {
@@ -405,7 +408,7 @@ export default function Clients() {
                     setCurrentPage(1)
                   }}
                 />
-                <ClientFieldFilter
+                {fieldsOn && <ClientFieldFilter
                   fieldId={fieldFilter}
                   value={fieldValue}
                   onChange={(id, value) => {
@@ -413,7 +416,7 @@ export default function Clients() {
                     setFieldValue(value)
                     setCurrentPage(1)
                   }}
-                />
+                />}
                 {(searchQuery || genderFilter || attendanceFilter || fieldFilter || tagFilter || segmentFilter) && (
                   <Button
                     onClick={() => {
