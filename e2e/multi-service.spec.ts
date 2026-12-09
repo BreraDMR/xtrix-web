@@ -95,7 +95,7 @@ async function financialReport(request: APIRequestContext, salon: ChainFixture) 
   return (await response.json()) as { total_revenue: number; average_revenue_per_visit: number }
 }
 
-const CASES = (['en', 'ru', 'cz'] as const).flatMap(language =>
+const CASES = (['en', 'ru', 'cs'] as const).flatMap(language =>
   (['light', 'dark'] as const).flatMap(theme => [1280, 375].map(width => ({ language, theme, width }))))
 
 for (const { language, theme, width } of CASES) {

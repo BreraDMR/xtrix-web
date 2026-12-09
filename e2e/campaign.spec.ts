@@ -176,7 +176,7 @@ async function findClient(request: APIRequestContext, owner: Session, email: str
   return client
 }
 
-async function createDraftThroughUi(page: Page, data: { name: string; subject: string; body: string }, language: 'en' | 'ru' | 'cz' = 'en') {
+async function createDraftThroughUi(page: Page, data: { name: string; subject: string; body: string }, language: 'en' | 'ru' | 'cs' = 'en') {
   const t = (key: TranslationKey) => translations[key][language]
   await page.getByRole('button', { name: t('campaigns.new') }).click()
   const form = page.getByRole('dialog')
@@ -399,7 +399,7 @@ test('cancelling a queued campaign stops the captured delivery', async ({ page, 
 })
 
 // Independent review: real API, job and local capture for every language/theme/width.
-for (const language of ['en', 'ru', 'cz'] as const) {
+for (const language of ['en', 'ru', 'cs'] as const) {
   for (const theme of ['light', 'dark'] as const) {
     for (const width of [375, 1280]) {
       test(`campaign review ${language} ${theme} ${width}`, async ({ page, request }) => {

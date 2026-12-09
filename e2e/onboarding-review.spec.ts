@@ -17,7 +17,7 @@ async function noOverflow(page: Page) {
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true)
 }
 
-for (const language of ['en', 'ru', 'cz'] as const) {
+for (const language of ['en', 'ru', 'cs'] as const) {
   for (const theme of ['light', 'dark'] as const) {
     for (const width of [1280, 375]) {
       test(`solo first-run, modal keyboard, resume and settings reset ${language}/${theme}/${width}`, async ({ page, request }, info) => {

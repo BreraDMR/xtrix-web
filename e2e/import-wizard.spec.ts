@@ -400,7 +400,7 @@ const layoutText = {
     nav: 'Импорт',
     file: 'layout.csv',
   },
-  cz: {
+  cs: {
     title: 'Import klientů a historie návštěv',
     upload: 'Nahrání souboru',
     recent: 'Poslední importy',
@@ -409,7 +409,7 @@ const layoutText = {
   },
 }
 
-for (const language of ['en', 'ru', 'cz'] as const) {
+for (const language of ['en', 'ru', 'cs'] as const) {
   for (const theme of ['light', 'dark'] as const) {
     test(`import wizard layout: ${language}, ${theme}`, async ({ page, request }) => {
       const owner = await newOwner(request)

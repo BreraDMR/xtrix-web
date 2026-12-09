@@ -156,9 +156,9 @@ test('the employee form covers the phone bottom bar', async ({ page, request }) 
 const copy = {
   en: { title: 'Employees', status: 'Status', active: 'Active', inactive: 'Inactive', salary: 'Salary', search: 'Search employees...' },
   ru: { title: 'Сотрудники', status: 'Статус', active: 'Активен', inactive: 'Неактивен', salary: 'Зарплата', search: 'Поиск сотрудников...' },
-  cz: { title: 'Zaměstnanci', status: 'Stav', active: 'Aktivní', inactive: 'Neaktivní', salary: 'Plat', search: 'Hledat zaměstnance...' },
+  cs: { title: 'Zaměstnanci', status: 'Stav', active: 'Aktivní', inactive: 'Neaktivní', salary: 'Plat', search: 'Hledat zaměstnance...' },
 } as const
-for (const locale of ['en', 'ru', 'cz'] as const) {
+for (const locale of ['en', 'ru', 'cs'] as const) {
   for (const theme of ['light', 'dark'] as const) {
     test(`${locale} ${theme}: employee contacts, pay and statuses remain accessible at 1280 and 375`, async ({ page, request }) => {
       test.setTimeout(60_000)

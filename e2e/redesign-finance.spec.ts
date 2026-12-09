@@ -93,10 +93,10 @@ test('finance period, ledger category, real export and confirmed deletion retain
 const copy = {
   en: { title: 'Financial Reports', from: 'Date From', to: 'Date To', ledger: 'Expenses List', category: 'Category', payments: 'Payments volume' },
   ru: { title: 'Финансовые отчёты', from: 'Дата от', to: 'Дата до', ledger: 'Список расходов', category: 'Категория', payments: 'Объем платежей' },
-  cz: { title: 'Finanční zprávy', from: 'Datum od', to: 'Datum do', ledger: 'Seznam výdajů', category: 'Kategorie', payments: 'Objem plateb' },
+  cs: { title: 'Finanční zprávy', from: 'Datum od', to: 'Datum do', ledger: 'Seznam výdajů', category: 'Kategorie', payments: 'Objem plateb' },
 } as const
 
-for (const locale of ['en', 'ru', 'cz'] as const) {
+for (const locale of ['en', 'ru', 'cs'] as const) {
   for (const theme of ['light', 'dark'] as const) {
     test(`${locale} ${theme}: finance summary, chart and complete ledger fit desktop and mobile`, async ({ page, request }) => {
       test.setTimeout(60_000)

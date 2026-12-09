@@ -271,10 +271,10 @@ test('an owner finds the action log in navigation', async ({ page }) => {
 const matrixText = {
   en: { title: 'Action log', readOnly: 'Read-only history', clientUpdated: 'Client card updated' },
   ru: { title: 'Журнал действий', readOnly: 'История только для чтения', clientUpdated: 'Карточка клиента изменена' },
-  cz: { title: 'Protokol akcí', readOnly: 'Historie jen pro čtení', clientUpdated: 'Karta klienta upravena' },
+  cs: { title: 'Protokol akcí', readOnly: 'Historie jen pro čtení', clientUpdated: 'Karta klienta upravena' },
 }
 
-for (const language of ['en', 'ru', 'cz'] as const) {
+for (const language of ['en', 'ru', 'cs'] as const) {
   for (const theme of ['light', 'dark'] as const) {
     test(`action log layout: ${language}, ${theme}`, async ({ page, request }) => {
       const fixture = await seedAuditSalon(request)

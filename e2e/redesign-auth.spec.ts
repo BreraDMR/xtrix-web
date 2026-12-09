@@ -3,7 +3,7 @@ import { expect, test } from '@playwright/test'
 // the toggle shows a globe and a chevron since f0c5994; its name is "EN, Language" and so on
 const LANGUAGE_TOGGLE = /^(EN|RU|CZ), /
 
-for (const locale of ['en', 'ru', 'cz'] as const) {
+for (const locale of ['en', 'ru', 'cs'] as const) {
   for (const theme of ['light', 'dark'] as const) {
     test(`${locale} ${theme}: authentication pages keep accessible forms and a usable language menu`, async ({ page }) => {
       await page.addInitScript(value => localStorage.setItem('theme', value), theme)
