@@ -29,11 +29,16 @@ function serve(ledger: 'products' | 'expenses', fail = false) {
     })
 }
 
+// the stock card lists the same products in a select, so look for the product in the table row
+const lastLoaded = (ledger: 'products' | 'expenses') => ledger === 'products'
+  ? screen.findByRole('row', { name: /\bProduct 125\b/ })
+  : screen.findByText('Expense 125')
+
 for (const ledger of ['products', 'expenses'] as const) {
   it(`loads ${ledger} beyond the first hundred`, async () => {
     serve(ledger)
     renderWithProviders(ledger === 'products' ? <Inventory /> : <Finance />)
-    expect(await screen.findByText(ledger === 'products' ? 'Product 125' : 'Expense 125')).toBeInTheDocument()
+    expect(await lastLoaded(ledger)).toBeInTheDocument()
     await userEvent.click(screen.getAllByRole('button', { name: 'Export' }).at(-1)!)
     expect(await screen.findByText('125 items')).toBeInTheDocument()
   })
@@ -46,6 +51,6 @@ for (const ledger of ['products', 'expenses'] as const) {
     expect(within(panel).queryByRole('button', { name: 'Export' })).not.toBeInTheDocument()
     serve(ledger)
     await userEvent.click(screen.getByRole('button', { name: 'Retry' }))
-    expect(await screen.findByText(ledger === 'products' ? 'Product 125' : 'Expense 125')).toBeInTheDocument()
+    expect(await lastLoaded(ledger)).toBeInTheDocument()
   })
 }
