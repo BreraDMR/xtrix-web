@@ -11,6 +11,7 @@ import Card from '../../ui/Card'
 import Input from '../../ui/Input'
 import Select from '../../ui/Select'
 import StatusBadge, { type StatusTone } from '../../ui/StatusBadge'
+import WhatsAppTemplatesForm from './WhatsAppTemplatesForm'
 
 type Accounts = Schema<'ChannelAccountsOut'>
 type Account = Schema<'ChannelAccountOut'>
@@ -132,11 +133,14 @@ export default function ChannelAccountsCard() {
                 {account.delivery_report_url && (
                   <div className="mt-2 grid gap-1">
                     <label htmlFor={`channel-report-${account.id}`} className="text-xs text-[var(--workspace-muted)]">
-                      {t('channels.reportUrl')}
+                      {t(account.provider === 'twilio' ? 'channels.webhookUrl' : 'channels.reportUrl')}
                     </label>
                     <Input id={`channel-report-${account.id}`} readOnly value={account.delivery_report_url}
                       onFocus={(event) => event.currentTarget.select()} />
                   </div>
+                )}
+                {account.channel === 'whatsapp' && account.provider === 'twilio' && (
+                  <WhatsAppTemplatesForm account={account} onSaved={refresh} />
                 )}
               </div>
               <StatusBadge tone={STATUS_TONE[account.status] ?? 'neutral'} dot>

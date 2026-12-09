@@ -3176,9 +3176,35 @@ export type TranslationKey =
   | 'inbox.sendFailed'
   | 'inbox.findClient'
   | 'inbox.attachFailed'
+  | 'inbox.aiTitle'
+  | 'inbox.aiModeSuggest'
+  | 'inbox.aiModeSuggestHint'
+  | 'inbox.aiModeAuto'
+  | 'inbox.aiModeAutoHint'
+  | 'inbox.aiModeFailed'
+  | 'inbox.aiSuggestion'
+  | 'inbox.aiSend'
+  | 'inbox.aiEdit'
+  | 'inbox.aiEditCancel'
+  | 'inbox.aiTakeOver'
+  | 'inbox.aiGiveBack'
+  | 'inbox.aiPaused'
+  | 'inbox.aiPauseFailed'
   | 'channels.provider.bulkgate'
   | 'channels.field.application_id'
   | 'channels.field.application_token'
+  | 'channels.webhookUrl'
+  | 'channels.whatsapp.title'
+  | 'channels.whatsapp.hint'
+  | 'channels.whatsapp.variables'
+  | 'channels.whatsapp.invalid'
+  | 'channels.whatsapp.save'
+  | 'channels.whatsapp.saved'
+  | 'channels.whatsapp.error'
+  | 'channels.whatsapp.kind.booking_created'
+  | 'channels.whatsapp.kind.booking_reminder'
+  | 'channels.whatsapp.kind.booking_changed'
+  | 'channels.whatsapp.kind.booking_cancelled'
   | 'channels.reportUrl'
 
 const translations: Record<TranslationKey, Record<Locale, string>> = {
@@ -8082,6 +8108,32 @@ const translations: Record<TranslationKey, Record<Locale, string>> = {
   "clients.fieldYes": {"en": "Yes", "ru": "Да", "cs": "Ano", "pl": "Tak", "de": "Ja"},
   "clients.fieldNo": {"en": "No", "ru": "Нет", "cs": "Ne", "pl": "Nie", "de": "Nein"},
   "importWizard.salonFields": {"en": "Salon fields", "ru": "Поля салона", "cs": "Pole salonu", "pl": "Pola salonu", "de": "Salonfelder"},
+  "inbox.aiTitle": {"en": "AI administrator", "ru": "ИИ-администратор", "cs": "AI administrátor", "pl": "Administrator AI", "de": "KI-Administrator"},
+  "inbox.aiModeSuggest": {"en": "Suggests answers", "ru": "Предлагает ответы", "cs": "Navrhuje odpovědi", "pl": "Proponuje odpowiedzi", "de": "Schlägt Antworten vor"},
+  "inbox.aiModeSuggestHint": {"en": "The AI writes an answer, a colleague sends it as it is or edited.", "ru": "ИИ пишет ответ, сотрудник отправляет его как есть или поправив.", "cs": "AI napíše odpověď, kolega ji odešle tak, jak je, nebo upravenou.", "pl": "AI pisze odpowiedź, a pracownik wysyła ją bez zmian albo po poprawkach.", "de": "Die KI schreibt eine Antwort, ein Kollege sendet sie unverändert oder bearbeitet."},
+  "inbox.aiModeAuto": {"en": "Answers by itself", "ru": "Отвечает сам", "cs": "Odpovídá sám", "pl": "Odpowiada sam", "de": "Antwortet selbst"},
+  "inbox.aiModeAutoHint": {"en": "The AI answers clients and books visits after the client says yes. Answer in the chat yourself and it stops in that conversation.", "ru": "ИИ отвечает клиентам и записывает после согласия клиента. Ответите в чате сами — в этом разговоре он замолкает.", "cs": "AI odpovídá klientům a po jejich souhlasu je objedná. Když v chatu odpovíte sami, v této konverzaci se odmlčí.", "pl": "AI odpowiada klientom i zapisuje ich na wizytę, gdy klient się zgodzi. Gdy sam odpowiesz na czacie, w tej rozmowie AI milknie.", "de": "Die KI antwortet Kunden und bucht Termine, sobald der Kunde zustimmt. Antworten Sie selbst im Chat, schweigt sie in diesem Gespräch."},
+  "inbox.aiModeFailed": {"en": "Could not change the AI mode", "ru": "Не удалось сменить режим ИИ", "cs": "Režim AI se nepodařilo změnit", "pl": "Nie udało się zmienić trybu AI", "de": "Der KI-Modus konnte nicht geändert werden"},
+  "inbox.aiSuggestion": {"en": "AI suggestion", "ru": "Предложение ИИ", "cs": "Návrh AI", "pl": "Propozycja AI", "de": "KI-Vorschlag"},
+  "inbox.aiSend": {"en": "Send suggestion", "ru": "Отправить предложение", "cs": "Odeslat návrh", "pl": "Wyślij propozycję", "de": "Vorschlag senden"},
+  "inbox.aiEdit": {"en": "Edit suggestion", "ru": "Поправить предложение", "cs": "Upravit návrh", "pl": "Popraw propozycję", "de": "Vorschlag bearbeiten"},
+  "inbox.aiEditCancel": {"en": "Cancel editing", "ru": "Отменить правку", "cs": "Zrušit úpravu", "pl": "Anuluj poprawki", "de": "Bearbeitung abbrechen"},
+  "inbox.aiTakeOver": {"en": "Take over from the AI", "ru": "Забрать у ИИ", "cs": "Převzít od AI", "pl": "Przejmij od AI", "de": "Von der KI übernehmen"},
+  "inbox.aiGiveBack": {"en": "Give back to the AI", "ru": "Вернуть ИИ", "cs": "Vrátit AI", "pl": "Oddaj AI", "de": "An die KI zurückgeben"},
+  "inbox.aiPaused": {"en": "The AI does not answer in this conversation: a colleague is on it.", "ru": "ИИ в этом разговоре не отвечает: ведёт сотрудник.", "cs": "AI v této konverzaci neodpovídá: vede ji kolega.", "pl": "AI nie odpowiada w tej rozmowie: prowadzi ją pracownik.", "de": "Die KI antwortet in diesem Gespräch nicht: Ein Kollege führt es."},
+  "inbox.aiPauseFailed": {"en": "Could not change who answers this conversation", "ru": "Не удалось сменить, кто ведёт разговор", "cs": "Nepodařilo se změnit, kdo konverzaci vede", "pl": "Nie udało się zmienić, kto prowadzi rozmowę", "de": "Es konnte nicht geändert werden, wer das Gespräch führt"},
+  "channels.webhookUrl": {"en": "Address for incoming messages and statuses (Twilio: “When a message comes in”)", "ru": "Адрес для входящих и статусов (Twilio: «When a message comes in»)", "cs": "Adresa pro příchozí zprávy a stavy (Twilio: „When a message comes in“)", "pl": "Adres dla wiadomości przychodzących i statusów (Twilio: „When a message comes in”)", "de": "Adresse für eingehende Nachrichten und Status (Twilio: „When a message comes in“)"},
+  "channels.whatsapp.title": {"en": "WhatsApp templates", "ru": "Шаблоны WhatsApp", "cs": "Šablony WhatsApp", "pl": "Szablony WhatsApp", "de": "WhatsApp-Vorlagen"},
+  "channels.whatsapp.hint": {"en": "More than 24 hours after the client's last message WhatsApp takes only approved templates. Approve them in Twilio and put each one's ContentSid here, with the values for {{1}}, {{2}}… in order: name, when, service, team, link. A notification without a template is not sent to WhatsApp.", "ru": "Через 24 часа после последнего сообщения клиента WhatsApp принимает только одобренные шаблоны. Одобрите их в Twilio и укажите здесь ContentSid каждого и значения для {{1}}, {{2}}… по порядку: name, when, service, team, link. Уведомление без шаблона в WhatsApp не уходит.", "cs": "Po 24 hodinách od poslední zprávy klienta přijímá WhatsApp jen schválené šablony. Schvalte je v Twiliu a zadejte sem ContentSid každé a hodnoty pro {{1}}, {{2}}… v pořadí: name, when, service, team, link. Oznámení bez šablony do WhatsAppu neodejde.", "pl": "Po 24 godzinach od ostatniej wiadomości klienta WhatsApp przyjmuje tylko zatwierdzone szablony. Zatwierdź je w Twilio i wpisz tu ContentSid każdego z nich oraz wartości dla {{1}}, {{2}}… w kolejności: name, when, service, team, link. Powiadomienie bez szablonu nie trafi do WhatsAppa.", "de": "Mehr als 24 Stunden nach der letzten Nachricht des Kunden nimmt WhatsApp nur genehmigte Vorlagen an. Genehmigen Sie sie in Twilio und tragen Sie hier die ContentSid jeder Vorlage ein, mit den Werten für {{1}}, {{2}}… in dieser Reihenfolge: name, when, service, team, link. Eine Benachrichtigung ohne Vorlage geht nicht an WhatsApp."},
+  "channels.whatsapp.variables": {"en": "values in order", "ru": "значения по порядку", "cs": "hodnoty v pořadí", "pl": "wartości po kolei", "de": "Werte der Reihe nach"},
+  "channels.whatsapp.invalid": {"en": "A ContentSid is HX and 32 letters or digits; values: name, when, service, team, link", "ru": "ContentSid — HX и 32 буквы или цифры; значения: name, when, service, team, link", "cs": "ContentSid je HX a 32 písmen nebo číslic; hodnoty: name, when, service, team, link", "pl": "ContentSid to HX i 32 litery lub cyfry; wartości: name, when, service, team, link", "de": "Eine ContentSid besteht aus HX und 32 Buchstaben oder Ziffern; Werte: name, when, service, team, link"},
+  "channels.whatsapp.save": {"en": "Save templates", "ru": "Сохранить шаблоны", "cs": "Uložit šablony", "pl": "Zapisz szablony", "de": "Vorlagen speichern"},
+  "channels.whatsapp.saved": {"en": "Templates saved", "ru": "Шаблоны сохранены", "cs": "Šablony uloženy", "pl": "Szablony zapisane", "de": "Vorlagen gespeichert"},
+  "channels.whatsapp.error": {"en": "Could not save the templates", "ru": "Не удалось сохранить шаблоны", "cs": "Šablony se nepodařilo uložit", "pl": "Nie udało się zapisać szablonów", "de": "Die Vorlagen konnten nicht gespeichert werden"},
+  "channels.whatsapp.kind.booking_created": {"en": "Booking made", "ru": "Запись создана", "cs": "Rezervace vytvořena", "pl": "Rezerwacja utworzona", "de": "Termin gebucht"},
+  "channels.whatsapp.kind.booking_reminder": {"en": "Reminder", "ru": "Напоминание", "cs": "Připomínka", "pl": "Przypomnienie", "de": "Erinnerung"},
+  "channels.whatsapp.kind.booking_changed": {"en": "Booking moved", "ru": "Запись перенесена", "cs": "Rezervace změněna", "pl": "Rezerwacja przeniesiona", "de": "Termin verschoben"},
+  "channels.whatsapp.kind.booking_cancelled": {"en": "Booking cancelled", "ru": "Запись отменена", "cs": "Rezervace zrušena", "pl": "Rezerwacja anulowana", "de": "Termin storniert"},
 }
 
 export default translations
