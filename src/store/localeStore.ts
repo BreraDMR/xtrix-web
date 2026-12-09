@@ -30,8 +30,12 @@ interface LocaleState {
   getInitialLocale: () => Locale
 }
 
+const initialLocale = getInitialLocale()
+// index.html ships lang="en"; the saved choice must reach the page on load, not only on a switch
+if (typeof window !== 'undefined') document.documentElement.lang = initialLocale
+
 export const useLocaleStore = create<LocaleState>((set) => ({
-  locale: getInitialLocale(),
+  locale: initialLocale,
   setLocale: (locale: Locale) => {
     if (typeof window !== 'undefined') {
       localStorage.setItem('app_locale', locale)
