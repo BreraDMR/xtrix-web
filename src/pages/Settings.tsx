@@ -2,9 +2,9 @@ import Button from '../ui/Button'
 import Input from '../ui/Input'
 import Select from '../ui/Select'
 import Card from '../ui/Card'
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
-import { useMutation, useQueryClient } from '@tanstack/react-query'
+import { useIsFetching, useMutation, useQueryClient } from '@tanstack/react-query'
 import { useTranslation } from '../hooks/useTranslation'
 import { useLocaleStore } from '../store/localeStore'
 import { useUpdateOnboarding } from '../hooks/useOnboarding'
@@ -136,12 +136,18 @@ export default function Settings() {
 
   const { hash } = useLocation()
   const loading = isLoadingBusiness || isLoadingPreferences
+  const fetching = useIsFetching()
+  const scrolledTo = useRef<string | null>(null)
   useEffect(() => {
     // links like /app/settings#settings-onboarding should land on that card,
-    // the router itself doesn't scroll to a hash
-    if (loading || !hash) return
+    // the router itself doesn't scroll to a hash. Cards above it show up when their own
+    // requests answer, so wait for those (read live - the child cards start fetching after
+    // this render) or the card slides away right after we scroll. Once per hash, so later
+    // refetches don't yank the page back.
+    if (loading || !hash || scrolledTo.current === hash || queryClient.isFetching() > 0) return
+    scrolledTo.current = hash
     document.getElementById(decodeURIComponent(hash.slice(1)))?.scrollIntoView({ block: 'start' })
-  }, [hash, loading])
+  }, [hash, loading, fetching, queryClient])
 
   if (loading) {
     return (
