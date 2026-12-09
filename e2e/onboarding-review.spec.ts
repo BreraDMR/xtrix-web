@@ -29,6 +29,9 @@ for (const language of ['en', 'ru', 'cs'] as const) {
         })
         expect(signup.ok(), await signup.text()).toBeTruthy()
         const solo = await apiLogin(request, email, PASSWORD)
+        // an account without a language gets the login page's one saved by the app on first load;
+        // give it one now, as newOwner does, so that save can't land after ours and undo it
+        expect((await request.put(`${apiUrl}/user-preferences/me`, { headers: solo.headers, data: { language: 'en' } })).ok()).toBeTruthy()
         await openAs(page, solo, '/app')
         const prefs = await request.put(`${apiUrl}/user-preferences/me`, { headers: solo.headers, data: { language, theme } })
         expect(prefs.ok()).toBeTruthy()
