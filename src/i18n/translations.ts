@@ -1106,6 +1106,16 @@ export type TranslationKey =
   | 'nav.system'
   | 'nav.reports'
   | 'settings.title'
+  | 'settings.telegram.title'
+  | 'settings.telegram.hint'
+  | 'settings.telegram.link'
+  | 'settings.telegram.open'
+  | 'settings.telegram.pressStart'
+  | 'settings.telegram.check'
+  | 'settings.telegram.linkedAs'
+  | 'settings.telegram.linked'
+  | 'settings.telegram.unlink'
+  | 'settings.telegram.failed'
   | 'settings.password.title'
   | 'settings.password.googleOnly'
   | 'settings.password.set'
@@ -3797,6 +3807,16 @@ const translations: Record<TranslationKey, Record<'en' | 'ru' | 'cz', string>> =
   'nav.reports': { en: 'REPORTS', ru: 'ОТЧЁТЫ', cz: 'REPORTY' },
   
   'settings.title': { en: 'Settings', ru: 'Настройки', cz: 'Nastavení' },
+  "settings.telegram.title": {"en": "Telegram", "ru": "Telegram", "cz": "Telegram"},
+  "settings.telegram.hint": {"en": "Service messages from Xtrix in Telegram. The link works once, for 15 minutes.", "ru": "Служебные сообщения Xtrix в Telegram. Ссылка одноразовая и действует 15 минут.", "cz": "Servisní zprávy Xtrix v Telegramu. Odkaz funguje jednou, 15 minut."},
+  "settings.telegram.link": {"en": "Link Telegram", "ru": "Привязать Telegram", "cz": "Propojit Telegram"},
+  "settings.telegram.open": {"en": "Open the bot in Telegram", "ru": "Открыть бота в Telegram", "cz": "Otevřít bota v Telegramu"},
+  "settings.telegram.pressStart": {"en": "Press Start in the bot, then come back here.", "ru": "Нажмите в боте «Start» и вернитесь сюда.", "cz": "V botovi stiskněte Start a vraťte se sem."},
+  "settings.telegram.check": {"en": "I pressed Start", "ru": "Я нажал «Start»", "cz": "Stiskl jsem Start"},
+  "settings.telegram.linkedAs": {"en": "Linked: @{username}", "ru": "Привязан: @{username}", "cz": "Propojeno: @{username}"},
+  "settings.telegram.linked": {"en": "Linked", "ru": "Привязан", "cz": "Propojeno"},
+  "settings.telegram.unlink": {"en": "Unlink", "ru": "Отвязать", "cz": "Odpojit"},
+  "settings.telegram.failed": {"en": "Could not reach Telegram linking. Try again.", "ru": "Не удалось привязать Telegram. Попробуйте ещё раз.", "cz": "Propojení s Telegramem se nepodařilo. Zkuste to znovu."},
   "settings.password.title": {"en": "Password", "ru": "Пароль", "cz": "Heslo"},
   "settings.password.googleOnly": {"en": "You sign in with Google. Add a password to sign in with your email as well.", "ru": "Вы входите через Google. Добавьте пароль, чтобы входить и по email.", "cz": "Přihlašujete se přes Google. Přidejte heslo, abyste se mohli přihlásit i e-mailem."},
   "settings.password.set": {"en": "Set password", "ru": "Установить пароль", "cz": "Nastavit heslo"},
