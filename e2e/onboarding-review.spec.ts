@@ -122,10 +122,12 @@ test('onboarding API derives progress, isolates people and ignores spoofed ident
   }
   await apiPost(request, owner, '/businesses/', { name: 'ON Review Owner', business_type: 'salon', currency: 'CZK', timezone: 'Europe/Prague' })
   const refreshed = await apiLogin(request, owner.email, owner.password)
-  const duplicate = await request.post(`${apiUrl}/businesses/`, {
+  // since N3 a second create opens another salon and the owner works in it; that empty salon
+  // still continues onboarding from the service step, nothing jumps ahead
+  const second = await request.post(`${apiUrl}/businesses/`, {
     headers: refreshed.headers, data: { name: 'Duplicate', business_type: 'salon', currency: 'CZK' },
   })
-  expect(duplicate.ok()).toBe(false)
+  expect(second.ok(), await second.text()).toBe(true)
   expect((await state(request, refreshed)).next_step).toBe('service')
   expect(await state(request, foreign)).toEqual(untouched)
 })
