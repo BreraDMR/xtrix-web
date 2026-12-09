@@ -6,7 +6,7 @@ import { apiPost, apiUrl, newOwner, openAs, unique, type Session } from './helpe
 // Monday 6 May 2030 in Prague - back-to-back 15-minute services, half-hour cuts at the same
 // instants in both columns, and a late visit that crosses midnight.
 
-type Language = 'en' | 'ru' | 'cz'
+type Language = 'en' | 'ru' | 'cs'
 
 const TIME_ZONE = 'Europe/Prague'
 const DAY = '2030-05-06'
@@ -92,7 +92,7 @@ const overlaps = (a: { x: number; y: number; width: number; height: number },
 const CASES: { language: Language; theme: 'light' | 'dark'; width: number }[] = [
   { language: 'en', theme: 'light', width: 1280 },
   { language: 'ru', theme: 'dark', width: 375 },
-  { language: 'cz', theme: 'dark', width: 1280 },
+  { language: 'cs', theme: 'dark', width: 1280 },
   { language: 'en', theme: 'dark', width: 375 },
 ]
 

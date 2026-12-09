@@ -29,7 +29,7 @@ describe('API errors', () => {
       validation_errors: [{ field: 'body -> email', code: 'value_error', message: 'value is not a valid email address: The part after the @-sign is a special-use or reserved name that cannot be used with email.' }],
     })
     expect(apiErrorMessage(err, 'fallback')).toBe('Email: This email domain is reserved and cannot receive mail. Use a real address.')
-    useLocaleStore.getState().setLocale('cz')
+    useLocaleStore.getState().setLocale('cs')
     expect(apiValidationErrors(err)).toEqual({ email: 'Tato e-mailová doména je vyhrazená a nepřijímá poštu. Zadejte skutečnou adresu.' })
   })
 
@@ -55,7 +55,7 @@ describe('API errors', () => {
     expect(apiErrorMessage(err, 'fallback')).toBe('Too many requests. Try again in 42 s.')
     useLocaleStore.setState({ locale: 'ru' })
     expect(apiErrorMessage(err, 'fallback')).toBe('Слишком много запросов. Повторите через 42 с.')
-    useLocaleStore.setState({ locale: 'cz' })
+    useLocaleStore.setState({ locale: 'cs' })
     expect(apiErrorMessage(err, 'fallback')).toBe('Příliš mnoho požadavků. Zkuste to znovu za 42 s.')
   })
 

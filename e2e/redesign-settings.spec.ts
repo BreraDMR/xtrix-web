@@ -4,10 +4,10 @@ import { apiUrl, newOwner, openAs } from './helpers'
 const labels = {
   en: { title: 'Settings', theme: 'Theme', dark: 'Dark', light: 'Light', formats: 'Date & Time Format' },
   ru: { title: 'Настройки', theme: 'Тема оформления', dark: 'Тёмная', light: 'Светлая', formats: 'Формат даты и времени' },
-  cz: { title: 'Nastavení', theme: 'Téma', dark: 'Tmavá', light: 'Světlá', formats: 'Formát data a času' },
+  cs: { title: 'Nastavení', theme: 'Téma', dark: 'Tmavá', light: 'Světlá', formats: 'Formát data a času' },
 } as const
 
-for (const language of ['en', 'ru', 'cz'] as const) {
+for (const language of ['en', 'ru', 'cs'] as const) {
   test(`${language}: settings sections and preferences remain usable on both screen sizes`, async ({ page, request }) => {
     const owner = await newOwner(request)
     await openAs(page, owner, '/app/settings')

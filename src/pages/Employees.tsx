@@ -15,6 +15,7 @@ import { useAuthStore } from '../store/authStore'
 import { useWorkspaceAccessContext } from '../hooks/useWorkspaceAccess'
 import { useBusinessCurrency } from '../hooks/useBusinessCurrency'
 import { formatCurrency } from '../utils/currency'
+import SidePanel from '../ui/SidePanel'
 import { sortData, SortConfig } from '../utils/table'
 import { today } from '../utils/dates'
 import Card from '../ui/Card'
@@ -114,7 +115,7 @@ export default function Employees() {
       <Card className="min-w-0 overflow-hidden">
         <div className="flex flex-wrap items-center gap-3 border-b border-[var(--workspace-line)] p-4">
           <div className="min-w-0 flex-1 basis-60 sm:max-w-sm">
-            <Input type="search" aria-label={t('employees.search_placeholder')} placeholder={t('employees.search_placeholder')}
+            <Input id="employee-directory-search" type="search" aria-label={t('employees.search_placeholder')} placeholder={t('employees.search_placeholder')}
               value={searchQuery} onChange={event => { setSearchQuery(event.target.value); setCurrentPage(1) }} />
           </div>
           <Select aria-label={t('employees.status')} className="w-auto max-w-full" value={activeOnly ? 'active' : 'inactive'}
@@ -147,10 +148,7 @@ export default function Employees() {
               </tr>
             </thead>
             <tbody className="divide-y divide-[var(--workspace-line)]">
-              {isError ? <tr><td colSpan={7}><QueryError retry={refetch} /></td></tr>
-                : isLoading ? <tr><td colSpan={7} className="py-8"><LoadingSpinner /></td></tr>
-                  : paginatedData.length === 0 ? <tr><td colSpan={7} className="px-4 py-10 text-center text-sm text-[var(--workspace-muted)]">{t('employees.no_employees')}</td></tr>
-                    : paginatedData.map(employee => <tr key={employee.id} className="hover:bg-[var(--workspace-bg)]">
+              {!isError && !isLoading && paginatedData.map(employee => <tr key={employee.id} className="hover:bg-[var(--workspace-bg)]">
                       <td className="px-4 py-3 align-top">
                         <p className="text-sm font-medium [overflow-wrap:anywhere]">{contact(employee, 'full_name') || t('employees.unknown')}</p>
                         <p className="mt-0.5 text-xs text-[var(--workspace-muted)] [overflow-wrap:anywhere]">{contact(employee, 'email')}</p>
@@ -170,19 +168,19 @@ export default function Employees() {
                     </tr>)}
             </tbody>
           </table>
+          {/* states sit outside the table: centred across its 960 px they ended up off a phone screen */}
+          {isError ? <QueryError retry={refetch} />
+            : isLoading ? <div className="py-8"><LoadingSpinner /></div>
+              : paginatedData.length === 0 && <p className="px-4 py-10 text-center text-sm text-[var(--workspace-muted)]">{t('employees.no_employees')}</p>}
         </div>
         {!isLoading && !isError && totalPages > 1 && <TablePagination currentPage={currentPage} totalPages={totalPages} totalItems={totalItems}
           perPage={perPage} onPageChange={setCurrentPage} onPerPageChange={setPerPage} />}
       </Card>
-      {canEdit && showForm && (
-        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
-          <div className="ui-card rounded-lg p-6 max-w-2xl w-full max-h-[90vh] overflow-y-auto">
-            <h2 className="text-2xl font-bold mb-4">{editingId ? t('employees.edit_employee') : t('employees.add_employee')}</h2>
-            <EmployeeForm employeeId={editingId} onSuccess={() => { setShowForm(false); setEditingId(undefined); queryClient.invalidateQueries({ queryKey: ['employees'] }) }}
-              onCancel={() => { setShowForm(false); setEditingId(undefined) }} />
-          </div>
-        </div>
-      )}
+      {canEdit && showForm && <SidePanel fallbackFocusId="employee-directory-search" title={t(editingId ? 'employees.edit_employee' : 'employees.add_employee')}
+        onClose={() => { setShowForm(false); setEditingId(undefined); queryClient.invalidateQueries({ queryKey: ['employees'] }) }}>
+        <EmployeeForm employeeId={editingId} onSuccess={() => { setShowForm(false); setEditingId(undefined); queryClient.invalidateQueries({ queryKey: ['employees'] }) }}
+          onCancel={() => { setShowForm(false); setEditingId(undefined) }} />
+      </SidePanel>}
     </div>
   )
 }

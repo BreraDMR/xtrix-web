@@ -85,7 +85,7 @@ it('labels multiple page-size controls independently and resets only the selecte
 
 it.each([
   ['ru', 'Страницы', 'Назад', 'Далее', 'На странице:'],
-  ['cz', 'Stránkování', 'Předchozí', 'Další', 'Na stránku:'],
+  ['cs', 'Stránkování', 'Předchozí', 'Další', 'Na stránku:'],
 ] as const)('keeps the existing %s control names', (locale, label, previous, next, perPage) => {
   useLocaleStore.setState({ locale })
   renderWithProviders(<TablePagination currentPage={1} totalPages={2} totalItems={30} perPage={20} onPageChange={vi.fn()} onPerPageChange={vi.fn()} />)

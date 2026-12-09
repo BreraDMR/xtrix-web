@@ -4,6 +4,8 @@ import { useTranslation } from '../../hooks/useTranslation'
 import FormError from '../FormError'
 import FormField from '../FormField'
 import type { ContactDetails } from './types'
+import FieldInput from '../clients/FieldInput'
+import { emptyValue, type FieldShape, type FieldValue } from '../clients/fieldValue'
 import { isEmailValid } from '../../utils/email'
 
 type ContactStepProps = {
@@ -11,6 +13,10 @@ type ContactStepProps = {
   onChange: (value: ContactDetails) => void
   onSubmit: () => void
   onBack: () => void
+  // the salon's own fields asked in online booking (D1.4): field id -> answer
+  fields?: FieldShape[]
+  answers?: Record<string, unknown>
+  onAnswersChange?: (answers: Record<string, unknown>) => void
 }
 
 type ContactErrors = {
@@ -19,6 +25,7 @@ type ContactErrors = {
   email?: string
   phone?: string
   processing?: string
+  fields?: Record<number, string>
 }
 
 
@@ -30,7 +37,9 @@ const isPhoneValid = (phone: string) => {
 const inputClass =
   'ui-input'
 
-export default function ContactStep({ value, onChange, onSubmit, onBack }: ContactStepProps) {
+export default function ContactStep({
+  value, onChange, onSubmit, onBack, fields = [], answers = {}, onAnswersChange,
+}: ContactStepProps) {
   const { t } = useTranslation()
   const [errors, setErrors] = useState<ContactErrors>({})
 
@@ -52,6 +61,10 @@ export default function ContactStep({ value, onChange, onSubmit, onBack }: Conta
     if (email && !isEmailValid(email)) next.email = t('booking.invalidEmail')
     if (phone && !isPhoneValid(phone)) next.phone = t('booking.invalidPhone')
     if (!value.processingConsent) next.processing = t('booking.processingConsentRequired')
+    const missing = fields.filter((field) => field.required && emptyValue(answers[field.id] as FieldValue | undefined))
+    if (missing.length > 0) {
+      next.fields = Object.fromEntries(missing.map((field) => [field.id, t('booking.fieldRequired')]))
+    }
 
     if (Object.keys(next).length > 0) {
       setErrors(next)
@@ -103,6 +116,24 @@ export default function ContactStep({ value, onChange, onSubmit, onBack }: Conta
         </FormField>
       </div>
       {errors.contact && <FormError message={errors.contact} />}
+
+      {fields.length > 0 && (
+        <div className="mt-4 space-y-3">
+          {fields.map((field) => (
+            <div key={field.id}>
+              <FieldInput field={field} idPrefix="booking-field" value={answers[field.id] as FieldValue | undefined}
+                onChange={(answer) => {
+                  const next = { ...answers }
+                  if (emptyValue(answer)) delete next[field.id]
+                  else next[field.id] = answer
+                  onAnswersChange?.(next)
+                  setErrors({})
+                }} />
+              {errors.fields?.[field.id] && <FormError message={errors.fields[field.id]} />}
+            </div>
+          ))}
+        </div>
+      )}
 
       <div className="mt-5 space-y-3">
         <div>

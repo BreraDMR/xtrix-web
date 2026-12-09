@@ -73,7 +73,7 @@ export default function VisitorGoogle(props: Props) {
           callback: answer => { if (!cancelled) void finish(answer.credential, response.data.nonce) } })
         element.replaceChildren()
         identity.renderButton(element, { theme: 'outline', size: 'large', shape: 'rectangular', text: 'continue_with',
-          locale: locale === 'cz' ? 'cs' : locale, width: Math.min(element.clientWidth || 300, 350) })
+          locale: locale === 'cs' ? 'cs' : locale, width: Math.min(element.clientWidth || 300, 350) })
       } catch (failure) {
         if (cancelled) return
         const status = apiErrorStatus(failure)

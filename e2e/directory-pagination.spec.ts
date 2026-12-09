@@ -201,7 +201,7 @@ test('a staff member limited to some clients pages, searches and exports exactly
   expect(visitsCsv).not.toContain('Foreign treatment')
 })
 
-for (const language of ['en', 'ru', 'cz'] as const) {
+for (const language of ['en', 'ru', 'cs'] as const) {
   for (const theme of ['light', 'dark'] as const) {
     test(`directory layout and pagination: ${language}, ${theme}`, async ({ page, request }) => {
       const owner = await newOwner(request)
@@ -220,8 +220,8 @@ for (const language of ['en', 'ru', 'cz'] as const) {
         await page.setViewportSize({ width, height: 900 })
         await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width)
         await page.screenshot({ path: `.local-checks/directory-${language}-${theme}-${width}.png`, fullPage: true })
-        const next = { en: 'Next', ru: 'Далее', cz: 'Další' }[language]
-        const previous = { en: 'Previous', ru: 'Назад', cz: 'Předchozí' }[language]
+        const next = { en: 'Next', ru: 'Далее', cs: 'Další' }[language]
+        const previous = { en: 'Previous', ru: 'Назад', cs: 'Předchozí' }[language]
         await page.getByRole('button', { name: width === 375 ? next : '2', exact: true }).click()
         await expect(page.getByText('Layout client 22', { exact: true })).toBeVisible()
         await page.getByRole('button', { name: width === 375 ? previous : '1', exact: true }).click()

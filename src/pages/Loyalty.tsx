@@ -8,6 +8,7 @@ import LoadingSpinner from '../components/LoadingSpinner'
 import Tabs from '../ui/Tabs'
 import { formatDays } from '../utils/plural'
 import LoyaltyAnalytics from './LoyaltyAnalytics'
+import PromoCodesCard from '../components/loyalty/PromoCodesCard'
 import GiftOffers from '../components/loyalty/GiftOffers'
 import { showDay } from '../utils/dates'
 import FormError from '../components/FormError'
@@ -15,7 +16,7 @@ import { apiErrorMessage, validationMessage } from '../api/errors'
 import type { TranslationKey } from '../i18n/translations'
 import Button from '../ui/Button'
 
-type TabType = 'program' | 'levels' | 'promotions' | 'transactions' | 'analytics' | 'gifts'
+type TabType = 'program' | 'levels' | 'promotions' | 'promo' | 'transactions' | 'analytics' | 'gifts'
 
 interface LoyaltyProgram {
   id: number
@@ -31,6 +32,7 @@ interface LoyaltyProgram {
   birthday_bonus_points?: number
   birthday_bonus_percent?: number
   max_bonus_payment_percent?: number
+  referral_cashback?: number | null
   is_active: boolean
   created_at: string
 }
@@ -195,6 +197,7 @@ const PROGRAM_LIMITS: [keyof LoyaltyProgram, TranslationKey, number, number][] =
   ['points_expiry_days', 'loyalty.points_expiry_days', 1, 36_500],
   ['birthday_bonus_points', 'loyalty.birthday_bonus_points', 0, 1_000_000],
   ['max_bonus_payment_percent', 'loyalty.max_bonus_payment_percent', 0, 100],
+  ['referral_cashback', 'loyalty.referral_cashback', 0, 100_000_000],
 ]
 
 function programLimitError(data: Partial<LoyaltyProgram>, t: (key: TranslationKey) => string): string {
@@ -221,6 +224,7 @@ export default function Loyalty() {
     { id: 'program', label: t('loyalty.program_settings') },
     { id: 'levels', label: t('loyalty.levels') },
     { id: 'promotions', label: t('loyalty.promotions') },
+    ...(isAdmin ? [{ id: 'promo' as TabType, label: t('loyalty.promoCodes') }] : []),
     { id: 'transactions', label: t('loyalty.transactions') },
     { id: 'analytics', label: t('analytics.title') },
     ...(isAdmin ? [{ id: 'gifts' as TabType, label: t('gift.tab') }] : []),
@@ -394,6 +398,7 @@ export default function Loyalty() {
       birthday_bonus_points: formData.get('birthday_bonus_points') ? parseFloat(formData.get('birthday_bonus_points') as string) : undefined,
       birthday_bonus_percent: formData.get('birthday_bonus_percent') ? parseFloat(formData.get('birthday_bonus_percent') as string) : undefined,
       max_bonus_payment_percent: formData.get('max_bonus_payment_percent') ? parseFloat(formData.get('max_bonus_payment_percent') as string) : undefined,
+      referral_cashback: formData.get('referral_cashback') ? parseFloat(formData.get('referral_cashback') as string) : null,
       is_active: formData.get('is_active') === 'on',
     }
     
@@ -426,6 +431,7 @@ export default function Loyalty() {
       birthday_bonus_points: formData.get('birthday_bonus_points') ? parseFloat(formData.get('birthday_bonus_points') as string) : undefined,
       birthday_bonus_percent: formData.get('birthday_bonus_percent') ? parseFloat(formData.get('birthday_bonus_percent') as string) : undefined,
       max_bonus_payment_percent: formData.get('max_bonus_payment_percent') ? parseFloat(formData.get('max_bonus_payment_percent') as string) : undefined,
+      referral_cashback: formData.get('referral_cashback') ? parseFloat(formData.get('referral_cashback') as string) : null,
       is_active: formData.get('is_active') === 'on',
     }
     
@@ -667,6 +673,20 @@ export default function Loyalty() {
                         defaultValue={program?.max_bonus_payment_percent}
                         className="w-full px-4 py-2 border border-gray-300 rounded-lg dark:border-gray-600"
                       />
+                    </div>
+                    <div>
+                      <label htmlFor="loyalty-referral-cashback" className="block text-sm font-medium text-gray-700 mb-1 dark:text-gray-300">{t('loyalty.referral_cashback')}</label>
+                      <input
+                        id="loyalty-referral-cashback"
+                        type="number"
+                        name="referral_cashback"
+                        min="0"
+                        step="0.01"
+                        defaultValue={program?.referral_cashback ?? undefined}
+                        aria-describedby="loyalty-referral-cashback-hint"
+                        className="w-full px-4 py-2 border border-gray-300 rounded-lg dark:border-gray-600"
+                      />
+                      <p id="loyalty-referral-cashback-hint" className="mt-1 text-xs text-gray-500 dark:text-gray-400">{t('loyalty.referral_cashback_hint')}</p>
                     </div>
                     <div className="flex items-center">
                       <input
@@ -1253,6 +1273,7 @@ export default function Loyalty() {
       )}
 
       {}
+      {activeTab === 'promo' && isAdmin && <PromoCodesCard />}
       {activeTab === 'gifts' && isAdmin && <GiftOffers canReverse={isAdmin} />}
     </div>
   )

@@ -25,7 +25,7 @@ function databaseSnapshot() {
       (SELECT count(*) FROM visitor_grants), (SELECT count(*) FROM visitor_accounts)`], { encoding: 'utf8' }).trim()
 }
 
-for (const locale of ['en', 'ru', 'cz'] as const) {
+for (const locale of ['en', 'ru', 'cs'] as const) {
   for (const theme of ['light', 'dark'] as const) {
     for (const width of [1280, 375]) {
       test(`visitor feed ${locale} ${theme} ${width}`, async ({ page }, testInfo) => {
@@ -56,7 +56,7 @@ for (const locale of ['en', 'ru', 'cz'] as const) {
         await expect(cards).toHaveCount(30)
         await expect(more).toHaveCount(0)
         await expectIds('upcoming')
-        await expect(cards.filter({ hasText: locale === 'cz' ? 'Kč' : 'CZK' }).first()).toBeVisible()
+        await expect(cards.filter({ hasText: locale === 'cs' ? 'Kč' : 'CZK' }).first()).toBeVisible()
         await expect(cards.filter({ hasText: '€' }).first()).toBeVisible()
         await expect(cards.filter({ hasText: fixture.salons[0].name }).first()).toContainText('Europe/Prague')
         await expect(cards.filter({ hasText: fixture.salons[1].name }).first()).toContainText('Pacific/Kiritimati')

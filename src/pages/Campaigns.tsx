@@ -15,6 +15,7 @@ import type { TranslationKey } from '../i18n/translations'
 import Button from '../ui/Button'
 import Card from '../ui/Card'
 import StatusBadge, { type StatusTone } from '../ui/StatusBadge'
+import { segmentNames, useBuiltinSegments, useSavedSegments, type SegmentFilters, type SegmentKey } from '../components/clients/segmentQueries'
 import type {
   CampaignCreate,
   CampaignOut,
@@ -30,6 +31,9 @@ type FormState = {
   body: string
   inactive_days: string
   scheduled_at: string
+  // no_visits | segment:<ready-made key> | saved:<saved segment id> | current (an edited campaign's own filters)
+  audience: string
+  audience_filters: SegmentFilters | null
 }
 
 const EMPTY_FORM: FormState = {
@@ -38,6 +42,8 @@ const EMPTY_FORM: FormState = {
   body: '',
   inactive_days: '90',
   scheduled_at: '',
+  audience: 'no_visits',
+  audience_filters: null,
 }
 
 const STATUS_KEYS: Record<string, TranslationKey> = {
@@ -125,6 +131,17 @@ export default function Campaigns() {
   const { t, locale } = useTranslation()
   const queryClient = useQueryClient()
   const { data: business } = useMyBusiness()
+  const builtinSegments = useBuiltinSegments()
+  const savedSegments = useSavedSegments()
+  // a campaign to a segment carries the list's filters; say them in words
+  const describeFilters = (filters: SegmentFilters) => [
+    filters.segment ? t(segmentNames[filters.segment]) : null,
+    filters.tag ? `${t('clients.tagFilter')}: ${filters.tag}` : null,
+    filters.q ? `"${filters.q}"` : null,
+    filters.gender ? `${t('clientForm.gender')}: ${filters.gender}` : null,
+    filters.attendance ? `${t('clients.attendanceFilter')}: ${filters.attendance}` : null,
+    filters.field_id ? `${t('clients.fieldFilter')}${filters.field_value ? `: ${filters.field_value}` : ''}` : null,
+  ].filter(Boolean).join(', ') || t('clientSegments.all')
 
   const [page, setPage] = useState(1)
   const [perPage, setPerPage] = useState(20)
@@ -295,6 +312,8 @@ export default function Campaigns() {
       body: campaign.body,
       inactive_days: String(campaign.inactive_days),
       scheduled_at: toLocalInput(campaign.scheduled_at),
+      audience: campaign.segment_kind === 'client_filters' ? 'current' : 'no_visits',
+      audience_filters: (campaign.audience_filters ?? null) as SegmentFilters | null,
     })
     setFormError(null)
     setFormOpen(true)
@@ -308,12 +327,17 @@ export default function Campaigns() {
       setFormError(t('campaigns.inactiveDaysHint'))
       return
     }
+    const audienceFilters = form.audience === 'no_visits' ? null
+      : form.audience === 'current' ? form.audience_filters
+        : form.audience.startsWith('segment:') ? { segment: form.audience.slice('segment:'.length) as SegmentKey }
+          : (savedSegments.data ?? []).find((item) => `saved:${item.id}` === form.audience)?.filters as SegmentFilters | undefined
     const payload: CampaignCreate = {
       name: form.name.trim(),
       subject: form.subject.trim(),
       body: form.body,
-      segment_kind: 'no_visits',
+      segment_kind: audienceFilters ? 'client_filters' : 'no_visits',
       inactive_days: inactiveDays,
+      ...(audienceFilters ? { audience_filters: audienceFilters } : {}),
       scheduled_at: toStringOrNull(form.scheduled_at),
     }
     save.mutate(payload)
@@ -513,9 +537,13 @@ export default function Campaigns() {
 
                 <section aria-labelledby="campaign-segment-title" className="mt-5 border-t border-slate-200 pt-4 dark:border-gray-700">
                   <h3 id="campaign-segment-title" className="text-sm font-semibold">{t('campaigns.segmentTitle')}</h3>
-                  <p className="mt-2 text-sm">
-                    {t('campaigns.inactiveDays')}: <span className="font-medium">{campaign.inactive_days}</span>
-                  </p>
+                  {campaign.segment_kind === 'client_filters'
+                    ? <p className="mt-2 text-sm">
+                      {t('campaigns.audienceSegment')}: <span className="font-medium">{describeFilters((campaign.audience_filters ?? {}) as SegmentFilters)}</span>
+                    </p>
+                    : <p className="mt-2 text-sm">
+                      {t('campaigns.inactiveDays')}: <span className="font-medium">{campaign.inactive_days}</span>
+                    </p>}
                   {campaign.scheduled_at && (
                     <p className="mt-1 text-sm">
                       {t('campaigns.schedule')}: <span className="font-medium">{formatDateTime(campaign.scheduled_at)}</span>
@@ -546,9 +574,20 @@ export default function Campaigns() {
                 )}
                 {preview && (
                   <div className="mt-3 space-y-3">
+                    {preview.segment_count != null && (
+                      <p className="text-sm">{t('campaigns.inSegment').replace('{n}', String(preview.segment_count))}</p>
+                    )}
                     <p className="text-sm font-medium">
                       {t('campaigns.willReceive').replace('{n}', String(preview.recipient_count))}
                     </p>
+                    {(preview.excluded_count ?? 0) > 0 && (
+                      <p className="text-sm text-slate-600 dark:text-gray-300">
+                        {t('campaigns.leftOut').replace('{n}', String(preview.excluded_count))}
+                      </p>
+                    )}
+                    {preview.estimated_cost === '0' && (
+                      <p className="text-sm text-slate-600 dark:text-gray-300">{t('campaigns.costFree')}</p>
+                    )}
                     {preview.over_limit && (
                       <p role="alert" className="rounded-md bg-[var(--tint-amber)] p-3 text-sm text-[var(--tint-amber-ink)]">
                         {t('campaigns.overLimit').replace('{n}', String(preview.limit))}
@@ -703,8 +742,22 @@ export default function Campaigns() {
                 />
                 <span className="mt-1 block text-xs text-slate-500 dark:text-gray-400">{t('campaigns.bodyHint')}</span>
               </label>
+              <label className="block text-sm">
+                <span className="mb-1 block font-medium">{t('campaigns.audienceWho')}</span>
+                <select value={form.audience} className={inputClass}
+                  onChange={(event) => setForm({ ...form, audience: event.target.value })}>
+                  <option value="no_visits">{t('campaigns.audienceNoVisits')}</option>
+                  {form.audience_filters && <option value="current">{describeFilters(form.audience_filters)}</option>}
+                  {(builtinSegments.data ?? []).map((item) => (
+                    <option key={item.key} value={`segment:${item.key}`}>{`${t(segmentNames[item.key])} (${item.clients})`}</option>
+                  ))}
+                  {(savedSegments.data ?? []).map((item) => (
+                    <option key={item.id} value={`saved:${item.id}`}>{`${item.name} (${item.clients})`}</option>
+                  ))}
+                </select>
+              </label>
               <div className="grid gap-4 sm:grid-cols-2">
-                <label className="block text-sm">
+                {form.audience === 'no_visits' && <label className="block text-sm">
                   <span className="mb-1 block font-medium">{t('campaigns.inactiveDays')}</span>
                   <input
                     required
@@ -716,7 +769,7 @@ export default function Campaigns() {
                     className={inputClass}
                   />
                   <span className="mt-1 block text-xs text-slate-500 dark:text-gray-400">{t('campaigns.inactiveDaysHint')}</span>
-                </label>
+                </label>}
                 <label className="block text-sm">
                   <span className="mb-1 block font-medium">{t('campaigns.schedule')}</span>
                   <input

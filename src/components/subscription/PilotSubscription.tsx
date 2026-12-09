@@ -6,13 +6,14 @@ import { useTranslation } from '../../hooks/useTranslation'
 import { useOffers } from '../../hooks/useOffers'
 import type { WorkspaceAccess } from '../../hooks/useWorkspaceAccess'
 import OfferCards from './OfferCards'
+import MessagingCatalog from './MessagingCatalog'
 import AccessNotice from './AccessNotice'
 import LoadingSpinner from '../LoadingSpinner'
 import QueryError from '../QueryError'
 
 export default function PilotSubscription({ access }: { access: WorkspaceAccess }) {
   const { t } = useTranslation()
-  const [product, setProduct] = useState<'crm' | 'ai'>('crm')
+  const [product, setProduct] = useState<'crm' | 'ai' | 'messaging'>('crm')
   const offers = useOffers()
   const usage = useQuery({
     queryKey: ['subscription-usage'],
@@ -29,11 +30,11 @@ export default function PilotSubscription({ access }: { access: WorkspaceAccess 
       <div className="rounded-xl border border-gray-200 p-4 dark:border-gray-700"><dt className="text-sm text-gray-600 dark:text-gray-300">{t('subscription.ai_usage')}</dt><dd className="mt-2 text-xl font-semibold">{usage.data.ai.daily_requests_used} / {usage.data.ai.daily_requests_limit ?? '—'}</dd></div>
     </dl>}
     <label className="mb-6 flex max-w-xs flex-col gap-2 text-sm font-medium">{t('pricing.product')}
-      <select value={product} onChange={event => setProduct(event.target.value as 'crm' | 'ai')} className="rounded-xl border border-gray-300 bg-white px-4 py-3 dark:border-gray-600 dark:bg-gray-800">
-        <option value="crm">{t('landing.pricing.crm_tab')}</option><option value="ai">{t('landing.pricing.ai_tab')}</option>
+      <select value={product} onChange={event => setProduct(event.target.value as 'crm' | 'ai' | 'messaging')} className="rounded-xl border border-gray-300 bg-white px-4 py-3 dark:border-gray-600 dark:bg-gray-800">
+        <option value="crm">{t('landing.pricing.crm_tab')}</option><option value="ai">{t('landing.pricing.ai_tab')}</option><option value="messaging">{t('messaging.tab')}</option>
       </select>
     </label>
-    {offers.isLoading ? <LoadingSpinner /> : offers.isError ? <QueryError retry={offers.refetch} /> : <OfferCards key={product} offers={(offers.data?.offers ?? []).filter(offer => offer.product === product)} />}
+    {product === 'messaging' ? <MessagingCatalog /> : offers.isLoading ? <LoadingSpinner /> : offers.isError ? <QueryError retry={offers.refetch} /> : <OfferCards key={product} offers={(offers.data?.offers ?? []).filter(offer => offer.product === product)} />}
     <p className="mt-6 text-sm text-gray-600 dark:text-gray-300">{t('pilot.aiOptIn')}</p>
   </div>
 }

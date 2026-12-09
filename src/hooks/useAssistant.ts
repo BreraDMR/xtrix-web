@@ -30,7 +30,7 @@ export function refreshAfterAssistant(queryClient: QueryClient) {
   queryClient.invalidateQueries({ queryKey: ASSISTANT_STATUS_KEY })
 }
 
-const DATE_LOCALES: Record<Locale, string> = { en: 'en-GB', ru: 'ru-RU', cz: 'cs-CZ' }
+const DATE_LOCALES: Record<Locale, string> = { en: 'en-GB', ru: 'ru-RU', cs: 'cs-CZ', pl: 'pl-PL', de: 'de-DE' }
 
 export function formatDay(iso: string, locale: Locale): string {
   return new Date(iso).toLocaleDateString(DATE_LOCALES[locale], { day: 'numeric', month: 'long', year: 'numeric' })

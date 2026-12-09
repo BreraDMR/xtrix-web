@@ -7,6 +7,8 @@ import type { PublicServiceOut, PublicSlotOut } from '../../api/types'
 
 type BookingSummaryProps = {
   services: PublicServiceOut[]
+  // services that run at the same time don't add up; the page knows how the chain is laid out
+  totalMinutes?: number
   staffName: string | null
   slot: PublicSlotOut
   timezone: string
@@ -24,6 +26,7 @@ type BookingSummaryProps = {
 
 export default function BookingSummary({
   services,
+  totalMinutes: chainTotal,
   staffName,
   slot,
   timezone,
@@ -46,7 +49,7 @@ export default function BookingSummary({
   }).format(new Date(slot.start))
   const conflict = error ? apiErrorStatus(error) === 409 : false
   const message = error ? apiErrorMessage(error, t('common.loadError')) : null
-  const totalMinutes = services.reduce((sum, service) => sum + service.duration_minutes, 0)
+  const totalMinutes = chainTotal ?? services.reduce((sum, service) => sum + service.duration_minutes, 0)
   const priceKnown = services.every((service) => service.price !== null && service.price !== undefined)
   const totalPrice = services.reduce((sum, service) => sum + (service.price ?? 0), 0)
   const deposit = !priceKnown || depositType === 'none'

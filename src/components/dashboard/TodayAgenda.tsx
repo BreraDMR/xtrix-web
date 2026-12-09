@@ -130,7 +130,7 @@ export default function TodayAgenda({ timeZone, onEdit }: TodayAgendaProps) {
     return names
   }, [user, managesStaff, employees.data])
 
-  const localeTag = locale === 'cz' ? 'cs-CZ' : locale === 'ru' ? 'ru-RU' : 'en-GB'
+  const localeTag = locale === 'cs' ? 'cs-CZ' : locale === 'ru' ? 'ru-RU' : 'en-GB'
   const formatTime = (iso: string) => new Intl.DateTimeFormat(localeTag, {
     timeZone, hour: '2-digit', minute: '2-digit', hourCycle: 'h23',
   }).format(new Date(iso))

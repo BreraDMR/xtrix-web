@@ -176,7 +176,7 @@ async function findClient(request: APIRequestContext, owner: Session, email: str
   return client
 }
 
-async function createDraftThroughUi(page: Page, data: { name: string; subject: string; body: string }, language: 'en' | 'ru' | 'cz' = 'en') {
+async function createDraftThroughUi(page: Page, data: { name: string; subject: string; body: string }, language: 'en' | 'ru' | 'cs' = 'en') {
   const t = (key: TranslationKey) => translations[key][language]
   await page.getByRole('button', { name: t('campaigns.new') }).click()
   const form = page.getByRole('dialog')
@@ -213,6 +213,12 @@ function capturedMail(): CapturedMail[] {
     .split('\n')
     .filter(Boolean)
     .map((line) => JSON.parse(line) as CapturedMail)
+}
+
+// Visit mail to a subscribed client carries a marketing opt-out link too (D6), so the unsubscribe link
+// alone doesn't mark a campaign message; visit mail always has its manage link, campaign mail never does.
+function isCampaignMail(row: CapturedMail): boolean {
+  return row.text.includes('/unsubscribe#token=') && !row.text.includes('/manage#token=')
 }
 
 function unsubscribeLink(mail: CapturedMail): string {
@@ -301,14 +307,13 @@ test('a confirmed campaign reaches only consented clients and revocation wins', 
   runCampaignJob()
   runCampaignJob()
 
-  // the booking confirmation is captured by the same job, so pick the campaign message by its footer
-  const campaignMail = (row: CapturedMail) => row.text.includes('/unsubscribe#token=')
-  const mail = capturedMail().filter((row) => row.recipient === keep.email && campaignMail(row))
+  // the booking confirmation is captured by the same job, so pick the campaign message out
+  const mail = capturedMail().filter((row) => row.recipient === keep.email && isCampaignMail(row))
   expect(mail).toHaveLength(1)
   expect(mail[0].subject).toBe('We miss you, Keeper Guest')
   expect(mail[0].text).toContain('Keeper Guest, it has been a while')
   expect(mail[0].text).toContain(salon.businessName)
-  expect(capturedMail().filter((row) => row.recipient === leave.email && campaignMail(row))).toHaveLength(0)
+  expect(capturedMail().filter((row) => row.recipient === leave.email && isCampaignMail(row))).toHaveLength(0)
 
   await page.reload()
   await expect(titleBlock.getByText('Sent', { exact: true })).toBeVisible({ timeout: 15_000 })
@@ -385,7 +390,7 @@ test('cancelling a queued campaign stops the captured delivery', async ({ page, 
   runCampaignJob()
   expect(capturedMail().filter((row) => row.subject === subject)).toHaveLength(0)
   expect(capturedMail().filter(
-    (row) => row.recipient === guest.email && row.text.includes('/unsubscribe#token='),
+    (row) => row.recipient === guest.email && isCampaignMail(row),
   )).toHaveLength(0)
 
   const stats = await json<CampaignStats>(await request.get(
@@ -399,7 +404,7 @@ test('cancelling a queued campaign stops the captured delivery', async ({ page, 
 })
 
 // Independent review: real API, job and local capture for every language/theme/width.
-for (const language of ['en', 'ru', 'cz'] as const) {
+for (const language of ['en', 'ru', 'cs'] as const) {
   for (const theme of ['light', 'dark'] as const) {
     for (const width of [375, 1280]) {
       test(`campaign review ${language} ${theme} ${width}`, async ({ page, request }) => {
@@ -442,7 +447,7 @@ for (const language of ['en', 'ru', 'cz'] as const) {
         runCampaignJob()
         runCampaignJob()
         const mails = capturedMail().filter((row) =>
-          [first.email, second.email].includes(row.recipient) && row.text.includes('/unsubscribe#token='))
+          [first.email, second.email].includes(row.recipient) && isCampaignMail(row))
         expect(mails).toHaveLength(2)
         expect(mails.find((row) => row.recipient === first.email)?.text).toContain('Review First')
         expect(mails.every((row) => row.text.includes(salon.businessName))).toBe(true)

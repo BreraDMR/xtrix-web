@@ -10,8 +10,9 @@ import { apiErrorMessage } from '../api/errors'
 import LoadingSpinner from '../components/LoadingSpinner'
 import FormError from '../components/FormError'
 import { useBusinessCurrency } from '../hooks/useBusinessCurrency'
-import { formatCurrency } from '../utils/currency'
+import { CURRENCIES, formatCurrency, type Currency } from '../utils/currency'
 import ExportButton from '../components/ExportButton'
+import StockCard from '../components/inventory/StockCard'
 import { today } from '../utils/dates'
 import { UNIT_CODES, useLabels } from '../i18n/labels'
 import { useWorkspaceAccessContext } from '../hooks/useWorkspaceAccess'
@@ -21,6 +22,10 @@ import Card from '../ui/Card'
 import { LuChevronRight, LuPlus, LuTrash2 } from 'react-icons/lu'
 
 type Product = Schema<'ProductOut'>
+
+// a product's price is in its own currency (F1.1); an unknown code falls back to the salon's
+const priceCurrency = (product: { currency?: string | null } | undefined, fallback: Currency): Currency =>
+  CURRENCIES.includes(product?.currency as Currency) ? (product!.currency as Currency) : fallback
 
 export default function Inventory() {
   const { t } = useTranslation()
@@ -148,7 +153,7 @@ export default function Inventory() {
                 { key: 'category', label: t('inventory.category') },
                 { key: 'quantity', label: t('inventory.quantity'), format: (val, row) => `${val} ${labels.unit(row?.unit)}` },
                 { key: 'min_quantity', label: t('inventory.min_quantity'), format: (val, row) => `${val} ${labels.unit(row?.unit)}` },
-                { key: 'price_per_unit', label: t('inventory.price'), format: val => val != null ? formatCurrency(val, currency) : '-' },
+                { key: 'price_per_unit', label: t('inventory.price'), format: (val, row) => val != null ? formatCurrency(val, priceCurrency(row, currency)) : '-' },
                 { key: 'barcode', label: t('inventory.barcode') },
                 { key: 'supplier', label: t('inventory.supplier') },
                 { key: 'is_active', label: t('services.status'), format: val => val ? t('services.active') : t('services.inactive') },
@@ -186,7 +191,7 @@ export default function Inventory() {
                         {product.description && <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-[var(--workspace-muted)] [overflow-wrap:anywhere]" title={product.description}>{product.description}</p>}
                         <div className="mt-1 flex flex-wrap gap-x-3 gap-y-0.5 text-xs text-[var(--workspace-muted)] xl:hidden">
                           {product.category && <span className="[overflow-wrap:anywhere] md:hidden">{product.category}</span>}
-                          {product.price_per_unit != null && <span>{formatCurrency(product.price_per_unit, currency)}</span>}
+                          {product.price_per_unit != null && <span>{formatCurrency(product.price_per_unit, priceCurrency(product, currency))}</span>}
                         </div>
                       </td>
                       <td className="hidden px-4 py-3 text-sm text-[var(--workspace-muted)] [overflow-wrap:anywhere] md:table-cell">{product.category || '—'}</td>
@@ -196,7 +201,7 @@ export default function Inventory() {
                         <p className="mt-1 text-xs text-[var(--workspace-muted)] xl:hidden">{t('inventory.min_quantity')}: {product.min_quantity} {labels.unit(product.unit)}</p>
                       </td>
                       <td className="hidden px-4 py-3 text-sm tabular-nums text-[var(--workspace-muted)] xl:table-cell">{product.min_quantity} {labels.unit(product.unit)}</td>
-                      <td className="hidden px-4 py-3 text-sm tabular-nums text-[var(--workspace-muted)] xl:table-cell">{product.price_per_unit != null ? formatCurrency(product.price_per_unit, currency) : '—'}</td>
+                      <td className="hidden px-4 py-3 text-sm tabular-nums text-[var(--workspace-muted)] xl:table-cell">{product.price_per_unit != null ? formatCurrency(product.price_per_unit, priceCurrency(product, currency)) : '—'}</td>
                       {canManage && <td className="px-2 py-3 sm:px-4">
                         <div className="flex flex-col items-end gap-1 sm:flex-row sm:items-center sm:justify-end">
                           <Button variant="quiet" className="min-h-8 whitespace-normal px-1.5 py-1 text-xs" onClick={() => setAddQuantityProduct(product)}>{t('inventory.add_quantity')}</Button>
@@ -286,6 +291,9 @@ export default function Inventory() {
           </Card>
         </div>
       )}
+
+      {/* stock by location (I4); a read-only or blocked subscription keeps just the list */}
+      {Array.isArray(products) && (!access || access.crm_mode === 'full') && <StockCard products={products} canManage={canManage} />}
     </div>
   )
 }
@@ -315,6 +323,8 @@ function ProductForm({
     quantity: product?.quantity || 0,
     min_quantity: product?.min_quantity || 0,
     price_per_unit: product?.price_per_unit || undefined,
+    // left out on a new product: the API gives it the salon's currency
+    currency: product?.currency || undefined,
     category: product?.category || '',
     barcode: product?.barcode || '',
     supplier: product?.supplier || '',
@@ -445,6 +455,15 @@ function ProductForm({
                 onChange={(e) => setFormData({ ...formData, price_per_unit: parseFloat(e.target.value) || undefined })}
                 className="w-full px-4 py-2 border border-gray-300 rounded-lg dark:border-gray-600"
               />
+              <select
+                aria-label={t('inventory.currency')}
+                value={formData.currency || ''}
+                onChange={(e) => setFormData({ ...formData, currency: e.target.value || undefined })}
+                className="mt-2 w-full px-4 py-2 border border-gray-300 rounded-lg dark:border-gray-600"
+              >
+                <option value="">{t('inventory.currency_salon')}</option>
+                {CURRENCIES.map((code) => <option key={code} value={code}>{code}</option>)}
+              </select>
             </div>
           </div>
           <div className="grid grid-cols-2 gap-4">

@@ -21,7 +21,7 @@ const business = (assistant_name: string | null, assistant_gender = 'female') =>
 
 describe('effective assistant name', () => {
   it('has a default name per UI language, same as the API', () => {
-    expect(DEFAULT_ASSISTANT_NAMES).toEqual({ ru: 'Сашенька', cz: 'Saška', en: 'Sasha' })
+    expect(DEFAULT_ASSISTANT_NAMES).toEqual({ ru: 'Сашенька', cs: 'Saška', en: 'Sasha', pl: 'Sasza', de: 'Sascha' })
   })
 
   it("takes the business's own name and gender", () => {
@@ -30,7 +30,7 @@ describe('effective assistant name', () => {
 
   it('falls back to the default name for the language, keeping the gender', () => {
     expect(effectiveAssistant(business(null), 'ru')).toEqual({ name: 'Сашенька', gender: 'female', isDefault: true })
-    expect(effectiveAssistant(business('   ', 'neuter'), 'cz')).toEqual({ name: 'Saška', gender: 'neuter', isDefault: true })
+    expect(effectiveAssistant(business('   ', 'neuter'), 'cs')).toEqual({ name: 'Saška', gender: 'neuter', isDefault: true })
     expect(effectiveAssistant(null, 'en')).toEqual({ name: 'Sasha', gender: 'female', isDefault: true })
   })
 
@@ -44,9 +44,9 @@ describe('assistant phrases', () => {
     expect(assistantT('ru', 'visitBooked', { name: 'Сашенька', gender: 'female' })).toBe('Сашенька записала визит')
     expect(assistantT('ru', 'visitBooked', { name: 'Марк', gender: 'male' })).toBe('Марк записал визит')
     expect(assistantT('ru', 'visitBooked', { name: 'Солнышко', gender: 'neuter' })).toBe('Солнышко записало визит')
-    expect(assistantT('cz', 'visitBooked', { name: 'Saška', gender: 'female' })).toBe('Saška zapsala návštěvu')
-    expect(assistantT('cz', 'visitBooked', { name: 'Marek', gender: 'male' })).toBe('Marek zapsal návštěvu')
-    expect(assistantT('cz', 'visitBooked', { name: 'Robo', gender: 'neuter' })).toBe('Robo zapsalo návštěvu')
+    expect(assistantT('cs', 'visitBooked', { name: 'Saška', gender: 'female' })).toBe('Saška zapsala návštěvu')
+    expect(assistantT('cs', 'visitBooked', { name: 'Marek', gender: 'male' })).toBe('Marek zapsal návštěvu')
+    expect(assistantT('cs', 'visitBooked', { name: 'Robo', gender: 'neuter' })).toBe('Robo zapsalo návštěvu')
   })
 
   it('uses one english form for every gender', () => {
@@ -65,12 +65,12 @@ describe('assistant phrases', () => {
   })
 
   it('has every phrase in all three languages and all three genders where ru/cz need them', () => {
-    const baseKeys = (lang: 'en' | 'ru' | 'cz') =>
+    const baseKeys = (lang: 'en' | 'ru' | 'cs') =>
       new Set(Object.keys(assistantResources[lang]).map((key) => key.replace(/_(female|male|neuter)$/, '')))
     const en = baseKeys('en')
     expect(baseKeys('ru')).toEqual(en)
-    expect(baseKeys('cz')).toEqual(en)
-    for (const lang of ['ru', 'cz'] as const) {
+    expect(baseKeys('cs')).toEqual(en)
+    for (const lang of ['ru', 'cs'] as const) {
       const keys = Object.keys(assistantResources[lang])
       for (const key of keys.filter((k) => /_(female|male|neuter)$/.test(k))) {
         const base = key.replace(/_(female|male|neuter)$/, '')
@@ -101,7 +101,7 @@ describe('useAssistantName', () => {
   })
 
   it('shows the default for the UI language right away and follows a language switch', async () => {
-    useLocaleStore.setState({ locale: 'cz' })
+    useLocaleStore.setState({ locale: 'cs' })
     vi.mocked(api.get).mockImplementation(routes({ '/businesses/me': business(null) }))
     renderWithProviders(<Probe />)
     expect(screen.getByText('Saška|female|true|Saška zapsala návštěvu')).toBeInTheDocument()
