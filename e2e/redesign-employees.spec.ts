@@ -107,7 +107,7 @@ test('complete employee pages support searching, real create/edit, CSV and inact
   const employee = await createResponse.json() as Schema<'EmployeeCreateResponse'>
   expect(employee).toMatchObject({ position: 'New Therapist', base_salary: 900, commission_percentage: 10 })
   await expect(page.getByText('Employee Created Successfully!', { exact: true })).toBeVisible()
-  await page.getByRole('button', { name: 'Close', exact: true }).click()
+  await page.getByText('Close', { exact: true }).click()
   row = page.getByRole('row').filter({ hasText: teamName(126) })
   await expect(row).toBeVisible()
   await expect(search).toHaveValue('Directory Team')
@@ -127,6 +127,30 @@ test('complete employee pages support searching, real create/edit, CSV and inact
   await expect(row.getByRole('button', { name: 'Salary', exact: true })).toBeVisible()
   await fits(page)
   await page.screenshot({ path: '.local-checks/redesign-employees-flow-en-1280.png', animations: 'disabled' })
+})
+
+test('an empty employee directory says so on a 360 px phone', async ({ page, request }) => {
+  const owner = await newOwner(request)
+  await page.setViewportSize({ width: 360, height: 800 })
+  await openAs(page, owner, '/app/employees')
+  await expect(page.getByRole('heading', { name: 'Employees', exact: true })).toBeVisible()
+  // The message used to sit in a cell spanning the 960 px table, centred off screen.
+  await expect(page.getByText('No employees found', { exact: true })).toBeInViewport({ ratio: 1 })
+  await fits(page)
+})
+
+test('the employee form covers the phone bottom bar', async ({ page, request }) => {
+  const owner = await newOwner(request)
+  await page.setViewportSize({ width: 360, height: 800 })
+  await openAs(page, owner, '/app/employees')
+  await page.getByRole('button', { name: 'Add Employee', exact: true }).click()
+  await expect(page.getByLabel(/^Full Name/)).toBeVisible()
+  // The bottom bar used to stay on top of the form and its buttons.
+  const bar = await page.locator('nav.crm-mobile-nav').boundingBox()
+  expect(bar).not.toBeNull()
+  const onTop = await page.evaluate(([x, y]) => !!document.elementFromPoint(x, y)?.closest('nav.crm-mobile-nav'), [bar!.x + bar!.width / 2, bar!.y + bar!.height / 2])
+  expect(onTop).toBe(false)
+  await fits(page)
 })
 
 const copy = {
