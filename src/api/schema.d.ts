@@ -6767,7 +6767,7 @@ export interface components {
          * Attendance
          * @description F1.2c: pay for coming to work by the work schedule - per scheduled hour or per scheduled day (shift).
          */
-        "Attendance-Input": {
+        Attendance: {
             /**
              * Kind
              * @enum {string}
@@ -6775,19 +6775,6 @@ export interface components {
             kind: "hour" | "shift";
             /** Value */
             value: number | string;
-        };
-        /**
-         * Attendance
-         * @description F1.2c: pay for coming to work by the work schedule - per scheduled hour or per scheduled day (shift).
-         */
-        "Attendance-Output": {
-            /**
-             * Kind
-             * @enum {string}
-             */
-            kind: "hour" | "shift";
-            /** Value */
-            value: string;
         };
         /** AttendanceSpecialistStats */
         AttendanceSpecialistStats: {
@@ -8766,30 +8753,9 @@ export interface components {
          * @description Met when the period's metric is above the threshold. Revenue is the base the pay is counted from
          *     (the employee's) or the quoted price after discounts of the completed visits (the salon's), in one currency.
          */
-        "Criterion-Input": {
+        Criterion: {
             /** Above */
             above: number | string;
-            /** Currency */
-            currency?: string | null;
-            /**
-             * Metric
-             * @enum {string}
-             */
-            metric: "revenue" | "services";
-            /**
-             * Scope
-             * @enum {string}
-             */
-            scope: "employee" | "salon";
-        };
-        /**
-         * Criterion
-         * @description Met when the period's metric is above the threshold. Revenue is the base the pay is counted from
-         *     (the employee's) or the quoted price after discounts of the completed visits (the salon's), in one currency.
-         */
-        "Criterion-Output": {
-            /** Above */
-            above: string;
             /** Currency */
             currency?: string | null;
             /**
@@ -11576,7 +11542,7 @@ export interface components {
             welcome_dismissed?: boolean | null;
         };
         /** Override */
-        "Override-Input": {
+        Override: {
             /** Category */
             category?: string | null;
             /**
@@ -11588,20 +11554,6 @@ export interface components {
             service_id?: number | null;
             /** Value */
             value: number | string;
-        };
-        /** Override */
-        "Override-Output": {
-            /** Category */
-            category?: string | null;
-            /**
-             * Kind
-             * @enum {string}
-             */
-            kind: "percent" | "fixed";
-            /** Service Id */
-            service_id?: number | null;
-            /** Value */
-            value: string;
         };
         /**
          * OwnedSalonOut
@@ -11848,7 +11800,7 @@ export interface components {
             message: string;
         };
         /** Pay */
-        "Pay-Input": {
+        Pay: {
             /**
              * Kind
              * @enum {string}
@@ -11856,16 +11808,6 @@ export interface components {
             kind: "percent" | "fixed";
             /** Value */
             value: number | string;
-        };
-        /** Pay */
-        "Pay-Output": {
-            /**
-             * Kind
-             * @enum {string}
-             */
-            kind: "percent" | "fixed";
-            /** Value */
-            value: string;
         };
         /** PaymentConnectLinkOut */
         PaymentConnectLinkOut: {
@@ -13591,8 +13533,8 @@ export interface components {
             step?: number | null;
         };
         /** RuleDefinition */
-        "RuleDefinition-Input": {
-            attendance?: components["schemas"]["Attendance-Input"] | null;
+        RuleDefinition: {
+            attendance?: components["schemas"]["Attendance"] | null;
             /**
              * Base Salary
              * @default 0
@@ -13604,31 +13546,14 @@ export interface components {
              */
             minimum: number | string;
             /** Overrides */
-            overrides?: components["schemas"]["Override-Input"][];
-            services: components["schemas"]["Pay-Input"];
-        };
-        /** RuleDefinition */
-        "RuleDefinition-Output": {
-            attendance?: components["schemas"]["Attendance-Output"] | null;
-            /**
-             * Base Salary
-             * @default 0
-             */
-            base_salary: string;
-            /**
-             * Minimum
-             * @default 0
-             */
-            minimum: string;
-            /** Overrides */
-            overrides?: components["schemas"]["Override-Output"][];
-            services: components["schemas"]["Pay-Output"];
+            overrides?: components["schemas"]["Override"][];
+            services: components["schemas"]["Pay"];
         };
         /** RuleIn */
         RuleIn: {
             /** Currency */
             currency?: string | null;
-            definition: components["schemas"]["RuleDefinition-Input"];
+            definition: components["schemas"]["RuleDefinition"];
             /** Name */
             name: string;
         };
@@ -13641,7 +13566,7 @@ export interface components {
             created_at: string;
             /** Currency */
             currency?: string | null;
-            definition: components["schemas"]["RuleDefinition-Output"];
+            definition: components["schemas"]["RuleDefinition"];
             /** Id */
             id: number;
             /** Name */
@@ -14494,7 +14419,7 @@ export interface components {
             /** Rule Id */
             rule_id: number;
             /** Steps */
-            steps?: components["schemas"]["Step-Input"][];
+            steps?: components["schemas"]["Step"][];
         };
         /** SchemeOut */
         SchemeOut: {
@@ -14512,7 +14437,7 @@ export interface components {
             /** Rule Id */
             rule_id: number;
             /** Steps */
-            steps?: components["schemas"]["Step-Output"][];
+            steps?: components["schemas"]["Step"][];
         };
         /** SendMessagePlanned */
         SendMessagePlanned: {
@@ -15135,14 +15060,8 @@ export interface components {
             opening_balance: string;
         };
         /** Step */
-        "Step-Input": {
-            criterion: components["schemas"]["Criterion-Input"];
-            /** Rule Id */
-            rule_id: number;
-        };
-        /** Step */
-        "Step-Output": {
-            criterion: components["schemas"]["Criterion-Output"];
+        Step: {
+            criterion: components["schemas"]["Criterion"];
             /** Rule Id */
             rule_id: number;
         };
