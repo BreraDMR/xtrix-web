@@ -34,7 +34,7 @@ export default function MessagingCatalog() {
   if (catalog.isLoading) return <LoadingSpinner />
   if (catalog.isError || !catalog.data) return <QueryError retry={catalog.refetch} />
 
-  const intlLocale = locale === 'cz' ? 'cs-CZ' : locale
+  const intlLocale = locale
   const money = (value: string, currency: string) => new Intl.NumberFormat(intlLocale, {
     style: 'currency', currency, minimumFractionDigits: 2, maximumFractionDigits: 4,
   }).format(Number(value))
