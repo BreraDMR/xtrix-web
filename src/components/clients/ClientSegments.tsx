@@ -9,7 +9,7 @@ import Button from '../../ui/Button'
 import Input from '../../ui/Input'
 import Select from '../../ui/Select'
 
-import { SEGMENTS_KEY, segmentNames, useBuiltinSegments, useSavedSegments, type SegmentFilters } from './clientSegments'
+import { SEGMENTS_KEY, segmentNames, useBuiltinSegments, useSavedSegments, type SegmentFilters } from './segmentQueries'
 
 // Ready-made segments (D3) with how many clients each has right now.
 export function ClientSegmentPicker({ value, onChange }: { value: string; onChange: (segment: string) => void }) {

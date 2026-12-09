@@ -35,7 +35,7 @@ import ClientTagBulk from '../components/clients/ClientTagBulk'
 import ClientDuplicates from '../components/clients/ClientDuplicates'
 import ClientTagFilter from '../components/clients/ClientTagFilter'
 import { ClientSegmentPicker, SavedSegments } from '../components/clients/ClientSegments'
-import type { SegmentFilters } from '../components/clients/clientSegments'
+import type { SegmentFilters } from '../components/clients/segmentQueries'
 import { useFeatureOn } from '../hooks/useFeatures'
 
 type Client = ClientListItemOut

@@ -15,7 +15,7 @@ import type { TranslationKey } from '../i18n/translations'
 import Button from '../ui/Button'
 import Card from '../ui/Card'
 import StatusBadge, { type StatusTone } from '../ui/StatusBadge'
-import { segmentNames, useBuiltinSegments, useSavedSegments, type SegmentFilters, type SegmentKey } from '../components/clients/clientSegments'
+import { segmentNames, useBuiltinSegments, useSavedSegments, type SegmentFilters, type SegmentKey } from '../components/clients/segmentQueries'
 import type {
   CampaignCreate,
   CampaignOut,
