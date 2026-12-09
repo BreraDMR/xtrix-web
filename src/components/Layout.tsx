@@ -34,7 +34,7 @@ const icons: Record<string, ComponentType<{ className?: string }>> = {
   '/app/employees': LuCircleUser, '/app/business': LuBriefcase, '/app/subscription': LuReceiptText,
   '/app/my-salary': LuWallet, '/app/settings': LuSettings,
   '/app/notifications': LuBell, '/app/waitlist': LuUserPlus,
-  '/app/campaigns': LuMegaphone, '/app/audit': LuShieldCheck,
+  '/app/campaigns': LuMegaphone, '/app/audit': LuShieldCheck, '/app/platform': LuChartLine,
   '/app/import': LuUpload, '/app/profile': LuIdCard,
 }
 
@@ -133,6 +133,7 @@ export default function Layout() {
       { path: '/app/analytics', label: t('nav.analytics') },
     ] : []),
     ...(canReadAudit ? [{ path: '/app/audit', label: t('nav.audit') }] : []),
+    ...(user?.role === 'admin' ? [{ path: '/app/platform', label: t('nav.platform') }] : []),
   ]
   const systemItems = [
     ...(managesBusiness ? [{ path: '/app/business', label: t('nav.business') }] : []),

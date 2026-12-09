@@ -160,6 +160,8 @@ export type TranslationKey =
   | 'login.twoFactorCode'
   | 'login.twoFactorWrong'
   | 'login.twoFactorBack'
+  | 'login.twoFactorTelegram'
+  | 'login.twoFactorResend'
   | 'login.forgotPassword'
   | 'forgot.subtitle'
   | 'forgot.email'
@@ -1116,6 +1118,14 @@ export type TranslationKey =
   | 'settings.telegram.linked'
   | 'settings.telegram.unlink'
   | 'settings.telegram.failed'
+  | 'settings.telegram.codesHint'
+  | 'settings.telegram.codesOn'
+  | 'settings.telegram.turnOn'
+  | 'settings.telegram.turnOff'
+  | 'settings.telegram.codeLabel'
+  | 'settings.telegram.codeSent'
+  | 'settings.telegram.confirm'
+  | 'settings.telegram.cancel'
   | 'settings.password.title'
   | 'settings.password.googleOnly'
   | 'settings.password.set'
@@ -2204,6 +2214,35 @@ export type TranslationKey =
   | 'unsubscribe.loading'
   | 'unsubscribe.home'
   | 'nav.audit'
+  | 'payments.connect.title'
+  | 'payments.connect.hint'
+  | 'payments.connect.pending'
+  | 'payments.connect.ready'
+  | 'payments.connect.on'
+  | 'payments.connect.start'
+  | 'payments.connect.continue'
+  | 'payments.connect.failed'
+  | 'platform.title'
+  | 'platform.adminsOnly'
+  | 'platform.period'
+  | 'platform.days'
+  | 'platform.sort'
+  | 'platform.hint'
+  | 'platform.totals.salons'
+  | 'platform.col.salon'
+  | 'platform.col.owner'
+  | 'platform.col.staff'
+  | 'platform.col.clients'
+  | 'platform.col.visits'
+  | 'platform.col.messages'
+  | 'platform.col.ai'
+  | 'platform.col.files'
+  | 'platform.col.errors'
+  | 'platform.col.created'
+  | 'platform.demo'
+  | 'platform.visitsTotal'
+  | 'platform.filesCount'
+  | 'nav.platform'
   | 'audit.title'
   | 'audit.description'
   | 'audit.readOnly'
@@ -2758,6 +2797,8 @@ const translations: Record<TranslationKey, Record<'en' | 'ru' | 'cz', string>> =
   "login.twoFactorCode": {"en": "Authentication code", "ru": "Код подтверждения", "cz": "Ověřovací kód"},
   "login.twoFactorWrong": {"en": "Wrong code, try again with a fresh one.", "ru": "Неверный код, попробуйте ещё раз со свежим кодом.", "cz": "Nesprávný kód, zkuste to znovu s novým kódem."},
   "login.twoFactorBack": {"en": "Use a different account", "ru": "Войти в другой аккаунт", "cz": "Použít jiný účet"},
+  "login.twoFactorTelegram": {"en": "The Xtrix bot has sent a 6-digit code to your Telegram. Enter it here, it works for 5 minutes.", "ru": "Бот Xtrix прислал 6-значный код в ваш Telegram. Введите его здесь, он действует 5 минут.", "cz": "Bot Xtrix vám poslal do Telegramu 6místný kód. Zadejte ho sem, platí 5 minut."},
+  "login.twoFactorResend": {"en": "Send a new code", "ru": "Прислать новый код", "cz": "Poslat nový kód"},
   "errors.tooManyRequests": {"en": "Too many requests. Try again in {wait}.", "ru": "Слишком много запросов. Повторите через {wait}.", "cz": "Příliš mnoho požadavků. Zkuste to znovu za {wait}."},
   "errors.tooManyRequestsLater": {"en": "Too many requests. Try again a bit later.", "ru": "Слишком много запросов. Повторите чуть позже.", "cz": "Příliš mnoho požadavků. Zkuste to o něco později."},
   "errors.loginThrottled": {"en": "Too many failed sign-in attempts. Try again in {wait}.", "ru": "Слишком много неудачных попыток входа. Повторите через {wait}.", "cz": "Příliš mnoho neúspěšných pokusů o přihlášení. Zkuste to znovu za {wait}."},
@@ -3817,6 +3858,14 @@ const translations: Record<TranslationKey, Record<'en' | 'ru' | 'cz', string>> =
   "settings.telegram.linked": {"en": "Linked", "ru": "Привязан", "cz": "Propojeno"},
   "settings.telegram.unlink": {"en": "Unlink", "ru": "Отвязать", "cz": "Odpojit"},
   "settings.telegram.failed": {"en": "Could not reach Telegram linking. Try again.", "ru": "Не удалось привязать Telegram. Попробуйте ещё раз.", "cz": "Propojení s Telegramem se nepodařilo. Zkuste to znovu."},
+  "settings.telegram.codesHint": {"en": "Login codes: after the password, Xtrix asks for a code the bot sends to this chat.", "ru": "Коды входа: после пароля Xtrix спросит код, который бот пришлёт в этот чат.", "cz": "Přihlašovací kódy: po hesle Xtrix požádá o kód, který bot pošle do tohoto chatu."},
+  "settings.telegram.codesOn": {"en": "Login codes are on: signing in needs the code from this chat.", "ru": "Коды входа включены: для входа нужен код из этого чата.", "cz": "Přihlašovací kódy jsou zapnuté: přihlášení vyžaduje kód z tohoto chatu."},
+  "settings.telegram.turnOn": {"en": "Turn on login codes", "ru": "Включить коды входа", "cz": "Zapnout přihlašovací kódy"},
+  "settings.telegram.turnOff": {"en": "Turn off login codes", "ru": "Выключить коды входа", "cz": "Vypnout přihlašovací kódy"},
+  "settings.telegram.codeLabel": {"en": "Code from the bot", "ru": "Код от бота", "cz": "Kód od bota"},
+  "settings.telegram.codeSent": {"en": "The bot has sent a 6-digit code to this chat. It works for 5 minutes.", "ru": "Бот прислал в этот чат 6-значный код. Он действует 5 минут.", "cz": "Bot poslal do tohoto chatu 6místný kód. Platí 5 minut."},
+  "settings.telegram.confirm": {"en": "Confirm", "ru": "Подтвердить", "cz": "Potvrdit"},
+  "settings.telegram.cancel": {"en": "Cancel", "ru": "Отмена", "cz": "Zrušit"},
   "settings.password.title": {"en": "Password", "ru": "Пароль", "cz": "Heslo"},
   "settings.password.googleOnly": {"en": "You sign in with Google. Add a password to sign in with your email as well.", "ru": "Вы входите через Google. Добавьте пароль, чтобы входить и по email.", "cz": "Přihlašujete se přes Google. Přidejte heslo, abyste se mohli přihlásit i e-mailem."},
   "settings.password.set": {"en": "Set password", "ru": "Установить пароль", "cz": "Nastavit heslo"},
@@ -5773,6 +5822,35 @@ const translations: Record<TranslationKey, Record<'en' | 'ru' | 'cz', string>> =
   'unsubscribe.loading': { en: 'Checking the link...', ru: 'Проверяем ссылку...', cz: 'Kontrola odkazu...' },
   'unsubscribe.home': { en: 'Go to the website', ru: 'Перейти на сайт', cz: 'Přejít na web' },
   'nav.audit': { en: 'Action log', ru: 'Журнал действий', cz: 'Protokol akcí' },
+  "payments.connect.title": {"en": "Card payments (Stripe)", "ru": "Оплата картой (Stripe)", "cz": "Platby kartou (Stripe)"},
+  "payments.connect.hint": {"en": "Connect the salon's Stripe account to take deposits and prepayments from clients online. Stripe asks for the salon's details and bank account on its own pages.", "ru": "Подключите Stripe-аккаунт салона, чтобы принимать от клиентов депозиты и предоплату онлайн. Реквизиты и счёт Stripe спросит на своих страницах.", "cz": "Připojte účet Stripe salonu a přijímejte od klientů zálohy a platby předem online. Údaje salonu a bankovní účet si Stripe vyžádá na svých stránkách."},
+  "payments.connect.pending": {"en": "Stripe is still checking the account or needs more details.", "ru": "Stripe ещё проверяет аккаунт или просит дополнительные данные.", "cz": "Stripe účet ještě ověřuje nebo potřebuje další údaje."},
+  "payments.connect.ready": {"en": "Deposits go to the salon's Stripe account. Payouts and receipts are in Stripe.", "ru": "Депозиты идут на Stripe-аккаунт салона. Выплаты и чеки — в Stripe.", "cz": "Zálohy jdou na účet Stripe salonu. Výplaty a doklady jsou ve Stripe."},
+  "payments.connect.on": {"en": "Connected", "ru": "Подключено", "cz": "Připojeno"},
+  "payments.connect.start": {"en": "Connect Stripe", "ru": "Подключить Stripe", "cz": "Připojit Stripe"},
+  "payments.connect.continue": {"en": "Continue in Stripe", "ru": "Продолжить в Stripe", "cz": "Pokračovat ve Stripe"},
+  "payments.connect.failed": {"en": "Could not open Stripe. Try again.", "ru": "Не удалось открыть Stripe. Попробуйте ещё раз.", "cz": "Stripe se nepodařilo otevřít. Zkuste to znovu."},
+  "platform.title": {"en": "Platform statistics", "ru": "Статистика платформы", "cz": "Statistiky platformy"},
+  "platform.adminsOnly": {"en": "Only platform admins can see this page.", "ru": "Эта страница только для администраторов платформы.", "cz": "Tuto stránku vidí jen administrátoři platformy."},
+  "platform.period": {"en": "Period", "ru": "Период", "cz": "Období"},
+  "platform.days": {"en": "Last {n} days", "ru": "Последние {n} дн.", "cz": "Posledních {n} dní"},
+  "platform.sort": {"en": "Sort by", "ru": "Сортировка", "cz": "Řadit podle"},
+  "platform.hint": {"en": "Visits booked, messages and AI requests made in the period; sent / failed. Files and clients are all-time.", "ru": "Визиты, сообщения и запросы ИИ, созданные за период; отправлено / с ошибкой. Файлы и клиенты — за всё время.", "cz": "Návštěvy, zprávy a dotazy na AI vytvořené v období; odesláno / s chybou. Soubory a klienti za celou dobu."},
+  "platform.totals.salons": {"en": "Salons", "ru": "Салоны", "cz": "Salony"},
+  "platform.col.salon": {"en": "Salon", "ru": "Салон", "cz": "Salon"},
+  "platform.col.owner": {"en": "Owner", "ru": "Владелец", "cz": "Majitel"},
+  "platform.col.staff": {"en": "Staff", "ru": "Сотрудники", "cz": "Personál"},
+  "platform.col.clients": {"en": "Clients", "ru": "Клиенты", "cz": "Klienti"},
+  "platform.col.visits": {"en": "Visits", "ru": "Визиты", "cz": "Návštěvy"},
+  "platform.col.messages": {"en": "Messages", "ru": "Сообщения", "cz": "Zprávy"},
+  "platform.col.ai": {"en": "AI requests", "ru": "Запросы ИИ", "cz": "Dotazy na AI"},
+  "platform.col.files": {"en": "Files", "ru": "Файлы", "cz": "Soubory"},
+  "platform.col.errors": {"en": "Errors", "ru": "Ошибки", "cz": "Chyby"},
+  "platform.col.created": {"en": "Newest", "ru": "Новые", "cz": "Nejnovější"},
+  "platform.demo": {"en": "demo", "ru": "демо", "cz": "demo"},
+  "platform.visitsTotal": {"en": "{n} visits all-time", "ru": "{n} визитов за всё время", "cz": "{n} návštěv celkem"},
+  "platform.filesCount": {"en": "{n} files", "ru": "{n} файлов", "cz": "{n} souborů"},
+  "nav.platform": {"en": "Platform", "ru": "Платформа", "cz": "Platforma"},
   'audit.title': { en: 'Action log', ru: 'Журнал действий', cz: 'Protokol akcí' },
   'audit.description': {
     en: 'Who changed what in your business, and when. The log is read-only and never stores personal data, questionnaire answers or payment details.',

@@ -2372,6 +2372,60 @@ export interface paths {
         patch: operations["update_my_onboarding_onboarding_me_patch"];
         trace?: never;
     };
+    "/payments/connect": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Connect Status */
+        get: operations["connect_status_payments_connect_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/payments/connect/onboarding": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Connect Onboarding
+         * @description A one-time Stripe-hosted onboarding link for the salon's Express account.
+         */
+        post: operations["connect_onboarding_payments_connect_onboarding_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/platform/stats": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Platform Stats */
+        get: operations["platform_stats_platform_stats_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/products/": {
         parameters: {
             query?: never;
@@ -3706,6 +3760,47 @@ export interface paths {
         get: operations["get_subscription_transactions_subscriptions__subscription_id__transactions_get"];
         put?: never;
         post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/telegram/2fa": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Telegram Login Codes
+         * @description Turn the login code on or off. Both ways need a fresh code from the bot: a stolen session alone
+         *     can neither drop the second factor nor point it at a chat nobody reads.
+         */
+        put: operations["telegram_login_codes_telegram_2fa_put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/telegram/2fa/code": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Telegram Settings Code
+         * @description Send a code to the linked chat; turning login codes on or off asks for it.
+         */
+        post: operations["telegram_settings_code_telegram_2fa_code_post"];
         delete?: never;
         options?: never;
         head?: never;
@@ -7829,6 +7924,8 @@ export interface components {
              * @default false
              */
             requires_2fa: boolean;
+            /** Second Factor */
+            second_factor?: ("totp" | "telegram") | null;
             /**
              * Token Type
              * @default bearer
@@ -8926,6 +9023,24 @@ export interface components {
             /** Message */
             message: string;
         };
+        /** PaymentConnectLinkOut */
+        PaymentConnectLinkOut: {
+            /** Url */
+            url: string;
+        };
+        /** PaymentConnectStatusOut */
+        PaymentConnectStatusOut: {
+            /** Available */
+            available: boolean;
+            /** Charges Enabled */
+            charges_enabled: boolean;
+            /** Connected */
+            connected: boolean;
+            /** Details Submitted */
+            details_submitted: boolean;
+            /** Payouts Enabled */
+            payouts_enabled: boolean;
+        };
         /** PaymentCurrencyValue */
         PaymentCurrencyValue: {
             /** Count */
@@ -9016,6 +9131,81 @@ export interface components {
             locale?: ("en" | "ru" | "cz") | null;
             /** Text */
             text: string;
+        };
+        /**
+         * PlatformSalonStats
+         * @description One salon's load over the asked period. Counts only - never client data.
+         */
+        PlatformSalonStats: {
+            /** Ai Failed */
+            ai_failed: number;
+            /** Ai Requests */
+            ai_requests: number;
+            /** Business Id */
+            business_id: number;
+            /** Clients */
+            clients: number;
+            /** Created At */
+            created_at?: string | null;
+            /** Errors */
+            errors: number;
+            /** File Bytes */
+            file_bytes: number;
+            /** Files */
+            files: number;
+            /** Is Demo */
+            is_demo: boolean;
+            /** Messages Failed */
+            messages_failed: number;
+            /** Messages Sent */
+            messages_sent: number;
+            /** Name */
+            name: string;
+            /** Owner Email */
+            owner_email?: string | null;
+            /** Staff */
+            staff: number;
+            /** Visits Period */
+            visits_period: number;
+            /** Visits Total */
+            visits_total: number;
+        };
+        /** PlatformStatsOut */
+        PlatformStatsOut: {
+            /** Days */
+            days: number;
+            /** Items */
+            items: components["schemas"]["PlatformSalonStats"][];
+            /** Page */
+            page: number;
+            /** Pages */
+            pages: number;
+            /** Per Page */
+            per_page: number;
+            /** Total */
+            total: number;
+            totals: components["schemas"]["PlatformTotals"];
+        };
+        /** PlatformTotals */
+        PlatformTotals: {
+            /** Ai Failed */
+            ai_failed: number;
+            /** Ai Requests */
+            ai_requests: number;
+            /** Businesses */
+            businesses: number;
+            /** Errors */
+            errors: number;
+            /** File Bytes */
+            file_bytes: number;
+            /** Files */
+            files: number;
+            /** Messages Failed */
+            messages_failed: number;
+            /** Messages Sent */
+            messages_sent: number;
+            /** Visits Period */
+            visits_period: number;
         };
         /** PointsUsageTrendItem */
         PointsUsageTrendItem: {
@@ -11391,6 +11581,21 @@ export interface components {
             /** Url */
             url: string;
         };
+        /** TelegramLoginCodesIn */
+        TelegramLoginCodesIn: {
+            /**
+             * Code
+             * @description Six-digit code the bot sent for this change
+             */
+            code: string;
+            /** Enabled */
+            enabled: boolean;
+        };
+        /** TelegramLoginCodesOut */
+        TelegramLoginCodesOut: {
+            /** Login Codes */
+            login_codes: boolean;
+        };
         /** TelegramStatusOut */
         TelegramStatusOut: {
             /** Bot Username */
@@ -11399,6 +11604,11 @@ export interface components {
             linked: boolean;
             /** Linked At */
             linked_at?: string | null;
+            /**
+             * Login Codes
+             * @default false
+             */
+            login_codes: boolean;
             /** Username */
             username?: string | null;
         };
@@ -18799,6 +19009,105 @@ export interface operations {
             };
         };
     };
+    connect_status_payments_connect_get: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaymentConnectStatusOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    connect_onboarding_payments_connect_onboarding_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaymentConnectLinkOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    platform_stats_platform_stats_get: {
+        parameters: {
+            query?: {
+                /** @description Period: visits booked, messages and AI requests made in the last N days */
+                days?: number;
+                sort?: "visits_period" | "messages_sent" | "messages_failed" | "ai_requests" | "errors" | "file_bytes" | "clients" | "staff" | "created_at" | "name";
+                page?: number;
+                per_page?: number;
+            };
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PlatformStatsOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     list_products_products__get: {
         parameters: {
             query?: {
@@ -22011,6 +22320,70 @@ export interface operations {
             };
         };
     };
+    telegram_login_codes_telegram_2fa_put: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TelegramLoginCodesIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TelegramLoginCodesOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    telegram_settings_code_telegram_2fa_code_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     telegram_link_telegram_link_post: {
         parameters: {
             query?: never;
@@ -22065,7 +22438,9 @@ export interface operations {
     telegram_unlink_telegram_me_delete: {
         parameters: {
             query?: never;
-            header?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
             path?: never;
             cookie?: never;
         };
@@ -22077,6 +22452,15 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
             };
         };
     };
