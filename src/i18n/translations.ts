@@ -91,6 +91,33 @@ export type TranslationKey =
   | 'pricing.business'
   | 'pricing.largeBusiness'
   | 'pricing.product'
+  | 'messaging.tab'
+  | 'messaging.intro'
+  | 'messaging.included'
+  | 'messaging.providerAccount'
+  | 'messaging.perMessage'
+  | 'messaging.providerFee'
+  | 'messaging.whatsappWindow'
+  | 'messaging.kindsTitle'
+  | 'messaging.kind'
+  | 'messaging.purpose'
+  | 'messaging.channels'
+  | 'messaging.purpose.service'
+  | 'messaging.purpose.marketing'
+  | 'messaging.channel.email'
+  | 'messaging.channel.telegram'
+  | 'messaging.channel.whatsapp'
+  | 'messaging.channel.sms'
+  | 'messaging.kind.booking_created'
+  | 'messaging.kind.booking_reminder'
+  | 'messaging.kind.booking_changed'
+  | 'messaging.kind.booking_cancelled'
+  | 'messaging.kind.waitlist_offer'
+  | 'messaging.kind.client_portal_login'
+  | 'messaging.kind.chat_reply'
+  | 'messaging.kind.campaign'
+  | 'messaging.howToBuy'
+  | 'messaging.howToBuyLink'
   | 'pricing.more'
   | 'pricing.less'
   | 'pricing.visits'
@@ -8360,6 +8387,33 @@ const translations: Record<TranslationKey, Record<Locale, string>> = {
   'payroll.add_template': { en: 'Add template', ru: 'Добавить шаблон', cs: 'Přidat šablonu', pl: 'Dodaj szablon', de: 'Vorlage hinzufügen' },
   'payroll.no_templates': { en: 'No templates yet', ru: 'Шаблонов пока нет', cs: 'Zatím žádné šablony', pl: 'Brak szablonów', de: 'Noch keine Vorlagen' },
   'payroll.template_currency_calc': { en: 'The calculation\'s currency', ru: 'Валюта расчёта', cs: 'Měna výpočtu', pl: 'Waluta rozliczenia', de: 'Währung der Berechnung' },
+  'messaging.tab': {"en": "Messaging", "ru": "Рассылки", "cs": "Rozesílání", "pl": "Wiadomości", "de": "Nachrichten"},
+  'messaging.intro': {"en": "SMS and WhatsApp are paid apart from the subscription, at the provider's price per message: Xtrix adds nothing. Email and Telegram are included.", "ru": "SMS и WhatsApp оплачиваются отдельно от подписки, по цене провайдера за сообщение: Xtrix ничего не добавляет. Почта и Telegram входят в подписку.", "cs": "SMS a WhatsApp se platí zvlášť od předplatného, za cenu poskytovatele za zprávu: Xtrix nic nepřidává. E-mail a Telegram jsou v předplatném.", "pl": "SMS i WhatsApp są płatne osobno od subskrypcji, po cenie dostawcy za wiadomość: Xtrix nic nie dolicza. E-mail i Telegram są w cenie.", "de": "SMS und WhatsApp werden getrennt vom Abo bezahlt, zum Preis des Anbieters pro Nachricht: Xtrix schlägt nichts auf. E-Mail und Telegram sind inklusive."},
+  'messaging.included': {"en": "Included in the subscription", "ru": "Входит в подписку", "cs": "Součást předplatného", "pl": "W cenie subskrypcji", "de": "Im Abo enthalten"},
+  'messaging.providerAccount': {"en": "Through the salon's own {provider} account; {provider} bills the salon directly.", "ru": "Через собственный аккаунт салона в {provider}; счёт салону выставляет {provider}.", "cs": "Přes vlastní účet salonu u {provider}; {provider} fakturuje salonu přímo.", "pl": "Przez własne konto salonu w {provider}; {provider} wystawia salonowi rachunek bezpośrednio.", "de": "Über das eigene Konto des Salons bei {provider}; {provider} rechnet direkt mit dem Salon ab."},
+  'messaging.perMessage': {"en": "Price per message", "ru": "Цена за сообщение", "cs": "Cena za zprávu", "pl": "Cena za wiadomość", "de": "Preis pro Nachricht"},
+  'messaging.providerFee': {"en": "Plus the provider's fee {fee} per message.", "ru": "Плюс сбор провайдера {fee} за сообщение.", "cs": "Plus poplatek poskytovatele {fee} za zprávu.", "pl": "Plus opłata dostawcy {fee} za wiadomość.", "de": "Plus Gebühr des Anbieters {fee} pro Nachricht."},
+  'messaging.whatsappWindow': {"en": "Notifications by approved templates. Answers within 24 hours of the client's message are free on Meta's side.", "ru": "Уведомления — по одобренным шаблонам. Ответы в течение 24 часов после сообщения клиента у Meta бесплатны.", "cs": "Upozornění podle schválených šablon. Odpovědi do 24 hodin od zprávy klienta jsou u Meta zdarma.", "pl": "Powiadomienia według zatwierdzonych szablonów. Odpowiedzi w ciągu 24 godzin od wiadomości klienta są po stronie Meta bezpłatne.", "de": "Benachrichtigungen über genehmigte Vorlagen. Antworten innerhalb von 24 Stunden nach der Nachricht des Kunden sind bei Meta kostenlos."},
+  'messaging.kindsTitle': {"en": "What Xtrix sends", "ru": "Что отправляет Xtrix", "cs": "Co Xtrix posílá", "pl": "Co wysyła Xtrix", "de": "Was Xtrix sendet"},
+  'messaging.kind': {"en": "Message", "ru": "Сообщение", "cs": "Zpráva", "pl": "Wiadomość", "de": "Nachricht"},
+  'messaging.purpose': {"en": "Purpose", "ru": "Назначение", "cs": "Účel", "pl": "Cel", "de": "Zweck"},
+  'messaging.channels': {"en": "Channels", "ru": "Каналы", "cs": "Kanály", "pl": "Kanały", "de": "Kanäle"},
+  'messaging.purpose.service': {"en": "Service", "ru": "Служебное", "cs": "Servisní", "pl": "Serwisowa", "de": "Service"},
+  'messaging.purpose.marketing': {"en": "Marketing, with the client's consent", "ru": "Рекламное, с согласия клиента", "cs": "Marketingové, se souhlasem klienta", "pl": "Marketingowa, za zgodą klienta", "de": "Werbung, mit Zustimmung des Kunden"},
+  'messaging.channel.email': {"en": "Email", "ru": "Эл. почта", "cs": "E-mail", "pl": "E-mail", "de": "E-Mail"},
+  'messaging.channel.telegram': {"en": "Telegram", "ru": "Telegram", "cs": "Telegram", "pl": "Telegram", "de": "Telegram"},
+  'messaging.channel.whatsapp': {"en": "WhatsApp", "ru": "WhatsApp", "cs": "WhatsApp", "pl": "WhatsApp", "de": "WhatsApp"},
+  'messaging.channel.sms': {"en": "SMS", "ru": "SMS", "cs": "SMS", "pl": "SMS", "de": "SMS"},
+  'messaging.kind.booking_created': {"en": "Booking confirmation", "ru": "Подтверждение записи", "cs": "Potvrzení rezervace", "pl": "Potwierdzenie rezerwacji", "de": "Buchungsbestätigung"},
+  'messaging.kind.booking_reminder': {"en": "Visit reminder", "ru": "Напоминание о визите", "cs": "Připomínka návštěvy", "pl": "Przypomnienie o wizycie", "de": "Terminerinnerung"},
+  'messaging.kind.booking_changed': {"en": "Visit moved", "ru": "Перенос визита", "cs": "Přesunutí návštěvy", "pl": "Przeniesienie wizyty", "de": "Termin verschoben"},
+  'messaging.kind.booking_cancelled': {"en": "Visit cancelled", "ru": "Отмена визита", "cs": "Zrušení návštěvy", "pl": "Odwołanie wizyty", "de": "Termin storniert"},
+  'messaging.kind.waitlist_offer': {"en": "Free slot from the waiting list", "ru": "Свободное окно из листа ожидания", "cs": "Volný termín z čekací listiny", "pl": "Wolny termin z listy oczekujących", "de": "Freier Termin von der Warteliste"},
+  'messaging.kind.client_portal_login': {"en": "Client account sign-in link", "ru": "Ссылка входа в кабинет клиента", "cs": "Odkaz pro přihlášení klienta", "pl": "Link logowania do konta klienta", "de": "Anmeldelink zum Kundenkonto"},
+  'messaging.kind.chat_reply': {"en": "Answers in chats", "ru": "Ответы в чатах", "cs": "Odpovědi v chatech", "pl": "Odpowiedzi na czatach", "de": "Antworten in Chats"},
+  'messaging.kind.campaign': {"en": "Campaign", "ru": "Рассылка", "cs": "Kampaň", "pl": "Kampania", "de": "Kampagne"},
+  'messaging.howToBuy': {"en": "To buy messages, connect your own account with the provider on the salon page, under channels, and top it up there.", "ru": "Чтобы покупать сообщения, подключите свой аккаунт провайдера на странице салона, в каналах, и пополняйте его там.", "cs": "Pro nákup zpráv připojte vlastní účet u poskytovatele na stránce salonu v kanálech a dobíjejte ho tam.", "pl": "Aby kupować wiadomości, podłącz własne konto u dostawcy na stronie salonu, w kanałach, i doładowuj je tam.", "de": "Um Nachrichten zu kaufen, verbinden Sie auf der Salonseite unter Kanäle Ihr eigenes Konto beim Anbieter und laden Sie es dort auf."},
+  'messaging.howToBuyLink': {"en": "Open the salon page", "ru": "Открыть страницу салона", "cs": "Otevřít stránku salonu", "pl": "Otwórz stronę salonu", "de": "Salonseite öffnen"},
 }
 
 export default translations
