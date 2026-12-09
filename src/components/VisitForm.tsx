@@ -1277,6 +1277,7 @@ export default function VisitForm({ visitId, onSuccess, onCancel, initialDateSta
             <option value="">{t('visits.selectPaymentMethod')}</option>
             <option value="card">{t('finance.payment_card')}</option>
             <option value="cash">{t('finance.payment_cash')}</option>
+            <option value="transfer">{t('finance.payment_transfer')}</option>
             <option value="other">{t('visits.paymentOther')}</option>
           </select>
           {fieldError('payment_method')}

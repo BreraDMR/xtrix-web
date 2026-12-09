@@ -183,6 +183,12 @@ export default function Finance() {
                     'Percentage': `${Math.round(paymentStats.cash_payments?.percentage || 0)}%`,
                   },
                   {
+                    'Payment Method': 'Bank Transfer',
+                    'Total': formatCurrency(paymentStats.transfer_payments?.total || 0, currency),
+                    'Count': paymentStats.transfer_payments?.count || 0,
+                    'Percentage': `${Math.round(paymentStats.transfer_payments?.percentage || 0)}%`,
+                  },
+                  {
                     'Payment Method': 'Other',
                     'Total': formatCurrency(paymentStats.other_payments?.total || 0, currency),
                     'Count': paymentStats.other_payments?.count || 0,
@@ -216,6 +222,7 @@ export default function Finance() {
                       data={[
                         { name: 'Card', value: paymentStats.card_payments?.percentage || 0 },
                         { name: 'Cash', value: paymentStats.cash_payments?.percentage || 0 },
+                        { name: 'Transfer', value: paymentStats.transfer_payments?.percentage || 0 },
                         { name: 'Other', value: paymentStats.other_payments?.percentage || 0 },
                       ]}
                       cx="50%"
@@ -228,6 +235,7 @@ export default function Finance() {
                     >
                       <Cell fill="var(--chart-1)" />
                       <Cell fill="var(--chart-2)" />
+                      <Cell fill="var(--chart-3)" />
                       <Cell fill="var(--chart-muted)" />
                     </Pie>
                   </PieChart>
@@ -238,6 +246,7 @@ export default function Finance() {
                   {[
                     { label: t('finance.payment_card'), color: 'var(--chart-1)', stats: paymentStats.card_payments },
                     { label: t('finance.payment_cash'), color: 'var(--chart-2)', stats: paymentStats.cash_payments },
+                    { label: t('finance.payment_transfer'), color: 'var(--chart-3)', stats: paymentStats.transfer_payments },
                     { label: t('finance.payment_other'), color: 'var(--chart-muted)', stats: paymentStats.other_payments },
                   ].map(method => <div key={method.label} className="flex items-start justify-between gap-3">
                     <dt className="flex min-w-0 items-center gap-2 text-xs text-[var(--workspace-muted)]"><span className="h-2.5 w-2.5 shrink-0 rounded-full" style={{ backgroundColor: method.color }} />{method.label}</dt>
