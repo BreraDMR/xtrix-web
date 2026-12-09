@@ -225,8 +225,9 @@ test('an owner imports clients and visits, sees row errors, survives a reload an
   expect(existingAfter.full_name).toBe('Existing Guest')
 
   // money check against the fixture: prices as written, in the salon's own currency
+  // (price is NUMERIC since 0142 and keeps the float's 30.0, so compare the value, not its scale)
   const money = psqlValue(`
-    SELECT string_agg(v.price::text || ' ' || coalesce(v.currency_snapshot, 'none')
+    SELECT string_agg(trim_scale(v.price::numeric)::text || ' ' || coalesce(v.currency_snapshot, 'none')
                       || ' ' || coalesce((v.currency_snapshot = b.currency)::text, 'false'), ',' ORDER BY v.price)
     FROM visits v JOIN clients c ON c.id = v.client_id JOIN businesses b ON b.id = v.business_id
     WHERE c.contact_phone IN ('+420700900111', '+420700900112')`)
