@@ -129,7 +129,7 @@ export default function Dashboard() {
   const hour = Number(new Intl.DateTimeFormat('en-GB', { timeZone, hour: '2-digit', hourCycle: 'h23' }).format(now))
   const greeting = t(hour < 12 ? 'dashboard.greeting.morning' : hour < 18 ? 'dashboard.greeting.afternoon' : 'dashboard.greeting.evening')
   const firstName = user?.full_name?.trim().split(/\s+/)[0]
-  const today = new Intl.DateTimeFormat(locale === 'cz' ? 'cs-CZ' : locale === 'ru' ? 'ru-RU' : 'en-GB', { timeZone, weekday: 'long', day: 'numeric', month: 'long' }).format(now)
+  const today = new Intl.DateTimeFormat(locale === 'cs' ? 'cs-CZ' : locale === 'ru' ? 'ru-RU' : 'en-GB', { timeZone, weekday: 'long', day: 'numeric', month: 'long' }).format(now)
   const savedVisit = () => {
     setEditingVisit(null)
     for (const key of ['visits', 'visits-statistics', 'profit-current-month', 'clients-statistics']) {

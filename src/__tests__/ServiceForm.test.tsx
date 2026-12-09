@@ -133,7 +133,37 @@ describe('ServiceForm', () => {
       await waitFor(() => expect(api.put).toHaveBeenCalled())
       const body = vi.mocked(api.put).mock.calls[0][1] as Record<string, unknown>
       expect(body.description).toBeNull()
-      expect(Object.keys(body).sort()).toEqual(['buffer_after_minutes', 'buffer_before_minutes', 'description', 'duration_minutes', 'is_active', 'name', 'price', 'specialist_id', 'specialist_ids'])
+      expect(Object.keys(body).sort()).toEqual(['buffer_after_minutes', 'buffer_before_minutes', 'capacity', 'description', 'duration_minutes', 'is_active', 'name', 'price', 'specialist_id', 'specialist_ids'])
+    })
+  })
+
+  describe('group class seats', () => {
+    const yoga = {
+      id: 6, name: 'Yoga', duration_minutes: 60, price: 200, is_active: true, specialist_id: 7,
+      specialist: { id: 7, full_name: 'Test User' }, specialist_ids: [7], specialists: [{ id: 7, full_name: 'Test User' }],
+      capacity: 8,
+    }
+
+    it('creates an ordinary service with one seat', async () => {
+      vi.mocked(api.post).mockResolvedValue({ data: {} })
+      renderWithProviders(<ServiceForm onSuccess={() => {}} onCancel={() => {}} />)
+      await userEvent.type(screen.getByPlaceholderText(/facial treatment/i), 'Massage')
+      expect(screen.getByRole('spinbutton', { name: /seats/i })).toHaveValue(1)
+      await userEvent.click(screen.getByRole('button', { name: /create service/i }))
+      await waitFor(() => expect(api.post).toHaveBeenCalledWith('/services/', expect.objectContaining({ capacity: 1 })))
+    })
+
+    it('loads the seats of a group class and sends the changed number', async () => {
+      vi.mocked(api.get).mockImplementation(routes({ '/employees/': [], '/users/': [], '/services/6': yoga }))
+      vi.mocked(api.put).mockResolvedValue({ data: {} })
+      renderWithProviders(<ServiceForm serviceId={6} onSuccess={() => {}} onCancel={() => {}} />)
+      const seats = await screen.findByRole('spinbutton', { name: /seats/i })
+      expect(seats).toHaveValue(8)
+      expect(screen.getByText(/group class/i)).toBeInTheDocument()
+      await userEvent.clear(seats)
+      await userEvent.type(seats, '12')
+      await userEvent.click(screen.getByRole('button', { name: /update service|save/i }))
+      await waitFor(() => expect(api.put).toHaveBeenCalledWith('/services/6', expect.objectContaining({ capacity: 12 })))
     })
   })
 })

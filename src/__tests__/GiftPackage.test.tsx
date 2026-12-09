@@ -313,7 +313,7 @@ const jana = {
   id: 3,
   full_name: 'Jana Nováková',
   contact_phone: '+420777000111',
-  language: 'cz',
+  language: 'cs',
   created_at: '2026-10-01T10:00:00',
 }
 

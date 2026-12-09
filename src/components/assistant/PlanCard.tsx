@@ -19,6 +19,7 @@ const STEP_LABELS: Record<AssistantPlannedAction['action'], { will: AssistantKey
   reschedule_visit: { will: 'will_reschedule_visit', did: 'did_reschedule_visit' },
   cancel_visit: { will: 'will_cancel_visit', did: 'did_cancel_visit' },
   add_note: { will: 'will_add_note', did: 'did_add_note' },
+  send_message: { will: 'will_send_message', did: 'did_send_message' },
 }
 
 const RESULT_LABELS: Record<AssistantActionResult['status'], AssistantKey> = {
@@ -79,6 +80,13 @@ export default function PlanCard({ entry, name, locale, say, onConfirm, onCancel
       ['field_specialist', d?.specialist_name],
       ['field_time', d?.start_time ? formatTimeRange(d.start_time, d.end_time, locale) : null],
       ['field_note', d?.note],
+      // send_message (E1): what goes, how, to how many, what it costs
+      ['field_message', d?.message_text],
+      ['field_channel', d?.channel === 'email' ? say('channel_email') : d?.channel === 'telegram' ? say('channel_telegram') : null],
+      ['field_recipients', d?.segment && d.recipient_count != null
+        ? say('recipients_value', { count: String(d.recipient_count), excluded: String(d.excluded_count ?? 0) })
+        : null],
+      ['field_cost', d?.estimated_cost === '0' ? say('cost_free') : d?.estimated_cost],
     ]
     return list.filter((row): row is [AssistantKey, string] => !!row[1])
   }

@@ -11,6 +11,7 @@ import { useTranslation } from '../hooks/useTranslation'
 import type { TranslationKey } from '../i18n/translations'
 import { useAuthStore } from '../store/authStore'
 import Card from '../ui/Card'
+import UnpaidInvoicesCard from '../components/platform/UnpaidInvoicesCard'
 import Select from '../ui/Select'
 import StatusBadge from '../ui/StatusBadge'
 
@@ -151,6 +152,7 @@ export default function PlatformStats() {
           />
         </Card>
       )}
+      <UnpaidInvoicesCard />
     </div>
   )
 }

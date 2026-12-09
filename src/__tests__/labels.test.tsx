@@ -14,7 +14,7 @@ describe('useLabels', () => {
     expect(result.current.visitStatus('in_progress')).toBe('In Progress')
     expect(result.current.subscriptionStatus('pending_cancellation')).toBe('Pending Cancellation')
 
-    act(() => useLocaleStore.setState({ locale: 'cz' }))
+    act(() => useLocaleStore.setState({ locale: 'cs' }))
     const { result: cz } = renderHook(() => useLabels())
     expect(cz.current.businessType('dental')).toBe('Zubní ordinace')
   })
@@ -39,7 +39,7 @@ describe('useLabels', () => {
     expect(result.current.planName({ code: 'admin_up_to_7_employees', name: 'Admin: up to 7 employees' })).toBe('Бизнес: до 7 сотрудников')
     expect(result.current.planName({ code: 'something_new', name: 'Something new' })).toBe('Something new')
 
-    act(() => useLocaleStore.setState({ locale: 'cz' }))
+    act(() => useLocaleStore.setState({ locale: 'cs' }))
     const { result: cz } = renderHook(() => useLabels())
     expect(cz.current.unit('pcs')).toBe('ks')
     expect(cz.current.expenseCategory({ code: 'stock_purchase', name: 'Stock purchase' })).toBe('Nákup zboží')

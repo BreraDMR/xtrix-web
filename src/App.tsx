@@ -26,6 +26,7 @@ import Analytics from './pages/Analytics'
 import Loyalty from './pages/Loyalty'
 import Settings from './pages/Settings'
 import NotificationSettings from './pages/NotificationSettings'
+import Inbox from './pages/Inbox'
 import Waitlist from './pages/Waitlist'
 import Campaigns from './pages/Campaigns'
 import AuditLog from './pages/AuditLog'
@@ -33,6 +34,7 @@ import PlatformStats from './pages/PlatformStats'
 import ImportWizard from './components/import/ImportWizard'
 import Privacy from './pages/Privacy'
 import Unsubscribe from './pages/Unsubscribe'
+import ReviewPage from './pages/ReviewPage'
 import NotFound from './pages/NotFound'
 import BookingPage from './pages/booking/BookingPage'
 import ManageBookingPage from './pages/booking/ManageBooking'
@@ -90,6 +92,7 @@ function App() {
         <Route path="/visitor/register" element={<VisitorRegister />} />
         <Route path="/visitor/reset-password" element={<VisitorResetPassword />} />
         <Route path="/unsubscribe" element={<Unsubscribe />} />
+        <Route path="/review" element={<ReviewPage />} />
         <Route path="/privacy" element={<Privacy />} />
 
         {/* Legacy CRM routes redirecting to /app/... while preserving query and hash */}
@@ -144,6 +147,7 @@ function App() {
           <Route path="loyalty" element={<Loyalty />} />
           <Route path="subscription" element={<Subscription />} />
           <Route path="notifications" element={<NotificationSettings />} />
+          <Route path="inbox" element={<Inbox />} />
           <Route path="waitlist" element={<Waitlist />} />
           <Route path="campaigns" element={<Campaigns />} />
           <Route path="audit" element={<AuditLog />} />

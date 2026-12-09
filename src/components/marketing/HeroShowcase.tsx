@@ -52,7 +52,7 @@ export function DaySchedule({ compact = false }: { compact?: boolean }) {
 
 export default function HeroShowcase() {
   const { t, locale } = useTranslation()
-  const money = new Intl.NumberFormat(locale === 'cz' ? 'cs-CZ' : locale, { style: 'currency', currency: 'CZK', maximumFractionDigits: 0 }).format(18400)
+  const money = new Intl.NumberFormat(locale === 'cs' ? 'cs-CZ' : locale, { style: 'currency', currency: 'CZK', maximumFractionDigits: 0 }).format(18400)
   const kpis = [
     { label: t('landing.mock.visits'), value: '12', trend: '+3' },
     { label: t('landing.mock.revenue'), value: money, trend: '+12%' },

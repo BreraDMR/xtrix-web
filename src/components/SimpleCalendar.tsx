@@ -31,7 +31,7 @@ export default function SimpleCalendar({ visits, onRefresh, month, onMonthChange
   const [editingVisitId, setEditingVisitId] = useState<number | undefined>()
   const [showForm, setShowForm] = useState(false)
   
-  const dateLocale = locale === 'ru' ? ru : locale === 'cz' ? cs : enUS
+  const dateLocale = locale === 'ru' ? ru : locale === 'cs' ? cs : enUS
 
   const visitsByDate = useMemo(() => {
     const grouped: Record<string, VisitOut[]> = {}

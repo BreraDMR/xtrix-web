@@ -40,7 +40,7 @@ export default function WeekGrid({
   const { t } = useTranslation()
   const locale = useLocaleStore((state) => state.locale)
   const zone = timeZone || Intl.DateTimeFormat().resolvedOptions().timeZone
-  const dateLocale = locale === 'ru' ? ru : locale === 'cz' ? cs : enUS
+  const dateLocale = locale === 'ru' ? ru : locale === 'cs' ? cs : enUS
 
   const days = useMemo(
     () => Array.from({ length: DAYS_IN_WEEK }, (_, index) => calendarDate(addCalendarDays(zonedDayKey(weekStart, zone), index), zone)),

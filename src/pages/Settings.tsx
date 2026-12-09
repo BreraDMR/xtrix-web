@@ -17,6 +17,7 @@ import { CURRENCIES, Currency, getCurrencySymbol } from '../utils/currency'
 import LoadingSpinner from '../components/LoadingSpinner'
 import PasswordCard from '../components/settings/PasswordCard'
 import TelegramCard from '../components/settings/TelegramCard'
+import CalendarFeedCard from '../components/settings/CalendarFeedCard'
 import type { TranslationKey } from '../i18n/translations'
 import type { UserPreferencesUpdate } from '../api/types'
 import { PREFERENCES_KEY, usePreferences, useSetUiLanguage } from '../hooks/useUiLanguage'
@@ -31,7 +32,7 @@ const TIMEZONES = ['UTC', 'Europe/Prague', 'Europe/Moscow', 'Europe/Kiev', 'Euro
 function timeZoneLabel(timeZone: string, locale: Locale): string {
   if (timeZone === 'UTC') return 'UTC'
   try {
-    const name = new Intl.DateTimeFormat(locale === 'cz' ? 'cs' : locale, { timeZone, timeZoneName: 'longGeneric' })
+    const name = new Intl.DateTimeFormat(locale === 'cs' ? 'cs' : locale, { timeZone, timeZoneName: 'longGeneric' })
       .formatToParts(new Date()).find((part) => part.type === 'timeZoneName')?.value
     return name ? `${timeZone} — ${name}` : timeZone
   } catch {
@@ -112,7 +113,9 @@ export default function Settings() {
   const languages: { code: Locale; label: string; native: string }[] = [
     { code: 'en', label: 'English', native: 'English' },
     { code: 'ru', label: 'Russian', native: 'Русский' },
-    { code: 'cz', label: 'Czech', native: 'Čeština' },
+    { code: 'cs', label: 'Czech', native: 'Čeština' },
+    { code: 'pl', label: 'Polish', native: 'Polski' },
+    { code: 'de', label: 'German', native: 'Deutsch' },
   ]
 
   // saved to the account, not just this browser - e-mails to you use it as well
@@ -452,6 +455,7 @@ export default function Settings() {
 
         <PasswordCard />
         <TelegramCard />
+        <CalendarFeedCard />
 
         <Card id="settings-onboarding" className="scroll-mt-6 p-5 sm:p-6 target:border-[var(--workspace-accent)]">
           <h2 className="text-[15px] font-semibold tracking-tight text-[var(--workspace-ink)] mb-3">{t('onboarding.settings.title')}</h2>

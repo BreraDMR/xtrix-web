@@ -6,6 +6,8 @@ import { apiErrorMessage, apiErrorStatus } from '../api/errors'
 import LoadingSpinner from '../components/LoadingSpinner'
 import QueryError from '../components/QueryError'
 import DeliveryLog from '../components/notifications/DeliveryLog'
+import MessageTemplatesCard from '../components/notifications/MessageTemplatesCard'
+import ReviewsCard from '../components/notifications/ReviewsCard'
 import Input from '../ui/Input'
 import Select from '../ui/Select'
 import { useMyBusiness } from '../hooks/useMyBusiness'
@@ -21,18 +23,21 @@ const SETTINGS_KEY = ['notification-settings']
 
 // per-salon switches for single message types, on top of the main switch
 type MessageSwitch = 'crm_visit_messages_enabled' | 'birthday_greetings_enabled' | 'visit_followups_enabled'
+  | 'review_requests_enabled'
 type Switches = Record<MessageSwitch, boolean>
 
 const MESSAGE_TYPES = [
   { key: 'crm_visit_messages_enabled', label: 'notifications.crmVisits', hint: 'notifications.crmVisitsHint' },
   { key: 'birthday_greetings_enabled', label: 'notifications.birthday', hint: 'notifications.birthdayHint' },
   { key: 'visit_followups_enabled', label: 'notifications.followup', hint: 'notifications.followupHint' },
+  { key: 'review_requests_enabled', label: 'notifications.reviews', hint: 'notifications.reviewsHint' },
 ] as const
 
 const DEFAULT_SWITCHES: Switches = {
   crm_visit_messages_enabled: true,
   birthday_greetings_enabled: false,
   visit_followups_enabled: false,
+  review_requests_enabled: false,
 }
 
 export default function NotificationSettings() {
@@ -43,6 +48,7 @@ export default function NotificationSettings() {
   const [channel, setChannel] = useState('email')
   const [reminderTime, setReminderTime] = useState('10:00')
   const [switches, setSwitches] = useState<Switches>(DEFAULT_SWITCHES)
+  const [googleReviewUrl, setGoogleReviewUrl] = useState('')
 
   const settingsQuery = useQuery<NotificationSettingsOut>({
     queryKey: SETTINGS_KEY,
@@ -63,7 +69,9 @@ export default function NotificationSettings() {
       crm_visit_messages_enabled: data.crm_visit_messages_enabled,
       birthday_greetings_enabled: data.birthday_greetings_enabled,
       visit_followups_enabled: data.visit_followups_enabled,
+      review_requests_enabled: data.review_requests_enabled,
     })
+    setGoogleReviewUrl(data.google_review_url ?? '')
   }, [settingsQuery.data])
 
   const save = useMutation({
@@ -121,7 +129,8 @@ export default function NotificationSettings() {
   const submit = (event: FormEvent) => {
     event.preventDefault()
     if (!reminderTime) return
-    save.mutate({ channel, reminder_time: reminderTime, is_enabled: enabled, ...switches })
+    save.mutate({ channel, reminder_time: reminderTime, is_enabled: enabled, ...switches,
+      google_review_url: googleReviewUrl.trim() })
   }
 
   return (
@@ -250,6 +259,25 @@ export default function NotificationSettings() {
                 </Select>
               </div>
             ))}
+            <div>
+              <label htmlFor="notification-google-review-url" className="block text-sm font-medium">
+                {t('notifications.googleReviewUrl')}
+              </label>
+              <Input
+                id="notification-google-review-url"
+                type="url"
+                inputMode="url"
+                maxLength={500}
+                placeholder="https://g.page/r/…/review"
+                value={googleReviewUrl}
+                disabled={save.isPending}
+                onChange={(event) => {
+                  save.reset()
+                  setGoogleReviewUrl(event.target.value)
+                }}
+              />
+              <p className="mt-1 text-xs text-gray-500 dark:text-gray-400">{t('notifications.googleReviewUrlHint')}</p>
+            </div>
           </fieldset>
 
           <div>
@@ -348,6 +376,10 @@ export default function NotificationSettings() {
           </div>
         )}
       </section>
+
+      <MessageTemplatesCard />
+
+      <ReviewsCard />
 
       <DeliveryLog />
     </div>

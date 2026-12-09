@@ -19,7 +19,7 @@ function Feature({ icon: Icon, title, description, className = '', children }: {
 
 export default function Features() {
   const { t, locale } = useTranslation()
-  const money = new Intl.NumberFormat(locale === 'cz' ? 'cs-CZ' : locale, { style: 'currency', currency: 'CZK', maximumFractionDigits: 0 })
+  const money = new Intl.NumberFormat(locale === 'cs' ? 'cs-CZ' : locale, { style: 'currency', currency: 'CZK', maximumFractionDigits: 0 })
   const slots = ['10:00', '11:30', '13:00', '14:30', '16:00', '17:30']
   const bars = [38, 52, 46, 64, 58, 80, 72]
   const more = [

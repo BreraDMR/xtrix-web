@@ -21,6 +21,22 @@ beforeEach(() => {
 })
 
 describe('client directory controls', () => {
+  it('filters by a salon field and its value', async () => {
+    vi.mocked(api.get).mockImplementation((url, config) => {
+      if (url === '/businesses/me/client-fields') {
+        return Promise.resolve({ data: [{ id: 4, label: 'Skin type', kind: 'select', options: ['dry', 'oily'],
+          required: false, in_card: true, position: 0 }] })
+      }
+      if (url !== '/clients/') return routes({})(url, config)
+      return Promise.resolve({ data: { items: [], page: 1, per_page: 20, total: 0, pages: 0 } })
+    })
+    renderWithProviders(<Clients />)
+    await userEvent.selectOptions(await screen.findByLabelText('Salon field'), '4')
+    await userEvent.selectOptions(screen.getByLabelText('Value'), 'oily')
+    await waitFor(() => expect(api.get).toHaveBeenCalledWith('/clients/', expect.objectContaining({
+      params: expect.objectContaining({ field_id: 4, field_value: 'oily' }) })))
+  })
+
   it.each([`q=${'x'.repeat(201)}`, 'gender=unknown'])('can clear an invalid saved filter without reloading: %s', async query => {
     vi.mocked(api.get).mockImplementation((url, config) => {
       if (url !== '/clients/') return routes({})(url, config)

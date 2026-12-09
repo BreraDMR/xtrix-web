@@ -7,7 +7,7 @@ import { apiError, renderWithProviders, resetStores, routes, signIn } from '../t
 
 vi.mock('../api/client', () => ({ default: { get: vi.fn(), post: vi.fn(), put: vi.fn() } }))
 
-const jana = { id: 3, full_name: 'Jana Nováková', contact_phone: '+420777000111', language: 'cz', created_at: '2026-10-01T10:00:00' }
+const jana = { id: 3, full_name: 'Jana Nováková', contact_phone: '+420777000111', language: 'cs', created_at: '2026-10-01T10:00:00' }
 
 async function pickClient() {
   const option = await screen.findByRole('option', { name: 'Jana Nováková' })

@@ -12,6 +12,7 @@ import FormError from '../components/FormError'
 import { useBusinessCurrency } from '../hooks/useBusinessCurrency'
 import { formatCurrency } from '../utils/currency'
 import ExportButton from '../components/ExportButton'
+import StockCard from '../components/inventory/StockCard'
 import { today } from '../utils/dates'
 import { UNIT_CODES, useLabels } from '../i18n/labels'
 import { useWorkspaceAccessContext } from '../hooks/useWorkspaceAccess'
@@ -286,6 +287,9 @@ export default function Inventory() {
           </Card>
         </div>
       )}
+
+      {/* stock by location (I4); a read-only or blocked subscription keeps just the list */}
+      {Array.isArray(products) && (!access || access.crm_mode === 'full') && <StockCard products={products} canManage={canManage} />}
     </div>
   )
 }

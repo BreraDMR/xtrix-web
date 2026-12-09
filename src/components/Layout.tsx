@@ -23,7 +23,7 @@ import Button from '../ui/Button'
 import SidePanel from '../ui/SidePanel'
 import { useLabels } from '../i18n/labels'
 import {
-  LuBell, LuBriefcase, LuCircleCheck, LuCalendar, LuChartLine, LuChevronLeft, LuChevronRight, LuCircleDollarSign, LuCircleUser, LuClipboardList, LuClock, LuDoorOpen, LuHandshake, LuHeart, LuIdCard, LuLayoutGrid, LuLogOut, LuMegaphone, LuMenu, LuPlus, LuReceiptText, LuSettings, LuShieldCheck, LuShoppingCart, LuUpload, LuUserPen, LuUserPlus, LuWallet, LuX,
+  LuBell, LuBriefcase, LuInbox, LuCircleCheck, LuCalendar, LuChartLine, LuChevronLeft, LuChevronRight, LuCircleDollarSign, LuCircleUser, LuClipboardList, LuClock, LuDoorOpen, LuHandshake, LuHeart, LuIdCard, LuLayoutGrid, LuLogOut, LuMegaphone, LuMenu, LuPlus, LuReceiptText, LuSettings, LuShieldCheck, LuShoppingCart, LuUpload, LuUserPen, LuUserPlus, LuWallet, LuX,
 } from 'react-icons/lu'
 
 const icons: Record<string, ComponentType<{ className?: string }>> = {
@@ -33,7 +33,7 @@ const icons: Record<string, ComponentType<{ className?: string }>> = {
   '/app/finance': LuCircleDollarSign, '/app/analytics': LuChartLine, '/app/loyalty': LuHeart,
   '/app/employees': LuCircleUser, '/app/business': LuBriefcase, '/app/subscription': LuReceiptText,
   '/app/my-salary': LuWallet, '/app/settings': LuSettings,
-  '/app/notifications': LuBell, '/app/waitlist': LuUserPlus,
+  '/app/notifications': LuBell, '/app/waitlist': LuUserPlus, '/app/inbox': LuInbox,
   '/app/campaigns': LuMegaphone, '/app/audit': LuShieldCheck, '/app/platform': LuChartLine,
   '/app/import': LuUpload, '/app/profile': LuIdCard,
 }
@@ -113,6 +113,8 @@ export default function Layout() {
     { path: '/app/calendar', label: t('nav.calendar') },
     { path: '/app/clients', label: t('nav.clients') },
     { path: '/app/visits', label: t('nav.visits') },
+    // the inbox has the same owner-level access as the notification settings
+    ...(!access?.pilot_mode && (managesBusiness || (user?.role === 'specialist' && !user.employer_id)) ? [{ path: '/app/inbox', label: t('nav.inbox') }] : []),
     ...(managesWaitlist && isOn('waitlist') ? [{ path: '/app/waitlist', label: t('nav.waitlist') }] : []),
   ]
   const manageItems = [
@@ -242,7 +244,7 @@ export default function Layout() {
             <span id="visit-created-title" className="font-semibold">{t('visits.created')}</span>
             <span className="min-w-0 text-[var(--workspace-muted)] [overflow-wrap:anywhere]">
               {[createdVisit.client_name, createdVisit.date_start && format(new Date(createdVisit.date_start), 'PPp',
-                { locale: locale === 'ru' ? ru : locale === 'cz' ? cs : enUS })].filter(Boolean).join(' · ')}
+                { locale: locale === 'ru' ? ru : locale === 'cs' ? cs : enUS })].filter(Boolean).join(' · ')}
             </span>
             <span className="ml-auto flex items-center gap-1">
               {canCreateVisit && <Button variant="quiet" className="!min-h-0 !py-1" onClick={() => setOpenedVisit(createdVisit.id)}>{t('visits.openVisit')}</Button>}
