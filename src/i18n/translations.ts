@@ -1243,6 +1243,119 @@ export type TranslationKey =
   | 'salary.completed'
   | 'salary.pending'
   | 'salary.failed'
+  | 'settings.payroll'
+  | 'settings.payroll_description'
+  | 'settings.payroll_materials'
+  | 'settings.payroll_materials_none'
+  | 'settings.payroll_materials_full'
+  | 'settings.payroll_materials_commission'
+  | 'settings.payroll_tips'
+  | 'settings.payroll_tips_description'
+  | 'settings.payroll_tips_share'
+  | 'visits.tip'
+  | 'visits.tip_given'
+  | 'visits.tip_amount'
+  | 'visits.tip_save'
+  | 'visits.tip_saved'
+  | 'visits.tip_error'
+  | 'salary.materials'
+  | 'salary.tips'
+  | 'salary.warning_payment_missing'
+  | 'salary.warning_payment_review'
+  | 'salary.warning_materials_currency'
+  | 'inventory.currency'
+  | 'inventory.currency_salon'
+  | 'payroll.title'
+  | 'payroll.intro'
+  | 'payroll.rules'
+  | 'payroll.schemes'
+  | 'payroll.add_rule'
+  | 'payroll.add_scheme'
+  | 'payroll.no_rules'
+  | 'payroll.no_schemes'
+  | 'payroll.archive'
+  | 'payroll.archive_confirm'
+  | 'payroll.name'
+  | 'payroll.currency'
+  | 'payroll.currency_none'
+  | 'payroll.services'
+  | 'payroll.services_kind'
+  | 'payroll.services_value'
+  | 'payroll.kind_percent'
+  | 'payroll.kind_fixed'
+  | 'payroll.per_service'
+  | 'payroll.own_values'
+  | 'payroll.add_own_value'
+  | 'payroll.target'
+  | 'payroll.target_category'
+  | 'payroll.target_service'
+  | 'payroll.remove'
+  | 'payroll.base_salary'
+  | 'payroll.attendance'
+  | 'payroll.attendance_none'
+  | 'payroll.attendance_hour'
+  | 'payroll.attendance_shift'
+  | 'payroll.attendance_value'
+  | 'payroll.minimum'
+  | 'payroll.rule_hint'
+  | 'payroll.save_error'
+  | 'payroll.scheme_kind'
+  | 'payroll.kind_normal'
+  | 'payroll.kind_planned'
+  | 'payroll.default_rule'
+  | 'payroll.criteria'
+  | 'payroll.criteria_hint'
+  | 'payroll.metric'
+  | 'payroll.metric_revenue'
+  | 'payroll.metric_services'
+  | 'payroll.scope'
+  | 'payroll.scope_employee'
+  | 'payroll.scope_salon'
+  | 'payroll.above'
+  | 'payroll.step_rule'
+  | 'payroll.add_criterion'
+  | 'payroll.employee_scheme'
+  | 'payroll.no_scheme'
+  | 'payroll.from_date'
+  | 'payroll.scheme'
+  | 'payroll.choose_scheme'
+  | 'payroll.assign'
+  | 'payroll.unassign_confirm'
+  | 'payroll.rule_applied'
+  | 'payroll.criterion_met'
+  | 'settings.payroll_rules_link'
+  | 'statement.title'
+  | 'statement.draft'
+  | 'statement.accrued'
+  | 'statement.accrue'
+  | 'statement.accrue_confirm'
+  | 'statement.check'
+  | 'statement.changed'
+  | 'statement.no_changes'
+  | 'statement.change_added'
+  | 'statement.change_removed'
+  | 'statement.change_changed'
+  | 'statement.recount'
+  | 'statement.recount_confirm'
+  | 'statement.pdf'
+  | 'statement.pdf_error'
+  | 'statement.error'
+  | 'statement.date'
+  | 'statement.service'
+  | 'statement.price'
+  | 'statement.base'
+  | 'statement.rate'
+  | 'statement.amount'
+  | 'statement.no_lines'
+  | 'statement.mark_payment_missing'
+  | 'statement.mark_payment_review'
+  | 'statement.mark_rule_currency'
+  | 'salary.template'
+  | 'salary.template_none'
+  | 'payroll.templates'
+  | 'payroll.add_template'
+  | 'payroll.no_templates'
+  | 'payroll.template_currency_calc'
   | 'salary.deleteAdjustmentConfirm'
   | 'salary.noAdjustments'
   | 'salary.noPayments'
@@ -8134,6 +8247,119 @@ const translations: Record<TranslationKey, Record<Locale, string>> = {
   "channels.whatsapp.kind.booking_reminder": {"en": "Reminder", "ru": "Напоминание", "cs": "Připomínka", "pl": "Przypomnienie", "de": "Erinnerung"},
   "channels.whatsapp.kind.booking_changed": {"en": "Booking moved", "ru": "Запись перенесена", "cs": "Rezervace změněna", "pl": "Rezerwacja przeniesiona", "de": "Termin verschoben"},
   "channels.whatsapp.kind.booking_cancelled": {"en": "Booking cancelled", "ru": "Запись отменена", "cs": "Rezervace zrušena", "pl": "Rezerwacja anulowana", "de": "Termin storniert"},
+  'settings.payroll': { en: 'Payroll', ru: 'Зарплата', cs: 'Mzdy', pl: 'Wynagrodzenia', de: 'Gehälter' },
+  'settings.payroll_description': { en: 'How materials and tips count in the masters\' pay. A period keeps the rules it was first calculated with.', ru: 'Как материалы и чаевые идут в зарплату мастеров. Период сохраняет правила, с которыми его посчитали впервые.', cs: 'Jak se materiál a spropitné promítají do mezd. Období si ponechá pravidla, se kterými bylo poprvé spočítáno.', pl: 'Jak materiały i napiwki liczą się do wynagrodzenia mistrzów. Okres zachowuje zasady, z którymi został pierwszy raz obliczony.', de: 'Wie Material und Trinkgeld in die Bezahlung der Meister einfließen. Ein Zeitraum behält die Regeln seiner ersten Berechnung.' },
+  'settings.payroll_materials': { en: 'Materials written off on visits', ru: 'Материалы, списанные на визитах', cs: 'Materiál odepsaný při návštěvách', pl: 'Materiały zużyte na wizytach', de: 'Bei Terminen verbrauchtes Material' },
+  'settings.payroll_materials_none': { en: 'Do not deduct', ru: 'Не вычитать', cs: 'Neodečítat', pl: 'Nie potrącać', de: 'Nicht abziehen' },
+  'settings.payroll_materials_full': { en: 'Deduct the full cost from the master', ru: 'Вычитать всю стоимость с мастера', cs: 'Odečíst celou cenu od mistra', pl: 'Potrącić mistrzowi pełny koszt', de: 'Vollen Preis vom Meister abziehen' },
+  'settings.payroll_materials_commission': { en: 'Deduct in proportion to the master\'s percentage', ru: 'Вычитать пропорционально проценту мастера', cs: 'Odečíst poměrně podle procenta mistra', pl: 'Potrącić proporcjonalnie do procentu mistrza', de: 'Anteilig zum Prozentsatz des Meisters abziehen' },
+  'settings.payroll_tips': { en: 'Tips', ru: 'Чаевые', cs: 'Spropitné', pl: 'Napiwki', de: 'Trinkgeld' },
+  'settings.payroll_tips_description': { en: 'Adds a tip field to completed visits; tips go to the masters\' pay', ru: 'Поле «чаевые» в завершённом визите; чаевые идут в зарплату мастеров', cs: 'Pole „spropitné“ u dokončené návštěvy; spropitné jde do mezd mistrů', pl: 'Dodaje pole napiwku do zakończonych wizyt; napiwki idą do wynagrodzenia mistrzów', de: 'Fügt abgeschlossenen Terminen ein Trinkgeldfeld hinzu; Trinkgeld fließt in die Bezahlung der Meister' },
+  'settings.payroll_tips_share': { en: 'Master\'s part of a tip, %', ru: 'Доля мастера в чаевых, %', cs: 'Podíl mistra na spropitném, %', pl: 'Część napiwku dla mistrza, %', de: 'Anteil des Meisters am Trinkgeld, %' },
+  'visits.tip': { en: 'Tip', ru: 'Чаевые', cs: 'Spropitné', pl: 'Napiwek', de: 'Trinkgeld' },
+  'visits.tip_given': { en: 'There was a tip', ru: 'Были чаевые', cs: 'Bylo spropitné', pl: 'Był napiwek', de: 'Es gab Trinkgeld' },
+  'visits.tip_amount': { en: 'Tip amount', ru: 'Сумма чаевых', cs: 'Částka spropitného', pl: 'Kwota napiwku', de: 'Trinkgeldbetrag' },
+  'visits.tip_save': { en: 'Save tip', ru: 'Сохранить чаевые', cs: 'Uložit spropitné', pl: 'Zapisz napiwek', de: 'Trinkgeld speichern' },
+  'visits.tip_saved': { en: 'Tip saved', ru: 'Чаевые сохранены', cs: 'Spropitné uloženo', pl: 'Napiwek zapisany', de: 'Trinkgeld gespeichert' },
+  'visits.tip_error': { en: 'Could not save the tip', ru: 'Не удалось сохранить чаевые', cs: 'Spropitné se nepodařilo uložit', pl: 'Nie udało się zapisać napiwku', de: 'Das Trinkgeld konnte nicht gespeichert werden' },
+  'salary.materials': { en: 'Materials', ru: 'Материалы', cs: 'Materiál', pl: 'Materiały', de: 'Material' },
+  'salary.tips': { en: 'Tips', ru: 'Чаевые', cs: 'Spropitné', pl: 'Napiwki', de: 'Trinkgeld' },
+  'salary.warning_payment_missing': { en: 'Attention: payment data not entered, counted at the price after discounts', ru: 'Внимание: данные об оплате не внесены, посчитано по цене после скидок', cs: 'Pozor: údaje o platbě nejsou zadány, počítáno z ceny po slevách', pl: 'Uwaga: nie wprowadzono danych o płatności, policzono według ceny po rabatach', de: 'Achtung: keine Zahlungsdaten eingetragen, mit dem Preis nach Rabatten berechnet' },
+  'salary.warning_payment_review': { en: 'The payment needs checking, counted at the price after discounts', ru: 'Оплату нужно проверить, посчитано по цене после скидок', cs: 'Platbu je třeba zkontrolovat, počítáno z ceny po slevách', pl: 'Płatność wymaga sprawdzenia, policzono według ceny po rabatach', de: 'Die Zahlung muss geprüft werden, mit dem Preis nach Rabatten berechnet' },
+  'salary.warning_materials_currency': { en: 'Materials priced in another currency were not deducted', ru: 'Материалы в другой валюте не вычтены', cs: 'Materiál v jiné měně nebyl odečten', pl: 'Materiały wycenione w innej walucie nie zostały potrącone', de: 'Material in einer anderen Währung wurde nicht abgezogen' },
+  'inventory.currency': { en: 'Price currency', ru: 'Валюта цены', cs: 'Měna ceny', pl: 'Waluta ceny', de: 'Preiswährung' },
+  'inventory.currency_salon': { en: 'Salon currency', ru: 'Валюта салона', cs: 'Měna salonu', pl: 'Waluta salonu', de: 'Salonwährung' },
+  'payroll.title': { en: 'Payroll rules and schemes', ru: 'Правила и схемы зарплаты', cs: 'Mzdová pravidla a schémata', pl: 'Zasady i schematy wynagrodzeń', de: 'Gehaltsregeln und -schemata' },
+  'payroll.intro': { en: 'A rule says how a master is paid; a scheme carries one rule or picks one by criteria; a master is put on a scheme from a date. A counted period keeps its rules.', ru: 'Правило — как платить мастеру; схема — одно правило или выбор правила по критериям; мастера ставят на схему с даты. Посчитанный период сохраняет свои правила.', cs: 'Pravidlo určuje, jak se mistrovi platí; schéma nese jedno pravidlo nebo ho vybírá podle kritérií; mistr se na schéma zařadí od data. Spočítané období si pravidla ponechá.', pl: 'Zasada mówi, jak płacić mistrzowi; schemat zawiera jedną zasadę albo wybiera ją według kryteriów; mistrza przypisuje się do schematu od wybranej daty. Policzony okres zachowuje swoje zasady.', de: 'Eine Regel legt fest, wie ein Meister bezahlt wird; ein Schema enthält eine Regel oder wählt sie nach Kriterien; ein Meister wird ab einem Datum einem Schema zugeordnet. Ein berechneter Zeitraum behält seine Regeln.' },
+  'payroll.rules': { en: 'Rules', ru: 'Правила', cs: 'Pravidla', pl: 'Zasady', de: 'Regeln' },
+  'payroll.schemes': { en: 'Schemes', ru: 'Схемы', cs: 'Schémata', pl: 'Schematy', de: 'Schemata' },
+  'payroll.add_rule': { en: 'Add rule', ru: 'Добавить правило', cs: 'Přidat pravidlo', pl: 'Dodaj zasadę', de: 'Regel hinzufügen' },
+  'payroll.add_scheme': { en: 'Add scheme', ru: 'Добавить схему', cs: 'Přidat schéma', pl: 'Dodaj schemat', de: 'Schema hinzufügen' },
+  'payroll.no_rules': { en: 'No rules yet', ru: 'Правил пока нет', cs: 'Zatím žádná pravidla', pl: 'Brak zasad', de: 'Noch keine Regeln' },
+  'payroll.no_schemes': { en: 'No schemes yet', ru: 'Схем пока нет', cs: 'Zatím žádná schémata', pl: 'Brak schematów', de: 'Noch keine Schemata' },
+  'payroll.archive': { en: 'Archive', ru: 'В архив', cs: 'Archivovat', pl: 'Archiwizuj', de: 'Archivieren' },
+  'payroll.archive_confirm': { en: 'Archive it? Counted periods keep it.', ru: 'Убрать в архив? Посчитанные периоды его сохранят.', cs: 'Archivovat? Spočítaná období si ho ponechají.', pl: 'Zarchiwizować? Policzone okresy ją zachowają.', de: 'Archivieren? Berechnete Zeiträume behalten sie.' },
+  'payroll.name': { en: 'Name', ru: 'Название', cs: 'Název', pl: 'Nazwa', de: 'Name' },
+  'payroll.currency': { en: 'Currency', ru: 'Валюта', cs: 'Měna', pl: 'Waluta', de: 'Währung' },
+  'payroll.currency_none': { en: 'Percents only', ru: 'Только проценты', cs: 'Jen procenta', pl: 'Tylko procenty', de: 'Nur Prozente' },
+  'payroll.services': { en: 'Services rendered', ru: 'Оказанные услуги', cs: 'Provedené služby', pl: 'Wykonane usługi', de: 'Erbrachte Leistungen' },
+  'payroll.services_kind': { en: 'How to pay', ru: 'Как платить', cs: 'Jak platit', pl: 'Jak płacić', de: 'Wie bezahlen' },
+  'payroll.services_value': { en: 'Value', ru: 'Значение', cs: 'Hodnota', pl: 'Wartość', de: 'Wert' },
+  'payroll.kind_percent': { en: 'Percent of the paid amount', ru: 'Процент от оплаченного', cs: 'Procento z uhrazeného', pl: 'Procent od zapłaconej kwoty', de: 'Prozent des bezahlten Betrags' },
+  'payroll.kind_fixed': { en: 'Fixed sum per service', ru: 'Сумма за услугу', cs: 'Pevná částka za službu', pl: 'Stała kwota za usługę', de: 'Fester Betrag pro Leistung' },
+  'payroll.per_service': { en: 'per service', ru: 'за услугу', cs: 'za službu', pl: 'za usługę', de: 'pro Leistung' },
+  'payroll.own_values': { en: 'Own values', ru: 'Свои значения', cs: 'Vlastní hodnoty', pl: 'Własne wartości', de: 'Eigene Werte' },
+  'payroll.add_own_value': { en: 'Add own value', ru: 'Добавить своё значение', cs: 'Přidat vlastní hodnotu', pl: 'Dodaj własną wartość', de: 'Eigenen Wert hinzufügen' },
+  'payroll.target': { en: 'For', ru: 'Для', cs: 'Pro', pl: 'Dla', de: 'Für' },
+  'payroll.target_category': { en: 'Category', ru: 'Категория', cs: 'Kategorie', pl: 'Kategoria', de: 'Kategorie' },
+  'payroll.target_service': { en: 'Service', ru: 'Услуга', cs: 'Služba', pl: 'Usługa', de: 'Leistung' },
+  'payroll.remove': { en: 'Remove', ru: 'Убрать', cs: 'Odebrat', pl: 'Usuń', de: 'Entfernen' },
+  'payroll.base_salary': { en: 'Base salary for the period', ru: 'Оклад за период', cs: 'Základní mzda za období', pl: 'Pensja podstawowa za okres', de: 'Grundgehalt für den Zeitraum' },
+  'payroll.attendance': { en: 'Attendance by the schedule', ru: 'Выходы по графику', cs: 'Docházka podle rozvrhu', pl: 'Obecność według grafiku', de: 'Anwesenheit laut Dienstplan' },
+  'payroll.attendance_none': { en: 'Not paid', ru: 'Не оплачиваются', cs: 'Neplatí se', pl: 'Nie płacić', de: 'Nicht bezahlt' },
+  'payroll.attendance_hour': { en: 'Per hour', ru: 'За час', cs: 'Za hodinu', pl: 'Za godzinę', de: 'Pro Stunde' },
+  'payroll.attendance_shift': { en: 'Per shift', ru: 'За смену', cs: 'Za směnu', pl: 'Za zmianę', de: 'Pro Schicht' },
+  'payroll.attendance_value': { en: 'Pay per hour or shift', ru: 'Оплата за час или смену', cs: 'Platba za hodinu nebo směnu', pl: 'Stawka za godzinę lub zmianę', de: 'Bezahlung pro Stunde oder Schicht' },
+  'payroll.minimum': { en: 'Guaranteed minimum', ru: 'Гарантированный минимум', cs: 'Garantované minimum', pl: 'Gwarantowane minimum', de: 'Garantiertes Minimum' },
+  'payroll.rule_hint': { en: 'A service value wins over its category, a category over the default. Sums, base, attendance and the minimum are in the rule\'s currency.', ru: 'Значение услуги важнее категории, категория — значения по умолчанию. Суммы, оклад, выходы и минимум — в валюте правила.', cs: 'Hodnota služby má přednost před kategorií, kategorie před výchozí. Částky, mzda, docházka a minimum jsou v měně pravidla.', pl: 'Wartość usługi ma pierwszeństwo przed kategorią, kategoria przed wartością domyślną. Kwoty, pensja, obecność i minimum są w walucie zasady.', de: 'Ein Leistungswert gilt vor seiner Kategorie, eine Kategorie vor dem Standard. Beträge, Grundgehalt, Anwesenheit und Minimum sind in der Währung der Regel.' },
+  'payroll.save_error': { en: 'Could not save', ru: 'Не удалось сохранить', cs: 'Nepodařilo se uložit', pl: 'Nie udało się zapisać', de: 'Speichern fehlgeschlagen' },
+  'payroll.scheme_kind': { en: 'Kind', ru: 'Вид', cs: 'Druh', pl: 'Rodzaj', de: 'Art' },
+  'payroll.kind_normal': { en: 'Normal - one rule', ru: 'Обычная — одно правило', cs: 'Běžné — jedno pravidlo', pl: 'Zwykły – jedna zasada', de: 'Normal – eine Regel' },
+  'payroll.kind_planned': { en: 'Planned - rule by criteria', ru: 'Плановая — правило по критериям', cs: 'Plánované — pravidlo podle kritérií', pl: 'Planowy – zasada według kryteriów', de: 'Geplant – Regel nach Kriterien' },
+  'payroll.default_rule': { en: 'Rule', ru: 'Правило', cs: 'Pravidlo', pl: 'Zasada', de: 'Regel' },
+  'payroll.criteria': { en: 'Criteria', ru: 'Критерии', cs: 'Kritéria', pl: 'Kryteria', de: 'Kriterien' },
+  'payroll.criteria_hint': { en: 'From the hardest to the easiest: the first met decides, otherwise the scheme\'s rule. Counted over the period on every recount.', ru: 'От трудного к лёгкому: решает первый выполненный, иначе правило схемы. Считается по периоду при каждом пересчёте.', cs: 'Od nejtěžšího po nejlehčí: rozhoduje první splněné, jinak pravidlo schématu. Počítá se za období při každém přepočtu.', pl: 'Od najtrudniejszego do najłatwiejszego: decyduje pierwsze spełnione, w przeciwnym razie zasada schematu. Liczone za okres przy każdym przeliczeniu.', de: 'Vom schwersten zum leichtesten: Das erste erfüllte entscheidet, sonst die Regel des Schemas. Wird bei jeder Neuberechnung über den Zeitraum gezählt.' },
+  'payroll.metric': { en: 'What', ru: 'Что', cs: 'Co', pl: 'Co', de: 'Was' },
+  'payroll.metric_revenue': { en: 'Revenue', ru: 'Выручка', cs: 'Tržba', pl: 'Przychód', de: 'Umsatz' },
+  'payroll.metric_services': { en: 'Services', ru: 'Услуги', cs: 'Služby', pl: 'Usługi', de: 'Leistungen' },
+  'payroll.scope': { en: 'Whose', ru: 'Чья', cs: 'Čí', pl: 'Czyje', de: 'Wessen' },
+  'payroll.scope_employee': { en: 'The master\'s', ru: 'Мастера', cs: 'Mistra', pl: 'Mistrza', de: 'Des Meisters' },
+  'payroll.scope_salon': { en: 'The salon\'s', ru: 'Салона', cs: 'Salonu', pl: 'Salonu', de: 'Des Salons' },
+  'payroll.above': { en: 'Above', ru: 'Больше', cs: 'Více než', pl: 'Powyżej', de: 'Über' },
+  'payroll.step_rule': { en: 'Then the rule', ru: 'Тогда правило', cs: 'Pak pravidlo', pl: 'Wtedy zasada', de: 'Dann die Regel' },
+  'payroll.add_criterion': { en: 'Add criterion', ru: 'Добавить критерий', cs: 'Přidat kritérium', pl: 'Dodaj kryterium', de: 'Kriterium hinzufügen' },
+  'payroll.employee_scheme': { en: 'Payroll scheme', ru: 'Схема зарплаты', cs: 'Mzdové schéma', pl: 'Schemat wynagrodzenia', de: 'Gehaltsschema' },
+  'payroll.no_scheme': { en: 'No scheme: the master\'s own percent and base salary count', ru: 'Без схемы: считаются процент и оклад мастера', cs: 'Bez schématu: počítá se procento a mzda mistra', pl: 'Bez schematu: liczy się własny procent i pensja mistrza', de: 'Kein Schema: Es zählen der eigene Prozentsatz und das Grundgehalt des Meisters' },
+  'payroll.from_date': { en: 'From', ru: 'С', cs: 'Od', pl: 'Od', de: 'Ab' },
+  'payroll.scheme': { en: 'Scheme', ru: 'Схема', cs: 'Schéma', pl: 'Schemat', de: 'Schema' },
+  'payroll.choose_scheme': { en: 'Choose a scheme', ru: 'Выберите схему', cs: 'Vyberte schéma', pl: 'Wybierz schemat', de: 'Schema wählen' },
+  'payroll.assign': { en: 'Put on the scheme', ru: 'Поставить на схему', cs: 'Zařadit na schéma', pl: 'Przypisz do schematu', de: 'Dem Schema zuordnen' },
+  'payroll.unassign_confirm': { en: 'Remove this scheme from the master?', ru: 'Снять мастера с этой схемы?', cs: 'Odebrat mistra z tohoto schématu?', pl: 'Usunąć mistrzowi ten schemat?', de: 'Dieses Schema vom Meister entfernen?' },
+  'payroll.rule_applied': { en: 'Rule', ru: 'Правило', cs: 'Pravidlo', pl: 'Zasada', de: 'Regel' },
+  'payroll.criterion_met': { en: 'criterion', ru: 'критерий', cs: 'kritérium', pl: 'kryterium', de: 'Kriterium' },
+  'settings.payroll_rules_link': { en: 'Payroll rules and schemes →', ru: 'Правила и схемы зарплаты →', cs: 'Mzdová pravidla a schémata →', pl: 'Zasady i schematy wynagrodzeń →', de: 'Gehaltsregeln und -schemata →' },
+  'statement.title': { en: 'Statement', ru: 'Ведомость', cs: 'Výplatní list', pl: 'Rozliczenie', de: 'Abrechnung' },
+  'statement.draft': { en: 'Draft', ru: 'Черновик', cs: 'Koncept', pl: 'Wersja robocza', de: 'Entwurf' },
+  'statement.accrued': { en: 'Accrued', ru: 'Начислено', cs: 'Zaúčtováno', pl: 'Naliczono', de: 'Verbucht' },
+  'statement.accrue': { en: 'Save and accrue', ru: 'Сохранить и начислить', cs: 'Uložit a zaúčtovat', pl: 'Zapisz i nalicz', de: 'Speichern und verbuchen' },
+  'statement.accrue_confirm': { en: 'Accrue this calculation? Later changes of the visits will show as discrepancies.', ru: 'Начислить расчёт? Последующие изменения визитов покажутся как расхождения.', cs: 'Zaúčtovat výpočet? Pozdější změny návštěv se ukážou jako rozdíly.', pl: 'Naliczyć to rozliczenie? Późniejsze zmiany wizyt pokażą się jako rozbieżności.', de: 'Diese Berechnung verbuchen? Spätere Änderungen der Termine erscheinen als Abweichungen.' },
+  'statement.check': { en: 'Check for changes', ru: 'Проверить расхождения', cs: 'Zkontrolovat rozdíly', pl: 'Sprawdź zmiany', de: 'Auf Änderungen prüfen' },
+  'statement.changed': { en: 'Visits changed after the accrual', ru: 'Визиты изменились после начисления', cs: 'Návštěvy se po zaúčtování změnily', pl: 'Wizyty zmieniły się po naliczeniu', de: 'Termine haben sich nach der Verbuchung geändert' },
+  'statement.no_changes': { en: 'Nothing changed since the accrual', ru: 'С начисления ничего не изменилось', cs: 'Od zaúčtování se nic nezměnilo', pl: 'Od naliczenia nic się nie zmieniło', de: 'Seit der Verbuchung hat sich nichts geändert' },
+  'statement.change_added': { en: 'added', ru: 'добавлен', cs: 'přidána', pl: 'dodano', de: 'hinzugefügt' },
+  'statement.change_removed': { en: 'removed', ru: 'убран', cs: 'odebrána', pl: 'usunięto', de: 'entfernt' },
+  'statement.change_changed': { en: 'changed', ru: 'изменён', cs: 'změněna', pl: 'zmieniono', de: 'geändert' },
+  'statement.recount': { en: 'Recount', ru: 'Пересчитать', cs: 'Přepočítat', pl: 'Przelicz', de: 'Neu berechnen' },
+  'statement.recount_confirm': { en: 'Recount? The calculation becomes a draft and has to be accrued again.', ru: 'Пересчитать? Расчёт станет черновиком, его нужно будет начислить заново.', cs: 'Přepočítat? Výpočet se stane konceptem a bude třeba ho znovu zaúčtovat.', pl: 'Przeliczyć? Rozliczenie wróci do wersji roboczej i trzeba będzie je ponownie naliczyć.', de: 'Neu berechnen? Die Berechnung wird wieder zum Entwurf und muss erneut verbucht werden.' },
+  'statement.pdf': { en: 'Download PDF', ru: 'Скачать PDF', cs: 'Stáhnout PDF', pl: 'Pobierz PDF', de: 'PDF herunterladen' },
+  'statement.pdf_error': { en: 'Could not download the PDF', ru: 'Не удалось скачать PDF', cs: 'PDF se nepodařilo stáhnout', pl: 'Nie udało się pobrać PDF', de: 'Das PDF konnte nicht heruntergeladen werden' },
+  'statement.error': { en: 'Could not do it', ru: 'Не получилось', cs: 'Nepodařilo se', pl: 'Nie udało się', de: 'Das hat nicht geklappt' },
+  'statement.date': { en: 'Date', ru: 'Дата', cs: 'Datum', pl: 'Data', de: 'Datum' },
+  'statement.service': { en: 'Service', ru: 'Услуга', cs: 'Služba', pl: 'Usługa', de: 'Leistung' },
+  'statement.price': { en: 'Price', ru: 'Цена', cs: 'Cena', pl: 'Cena', de: 'Preis' },
+  'statement.base': { en: 'Base', ru: 'База', cs: 'Základ', pl: 'Podstawa', de: 'Basis' },
+  'statement.rate': { en: 'Rate', ru: 'Ставка', cs: 'Sazba', pl: 'Stawka', de: 'Satz' },
+  'statement.amount': { en: 'Pay', ru: 'Начислено', cs: 'Mzda', pl: 'Do wypłaty', de: 'Vergütung' },
+  'statement.no_lines': { en: 'No services in this calculation', ru: 'В расчёте нет услуг', cs: 'Ve výpočtu nejsou služby', pl: 'Brak usług w tym rozliczeniu', de: 'Keine Leistungen in dieser Berechnung' },
+  'statement.mark_payment_missing': { en: 'payment not entered', ru: 'оплата не внесена', cs: 'platba nezadána', pl: 'nie wprowadzono płatności', de: 'Zahlung nicht eingetragen' },
+  'statement.mark_payment_review': { en: 'payment to check', ru: 'проверить оплату', cs: 'zkontrolovat platbu', pl: 'płatność do sprawdzenia', de: 'Zahlung prüfen' },
+  'statement.mark_rule_currency': { en: 'other currency', ru: 'другая валюта', cs: 'jiná měna', pl: 'inna waluta', de: 'andere Währung' },
+  'salary.template': { en: 'Template', ru: 'Шаблон', cs: 'Šablona', pl: 'Szablon', de: 'Vorlage' },
+  'salary.template_none': { en: 'Without a template', ru: 'Без шаблона', cs: 'Bez šablony', pl: 'Bez szablonu', de: 'Ohne Vorlage' },
+  'payroll.templates': { en: 'Bonus and deduction templates', ru: 'Шаблоны бонусов и удержаний', cs: 'Šablony prémií a srážek', pl: 'Szablony premii i potrąceń', de: 'Vorlagen für Prämien und Abzüge' },
+  'payroll.add_template': { en: 'Add template', ru: 'Добавить шаблон', cs: 'Přidat šablonu', pl: 'Dodaj szablon', de: 'Vorlage hinzufügen' },
+  'payroll.no_templates': { en: 'No templates yet', ru: 'Шаблонов пока нет', cs: 'Zatím žádné šablony', pl: 'Brak szablonów', de: 'Noch keine Vorlagen' },
+  'payroll.template_currency_calc': { en: 'The calculation\'s currency', ru: 'Валюта расчёта', cs: 'Měna výpočtu', pl: 'Waluta rozliczenia', de: 'Währung der Berechnung' },
 }
 
 export default translations

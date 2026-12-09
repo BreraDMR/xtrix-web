@@ -1,5 +1,6 @@
 import { useState } from 'react'
-import { useMutation, useQueryClient } from '@tanstack/react-query'
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import type { AdjustmentTemplateOut } from '../api/types'
 import { LuX } from 'react-icons/lu'
 import { useTranslation } from '../hooks/useTranslation'
 import api from '../api/client'
@@ -29,6 +30,17 @@ export default function SalaryAdjustmentModal({
   const [amount, setAmount] = useState<string>('')
   const [description, setDescription] = useState<string>('')
   const [error, setError] = useState('')
+  // F3b: the salon's templates fill the form; a user who may not read them just doesn't get the list
+  const { data: templates = [] } = useQuery<AdjustmentTemplateOut[]>({
+    queryKey: ['payroll-adjustment-templates'], enabled: isOpen, retry: false,
+    queryFn: async () => {
+      try {
+        return (await api.get<AdjustmentTemplateOut[]>('/payroll/adjustment-templates')).data
+      } catch {
+        return []
+      }
+    },
+  })
 
   const createMutation = useMutation({
     mutationFn: async (data: { type: string; amount: number; description?: string }) => {
@@ -102,6 +114,28 @@ export default function SalaryAdjustmentModal({
 
         <form onSubmit={handleSubmit} className="p-6 space-y-4">
           {error && <div role="alert"><FormError message={error} /></div>}
+          {templates.length > 0 && (
+            <div>
+              <label htmlFor="adjustment-template" className="block text-sm font-medium text-gray-700 mb-1 dark:text-gray-300">
+                {t('salary.template')}
+              </label>
+              <select
+                id="adjustment-template"
+                defaultValue=""
+                onChange={(e) => {
+                  const picked = templates.find((tpl) => tpl.id === Number(e.target.value))
+                  if (!picked) return
+                  setType(picked.type as AdjustmentType)
+                  setAmount(String(picked.amount))
+                  setDescription(picked.name)
+                }}
+                className="w-full px-3 py-2 border border-gray-300 rounded-md dark:border-gray-600"
+              >
+                <option value="">{t('salary.template_none')}</option>
+                {templates.map((tpl) => <option key={tpl.id} value={tpl.id}>{tpl.name}</option>)}
+              </select>
+            </div>
+          )}
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-1 dark:text-gray-300">
               {t('salary.adjustmentType')}
