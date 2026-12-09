@@ -155,7 +155,7 @@ for (const { language, theme, width } of CASES) {
     await expect(toggle).toHaveAttribute('aria-checked', 'false')
     await toggle.click()
     await expect(toggle).toHaveAttribute('aria-checked', 'true')
-    await page.getByRole('button', { name: t('common.save') }).click()
+    await page.getByRole('button', { name: t('common.save'), exact: true }).click()
     await expect(page.getByText(t('notifications.saved'))).toBeVisible()
 
     // the test button never reaches a mailbox and says so
