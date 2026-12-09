@@ -4,6 +4,7 @@ import api from '../api/client'
 import { apiErrorMessage } from '../api/errors'
 import { useTranslation } from '../hooks/useTranslation'
 import Button from '../ui/Button'
+import StatusBadge from '../ui/StatusBadge'
 import type { SalaryDiscrepancies, SalaryLineOut } from '../api/types'
 import type { TranslationKey } from '../i18n/translations'
 
@@ -71,11 +72,10 @@ export default function SalaryStatement({ salary, manager, onChanged }: {
   return (
     <section aria-label={t('statement.title')} className="space-y-3">
       <div className="flex flex-wrap items-center gap-2">
-        <span className={`rounded-full px-2 py-0.5 text-xs font-medium ${accrued
-          ? 'bg-[var(--tint-green)] text-[var(--tint-green-ink)]' : 'bg-[var(--tint-amber)] text-[var(--tint-amber-ink)]'}`}>
+        <StatusBadge tone={accrued ? 'success' : 'warning'}>
           {accrued ? `${t('statement.accrued')}${salary.accrued_at ? ` ${new Date(salary.accrued_at).toLocaleDateString()}` : ''}`
             : t('statement.draft')}
-        </span>
+        </StatusBadge>
         {manager && !accrued && (
           <Button variant="secondary" disabled={accrue.isPending}
                   onClick={() => confirm(t('statement.accrue_confirm')) && accrue.mutate()}>{t('statement.accrue')}</Button>
