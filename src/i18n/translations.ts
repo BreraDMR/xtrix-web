@@ -8065,7 +8065,7 @@ const translations: Record<TranslationKey, Record<Locale, string>> = {
   'clientWorkspace.attendance': {"en": "Attendance", "ru": "Явка", "cs": "Docházka", "pl": "Obecność", "de": "Anwesenheit"},
   'clientWorkspace.blockError': {"en": "Couldn't change online booking for this client", "ru": "Не удалось изменить онлайн-запись клиента", "cs": "Online rezervaci klienta se nepodařilo změnit", "pl": "Nie udało się zmienić rezerwacji online dla tego klienta", "de": "Die Online-Buchung für diesen Kunden konnte nicht geändert werden"},
   'clients.attendanceFilter': {"en": "Attendance", "ru": "Явка", "cs": "Docházka", "pl": "Obecność", "de": "Anwesenheit"},
-  'clients.attendanceAll': {"en": "All clients", "ru": "Все клиенты", "cs": "Všichni klienti", "pl": "Wszyscy klienci", "de": "Alle Kunden"},
+  'clients.attendanceAll': {"en": "Any attendance", "ru": "Любая явка", "cs": "Jakákoli docházka", "pl": "Dowolna obecność", "de": "Jede Anwesenheit"},
   'clients.attendanceNoShow': {"en": "With no-shows", "ru": "С неявками", "cs": "S nedostavením", "pl": "Z nieobecnościami", "de": "Mit Nichterscheinen"},
   'clients.attendanceLateCancel': {"en": "With late cancellations", "ru": "С поздними отменами", "cs": "S pozdním zrušením", "pl": "Z późnymi anulowaniami", "de": "Mit späten Stornierungen"},
   'clients.attendanceBlocked': {"en": "Online booking blocked", "ru": "Онлайн-запись закрыта", "cs": "Online rezervace zablokovaná", "pl": "Rezerwacja online zablokowana", "de": "Online-Buchung gesperrt"},
