@@ -145,10 +145,12 @@ describe('ServiceForm', () => {
     }
 
     it('creates an ordinary service with one seat', async () => {
+      vi.mocked(api.get).mockImplementation(routes({ '/employees/': [], '/users/': [],
+        '/businesses/me/features': [{ key: 'group_classes', enabled: true, default: false, requires: [], paid: false }] }))
       vi.mocked(api.post).mockResolvedValue({ data: {} })
       renderWithProviders(<ServiceForm onSuccess={() => {}} onCancel={() => {}} />)
       await userEvent.type(screen.getByPlaceholderText(/facial treatment/i), 'Massage')
-      expect(screen.getByRole('spinbutton', { name: /seats/i })).toHaveValue(1)
+      expect(await screen.findByRole('spinbutton', { name: /seats/i })).toHaveValue(1)
       await userEvent.click(screen.getByRole('button', { name: /create service/i }))
       await waitFor(() => expect(api.post).toHaveBeenCalledWith('/services/', expect.objectContaining({ capacity: 1 })))
     })
