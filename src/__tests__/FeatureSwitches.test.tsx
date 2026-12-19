@@ -39,6 +39,14 @@ describe('FeatureSwitches', () => {
     }
   })
 
+  it('leaves group classes out of the list until the salon has them on', async () => {
+    vi.mocked(api.get).mockImplementation(routes({ '/businesses/me/features': [...features,
+      { key: 'group_classes', enabled: false, default: false, requires: [], paid: false }] }))
+    renderWithProviders(<FeatureSwitches />)
+    await screen.findByRole('checkbox', { name: /loyalty/i })
+    expect(screen.queryByRole('checkbox', { name: /group classes/i })).not.toBeInTheDocument()
+  })
+
   it('switches a feature off for the salon', async () => {
     vi.mocked(api.put).mockResolvedValue({ data: { ...features[0], enabled: false } })
     renderWithProviders(<FeatureSwitches />)
