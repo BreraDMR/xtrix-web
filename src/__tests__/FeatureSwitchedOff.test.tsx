@@ -19,6 +19,13 @@ it('hides the seats of a new service while group classes are off', async () => {
   await vi.waitFor(() => expect(screen.queryByRole('spinbutton', { name: /seats/i })).not.toBeInTheDocument())
 })
 
+it('never shows the seats of a new service before it is known that group classes are on', async () => {
+  vi.mocked(api.get).mockImplementation(routes({ '/employees/': [], '/users/': [] }))
+  renderWithProviders(<ServiceForm onSuccess={() => {}} onCancel={() => {}} />)
+  await screen.findByPlaceholderText(/facial treatment/i)
+  expect(screen.queryByRole('spinbutton', { name: /seats/i })).not.toBeInTheDocument()
+})
+
 it('still shows the seats of an existing group class while group classes are off', async () => {
   vi.mocked(api.get).mockImplementation(routes({ '/employees/': [], '/users/': [], '/services/6': yoga,
     '/businesses/me/features': off('group_classes') }))

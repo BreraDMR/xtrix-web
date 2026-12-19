@@ -11,7 +11,7 @@ import Input from '../ui/Input'
 import Select from '../ui/Select'
 import { useAuthStore } from '../store/authStore'
 import type { EmployeeOut, ServiceCreate, ServiceOut, UserOut, UserPage } from '../api/types'
-import { useFeatureOn } from '../hooks/useFeatures'
+import { useQuietFeatureOn } from '../hooks/useFeatures'
 
 interface ServiceFormProps {
   serviceId?: number
@@ -65,7 +65,9 @@ function readServiceDraft(key?: string): Partial<ServiceData> | null {
 }
 
 export default function ServiceForm({ serviceId, onSuccess, onCancel, draftKey }: ServiceFormProps) {
-  const groupsOn = useFeatureOn('group_classes')
+  const groupsOn = useQuietFeatureOn('group_classes')
+  // an existing group class keeps its seats field even while the number is being retyped
+  const [groupService, setGroupService] = useState(false)
   const { t } = useTranslation()
   const formId = useId()
   const { user: currentUser } = useAuthStore()
@@ -173,6 +175,7 @@ export default function ServiceForm({ serviceId, onSuccess, onCancel, draftKey }
         buffer_after_minutes: data.buffer_after_minutes ?? 0,
         capacity: data.capacity ?? 1,
       })
+      setGroupService((data.capacity ?? 1) > 1)
     } catch {
       setServiceFailed(true)
     } finally {
@@ -273,7 +276,7 @@ export default function ServiceForm({ serviceId, onSuccess, onCancel, draftKey }
             rows={3} className="ui-input resize-y" />
           {fieldErrors.description && <div id={`${formId}-description-error`}><FormError message={fieldErrors.description} /></div>}
         </div>
-        {(groupsOn || formData.capacity > 1) && <div>
+        {(groupsOn || groupService) && <div>
           <label htmlFor={`${formId}-capacity`} className="mb-1.5 block text-xs font-medium">{t('serviceForm.seats')}</label>
           <Input id={`${formId}-capacity`} aria-invalid={fieldErrors.capacity ? true : undefined}
             aria-describedby={`${formId}-capacity-hint${fieldErrors.capacity ? ` ${formId}-capacity-error` : ''}`}

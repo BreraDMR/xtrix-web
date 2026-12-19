@@ -2,7 +2,7 @@ import { useMutation, useQueryClient } from '@tanstack/react-query'
 import api from '../../api/client'
 import { apiErrorMessage } from '../../api/errors'
 import type { FeatureStateOut } from '../../api/types'
-import { FEATURES_KEY, useFeatures } from '../../hooks/useFeatures'
+import { FEATURES_KEY, QUIET_FEATURES, useFeatures } from '../../hooks/useFeatures'
 import { useTranslation } from '../../hooks/useTranslation'
 import type { TranslationKey } from '../../i18n/translations'
 import { useAuthStore } from '../../store/authStore'
@@ -17,6 +17,7 @@ export default function FeatureSwitches() {
   const queryClient = useQueryClient()
   const query = useFeatures()
   // a feature the API knows before this screen does still shows, under its key
+  const listed = (query.data ?? []).filter(feature => feature.enabled || !QUIET_FEATURES.includes(feature.key))
   const name = (key: string) => t(`features.${key}` as TranslationKey, key)
 
   const toggle = useMutation({
@@ -45,7 +46,7 @@ export default function FeatureSwitches() {
         {t(canSwitch ? 'features.hint' : 'features.ownerOnly')}
       </p>
       <ul className="mt-4 divide-y divide-[var(--workspace-line)]">
-        {(query.data ?? []).map(feature => (
+        {listed.map(feature => (
           <li key={feature.key} className="flex items-start gap-3 py-3">
             <input
               id={`feature-${feature.key}`}
