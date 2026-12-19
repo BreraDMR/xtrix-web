@@ -9,6 +9,8 @@ import { useTranslation } from '../hooks/useTranslation'
 import { useLocaleStore } from '../store/localeStore'
 import { useUpdateOnboarding } from '../hooks/useOnboarding'
 import { apiErrorMessage } from '../api/errors'
+import { useCalendarFeed } from '../hooks/useCalendarFeed'
+import { usePayrollSettings } from '../hooks/usePayrollSettings'
 import { useBusinessCurrency } from '../hooks/useBusinessCurrency'
 import { MY_BUSINESS_KEY, useMyBusiness } from '../hooks/useMyBusiness'
 import { useAuthStore } from '../store/authStore'
@@ -78,6 +80,11 @@ export default function Settings() {
   const { data: business, isLoading: isLoadingBusiness } = useMyBusiness(!!user)
 
   const { data: preferences, isLoading: isLoadingPreferences } = usePreferences(!!user)
+
+  // these two cards load their own data and may not show up at all - the menu follows them
+  const showPayroll = !!business && user?.role === 'business_owner'
+  const { data: payrollSettings } = usePayrollSettings(showPayroll)
+  const { data: calendarFeed } = useCalendarFeed()
 
   const navigate = useNavigate()
   const updateOnboarding = useUpdateOnboarding()
@@ -174,10 +181,12 @@ export default function Settings() {
             { id: 'theme', label: 'settings.theme', visible: !!preferences },
             { id: 'timezone', label: 'settings.timezone', visible: !!preferences },
             { id: 'formats', label: 'settings.date_time_format', visible: !!preferences },
+            { id: 'payroll', label: 'settings.payroll', visible: showPayroll && !!payrollSettings },
             { id: 'notifications', label: 'settings.notifications', visible: !!preferences },
             { id: 'autosave', label: 'settings.auto_save', visible: !!preferences },
             { id: 'export', label: 'settings.export_format', visible: !!preferences },
             { id: 'password', label: 'settings.password.title', visible: true },
+            { id: 'calendar', label: 'settings.calendar.title', visible: !!calendarFeed },
             { id: 'onboarding', label: 'onboarding.settings.title', visible: true },
           ].filter(section => section.visible).map(section => <a key={section.id} href={`#settings-${section.id}`}
             className="rounded-md px-3 py-2 text-xs leading-relaxed text-[var(--workspace-muted)] hover:bg-[var(--workspace-accent-soft)] hover:text-[var(--workspace-accent)]">
@@ -337,7 +346,7 @@ export default function Settings() {
             </div>
           </Card>
         )}
-        {business && user?.role === 'business_owner' && <PayrollSettingsCard />}
+        {showPayroll && <PayrollSettingsCard />}
 
         {preferences && (
         <Card id="settings-notifications" className="scroll-mt-6 p-5 sm:p-6 target:border-[var(--workspace-accent)]">

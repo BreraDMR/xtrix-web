@@ -1,25 +1,20 @@
 import { useState } from 'react'
-import { useQuery, useQueryClient } from '@tanstack/react-query'
+import { useQueryClient } from '@tanstack/react-query'
 
 import api from '../../api/client'
 import { apiErrorMessage } from '../../api/errors'
 import type { Schema } from '../../api/types'
+import { CALENDAR_FEED_KEY, useCalendarFeed } from '../../hooks/useCalendarFeed'
 import { useTranslation } from '../../hooks/useTranslation'
 import Button from '../../ui/Button'
 import Card from '../../ui/Card'
-
-const FEED_KEY = ['calendar-feed'] as const
 
 // H2: the user's visits as a calendar link for Google or Apple calendar. The link is shown once
 // (the server keeps only its digest); a new one replaces it, "Turn off" stops it.
 export default function CalendarFeedCard() {
   const { t } = useTranslation()
   const queryClient = useQueryClient()
-  const status = useQuery<Schema<'CalendarFeedOut'>>({
-    queryKey: FEED_KEY,
-    queryFn: async () => (await api.get<Schema<'CalendarFeedOut'>>('/users/me/calendar-feed')).data,
-    retry: false,
-  })
+  const status = useCalendarFeed()
   const [link, setLink] = useState<string | null>(null)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
@@ -32,7 +27,7 @@ export default function CalendarFeedCard() {
     setError('')
     try {
       await action()
-      await queryClient.invalidateQueries({ queryKey: FEED_KEY })
+      await queryClient.invalidateQueries({ queryKey: CALENDAR_FEED_KEY })
     } catch (err) {
       setError(apiErrorMessage(err, t('settings.calendar.failed')))
     } finally {
@@ -48,9 +43,9 @@ export default function CalendarFeedCard() {
   })
 
   return (
-    <Card className="p-5">
-      <h2 className="text-base font-semibold">{t('settings.calendar.title')}</h2>
-      <p className="mt-1 text-sm text-[var(--workspace-muted)]">{t('settings.calendar.hint')}</p>
+    <Card id="settings-calendar" className="scroll-mt-6 p-5 sm:p-6 target:border-[var(--workspace-accent)]">
+      <h2 className="text-[15px] font-semibold tracking-tight text-[var(--workspace-ink)] mb-3">{t('settings.calendar.title')}</h2>
+      <p className="text-xs leading-relaxed text-[var(--workspace-muted)]">{t('settings.calendar.hint')}</p>
       {link && (
         <div className="mt-3">
           <label htmlFor="calendar-feed-url" className="mb-1 block text-sm font-medium">{t('settings.calendar.copy')}</label>
