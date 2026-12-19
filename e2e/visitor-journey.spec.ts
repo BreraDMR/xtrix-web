@@ -110,7 +110,8 @@ for (const locale of ['en', 'ru', 'cs'] as const) {
         await page.getByRole('button', { name: /Journey Cut/ }).click()
         await page.getByRole('button', { name: t('booking.continue'), exact: true }).click()
         await page.getByRole('button', { name: t('booking.anyMaster'), exact: true }).click()
-        const slot = page.getByRole('button', { name: /^\d{2}:\d{2}$/ }).first()
+        // the last time of that day: the first one can pass its half hour while the form is being filled in
+        const slot = page.getByRole('button', { name: /^\d{2}:\d{2}$/ }).last()
         await expect(slot).toBeVisible()
         await slot.click()
         await page.locator('input[name="full_name"]').fill('Journey Visitor')
@@ -127,7 +128,7 @@ for (const locale of ['en', 'ru', 'cs'] as const) {
         await page.getByRole('link', { name: t('visitor.save.action'), exact: true }).click()
         await expect(page).toHaveURL(/\/visitor\/visits$/)
         await expect(cards).toHaveCount(3)
-        // nearest first: the fresh booking is the earliest free slot, then A in 5 days, then B in 6
+        // nearest first: the fresh booking is on the first free day, then A in 5 days, then B in 6
         expect(await shown()).toEqual([booking.id, a.visits.upcoming, b.visits.upcoming])
         expect(clientsByEmail()).toBe(clientsBefore)
         expect(otherSalonVisits()).toBe(salonBBefore)
