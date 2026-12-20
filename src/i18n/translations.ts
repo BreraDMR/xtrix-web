@@ -1506,6 +1506,7 @@ export type TranslationKey =
   | 'finance.title'
   | 'finance.subtitle'
   | 'finance.revenue'
+  | 'finance.product_sales'
   | 'finance.expenses'
   | 'finance.profit'
   | 'finance.profit_margin'
@@ -4817,6 +4818,7 @@ const translations: Record<TranslationKey, Record<Locale, string>> = {
   'finance.title': { en: 'Financial Reports', ru: 'Финансовые отчёты', cs: 'Finanční zprávy', pl: 'Raporty finansowe', de: 'Finanzberichte' },
   'finance.subtitle': { en: 'Revenue, expenses, and profit analysis', ru: 'Анализ доходов, расходов и прибыли', cs: 'Analýza příjmů, výdajů a zisku', pl: 'Analiza przychodów, wydatków i zysku', de: 'Analyse von Einnahmen, Ausgaben und Gewinn' },
   'finance.revenue': { en: 'Revenue', ru: 'Доходы', cs: 'Příjmy', pl: 'Przychody', de: 'Einnahmen' },
+  'finance.product_sales': { en: 'Product sales', ru: 'Продажи товаров', cs: 'Prodej zboží', pl: 'Sprzedaż produktów', de: 'Produktverkäufe' },
   'finance.expenses': { en: 'Expenses', ru: 'Расходы', cs: 'Výdaje', pl: 'Wydatki', de: 'Ausgaben' },
   'finance.profit': { en: 'Profit', ru: 'Прибыль', cs: 'Zisk', pl: 'Zysk', de: 'Gewinn' },
   'finance.profit_margin': { en: 'Profit Margin', ru: 'Рентабельность', cs: 'Zisková marže', pl: 'Marża zysku', de: 'Gewinnmarge' },

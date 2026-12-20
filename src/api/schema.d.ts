@@ -12382,6 +12382,8 @@ export interface components {
             expense_count: number;
             /** Expenses */
             expenses?: string | null;
+            /** Product Sales */
+            product_sales?: string | null;
             /** Profit */
             profit?: string | null;
             /** Profit Margin */
@@ -12395,6 +12397,11 @@ export interface components {
             requires_review: boolean;
             /** Revenue */
             revenue?: string | null;
+            /**
+             * Sale Count
+             * @default 0
+             */
+            sale_count: number;
         };
         /** ProfitDay */
         ProfitDay: {
@@ -12409,6 +12416,11 @@ export interface components {
             date: string;
             /** Expenses */
             expenses?: number | null;
+            /**
+             * Product Sales
+             * @description Products sold, not part of revenue but counted in the profit
+             */
+            product_sales?: number | null;
             /** Profit */
             profit?: number | null;
             /**
@@ -12445,11 +12457,16 @@ export interface components {
             /** Expenses By Category */
             expenses_by_category: components["schemas"]["ExpenseCategoryTotal"][];
             period: components["schemas"]["ProfitReportPeriod"];
+            /**
+             * Product Sales
+             * @description Products sold, not part of revenue but counted in the profit
+             */
+            product_sales?: number | null;
             /** Profit */
             profit?: number | null;
             /**
              * Profit Margin
-             * @description Profit as a percent of revenue, 0 when there is no revenue
+             * @description Profit as a percent of revenue and product sales, 0 when there are none
              */
             profit_margin?: number | null;
             /**

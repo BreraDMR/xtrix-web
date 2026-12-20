@@ -75,6 +75,7 @@ function BusinessOverview() {
             {profit.data.profit_margin.toFixed(1)}% · {t('dashboard.profitMargin').toLowerCase()}
           </p>}
           <dl className="mt-6 divide-y divide-[var(--workspace-line)] border-t border-[var(--workspace-line)] pt-3">
+            {!!profit.data?.product_sales && row(t('finance.product_sales'), money(profit.data.product_sales))}
             {row(t('dashboard.monthlyExpenses'), money(profit.data?.expenses))}
             {row(t('dashboard.monthlyProfit'), money(profit.data?.profit))}
           </dl>
