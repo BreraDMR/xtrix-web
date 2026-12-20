@@ -30,3 +30,18 @@ export function featureIsOn(features: FeatureStateOut[] | null | undefined, key:
   if (!Array.isArray(features)) return true
   return features.find(feature => feature.key === key)?.enabled ?? true
 }
+
+// One switch for a screen part: hide it instead of letting it run into the API's 403.
+export function useFeatureOn(key: string) {
+  const { data } = useFeatures()
+  return featureIsOn(data, key)
+}
+
+// Off by default and rarely wanted, so salons that don't have them on never see them mentioned.
+export const QUIET_FEATURES = ['group_classes']
+
+// For quiet features it's the other way round: nothing shows until the API says it is on.
+export function useQuietFeatureOn(key: string) {
+  const { data } = useFeatures()
+  return data?.find(feature => feature.key === key)?.enabled === true
+}

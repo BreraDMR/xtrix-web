@@ -29,6 +29,24 @@ describe('FeatureSwitches', () => {
     expect(screen.getByRole('checkbox', { name: /assistant/i })).toBeChecked()
   })
 
+  it('names the switches of custom fields, segments, reviews, series, resources and group classes', async () => {
+    const more = ['client_fields', 'client_segments', 'reviews', 'visit_series', 'resources', 'group_classes']
+      .map((key) => ({ key, enabled: true, default: true, requires: [], paid: false }))
+    vi.mocked(api.get).mockImplementation(routes({ '/businesses/me/features': more }))
+    renderWithProviders(<FeatureSwitches />)
+    for (const name of ['Custom client fields', 'Client segments', 'Reviews', 'Recurring visits', 'Rooms and equipment', 'Group classes']) {
+      expect(await screen.findByRole('checkbox', { name: new RegExp(name, 'i') })).toBeChecked()
+    }
+  })
+
+  it('leaves group classes out of the list until the salon has them on', async () => {
+    vi.mocked(api.get).mockImplementation(routes({ '/businesses/me/features': [...features,
+      { key: 'group_classes', enabled: false, default: false, requires: [], paid: false }] }))
+    renderWithProviders(<FeatureSwitches />)
+    await screen.findByRole('checkbox', { name: /loyalty/i })
+    expect(screen.queryByRole('checkbox', { name: /group classes/i })).not.toBeInTheDocument()
+  })
+
   it('switches a feature off for the salon', async () => {
     vi.mocked(api.put).mockResolvedValue({ data: { ...features[0], enabled: false } })
     renderWithProviders(<FeatureSwitches />)

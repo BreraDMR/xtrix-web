@@ -263,3 +263,64 @@ test('the day and week grids and the move dialog fit a 375px screen', async ({ p
   await expect(page.locator(`[data-calendar-grid="${DAY}"] [data-visit-id="${fixture.ownerVisitId}"]`)).toBeVisible()
   expect(await pageOverflow(page)).toBeLessThanOrEqual(1)
 })
+
+// H6 on a real touch screen: unit tests fake the rects and the element under the finger, here the browser does it all
+test.describe('on a tablet', () => {
+  test.use({ hasTouch: true, isMobile: true, viewport: { width: 1024, height: 768 } })
+
+  async function finger(page: Page) {
+    const cdp = await page.context().newCDPSession(page)
+    const send = (type: 'touchStart' | 'touchMove' | 'touchEnd', points: { x: number; y: number }[]) =>
+      cdp.send('Input.dispatchTouchEvent', { type, touchPoints: points })
+    return {
+      down: (x: number, y: number) => send('touchStart', [{ x, y }]),
+      move: async (from: { x: number; y: number }, to: { x: number; y: number }) => {
+        for (let step = 1; step <= 8; step += 1) {
+          await send('touchMove', [{ x: from.x + (to.x - from.x) * step / 8, y: from.y + (to.y - from.y) * step / 8 }])
+        }
+      },
+      up: () => send('touchEnd', []),
+    }
+  }
+
+  test('a long press lifts a visit and the finger moves it', async ({ page, request }) => {
+    const fixture = await calendarFixture(request, { withDragVisit: true })
+    await installClock(page)
+    await openAs(page, fixture.owner, '/app/calendar')
+    const card = page.locator(`[data-visit-id="${fixture.dragVisitId}"]`)
+    const lifted = page.locator('[data-lifted="true"]')
+    const scroll = page.locator('[data-calendar-scroll]')
+    const previewBar = page.getByRole('region', { name: 'Move visit' })
+    await expect(card).toHaveAttribute('aria-label', /01:00–02:00/)
+    await card.scrollIntoViewIfNeeded()
+    const box = (await card.boundingBox())!
+    const start = { x: box.x + box.width / 2, y: box.y + 8 }
+    const touch = await finger(page)
+
+    // a quick swipe scrolls and lifts nothing
+    await touch.down(start.x, start.y)
+    await touch.move(start, { x: start.x, y: start.y + 40 })
+    await touch.up()
+    await expect(lifted).toHaveCount(0)
+    await expect(previewBar).toBeHidden()
+
+    await scroll.evaluate(element => { element.scrollTop = 0 })
+    await card.scrollIntoViewIfNeeded()
+    const again = (await card.boundingBox())!
+    const from = { x: again.x + again.width / 2, y: again.y + 8 }
+    const to = { x: from.x, y: from.y + 128 }
+    const before = await scroll.evaluate(element => element.scrollTop)
+    await touch.down(from.x, from.y)
+    await expect(lifted).toHaveCount(1)
+    await touch.move(from, to)
+    // the card goes with the finger, the page stays
+    expect(await scroll.evaluate(element => element.scrollTop)).toBe(before)
+    await touch.up()
+    await expect(lifted).toHaveCount(0)
+    await expect(previewBar).toContainText('03:00–04:00')
+    await expect(page.getByRole('dialog', { name: 'Visit details' })).toBeHidden()
+    await previewBar.getByRole('button', { name: 'Move', exact: true }).click()
+    await expect(previewBar).toBeHidden()
+    await expect(card).toHaveAttribute('aria-label', /03:00–04:00/)
+  })
+})

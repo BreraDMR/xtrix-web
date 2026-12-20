@@ -17,7 +17,7 @@ async function noOverflow(page: Page) {
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true)
 }
 
-for (const language of ['en', 'ru', 'cz'] as const) {
+for (const language of ['en', 'ru', 'cs'] as const) {
   for (const theme of ['light', 'dark'] as const) {
     for (const width of [1280, 375]) {
       test(`solo first-run, modal keyboard, resume and settings reset ${language}/${theme}/${width}`, async ({ page, request }, info) => {
@@ -29,6 +29,9 @@ for (const language of ['en', 'ru', 'cz'] as const) {
         })
         expect(signup.ok(), await signup.text()).toBeTruthy()
         const solo = await apiLogin(request, email, PASSWORD)
+        // an account without a language gets the login page's one saved by the app on first load;
+        // give it one now, as newOwner does, so that save can't land after ours and undo it
+        expect((await request.put(`${apiUrl}/user-preferences/me`, { headers: solo.headers, data: { language: 'en' } })).ok()).toBeTruthy()
         await openAs(page, solo, '/app')
         const prefs = await request.put(`${apiUrl}/user-preferences/me`, { headers: solo.headers, data: { language, theme } })
         expect(prefs.ok()).toBeTruthy()
@@ -122,10 +125,12 @@ test('onboarding API derives progress, isolates people and ignores spoofed ident
   }
   await apiPost(request, owner, '/businesses/', { name: 'ON Review Owner', business_type: 'salon', currency: 'CZK', timezone: 'Europe/Prague' })
   const refreshed = await apiLogin(request, owner.email, owner.password)
-  const duplicate = await request.post(`${apiUrl}/businesses/`, {
+  // since N3 a second create opens another salon and the owner works in it; that empty salon
+  // still continues onboarding from the service step, nothing jumps ahead
+  const second = await request.post(`${apiUrl}/businesses/`, {
     headers: refreshed.headers, data: { name: 'Duplicate', business_type: 'salon', currency: 'CZK' },
   })
-  expect(duplicate.ok()).toBe(false)
+  expect(second.ok(), await second.text()).toBe(true)
   expect((await state(request, refreshed)).next_step).toBe('service')
   expect(await state(request, foreign)).toEqual(untouched)
 })

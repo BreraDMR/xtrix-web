@@ -41,7 +41,7 @@ export default function Visits() {
   const access = useWorkspaceAccessContext()
   const canEdit = access === undefined || access?.crm_mode === 'full'
   
-  const dateLocale = locale === 'ru' ? ru : locale === 'cz' ? cs : enUS
+  const dateLocale = locale === 'ru' ? ru : locale === 'cs' ? cs : enUS
   
   const { visitStatus: getStatusTranslation } = useLabels()
 

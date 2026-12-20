@@ -75,6 +75,7 @@ function BusinessOverview() {
             {profit.data.profit_margin.toFixed(1)}% · {t('dashboard.profitMargin').toLowerCase()}
           </p>}
           <dl className="mt-6 divide-y divide-[var(--workspace-line)] border-t border-[var(--workspace-line)] pt-3">
+            {!!profit.data?.product_sales && row(t('finance.product_sales'), money(profit.data.product_sales))}
             {row(t('dashboard.monthlyExpenses'), money(profit.data?.expenses))}
             {row(t('dashboard.monthlyProfit'), money(profit.data?.profit))}
           </dl>
@@ -129,7 +130,7 @@ export default function Dashboard() {
   const hour = Number(new Intl.DateTimeFormat('en-GB', { timeZone, hour: '2-digit', hourCycle: 'h23' }).format(now))
   const greeting = t(hour < 12 ? 'dashboard.greeting.morning' : hour < 18 ? 'dashboard.greeting.afternoon' : 'dashboard.greeting.evening')
   const firstName = user?.full_name?.trim().split(/\s+/)[0]
-  const today = new Intl.DateTimeFormat(locale === 'cz' ? 'cs-CZ' : locale === 'ru' ? 'ru-RU' : 'en-GB', { timeZone, weekday: 'long', day: 'numeric', month: 'long' }).format(now)
+  const today = new Intl.DateTimeFormat(locale === 'cs' ? 'cs-CZ' : locale === 'ru' ? 'ru-RU' : 'en-GB', { timeZone, weekday: 'long', day: 'numeric', month: 'long' }).format(now)
   const savedVisit = () => {
     setEditingVisit(null)
     for (const key of ['visits', 'visits-statistics', 'profit-current-month', 'clients-statistics']) {

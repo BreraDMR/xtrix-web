@@ -152,7 +152,7 @@ const groupLinks = (name: string) => within(within(screen.getByRole('navigation'
 it('splits daily work from management, reports and system pages for an owner', async () => {
   renderLayout()
   expect(await screen.findByRole('heading', { name: 'Clients screen' })).toBeInTheDocument()
-  expect(groupLinks('PRIMARY')).toEqual(['Today', 'Calendar', 'Clients', 'Visits', 'Waitlist'])
+  expect(groupLinks('PRIMARY')).toEqual(['Today', 'Calendar', 'Clients', 'Visits', 'Inbox', 'Waitlist'])
   expect(groupLinks('MANAGE')).toEqual(['Services', 'Schedule', 'Questionnaires', 'Employees', 'Products', 'Loyalty', 'Campaigns'])
   expect(groupLinks('REPORTS')).toEqual(['Payments', 'Analytics', 'Action log'])
   expect(groupLinks('SYSTEM')).toEqual(['Business', 'Billing', 'Notifications', 'Import', 'Settings'])

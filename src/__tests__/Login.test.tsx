@@ -47,6 +47,23 @@ describe('Login', () => {
     expect(localStorage.getItem('auth_refresh_token')).toBe('r')
   })
 
+  it('asks for the code from the Xtrix bot when the account uses Telegram codes', async () => {
+    vi.mocked(api.post)
+      .mockResolvedValueOnce({ data: { requires_2fa: true, second_factor: 'telegram' } })
+      .mockResolvedValueOnce({ data: { requires_2fa: true, second_factor: 'telegram' } })
+      .mockResolvedValueOnce({ data: { requires_2fa: false, access_token: 'a', refresh_token: 'r' } })
+    renderLogin()
+    await signInWith()
+    expect(await screen.findByText(/the xtrix bot has sent a 6-digit code to your telegram/i)).toBeInTheDocument()
+    expect(screen.queryByText(/authenticator app/i)).not.toBeInTheDocument()
+    await userEvent.click(screen.getByRole('button', { name: /send a new code/i }))
+    expect(api.post).toHaveBeenLastCalledWith('/users/login', { email: 'jana@example.com', password: 'Str0ng!pass' })
+    await userEvent.type(screen.getByLabelText(/authentication code/i), '654321')
+    await userEvent.click(screen.getByRole('button', { name: /sign in/i }))
+    expect(api.post).toHaveBeenLastCalledWith('/users/login', { email: 'jana@example.com', password: 'Str0ng!pass', totp_token: '654321' })
+    await vi.waitFor(() => expect(useAuthStore.getState().user).toEqual(me))
+  })
+
   it('says the code is wrong when the 2FA step is refused', async () => {
     vi.mocked(api.post)
       .mockResolvedValueOnce({ data: { requires_2fa: true } })

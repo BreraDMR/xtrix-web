@@ -32,6 +32,7 @@ const chainVisit: CalendarVisit = {
       date_start: '2030-05-06T08:00:00Z',
       date_end: '2030-05-06T08:30:00Z',
       duration_minutes: 30,
+      parallel: false,
       price: 40,
     },
     {
@@ -43,6 +44,7 @@ const chainVisit: CalendarVisit = {
       date_start: '2030-05-06T08:30:00Z',
       date_end: '2030-05-06T09:30:00Z',
       duration_minutes: 60,
+      parallel: false,
       price: 60,
     },
   ],

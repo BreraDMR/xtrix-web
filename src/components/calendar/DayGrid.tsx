@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState, type DragEvent } from 'react'
+import { useEffect, useMemo, useRef, useState, type DragEvent, type MouseEvent as ReactMouseEvent, type TouchEvent as ReactTouchEvent } from 'react'
 import { format, parseISO } from 'date-fns'
 import { cs, enUS, ru } from 'date-fns/locale'
 import { useTranslation } from '../../hooks/useTranslation'
@@ -11,6 +11,7 @@ import { dayTimeline, timelineIso, timelineLabel } from './timeline'
 import type { DayOverlay, MinuteInterval } from './schedule'
 import type { CalendarEvent } from './chain'
 import { VISIT_STATUS_MARK } from '../../utils/statusPill'
+import { TOUCH_DROP, useTouchDrag, type DragPayload, type TouchDrop } from './touchDrag'
 
 export type { CalendarVisit } from './chain'
 
@@ -183,8 +184,8 @@ export default function DayGrid({
   const zone = timeZone || Intl.DateTimeFormat().resolvedOptions().timeZone
   const dayKey = zonedDayKey(day, zone)
   const timeline = dayTimeline(dayKey, zone)
-  const dateLocale = locale === 'ru' ? ru : locale === 'cz' ? cs : enUS
-  const title = format(parseISO(dayKey), locale === 'cz' ? 'EEEE d. MMMM' : 'EEEE, d MMMM', { locale: dateLocale })
+  const dateLocale = locale === 'ru' ? ru : locale === 'cs' ? cs : enUS
+  const title = format(parseISO(dayKey), locale === 'cs' ? 'EEEE d. MMMM' : 'EEEE, d MMMM', { locale: dateLocale })
   const now = useNow()
   const nowTop = now >= timeline.start && now < timeline.end
     ? ((now - timeline.start) / 3_600_000) * hourHeight
@@ -201,25 +202,36 @@ export default function DayGrid({
       }
     : null
 
+  const dragPayload = (visit: CalendarEvent, startMin: number, endMin: number, clientY: number, rect: DOMRect): DragPayload => ({
+    id: visit.id,
+    grabOffsetMinutes: Math.max(0, Math.min(((clientY - rect.top) / hourHeight) * 60, endMin - startMin)),
+    chainOffsetMinutes: (visit.segment?.offsetMinutes ?? 0)
+      + Math.max(0, (timeline.start - Date.parse(visit.date_start)) / 60_000),
+  })
+
   const handleDragStart = (visit: CalendarEvent, startMin: number, endMin: number) =>
     (dragEvent: DragEvent<HTMLElement>) => {
       if (!onDropVisit) return
       const rect = dragEvent.currentTarget.getBoundingClientRect()
-      const grabOffset = Math.max(
-        0,
-        Math.min(((dragEvent.clientY - rect.top) / hourHeight) * 60, endMin - startMin),
-      )
-      dragEvent.dataTransfer.setData(
-        DRAG_MIME,
-        JSON.stringify({
-          id: visit.id,
-          grabOffsetMinutes: grabOffset,
-          chainOffsetMinutes: (visit.segment?.offsetMinutes ?? 0)
-            + Math.max(0, (timeline.start - Date.parse(visit.date_start)) / 60_000),
-        }),
-      )
+      dragEvent.dataTransfer.setData(DRAG_MIME, JSON.stringify(dragPayload(visit, startMin, endMin, dragEvent.clientY, rect)))
       dragEvent.dataTransfer.effectAllowed = 'move'
     }
+
+  // a finger drag (H6) ends here as a TOUCH_DROP event on the grid under the finger
+  const { lift, begin: beginTouchDrag } = useTouchDrag(Boolean(onDropVisit))
+  const gridRef = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    const grid = gridRef.current
+    if (!grid || !onDropVisit) return
+    const handleTouchDrop = (event: Event) => {
+      const detail = (event as CustomEvent<TouchDrop>).detail
+      if (!detail || typeof detail.id !== 'number') return
+      const rect = grid.getBoundingClientRect()
+      onDropVisit(detail.id, dayKey, ((detail.clientY - rect.top) / hourHeight) * 60 - detail.grabOffsetMinutes - detail.chainOffsetMinutes)
+    }
+    grid.addEventListener(TOUCH_DROP, handleTouchDrop)
+    return () => grid.removeEventListener(TOUCH_DROP, handleTouchDrop)
+  }, [onDropVisit, dayKey, hourHeight])
 
   const handleDrop = (dropEvent: DragEvent<HTMLDivElement>) => {
     if (!onDropVisit) return
@@ -250,6 +262,7 @@ export default function DayGrid({
 
       <div
         className={`relative flex-1 ${showAxis ? 'border-l border-[var(--workspace-line)]' : ''}`}
+        ref={gridRef}
         data-calendar-grid={dayKey}
         onDragOver={(dragEvent) => {
           if (!onDropVisit) return
@@ -366,13 +379,23 @@ export default function DayGrid({
               const top = (event.startMin / 60) * hourHeight
               const height = Math.max(((event.endMin - event.startMin) / 60) * hourHeight, MIN_CARD_HEIGHT)
               const width = 100 / event.lanes
+              const blockKey = segment?.key ?? String(visit.id)
+              const lifted = lift?.key === blockKey ? lift : null
               const style = {
                 top,
                 height,
                 left: `calc(${event.lane * width}% + 2px)`,
                 width: `calc(${width}% - 4px)`,
+                ...(lifted ? { transform: `translate(${lifted.dx}px, ${lifted.dy}px)` } : {}),
               }
-              const blockClass = `absolute z-10 overflow-hidden px-2 py-1 text-left transition-[filter] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--workspace-accent)] ${statusClass(visit.status)}${segment?.isChain ? ' ring-1 ring-[var(--workspace-accent)]/40' : ''}`
+              const touchProps = onDropVisit ? {
+                'data-lifted': lifted ? 'true' : undefined,
+                onTouchStart: (touchEvent: ReactTouchEvent<HTMLElement>) => beginTouchDrag(blockKey, touchEvent,
+                  (clientY: number, rect: DOMRect) => dragPayload(visit, event.startMin, event.endMin, clientY, rect)),
+                // a long press lifts the card instead of opening the browser menu
+                onContextMenu: (menuEvent: ReactMouseEvent) => menuEvent.preventDefault(),
+              } : {}
+              const blockClass = `absolute ${lifted ? 'pointer-events-none z-40 opacity-90 shadow-lg' : 'z-10'} overflow-hidden${onDropVisit ? ' select-none [-webkit-touch-callout:none]' : ''} px-2 py-1 text-left transition-[filter] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--workspace-accent)] ${statusClass(visit.status)}${segment?.isChain ? ' ring-1 ring-[var(--workspace-accent)]/40' : ''}`
               const content = (
                 <>
                   {segment?.isChain && (
@@ -400,6 +423,7 @@ export default function DayGrid({
                     data-status={visit.status ?? 'planned'}
                     draggable={Boolean(onDropVisit)}
                     onDragStart={handleDragStart(visit, event.startMin, event.endMin)}
+                    {...touchProps}
                     className={blockClass}
                     style={style}
                     title={title}
@@ -417,6 +441,7 @@ export default function DayGrid({
                   data-status={visit.status ?? 'planned'}
                   draggable={Boolean(onDropVisit)}
                   onDragStart={handleDragStart(visit, event.startMin, event.endMin)}
+                  {...touchProps}
                   onClick={() => onSelectVisit(visit)}
                   className={blockClass}
                   style={style}

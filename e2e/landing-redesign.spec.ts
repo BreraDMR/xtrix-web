@@ -1,13 +1,15 @@
 import { expect, test, type Page } from '@playwright/test'
 import translations, { type TranslationKey } from '../src/i18n/translations'
 
-type Locale = 'en' | 'ru' | 'cz'
+type Locale = 'en' | 'ru' | 'cs'
+// the locale code is cs since J1, the menu still labels Czech as CZ
+const LABEL: Record<Locale, string> = { en: 'EN', ru: 'RU', cs: 'CZ' }
 async function selectLanguage(page: Page, locale: Locale) {
   await page.getByRole('button', { name: /^(EN|RU|CZ)(?:[\s,]|$)/ }).first().click()
-  await page.getByRole('button', { name: locale.toUpperCase(), exact: true }).last().click()
+  await page.getByRole('button', { name: LABEL[locale], exact: true }).last().click()
 }
 
-for (const locale of ['en', 'ru', 'cz'] as const) {
+for (const locale of ['en', 'ru', 'cs'] as const) {
   for (const theme of ['light', 'dark'] as const) {
   for (const width of [375, 1280]) {
     test(`public workspace presentation stays localized and contained at ${width}px in ${locale}, ${theme}`, async ({ page }) => {

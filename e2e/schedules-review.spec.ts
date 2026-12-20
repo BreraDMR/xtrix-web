@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test'
 import translations, { type TranslationKey } from '../src/i18n/translations'
 import { apiLogin, apiPost, apiUrl, newOwner, openAs, unique } from './helpers'
 
-for (const language of ['en', 'ru', 'cz'] as const) {
+for (const language of ['en', 'ru', 'cs'] as const) {
   for (const theme of ['light', 'dark'] as const) {
     for (const width of [1280, 375]) {
       test(`schedule editing, rules and DST error ${language}/${theme}/${width}`, async ({ page, request }, info) => {

@@ -28,7 +28,7 @@ function databaseSnapshot() {
       (SELECT count(*) FROM visitor_grants), (SELECT count(*) FROM visitor_accounts)`], { encoding: 'utf8' }).trim()
 }
 
-for (const locale of ['en', 'ru', 'cz'] as const) {
+for (const locale of ['en', 'ru', 'cs'] as const) {
   for (const theme of ['light', 'dark'] as const) {
     for (const width of [1280, 375]) {
       test(`visitor detail ${locale} ${theme} ${width}`, async ({ page }, testInfo) => {

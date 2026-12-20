@@ -19,6 +19,10 @@ import ClientForm from '../ClientForm'
 import ClientPersonalReportModal from '../ClientPersonalReportModal'
 import ClientNotes from './ClientNotes'
 import ClientTags from './ClientTags'
+import ClientFields from './ClientFields'
+import ClientReferral from './ClientReferral'
+import ClientConsent from './ClientConsent'
+import { useAuthStore } from '../../store/authStore'
 import ClientAttendance from './ClientAttendance'
 import QuestionnaireFiles from './QuestionnaireFiles'
 import { VISIT_STATUS_MARK, VISIT_STATUS_TONE } from '../../utils/statusPill'
@@ -187,6 +191,9 @@ export default function ClientWorkspace({ embeddedClientId, onClose }: {
 } = {}) {
   const { t } = useTranslation()
   const { visitStatus } = useLabels()
+  // marketing consent is the owner's (the api checks it too)
+  const authUser = useAuthStore((state) => state.user)
+  const isOwner = authUser?.role === 'business_owner' && !authUser?.employer_id
   const navigate = useNavigate()
   const location = useLocation()
   const params = useParams()
@@ -426,6 +433,18 @@ export default function ClientWorkspace({ embeddedClientId, onClose }: {
               </h2>
               <ClientTags clientId={clientId} />
             </Card>
+
+            <ClientFieldsPanel clientId={clientId} />
+
+            <Card className="p-5 empty:hidden">
+              <ClientReferral clientId={clientId} />
+            </Card>
+
+            {isOwner && (
+              <Card className="p-5">
+                <ClientConsent clientId={clientId} />
+              </Card>
+            )}
           </div>
         </div>
       )}
@@ -438,5 +457,14 @@ export default function ClientWorkspace({ embeddedClientId, onClose }: {
         />
       )}
     </div>
+  )
+}
+
+// the card only shows up when the salon has fields for it
+function ClientFieldsPanel({ clientId }: { clientId: number }) {
+  return (
+    <Card className="p-5 empty:hidden">
+      <ClientFields clientId={clientId} />
+    </Card>
   )
 }

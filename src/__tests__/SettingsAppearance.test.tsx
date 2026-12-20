@@ -39,15 +39,28 @@ describe('appearance controls', () => {
   })
 })
 
+describe('interface language', () => {
+  it('offers Polish and German next to the other languages', async () => {
+    vi.mocked(api.get).mockImplementation(routes({ '/user-preferences/me': {
+      id: 1, user_id: 2, language: 'en', theme: 'light', email_notifications: true,
+      push_notifications: false, auto_save_enabled: false, auto_save_interval: 30,
+    } }))
+    renderWithProviders(<Settings />)
+    for (const name of ['English', 'Русский', 'Čeština', 'Polski', 'Deutsch']) {
+      expect(await screen.findByRole('button', { name })).toBeInTheDocument()
+    }
+  })
+})
+
 describe('time zone list', () => {
   it('names the zones in the interface language and keeps the saved id', async () => {
     const preferences = {
-      id: 1, user_id: 2, language: 'cz', theme: 'light', timezone: 'Europe/Prague', email_notifications: true,
+      id: 1, user_id: 2, language: 'cs', theme: 'light', timezone: 'Europe/Prague', email_notifications: true,
       push_notifications: false, auto_save_enabled: false, auto_save_interval: 30,
     }
     vi.mocked(api.get).mockImplementation(routes({ '/user-preferences/me': preferences }))
     const { useLocaleStore } = await import('../store/localeStore')
-    useLocaleStore.setState({ locale: 'cz' })
+    useLocaleStore.setState({ locale: 'cs' })
     renderWithProviders(<Settings />)
     const zone = await screen.findByRole('combobox', { name: 'Časové pásmo' })
     const prague = [...(zone as HTMLSelectElement).options].find(option => option.value === 'Europe/Prague')!

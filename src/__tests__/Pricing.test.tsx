@@ -21,7 +21,7 @@ beforeEach(() => {
 it.each([
   ['en', 'Show more', 'Business', 'Up to 100 visits per month', 'Up to 20 requests per day'],
   ['ru', 'Показать больше', 'Бизнес', 'До 100 визитов в месяц', 'До 20 запросов в день'],
-  ['cz', 'Zobrazit více', 'Business', 'Až 100 návštěv měsíčně', 'Až 20 požadavků denně'],
+  ['cs', 'Zobrazit více', 'Business', 'Až 100 návštěv měsíčně', 'Až 20 požadavků denně'],
 ] as const)('shows two plans, reveals larger plans, and keeps CRM and AI separate in %s', async (locale, more, business, visits, requests) => {
   useLocaleStore.setState({ locale })
   renderWithProviders(<Pricing />)

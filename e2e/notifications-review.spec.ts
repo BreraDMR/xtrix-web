@@ -12,9 +12,9 @@ import { apiUrl, newOwner, openAs, unique, type Session } from './helpers'
 // Nothing leaves the machine: the e2e stack runs the capture transport.
 
 const TIMEZONE = 'Europe/Prague'
-const SUBJECT = { en: 'Booking received', ru: 'Запись создана', cz: 'Rezervace vytvořena' } as const
+const SUBJECT = { en: 'Booking received', ru: 'Запись создана', cs: 'Rezervace vytvořena' } as const
 
-type Language = 'en' | 'ru' | 'cz'
+type Language = 'en' | 'ru' | 'cs'
 
 interface Salon {
   owner: Session
@@ -132,7 +132,7 @@ async function noSideScroll(page: Page) {
 const CASES: { language: Language; theme: 'light' | 'dark'; width: number }[] = [
   { language: 'en', theme: 'light', width: 1280 },
   { language: 'ru', theme: 'dark', width: 375 },
-  { language: 'cz', theme: 'dark', width: 1280 },
+  { language: 'cs', theme: 'dark', width: 1280 },
   { language: 'en', theme: 'dark', width: 375 },
 ]
 
@@ -155,7 +155,7 @@ for (const { language, theme, width } of CASES) {
     await expect(toggle).toHaveAttribute('aria-checked', 'false')
     await toggle.click()
     await expect(toggle).toHaveAttribute('aria-checked', 'true')
-    await page.getByRole('button', { name: t('common.save') }).click()
+    await page.getByRole('button', { name: t('common.save'), exact: true }).click()
     await expect(page.getByText(t('notifications.saved'))).toBeVisible()
 
     // the test button never reaches a mailbox and says so

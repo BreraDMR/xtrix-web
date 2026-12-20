@@ -4,6 +4,7 @@ import { cs, enUS, ru } from 'date-fns/locale'
 import api from '../../api/client'
 import { apiErrorMessage, apiErrorStatus } from '../../api/errors'
 import FormError from '../FormError'
+import ClientFields from '../clients/ClientFields'
 import Button from '../../ui/Button'
 import { useTranslation } from '../../hooks/useTranslation'
 import { useLabels } from '../../i18n/labels'
@@ -67,8 +68,8 @@ export default function VisitDetailsDialog({
   const offsets = dayTimeline(current.day, timeZone).minutes !== 1440
   const label = (iso: string) => timelineLabel(iso, timeZone, offsets)
   const endIso = span !== null ? new Date(new Date(visit.date_start).getTime() + span).toISOString() : null
-  const dateLocale = locale === 'ru' ? ru : locale === 'cz' ? cs : enUS
-  const dayLabel = format(parseISO(current.day), locale === 'cz' ? 'EEEE d. MMMM' : 'EEEE, d MMMM', { locale: dateLocale })
+  const dateLocale = locale === 'ru' ? ru : locale === 'cs' ? cs : enUS
+  const dayLabel = format(parseISO(current.day), locale === 'cs' ? 'EEEE d. MMMM' : 'EEEE, d MMMM', { locale: dateLocale })
   const services = [...(visit.items ?? [])].sort((a, b) => a.position - b.position)
   const price = visit.price === null || visit.price === undefined ? '—' : formatCurrency(visit.price, currency)
 
@@ -199,6 +200,11 @@ export default function VisitDetailsDialog({
             <dd className="min-w-0 tabular-nums">{price}</dd>
           </div>
         </dl>
+
+        {visit.client_id != null && (
+          <ClientFields clientId={visit.client_id} where="visit"
+            className="mt-4 border-t border-[var(--workspace-line)] pt-4" />
+        )}
 
         {canManage && (
           <section aria-label={t('calendar.attendanceTitle')} className="mt-4 border-t border-[var(--workspace-line)] pt-4">

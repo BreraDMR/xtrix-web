@@ -23,7 +23,7 @@ beforeEach(resetStores)
 it.each([
   ['en', 'Clients & Cards', 'Comprehensive client profiles', 'Assistant Chat', 'Voice & text assistant dialogs'],
   ['ru', 'Клиенты и карточки', 'Подробная карточка клиента', 'Чат ассистента', 'Голосовые и текстовые диалоги'],
-  ['cz', 'Klienti a karty', 'Podrobná karta klienta', 'Chat asistentky', 'Hlasové a textové dialogy s asistentem'],
+  ['cs', 'Klienti a karty', 'Podrobná karta klienta', 'Chat asistentky', 'Hlasové a textové dialogy s asistentem'],
 ] as const)('selects localized product views by keyboard and exposes the active panel in %s', async (locale, clients, clientPanel, assistant, assistantPanel) => {
   useLocaleStore.setState({ locale })
   renderWithProviders(<ProductTour />)

@@ -67,10 +67,10 @@ test('service editing preserves the searched page and real creation refreshes th
 const copy = {
   en: { title: 'Services', edit: 'Edit', editor: 'Edit service', add: 'Add Service', name: /^Service Name/, active: 'Active', price: /^Price/, status: 'Status', team: 'Additional Specialists (Optional)' },
   ru: { title: 'Услуги', edit: 'Редактировать', editor: 'Редактирование услуги', add: 'Добавить услугу', name: /^Название услуги/, active: 'Активна', price: /^Цена/, status: 'Статус', team: 'Дополнительные специалисты (необязательно)' },
-  cz: { title: 'Služby', edit: 'Upravit', editor: 'Upravit službu', add: 'Přidat službu', name: /^Název služby/, active: 'Aktivní', price: /^Cena/, status: 'Stav', team: 'Další specialisté (nepovinné)' },
+  cs: { title: 'Služby', edit: 'Upravit', editor: 'Upravit službu', add: 'Přidat službu', name: /^Název služby/, active: 'Aktivní', price: /^Cena/, status: 'Stav', team: 'Další specialisté (nepovinné)' },
 } as const
 
-for (const locale of ['en', 'ru', 'cz'] as const) {
+for (const locale of ['en', 'ru', 'cs'] as const) {
   for (const theme of ['light', 'dark'] as const) {
     test(`${locale} ${theme}: service catalogue and editor fit desktop and mobile`, async ({ page, request }) => {
       test.setTimeout(60_000)

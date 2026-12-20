@@ -32,7 +32,7 @@ export default function Calendar({ visits, onRefresh, month, onMonthChange }: Ca
   }
   const [selectedDay, setSelectedDay] = useState<Date | null>(null)
   
-  const dateLocale = locale === 'ru' ? ru : locale === 'cz' ? cs : enUS
+  const dateLocale = locale === 'ru' ? ru : locale === 'cs' ? cs : enUS
 
   const visitsByDate = useMemo(() => {
     const grouped: Record<string, VisitOut[]> = {}

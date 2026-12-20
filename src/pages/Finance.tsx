@@ -13,6 +13,7 @@ import { useBusinessCurrency } from '../hooks/useBusinessCurrency'
 import { CURRENCY_SYMBOLS, formatCurrency, type Currency } from '../utils/currency'
 import ExportButton from '../components/ExportButton'
 import ServicePayments from '../components/payments/ServicePayments'
+import MoneyAccountsCard from '../components/finance/MoneyAccountsCard'
 import { dayEnd, dayNoon, dayStart, today } from '../utils/dates'
 import { useLabels } from '../i18n/labels'
 import type { Schema } from '../api/types'
@@ -20,7 +21,7 @@ import Card from '../ui/Card'
 import Input from '../ui/Input'
 import Select from '../ui/Select'
 import Button from '../ui/Button'
-import { LuChartPie, LuPercent, LuPlus, LuReceiptText, LuTags, LuTrash2, LuTrendingUp, LuWallet } from 'react-icons/lu'
+import { LuChartPie, LuPercent, LuPlus, LuReceiptText, LuTags, LuTrash2, LuTrendingUp, LuWallet, LuShoppingBag } from 'react-icons/lu'
 import StatTile from '../ui/StatTile'
 
 // an expense keeps its own currency; show the symbol like every other amount, the code only if we don't know it
@@ -154,8 +155,10 @@ export default function Finance() {
       {(queryError0 || queryError1 || queryError2 || queryError3) && <QueryError retry={retryQueries} />}
 
       {isLoadingProfit ? <LoadingSpinner /> : profitReport ? (
-        <dl className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
+        <dl className={`grid grid-cols-2 gap-3 sm:gap-4 ${profitReport.product_sales ? 'xl:grid-cols-5' : 'xl:grid-cols-4'}`}>
           <StatTile icon={LuTrendingUp} label={t('finance.revenue')} value={formatCurrency(profitReport.revenue, currency)} />
+          {/* only for salons that sell something - it is in the profit, not in the revenue */}
+          {!!profitReport.product_sales && <StatTile icon={LuShoppingBag} label={t('finance.product_sales')} value={formatCurrency(profitReport.product_sales, currency)} />}
           <StatTile icon={LuReceiptText} label={t('finance.expenses')} value={formatCurrency(profitReport.expenses, currency)} />
           <StatTile icon={LuWallet} label={t('finance.profit')} value={formatCurrency(profitReport.profit, currency)} tone={(profitReport.profit || 0) >= 0 ? 'positive' : 'negative'} />
           <StatTile icon={LuPercent} label={t('finance.profit_margin')} value={`${profitReport.profit_margin?.toFixed(2) || '0.00'}%`} tone={(profitReport.profit_margin || 0) >= 0 ? 'positive' : 'negative'} />
@@ -180,6 +183,12 @@ export default function Finance() {
                     'Total': formatCurrency(paymentStats.cash_payments?.total || 0, currency),
                     'Count': paymentStats.cash_payments?.count || 0,
                     'Percentage': `${Math.round(paymentStats.cash_payments?.percentage || 0)}%`,
+                  },
+                  {
+                    'Payment Method': 'Bank Transfer',
+                    'Total': formatCurrency(paymentStats.transfer_payments?.total || 0, currency),
+                    'Count': paymentStats.transfer_payments?.count || 0,
+                    'Percentage': `${Math.round(paymentStats.transfer_payments?.percentage || 0)}%`,
                   },
                   {
                     'Payment Method': 'Other',
@@ -215,6 +224,7 @@ export default function Finance() {
                       data={[
                         { name: 'Card', value: paymentStats.card_payments?.percentage || 0 },
                         { name: 'Cash', value: paymentStats.cash_payments?.percentage || 0 },
+                        { name: 'Transfer', value: paymentStats.transfer_payments?.percentage || 0 },
                         { name: 'Other', value: paymentStats.other_payments?.percentage || 0 },
                       ]}
                       cx="50%"
@@ -227,6 +237,7 @@ export default function Finance() {
                     >
                       <Cell fill="var(--chart-1)" />
                       <Cell fill="var(--chart-2)" />
+                      <Cell fill="var(--chart-3)" />
                       <Cell fill="var(--chart-muted)" />
                     </Pie>
                   </PieChart>
@@ -237,6 +248,7 @@ export default function Finance() {
                   {[
                     { label: t('finance.payment_card'), color: 'var(--chart-1)', stats: paymentStats.card_payments },
                     { label: t('finance.payment_cash'), color: 'var(--chart-2)', stats: paymentStats.cash_payments },
+                    { label: t('finance.payment_transfer'), color: 'var(--chart-3)', stats: paymentStats.transfer_payments },
                     { label: t('finance.payment_other'), color: 'var(--chart-muted)', stats: paymentStats.other_payments },
                   ].map(method => <div key={method.label} className="flex items-start justify-between gap-3">
                     <dt className="flex min-w-0 items-center gap-2 text-xs text-[var(--workspace-muted)]"><span className="h-2.5 w-2.5 shrink-0 rounded-full" style={{ backgroundColor: method.color }} />{method.label}</dt>
@@ -270,6 +282,8 @@ export default function Finance() {
           </Card>
         )}
       </div>
+
+      {user?.role === 'business_owner' && <MoneyAccountsCard />}
 
       <Card className="overflow-hidden" role="region" aria-labelledby={`${pageId}-expenses`}>
         <div className="flex flex-wrap items-center gap-3 border-b border-[var(--workspace-line)] p-4 sm:p-5">

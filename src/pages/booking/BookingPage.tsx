@@ -10,6 +10,8 @@ import BookingSummary from '../../components/booking/BookingSummary'
 import DepositStep from '../../components/booking/DepositStep'
 import ContactStep from '../../components/booking/ContactStep'
 import ServiceStep from '../../components/booking/ServiceStep'
+import { chainMinutes } from '../../utils/chainLayout'
+import ChainStaffStep from '../../components/booking/ChainStaffStep'
 import StaffStep from '../../components/booking/StaffStep'
 import TimeStep from '../../components/booking/TimeStep'
 import WaitlistForm from '../../components/booking/WaitlistForm'
@@ -205,8 +207,12 @@ export default function BookingPage() {
   const [step, setStep] = useState<BookingStep>('service')
   const [selectedServices, setSelectedServices] = useState<PublicServiceOut[]>([])
   const [selectedStaffId, setSelectedStaffId] = useState<number | null>(null)
+  // a chain: a master per service, null = any master who does it
+  const [chainStaff, setChainStaff] = useState<(number | null)[]>([])
+  const [chainParallel, setChainParallel] = useState<boolean[]>([])
   const [selectedSlot, setSelectedSlot] = useState<PublicSlotOut | null>(null)
   const [details, setDetails] = useState<ContactDetails>(EMPTY_DETAILS)
+  const [answers, setAnswers] = useState<Record<string, unknown>>({})
   const [requestId, setRequestId] = useState<string | null>(null)
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [submitError, setSubmitError] = useState<unknown>(null)
@@ -248,8 +254,9 @@ export default function BookingPage() {
   const selectedServiceIds = selectedServices.map((service) => service.id)
   const isChain = selectedServices.length > 1
   const anyMaster = selectedStaffId === null && !isChain
+  const anyParallel = isChain && chainParallel.some((flag, index) => index > 0 && flag)
 
-  const staffQuery = useQuery<PublicStaffOut[]>({
+  const staffQuery = useQuery<PublicStaffOut[][]>({
     queryKey: ['public-booking', slug, 'staff', selectedServiceIds.join(',')],
     queryFn: async () => {
       if (selectedServiceIds.length === 0) return []
@@ -262,9 +269,7 @@ export default function BookingPage() {
           return data
         }),
       )
-      const [first, ...rest] = responses
-      if (!first) return []
-      return first.filter((person) => rest.every((list) => list.some((other) => other.id === person.id)))
+      return responses
     },
     enabled: selectedServiceIds.length > 0,
     retry: false,
@@ -280,6 +285,8 @@ export default function BookingPage() {
       'slots',
       selectedServiceIds.join(','),
       selectedStaffId,
+      chainStaff.join(','),
+      chainParallel.join(','),
       dateFrom,
       dateTo,
     ],
@@ -298,7 +305,10 @@ export default function BookingPage() {
       }
       const params = new URLSearchParams({ date_from: dateFrom, date_to: dateTo })
       selectedServiceIds.forEach((serviceId) => params.append('service_ids', String(serviceId)))
-      if (selectedStaffId !== null) params.set('staff_id', String(selectedStaffId))
+      selectedServiceIds.forEach((_serviceId, index) => params.append('staff_ids', String(chainStaff[index] ?? 0)))
+      if (anyParallel) {
+        selectedServiceIds.forEach((_serviceId, index) => params.append('parallel', String(index > 0 && Boolean(chainParallel[index]))))
+      }
       const { data } = await api.get(
         `/public/booking/${encodeURIComponent(slug)}/chain-slots?${params.toString()}`,
       )
@@ -315,6 +325,8 @@ export default function BookingPage() {
         : [...current, service],
     )
     setSelectedStaffId(null)
+    setChainStaff([])
+    setChainParallel([])
     setSelectedSlot(null)
     setRequestId(null)
     setSubmitError(null)
@@ -333,8 +345,19 @@ export default function BookingPage() {
     setStep('time')
   }
 
+  const handleChainStaffContinue = () => {
+    setSelectedSlot(null)
+    setRequestId(null)
+    setSubmitError(null)
+    setStep('time')
+  }
+
   const handleSelectSlot = (slot: PublicSlotOut) => {
-    if (selectedSlot && (selectedSlot.start !== slot.start || selectedSlot.staff_id !== slot.staff_id)) {
+    if (selectedSlot && (
+      selectedSlot.start !== slot.start
+      || selectedSlot.staff_id !== slot.staff_id
+      || (selectedSlot.staff_ids ?? []).join(',') !== (slot.staff_ids ?? []).join(',')
+    )) {
       setRequestId(null)
     }
     setSelectedSlot(slot)
@@ -364,12 +387,15 @@ export default function BookingPage() {
     const phone = details.phone.trim()
     const email = details.email.trim().toLowerCase()
     const payload: PublicBookingCreate = {
+      // "any master": the server picks whoever is free when the booking lands, the slot's
+      // master is only who it would be right now - for one service and for each chain item
       ...(isChain
-        ? { service_ids: selectedServiceIds }
-        : { service_id: selectedServiceIds[0] }),
-      // "any master" for one service: the server picks whoever is free when the booking lands,
-      // the slot's master is only who it would be right now. A chain keeps the slot's master
-      ...(anyMaster ? {} : { staff_id: selectedSlot.staff_id }),
+        ? {
+            service_ids: selectedServiceIds,
+            staff_ids: selectedServiceIds.map((_id, index) => chainStaff[index] ?? null),
+            ...(anyParallel ? { parallel: selectedServiceIds.map((_id, index) => index > 0 && Boolean(chainParallel[index])) } : {}),
+          }
+        : { service_id: selectedServiceIds[0], ...(anyMaster ? {} : { staff_id: selectedSlot.staff_id }) }),
       start: selectedSlot.start,
       full_name: details.fullName.trim(),
       phone: phone || undefined,
@@ -377,6 +403,7 @@ export default function BookingPage() {
       marketing_consent: details.marketingConsent,
       processing_consent: details.processingConsent,
       client_request_id: id,
+      ...(Object.keys(answers).length > 0 ? { fields: answers } : {}),
     }
 
     setIsSubmitting(true)
@@ -400,8 +427,11 @@ export default function BookingPage() {
     setStep('service')
     setSelectedServices([])
     setSelectedStaffId(null)
+    setChainStaff([])
+    setChainParallel([])
     setSelectedSlot(null)
     setDetails(EMPTY_DETAILS)
+    setAnswers({})
     setRequestId(null)
     setIsSubmitting(false)
     setSubmitError(null)
@@ -428,17 +458,23 @@ export default function BookingPage() {
   const currency = business.currency as Currency
   const services = servicesQuery.data ?? []
   const selectedService = selectedServices[0] ?? null
-  const selectedTotalMinutes = selectedServices.reduce((sum, service) => sum + service.duration_minutes, 0)
+  const selectedTotalMinutes = chainMinutes(selectedServices.map((service, index) => ({
+    duration: service.duration_minutes,
+    parallel: isChain && Boolean(chainParallel[index]),
+  })))
   const selectedPriceKnown = selectedServices.every(
     (service) => service.price !== null && service.price !== undefined,
   )
   const selectedTotalPrice = selectedServices.reduce((sum, service) => sum + (service.price ?? 0), 0)
+  const staffLists = staffQuery.data ?? []
+  const nameOf = (staffId: number | null | undefined) =>
+    staffId ? staffLists.flat().find((person) => person.id === staffId)?.full_name ?? null : null
   const staffIdForSummary = selectedSlot?.staff_id ?? selectedStaffId
-  const bookedStaffName = staffIdForSummary
-    ? staffQuery.data?.find((person) => person.id === staffIdForSummary)?.full_name ?? null
-    : null
+  const bookedStaffName = nameOf(staffIdForSummary)
   // with "any master" the final name is only known after booking, so don't promise one
-  const summaryStaffName = anyMaster && selectedSlot ? t('booking.anyMaster') : bookedStaffName
+  const summaryStaffName = isChain
+    ? selectedServices.map((_service, index) => nameOf(chainStaff[index]) ?? t('booking.anyMaster')).join(' + ')
+    : anyMaster && selectedSlot ? t('booking.anyMaster') : bookedStaffName
 
   return (
     <PublicFrame>
@@ -541,9 +577,23 @@ export default function BookingPage() {
                 onContinue={handleServicesContinue}
               />
             )
+          ) : step === 'staff' && isChain ? (
+            <ChainStaffStep
+              services={selectedServices}
+              staff={staffLists}
+              value={chainStaff}
+              parallel={chainParallel}
+              onParallelChange={setChainParallel}
+              isLoading={staffQuery.isLoading}
+              isError={staffQuery.isError}
+              onRetry={staffQuery.refetch}
+              onChange={setChainStaff}
+              onContinue={handleChainStaffContinue}
+              onBack={() => setStep('service')}
+            />
           ) : step === 'staff' ? (
             <StaffStep
-              staff={staffQuery.data ?? []}
+              staff={staffLists[0] ?? []}
               isLoading={staffQuery.isLoading}
               isError={staffQuery.isError}
               onRetry={staffQuery.refetch}
@@ -578,6 +628,9 @@ export default function BookingPage() {
               <ContactStep
                 value={details}
                 onChange={setDetails}
+                fields={business.fields}
+                answers={answers}
+                onAnswersChange={setAnswers}
                 onSubmit={handleContactSubmit}
                 onBack={() => setStep('time')}
               />
@@ -586,6 +639,7 @@ export default function BookingPage() {
             selectedServices.length > 0 && selectedSlot ? (
               <BookingSummary
                 services={selectedServices}
+                totalMinutes={selectedTotalMinutes}
                 staffName={summaryStaffName}
                 slot={selectedSlot}
                 timezone={slotsQuery.data?.timezone ?? business.timezone}

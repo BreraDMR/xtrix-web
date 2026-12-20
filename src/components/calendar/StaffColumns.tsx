@@ -54,8 +54,8 @@ export default function StaffColumns({
   const locale = useLocaleStore((state) => state.locale)
   const zone = timeZone || Intl.DateTimeFormat().resolvedOptions().timeZone
   const dayKey = zonedDayKey(day, zone)
-  const dateLocale = locale === 'ru' ? ru : locale === 'cz' ? cs : enUS
-  const title = format(parseISO(dayKey), locale === 'cz' ? 'EEEE d. MMMM' : 'EEEE, d MMMM', { locale: dateLocale })
+  const dateLocale = locale === 'ru' ? ru : locale === 'cs' ? cs : enUS
+  const title = format(parseISO(dayKey), locale === 'cs' ? 'EEEE d. MMMM' : 'EEEE, d MMMM', { locale: dateLocale })
 
   const events = useMemo(() => visits.flatMap(expandVisit), [visits])
 

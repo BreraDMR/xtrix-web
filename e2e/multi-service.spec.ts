@@ -95,7 +95,7 @@ async function financialReport(request: APIRequestContext, salon: ChainFixture) 
   return (await response.json()) as { total_revenue: number; average_revenue_per_visit: number }
 }
 
-const CASES = (['en', 'ru', 'cz'] as const).flatMap(language =>
+const CASES = (['en', 'ru', 'cs'] as const).flatMap(language =>
   (['light', 'dark'] as const).flatMap(theme => [1280, 375].map(width => ({ language, theme, width }))))
 
 for (const { language, theme, width } of CASES) {
@@ -259,7 +259,12 @@ for (const { language, theme, width } of CASES) {
     await expect(page.getByText(`90 ${t('services.min')}`, { exact: true })).toBeVisible()
     await page.screenshot({ path: test.info().outputPath(`multi-public-selected-${language}-${theme}-${width}.png`), fullPage: true })
     await page.getByRole('button', { name: t('booking.continue'), exact: true }).click()
-    await page.getByRole('button', { name: t('booking.anyMaster'), exact: true }).click()
+    // a chain picks a master per service (H4); "any available master" is the default for each
+    await expect(page.getByRole('heading', { name: t('booking.chooseMasterEach') })).toBeVisible()
+    for (const name of [SECOND.name, FIRST.name]) {
+      await expect(page.getByRole('combobox', { name, exact: true }).locator('option:checked')).toHaveText(t('booking.anyMaster'))
+    }
+    await page.getByRole('button', { name: t('booking.continue'), exact: true }).click()
     await expect(page.getByRole('heading', { name: t('booking.chooseTime') })).toBeVisible()
     await page.getByRole('button', { name: /^\d{2}:\d{2}$/ }).first().click()
     await page.locator('input[name="full_name"]').fill('Guest Chain')

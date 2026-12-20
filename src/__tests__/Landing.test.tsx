@@ -38,7 +38,7 @@ it('keeps guest actions when a token has no account', () => {
 it.each([
   ['en', 'Illustrative workspace · fictional appointments and clients'],
   ['ru', 'Пример рабочего пространства · вымышленные визиты и клиенты'],
-  ['cz', 'Ukázka pracovního prostoru · smyšlené návštěvy a klienti'],
+  ['cs', 'Ukázka pracovního prostoru · smyšlené návštěvy a klienti'],
 ] as const)('clearly identifies the sample workspace in %s', (locale, notice) => {
   useLocaleStore.setState({ locale })
   renderWithProviders(<Landing />)
@@ -68,7 +68,7 @@ it('opens the named mobile navigation by keyboard and closes it with Escape or a
 it.each([
   ['en', 'Privacy Policy', 'Terms of Service', 'Xtrix isolates salon and client records', 'Subscription terms'],
   ['ru', 'Политика конфиденциальности', 'Условия использования', 'Xtrix обеспечивает изоляцию данных', 'Использование сервиса регулируется'],
-  ['cz', 'Zásady ochrany osobních údajů', 'Obchodní podmínky', 'Xtrix odděluje záznamy salonů a klientů', 'Používání služby se řídí'],
+  ['cs', 'Zásady ochrany osobních údajů', 'Obchodní podmínky', 'Xtrix odděluje záznamy salonů a klientů', 'Používání služby se řídí'],
 ] as const)('localizes both legal previews and keeps their draft notice in %s', async (locale, privacy, terms, privacyBody, termsBody) => {
   useLocaleStore.setState({ locale })
   renderWithProviders(<Landing />)

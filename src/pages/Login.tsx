@@ -19,6 +19,8 @@ export default function Login() {
   const [error, setError] = useState('')
   // the server said this account has 2FA on: same form, plus the code from the app
   const [needsCode, setNeedsCode] = useState(false)
+  // where the code comes from: the authenticator app or the Xtrix bot in Telegram
+  const [codeFromBot, setCodeFromBot] = useState(false)
   const [code, setCode] = useState('')
   const [loading, setLoading] = useState(false)
   const { setAuth, startSession } = useAuthStore()
@@ -29,15 +31,21 @@ export default function Login() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
+    await signIn(needsCode)
+  }
+
+  // without the code the server checks the password again and the bot sends a fresh code
+  const signIn = async (withCode: boolean) => {
     setError('')
     setLoading(true)
 
     let revision = useAuthStore.getState().sessionRevision
     try {
-      const { data } = await api.post('/users/login', needsCode ? { email, password, totp_token: code.trim() } : { email, password })
+      const { data } = await api.post('/users/login', withCode ? { email, password, totp_token: code.trim() } : { email, password })
       if (useAuthStore.getState().sessionRevision !== revision) return
       if (data?.requires_2fa && !data.access_token) {
         setNeedsCode(true)
+        setCodeFromBot(data.second_factor === 'telegram')
         return
       }
       if (!data.access_token) throw new Error('No access token received')
@@ -53,7 +61,7 @@ export default function Login() {
       if (useAuthStore.getState().sessionRevision !== revision) return
       useAuthStore.getState().logout()
       // with the code step on, a 401 means the code was off (the password passed a moment ago)
-      setError(needsCode && apiErrorStatus(err) === 401 ? t('login.twoFactorWrong') : apiErrorMessage(err, t('login.failed')))
+      setError(withCode && apiErrorStatus(err) === 401 ? t('login.twoFactorWrong') : apiErrorMessage(err, t('login.failed')))
     } finally {
       setLoading(false)
     }
@@ -110,7 +118,7 @@ export default function Login() {
           {needsCode && (
             <div>
               <p role="status" className="mb-3 p-3 text-sm text-[var(--workspace-accent)] bg-[var(--workspace-accent-soft)] rounded-lg">
-                {t('login.twoFactorPrompt')}
+                {codeFromBot ? t('login.twoFactorTelegram') : t('login.twoFactorPrompt')}
               </p>
               <label htmlFor="totp" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
                 {t('login.twoFactorCode')}
@@ -130,9 +138,19 @@ export default function Login() {
                 className="ui-input tracking-widest"
                 placeholder="123456"
               />
+              {codeFromBot && (
+                <button
+                  type="button"
+                  disabled={loading}
+                  onClick={() => { setCode(''); void signIn(false) }}
+                  className="mt-2 mr-4 text-sm text-[var(--workspace-accent)] hover:underline"
+                >
+                  {t('login.twoFactorResend')}
+                </button>
+              )}
               <button
                 type="button"
-                onClick={() => { setNeedsCode(false); setCode(''); setPassword(''); setError('') }}
+                onClick={() => { setNeedsCode(false); setCodeFromBot(false); setCode(''); setPassword(''); setError('') }}
                 className="mt-2 text-sm text-[var(--workspace-accent)] hover:underline"
               >
                 {t('login.twoFactorBack')}

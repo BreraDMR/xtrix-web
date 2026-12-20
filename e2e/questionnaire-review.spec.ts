@@ -43,7 +43,7 @@ async function seed(request: APIRequestContext, withQuestionnaire: boolean): Pro
 }
 
 async function openVisit(
-  page: Page, request: APIRequestContext, fixture: Fixture, language: 'en' | 'ru' | 'cz', theme: 'light' | 'dark',
+  page: Page, request: APIRequestContext, fixture: Fixture, language: 'en' | 'ru' | 'cs', theme: 'light' | 'dark',
 ) {
   const t = (key: TranslationKey) => translations[key][language]
   // signed in, language and theme are account settings, so set them on the API after login
@@ -70,7 +70,7 @@ async function noOverflow(page: Page) {
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true)
 }
 
-for (const [language, theme, width] of [['en', 'light', 1280], ['ru', 'dark', 375], ['cz', 'dark', 1280]] as const) {
+for (const [language, theme, width] of [['en', 'light', 1280], ['ru', 'dark', 375], ['cs', 'dark', 1280]] as const) {
   test(`owner hands out the questionnaire link from the visit ${language}/${theme}/${width}`, async ({ page, request, browser, context }, info) => {
     const fixture = await seed(request, true)
     await context.grantPermissions(['clipboard-read', 'clipboard-write'])

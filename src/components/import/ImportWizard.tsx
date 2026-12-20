@@ -5,6 +5,7 @@ import { LuDownload, LuUpload } from 'react-icons/lu'
 
 import api from '../../api/client'
 import { apiErrorCode, apiErrorMessage, apiErrorStatus } from '../../api/errors'
+import type { Schema } from '../../api/types'
 import type {
   ImportBatch,
   ImportBatchPage,
@@ -21,6 +22,7 @@ import { useAuthStore } from '../../store/authStore'
 import type { TranslationKey } from '../../i18n/translations'
 import Button from '../../ui/Button'
 import Card from '../../ui/Card'
+import { CLIENT_FIELDS_KEY } from '../business/clientFields'
 
 const MAX_FILE_BYTES = 10 * 1024 * 1024
 const ROWS_PER_PAGE = 50
@@ -438,6 +440,8 @@ function BatchPanel({ batchId, onClose }: { batchId: number; onClose: () => void
   )
 }
 
+type ClientField = Schema<'ClientFieldOut'>
+
 function MappingPanel({ batch, onBatch }: { batch: ImportBatch; onBatch: (batch: ImportBatch) => void }) {
   const { t } = useTranslation()
   const [mapping, setMapping] = useState<Record<string, string>>(
@@ -446,6 +450,13 @@ function MappingPanel({ batch, onBatch }: { batch: ImportBatch; onBatch: (batch:
   const [policy, setPolicy] = useState<DuplicatePolicy>(batch.duplicate_policy)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
+  // the salon's own client fields (D1.3) are extra targets "field:<id>"
+  const salonFields = useQuery<ClientField[]>({
+    queryKey: CLIENT_FIELDS_KEY,
+    queryFn: async () => (await api.get<ClientField[]>('/businesses/me/client-fields')).data,
+  })
+  const fieldTargets = (Array.isArray(salonFields.data) ? salonFields.data : [])
+    .map((item) => ({ key: `field:${item.id}`, label: item.label }))
 
   useEffect(() => {
     setMapping(batch.mapping ?? batch.suggested_mapping ?? {})
@@ -498,25 +509,26 @@ function MappingPanel({ batch, onBatch }: { batch: ImportBatch; onBatch: (batch:
   const selectClass =
     'w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm dark:border-gray-600 dark:bg-gray-700'
 
-  const field = (target: (typeof TARGETS)[number]) => (
-    <label key={target.key} className="space-y-1">
+  const field = (target: (typeof TARGETS)[number]) => column(target.key, t(target.label), target.required)
+  const column = (key: string, label: string, required?: boolean) => (
+    <label key={key} className="space-y-1">
       <span className="block text-xs font-medium text-slate-600 dark:text-gray-300">
-        {t(target.label)}
-        {target.required && <span aria-hidden="true"> *</span>}
+        {label}
+        {required && <span aria-hidden="true"> *</span>}
       </span>
       <select
-        aria-label={t(target.label)}
-        value={mapping[target.key] ?? ''}
-        onChange={(event) => setTarget(target.key, event.target.value)}
+        aria-label={label}
+        value={mapping[key] ?? ''}
+        onChange={(event) => setTarget(key, event.target.value)}
         className={selectClass}
-        required={target.required}
+        required={required}
       >
         <option value="">{t('importWizard.notImported')}</option>
         {batch.headers.map((header) => (
           <option
             key={header}
             value={header}
-            disabled={used.has(header) && mapping[target.key] !== header}
+            disabled={used.has(header) && mapping[key] !== header}
           >
             {header}
           </option>
@@ -536,6 +548,14 @@ function MappingPanel({ batch, onBatch }: { batch: ImportBatch; onBatch: (batch:
             {clientTargets.map(field)}
           </div>
         </fieldset>
+        {fieldTargets.length > 0 && (
+          <fieldset>
+            <legend className="text-sm font-semibold">{t('importWizard.salonFields')}</legend>
+            <div className="mt-2 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              {fieldTargets.map((target) => column(target.key, target.label))}
+            </div>
+          </fieldset>
+        )}
         <fieldset>
           <legend className="text-sm font-semibold">{t('importWizard.visitFields')}</legend>
           <p className="mt-1 text-xs text-slate-500 dark:text-gray-400">{t('importWizard.visitHint')}</p>

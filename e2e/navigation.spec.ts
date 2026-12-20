@@ -4,10 +4,10 @@ import { apiLogin, apiUrl, newOwner, openAs, seedUser } from './helpers'
 const labels = {
   en: { collapse: 'Collapse menu', expand: 'Expand menu', clients: 'Clients', primary: 'PRIMARY', menu: 'Menu', dashboard: 'Dashboard' },
   ru: { collapse: 'Свернуть меню', expand: 'Развернуть меню', clients: 'Клиенты', primary: 'ОСНОВНОЕ', menu: 'Меню', dashboard: 'Главная' },
-  cz: { collapse: 'Sbalit nabídku', expand: 'Rozbalit nabídku', clients: 'Klienti', primary: 'ZÁKLADNÍ', menu: 'Menu', dashboard: 'Přehled' },
+  cs: { collapse: 'Sbalit nabídku', expand: 'Rozbalit nabídku', clients: 'Klienti', primary: 'ZÁKLADNÍ', menu: 'Menu', dashboard: 'Přehled' },
 }
 
-for (const language of ['en', 'ru', 'cz'] as const) {
+for (const language of ['en', 'ru', 'cs'] as const) {
   for (const theme of ['light', 'dark'] as const) {
     test(`compact navigation, reload and mobile keyboard: ${language}, ${theme}`, async ({ page, request }) => {
       const owner = await newOwner(request)

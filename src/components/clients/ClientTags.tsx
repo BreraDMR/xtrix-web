@@ -8,6 +8,7 @@ import { useWorkspaceAccessContext } from '../../hooks/useWorkspaceAccess'
 import LoadingSpinner from '../LoadingSpinner'
 import { useTranslation } from '../../hooks/useTranslation'
 import type { ClientProfileOut } from '../../api/types'
+import { tagChipClass, tagColor, useSalonTags } from '../business/clientTags'
 
 const MAX_TAGS = 20
 const MAX_TAG_LENGTH = 40
@@ -27,6 +28,7 @@ function ClientTagsEditor({ clientId }: { clientId: number }) {
   const [preferences, setPreferences] = useState<string | null>(null)
   const [tagDraft, setTagDraft] = useState('')
   const [error, setError] = useState<string | null>(null)
+  const salonTags = useSalonTags()
 
   const { data: profile, isLoading, isError, refetch } = useQuery<ClientProfileOut>({
     queryKey,
@@ -99,10 +101,14 @@ function ClientTagsEditor({ clientId }: { clientId: number }) {
           <p className="mb-2 text-sm text-[var(--workspace-muted)]">{t('clientWorkspace.noTags')}</p>
         ) : (
           <ul className="mb-2 flex flex-wrap gap-2" aria-label={t('clientWorkspace.tags')}>
-            {displayedTags.map((tag) => (
+            {displayedTags.map((tag) => {
+              const color = tagColor(salonTags.data, tag)
+              return (
               <li
                 key={tag}
-                className="flex max-w-full items-center gap-1 rounded-md bg-[var(--workspace-accent-soft)] px-2 py-1 text-xs text-[var(--workspace-accent)]"
+                data-color={color ?? undefined}
+                className={`flex max-w-full items-center gap-1 rounded-md px-2 py-1 text-xs ${color
+                  ? tagChipClass[color] : 'bg-[var(--workspace-accent-soft)] text-[var(--workspace-accent)]'}`}
               >
                 <span className="break-all">{tag}</span>
                 {canEdit && <Button
@@ -114,7 +120,8 @@ function ClientTagsEditor({ clientId }: { clientId: number }) {
                   ×
                 </Button>}
               </li>
-            ))}
+              )
+            })}
           </ul>
         )}
         {canEdit && <div className="flex gap-2">

@@ -151,6 +151,7 @@ const CODE_KEYS: Record<string, TranslationKey> = {
   weak_password: 'validation.code.weak_password',
   invalid_phone: 'validation.code.invalid_phone',
   invalid_email: 'validation.code.invalid_email',
+  invalid_url: 'validation.code.invalid_url',
   too_many_phones: 'validation.code.too_many_phones',
   too_many_emails: 'validation.code.too_many_emails',
   duplicate_contact: 'validation.code.duplicate_contact',

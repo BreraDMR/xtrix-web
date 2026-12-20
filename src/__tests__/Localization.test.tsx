@@ -16,7 +16,7 @@ const noop = () => {}
 const locales = [
   { locale: 'en', business: 'Business Name', client: 'Full Name', service: 'Service Name', contact: 'At least one of Email or Phone is required', password: 'Generated Password:', copy: 'Copy', payment: 'Record Payment', adjustment: 'Add Adjustment', required: 'Full Name is required' },
   { locale: 'ru', business: 'Название бизнеса', client: 'Полное имя', service: 'Название услуги', contact: 'Укажите email или телефон — достаточно одного из двух', password: 'Сгенерированный пароль:', copy: 'Копировать', payment: 'Зарегистрировать выплату', adjustment: 'Добавить начисление/удержание', required: 'Укажите полное имя' },
-  { locale: 'cz', business: 'Název podniku', client: 'Jméno a příjmení', service: 'Název služby', contact: 'Zadejte e-mail nebo telefon — stačí jeden z údajů', password: 'Vygenerované heslo:', copy: 'Kopírovat', payment: 'Zaznamenat platbu', adjustment: 'Přidat příplatek / srážku', required: 'Zadejte jméno a příjmení' },
+  { locale: 'cs', business: 'Název podniku', client: 'Jméno a příjmení', service: 'Název služby', contact: 'Zadejte e-mail nebo telefon — stačí jeden z údajů', password: 'Vygenerované heslo:', copy: 'Kopírovat', payment: 'Zaznamenat platbu', adjustment: 'Přidat příplatek / srážku', required: 'Zadejte jméno a příjmení' },
 ] as const
 
 beforeEach(() => {
@@ -97,7 +97,7 @@ it('keeps screen copy in the translation dictionary', async () => {
       if (ts.isCallExpression(node) && node.expression.getText(file) === 't' && node.arguments[0] && ts.isStringLiteral(node.arguments[0])) {
         const key = node.arguments[0].text
         const entry = translations[key as keyof typeof translations]
-        for (const locale of ['en', 'ru', 'cz'] as const) {
+        for (const locale of ['en', 'ru', 'cs'] as const) {
           if (!entry?.[locale]) untranslated.push(`${path}: missing ${key}/${locale}`)
         }
       }

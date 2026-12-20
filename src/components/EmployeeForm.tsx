@@ -6,6 +6,7 @@ import { apiFormErrors } from '../api/errors'
 import { useTranslation } from '../hooks/useTranslation'
 import SpecialistTypeSelector from './SpecialistTypeSelector'
 import type { Schema } from '../api/types'
+import type { TranslationKey } from '../i18n/translations'
 import Button from '../ui/Button'
 
 interface EmployeeFormProps {
@@ -54,6 +55,9 @@ export default function EmployeeForm({ employeeId, onSuccess, onCancel }: Employ
   const submitting = useRef(false)
   const [loading, setLoading] = useState(false)
   const [formError, setFormError] = useState('')
+  // I1: a ready or salon role; null = the old checkboxes decide. Roles load only when editing.
+  const [role, setRole] = useState<string | null>(null)
+  const [roleOptions, setRoleOptions] = useState<Schema<'SalonRoleOut'>[] | null>(null)
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({})
   const showApiError = (error: unknown) => {
     const { fields, general } = apiFormErrors(error, EMPLOYEE_FIELDS, t('common.error'))
@@ -86,6 +90,7 @@ export default function EmployeeForm({ employeeId, onSuccess, onCancel }: Employ
         // A cancelled effect may finish after the active load and the user's edits.
         if (controller.signal.aborted) return
         setEmployeeName(String(data.employee_user?.full_name ?? ''))
+        setRole(data.role ?? null)
         setFormData({
           position: data.position || '',
           commission_percentage: data.commission_percentage ?? undefined,
@@ -97,6 +102,10 @@ export default function EmployeeForm({ employeeId, onSuccess, onCancel }: Employ
       }
     }
     void loadEmployee()
+    api.get<Schema<'SalonRolesOut'>>('/businesses/me/roles', { signal: controller.signal })
+      .then(({ data }) => { if (!controller.signal.aborted) setRoleOptions(data.roles) })
+      // without the list the role is left as it is (not sent)
+      .catch(() => {})
     return () => controller.abort()
   }, [employeeId])
 
@@ -165,6 +174,7 @@ export default function EmployeeForm({ employeeId, onSuccess, onCancel }: Employ
         permissions: formData.permissions,
         commission_percentage: formData.commission_percentage ?? null,
         base_salary: formData.base_salary ?? null,
+        ...(roleOptions ? { role } : {}),
       }
       await api.put(`/employees/${employeeId}`, payload)
       onSuccess()
@@ -374,7 +384,23 @@ export default function EmployeeForm({ employeeId, onSuccess, onCancel }: Employ
         </div>
       </div>
 
-      <div className="border-t pt-4">
+      {employeeId && roleOptions && (
+        <div className="border-t pt-4">
+          <label htmlFor="employee-role" className="mb-1 block text-sm font-medium">{t('roles.role')}</label>
+          <select id="employee-role" value={role ?? ''} onChange={(e) => setRole(e.target.value || null)}
+            className="w-full px-3 py-2 border rounded-md">
+            <option value="">{t('roles.none')}</option>
+            {roleOptions.map((option) => (
+              <option key={option.ref} value={option.ref}>
+                {option.builtin ? t(`roles.ready.${option.ref}` as TranslationKey) : option.name}
+              </option>
+            ))}
+          </select>
+          {role && <p className="mt-1 text-xs text-gray-500">{t('roles.decides')}</p>}
+        </div>
+      )}
+
+      {!role && <div className="border-t pt-4">
         <h3 className="text-lg font-medium mb-3">{t('employees.permissions')}</h3>
         <div className="space-y-2">
           <label className="flex items-center">
@@ -414,7 +440,7 @@ export default function EmployeeForm({ employeeId, onSuccess, onCancel }: Employ
             <span>{t('employees.permission_manage_services')}</span>
           </label>
         </div>
-      </div>
+      </div>}
 
       <div className="flex justify-end gap-2 pt-4 border-t">
         <button

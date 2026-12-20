@@ -25,7 +25,7 @@ describe('Register', () => {
   it.each([
     ['en', 'Your account has been created. Please sign in.'],
     ['ru', 'Аккаунт создан. Войдите в систему.'],
-    ['cz', 'Účet byl vytvořen. Přihlaste se prosím.'],
+    ['cs', 'Účet byl vytvořen. Přihlaste se prosím.'],
   ] as const)('redirects to login with a translated notice after signup succeeds but auto-login is limited (%s)', async (locale, message) => {
     vi.mocked(api.post).mockImplementation(((url: string) => url === '/users/'
       ? Promise.resolve({ data: { id: 5 } })

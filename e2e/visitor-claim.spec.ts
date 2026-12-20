@@ -33,7 +33,7 @@ function registrationLink(email: string): string | null {
 }
 
 // All booking and claim calls hit the real API. Only synthetic account setup uses SQL.
-for (const locale of ['en', 'ru', 'cz'] as const) {
+for (const locale of ['en', 'ru', 'cs'] as const) {
   for (const theme of ['light', 'dark'] as const) {
     for (const width of [1280, 375]) {
       test(`guest booking claim ${locale} ${theme} ${width}`, async ({ page, context, request }, testInfo) => {

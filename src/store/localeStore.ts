@@ -1,18 +1,25 @@
 import { create } from 'zustand'
 
-export type Locale = 'en' | 'ru' | 'cz'
+export type Locale = 'en' | 'ru' | 'cs' | 'pl' | 'de'
 
 const getInitialLocale = (): Locale => {
   if (typeof window === 'undefined') return 'en'
   
   const saved = localStorage.getItem('app_locale')
-  if (saved && (saved === 'en' || saved === 'ru' || saved === 'cz')) {
+  if (saved === 'cz') {
+    // Czech was saved as "cz" before the switch to the ISO code
+    localStorage.setItem('app_locale', 'cs')
+    return 'cs'
+  }
+  if (saved && ['en', 'ru', 'cs', 'pl', 'de'].includes(saved)) {
     return saved as Locale
   }
   
   const browserLang = navigator.language.split('-')[0].toLowerCase()
   if (browserLang === 'ru') return 'ru'
-  if (browserLang === 'cs') return 'cz'
+  if (browserLang === 'cs') return 'cs'
+  if (browserLang === 'pl') return 'pl'
+  if (browserLang === 'de') return 'de'
   
   return 'en'
 }
@@ -23,8 +30,12 @@ interface LocaleState {
   getInitialLocale: () => Locale
 }
 
+const initialLocale = getInitialLocale()
+// index.html ships lang="en"; the saved choice must reach the page on load, not only on a switch
+if (typeof window !== 'undefined') document.documentElement.lang = initialLocale
+
 export const useLocaleStore = create<LocaleState>((set) => ({
-  locale: getInitialLocale(),
+  locale: initialLocale,
   setLocale: (locale: Locale) => {
     if (typeof window !== 'undefined') {
       localStorage.setItem('app_locale', locale)

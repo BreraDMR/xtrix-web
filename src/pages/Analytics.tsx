@@ -8,13 +8,14 @@ import type { Schema } from '../api/types'
 type CohortRow = { cohort_month: string; total_clients: number } & Partial<Record<`month_${number}`, number | null>>
 import LoadingSpinner from '../components/LoadingSpinner'
 import AttendanceStats from '../components/AttendanceStats'
+import SourcesPlanPanel from '../components/analytics/SourcesPlanPanel'
 import Tabs from '../ui/Tabs'
 import StatusBadge from '../ui/StatusBadge'
 import { useBusinessCurrency } from '../hooks/useBusinessCurrency'
 import { formatCurrency } from '../utils/currency'
 import { dayEnd, dayStart, today } from '../utils/dates'
 
-type TabType = 'retention' | 'cohorts' | 'trends' | 'forecast' | 'services' | 'insights' | 'benchmarks'
+type TabType = 'retention' | 'cohorts' | 'trends' | 'forecast' | 'services' | 'insights' | 'benchmarks' | 'sources'
 
 export default function Analytics() {
   const { t } = useTranslation()
@@ -42,6 +43,7 @@ export default function Analytics() {
     { id: 'services', label: t('analytics.services_specialists') },
     { id: 'insights', label: t('analytics.insights') },
     { id: 'benchmarks', label: t('analytics.benchmarks') },
+    { id: 'sources', label: t('sources.tab') },
   ]
 
   const { data: retentionData, isLoading: isLoadingRetention } = useQuery({
@@ -138,7 +140,7 @@ export default function Analytics() {
       <Tabs tabs={tabs} value={activeTab} onChange={setActiveTab} label={t('analytics.title')} />
 
       {}
-      {(activeTab === 'retention' || activeTab === 'cohorts' || activeTab === 'services') && (
+      {(activeTab === 'retention' || activeTab === 'cohorts' || activeTab === 'services' || activeTab === 'sources') && (
         <div className="ui-card p-4 rounded-lg mb-6">
           <div className="flex flex-wrap gap-4 items-end">
             <div>
@@ -503,6 +505,11 @@ export default function Analytics() {
       )}
 
       {}
+      {activeTab === 'sources' && (
+        // the plan is for the month the period ends in
+        <SourcesPlanPanel month={dateTo.slice(0, 7)} dateFrom={dateFrom} dateTo={dateTo} />
+      )}
+
       {activeTab === 'benchmarks' && (
         <div className="space-y-6">
           {isLoadingBenchmarks ? (

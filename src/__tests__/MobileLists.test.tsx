@@ -31,7 +31,7 @@ describe('responsive list cards', () => {
   })
 
   it('keeps localized visit fields together with one working edit action', async () => {
-    useLocaleStore.setState({ locale: 'cz' })
+    useLocaleStore.setState({ locale: 'cs' })
     vi.mocked(api.get).mockImplementation(routes({
       '/visits/': { items: [{ id: 1, client_id: 3, client_name: fullName, specialist_id: 7, date_start: '2026-10-18T10:00:00Z', service_name: 'Konzultace', status: 'planned', price: 20 }], page: 1, per_page: 20, pages: 1, total: 1 },
       '/clients/': [{ id: 3, full_name: fullName }], '/businesses/me': { currency: 'EUR' },
@@ -61,7 +61,7 @@ describe('responsive list cards', () => {
       addEventListener: () => {}, removeEventListener: () => {},
     }))
     try {
-      useLocaleStore.setState({ locale: 'cz' })
+      useLocaleStore.setState({ locale: 'cs' })
       vi.mocked(api.get).mockImplementation(routes({
         '/visits/': { items: [{ id: 1, client_id: 3, client_name: fullName, specialist_id: 7, date_start: '2026-10-18T10:00:00Z', service_name: 'Konzultace', status: 'planned', price: 20 }], page: 1, per_page: 20, pages: 1, total: 1 },
         '/clients/': [{ id: 3, full_name: fullName }], '/businesses/me': { currency: 'EUR' }, '/services/': [],

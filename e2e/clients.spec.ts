@@ -86,3 +86,13 @@ test('markup in a name is shown as text, never run', async ({ page, request }) =
   await expect(page.locator('img[src="x"]')).toHaveCount(0)
   expect(dialogs).toBe(0)
 })
+
+test('the client form keeps a 360 px phone page its own width', async ({ page, request }) => {
+  const owner = await newOwner(request)
+  await page.setViewportSize({ width: 360, height: 800 })
+  await openAs(page, owner, '/app/clients')
+  await page.getByRole('button', { name: 'Add Client', exact: true }).click()
+  await expect(page.getByLabel(/^Full Name/)).toBeVisible()
+  // A field hint used to open a 256 px tooltip from the right edge, widening the page.
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360)
+})

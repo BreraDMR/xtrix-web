@@ -244,6 +244,27 @@ describe('import wizard', () => {
     expect(screen.getByLabelText('Phone 5')).toHaveValue('')
   })
 
+  it('maps a column onto a salon field', async () => {
+    const user = userEvent.setup()
+    const uploaded = batch({ headers: ['Name', 'Skin'], suggested_mapping: { full_name: 'Name' } })
+    vi.mocked(api.get).mockImplementation(((url: string) => {
+      if (url === '/businesses/me/client-fields') {
+        return Promise.resolve({ data: [{ id: 4, label: 'Skin type', kind: 'select', options: ['dry'], required: false,
+          in_card: true, position: 0 }] })
+      }
+      if (url === '/businesses/me/imports/1/rows') return Promise.resolve({ data: rowsPage([]) })
+      return Promise.resolve({ data: uploaded })
+    }) as never)
+    vi.mocked(api.put).mockResolvedValue({ data: batch({ status: 'mapped', mapping_version: 1 }) } as never)
+    vi.mocked(api.post).mockResolvedValue({ data: batch({ status: 'previewed', mapping_version: 1, preview_version: 1 }) } as never)
+
+    renderAt('/app/import?batch=1')
+    await user.selectOptions(await screen.findByLabelText('Skin type'), 'Skin')
+    await user.click(screen.getByRole('button', { name: 'Build preview' }))
+    await waitFor(() => expect(api.put).toHaveBeenCalledWith('/businesses/me/imports/1/mapping',
+      { mapping: { full_name: 'Name', 'field:4': 'Skin' } }))
+  })
+
   it('keeps staff out of the import page', () => {
     signIn({ id: 8, role: 'employee', full_name: 'Eva Employee', employer_id: 1 })
     renderAt('/app/import')

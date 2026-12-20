@@ -1,21 +1,25 @@
 import { format } from 'date-fns'
+import VisitTipField from './VisitTipField'
 import { useState, useEffect, useId, useRef } from 'react'
 import { useQuery } from '@tanstack/react-query'
+import { chainMinutes } from '../utils/chainLayout'
 import api from '../api/client'
 import FormError from './FormError'
 import { apiErrorMessage, apiErrorStatus, apiFormErrors } from '../api/errors'
-import type { ClientLoyaltyBalance, ClientOut, ClientPage, GiftCertificateDetailOut, Schema, ServiceOut, ServiceSpecialistOut, VisitOut } from '../api/types'
+import type { ClientLoyaltyBalance, ClientOut, ClientPage, GiftCertificateDetailOut, Schema, ServiceOut, ServiceSpecialistOut, VisitOut, VisitSeriesOut } from '../api/types'
 import { fetchAllServices } from '../api/services'
 import { allPages } from '../api/allPages'
 import QueryError from './QueryError'
 import { useAuthStore } from '../store/authStore'
 import { useBusinessCurrency } from '../hooks/useBusinessCurrency'
+import { featureIsOn, useFeatures } from '../hooks/useFeatures'
 import { formatCurrency } from '../utils/currency'
 import LoadingSpinner from './LoadingSpinner'
 import QuestionnaireAnswers from './clients/QuestionnaireAnswers'
 import { useTranslation } from '../hooks/useTranslation'
 import Button from '../ui/Button'
 import { LuChevronDown } from 'react-icons/lu'
+import { useFeatureOn } from '../hooks/useFeatures'
 
 interface VisitFormProps {
   visitId?: number
@@ -45,6 +49,8 @@ interface VisitItemDraft {
   service_name?: string
   duration_minutes?: number
   price?: number
+  // "four hands": runs together with the row before it, with another specialist
+  parallel?: boolean
   specialists: ServiceSpecialistOut[]
 }
 
@@ -97,6 +103,13 @@ export default function VisitForm({ visitId, onSuccess, onCancel, initialDateSta
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({})
   const [savedWithLoyaltyError, setSavedWithLoyaltyError] = useState(false)
   const [savedWithGiftError, setSavedWithGiftError] = useState(false)
+  // H1: a new visit can repeat; an existing one may belong to a series
+  const [repeat, setRepeat] = useState<'' | 'day' | 'week' | 'week2'>('')
+  const seriesOn = useFeatureOn('visit_series')
+  const [repeatCount, setRepeatCount] = useState('4')
+  const [seriesNote, setSeriesNote] = useState<string | null>(null)
+  const [seriesId, setSeriesId] = useState<number | null>(null)
+  const [seriesCancelling, setSeriesCancelling] = useState(false)
   const [giftLookupCode, setGiftLookupCode] = useState('')
   const [giftCode, setGiftCode] = useState('')
   const [giftCertificate, setGiftCertificate] = useState<GiftCertificateDetailOut | null>(null)
@@ -123,7 +136,7 @@ export default function VisitForm({ visitId, onSuccess, onCancel, initialDateSta
   const [availableSpecialists, setAvailableSpecialists] = useState<ServiceSpecialistOut[]>([])
   const [itemsMode, setItemsMode] = useState(false)
   const [items, setItems] = useState<VisitItemDraft[]>([])
-  const initialItems = useRef<Pick<VisitItemDraft, 'service_id' | 'specialist_id'>[] | null>(null)
+  const initialItems = useRef<Pick<VisitItemDraft, 'service_id' | 'specialist_id' | 'parallel'>[] | null>(null)
   const existingPricesUnknown = useRef(false)
   const [clientSearchQuery, setClientSearchQuery] = useState('')
   const [selectedClient, setSelectedClient] = useState<SelectedClient | null>(null)
@@ -151,6 +164,10 @@ export default function VisitForm({ visitId, onSuccess, onCancel, initialDateSta
 
   const [pointsToUse, setPointsToUse] = useState<number>(0)
   const [cashbackToUse, setCashbackToUse] = useState<number>(0)
+  // I6a: a salon promo code, applied to the saved visit before the bonuses (they share one cap)
+  const [promoCode, setPromoCode] = useState('')
+  const { data: features } = useFeatures()
+  const loyaltyOn = featureIsOn(features, 'loyalty')
   
   const currentClientId = formData.client_id || selectedClient?.id
   // the client list carries the no-show counters, so staff see them before booking
@@ -283,6 +300,7 @@ export default function VisitForm({ visitId, onSuccess, onCancel, initialDateSta
       const { data } = await api.get<VisitOut>(`/visits/${visitId}`)
       // Null can mean redacted, so don't replace an unknown saved price from the catalogue.
       existingPricesUnknown.current = data.price == null || Boolean(data.items?.some(item => item.price == null))
+      setSeriesId(data.series_id ?? null)
       initialItems.current = null
       setItems([])
       setItemsMode(false)
@@ -314,7 +332,7 @@ export default function VisitForm({ visitId, onSuccess, onCancel, initialDateSta
 
       if (Array.isArray(data.items) && data.items.length > 1) {
         const drafts = await Promise.all(
-          data.items.map(async (item: { service_id?: number | null; specialist_id?: number | null; service_name?: string | null; duration_minutes?: number; price?: number | null }) => {
+          data.items.map(async (item: { service_id?: number | null; specialist_id?: number | null; service_name?: string | null; duration_minutes?: number; price?: number | null; parallel?: boolean }) => {
             let specialists: ServiceSpecialistOut[] = []
             if (item.service_id) {
               try {
@@ -333,11 +351,12 @@ export default function VisitForm({ visitId, onSuccess, onCancel, initialDateSta
               service_name: item.service_name ?? undefined,
               duration_minutes: item.duration_minutes,
               price: item.price ?? undefined,
+              parallel: Boolean(item.parallel),
               specialists,
             }
           }),
         )
-        initialItems.current = drafts.map(({ service_id, specialist_id }) => ({ service_id, specialist_id }))
+        initialItems.current = drafts.map(({ service_id, specialist_id, parallel }) => ({ service_id, specialist_id, parallel }))
         setItems(drafts)
         setItemsMode(true)
       }
@@ -371,7 +390,7 @@ export default function VisitForm({ visitId, onSuccess, onCancel, initialDateSta
   }
 
   const itemsComplete = items.length > 0 && items.every((item) => item.service_id && item.duration_minutes && item.specialist_id)
-  const itemsTotalMinutes = items.reduce((sum, item) => sum + (item.duration_minutes ?? 0), 0)
+  const itemsTotalMinutes = chainMinutes(items.map((item) => ({ duration: item.duration_minutes ?? 0, parallel: item.parallel })))
   const itemsHavePrice = items.every((item) => item.price !== undefined && item.price !== null)
   const itemsTotalPrice = items.reduce((sum, item) => sum + (item.price ?? 0), 0)
   const chainEnd = itemsMode && itemsTotalMinutes > 0 ? calculateDateEnd(formData.date_start, itemsTotalMinutes) : undefined
@@ -679,14 +698,16 @@ export default function VisitForm({ visitId, onSuccess, onCancel, initialDateSta
     setLoading(true)
 
     try {
-      const itemPayload = items.map((item) => ({
+      const itemPayload = items.map((item, index) => ({
         service_id: item.service_id!,
         specialist_id: item.specialist_id,
+        ...(index > 0 && item.parallel ? { parallel: true } : {}),
       }))
       // Unchanged items must keep their saved prices, not today's catalogue prices.
       const itemsChanged = !initialItems.current || initialItems.current.length !== itemPayload.length ||
         itemPayload.some((item, index) => item.service_id !== initialItems.current![index].service_id ||
-          item.specialist_id !== initialItems.current![index].specialist_id)
+          item.specialist_id !== initialItems.current![index].specialist_id ||
+          Boolean(item.parallel) !== Boolean(initialItems.current![index].parallel))
       const { price, payment_method, ...details } = formData
       const payment = payment_method !== undefined ? { payment_method } : {}
       const draftPayload = itemsMode
@@ -714,6 +735,21 @@ export default function VisitForm({ visitId, onSuccess, onCancel, initialDateSta
         const { data } = await api.put<VisitOut>(`/visits/${visitId}`, submitData)
         savedVisitId = data.id || visitId
         savedVisit.current = data
+      } else if (repeat) {
+        const { data: series } = await api.post<VisitSeriesOut>('/visits/series', {
+          visit: submitData, every: repeat === 'day' ? 'day' : 'week', interval: repeat === 'week2' ? 2 : 1,
+          count: Math.min(52, Math.max(2, Number.parseInt(repeatCount, 10) || 2)),
+        })
+        savedVisitId = series.created[0]
+        savedVisit.current = (await api.get<VisitOut>(`/visits/${savedVisitId}`)).data
+        if (series.skipped.length) {
+          // the booked ones stay; say which times were taken before closing
+          visitSaved.current = true
+          setSeriesNote(t('visits.seriesSkipped')
+            .replace('{booked}', String(series.created.length))
+            .replace('{dates}', series.skipped.map(item => format(new Date(item.date_start), 'dd.MM.yyyy HH:mm')).join(', ')))
+          return
+        }
       } else {
         const { data } = await api.post<VisitOut>('/visits/', submitData)
         savedVisitId = data.id
@@ -732,9 +768,12 @@ export default function VisitForm({ visitId, onSuccess, onCancel, initialDateSta
           setSavedWithGiftError(true)
           return
         }
-      } else if (currentClientId && (pointsToUse > 0 || cashbackToUse > 0)) {
+      } else if (currentClientId && (promoCode.trim() || pointsToUse > 0 || cashbackToUse > 0)) {
         try {
-          await api.post('/loyalty/use-points', {
+          if (promoCode.trim()) {
+            await api.post('/loyalty/promo-codes/apply', { code: promoCode.trim(), visit_id: savedVisitId, client_id: currentClientId })
+          }
+          if (pointsToUse > 0 || cashbackToUse > 0) await api.post('/loyalty/use-points', {
             points_to_use: pointsToUse > 0 ? pointsToUse : undefined,
             cashback_to_use: cashbackToUse > 0 ? cashbackToUse : undefined,
             visit_id: savedVisitId,
@@ -765,7 +804,7 @@ export default function VisitForm({ visitId, onSuccess, onCancel, initialDateSta
   const customNameDiffers = customNameIsRare && Boolean(formData.service_name) && formData.service_name !== catalogName
   const hasMore = customNameIsRare || Boolean(currentClientId)
   // something in there is applied or broken - keep it in sight, don't let it fold away
-  const morePinned = Boolean(giftCertificate || giftError || pointsToUse > 0 || cashbackToUse > 0 ||
+  const morePinned = Boolean(giftCertificate || giftError || pointsToUse > 0 || cashbackToUse > 0 || promoCode ||
     (customNameIsRare && fieldErrors.service_name))
   const showMore = hasMore && (moreOpen || morePinned)
 
@@ -1045,6 +1084,23 @@ export default function VisitForm({ visitId, onSuccess, onCancel, initialDateSta
                 </select>
               )}
 
+              {index > 0 && (
+                <label className="flex items-center gap-2 text-sm">
+                  <input
+                    type="checkbox"
+                    aria-label={`${t('visits.sameTimeAsPrevious')} ${index + 1}`}
+                    checked={Boolean(item.parallel)}
+                    onChange={(e) => {
+                      const parallel = e.target.checked
+                      setItems((previous) => previous.map((row, position) => position === index
+                        ? { ...row, parallel }
+                        : row))
+                    }}
+                  />
+                  {t('visits.sameTimeAsPrevious')}
+                </label>
+              )}
+
               {item.service_id && (
                 <p className={hintClass}>
                   {item.duration_minutes ?? 0} {t('services.min')} ·{' '}
@@ -1222,11 +1278,14 @@ export default function VisitForm({ visitId, onSuccess, onCancel, initialDateSta
             <option value="">{t('visits.selectPaymentMethod')}</option>
             <option value="card">{t('finance.payment_card')}</option>
             <option value="cash">{t('finance.payment_cash')}</option>
+            <option value="transfer">{t('finance.payment_transfer')}</option>
             <option value="other">{t('visits.paymentOther')}</option>
           </select>
           {fieldError('payment_method')}
         </div>
       )}
+
+      {visitId && formData.status === 'completed' && <VisitTipField visitId={visitId} />}
 
       <div>
         <label htmlFor={fid('note')} className={labelClass}>{t('visits.notes')}</label>
@@ -1406,6 +1465,63 @@ export default function VisitForm({ visitId, onSuccess, onCancel, initialDateSta
               </div>
             </div>
           )}
+          {currentClientId && loyaltyOn && !giftCertificate && (
+            <div className={sectionClass}>
+              <label htmlFor={fid('promo')} className={labelClass}>{t('visits.promoCode')}</label>
+              <input id={fid('promo')} value={promoCode} maxLength={32} autoComplete="off" className="ui-input max-w-60"
+                onChange={(e) => setPromoCode(e.target.value.replace(/\s/g, ''))} />
+              <p className={`mt-1 ${hintClass}`}>{t('visits.promoCodeHint')}</p>
+            </div>
+          )}
+        </div>
+      )}
+
+      {!visitId && seriesOn && (
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+          <div>
+            <label htmlFor={fid('repeat')} className={labelClass}>{t('visits.repeat')}</label>
+            <select id={fid('repeat')} value={repeat} className="ui-input"
+              disabled={Boolean(giftCertificate) || pointsToUse > 0 || cashbackToUse > 0 || Boolean(promoCode)}
+              onChange={(e) => setRepeat(e.target.value as typeof repeat)}>
+              <option value="">{t('visits.repeatNone')}</option>
+              <option value="week">{t('visits.repeatWeekly')}</option>
+              <option value="week2">{t('visits.repeatTwoWeeks')}</option>
+              <option value="day">{t('visits.repeatDaily')}</option>
+            </select>
+          </div>
+          {repeat && (
+            <div>
+              <label htmlFor={fid('repeat-count')} className={labelClass}>{t('visits.repeatCount')}</label>
+              <input id={fid('repeat-count')} type="number" min={2} max={52} value={repeatCount} className="ui-input"
+                onChange={(e) => setRepeatCount(e.target.value)} />
+            </div>
+          )}
+        </div>
+      )}
+
+      {visitId && seriesId != null && seriesOn && (
+        <div className="flex flex-wrap items-center justify-between gap-2 rounded-md border border-[var(--workspace-line)] p-3 text-sm">
+          <span>{t('visits.inSeries')}</span>
+          <Button variant="secondary" disabled={seriesCancelling} onClick={async () => {
+            setSeriesCancelling(true)
+            try {
+              await api.post(`/visits/series/${seriesId}/cancel`, { from_visit_id: visitId })
+              onSuccess(savedVisit.current ?? undefined)
+            } catch (error) {
+              setFormError(apiErrorMessage(error, t('visits.saveError')))
+            } finally {
+              setSeriesCancelling(false)
+            }
+          }}>
+            {t('visits.cancelFollowing')}
+          </Button>
+        </div>
+      )}
+
+      {seriesNote && (
+        <div role="status" className="flex flex-wrap items-center justify-between gap-2 rounded-md bg-[var(--tint-amber)] p-3 text-sm text-[var(--tint-amber-ink)]">
+          <span>{seriesNote}</span>
+          <Button onClick={() => onSuccess(savedVisit.current ?? undefined)}>{t('common.close')}</Button>
         </div>
       )}
 
@@ -1417,7 +1533,7 @@ export default function VisitForm({ visitId, onSuccess, onCancel, initialDateSta
         </Button>
         <Button
           type="submit"
-          disabled={loading || clientsLoading || clientsFailed || servicesLoading || servicesFailed}
+          disabled={loading || clientsLoading || clientsFailed || servicesLoading || servicesFailed || Boolean(seriesNote)}
         >
           {loading ? (
             <>

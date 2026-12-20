@@ -72,7 +72,7 @@ describe('assistant name in the business form', () => {
   it.each([
     ['en', 'Sasha'],
     ['ru', 'Сашенька'],
-    ['cz', 'Saška'],
+    ['cs', 'Saška'],
   ] as const)('shows the %s default name as the placeholder', async (locale, placeholder) => {
     useLocaleStore.setState({ locale })
     mockBusiness()

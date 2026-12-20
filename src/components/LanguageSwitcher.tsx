@@ -11,7 +11,9 @@ export default function LanguageSwitcher() {
   const toggle = useRef<HTMLButtonElement>(null)
 
   const languages = [
-    { code: 'cz' as const, label: 'CZ' },
+    { code: 'cs' as const, label: 'CZ' },
+    { code: 'pl' as const, label: 'PL' },
+    { code: 'de' as const, label: 'DE' },
     { code: 'ru' as const, label: 'RU' },
     { code: 'en' as const, label: 'EN' },
   ]

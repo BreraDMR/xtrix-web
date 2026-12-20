@@ -25,7 +25,7 @@ export default function WeekOverview({ timeZone }: { timeZone: string }) {
   const { t, locale } = useTranslation()
   const currency = useBusinessCurrency()
   const { user, token, sessionRevision } = useAuthStore()
-  const localeTag = locale === 'cz' ? 'cs-CZ' : locale === 'ru' ? 'ru-RU' : 'en-GB'
+  const localeTag = locale === 'cs' ? 'cs-CZ' : locale === 'ru' ? 'ru-RU' : 'en-GB'
   // on a phone a bar is ~35px wide, so "Wednesday" runs into its neighbours - use "Wed" there
   const phone = useMediaQuery('(max-width: 639px)')
 

@@ -73,7 +73,7 @@ describe('client directory toolbar', () => {
     await userEvent.click(more)
     const menu = screen.getByRole('menu', { name: 'More actions' })
     expect(more).toHaveAttribute('aria-expanded', 'true')
-    expect(within(menu).getAllByRole('menuitem').map(item => item.textContent)).toEqual(['Import Clients from Excel', 'Export'])
+    expect(within(menu).getAllByRole('menuitem').map(item => item.textContent)).toEqual(['Import Clients from Excel', 'Export', 'Duplicates'])
     expect(within(menu).getByRole('menuitem', { name: 'Import Clients from Excel' })).toHaveFocus()
 
     await userEvent.keyboard('{ArrowDown}')

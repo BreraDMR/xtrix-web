@@ -42,7 +42,7 @@ describe('Subscription', () => {
   it.each([
     ['en', '/ month', '/ year'],
     ['ru', '/ месяц', '/ год'],
-    ['cz', '/ měsíc', '/ rok'],
+    ['cs', '/ měsíc', '/ rok'],
   ] as const)('labels monthly and annual prices by period in %s', async (locale, monthlyLabel, yearlyLabel) => {
     useLocaleStore.setState({ locale })
     signIn({ id: 5, role: 'business_owner', business_id: 1 })

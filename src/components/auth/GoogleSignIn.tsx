@@ -90,7 +90,7 @@ export default function GoogleSignIn({ role = 'business_owner', returnTo = '/app
         identity.initialize({ client_id: clientId, nonce: response.data.nonce, auto_select: false,
           callback: answer => { if (!cancelled) void authenticate.current(answer.credential, response.data.nonce) } })
         element.replaceChildren()
-        identity.renderButton(element, { theme: 'outline', size: 'large', shape: 'rectangular', text: 'continue_with', locale: locale === 'cz' ? 'cs' : locale, width: Math.min(element.clientWidth || 300, 350) })
+        identity.renderButton(element, { theme: 'outline', size: 'large', shape: 'rectangular', text: 'continue_with', locale: locale === 'cs' ? 'cs' : locale, width: Math.min(element.clientWidth || 300, 350) })
       } catch {
         if (!cancelled) setError(unavailableMessage)
       }

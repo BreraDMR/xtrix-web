@@ -17,7 +17,8 @@ test('inventory and expenses export all allowed records beyond page one', async 
     }))
   }
   await openAs(page, owner, '/app/inventory')
-  await expect(page.getByText('Stock 125', { exact: true })).toBeVisible()
+  // the stock card lists the same products in a select, so look for the product in the table row
+  await expect(page.getByRole('row').getByText('Stock 125', { exact: true })).toBeVisible()
   await expect(page.getByRole('row')).toHaveCount(126)
   await page.getByRole('button', { name: 'Export', exact: true }).click()
   await expect(page.getByText('125 items')).toBeVisible()

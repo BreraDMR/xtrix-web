@@ -55,7 +55,8 @@ test('new owner skips the welcome, resumes after reload and makes the first visi
   await field(page, /^Currency/).selectOption('CZK')
   await page.getByRole('combobox', { name: 'Business time zone', exact: true }).selectOption('America/New_York')
   await page.getByRole('button', { name: 'Create Business' }).click()
-  await expect(page.getByRole('main').getByText('Onboarding Salon', { exact: true })).toBeVisible()
+  // the salons list on the same page names the business too, so look at the profile card itself
+  await expect(page.getByRole('main').getByRole('paragraph').filter({ hasText: /^Onboarding Salon$/ })).toBeVisible()
 
   const business = await request.get(`${apiUrl}/businesses/me`, { headers: owner.headers })
   expect(await business.json()).toMatchObject({ timezone: 'America/New_York', currency: 'CZK' })

@@ -36,6 +36,7 @@ beforeEach(() => {
     } })
     if (url === '/analytics/payments/statistics') return Promise.resolve({ data: {
       card_payments: { total: 70, count: 2, percentage: 70 }, cash_payments: { total: 30, count: 1, percentage: 30 },
+      transfer_payments: { total: 0, count: 0, percentage: 0 },
       other_payments: { total: 0, count: 0, percentage: 0 }, total_payments: 100, total_count: 3,
     } })
     const parsed = new URL(url, 'http://test.local')
@@ -73,7 +74,8 @@ it('keeps every payment-method export row, its total and chart selector', async 
   renderWithProviders(<Finance />)
   const payments = await screen.findByRole('region', { name: 'Payments volume' })
   expect(within(payments).getByText('70% (2)')).toBeInTheDocument()
-  expect(within(payments).getByText('0% (0)')).toBeInTheDocument()
+  expect(within(payments).getAllByText('0% (0)')).toHaveLength(2)
+  expect(within(payments).getByText('Bank Transfer')).toBeInTheDocument()
   await userEvent.click(within(payments).getByRole('button', { name: 'Export' }))
   await userEvent.click(within(screen.getByRole('dialog', { name: 'Export Data' })).getByRole('button', { name: 'Export' }))
   await waitFor(() => expect(exportData).toHaveBeenCalledOnce())
@@ -81,6 +83,7 @@ it('keeps every payment-method export row, its total and chart selector', async 
     data: [
       { 'Payment Method': 'Card', Total: '70.00 €', Count: 2, Percentage: '70%' },
       { 'Payment Method': 'Cash', Total: '30.00 €', Count: 1, Percentage: '30%' },
+      { 'Payment Method': 'Bank Transfer', Total: '0.00 €', Count: 0, Percentage: '0%' },
       { 'Payment Method': 'Other', Total: '0.00 €', Count: 0, Percentage: '0%' },
       { 'Payment Method': 'Total', Total: '100.00 €', Count: 3, Percentage: '100%' },
     ], includeCharts: true, chartSelectors: ['#payment-chart'],

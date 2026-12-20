@@ -9,7 +9,7 @@ vi.mock('../api/client', () => ({ default: { get: vi.fn(), post: vi.fn(), put: v
 
 // DES-08: frequent fields up front and labelled, rare ones behind one explicit "More options",
 // and a validation error points at its own field
-const jana = { id: 3, full_name: 'Jana Nováková', contact_phone: '+420777000111', language: 'cz', created_at: '2026-10-01T10:00:00' }
+const jana = { id: 3, full_name: 'Jana Nováková', contact_phone: '+420777000111', language: 'cs', created_at: '2026-10-01T10:00:00' }
 const massage = { id: 5, name: 'Massage', duration_minutes: 60, price: 900, is_active: true, specialist_id: 7 }
 const table = {
   '/clients/': [jana],

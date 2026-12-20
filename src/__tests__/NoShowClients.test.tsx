@@ -79,7 +79,7 @@ describe('no-shows on clients', () => {
   })
 
   it('speaks Czech and Russian too', async () => {
-    useLocaleStore.setState({ locale: 'cz' })
+    useLocaleStore.setState({ locale: 'cs' })
     renderClients('/app/clients/1')
     expect(await screen.findByRole('button', { name: 'Povolit online rezervaci' })).toBeInTheDocument()
   })

@@ -2,13 +2,15 @@ import Button from '../ui/Button'
 import Input from '../ui/Input'
 import Select from '../ui/Select'
 import Card from '../ui/Card'
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
-import { useMutation, useQueryClient } from '@tanstack/react-query'
+import { useIsFetching, useMutation, useQueryClient } from '@tanstack/react-query'
 import { useTranslation } from '../hooks/useTranslation'
 import { useLocaleStore } from '../store/localeStore'
 import { useUpdateOnboarding } from '../hooks/useOnboarding'
 import { apiErrorMessage } from '../api/errors'
+import { useCalendarFeed } from '../hooks/useCalendarFeed'
+import { usePayrollSettings } from '../hooks/usePayrollSettings'
 import { useBusinessCurrency } from '../hooks/useBusinessCurrency'
 import { MY_BUSINESS_KEY, useMyBusiness } from '../hooks/useMyBusiness'
 import { useAuthStore } from '../store/authStore'
@@ -16,6 +18,9 @@ import api from '../api/client'
 import { CURRENCIES, Currency, getCurrencySymbol } from '../utils/currency'
 import LoadingSpinner from '../components/LoadingSpinner'
 import PasswordCard from '../components/settings/PasswordCard'
+import TelegramCard from '../components/settings/TelegramCard'
+import CalendarFeedCard from '../components/settings/CalendarFeedCard'
+import PayrollSettingsCard from '../components/settings/PayrollSettingsCard'
 import type { TranslationKey } from '../i18n/translations'
 import type { UserPreferencesUpdate } from '../api/types'
 import { PREFERENCES_KEY, usePreferences, useSetUiLanguage } from '../hooks/useUiLanguage'
@@ -30,7 +35,7 @@ const TIMEZONES = ['UTC', 'Europe/Prague', 'Europe/Moscow', 'Europe/Kiev', 'Euro
 function timeZoneLabel(timeZone: string, locale: Locale): string {
   if (timeZone === 'UTC') return 'UTC'
   try {
-    const name = new Intl.DateTimeFormat(locale === 'cz' ? 'cs' : locale, { timeZone, timeZoneName: 'longGeneric' })
+    const name = new Intl.DateTimeFormat(locale === 'cs' ? 'cs' : locale, { timeZone, timeZoneName: 'longGeneric' })
       .formatToParts(new Date()).find((part) => part.type === 'timeZoneName')?.value
     return name ? `${timeZone} — ${name}` : timeZone
   } catch {
@@ -76,6 +81,11 @@ export default function Settings() {
 
   const { data: preferences, isLoading: isLoadingPreferences } = usePreferences(!!user)
 
+  // these two cards load their own data and may not show up at all - the menu follows them
+  const showPayroll = !!business && user?.role === 'business_owner'
+  const { data: payrollSettings } = usePayrollSettings(showPayroll)
+  const { data: calendarFeed } = useCalendarFeed()
+
   const navigate = useNavigate()
   const updateOnboarding = useUpdateOnboarding()
   const [onboardingSaved, setOnboardingSaved] = useState(false)
@@ -111,7 +121,9 @@ export default function Settings() {
   const languages: { code: Locale; label: string; native: string }[] = [
     { code: 'en', label: 'English', native: 'English' },
     { code: 'ru', label: 'Russian', native: 'Русский' },
-    { code: 'cz', label: 'Czech', native: 'Čeština' },
+    { code: 'cs', label: 'Czech', native: 'Čeština' },
+    { code: 'pl', label: 'Polish', native: 'Polski' },
+    { code: 'de', label: 'German', native: 'Deutsch' },
   ]
 
   // saved to the account, not just this browser - e-mails to you use it as well
@@ -131,12 +143,18 @@ export default function Settings() {
 
   const { hash } = useLocation()
   const loading = isLoadingBusiness || isLoadingPreferences
+  const fetching = useIsFetching()
+  const scrolledTo = useRef<string | null>(null)
   useEffect(() => {
     // links like /app/settings#settings-onboarding should land on that card,
-    // the router itself doesn't scroll to a hash
-    if (loading || !hash) return
+    // the router itself doesn't scroll to a hash. Cards above it show up when their own
+    // requests answer, so wait for those (read live - the child cards start fetching after
+    // this render) or the card slides away right after we scroll. Once per hash, so later
+    // refetches don't yank the page back.
+    if (loading || !hash || scrolledTo.current === hash || queryClient.isFetching() > 0) return
+    scrolledTo.current = hash
     document.getElementById(decodeURIComponent(hash.slice(1)))?.scrollIntoView({ block: 'start' })
-  }, [hash, loading])
+  }, [hash, loading, fetching, queryClient])
 
   if (loading) {
     return (
@@ -163,10 +181,12 @@ export default function Settings() {
             { id: 'theme', label: 'settings.theme', visible: !!preferences },
             { id: 'timezone', label: 'settings.timezone', visible: !!preferences },
             { id: 'formats', label: 'settings.date_time_format', visible: !!preferences },
+            { id: 'payroll', label: 'settings.payroll', visible: showPayroll && !!payrollSettings },
             { id: 'notifications', label: 'settings.notifications', visible: !!preferences },
             { id: 'autosave', label: 'settings.auto_save', visible: !!preferences },
             { id: 'export', label: 'settings.export_format', visible: !!preferences },
             { id: 'password', label: 'settings.password.title', visible: true },
+            { id: 'calendar', label: 'settings.calendar.title', visible: !!calendarFeed },
             { id: 'onboarding', label: 'onboarding.settings.title', visible: true },
           ].filter(section => section.visible).map(section => <a key={section.id} href={`#settings-${section.id}`}
             className="rounded-md px-3 py-2 text-xs leading-relaxed text-[var(--workspace-muted)] hover:bg-[var(--workspace-accent-soft)] hover:text-[var(--workspace-accent)]">
@@ -326,6 +346,7 @@ export default function Settings() {
             </div>
           </Card>
         )}
+        {showPayroll && <PayrollSettingsCard />}
 
         {preferences && (
         <Card id="settings-notifications" className="scroll-mt-6 p-5 sm:p-6 target:border-[var(--workspace-accent)]">
@@ -450,6 +471,8 @@ export default function Settings() {
         )}
 
         <PasswordCard />
+        <TelegramCard />
+        <CalendarFeedCard />
 
         <Card id="settings-onboarding" className="scroll-mt-6 p-5 sm:p-6 target:border-[var(--workspace-accent)]">
           <h2 className="text-[15px] font-semibold tracking-tight text-[var(--workspace-ink)] mb-3">{t('onboarding.settings.title')}</h2>

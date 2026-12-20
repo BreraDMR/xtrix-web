@@ -10,7 +10,7 @@ import { apiUrl, newOwner, openAs, unique, type Session } from './helpers'
 // arrives and the guest books from it - plus the salon's own list. A second test checks the
 // time comes back to the person who lost the race once the winner cancels.
 
-type Language = 'en' | 'ru' | 'cz'
+type Language = 'en' | 'ru' | 'cs'
 
 const TIMEZONE = 'Europe/Prague'
 const SERVICE = 'Review Wait Cut'
@@ -123,8 +123,8 @@ async function noOverflow(page: Page) {
 const CASES: { language: Language; theme: 'light' | 'dark'; width: number }[] = [
   { language: 'en', theme: 'light', width: 1280 },
   { language: 'ru', theme: 'dark', width: 375 },
-  { language: 'cz', theme: 'light', width: 375 },
-  { language: 'cz', theme: 'dark', width: 1280 },
+  { language: 'cs', theme: 'light', width: 375 },
+  { language: 'cs', theme: 'dark', width: 1280 },
   { language: 'ru', theme: 'light', width: 1280 },
   { language: 'en', theme: 'dark', width: 375 },
 ]

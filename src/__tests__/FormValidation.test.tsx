@@ -10,7 +10,7 @@ import { apiError, renderWithProviders, resetStores, routes, signIn } from '../t
 
 vi.mock('../api/client', () => ({ default: { get: vi.fn(), post: vi.fn(), put: vi.fn() } }))
 const noop = () => {}
-const jana = { id: 3, full_name: 'Jana', language: 'cz' }
+const jana = { id: 3, full_name: 'Jana', language: 'cs' }
 
 describe('form validation before API requests', () => {
   beforeEach(() => {

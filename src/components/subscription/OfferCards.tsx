@@ -25,7 +25,7 @@ export default function OfferCards({ offers, registration = false }: { offers: O
       {visible.map(offer => <article key={offer.code} className="flex min-w-0 flex-col rounded-2xl border border-gray-200 bg-white p-6 dark:border-gray-700 dark:bg-gray-900">
         <h3 className="text-xl font-semibold text-gray-900 dark:text-white">{offerName(offer, t)}</h3>
         <p className="mt-5 text-3xl font-semibold text-gray-900 dark:text-white">
-          {new Intl.NumberFormat(locale === 'cz' ? 'cs-CZ' : locale, { style: 'currency', currency: offer.currency, maximumFractionDigits: 0 }).format(Number(offer.price))}
+          {new Intl.NumberFormat(locale === 'cs' ? 'cs-CZ' : locale, { style: 'currency', currency: offer.currency, maximumFractionDigits: 0 }).format(Number(offer.price))}
           <span className="ml-2 text-sm font-normal text-gray-500 dark:text-gray-400">{t('landing.pricing.per_month')}</span>
         </p>
         <p className="mt-4 text-sm text-gray-600 dark:text-gray-300">

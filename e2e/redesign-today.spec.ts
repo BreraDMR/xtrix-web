@@ -167,11 +167,11 @@ const copies = {
     planned: 'Planned', completed: 'Completed', quick: 'Quick navigation', newVisit: 'New Visit' },
   ru: { heading: 'Рабочий день', agenda: 'Записи на сегодня', overview: 'Обзор бизнеса',
     planned: 'Запланирован', completed: 'Завершен', quick: 'Быстрая навигация', newVisit: 'Новый визит' },
-  cz: { heading: 'Pracovní den', agenda: 'Dnešní návštěvy', overview: 'Přehled podnikání',
+  cs: { heading: 'Pracovní den', agenda: 'Dnešní návštěvy', overview: 'Přehled podnikání',
     planned: 'Plánováno', completed: 'Dokončeno', quick: 'Rychlá navigace', newVisit: 'Nová návštěva' },
 } as const
 
-for (const locale of ['en', 'ru', 'cz'] as const) {
+for (const locale of ['en', 'ru', 'cs'] as const) {
   for (const theme of ['light', 'dark'] as const) {
     test(`${locale} ${theme}: workday fits desktop and mobile without hiding staff or status`, async ({ page, request }) => {
       test.setTimeout(90_000)
