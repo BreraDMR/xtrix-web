@@ -18,9 +18,12 @@ import api from '../api/client'
 import { CURRENCIES, Currency, getCurrencySymbol } from '../utils/currency'
 import LoadingSpinner from '../components/LoadingSpinner'
 import PasswordCard from '../components/settings/PasswordCard'
+import SessionsCard from '../components/settings/SessionsCard'
 import TelegramCard from '../components/settings/TelegramCard'
 import CalendarFeedCard from '../components/settings/CalendarFeedCard'
 import PayrollSettingsCard from '../components/settings/PayrollSettingsCard'
+import MorningDigestCard from '../components/settings/MorningDigestCard'
+import SalonExitCard from '../components/settings/SalonExitCard'
 import type { TranslationKey } from '../i18n/translations'
 import type { UserPreferencesUpdate } from '../api/types'
 import { PREFERENCES_KEY, usePreferences, useSetUiLanguage } from '../hooks/useUiLanguage'
@@ -347,6 +350,8 @@ export default function Settings() {
           </Card>
         )}
         {showPayroll && <PayrollSettingsCard />}
+        {showPayroll && <MorningDigestCard />}
+        {showPayroll && <SalonExitCard />}
 
         {preferences && (
         <Card id="settings-notifications" className="scroll-mt-6 p-5 sm:p-6 target:border-[var(--workspace-accent)]">
@@ -471,6 +476,7 @@ export default function Settings() {
         )}
 
         <PasswordCard />
+        <SessionsCard />
         <TelegramCard />
         <CalendarFeedCard />
 

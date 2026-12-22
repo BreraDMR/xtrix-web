@@ -18,10 +18,12 @@ import QueryError from '../QueryError'
 import ClientForm from '../ClientForm'
 import ClientPersonalReportModal from '../ClientPersonalReportModal'
 import ClientNotes from './ClientNotes'
+import ClientWork from '../work/ClientWork'
 import ClientTags from './ClientTags'
 import ClientFields from './ClientFields'
 import ClientReferral from './ClientReferral'
 import ClientConsent from './ClientConsent'
+import ClientPrivacy from './ClientPrivacy'
 import { useAuthStore } from '../../store/authStore'
 import ClientAttendance from './ClientAttendance'
 import QuestionnaireFiles from './QuestionnaireFiles'
@@ -401,6 +403,11 @@ export default function ClientWorkspace({ embeddedClientId, onClose }: {
               </h2>
               <ClientNotes clientId={clientId} />
             </Card>
+
+            <Card className="p-5">
+              <h2 className="mb-3 text-base font-semibold text-[var(--workspace-ink)]">{t('visitWork.title')}</h2>
+              <ClientWork clientId={clientId} />
+            </Card>
           </div>
 
           <div className="space-y-6">
@@ -445,6 +452,13 @@ export default function ClientWorkspace({ embeddedClientId, onClose }: {
                 <ClientConsent clientId={clientId} />
               </Card>
             )}
+
+            <Card className="p-5 empty:hidden">
+              <ClientPrivacy clientId={clientId} clientName={data.full_name} onErased={() => {
+                void queryClient.invalidateQueries({ queryKey: ['clients'] })
+                back()
+              }} />
+            </Card>
           </div>
         </div>
       )}

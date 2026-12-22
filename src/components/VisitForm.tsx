@@ -16,6 +16,7 @@ import { featureIsOn, useFeatures } from '../hooks/useFeatures'
 import { formatCurrency } from '../utils/currency'
 import LoadingSpinner from './LoadingSpinner'
 import QuestionnaireAnswers from './clients/QuestionnaireAnswers'
+import VisitWork from './work/VisitWork'
 import { useTranslation } from '../hooks/useTranslation'
 import Button from '../ui/Button'
 import { LuChevronDown } from 'react-icons/lu'
@@ -1526,6 +1527,7 @@ export default function VisitForm({ visitId, onSuccess, onCancel, initialDateSta
       )}
 
       {visitId && <QuestionnaireAnswers visitId={visitId} serviceId={formData.service_id} />}
+      {visitId && <VisitWork visitId={visitId} />}
 
       <div className="flex justify-end gap-3 border-t border-[var(--workspace-line)] pt-4">
         <Button variant="secondary" onClick={onCancel}>

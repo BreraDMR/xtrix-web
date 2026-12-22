@@ -9,12 +9,13 @@ import QueryError from '../components/QueryError'
 import WeeklyEditor from '../components/schedules/WeeklyEditor'
 import DateExceptions from '../components/schedules/DateExceptions'
 import BookingRules from '../components/schedules/BookingRules'
+import LeaveRequests from '../components/schedules/LeaveRequests'
 import { useAuthStore } from '../store/authStore'
 import { useMyBusiness } from '../hooks/useMyBusiness'
 import { useTranslation } from '../hooks/useTranslation'
 import type { TranslationKey } from '../i18n/translations'
 
-type Tab = 'weekly' | 'exceptions' | 'rules'
+type Tab = 'weekly' | 'exceptions' | 'rules' | 'leave'
 
 interface EmployeeRow {
   employee_user_id: number
@@ -25,6 +26,7 @@ const TABS: { id: Tab; label: TranslationKey }[] = [
   { id: 'weekly', label: 'schedule.tab.weekly' },
   { id: 'exceptions', label: 'schedule.tab.exceptions' },
   { id: 'rules', label: 'schedule.tab.rules' },
+  { id: 'leave', label: 'schedule.tab.leave' },
 ]
 
 export default function Schedule() {
@@ -141,6 +143,7 @@ export default function Schedule() {
           canEdit={canEditBusiness}
         />
       )}
+      {!businessLoading && tab === 'leave' && <LeaveRequests />}
     </div>
   )
 }

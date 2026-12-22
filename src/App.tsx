@@ -23,6 +23,7 @@ import Business from './pages/Business'
 import Subscription from './pages/Subscription'
 import Inventory from './pages/Inventory'
 import Finance from './pages/Finance'
+import Tasks from './pages/Tasks'
 import Analytics from './pages/Analytics'
 import Loyalty from './pages/Loyalty'
 import Settings from './pages/Settings'
@@ -145,6 +146,7 @@ function App() {
           <Route path="business" element={<Business />} />
           <Route path="inventory" element={<Inventory />} />
           <Route path="finance" element={<Finance />} />
+          <Route path="tasks" element={<Tasks />} />
           <Route path="analytics" element={<Analytics />} />
           <Route path="loyalty" element={<Loyalty />} />
           <Route path="subscription" element={<Subscription />} />

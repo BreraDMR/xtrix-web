@@ -15,6 +15,7 @@ type Location = Schema<'StockLocationOut'>
 type Movement = Schema<'StockMovementOut'>
 type Sale = Schema<'ProductSaleOut'>
 type Levels = Schema<'ProductStockLevelsOut'>
+type Employee = Schema<'EmployeeOut'>
 type Operation = 'receipt' | 'transfer' | 'count' | 'sale'
 const OPERATIONS: Operation[] = ['receipt', 'transfer', 'count', 'sale']
 const METHODS = ['cash', 'card', 'transfer', 'other'] as const
@@ -41,18 +42,26 @@ export default function StockCard({ products, canManage }: { products: Product[]
     queryFn: async () => (await api.get<Sale[]>('/stock/sales')).data,
   })
   const [productId, setProductId] = useState('')
+  const [operation, setOperation] = useState<Operation>('receipt')
+  // the owner or an admin sells over the counter and may credit the sale to a master
+  const masters = useQuery<Employee[]>({
+    queryKey: ['employees', 'active'],
+    queryFn: async () => (await api.get<Employee[]>('/employees/', { params: { is_active: true } })).data,
+    enabled: canManage && operation === 'sale',
+  })
   const levels = useQuery<Levels>({
     queryKey: ['stock-levels', productId],
     queryFn: async () => (await api.get<Levels>(`/stock/products/${productId}`)).data,
     enabled: productId !== '',
   })
-  const [operation, setOperation] = useState<Operation>('receipt')
   const [from, setFrom] = useState(MAIN)
   const [to, setTo] = useState(MAIN)
   const [quantity, setQuantity] = useState('')
   const [unitCost, setUnitCost] = useState('')
   const [supplier, setSupplier] = useState('')
   const [method, setMethod] = useState<string>('cash')
+  // the master a sale counts for in payroll (R1); empty - the API decides (the visit's master or the staff member)
+  const [specialist, setSpecialist] = useState('')
   const [newLocation, setNewLocation] = useState('')
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
@@ -99,7 +108,8 @@ export default function StockCard({ products, canManage }: { products: Product[]
       void run(() => api.post('/stock/counts', { location_id: locationId(from), lines: [{ product_id, counted: quantity }] }), clear)
     } else {
       void run(() => api.post('/stock/sales', { product_id, location_id: locationId(from), quantity, payment_method: method,
-        ...(unitCost ? { unit_price: unitCost } : {}), client_request_id: saleRequest }), () => { clear(); setSaleRequest(requestId()) })
+        ...(unitCost ? { unit_price: unitCost } : {}), ...(specialist ? { specialist_id: Number(specialist) } : {}),
+        client_request_id: saleRequest }), () => { clear(); setSpecialist(''); setSaleRequest(requestId()) })
     }
   }
 
@@ -204,6 +214,19 @@ export default function StockCard({ products, canManage }: { products: Product[]
                 <select id="stock-method" value={method} onChange={(e) => setMethod(e.target.value)} className={select}>
                   {METHODS.map((m) => <option key={m} value={m}>{t(`accounts.method.${m}` as TranslationKey)}</option>)}
                 </select>
+                {canManage && (masters.data ?? []).length > 0 && (
+                  <>
+                    <label htmlFor="stock-specialist" className="text-sm">{t('stock.specialist')}</label>
+                    <select id="stock-specialist" value={specialist} onChange={(e) => setSpecialist(e.target.value)} className={select}>
+                      <option value="">{t('stock.specialistNone')}</option>
+                      {(masters.data ?? []).map((employee) => (
+                        <option key={employee.id} value={employee.employee_user_id}>
+                          {String(employee.employee_user?.full_name ?? `#${employee.employee_user_id}`)}
+                        </option>
+                      ))}
+                    </select>
+                  </>
+                )}
               </>
             )}
             <div><Button type="submit" disabled={busy || !quantity}>{t('stock.save')}</Button></div>

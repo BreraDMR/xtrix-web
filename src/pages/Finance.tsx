@@ -21,7 +21,7 @@ import Card from '../ui/Card'
 import Input from '../ui/Input'
 import Select from '../ui/Select'
 import Button from '../ui/Button'
-import { LuChartPie, LuPercent, LuPlus, LuReceiptText, LuTags, LuTrash2, LuTrendingUp, LuWallet, LuShoppingBag } from 'react-icons/lu'
+import { LuChartPie, LuPercent, LuPlus, LuReceiptText, LuTags, LuTrash2, LuTrendingUp, LuWallet, LuShoppingBag, LuPackage } from 'react-icons/lu'
 import StatTile from '../ui/StatTile'
 
 // an expense keeps its own currency; show the symbol like every other amount, the code only if we don't know it
@@ -34,6 +34,9 @@ type ExpenseCategory = Schema<'ExpenseCategoryOut'>
 type NewExpense = Omit<Schema<'ExpenseCreate'>, 'business_id'>
 // one row from the profit report's expenses_by_category
 type CategoryTotal = { category_id: number; category_name: string; category_code: string | null; color: string | null; total: number }
+
+// tailwind needs whole class names: 4 fixed tiles plus product sales and materials when there are any
+const TILE_COLUMNS = ['xl:grid-cols-4', 'xl:grid-cols-5', 'xl:grid-cols-6']
 
 export default function Finance() {
   const { t } = useTranslation()
@@ -120,6 +123,7 @@ export default function Finance() {
     },
   })
 
+  const materialsCost = ((profitReport?.materials_cost ?? []) as Schema<'MaterialsCostSlice'>[]).filter(slice => slice.amount)
   const retryQueries = () => { void retryQuery0(); void retryQuery1(); void retryQuery2(); void retryQuery3() }
   // the API says 403 when the role has no finance access - a retry can't fix that, so say so
   // (the menu hides Finance from such staff, but a saved link still lands here)
@@ -155,10 +159,13 @@ export default function Finance() {
       {(queryError0 || queryError1 || queryError2 || queryError3) && <QueryError retry={retryQueries} />}
 
       {isLoadingProfit ? <LoadingSpinner /> : profitReport ? (
-        <dl className={`grid grid-cols-2 gap-3 sm:gap-4 ${profitReport.product_sales ? 'xl:grid-cols-5' : 'xl:grid-cols-4'}`}>
+        <dl className={`grid grid-cols-2 gap-3 sm:gap-4 ${TILE_COLUMNS[Number(!!profitReport.product_sales) + Number(!!materialsCost.length)]}`}>
           <StatTile icon={LuTrendingUp} label={t('finance.revenue')} value={formatCurrency(profitReport.revenue, currency)} />
           {/* only for salons that sell something - it is in the profit, not in the revenue */}
           {!!profitReport.product_sales && <StatTile icon={LuShoppingBag} label={t('finance.product_sales')} value={formatCurrency(profitReport.product_sales, currency)} />}
+          {/* what completed visits used up from the stock - next to the profit, the stock purchase is already an expense */}
+          {!!materialsCost.length && <StatTile icon={LuPackage} label={t('finance.materials_cost')}
+            value={materialsCost.map(slice => formatCurrency(slice.amount, (slice.currency || currency) as Currency)).join(' · ')} />}
           <StatTile icon={LuReceiptText} label={t('finance.expenses')} value={formatCurrency(profitReport.expenses, currency)} />
           <StatTile icon={LuWallet} label={t('finance.profit')} value={formatCurrency(profitReport.profit, currency)} tone={(profitReport.profit || 0) >= 0 ? 'positive' : 'negative'} />
           <StatTile icon={LuPercent} label={t('finance.profit_margin')} value={`${profitReport.profit_margin?.toFixed(2) || '0.00'}%`} tone={(profitReport.profit_margin || 0) >= 0 ? 'positive' : 'negative'} />

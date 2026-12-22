@@ -49,6 +49,9 @@ export default function NotificationSettings() {
   const [enabled, setEnabled] = useState(false)
   const [channel, setChannel] = useState('email')
   const [reminderTime, setReminderTime] = useState('10:00')
+  // R18: "24, 2" - a reminder 24 h and 2 h before; empty - the one the day before at reminderTime
+  const [offsets, setOffsets] = useState('')
+  const [savedOffsets, setSavedOffsets] = useState<number[] | null>(null)
   const [switches, setSwitches] = useState<Switches>(DEFAULT_SWITCHES)
   const [googleReviewUrl, setGoogleReviewUrl] = useState('')
 
@@ -66,6 +69,8 @@ export default function NotificationSettings() {
     if (!data) return
     setChannel(data.channel)
     setReminderTime(data.reminder_time)
+    setOffsets((data.reminder_hours_before ?? []).join(', '))
+    setSavedOffsets(data.reminder_hours_before ?? null)
     setEnabled(data.is_enabled)
     setSwitches({
       crm_visit_messages_enabled: data.crm_visit_messages_enabled,
@@ -128,11 +133,16 @@ export default function NotificationSettings() {
   const channelLabel = (value: string) =>
     value === 'email' ? 'Email' : value.charAt(0).toUpperCase() + value.slice(1)
 
+  const parsedOffsets = parseOffsets(offsets)
+  const offsetsChanged = parsedOffsets !== undefined
+    && JSON.stringify(parsedOffsets) !== JSON.stringify(savedOffsets)
+
   const submit = (event: FormEvent) => {
     event.preventDefault()
-    if (!reminderTime) return
+    if (!reminderTime || parsedOffsets === undefined) return
     save.mutate({ channel, reminder_time: reminderTime, is_enabled: enabled, ...switches,
-      google_review_url: googleReviewUrl.trim() })
+      google_review_url: googleReviewUrl.trim(),
+      ...(offsetsChanged ? { reminder_hours_before: parsedOffsets } : {}) })
   }
 
   return (
@@ -303,10 +313,33 @@ export default function NotificationSettings() {
             </p>
           </div>
 
+          <div>
+            <label htmlFor="notification-reminder-offsets" className="mb-1 block text-sm font-medium">
+              {t('notifications.reminderOffsets')}
+            </label>
+            <Input
+              id="notification-reminder-offsets"
+              inputMode="numeric"
+              placeholder="24, 2"
+              value={offsets}
+              aria-invalid={parsedOffsets === undefined}
+              aria-describedby="notification-reminder-offsets-hint"
+              onChange={(event) => {
+                save.reset()
+                setOffsets(event.target.value)
+              }}
+              className="max-w-xs"
+            />
+            <p id="notification-reminder-offsets-hint"
+              className={`mt-1 text-xs ${parsedOffsets === undefined ? 'text-[var(--tint-red-ink)]' : 'text-gray-500 dark:text-gray-400'}`}>
+              {parsedOffsets === undefined ? t('notifications.reminderOffsetsInvalid') : t('notifications.reminderOffsetsHint')}
+            </p>
+          </div>
+
           <div className="flex flex-wrap items-center gap-3">
             <Button
               type="submit"
-              disabled={save.isPending || !reminderTime || (enabled && !providerReady)}
+              disabled={save.isPending || !reminderTime || parsedOffsets === undefined || (enabled && !providerReady)}
             >
               {save.isPending ? t('common.saving') : t('common.save')}
             </Button>
@@ -386,4 +419,15 @@ export default function NotificationSettings() {
       <DeliveryLog />
     </div>
   )
+}
+
+
+/** "24, 2" -> [24, 2] (largest first); "" -> null; anything the api would refuse -> undefined. */
+function parseOffsets(text: string): number[] | null | undefined {
+  const parts = text.split(/[\s,;]+/).filter(Boolean)
+  if (parts.length === 0) return null
+  if (parts.length > 3 || parts.some(part => !/^\d+$/.test(part))) return undefined
+  const hours = parts.map(Number)
+  if (hours.some(h => h < 1 || h > 168) || new Set(hours).size !== hours.length) return undefined
+  return hours.sort((a, b) => b - a)
 }

@@ -12,6 +12,7 @@ import Select from '../ui/Select'
 import { useAuthStore } from '../store/authStore'
 import type { EmployeeOut, ServiceCreate, ServiceOut, UserOut, UserPage } from '../api/types'
 import { useQuietFeatureOn } from '../hooks/useFeatures'
+import ServiceMaterials from './services/ServiceMaterials'
 
 interface ServiceFormProps {
   serviceId?: number
@@ -338,6 +339,9 @@ export default function ServiceForm({ serviceId, onSuccess, onCancel, draftKey }
           </div>
         </details>
       </fieldset>
+
+      {/* the norms belong to a saved service; they have their own Save */}
+      {serviceId && <ServiceMaterials serviceId={serviceId} />}
 
       <div className="flex justify-end gap-2 border-t border-[var(--workspace-line)] pt-4">
         <Button variant="secondary" onClick={onCancel} className="flex-1 sm:flex-none">{t('common.cancel')}</Button>
