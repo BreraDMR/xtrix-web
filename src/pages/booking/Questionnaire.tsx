@@ -4,8 +4,9 @@ import axios from 'axios'
 
 import api from '../../api/client'
 import { useLinkToken } from '../../hooks/useLinkToken'
-import { apiErrorMessage, apiErrorStatus } from '../../api/errors'
+import { apiErrorMessage, apiErrorStatus, isSalonPaused } from '../../api/errors'
 import PublicShell from '../../components/public/PublicShell'
+import SalonPaused from '../../components/public/SalonPaused'
 import LoadingSpinner from '../../components/LoadingSpinner'
 import FormError from '../../components/FormError'
 import { INTL_LOCALE } from '../../components/booking/intl'
@@ -344,6 +345,7 @@ function QuestionnaireSession({ token }: { token: string | null }) {
 
   if (formQuery.isError) {
     if (apiErrorStatus(formQuery.error) === 404) return <Unavailable />
+    if (isSalonPaused(formQuery.error)) return <PublicFrame><SalonPaused /></PublicFrame>
     return (
       <PublicFrame>
         <section

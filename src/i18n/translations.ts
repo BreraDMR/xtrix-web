@@ -381,6 +381,8 @@ export type TranslationKey =
   | 'booking.priceOnRequest'
   | 'booking.unavailableTitle'
   | 'booking.unavailableText'
+  | 'public.salonPausedTitle'
+  | 'public.salonPausedText'
   | 'booking.contacts'
   | 'booking.noAccount'
   | 'booking.chooseService'
@@ -3578,6 +3580,8 @@ const translations: Record<TranslationKey, Record<Locale, string>> = {
   "booking.priceOnRequest": {"en": "Price on request", "ru": "Цена по запросу", "cs": "Cena na vyžádání", "pl": "Cena na zapytanie", "de": "Preis auf Anfrage"},
   "booking.unavailableTitle": {"en": "Booking link is not active", "ru": "Ссылка на запись неактивна", "cs": "Odkaz pro rezervaci není aktivní", "pl": "Link do rezerwacji jest nieaktywny", "de": "Der Buchungslink ist nicht aktiv"},
   "booking.unavailableText": {"en": "Check the address or contact the salon. If the salon sent you this link, online booking may be turned off.", "ru": "Проверьте адрес или свяжитесь с салоном. Если ссылку прислал салон, онлайн-запись может быть выключена.", "cs": "Zkontrolujte adresu nebo kontaktujte salon. Pokud vám odkaz poslal salon, online rezervace může být vypnutá.", "pl": "Sprawdź adres lub skontaktuj się z salonem. Jeśli link przesłał salon, rezerwacja online może być wyłączona.", "de": "Prüfen Sie die Adresse oder wenden Sie sich an den Salon. Wenn der Salon Ihnen den Link geschickt hat, ist die Online-Buchung möglicherweise deaktiviert."},
+  "public.salonPausedTitle": {"en": "Online booking is paused", "ru": "Онлайн-запись сейчас недоступна", "cs": "Online rezervace je pozastavena", "pl": "Rezerwacja online jest wstrzymana", "de": "Online-Buchung ist pausiert"},
+  "public.salonPausedText": {"en": "The salon is not taking bookings here at the moment. Please contact the salon directly.", "ru": "Салон сейчас не принимает запись здесь. Свяжитесь с салоном напрямую.", "cs": "Salon zde momentálně nepřijímá rezervace. Kontaktujte prosím salon přímo.", "pl": "Salon nie przyjmuje teraz tutaj rezerwacji. Skontaktuj się bezpośrednio z salonem.", "de": "Der Salon nimmt hier gerade keine Buchungen an. Bitte wenden Sie sich direkt an den Salon."},
   "booking.contacts": {"en": "Contacts", "ru": "Контакты", "cs": "Kontakty", "pl": "Kontakt", "de": "Kontakt"},
   "booking.noAccount": {"en": "No account needed", "ru": "Без регистрации и пароля", "cs": "Bez registrace a hesla", "pl": "Bez rejestracji i hasła", "de": "Ohne Registrierung und Passwort"},
   "booking.chooseService": {"en": "Choose a service", "ru": "Выберите услугу", "cs": "Vyberte službu", "pl": "Wybierz usługę", "de": "Leistung auswählen"},

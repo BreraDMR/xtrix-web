@@ -3,8 +3,9 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useLocation, useNavigate, useParams } from 'react-router-dom'
 
 import api from '../../api/client'
-import { apiErrorMessage, apiErrorStatus } from '../../api/errors'
+import { apiErrorMessage, apiErrorStatus, isSalonPaused } from '../../api/errors'
 import PublicShell from '../../components/public/PublicShell'
+import SalonPaused from '../../components/public/SalonPaused'
 import LoadingSpinner from '../../components/LoadingSpinner'
 import { INTL_LOCALE } from '../../components/booking/intl'
 import { useTranslation } from '../../hooks/useTranslation'
@@ -153,6 +154,7 @@ export function GiftPurchase() {
   }
 
   if (shopQuery.isError) {
+    if (isSalonPaused(shopQuery.error)) return <GiftFrame title={t('gift.shopTitle')}><SalonPaused /></GiftFrame>
     const missing = apiErrorStatus(shopQuery.error) === 404
     return (
       <GiftFrame title={t('gift.shopTitle')}>

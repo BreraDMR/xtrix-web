@@ -3,9 +3,10 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 
 import api from '../../api/client'
 import { useLinkToken } from '../../hooks/useLinkToken'
-import { apiErrorMessage, apiErrorStatus } from '../../api/errors'
+import { apiErrorMessage, apiErrorStatus, isSalonPaused } from '../../api/errors'
 import FormError from '../../components/FormError'
 import PublicShell from '../../components/public/PublicShell'
+import SalonPaused from '../../components/public/SalonPaused'
 import LoadingSpinner from '../../components/LoadingSpinner'
 import { INTL_LOCALE } from '../../components/booking/intl'
 import { useTranslation } from '../../hooks/useTranslation'
@@ -240,6 +241,7 @@ function ManageBookingSession({ token }: { token: string | null }) {
 
   if (query.isError) {
     if (apiErrorStatus(query.error) === 404) return <Unavailable />
+    if (isSalonPaused(query.error)) return <PublicFrame><SalonPaused /></PublicFrame>
     return <LoadError error={query.error} retry={query.refetch} />
   }
 

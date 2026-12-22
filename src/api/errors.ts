@@ -223,6 +223,12 @@ function accessMessage(err: unknown): string | undefined {
   return key ? tr(key) : undefined
 }
 
+// Public links of a salon whose subscription ran out answer 402. That is not a network failure
+// the visitor can retry: the salon is simply not taking bookings here right now.
+export function isSalonPaused(err: unknown): boolean {
+  return apiErrorStatus(err) === 402
+}
+
 export function apiErrorMessage(err: unknown, fallback: string): string {
   const status = apiErrorStatus(err)
   const body = errorBody(err)
