@@ -259,6 +259,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/analytics/staff-load": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * How much of their working time the salon's masters are booked
+         * @description R10: schedule minus breaks is the working time; visits and chain items with buffers are the booked time.
+         */
+        get: operations["get_staff_load_analytics_staff_load_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/analytics/trends": {
         parameters: {
             query?: never;
@@ -15023,6 +15043,78 @@ export interface components {
          * @enum {string}
          */
         SpecialistType: "massage" | "cosmetologist" | "barber" | "hairdresser" | "physiotherapist" | "nutritionist" | "therapist" | "dentist" | "dermatologist" | "doctor" | "esthetician" | "nail_technician" | "lash_technician" | "makeup_artist" | "pmu_artist" | "depilation_specialist" | "aromatherapist" | "fitness_coach" | "yoga_instructor" | "psychologist" | "psychotherapist" | "cardiologist" | "neurologist" | "orthopedist" | "gynecologist" | "urologist" | "ophthalmologist" | "endocrinologist" | "pediatrician" | "surgeon" | "oncologist";
+        /** StaffLoadHour */
+        StaffLoadHour: {
+            /** Available Minutes */
+            available_minutes: number;
+            /** Booked Minutes */
+            booked_minutes: number;
+            /**
+             * Hour
+             * @description 0-23, in the salon's time zone
+             */
+            hour: number;
+        };
+        /** StaffLoadMaster */
+        StaffLoadMaster: {
+            /**
+             * Available Minutes
+             * @description Working time: schedule minus blocked time (breaks)
+             */
+            available_minutes: number;
+            /**
+             * Booked Minutes
+             * @description Booked inside working time, overlaps counted once
+             */
+            booked_minutes: number;
+            /** By Hour */
+            by_hour: components["schemas"]["StaffLoadHour"][];
+            /** By Weekday */
+            by_weekday: components["schemas"]["StaffLoadWeekday"][];
+            /**
+             * Load Percent
+             * @description booked / available; null without working time
+             */
+            load_percent?: number | null;
+            /** Name */
+            name?: string | null;
+            /**
+             * Outside Minutes
+             * @description Booked outside working time
+             */
+            outside_minutes: number;
+            /** Specialist Id */
+            specialist_id: number;
+        };
+        /** StaffLoadResponse */
+        StaffLoadResponse: {
+            /**
+             * Date From
+             * Format: date
+             */
+            date_from: string;
+            /**
+             * Date To
+             * Format: date
+             */
+            date_to: string;
+            /** Masters */
+            masters: components["schemas"]["StaffLoadMaster"][];
+            /** Timezone */
+            timezone: string;
+        };
+        /** StaffLoadWeekday */
+        StaffLoadWeekday: {
+            /** Available Minutes */
+            available_minutes: number;
+            /** Booked Minutes */
+            booked_minutes: number;
+            /**
+             * Weekday
+             * @description 0 = Monday, in the salon's time zone
+             */
+            weekday: number;
+        };
         /** StatementImportOut */
         StatementImportOut: {
             /**
@@ -17483,6 +17575,42 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["SourceReportResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_staff_load_analytics_staff_load_get: {
+        parameters: {
+            query: {
+                /** @description First day, in the salon's time zone */
+                date_from: string;
+                /** @description Last day (inclusive), at most 92 days after date_from */
+                date_to: string;
+            };
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StaffLoadResponse"];
                 };
             };
             /** @description Validation Error */
