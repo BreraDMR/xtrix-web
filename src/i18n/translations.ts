@@ -1512,6 +1512,21 @@ export type TranslationKey =
   | 'finance.subtitle'
   | 'finance.revenue'
   | 'finance.product_sales'
+  | 'inbox.translationTitle'
+  | 'inbox.translationHint'
+  | 'inbox.myLanguage'
+  | 'inbox.myLanguageNone'
+  | 'inbox.translationSaveFailed'
+  | 'inbox.translate'
+  | 'inbox.translateFailed'
+  | 'inbox.translateUnknownLanguage'
+  | 'inbox.translationPreview'
+  | 'inbox.translationMismatch'
+  | 'inbox.sendTranslation'
+  | 'inbox.sendAnyway'
+  | 'inbox.original'
+  | 'inbox.translated'
+  | 'inbox.clientGot'
   | 'schedule.tab.leave'
   | 'leave.askTitle'
   | 'leave.kind'
@@ -4924,6 +4939,21 @@ const translations: Record<TranslationKey, Record<Locale, string>> = {
   'finance.subtitle': { en: 'Revenue, expenses, and profit analysis', ru: 'Анализ доходов, расходов и прибыли', cs: 'Analýza příjmů, výdajů a zisku', pl: 'Analiza przychodów, wydatków i zysku', de: 'Analyse von Einnahmen, Ausgaben und Gewinn' },
   'finance.revenue': { en: 'Revenue', ru: 'Доходы', cs: 'Příjmy', pl: 'Przychody', de: 'Einnahmen' },
   'finance.product_sales': { en: 'Product sales', ru: 'Продажи товаров', cs: 'Prodej zboží', pl: 'Sprzedaż produktów', de: 'Produktverkäufe' },
+  'inbox.translationTitle': { en: 'Translate chats', ru: 'Переводить переписку', cs: 'Překládat konverzace', pl: 'Tłumacz rozmowy', de: 'Chats übersetzen' },
+  'inbox.translationHint': { en: 'Everyone writes in their own language; the client gets only the translation, the original stays with the message. Numbers, times, prices and links are checked against the original.', ru: 'Каждый пишет на своём языке; клиент получает только перевод, оригинал остаётся при сообщении. Числа, время, цены и ссылки сверяются с оригиналом.', cs: 'Každý píše svým jazykem; klient dostane jen překlad, originál zůstává u zprávy. Čísla, časy, ceny a odkazy se porovnávají s originálem.', pl: 'Każdy pisze w swoim języku; klient dostaje tylko tłumaczenie, oryginał zostaje przy wiadomości. Liczby, godziny, ceny i linki są porównywane z oryginałem.', de: 'Jeder schreibt in seiner Sprache; der Kunde erhält nur die Übersetzung, das Original bleibt bei der Nachricht. Zahlen, Uhrzeiten, Preise und Links werden mit dem Original verglichen.' },
+  'inbox.myLanguage': { en: 'I write in', ru: 'Я пишу на', cs: 'Píšu v jazyce', pl: 'Piszę po', de: 'Ich schreibe auf' },
+  'inbox.myLanguageNone': { en: 'No translation', ru: 'Без перевода', cs: 'Bez překladu', pl: 'Bez tłumaczenia', de: 'Ohne Übersetzung' },
+  'inbox.translationSaveFailed': { en: 'Could not save the translation settings', ru: 'Не удалось сохранить настройки перевода', cs: 'Nastavení překladu se nepodařilo uložit', pl: 'Nie udało się zapisać ustawień tłumaczenia', de: 'Übersetzungseinstellungen konnten nicht gespeichert werden' },
+  'inbox.translate': { en: 'Translate', ru: 'Перевести', cs: 'Přeložit', pl: 'Przetłumacz', de: 'Übersetzen' },
+  'inbox.translateFailed': { en: 'Could not translate the answer', ru: 'Не удалось перевести ответ', cs: 'Odpověď se nepodařilo přeložit', pl: 'Nie udało się przetłumaczyć odpowiedzi', de: 'Die Antwort konnte nicht übersetzt werden' },
+  'inbox.translateUnknownLanguage': { en: 'The client\'s language is not known yet, the answer goes out as written.', ru: 'Язык клиента пока неизвестен, ответ уйдёт как написан.', cs: 'Jazyk klienta zatím neznáme, odpověď odejde tak, jak je napsaná.', pl: 'Język klienta nie jest jeszcze znany, odpowiedź zostanie wysłana tak, jak napisana.', de: 'Die Sprache des Kunden ist noch unbekannt, die Antwort geht so hinaus, wie sie geschrieben ist.' },
+  'inbox.translationPreview': { en: 'The client will get', ru: 'Клиент получит', cs: 'Klient dostane', pl: 'Klient otrzyma', de: 'Der Kunde erhält' },
+  'inbox.translationMismatch': { en: 'The translation lost or changed:', ru: 'В переводе пропало или изменилось:', cs: 'V překladu chybí nebo se změnilo:', pl: 'W tłumaczeniu zniknęło lub zmieniło się:', de: 'In der Übersetzung fehlt oder änderte sich:' },
+  'inbox.sendTranslation': { en: 'Send translation', ru: 'Отправить перевод', cs: 'Odeslat překlad', pl: 'Wyślij tłumaczenie', de: 'Übersetzung senden' },
+  'inbox.sendAnyway': { en: 'Send anyway', ru: 'Всё равно отправить', cs: 'Přesto odeslat', pl: 'Wyślij mimo to', de: 'Trotzdem senden' },
+  'inbox.original': { en: 'Original', ru: 'Оригинал', cs: 'Originál', pl: 'Oryginał', de: 'Original' },
+  'inbox.translated': { en: 'Translation', ru: 'Перевод', cs: 'Překlad', pl: 'Tłumaczenie', de: 'Übersetzung' },
+  'inbox.clientGot': { en: 'What the client got', ru: 'Что получил клиент', cs: 'Co dostal klient', pl: 'Co otrzymał klient', de: 'Was der Kunde erhielt' },
   'schedule.tab.leave': { en: 'Days off', ru: 'Отпуска', cs: 'Volno', pl: 'Urlopy', de: 'Urlaub' },
   'leave.askTitle': { en: 'Ask for days off', ru: 'Попросить выходные', cs: 'Požádat o volno', pl: 'Poproś o wolne', de: 'Freie Tage beantragen' },
   'leave.kind': { en: 'Kind', ru: 'Вид', cs: 'Druh', pl: 'Rodzaj', de: 'Art' },
