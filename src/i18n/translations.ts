@@ -2467,6 +2467,8 @@ export type TranslationKey =
   | 'questionnairePage.error.invalidSignature'
   | 'questionnairePage.error.signatureTooLarge'
   | 'questionnaireAnswers.signatureAlt'
+  | 'questionnaireAnswers.downloadPdf'
+  | 'questionnaireAnswers.pdfError'
   | 'questionnaireEditor.answerPlaceholder'
   | 'questionnaireEditor.saveDraft'
   | 'questionnaireEditor.publish'
@@ -6337,6 +6339,8 @@ const translations: Record<TranslationKey, Record<Locale, string>> = {
   "questionnairePage.error.invalidSignature": {"en": "Sign again: the signature could not be read.", "ru": "Распишитесь ещё раз: подпись не прочиталась.", "cs": "Podepište se znovu: podpis se nepodařilo načíst.", "pl": "Podpisz się ponownie: nie udało się odczytać podpisu.", "de": "Bitte erneut unterschreiben: die Unterschrift war nicht lesbar."},
   "questionnairePage.error.signatureTooLarge": {"en": "The signature is too large. Clear it and sign again.", "ru": "Подпись слишком большая. Сотрите её и распишитесь ещё раз.", "cs": "Podpis je příliš velký. Smažte ho a podepište se znovu.", "pl": "Podpis jest za duży. Wyczyść go i podpisz się ponownie.", "de": "Die Unterschrift ist zu groß. Bitte löschen und erneut unterschreiben."},
   "questionnaireAnswers.signatureAlt": {"en": "Signature: {label}", "ru": "Подпись: {label}", "cs": "Podpis: {label}", "pl": "Podpis: {label}", "de": "Unterschrift: {label}"},
+  "questionnaireAnswers.downloadPdf": {"en": "Download PDF", "ru": "Скачать PDF", "cs": "Stáhnout PDF", "pl": "Pobierz PDF", "de": "PDF herunterladen"},
+  "questionnaireAnswers.pdfError": {"en": "Could not download the PDF. Try again.", "ru": "Не удалось скачать PDF. Попробуйте ещё раз.", "cs": "PDF se nepodařilo stáhnout. Zkuste to znovu.", "pl": "Nie udało się pobrać PDF. Spróbuj ponownie.", "de": "PDF konnte nicht heruntergeladen werden. Bitte erneut versuchen."},
   'questionnaireEditor.answerPlaceholder': { en: 'Guest answer', ru: 'Ответ гостя', cs: 'Odpověď hosta', pl: 'Odpowiedź gościa', de: 'Antwort des Gastes' },
   'questionnaireEditor.saveDraft': { en: 'Save draft', ru: 'Сохранить черновик', cs: 'Uložit koncept', pl: 'Zapisz wersję roboczą', de: 'Entwurf speichern' },
   'questionnaireEditor.publish': { en: 'Publish', ru: 'Опубликовать', cs: 'Publikovat', pl: 'Opublikuj', de: 'Veröffentlichen' },
