@@ -38,6 +38,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/analytics/booking-funnel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Online booking page: opened, picked a service, a time, booked (R20) */
+        get: operations["get_booking_funnel_analytics_booking_funnel_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/analytics/clients/statistics": {
         parameters: {
             query?: never;
@@ -4283,6 +4300,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/public/booking/{slug}/funnel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Count a step on the booking page (R20)
+         * @description A counter only: nothing about the visitor is read or kept.
+         */
+        post: operations["count_funnel_step_public_booking__slug__funnel_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/public/booking/{slug}/services": {
         parameters: {
             query?: never;
@@ -7553,6 +7590,17 @@ export interface components {
             /** File */
             file: string;
         };
+        /**
+         * BookingFunnelResponse
+         * @description R20: online booking page, step by step, by salon-local day and link source.
+         */
+        BookingFunnelResponse: {
+            /** Days */
+            days: components["schemas"]["FunnelDay"][];
+            /** Sources */
+            sources: components["schemas"]["FunnelSource"][];
+            totals: components["schemas"]["FunnelCounts"];
+        };
         /** BusinessAuditEventOut */
         BusinessAuditEventOut: {
             /** Action */
@@ -10340,6 +10388,85 @@ export interface components {
             last_value: number | null;
             /** Periods */
             periods: number;
+        };
+        /** FunnelCounts */
+        FunnelCounts: {
+            /**
+             * Booked
+             * @default 0
+             */
+            booked: number;
+            /**
+             * Opened
+             * @default 0
+             */
+            opened: number;
+            /**
+             * Service
+             * @default 0
+             */
+            service: number;
+            /**
+             * Time
+             * @default 0
+             */
+            time: number;
+        };
+        /** FunnelDay */
+        FunnelDay: {
+            /**
+             * Booked
+             * @default 0
+             */
+            booked: number;
+            /**
+             * Day
+             * Format: date
+             */
+            day: string;
+            /**
+             * Opened
+             * @default 0
+             */
+            opened: number;
+            /**
+             * Service
+             * @default 0
+             */
+            service: number;
+            /**
+             * Time
+             * @default 0
+             */
+            time: number;
+        };
+        /** FunnelSource */
+        FunnelSource: {
+            /**
+             * Booked
+             * @default 0
+             */
+            booked: number;
+            /**
+             * Opened
+             * @default 0
+             */
+            opened: number;
+            /**
+             * Service
+             * @default 0
+             */
+            service: number;
+            /**
+             * Source
+             * @description utm_source of the booking link, "" for the plain link
+             */
+            source: string;
+            /**
+             * Time
+             * @default 0
+             */
+            time: number;
         };
         /** GiftCertificateDetailOut */
         GiftCertificateDetailOut: {
@@ -13828,6 +13955,22 @@ export interface components {
             date: string;
             /** Slots */
             slots: components["schemas"]["PublicSlotOut"][];
+        };
+        /**
+         * PublicFunnelStep
+         * @description R20: a step on the booking page; the booking itself is counted by the server.
+         */
+        PublicFunnelStep: {
+            /**
+             * Source
+             * @description utm_source of the link
+             */
+            source?: string | null;
+            /**
+             * Step
+             * @enum {string}
+             */
+            step: "opened" | "service" | "time";
         };
         /** PublicPaymentOut */
         PublicPaymentOut: {
@@ -18321,6 +18464,42 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["AnonymousBenchmarksResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_booking_funnel_analytics_booking_funnel_get: {
+        parameters: {
+            query?: {
+                /** @description salon-local day */
+                date_from?: string | null;
+                /** @description salon-local day */
+                date_to?: string | null;
+            };
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BookingFunnelResponse"];
                 };
             };
             /** @description Validation Error */
@@ -29051,6 +29230,41 @@ export interface operations {
                 content: {
                     "application/json": components["schemas"]["PublicSlotsOut"];
                 };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    count_funnel_step_public_booking__slug__funnel_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path: {
+                slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PublicFunnelStep"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
             /** @description Validation Error */
             422: {

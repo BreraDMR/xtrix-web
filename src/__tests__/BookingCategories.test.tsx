@@ -111,7 +111,7 @@ describe('any master', () => {
     expect(await screen.findByText('Any available master')).toBeInTheDocument()
     expect(screen.queryByText('Ola Master')).not.toBeInTheDocument()
     await userEvent.click(screen.getByRole('button', { name: 'Confirm booking' }))
-    const body = vi.mocked(api.post).mock.calls[0][1] as Record<string, unknown>
+    const body = vi.mocked(api.post).mock.calls.find(([url]) => String(url).endsWith('/bookings'))![1] as Record<string, unknown>
     expect(body).not.toHaveProperty('staff_id')
     expect(body.service_id).toBe(1)
     expect(await screen.findByText('Ola Master')).toBeInTheDocument()
@@ -133,7 +133,7 @@ describe('any master', () => {
     )
     await userEvent.click(screen.getByRole('button', { name: 'Continue' }))
     await userEvent.click(await screen.findByRole('button', { name: 'Confirm booking' }))
-    const body = vi.mocked(api.post).mock.calls[0][1] as Record<string, unknown>
+    const body = vi.mocked(api.post).mock.calls.find(([url]) => String(url).endsWith('/bookings'))![1] as Record<string, unknown>
     expect(body.staff_id).toBe(5)
   })
 })
