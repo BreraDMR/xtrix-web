@@ -5,11 +5,13 @@ import { Link, useNavigate } from 'react-router-dom'
 import api from '../../api/client'
 import { apiErrorMessage, apiErrorStatus } from '../../api/errors'
 import ClientShell from '../../components/client/ClientShell'
+import PortalCertificates from '../../components/client/PortalCertificates'
 import { INTL_LOCALE } from '../../components/booking/intl'
 import LoadingSpinner from '../../components/LoadingSpinner'
 import { useTranslation } from '../../hooks/useTranslation'
 import type { TranslationKey } from '../../i18n/translations'
 import type {
+  ClientPortalCertificatesOut,
   ClientPortalLoyaltyOut,
   ClientPortalManageLinkOut,
   ClientPortalQuestionnaireOut,
@@ -231,7 +233,20 @@ export default function Portal() {
     retry: false,
   })
 
-  const queries = [sessionQuery, visitsQuery, loyaltyQuery, formsQuery]
+  // An older api answers 404 here: the section then simply stays hidden.
+  const certificatesQuery = useQuery<ClientPortalCertificatesOut>({
+    queryKey: ['client-portal', 'certificates', token],
+    queryFn: async () => {
+      const { data } = await api.get('/public/client-portal/certificates', {
+        headers: portalHeaders(token ?? ''),
+      })
+      return data
+    },
+    enabled: Boolean(token),
+    retry: false,
+  })
+
+  const queries = [sessionQuery, visitsQuery, loyaltyQuery, formsQuery, certificatesQuery]
   const unauthorized = queries.some((query) => apiErrorStatus(query.error) === 401)
 
   useEffect(() => {
@@ -286,6 +301,9 @@ export default function Portal() {
   const visits = visitsQuery.data
   const loyalty = loyaltyQuery.data
   const forms = formsQuery.data
+  const certificates = certificatesQuery.data?.items ?? []
+  const showCertificates = certificates.length > 0
+    || (certificatesQuery.isError && apiErrorStatus(certificatesQuery.error) !== 404)
   if (!session) return <ClientShell title={t('portal.title')} actions={logoutButton}>
     <SectionState query={sessionQuery} />
   </ClientShell>
@@ -398,6 +416,15 @@ export default function Portal() {
             ))}
           </SectionState>
         </section>
+
+        {showCertificates && (
+          <section className="ui-card p-5">
+            <h2 className="text-lg font-semibold">{t('portal.certificates.title')}</h2>
+            <SectionState query={certificatesQuery}>
+              <PortalCertificates items={certificates} />
+            </SectionState>
+          </section>
+        )}
 
         <section className="ui-card p-5">
           <h2 className="text-lg font-semibold">{t('portal.forms.title')}</h2>

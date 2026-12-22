@@ -176,6 +176,18 @@ export type TranslationKey =
   | 'portal.manageHint'
   | 'portal.bookAgain'
   | 'portal.bookingDisabled'
+  | 'portal.certificates.title'
+  | 'portal.certificates.kind.money'
+  | 'portal.certificates.kind.package'
+  | 'portal.certificates.moneyLeft'
+  | 'portal.certificates.visitsLeft'
+  | 'portal.certificates.validUntil'
+  | 'portal.certificates.code'
+  | 'portal.certificates.boughtFor'
+  | 'portal.certificates.status.active'
+  | 'portal.certificates.status.exhausted'
+  | 'portal.certificates.status.expired'
+  | 'portal.certificates.status.cancelled'
   | 'portal.loyalty.title'
   | 'portal.loyalty.points'
   | 'portal.loyalty.cashback'
@@ -4117,6 +4129,18 @@ const translations: Record<TranslationKey, Record<Locale, string>> = {
   "portal.manageHint": {"en": "Rescheduling and cancellation follow the salon's booking rules.", "ru": "Перенос и отмена выполняются по правилам салона.", "cs": "Přeložení a zrušení se řídí pravidly salonu.", "pl": "Przekładanie i anulowanie podlegają zasadom rezerwacji salonu.", "de": "Für Umbuchung und Stornierung gelten die Buchungsregeln des Salons."},
   "portal.bookAgain": {"en": "Book again", "ru": "Записаться снова", "cs": "Rezervovat znovu", "pl": "Zarezerwuj ponownie", "de": "Erneut buchen"},
   "portal.bookingDisabled": {"en": "Online booking is currently off. Contact the salon to book again.", "ru": "Онлайн-запись сейчас выключена. Свяжитесь с салоном, чтобы записаться снова.", "cs": "Online rezervace je momentálně vypnutá. Pro novou rezervaci kontaktujte salon.", "pl": "Rezerwacja online jest obecnie wyłączona. Aby zarezerwować ponownie, skontaktuj się z salonem.", "de": "Die Online-Buchung ist derzeit deaktiviert. Wenden Sie sich an den Salon, um erneut zu buchen."},
+  "portal.certificates.title": {"en": "Certificates and packages", "ru": "Сертификаты и абонементы", "cs": "Poukazy a permanentky", "pl": "Bony i karnety", "de": "Gutscheine und Pakete"},
+  "portal.certificates.kind.money": {"en": "Gift certificate", "ru": "Подарочный сертификат", "cs": "Dárkový poukaz", "pl": "Bon podarunkowy", "de": "Geschenkgutschein"},
+  "portal.certificates.kind.package": {"en": "Visit package", "ru": "Абонемент", "cs": "Permanentka", "pl": "Karnet", "de": "Besuchspaket"},
+  "portal.certificates.moneyLeft": {"en": "{left} of {total}", "ru": "{left} из {total}", "cs": "{left} z {total}", "pl": "{left} z {total}", "de": "{left} von {total}"},
+  "portal.certificates.visitsLeft": {"en": "{left} of {total} visits", "ru": "{left} из {total} визитов", "cs": "{left} z {total} návštěv", "pl": "{left} z {total} wizyt", "de": "{left} von {total} Besuchen"},
+  "portal.certificates.validUntil": {"en": "Valid until {date}", "ru": "Действует до {date}", "cs": "Platí do {date}", "pl": "Ważny do {date}", "de": "Gültig bis {date}"},
+  "portal.certificates.code": {"en": "Code ending …{last4}", "ru": "Код на …{last4}", "cs": "Kód končící …{last4}", "pl": "Kod kończący się …{last4}", "de": "Code endet auf …{last4}"},
+  "portal.certificates.boughtFor": {"en": "Bought as a gift for {name}", "ru": "Куплен в подарок: {name}", "cs": "Zakoupeno jako dárek pro: {name}", "pl": "Kupiony w prezencie dla: {name}", "de": "Als Geschenk gekauft für: {name}"},
+  "portal.certificates.status.active": {"en": "Active", "ru": "Действует", "cs": "Platný", "pl": "Aktywny", "de": "Aktiv"},
+  "portal.certificates.status.exhausted": {"en": "Used up", "ru": "Использован", "cs": "Vyčerpán", "pl": "Wykorzystany", "de": "Aufgebraucht"},
+  "portal.certificates.status.expired": {"en": "Expired", "ru": "Истёк", "cs": "Propadlý", "pl": "Wygasł", "de": "Abgelaufen"},
+  "portal.certificates.status.cancelled": {"en": "Cancelled", "ru": "Отменён", "cs": "Zrušen", "pl": "Anulowany", "de": "Storniert"},
   "portal.loyalty.title": {"en": "Loyalty", "ru": "Лояльность", "cs": "Věrnostní program", "pl": "Program lojalnościowy", "de": "Treueprogramm"},
   "portal.loyalty.points": {"en": "Points", "ru": "Баллы", "cs": "Body", "pl": "Punkty", "de": "Punkte"},
   "portal.loyalty.cashback": {"en": "Cashback", "ru": "Кэшбэк", "cs": "Cashback", "pl": "Cashback", "de": "Cashback"},
