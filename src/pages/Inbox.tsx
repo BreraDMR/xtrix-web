@@ -2,6 +2,7 @@ import { useState, type FormEvent } from 'react'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 
 import api from '../api/client'
+import { useAuthStore } from '../store/authStore'
 import { apiErrorMessage } from '../api/errors'
 import type { ClientPage, Schema } from '../api/types'
 import QueryError from '../components/QueryError'
@@ -44,6 +45,9 @@ export default function Inbox() {
     retry: false,
   })
   const aiOn = ai.data?.enabled === true
+  // staff see the mode (to send suggestions), only the owner changes it
+  const user = useAuthStore((state) => state.user)
+  const isStaff = user?.role === 'employee' || (user?.role === 'specialist' && !!user.employer_id)
   const [text, setText] = useState('')
   // the AI suggestion being edited in the answer field: sending it sends the suggestion, not a new message
   const [editing, setEditing] = useState<number | null>(null)
@@ -117,7 +121,7 @@ export default function Inbox() {
         <h1 className="page-title">{t('inbox.title')}</h1>
         <p className="page-subtitle">{t('inbox.subtitle')}</p>
       </div>
-      {aiOn && ai.data && <AiModeCard mode={ai.data.mode} />}
+      {aiOn && ai.data && !isStaff && <AiModeCard mode={ai.data.mode} />}
       <div className="grid gap-4 lg:grid-cols-[minmax(0,320px)_1fr]">
         <section className="ui-card p-2">
           {list.data && list.data.length === 0 && (
