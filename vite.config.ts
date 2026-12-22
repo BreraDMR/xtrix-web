@@ -2,6 +2,7 @@ import { loadEnv } from 'vite'
 import { defineConfig } from 'vitest/config'
 import react from '@vitejs/plugin-react'
 import path from 'path'
+import { i18nLocales } from './plugins/i18nLocales'
 
 const nodeMajor = Number(process.versions.node.split('.')[0])
 
@@ -12,7 +13,7 @@ export default defineConfig(({ command, mode }) => {
   }
 
   return {
-    plugins: [react()],
+    plugins: [react(), i18nLocales()],
     resolve: {
       alias: {
         '@': path.resolve(__dirname, './src'),

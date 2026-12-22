@@ -5,7 +5,7 @@ import { useTranslation } from '../hooks/useTranslation'
 import api from '../api/client'
 import { useAuthStore } from '../store/authStore'
 import { apiClientExists, apiErrorMessage } from '../api/errors'
-import * as XLSX from 'xlsx'
+import { readSheetRows } from '../utils/sheets'
 import type { ClientOut, ClientPage } from '../api/types'
 import { allPages } from '../api/allPages'
 import FormError from './FormError'
@@ -126,11 +126,7 @@ export default function ImportClientsModal({ isOpen, onClose, onOpenClient }: Im
     setImportResult(null)
 
     try {
-      const arrayBuffer = await selectedFile.arrayBuffer()
-      const workbook = XLSX.read(arrayBuffer, { type: 'array' })
-      const firstSheetName = workbook.SheetNames[0]
-      const worksheet = workbook.Sheets[firstSheetName]
-      const jsonData = XLSX.utils.sheet_to_json(worksheet, { header: 1, defval: '' }) as unknown[][]
+      const jsonData = await readSheetRows(await selectedFile.arrayBuffer())
 
       if (jsonData.length === 0) {
         rejectFile(t('import.emptyFile'))

@@ -1,5 +1,6 @@
 import axios from 'axios'
-import translations, { type TranslationKey } from '../i18n/translations'
+import type { TranslationKey } from '../i18n/translations'
+import { translate } from '../i18n/runtime'
 import { useLocaleStore } from '../store/localeStore'
 
 // The API wraps every error as { error: { message, status_code, type?, detail? } }. Most messages
@@ -32,7 +33,7 @@ interface ApiErrorBody {
 // plain function, not a hook: errors get turned into text inside callbacks
 function tr(key: TranslationKey, params: Record<string, unknown> = {}): string {
   const locale = useLocaleStore.getState().locale
-  let text = translations[key]?.[locale] || translations[key]?.en || key
+  let text = translate(key, locale) || key
   for (const [name, value] of Object.entries(params)) {
     text = text.split(`{${name}}`).join(Array.isArray(value) ? value.join(', ') : String(value))
   }
