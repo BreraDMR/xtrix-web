@@ -208,3 +208,16 @@ it('offers no visit creation while the workspace is read-only', async () => {
   expect(await screen.findByRole('heading', { name: 'Clients screen' })).toBeInTheDocument()
   expect(screen.queryByRole('button', { name: 'New Visit' })).not.toBeInTheDocument()
 })
+
+it.each([['edit', true], ['view', false]])('shows the inbox to staff whose clients level is %s: %s', async (level, shown) => {
+  signIn({ id: 6, role: 'employee', employer_id: 9 })
+  vi.mocked(api.get).mockImplementation(routes({ '/businesses/me': null,
+    '/businesses/me/roles/mine': { role: null, sections: { clients: level }, hide_contacts: false, hide_amounts: false } }))
+  renderLayout()
+  const nav = await screen.findByRole('navigation', { name: 'PRIMARY' })
+  if (shown) expect(await within(nav).findByRole('link', { name: 'Inbox' })).toBeInTheDocument()
+  else {
+    await vi.waitFor(() => expect(api.get).toHaveBeenCalledWith('/businesses/me/roles/mine', expect.anything()))
+    expect(within(nav).queryByRole('link', { name: 'Inbox' })).not.toBeInTheDocument()
+  }
+})

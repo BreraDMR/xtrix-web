@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 
 import api from '../api/client'
+import { useAuthStore } from '../store/authStore'
 import { apiErrorMessage } from '../api/errors'
 import type { ClientPage, Schema } from '../api/types'
 import QueryError from '../components/QueryError'
@@ -58,6 +59,9 @@ export default function Inbox() {
   const [shownOriginal, setShownOriginal] = useState<Set<number>>(new Set())
   // a message is sent to the models once per page visit, even when they fail
   const asked = useRef<Set<string>>(new Set())
+  // staff see the mode (to send suggestions), only the owner changes it
+  const user = useAuthStore((state) => state.user)
+  const isStaff = user?.role === 'employee' || (user?.role === 'specialist' && !!user.employer_id)
   const [text, setText] = useState('')
   // the AI suggestion being edited in the answer field: sending it sends the suggestion, not a new message
   const [editing, setEditing] = useState<number | null>(null)
@@ -187,8 +191,8 @@ export default function Inbox() {
         <h1 className="page-title">{t('inbox.title')}</h1>
         <p className="page-subtitle">{t('inbox.subtitle')}</p>
       </div>
-      {aiOn && ai.data && <AiModeCard mode={ai.data.mode} />}
-      {translationSettings.data && <TranslationCard settings={translationSettings.data} />}
+      {aiOn && ai.data && !isStaff && <AiModeCard mode={ai.data.mode} />}
+      {translationSettings.data && (!isStaff || translationSettings.data.enabled) && <TranslationCard settings={translationSettings.data} canSwitch={!isStaff} />}
       <div className="grid gap-4 lg:grid-cols-[minmax(0,320px)_1fr]">
         <section className="ui-card p-2">
           {list.data && list.data.length === 0 && (
@@ -411,7 +415,8 @@ function MessageText({ message, language, original, onToggle }: {
 
 
 // R14: those who run the salon turn translated chats on; everyone picks the language they write in.
-function TranslationCard({ settings }: { settings: TranslationSettings }) {
+// the salon's switch is the owner's; staff in the inbox only choose the language they write in
+function TranslationCard({ settings, canSwitch }: { settings: TranslationSettings; canSwitch: boolean }) {
   const { t, locale } = useTranslation()
   const queryClient = useQueryClient()
   const [error, setError] = useState('')
@@ -440,7 +445,7 @@ function TranslationCard({ settings }: { settings: TranslationSettings }) {
   return (
     <div className="ui-card grid gap-2 p-4 sm:p-5">
       <label className="flex items-center gap-2 text-sm font-medium text-[var(--workspace-ink)]">
-        <input type="checkbox" disabled={saving} checked={settings.enabled} aria-describedby="inbox-translation-hint"
+        <input type="checkbox" disabled={saving || !canSwitch} checked={settings.enabled} aria-describedby="inbox-translation-hint"
           onChange={(event) => save({ enabled: event.target.checked })} />
         {t('inbox.translationTitle')}
       </label>

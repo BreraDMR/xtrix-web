@@ -81,3 +81,11 @@ it('translates the answer first and sends a changed time only knowingly', async 
   expect(api.post).toHaveBeenLastCalledWith('/inbox/conversations/1/messages', {
     text: 'See you at 14:00.', translation: 'Hẹn gặp lúc 15:00.', accept_mismatches: true })
 })
+
+it('staff choose the language they write in, the switch for the salon stays with the owner', async () => {
+  signIn({ id: 3, role: 'employee', employer_id: 2 })
+  renderWithProviders(<Inbox />)
+  expect(await screen.findByRole('checkbox', { name: 'Translate chats' })).toBeDisabled()
+  await userEvent.selectOptions(await screen.findByLabelText('I write in'), 'vi')
+  expect(api.put).toHaveBeenLastCalledWith('/inbox/translation-settings', { language: 'vi' })
+})
