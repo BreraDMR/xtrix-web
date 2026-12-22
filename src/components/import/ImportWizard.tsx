@@ -38,6 +38,7 @@ const TARGETS: {
   visit?: boolean
 }[] = [
   { key: 'full_name', label: 'importWizard.target.fullName', required: true },
+  { key: 'last_name', label: 'importWizard.target.lastName' },
   { key: 'phone', label: 'importWizard.target.phone' },
   { key: 'email', label: 'importWizard.target.email' },
   // extra numbers of the same client, all optional
@@ -49,6 +50,7 @@ const TARGETS: {
   { key: 'gender', label: 'importWizard.target.gender' },
   { key: 'language', label: 'importWizard.target.language' },
   { key: 'client_note', label: 'importWizard.target.clientNote' },
+  { key: 'client_tags', label: 'importWizard.target.clientTags' },
   { key: 'visit_date', label: 'importWizard.target.visitDate', visit: true },
   { key: 'visit_service', label: 'importWizard.target.visitService', visit: true },
   { key: 'visit_specialist', label: 'importWizard.target.visitSpecialist', visit: true },
@@ -94,6 +96,8 @@ const ERROR_KEYS: Record<string, TranslationKey> = {
   invalid_price: 'importWizard.error.invalidPrice',
   invalid_duration: 'importWizard.error.invalidDuration',
   too_many_services: 'importWizard.error.tooManyServices',
+  invalid_tag: 'importWizard.error.invalidTag',
+  too_many_tags: 'importWizard.error.tooManyTags',
   ambiguous_match: 'importWizard.error.ambiguousMatch',
   contact_conflict: 'importWizard.error.contactConflict',
   unknown_specialist: 'importWizard.error.unknownSpecialist',
@@ -955,6 +959,7 @@ function rowDetails(row: ImportRow, batch: ImportBatch, t: (key: TranslationKey)
   if (row.client?.full_name) parts.push(row.client.full_name)
   if (row.client?.phone) parts.push(row.client.phone)
   if (row.client?.email) parts.push(row.client.email)
+  if (row.client?.tags?.length) parts.push(row.client.tags.join(', '))
   if (row.visit) {
     const when = new Intl.DateTimeFormat(undefined, {
       dateStyle: 'medium',
