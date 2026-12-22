@@ -8903,7 +8903,7 @@ export interface components {
              * Key
              * @enum {string}
              */
-            key: "new" | "returning" | "lost" | "sleeping" | "no_next_visit" | "birthday_week" | "vip" | "no_show";
+            key: "new" | "returning" | "lost" | "sleeping" | "no_next_visit" | "birthday_week" | "vip" | "no_show" | "debtors";
         };
         /**
          * ClientSegmentFilters
@@ -8921,7 +8921,7 @@ export interface components {
             /** Q */
             q?: string | null;
             /** Segment */
-            segment?: ("new" | "returning" | "lost" | "sleeping" | "no_next_visit" | "birthday_week" | "vip" | "no_show") | null;
+            segment?: ("new" | "returning" | "lost" | "sleeping" | "no_next_visit" | "birthday_week" | "vip" | "no_show" | "debtors") | null;
             /** Tag */
             tag?: string | null;
         };
@@ -23250,7 +23250,7 @@ export interface operations {
                 /** @description Only clients with this tag, any case */
                 tag?: string | null;
                 /** @description Only clients in this ready-made segment */
-                segment?: ("new" | "returning" | "lost" | "sleeping" | "no_next_visit" | "birthday_week" | "vip" | "no_show") | null;
+                segment?: ("new" | "returning" | "lost" | "sleeping" | "no_next_visit" | "birthday_week" | "vip" | "no_show" | "debtors") | null;
             };
             header?: {
                 "Accept-Language"?: string | null;
@@ -23359,7 +23359,7 @@ export interface operations {
                 field_id?: number | null;
                 field_value?: string | null;
                 tag?: string | null;
-                segment?: ("new" | "returning" | "lost" | "sleeping" | "no_next_visit" | "birthday_week" | "vip" | "no_show") | null;
+                segment?: ("new" | "returning" | "lost" | "sleeping" | "no_next_visit" | "birthday_week" | "vip" | "no_show" | "debtors") | null;
             };
             header?: {
                 "Accept-Language"?: string | null;
@@ -23401,7 +23401,7 @@ export interface operations {
                 field_id?: number | null;
                 field_value?: string | null;
                 tag?: string | null;
-                segment?: ("new" | "returning" | "lost" | "sleeping" | "no_next_visit" | "birthday_week" | "vip" | "no_show") | null;
+                segment?: ("new" | "returning" | "lost" | "sleeping" | "no_next_visit" | "birthday_week" | "vip" | "no_show" | "debtors") | null;
             };
             header?: {
                 "Accept-Language"?: string | null;
@@ -33719,6 +33719,8 @@ export interface operations {
                 include_deleted?: boolean;
                 /** @description Include archived visits */
                 include_archived?: boolean;
+                /** @description Only completed visits that are not fully paid (R2); needs the right to see money */
+                unpaid?: boolean;
             };
             header?: {
                 "Accept-Language"?: string | null;

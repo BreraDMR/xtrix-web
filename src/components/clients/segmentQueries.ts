@@ -14,6 +14,7 @@ export const segmentNames: Record<SegmentKey, TranslationKey> = {
   new: 'clientSegments.new', returning: 'clientSegments.returning', lost: 'clientSegments.lost',
   sleeping: 'clientSegments.sleeping', no_next_visit: 'clientSegments.no_next_visit',
   birthday_week: 'clientSegments.birthday_week', vip: 'clientSegments.vip', no_show: 'clientSegments.no_show',
+  debtors: 'clientSegments.debtors',
 }
 
 export function useBuiltinSegments() {
