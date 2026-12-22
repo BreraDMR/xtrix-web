@@ -1507,6 +1507,17 @@ export type TranslationKey =
   | 'finance.subtitle'
   | 'finance.revenue'
   | 'finance.product_sales'
+  | 'staffLoad.tab'
+  | 'staffLoad.title'
+  | 'staffLoad.hint'
+  | 'staffLoad.cut'
+  | 'staffLoad.master'
+  | 'staffLoad.working'
+  | 'staffLoad.booked'
+  | 'staffLoad.load'
+  | 'staffLoad.outside'
+  | 'staffLoad.byWeekday'
+  | 'staffLoad.byHour'
   | 'finance.expenses'
   | 'finance.profit'
   | 'finance.profit_margin'
@@ -4819,6 +4830,17 @@ const translations: Record<TranslationKey, Record<Locale, string>> = {
   'finance.subtitle': { en: 'Revenue, expenses, and profit analysis', ru: 'Анализ доходов, расходов и прибыли', cs: 'Analýza příjmů, výdajů a zisku', pl: 'Analiza przychodów, wydatków i zysku', de: 'Analyse von Einnahmen, Ausgaben und Gewinn' },
   'finance.revenue': { en: 'Revenue', ru: 'Доходы', cs: 'Příjmy', pl: 'Przychody', de: 'Einnahmen' },
   'finance.product_sales': { en: 'Product sales', ru: 'Продажи товаров', cs: 'Prodej zboží', pl: 'Sprzedaż produktów', de: 'Produktverkäufe' },
+  'staffLoad.tab': { en: 'Staff load', ru: 'Загрузка мастеров', cs: 'Vytížení', pl: 'Obłożenie', de: 'Auslastung' },
+  'staffLoad.title': { en: 'Staff load', ru: 'Загрузка мастеров', cs: 'Vytížení pracovníků', pl: 'Obłożenie pracowników', de: 'Auslastung der Mitarbeitenden' },
+  'staffLoad.hint': { en: 'Booked time out of working time: the schedule minus breaks, visits and chain parts with their buffers.', ru: 'Занятое время из рабочего: график минус перерывы, визиты и части цепочек с буферами.', cs: 'Obsazený čas z pracovní doby: rozvrh bez přestávek, návštěvy a části řetězců s rezervami.', pl: 'Zajęty czas z czasu pracy: grafik bez przerw, wizyty i części łańcuchów z buforami.', de: 'Gebuchte Zeit von der Arbeitszeit: Dienstplan ohne Pausen, Termine und Kettenteile mit Puffern.' },
+  'staffLoad.cut': { en: 'Shown for the last 92 days of the period.', ru: 'Показаны последние 92 дня периода.', cs: 'Zobrazeno za posledních 92 dní období.', pl: 'Pokazano ostatnie 92 dni okresu.', de: 'Gezeigt für die letzten 92 Tage des Zeitraums.' },
+  'staffLoad.master': { en: 'Master', ru: 'Мастер', cs: 'Pracovník', pl: 'Pracownik', de: 'Mitarbeiter' },
+  'staffLoad.working': { en: 'Working time', ru: 'Рабочее время', cs: 'Pracovní doba', pl: 'Czas pracy', de: 'Arbeitszeit' },
+  'staffLoad.booked': { en: 'Booked', ru: 'Занято', cs: 'Obsazeno', pl: 'Zajęte', de: 'Gebucht' },
+  'staffLoad.load': { en: 'Load', ru: 'Загрузка', cs: 'Vytížení', pl: 'Obłożenie', de: 'Auslastung' },
+  'staffLoad.outside': { en: 'Outside the schedule', ru: 'Вне графика', cs: 'Mimo rozvrh', pl: 'Poza grafikiem', de: 'Außerhalb des Plans' },
+  'staffLoad.byWeekday': { en: 'Load by weekday', ru: 'Загрузка по дням недели', cs: 'Vytížení podle dnů', pl: 'Obłożenie wg dni tygodnia', de: 'Auslastung nach Wochentag' },
+  'staffLoad.byHour': { en: 'Load by hour', ru: 'Загрузка по часам', cs: 'Vytížení podle hodin', pl: 'Obłożenie wg godzin', de: 'Auslastung nach Stunde' },
   'finance.expenses': { en: 'Expenses', ru: 'Расходы', cs: 'Výdaje', pl: 'Wydatki', de: 'Ausgaben' },
   'finance.profit': { en: 'Profit', ru: 'Прибыль', cs: 'Zisk', pl: 'Zysk', de: 'Gewinn' },
   'finance.profit_margin': { en: 'Profit Margin', ru: 'Рентабельность', cs: 'Zisková marže', pl: 'Marża zysku', de: 'Gewinnmarge' },
