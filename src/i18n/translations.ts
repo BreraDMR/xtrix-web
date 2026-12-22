@@ -2699,6 +2699,8 @@ export type TranslationKey =
   | 'roles.remove'
   | 'roles.hideContacts'
   | 'roles.hideAmounts'
+  | 'roles.contactsHidden'
+  | 'roles.amountsHidden'
   | 'roles.saveFailed'
   | 'roles.confirmRemove'
   | 'business.owners.title'
@@ -7266,6 +7268,8 @@ const translations: Record<TranslationKey, Record<Locale, string>> = {
   "roles.remove": {"en": "Remove", "ru": "Удалить", "cs": "Odebrat", "pl": "Usuń", "de": "Entfernen"},
   "roles.hideContacts": {"en": "Hide phone and e-mail", "ru": "Скрыть телефон и почту", "cs": "Skrýt telefon a e-mail", "pl": "Ukryj telefon i e-mail", "de": "Telefon und E-Mail verbergen"},
   "roles.hideAmounts": {"en": "Hide amounts", "ru": "Скрыть суммы", "cs": "Skrýt částky", "pl": "Ukryj kwoty", "de": "Beträge verbergen"},
+  "roles.contactsHidden": {"en": "Phone and e-mail hidden", "ru": "Телефон и почта скрыты", "cs": "Telefon a e-mail skryté", "pl": "Telefon i e-mail ukryte", "de": "Telefon und E-Mail verborgen"},
+  "roles.amountsHidden": {"en": "Amounts hidden", "ru": "Суммы скрыты", "cs": "Částky skryté", "pl": "Kwoty ukryte", "de": "Beträge verborgen"},
   "roles.saveFailed": {"en": "Could not save the role", "ru": "Не удалось сохранить роль", "cs": "Roli se nepodařilo uložit", "pl": "Nie udało się zapisać roli", "de": "Die Rolle konnte nicht gespeichert werden"},
   "roles.confirmRemove": {"en": "Remove the role {name}?", "ru": "Удалить роль {name}?", "cs": "Odebrat roli {name}?", "pl": "Usunąć rolę {name}?", "de": "Rolle {name} entfernen?"},
   "business.owners.title": {"en": "Owners", "ru": "Владельцы", "cs": "Majitelé", "pl": "Właściciele", "de": "Inhaber"},
