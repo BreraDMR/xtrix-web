@@ -7537,10 +7537,9 @@ export interface components {
             specialist_type?: components["schemas"]["SpecialistType"] | null;
             /**
              * Timezone
-             * @description IANA timezone, e.g. Europe/Prague
-             * @default UTC
+             * @description IANA timezone, e.g. Europe/Prague; left out - the owner's current salon, else the currency's country, else UTC
              */
-            timezone: string;
+            timezone?: string | null;
         };
         /** BusinessOut */
         BusinessOut: {
