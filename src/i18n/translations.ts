@@ -2765,6 +2765,7 @@ export type TranslationKey =
   | 'sources.kind.import'
   | 'sources.kind.unknown'
   | 'accounts.line.sale'
+  | 'accounts.line.tip'
   | 'stock.title'
   | 'stock.hint'
   | 'stock.locations'
@@ -7474,6 +7475,7 @@ const translations: Record<TranslationKey, Record<Locale, string>> = {
   "sources.kind.staff": {"en": "Made in the CRM", "ru": "Заведено в CRM", "cs": "Zadáno v CRM", "pl": "Dodane w CRM", "de": "Im CRM angelegt"},
   "sources.kind.import": {"en": "Imported", "ru": "Импорт", "cs": "Import", "pl": "Import", "de": "Import"},
   "sources.kind.unknown": {"en": "Unknown", "ru": "Неизвестно", "cs": "Neznámé", "pl": "Nieznane", "de": "Unbekannt"},
+  "accounts.line.tip": {"en": "Tip for visit #{id}", "ru": "Чаевые за визит №{id}", "cs": "Spropitné k návštěvě č. {id}", "pl": "Napiwek za wizytę nr {id}", "de": "Trinkgeld zu Termin Nr. {id}"},
   "accounts.line.sale": {"en": "Product sale #{id}", "ru": "Продажа товара №{id}", "cs": "Prodej zboží č. {id}", "pl": "Sprzedaż produktu nr {id}", "de": "Produktverkauf Nr. {id}"},
   "stock.title": {"en": "Stock by location", "ru": "Склад по местам", "cs": "Sklad podle míst", "pl": "Magazyn według miejsc", "de": "Lager nach Orten"},
   "stock.hint": {"en": "The main location holds whatever the other locations do not. Receipts, transfers, counts and sales go to the journal.", "ru": "На основном складе — всё, что не лежит на других. Приходы, перемещения, пересчёты и продажи попадают в журнал.", "cs": "Na hlavním skladu je vše, co není na ostatních. Příjmy, přesuny, inventury a prodeje jdou do deníku.", "pl": "W głównym magazynie jest wszystko, czego nie ma w innych. Przyjęcia, przesunięcia, inwentaryzacje i sprzedaż trafiają do dziennika.", "de": "Im Hauptlager liegt alles, was nicht in anderen Lagern ist. Eingänge, Umlagerungen, Inventuren und Verkäufe kommen ins Journal."},
