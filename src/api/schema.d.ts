@@ -11894,6 +11894,11 @@ export interface components {
              */
             materials_mode?: "none" | "full" | "commission";
             /**
+             * Sales Share
+             * @description The master's part of the product sales counted for them, %
+             */
+            sales_share?: number;
+            /**
              * Tips Enabled
              * @description Show the tip field on visits and count tips in payroll
              */
@@ -11911,6 +11916,8 @@ export interface components {
              * @enum {string}
              */
             materials_mode: "none" | "full" | "commission";
+            /** Sales Share */
+            sales_share: number;
             /** Tips Enabled */
             tips_enabled: boolean;
             /** Tips Share */
@@ -11926,6 +11933,8 @@ export interface components {
             payment_review?: number[];
             /** Rule Currency */
             rule_currency?: number[];
+            /** Sales Currency */
+            sales_currency?: number[];
         };
         /** PlanOut */
         PlanOut: {
@@ -12228,6 +12237,11 @@ export interface components {
             /** Quantity */
             quantity: number | string;
             /**
+             * Specialist Id
+             * @description The master the sale counts for in payroll; null = the visit's master, or the staff member selling
+             */
+            specialist_id?: number | null;
+            /**
              * Unit Price
              * @description Defaults to the product's price; required when it has none
              */
@@ -12258,6 +12272,8 @@ export interface components {
              * Format: date-time
              */
             sold_at: string;
+            /** Specialist Id */
+            specialist_id?: number | null;
             /** Total */
             total: string;
             /** Unit Price */
@@ -14205,6 +14221,8 @@ export interface components {
             rule_snapshot?: {
                 [key: string]: unknown;
             } | null;
+            /** Sales Share */
+            sales_share?: number | null;
             /** Scheme Id */
             scheme_id?: number | null;
             /** Tips Share */
