@@ -15,6 +15,7 @@ import FormError from '../components/FormError'
 import { apiErrorMessage, validationMessage } from '../api/errors'
 import type { TranslationKey } from '../i18n/translations'
 import Button from '../ui/Button'
+import Modal from '../ui/Modal'
 
 type TabType = 'program' | 'levels' | 'promotions' | 'promo' | 'transactions' | 'analytics' | 'gifts'
 
@@ -556,10 +557,8 @@ export default function Loyalty() {
 
           {}
           {showProgramForm && isAdmin && (
-            <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50" onClick={() => setShowProgramForm(false)}>
-              <div className="ui-card rounded-lg p-6 max-w-2xl w-full max-h-[90vh] overflow-y-auto" onClick={(e) => e.stopPropagation()}>
-                <h3 className="text-2xl font-bold text-gray-900 mb-4 dark:text-gray-100">{program ? t('loyalty.edit_program') : t('loyalty.create_program')}</h3>
-                <form onSubmit={program ? handleUpdateProgram : handleCreateProgram} noValidate>
+            <Modal title={program ? t('loyalty.edit_program') : t('loyalty.create_program')} onClose={() => setShowProgramForm(false)} busy={programMutation.isPending} wide>
+                <form className="p-6" onSubmit={program ? handleUpdateProgram : handleCreateProgram} noValidate>
                   {programError && <div role="alert" className="mb-4"><FormError message={programError} /></div>}
                   <div className="space-y-4">
                     <div>
@@ -713,8 +712,7 @@ export default function Loyalty() {
                     </button>
                   </div>
                 </form>
-              </div>
-            </div>
+            </Modal>
           )}
         </div>
       )}
@@ -793,10 +791,8 @@ export default function Loyalty() {
 
           {}
           {showLevelForm && isAdmin && program && (
-            <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50" onClick={() => setShowLevelForm(false)}>
-              <div className="ui-card rounded-lg p-6 max-w-2xl w-full max-h-[90vh] overflow-y-auto" onClick={(e) => e.stopPropagation()}>
-                <h3 className="text-2xl font-bold text-gray-900 mb-4 dark:text-gray-100">{editingLevel ? t('loyalty.edit_level') : t('loyalty.add_level')}</h3>
-                <form
+            <Modal title={editingLevel ? t('loyalty.edit_level') : t('loyalty.add_level')} onClose={() => setShowLevelForm(false)} busy={createLevelMutation.isPending || updateLevelMutation.isPending} wide>
+                <form className="p-6"
                   onSubmit={async (e) => {
                     e.preventDefault()
                     const formData = new FormData(e.currentTarget)
@@ -916,8 +912,7 @@ export default function Loyalty() {
                     </button>
                   </div>
                 </form>
-              </div>
-            </div>
+            </Modal>
           )}
         </div>
       )}
@@ -994,10 +989,8 @@ export default function Loyalty() {
 
           {}
           {showPromotionForm && isAdmin && program && (
-            <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50" onClick={() => setShowPromotionForm(false)}>
-              <div className="ui-card rounded-lg p-6 max-w-3xl w-full max-h-[90vh] overflow-y-auto" onClick={(e) => e.stopPropagation()}>
-                <h3 className="text-2xl font-bold text-gray-900 mb-4 dark:text-gray-100">{editingPromotion ? t('loyalty.edit_promotion') : t('loyalty.add_promotion')}</h3>
-                <form
+            <Modal title={editingPromotion ? t('loyalty.edit_promotion') : t('loyalty.add_promotion')} onClose={() => setShowPromotionForm(false)} busy={createPromotionMutation.isPending || updatePromotionMutation.isPending} wide>
+                <form className="p-6"
                   onSubmit={async (e) => {
                     e.preventDefault()
                     setPromotionError('')
@@ -1211,8 +1204,7 @@ export default function Loyalty() {
                     </button>
                   </div>
                 </form>
-              </div>
-            </div>
+            </Modal>
           )}
         </div>
       )}

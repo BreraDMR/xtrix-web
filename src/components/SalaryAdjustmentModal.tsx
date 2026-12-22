@@ -1,12 +1,12 @@
 import { useState } from 'react'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import type { AdjustmentTemplateOut } from '../api/types'
-import { LuX } from 'react-icons/lu'
 import { useTranslation } from '../hooks/useTranslation'
 import api from '../api/client'
 import FormError from './FormError'
 import { apiErrorMessage } from '../api/errors'
 import Button from '../ui/Button'
+import Modal from '../ui/Modal'
 
 // the API takes any string here, these are the ones the screen offers
 type AdjustmentType = 'bonus' | 'penalty' | 'overtime' | 'allowance' | 'deduction'
@@ -96,22 +96,7 @@ export default function SalaryAdjustmentModal({
   ]
 
   return (
-    <div className="fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4">
-      <div className="ui-card rounded-lg shadow-xl max-w-md w-full">
-        <div className="flex items-center justify-between p-6 border-b border-gray-200 dark:border-gray-700">
-          <h2 className="text-xl font-semibold text-gray-900 dark:text-gray-100">
-            {t('salary.addAdjustment')}
-          </h2>
-          <button
-            aria-label={t('common.close')}
-            onClick={handleClose}
-            className="text-gray-400 hover:text-gray-600 transition-colors dark:hover:text-gray-400"
-            disabled={createMutation.isPending}
-          >
-            <LuX className="w-6 h-6" />
-          </button>
-        </div>
-
+    <Modal title={t('salary.addAdjustment')} onClose={handleClose} busy={createMutation.isPending}>
         <form onSubmit={handleSubmit} className="p-6 space-y-4">
           {error && <div role="alert"><FormError message={error} /></div>}
           {templates.length > 0 && (
@@ -208,7 +193,6 @@ export default function SalaryAdjustmentModal({
             </Button>
           </div>
         </form>
-      </div>
-    </div>
+    </Modal>
   )
 }
