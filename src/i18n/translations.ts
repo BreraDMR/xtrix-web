@@ -815,6 +815,8 @@ export type TranslationKey =
   | 'clientForm.healthcareRequiredDescription'
   | 'specialistProfile.title'
   | 'specialistProfile.notFound'
+  | 'specialistProfile.saveError'
+  | 'specialistProfile.typesLoadError'
   | 'specialistProfile.verificationPending'
   | 'specialistProfile.verified'
   | 'specialistProfile.basicInfo'
@@ -4340,6 +4342,8 @@ const translations: Record<TranslationKey, Record<Locale, string>> = {
   
   'specialistProfile.title': { en: 'My Specialist Profile', ru: 'Мой профиль специалиста', cs: 'Můj profil specialisty', pl: 'Mój profil specjalisty', de: 'Mein Spezialistenprofil' },
   'specialistProfile.notFound': { en: 'Specialist profile not found. Please create your profile.', ru: 'Профиль специалиста не найден. Пожалуйста, создайте профиль.', cs: 'Profil specialisty nebyl nalezen. Vytvořte prosím profil.', pl: 'Nie znaleziono profilu specjalisty. Utwórz swój profil.', de: 'Spezialistenprofil nicht gefunden. Bitte erstellen Sie Ihr Profil.' },
+  'specialistProfile.saveError': { en: 'Could not save the profile', ru: 'Не удалось сохранить профиль', cs: 'Profil se nepodařilo uložit', pl: 'Nie udało się zapisać profilu', de: 'Profil konnte nicht gespeichert werden' },
+  'specialistProfile.typesLoadError': { en: 'Could not load the specialist types', ru: 'Не удалось загрузить типы специалистов', cs: 'Typy specialistů se nepodařilo načíst', pl: 'Nie udało się wczytać typów specjalistów', de: 'Spezialistentypen konnten nicht geladen werden' },
   'specialistProfile.verificationPending': { en: 'Your profile is pending verification.', ru: 'Ваш профиль ожидает верификации.', cs: 'Váš profil čeká na ověření.', pl: 'Twój profil oczekuje na weryfikację.', de: 'Ihr Profil wartet auf die Verifizierung.' },
   'specialistProfile.verified': { en: 'Your profile is verified.', ru: 'Ваш профиль верифицирован.', cs: 'Váš profil je ověřen.', pl: 'Twój profil został zweryfikowany.', de: 'Ihr Profil ist verifiziert.' },
   'specialistProfile.basicInfo': { en: 'Basic Information', ru: 'Основная информация', cs: 'Základní informace', pl: 'Podstawowe informacje', de: 'Grundlegende Informationen' },
