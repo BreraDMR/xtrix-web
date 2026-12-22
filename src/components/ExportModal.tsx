@@ -139,7 +139,7 @@ export default function ExportModal<T extends object>({
                 } ${isExporting ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer'}`}
               >
                 <div className="font-medium">PDF</div>
-                <div className="text-xs text-gray-500 mt-1 dark:text-gray-400">Document</div>
+                <div className="text-xs text-gray-500 mt-1 dark:text-gray-400">{t('export.formatDocument')}</div>
               </button>
               <button
                 onClick={() => setSelectedFormat('excel')}
@@ -151,7 +151,7 @@ export default function ExportModal<T extends object>({
                 } ${isExporting ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer'}`}
               >
                 <div className="font-medium">Excel</div>
-                <div className="text-xs text-gray-500 mt-1 dark:text-gray-400">Spreadsheet</div>
+                <div className="text-xs text-gray-500 mt-1 dark:text-gray-400">{t('export.formatSpreadsheet')}</div>
               </button>
               <button
                 onClick={() => setSelectedFormat('csv')}
@@ -163,7 +163,7 @@ export default function ExportModal<T extends object>({
                 } ${isExporting ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer'}`}
               >
                 <div className="font-medium">CSV</div>
-                <div className="text-xs text-gray-500 mt-1 dark:text-gray-400">Text file</div>
+                <div className="text-xs text-gray-500 mt-1 dark:text-gray-400">{t('export.formatText')}</div>
               </button>
               <button
                 onClick={() => setSelectedFormat('print')}
@@ -175,7 +175,7 @@ export default function ExportModal<T extends object>({
                 } ${isExporting ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer'}`}
               >
                 <LuPrinter className="w-5 h-5 mx-auto mb-1" />
-                <div className="text-xs text-gray-500 dark:text-gray-400">Print</div>
+                <div className="text-xs text-gray-500 dark:text-gray-400">{t('export.formatPrint')}</div>
               </button>
             </div>
           </div>
