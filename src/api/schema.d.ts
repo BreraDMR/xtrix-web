@@ -7043,6 +7043,12 @@ export interface components {
              */
             business_type: "salon" | "clinic" | "medical" | "dental" | "hospital" | "individual";
             /**
+             * Cancel Window Hours
+             * @description Guests may cancel or move a visit online until this many hours before it; 0 = until it starts
+             * @default 24
+             */
+            cancel_window_hours: number;
+            /**
              * Currency
              * @description ISO code: EUR, USD, CZK...
              * @default EUR
@@ -7133,6 +7139,12 @@ export interface components {
              * @enum {string}
              */
             business_type: "salon" | "clinic" | "medical" | "dental" | "hospital" | "individual";
+            /**
+             * Cancel Window Hours
+             * @description Guests may cancel or move a visit online until this many hours before it; 0 = until it starts
+             * @default 24
+             */
+            cancel_window_hours: number;
             /**
              * Created At
              * Format: date-time
@@ -7239,6 +7251,8 @@ export interface components {
             booking_lead_time_minutes?: number | null;
             /** Business Type */
             business_type?: ("salon" | "clinic" | "medical" | "dental" | "hospital" | "individual") | null;
+            /** Cancel Window Hours */
+            cancel_window_hours?: number | null;
             /** Currency */
             currency?: string | null;
             /** Description */
@@ -12720,6 +12734,11 @@ export interface components {
             business_name: string;
             /** Business Phone */
             business_phone?: string | null;
+            /**
+             * Cancel Window Hours
+             * @default 24
+             */
+            cancel_window_hours: number;
             /** Confirmed At */
             confirmed_at?: string | null;
             /** Currency */
@@ -16583,6 +16602,11 @@ export interface components {
         VisitorHistoryBusiness: {
             /** Address */
             address: string | null;
+            /**
+             * Cancel Window Hours
+             * @default 24
+             */
+            cancel_window_hours: number;
             /** Email */
             email: string | null;
             /** Name */
