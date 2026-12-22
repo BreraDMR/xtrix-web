@@ -34,4 +34,14 @@ describe('languages on demand', () => {
     expect(translate('nav.business', 'pl')).toBe('Biznes')
     expect(localStorage.getItem('app_locale')).toBe('pl')
   })
+
+  it('remembers the choice at once, a page opened before the words arrive is already in it', async () => {
+    vi.resetModules()
+    localStorage.setItem('app_locale', 'en')
+    const { useLocaleStore } = await import('../store/localeStore')
+    useLocaleStore.getState().setLocale('cs')
+    expect(localStorage.getItem('app_locale')).toBe('cs')
+    expect(useLocaleStore.getState().locale).toBe('en')
+    await vi.waitFor(() => expect(useLocaleStore.getState().locale).toBe('cs'))
+  })
 })
