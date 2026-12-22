@@ -1507,6 +1507,54 @@ export type TranslationKey =
   | 'finance.subtitle'
   | 'finance.revenue'
   | 'finance.product_sales'
+  | 'catalogImport.title'
+  | 'catalogImport.description'
+  | 'catalogImport.kind'
+  | 'catalogImport.kind.services'
+  | 'catalogImport.kind.products'
+  | 'catalogImport.kind.employees'
+  | 'catalogImport.kind.balances'
+  | 'catalogImport.hint.services'
+  | 'catalogImport.hint.products'
+  | 'catalogImport.hint.employees'
+  | 'catalogImport.hint.balances'
+  | 'catalogImport.file'
+  | 'catalogImport.check'
+  | 'catalogImport.failed'
+  | 'catalogImport.summary'
+  | 'catalogImport.done'
+  | 'catalogImport.rows'
+  | 'catalogImport.row'
+  | 'catalogImport.name'
+  | 'catalogImport.result'
+  | 'catalogImport.problem'
+  | 'catalogImport.apply'
+  | 'catalogImport.downloadErrors'
+  | 'catalogImport.action.create'
+  | 'catalogImport.action.update'
+  | 'catalogImport.action.unchanged'
+  | 'catalogImport.action.error'
+  | 'catalogImport.error.name_required'
+  | 'catalogImport.error.price_invalid'
+  | 'catalogImport.error.duration_invalid'
+  | 'catalogImport.error.quantity_invalid'
+  | 'catalogImport.error.duplicate_in_file'
+  | 'catalogImport.error.text_too_long'
+  | 'catalogImport.error.email_invalid'
+  | 'catalogImport.error.phone_invalid'
+  | 'catalogImport.error.commission_invalid'
+  | 'catalogImport.error.currency_invalid'
+  | 'catalogImport.error.email_or_phone_required'
+  | 'catalogImport.error.user_exists'
+  | 'catalogImport.error.points_invalid'
+  | 'catalogImport.error.cashback_invalid'
+  | 'catalogImport.error.balance_required'
+  | 'catalogImport.error.client_not_found'
+  | 'catalogImport.error.client_ambiguous'
+  | 'catalogImport.error.create_failed'
+  | 'catalogImport.error.balance_failed'
+  | 'catalogImport.error.extra_columns'
+  | 'catalogImport.error.cell_too_long'
   | 'finance.expenses'
   | 'finance.profit'
   | 'finance.profit_margin'
@@ -4819,6 +4867,54 @@ const translations: Record<TranslationKey, Record<Locale, string>> = {
   'finance.subtitle': { en: 'Revenue, expenses, and profit analysis', ru: 'Анализ доходов, расходов и прибыли', cs: 'Analýza příjmů, výdajů a zisku', pl: 'Analiza przychodów, wydatków i zysku', de: 'Analyse von Einnahmen, Ausgaben und Gewinn' },
   'finance.revenue': { en: 'Revenue', ru: 'Доходы', cs: 'Příjmy', pl: 'Przychody', de: 'Einnahmen' },
   'finance.product_sales': { en: 'Product sales', ru: 'Продажи товаров', cs: 'Prodej zboží', pl: 'Sprzedaż produktów', de: 'Produktverkäufe' },
+  'catalogImport.title': { en: 'Catalogues', ru: 'Каталоги', cs: 'Katalogy', pl: 'Katalogi', de: 'Kataloge' },
+  'catalogImport.description': { en: 'Services, products, staff and loyalty balances from a CSV or Excel file. Check the file first: nothing is written until you import. The same file again changes nothing.', ru: 'Услуги, товары, сотрудники и остатки бонусов из файла CSV или Excel. Сначала проверьте файл: до импорта ничего не записывается. Повторная загрузка того же файла ничего не меняет.', cs: 'Služby, zboží, zaměstnanci a věrnostní zůstatky ze souboru CSV nebo Excel. Nejdřív soubor zkontrolujte: nic se nezapíše, dokud neimportujete. Stejný soubor znovu nic nezmění.', pl: 'Usługi, produkty, pracownicy i salda lojalnościowe z pliku CSV lub Excel. Najpierw sprawdź plik: nic nie zostanie zapisane przed importem. Ten sam plik ponownie niczego nie zmieni.', de: 'Leistungen, Produkte, Mitarbeitende und Treueguthaben aus einer CSV- oder Excel-Datei. Prüfen Sie die Datei zuerst: Vor dem Import wird nichts gespeichert. Dieselbe Datei erneut ändert nichts.' },
+  'catalogImport.kind': { en: 'What to import', ru: 'Что загружаем', cs: 'Co importovat', pl: 'Co importować', de: 'Was importieren' },
+  'catalogImport.kind.services': { en: 'Services', ru: 'Услуги', cs: 'Služby', pl: 'Usługi', de: 'Leistungen' },
+  'catalogImport.kind.products': { en: 'Products', ru: 'Товары', cs: 'Zboží', pl: 'Produkty', de: 'Produkte' },
+  'catalogImport.kind.employees': { en: 'Staff', ru: 'Сотрудники', cs: 'Zaměstnanci', pl: 'Pracownicy', de: 'Mitarbeitende' },
+  'catalogImport.kind.balances': { en: 'Loyalty balances', ru: 'Остатки бонусов', cs: 'Věrnostní zůstatky', pl: 'Salda lojalnościowe', de: 'Treueguthaben' },
+  'catalogImport.hint.services': { en: 'Columns: name, price, duration (minutes), category, description. A service with the same name is updated.', ru: 'Столбцы: название, цена, длительность (минуты), категория, описание. Услуга с тем же названием обновляется.', cs: 'Sloupce: název, cena, délka (minuty), kategorie, popis. Služba se stejným názvem se aktualizuje.', pl: 'Kolumny: nazwa, cena, czas (minuty), kategoria, opis. Usługa o tej samej nazwie zostanie zaktualizowana.', de: 'Spalten: Name, Preis, Dauer (Minuten), Kategorie, Beschreibung. Eine Leistung mit gleichem Namen wird aktualisiert.' },
+  'catalogImport.hint.products': { en: 'Columns: name, unit, price, quantity, minimum, barcode, supplier, category. The quantity is only taken for new products; stock then moves by receipts and sales.', ru: 'Столбцы: название, единица, цена, количество, минимум, штрихкод, поставщик, категория. Количество берётся только для новых товаров, дальше остаток меняют приходы и продажи.', cs: 'Sloupce: název, jednotka, cena, množství, minimum, čárový kód, dodavatel, kategorie. Množství se bere jen u nového zboží, dál zásobu mění příjmy a prodeje.', pl: 'Kolumny: nazwa, jednostka, cena, ilość, minimum, kod kreskowy, dostawca, kategoria. Ilość jest brana tylko dla nowych produktów; potem stan zmieniają przyjęcia i sprzedaż.', de: 'Spalten: Name, Einheit, Preis, Menge, Minimum, Strichcode, Lieferant, Kategorie. Die Menge gilt nur für neue Produkte; danach ändern Eingänge und Verkäufe den Bestand.' },
+  'catalogImport.hint.employees': { en: 'Columns: name, e-mail, phone, position, commission %. New people get an account; they set their password with "Forgot password". People already in the salon are left as they are.', ru: 'Столбцы: имя, почта, телефон, должность, процент. Новым сотрудникам создаётся вход; пароль они задают через «Забыли пароль». Те, кто уже в салоне, не меняются.', cs: 'Sloupce: jméno, e-mail, telefon, pozice, provize %. Noví lidé dostanou účet; heslo si nastaví přes „Zapomenuté heslo“. Lidé, kteří už v salonu jsou, se nemění.', pl: 'Kolumny: imię, e-mail, telefon, stanowisko, prowizja %. Nowe osoby dostają konto; hasło ustawiają przez „Nie pamiętam hasła”. Osoby już w salonie pozostają bez zmian.', de: 'Spalten: Name, E-Mail, Telefon, Funktion, Provision %. Neue Personen erhalten ein Konto und setzen ihr Passwort über „Passwort vergessen“. Personen, die schon im Salon sind, bleiben unverändert.' },
+  'catalogImport.hint.balances': { en: 'Columns: client, phone or e-mail, points, cashback, currency. The client is found by phone or e-mail; the balance is set to the file\'s value.', ru: 'Столбцы: клиент, телефон или почта, баллы, кешбэк, валюта. Клиент ищется по телефону или почте; остаток ставится равным значению из файла.', cs: 'Sloupce: klient, telefon nebo e-mail, body, cashback, měna. Klient se hledá podle telefonu nebo e-mailu; zůstatek se nastaví na hodnotu ze souboru.', pl: 'Kolumny: klient, telefon lub e-mail, punkty, cashback, waluta. Klient jest wyszukiwany po telefonie lub e-mailu; saldo zostaje ustawione na wartość z pliku.', de: 'Spalten: Kunde, Telefon oder E-Mail, Punkte, Cashback, Währung. Der Kunde wird über Telefon oder E-Mail gefunden; das Guthaben wird auf den Wert aus der Datei gesetzt.' },
+  'catalogImport.file': { en: 'Catalogue file', ru: 'Файл каталога', cs: 'Soubor katalogu', pl: 'Plik katalogu', de: 'Katalogdatei' },
+  'catalogImport.check': { en: 'Check file', ru: 'Проверить файл', cs: 'Zkontrolovat soubor', pl: 'Sprawdź plik', de: 'Datei prüfen' },
+  'catalogImport.failed': { en: 'Could not read the file', ru: 'Не удалось прочитать файл', cs: 'Soubor se nepodařilo přečíst', pl: 'Nie udało się odczytać pliku', de: 'Datei konnte nicht gelesen werden' },
+  'catalogImport.summary': { en: 'New: {create}, changes: {update}, unchanged: {unchanged}, with errors: {error}', ru: 'Новых: {create}, изменений: {update}, без изменений: {unchanged}, с ошибками: {error}', cs: 'Nové: {create}, změny: {update}, beze změny: {unchanged}, s chybou: {error}', pl: 'Nowe: {create}, zmiany: {update}, bez zmian: {unchanged}, z błędami: {error}', de: 'Neu: {create}, Änderungen: {update}, unverändert: {unchanged}, mit Fehlern: {error}' },
+  'catalogImport.done': { en: 'Imported: {create} added, {update} updated, {unchanged} unchanged, {error} not taken', ru: 'Загружено: добавлено {create}, обновлено {update}, без изменений {unchanged}, не взято {error}', cs: 'Importováno: přidáno {create}, upraveno {update}, beze změny {unchanged}, nepřevzato {error}', pl: 'Zaimportowano: dodano {create}, zaktualizowano {update}, bez zmian {unchanged}, pominięto {error}', de: 'Importiert: {create} hinzugefügt, {update} aktualisiert, {unchanged} unverändert, {error} nicht übernommen' },
+  'catalogImport.rows': { en: 'Catalogue rows', ru: 'Строки каталога', cs: 'Řádky katalogu', pl: 'Wiersze katalogu', de: 'Katalogzeilen' },
+  'catalogImport.row': { en: 'Row', ru: 'Строка', cs: 'Řádek', pl: 'Wiersz', de: 'Zeile' },
+  'catalogImport.name': { en: 'Name', ru: 'Название', cs: 'Název', pl: 'Nazwa', de: 'Name' },
+  'catalogImport.result': { en: 'Result', ru: 'Результат', cs: 'Výsledek', pl: 'Wynik', de: 'Ergebnis' },
+  'catalogImport.problem': { en: 'Problem', ru: 'Проблема', cs: 'Problém', pl: 'Problem', de: 'Problem' },
+  'catalogImport.apply': { en: 'Import {n} rows', ru: 'Загрузить строк: {n}', cs: 'Importovat řádky: {n}', pl: 'Importuj wiersze: {n}', de: '{n} Zeilen importieren' },
+  'catalogImport.downloadErrors': { en: 'Download errors', ru: 'Скачать ошибки', cs: 'Stáhnout chyby', pl: 'Pobierz błędy', de: 'Fehler herunterladen' },
+  'catalogImport.action.create': { en: 'Will be added', ru: 'Будет добавлено', cs: 'Bude přidáno', pl: 'Zostanie dodane', de: 'Wird hinzugefügt' },
+  'catalogImport.action.update': { en: 'Will be updated', ru: 'Будет обновлено', cs: 'Bude upraveno', pl: 'Zostanie zaktualizowane', de: 'Wird aktualisiert' },
+  'catalogImport.action.unchanged': { en: 'Already as in the file', ru: 'Уже как в файле', cs: 'Už odpovídá souboru', pl: 'Już jak w pliku', de: 'Bereits wie in der Datei' },
+  'catalogImport.action.error': { en: 'Not taken', ru: 'Не взято', cs: 'Nepřevzato', pl: 'Pominięte', de: 'Nicht übernommen' },
+  'catalogImport.error.name_required': { en: 'No name', ru: 'Нет названия', cs: 'Chybí název', pl: 'Brak nazwy', de: 'Kein Name' },
+  'catalogImport.error.price_invalid': { en: 'The price is not a number', ru: 'Цена — не число', cs: 'Cena není číslo', pl: 'Cena nie jest liczbą', de: 'Der Preis ist keine Zahl' },
+  'catalogImport.error.duration_invalid': { en: 'The duration is not a whole number of minutes', ru: 'Длительность — не целое число минут', cs: 'Délka není celý počet minut', pl: 'Czas nie jest całkowitą liczbą minut', de: 'Die Dauer ist keine ganze Minutenzahl' },
+  'catalogImport.error.quantity_invalid': { en: 'The quantity is not a number', ru: 'Количество — не число', cs: 'Množství není číslo', pl: 'Ilość nie jest liczbą', de: 'Die Menge ist keine Zahl' },
+  'catalogImport.error.duplicate_in_file': { en: 'Repeats an earlier row', ru: 'Повторяет строку выше', cs: 'Opakuje předchozí řádek', pl: 'Powtarza wcześniejszy wiersz', de: 'Wiederholt eine frühere Zeile' },
+  'catalogImport.error.text_too_long': { en: 'Text too long', ru: 'Слишком длинный текст', cs: 'Příliš dlouhý text', pl: 'Za długi tekst', de: 'Text zu lang' },
+  'catalogImport.error.email_invalid': { en: 'Not an e-mail address', ru: 'Не адрес почты', cs: 'Není e-mailová adresa', pl: 'To nie jest adres e-mail', de: 'Keine E-Mail-Adresse' },
+  'catalogImport.error.phone_invalid': { en: 'Not a phone number', ru: 'Не номер телефона', cs: 'Není telefonní číslo', pl: 'To nie jest numer telefonu', de: 'Keine Telefonnummer' },
+  'catalogImport.error.commission_invalid': { en: 'Commission must be 0–100', ru: 'Процент должен быть от 0 до 100', cs: 'Provize musí být 0–100', pl: 'Prowizja musi wynosić 0–100', de: 'Provision muss 0–100 sein' },
+  'catalogImport.error.currency_invalid': { en: 'Unknown currency code', ru: 'Неизвестный код валюты', cs: 'Neznámý kód měny', pl: 'Nieznany kod waluty', de: 'Unbekannter Währungscode' },
+  'catalogImport.error.email_or_phone_required': { en: 'Needs an e-mail or phone', ru: 'Нужна почта или телефон', cs: 'Chybí e-mail nebo telefon', pl: 'Potrzebny e-mail lub telefon', de: 'E-Mail oder Telefon fehlt' },
+  'catalogImport.error.user_exists': { en: 'This person has an account elsewhere', ru: 'У этого человека есть вход в другом месте', cs: 'Tento člověk má účet jinde', pl: 'Ta osoba ma konto gdzie indziej', de: 'Diese Person hat anderswo ein Konto' },
+  'catalogImport.error.points_invalid': { en: 'Points are not a number', ru: 'Баллы — не число', cs: 'Body nejsou číslo', pl: 'Punkty nie są liczbą', de: 'Punkte sind keine Zahl' },
+  'catalogImport.error.cashback_invalid': { en: 'Cashback is not a number', ru: 'Кешбэк — не число', cs: 'Cashback není číslo', pl: 'Cashback nie jest liczbą', de: 'Cashback ist keine Zahl' },
+  'catalogImport.error.balance_required': { en: 'No points or cashback', ru: 'Нет баллов и кешбэка', cs: 'Chybí body i cashback', pl: 'Brak punktów i cashbacku', de: 'Weder Punkte noch Cashback' },
+  'catalogImport.error.client_not_found': { en: 'No such client in the salon', ru: 'Такого клиента в салоне нет', cs: 'Takový klient v salonu není', pl: 'Brak takiego klienta w salonie', de: 'Kein solcher Kunde im Salon' },
+  'catalogImport.error.client_ambiguous': { en: 'Several clients match', ru: 'Подходит несколько клиентов', cs: 'Odpovídá více klientů', pl: 'Pasuje kilku klientów', de: 'Mehrere Kunden passen' },
+  'catalogImport.error.create_failed': { en: 'Could not add', ru: 'Не удалось добавить', cs: 'Nepodařilo se přidat', pl: 'Nie udało się dodać', de: 'Konnte nicht hinzugefügt werden' },
+  'catalogImport.error.balance_failed': { en: 'Could not set the balance', ru: 'Не удалось записать остаток', cs: 'Zůstatek se nepodařilo nastavit', pl: 'Nie udało się ustawić salda', de: 'Guthaben konnte nicht gesetzt werden' },
+  'catalogImport.error.extra_columns': { en: 'More cells than columns', ru: 'Ячеек больше, чем столбцов', cs: 'Více buněk než sloupců', pl: 'Więcej komórek niż kolumn', de: 'Mehr Zellen als Spalten' },
+  'catalogImport.error.cell_too_long': { en: 'A cell is too long', ru: 'Слишком длинная ячейка', cs: 'Příliš dlouhá buňka', pl: 'Za długa komórka', de: 'Eine Zelle ist zu lang' },
   'finance.expenses': { en: 'Expenses', ru: 'Расходы', cs: 'Výdaje', pl: 'Wydatki', de: 'Ausgaben' },
   'finance.profit': { en: 'Profit', ru: 'Прибыль', cs: 'Zisk', pl: 'Zysk', de: 'Gewinn' },
   'finance.profit_margin': { en: 'Profit Margin', ru: 'Рентабельность', cs: 'Zisková marže', pl: 'Marża zysku', de: 'Gewinnmarge' },
