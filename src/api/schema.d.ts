@@ -10051,7 +10051,7 @@ export interface components {
              */
             external_ref: string;
             /** Match Kind */
-            match_kind?: ("visit" | "sale" | "expense" | "transfer" | "entry") | null;
+            match_kind?: ("visit" | "tip" | "sale" | "expense" | "transfer" | "entry") | null;
             /** Match Ref Id */
             match_ref_id?: number | null;
             /** Note */
@@ -15061,7 +15061,7 @@ export interface components {
              * Kind
              * @enum {string}
              */
-            kind: "visit" | "sale" | "expense" | "transfer" | "entry" | "import";
+            kind: "visit" | "tip" | "sale" | "expense" | "transfer" | "entry" | "import";
             /** Note */
             note?: string | null;
             /** Ref Id */
