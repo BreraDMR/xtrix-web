@@ -39,3 +39,40 @@ describe('loyalty labels in the chosen language', () => {
     expect(screen.queryByText(/Please enter|^All$/)).toBeNull()
   })
 })
+
+describe('loyalty analytics and export in the chosen language', () => {
+  beforeEach(() => {
+    vi.clearAllMocks()
+    resetStores()
+    signIn({ id: 1, role: 'business_owner', business_id: 1 })
+    useLocaleStore.setState({ locale: 'ru' })
+  })
+
+  it('heads the analytics tables in Russian', async () => {
+    const answers: Record<string, unknown> = {
+      '/loyalty/analytics/statistics': {},
+      '/loyalty/analytics/level-distribution': [],
+      '/loyalty/analytics/top-clients': { clients: [{ client_id: 3, client_name: 'Jana', points: 10, cashback: 0, cashback_currency: 'CZK' }] },
+      '/loyalty/analytics/promotion-effectiveness': { promotions: [{ promotion_id: 1, promotion_name: 'Jaro', usage_count: 2, unique_clients: 2, total_points_awarded: 40 }] },
+    }
+    vi.mocked(api.get).mockImplementation(((url: string) => {
+      const key = Object.keys(answers).find((path) => url.startsWith(path))
+      return key ? Promise.resolve({ data: answers[key] }) : Promise.reject(new Error(`no mock for ${url}`))
+    }) as never)
+    const { default: LoyaltyAnalytics } = await import('../pages/LoyaltyAnalytics')
+    renderWithProviders(<LoyaltyAnalytics />)
+    expect(await screen.findByRole('heading', { name: 'Лучшие клиенты' })).toBeInTheDocument()
+    expect(await screen.findByRole('heading', { name: 'Отдача от акций' })).toBeInTheDocument()
+    for (const name of ['Клиент', 'Акция', 'Применений', 'Клиентов', 'Начислено баллов']) {
+      expect(screen.getByRole('columnheader', { name })).toBeInTheDocument()
+    }
+    expect(screen.queryByText(/Top Clients|Promotion Effectiveness|Usage Count|Unique Clients|Awarded/)).toBeNull()
+  })
+
+  it('describes the export formats in Russian', async () => {
+    const { default: ExportModal } = await import('../components/ExportModal')
+    renderWithProviders(<ExportModal isOpen onClose={() => {}} data={[{ name: 'Gel' }]} columns={[{ key: 'name', label: 'Name' }]} filename="products" />)
+    for (const text of ['Документ', 'Таблица', 'Текстовый файл', 'Печать']) expect(screen.getByText(text)).toBeInTheDocument()
+    expect(screen.queryByText(/^(Document|Spreadsheet|Text file|Print)$/)).toBeNull()
+  })
+})
