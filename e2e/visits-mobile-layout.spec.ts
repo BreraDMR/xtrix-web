@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test'
-import { writeFile } from 'node:fs/promises'
+import { mkdir, writeFile } from 'node:fs/promises'
 import { apiPost, field, newOwner, openAs, stabilizeTrialDate, waitForFormData } from './helpers'
 
 async function checkMobileControls(page: Page, mode: string) {
@@ -45,6 +45,7 @@ async function checkMobileControls(page: Page, mode: string) {
     }
   }
   console.log(`${mode} visit control bounds: ${JSON.stringify(measured)}`)
+  await mkdir('.local-checks', { recursive: true })
   await writeFile(`.local-checks/visits-layout-${mode}-375.json`, JSON.stringify(measured, null, 2))
   await page.screenshot({ path: `.local-checks/visits-layout-${mode}-375.png`, animations: 'disabled' })
   // Both date controls remain usable, including the right-hand input in the two-column filter row.
