@@ -1549,6 +1549,10 @@ export type TranslationKey =
   | 'subscription.limit_exceeded'
   | 'subscription.notRequired'
   | 'subscription.currentSubscription'
+  | 'subscription.portal.open'
+  | 'subscription.portal.noCard'
+  | 'subscription.portal.unavailable'
+  | 'subscription.portal.failed'
   | 'subscription.trialActive'
   | 'subscription.trialEnds'
   | 'subscription.availablePlans'
@@ -4861,6 +4865,10 @@ const translations: Record<TranslationKey, Record<Locale, string>> = {
   'subscription.limit_exceeded': { en: 'Limit reached', ru: 'Лимит исчерпан', cs: 'Limit vyčerpán', pl: 'Limit wyczerpany', de: 'Limit erreicht' },
   'subscription.notRequired': { en: 'Subscription is not required for your role', ru: 'Подписка не требуется для вашей роли', cs: 'Předplatné není vyžadováno pro vaši roli', pl: 'Subskrypcja nie jest wymagana dla Twojej roli', de: 'Für Ihre Rolle ist kein Abonnement erforderlich' },
   'subscription.currentSubscription': { en: 'Current Subscription', ru: 'Текущая подписка', cs: 'Aktuální předplatné', pl: 'Obecna subskrypcja', de: 'Aktuelles Abonnement' },
+  'subscription.portal.open': { en: 'Card and payments', ru: 'Карта и платежи', cs: 'Karta a platby', pl: 'Karta i płatności', de: 'Karte und Zahlungen' },
+  'subscription.portal.noCard': { en: 'No card on file yet.', ru: 'Карта ещё не привязана.', cs: 'Zatím není uložena žádná karta.', pl: 'Nie zapisano jeszcze karty.', de: 'Noch keine Karte hinterlegt.' },
+  'subscription.portal.unavailable': { en: 'Card management is not available right now. Try again later.', ru: 'Управление картой сейчас недоступно. Попробуйте позже.', cs: 'Správa karty teď není dostupná. Zkuste to později.', pl: 'Zarządzanie kartą jest teraz niedostępne. Spróbuj później.', de: 'Die Kartenverwaltung ist gerade nicht verfügbar. Bitte später erneut versuchen.' },
+  'subscription.portal.failed': { en: 'Could not open card management', ru: 'Не удалось открыть управление картой', cs: 'Správu karty se nepodařilo otevřít', pl: 'Nie udało się otworzyć zarządzania kartą', de: 'Kartenverwaltung konnte nicht geöffnet werden' },
   'subscription.trialActive': { en: 'Trial period is active', ru: 'Пробный период активен', cs: 'Zkušební období je aktivní', pl: 'Okres próbny jest aktywny', de: 'Die Testphase ist aktiv' },
   'subscription.trialEnds': { en: 'Trial ends', ru: 'Пробный период заканчивается', cs: 'Zkušební období končí', pl: 'Okres próbny kończy się', de: 'Die Testphase endet am' },
   'subscription.availablePlans': { en: 'Available Plans', ru: 'Доступные тарифы', cs: 'Dostupné tarify', pl: 'Dostępne plany', de: 'Verfügbare Tarife' },
