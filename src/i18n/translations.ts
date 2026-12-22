@@ -1540,6 +1540,15 @@ export type TranslationKey =
   | 'notifications.reminderOffsets'
   | 'notifications.reminderOffsetsHint'
   | 'notifications.reminderOffsetsInvalid'
+  | 'settings.sessions.title'
+  | 'settings.sessions.hint'
+  | 'settings.sessions.unknownDevice'
+  | 'settings.sessions.thisDevice'
+  | 'settings.sessions.signedIn'
+  | 'settings.sessions.lastActive'
+  | 'settings.sessions.end'
+  | 'settings.sessions.ending'
+  | 'settings.sessions.endFailed'
   | 'schedule.tab.leave'
   | 'leave.askTitle'
   | 'leave.kind'
@@ -4980,6 +4989,15 @@ const translations: Record<TranslationKey, Record<Locale, string>> = {
   'notifications.reminderOffsets': { en: 'Reminders, hours before the visit', ru: 'Напоминания, за сколько часов до визита', cs: 'Připomínky, kolik hodin před návštěvou', pl: 'Przypomnienia, ile godzin przed wizytą', de: 'Erinnerungen, Stunden vor dem Termin' },
   'notifications.reminderOffsetsHint': { en: 'For example 24, 2 - up to three. Empty: one reminder the day before at the time above.', ru: 'Например 24, 2 — до трёх. Пусто: одно напоминание накануне во время выше.', cs: 'Například 24, 2 – nejvýš tři. Prázdné: jedna připomínka den předem v čase výše.', pl: 'Na przykład 24, 2 – maksymalnie trzy. Puste: jedno przypomnienie dzień wcześniej o godzinie powyżej.', de: 'Zum Beispiel 24, 2 – höchstens drei. Leer: eine Erinnerung am Vortag zur Uhrzeit oben.' },
   'notifications.reminderOffsetsInvalid': { en: 'Up to three different numbers from 1 to 168', ru: 'До трёх разных чисел от 1 до 168', cs: 'Nejvýš tři různá čísla od 1 do 168', pl: 'Maksymalnie trzy różne liczby od 1 do 168', de: 'Höchstens drei verschiedene Zahlen von 1 bis 168' },
+  'settings.sessions.title': { en: 'Signed-in devices', ru: 'Устройства со входом', cs: 'Přihlášená zařízení', pl: 'Zalogowane urządzenia', de: 'Angemeldete Geräte' },
+  'settings.sessions.hint': { en: 'When a new device signs in, we email you. End any session you do not recognise and change your password.', ru: 'При входе с нового устройства мы присылаем письмо. Незнакомый сеанс завершите и смените пароль.', cs: 'Při přihlášení z nového zařízení vám pošleme e-mail. Neznámou relaci ukončete a změňte heslo.', pl: 'Gdy zaloguje się nowe urządzenie, wyślemy e-mail. Nieznaną sesję zakończ i zmień hasło.', de: 'Meldet sich ein neues Gerät an, schicken wir eine E-Mail. Beenden Sie unbekannte Sitzungen und ändern Sie Ihr Passwort.' },
+  'settings.sessions.unknownDevice': { en: 'Unknown device', ru: 'Неизвестное устройство', cs: 'Neznámé zařízení', pl: 'Nieznane urządzenie', de: 'Unbekanntes Gerät' },
+  'settings.sessions.thisDevice': { en: 'This device', ru: 'Это устройство', cs: 'Toto zařízení', pl: 'To urządzenie', de: 'Dieses Gerät' },
+  'settings.sessions.signedIn': { en: 'Signed in {date}', ru: 'Вход {date}', cs: 'Přihlášení {date}', pl: 'Zalogowano {date}', de: 'Angemeldet {date}' },
+  'settings.sessions.lastActive': { en: 'last active {date}', ru: 'активность {date}', cs: 'naposledy aktivní {date}', pl: 'ostatnia aktywność {date}', de: 'zuletzt aktiv {date}' },
+  'settings.sessions.end': { en: 'End session', ru: 'Завершить сеанс', cs: 'Ukončit relaci', pl: 'Zakończ sesję', de: 'Sitzung beenden' },
+  'settings.sessions.ending': { en: 'Ending…', ru: 'Завершаем…', cs: 'Ukončuji…', pl: 'Kończenie…', de: 'Wird beendet…' },
+  'settings.sessions.endFailed': { en: 'Could not end the session', ru: 'Не удалось завершить сеанс', cs: 'Relaci se nepodařilo ukončit', pl: 'Nie udało się zakończyć sesji', de: 'Sitzung konnte nicht beendet werden' },
   'schedule.tab.leave': { en: 'Days off', ru: 'Отпуска', cs: 'Volno', pl: 'Urlopy', de: 'Urlaub' },
   'leave.askTitle': { en: 'Ask for days off', ru: 'Попросить выходные', cs: 'Požádat o volno', pl: 'Poproś o wolne', de: 'Freie Tage beantragen' },
   'leave.kind': { en: 'Kind', ru: 'Вид', cs: 'Druh', pl: 'Rodzaj', de: 'Art' },

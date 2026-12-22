@@ -18,6 +18,7 @@ import api from '../api/client'
 import { CURRENCIES, Currency, getCurrencySymbol } from '../utils/currency'
 import LoadingSpinner from '../components/LoadingSpinner'
 import PasswordCard from '../components/settings/PasswordCard'
+import SessionsCard from '../components/settings/SessionsCard'
 import TelegramCard from '../components/settings/TelegramCard'
 import CalendarFeedCard from '../components/settings/CalendarFeedCard'
 import PayrollSettingsCard from '../components/settings/PayrollSettingsCard'
@@ -475,6 +476,7 @@ export default function Settings() {
         )}
 
         <PasswordCard />
+        <SessionsCard />
         <TelegramCard />
         <CalendarFeedCard />
 

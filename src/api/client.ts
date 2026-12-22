@@ -2,6 +2,7 @@ import axios, { isAxiosError, type InternalAxiosRequestConfig } from 'axios'
 import { synchronizeStoredSession, useAuthStore } from '../store/authStore'
 import { useLocaleStore } from '../store/localeStore'
 import { API_BASE_URL } from './baseUrl'
+import { deviceId } from './deviceId'
 
 
 const api = axios.create({
@@ -31,6 +32,8 @@ api.interceptors.request.use((config: SessionRequest) => {
     config.headers.Authorization = `Bearer ${token}`
   }
   config.headers['Accept-Language'] = locale
+  const device = deviceId()
+  if (device) config.headers['X-Device-Id'] = device
 
   return config
 }, error => { throw error }, { synchronous: true })

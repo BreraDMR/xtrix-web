@@ -21,6 +21,7 @@ export type QuestionnaireAttachmentOut = Schema<'QuestionnaireAttachmentOut'>
 export type UserOut = Schema<'UserOut'>
 export type UserMeOut = Schema<'UserMeOut'>
 export type TokenResponse = Schema<'TokenResponse'>
+export type SessionOut = Schema<'SessionOut'>
 export type UserRole = UserOut['role']
 export type UserPreferencesOut = Schema<'UserPreferencesOut'>
 export type UserPreferencesUpdate = Schema<'UserPreferencesUpdate'>
