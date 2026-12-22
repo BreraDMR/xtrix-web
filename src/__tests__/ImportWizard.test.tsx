@@ -316,6 +316,17 @@ describe('import wizard', () => {
     expect(await screen.findByLabelText('Duration')).toHaveValue('Duration')
   })
 
+  it('maps a comment column onto the client note or the visit comment', async () => {
+    vi.mocked(api.get).mockResolvedValue({
+      data: batch({ headers: ['Name', 'Comment'], suggested_mapping: { full_name: 'Name', client_note: 'Comment' } }),
+    } as never)
+
+    renderAt('/app/import?batch=1')
+
+    expect(await screen.findByLabelText('Note about the client')).toHaveValue('Comment')
+    expect(screen.getByLabelText('Visit comment')).toHaveValue('')
+  })
+
   it('keeps staff out of the import page', () => {
     signIn({ id: 8, role: 'employee', full_name: 'Eva Employee', employer_id: 1 })
     renderAt('/app/import')
