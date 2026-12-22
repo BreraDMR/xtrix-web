@@ -1512,6 +1512,17 @@ export type TranslationKey =
   | 'finance.subtitle'
   | 'finance.revenue'
   | 'finance.product_sales'
+  | 'visitWork.title'
+  | 'visitWork.formula'
+  | 'visitWork.saveFormula'
+  | 'visitWork.saved'
+  | 'visitWork.before'
+  | 'visitWork.after'
+  | 'visitWork.addBefore'
+  | 'visitWork.addAfter'
+  | 'visitWork.deletePhoto'
+  | 'visitWork.failed'
+  | 'visitWork.none'
   | 'nav.tasks'
   | 'tasks.title'
   | 'tasks.subtitle'
@@ -4864,6 +4875,17 @@ const translations: Record<TranslationKey, Record<Locale, string>> = {
   'finance.subtitle': { en: 'Revenue, expenses, and profit analysis', ru: 'Анализ доходов, расходов и прибыли', cs: 'Analýza příjmů, výdajů a zisku', pl: 'Analiza przychodów, wydatków i zysku', de: 'Analyse von Einnahmen, Ausgaben und Gewinn' },
   'finance.revenue': { en: 'Revenue', ru: 'Доходы', cs: 'Příjmy', pl: 'Przychody', de: 'Einnahmen' },
   'finance.product_sales': { en: 'Product sales', ru: 'Продажи товаров', cs: 'Prodej zboží', pl: 'Sprzedaż produktów', de: 'Produktverkäufe' },
+  'visitWork.title': { en: 'Formula and photos', ru: 'Формула и фото', cs: 'Receptura a fotky', pl: 'Receptura i zdjęcia', de: 'Rezeptur und Fotos' },
+  'visitWork.formula': { en: 'Formula / mix', ru: 'Формула / состав', cs: 'Receptura / směs', pl: 'Receptura / mieszanka', de: 'Rezeptur / Mischung' },
+  'visitWork.saveFormula': { en: 'Save formula', ru: 'Сохранить формулу', cs: 'Uložit recepturu', pl: 'Zapisz recepturę', de: 'Rezeptur speichern' },
+  'visitWork.saved': { en: 'Saved', ru: 'Сохранено', cs: 'Uloženo', pl: 'Zapisano', de: 'Gespeichert' },
+  'visitWork.before': { en: 'Before', ru: 'До', cs: 'Před', pl: 'Przed', de: 'Vorher' },
+  'visitWork.after': { en: 'After', ru: 'После', cs: 'Po', pl: 'Po', de: 'Nachher' },
+  'visitWork.addBefore': { en: 'Add a before photo', ru: 'Добавить фото «до»', cs: 'Přidat fotku „před“', pl: 'Dodaj zdjęcie „przed”', de: 'Vorher-Foto hinzufügen' },
+  'visitWork.addAfter': { en: 'Add an after photo', ru: 'Добавить фото «после»', cs: 'Přidat fotku „po“', pl: 'Dodaj zdjęcie „po”', de: 'Nachher-Foto hinzufügen' },
+  'visitWork.deletePhoto': { en: 'Delete photo', ru: 'Удалить фото', cs: 'Smazat fotku', pl: 'Usuń zdjęcie', de: 'Foto löschen' },
+  'visitWork.failed': { en: 'Could not save', ru: 'Не удалось сохранить', cs: 'Nepodařilo se uložit', pl: 'Nie udało się zapisać', de: 'Speichern fehlgeschlagen' },
+  'visitWork.none': { en: 'No formulas or photos yet', ru: 'Формул и фото пока нет', cs: 'Zatím žádné receptury ani fotky', pl: 'Brak receptur i zdjęć', de: 'Noch keine Rezepturen oder Fotos' },
   'nav.tasks': { en: 'Tasks', ru: 'Задачи', cs: 'Úkoly', pl: 'Zadania', de: 'Aufgaben' },
   'tasks.title': { en: 'Tasks', ru: 'Задачи', cs: 'Úkoly', pl: 'Zadania', de: 'Aufgaben' },
   'tasks.subtitle': { en: 'Calls, orders and chores for the salon\'s people', ru: 'Звонки, заказы и поручения сотрудникам салона', cs: 'Hovory, objednávky a úkoly pro lidi salonu', pl: 'Telefony, zamówienia i sprawy dla zespołu salonu', de: 'Anrufe, Bestellungen und Aufgaben für das Salonteam' },

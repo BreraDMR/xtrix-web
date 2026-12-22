@@ -18,6 +18,7 @@ import QueryError from '../QueryError'
 import ClientForm from '../ClientForm'
 import ClientPersonalReportModal from '../ClientPersonalReportModal'
 import ClientNotes from './ClientNotes'
+import ClientWork from '../work/ClientWork'
 import ClientTags from './ClientTags'
 import ClientFields from './ClientFields'
 import ClientReferral from './ClientReferral'
@@ -400,6 +401,11 @@ export default function ClientWorkspace({ embeddedClientId, onClose }: {
                 {t('clientWorkspace.notes')}
               </h2>
               <ClientNotes clientId={clientId} />
+            </Card>
+
+            <Card className="p-5">
+              <h2 className="mb-3 text-base font-semibold text-[var(--workspace-ink)]">{t('visitWork.title')}</h2>
+              <ClientWork clientId={clientId} />
             </Card>
           </div>
 
