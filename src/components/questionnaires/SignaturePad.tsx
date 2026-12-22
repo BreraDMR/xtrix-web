@@ -50,7 +50,8 @@ export default function SignaturePad({ label, value, invalid, onChange }: Signat
     ctx.lineWidth = 3
     ctx.lineCap = 'round'
     ctx.lineJoin = 'round'
-    ctx.strokeStyle = '#111827'
+    // ink on white paper in both themes: the drawing ends up in a printed PDF
+    ctx.strokeStyle = 'black'
     return ctx
   }
 
