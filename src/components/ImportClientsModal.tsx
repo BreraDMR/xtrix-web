@@ -300,6 +300,7 @@ export default function ImportClientsModal({ isOpen, onClose, onOpenClient }: Im
                 <input
                   ref={fileInputRef}
                   type="file"
+                  aria-label={t('import.selectFile')}
                   accept=".xlsx,.xls"
                   onChange={handleFileSelect}
                   className="block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-md file:border-0 file:text-sm file:font-semibold file:bg-purple-50 file:text-purple-700 hover:file:bg-purple-100 dark:text-gray-400"

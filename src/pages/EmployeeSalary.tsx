@@ -609,6 +609,8 @@ export default function EmployeeSalary() {
                     }}
                     className="text-[var(--tint-red-ink)] hover:text-[var(--tint-red-ink)] p-2"
                     disabled={deleteAdjustmentMutation.isPending}
+                    aria-label={t('common.delete')}
+                    title={t('common.delete')}
                   >
                     <LuTrash2 className="w-5 h-5" />
                   </button>}

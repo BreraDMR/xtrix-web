@@ -174,7 +174,14 @@ export default function Calendar({ visits, onRefresh, month, onMonthChange }: Ca
               return (
                 <div
                   key={idx}
+                  role="button"
+                  tabIndex={0}
+                  aria-pressed={Boolean(isSelected)}
+                  aria-label={`${format(day, 'PPPP', { locale: dateLocale })}: ${dayVisits.length}`}
                   onClick={() => handleDateClick(day)}
+                  onKeyDown={(event) => {
+                    if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); handleDateClick(day) }
+                  }}
                   className={`p-2 min-h-[80px] border dark:border-gray-700 rounded cursor-pointer transition-colors ${
                     !isCurrentMonth ? 'text-gray-400' : ''
                   } ${isSelected ? 'bg-[var(--workspace-accent-soft)] border-[var(--workspace-accent-line)]' : isToday ? 'bg-gray-50 border-gray-300 dark:bg-gray-900 dark:border-gray-600' : 'hover:bg-gray-50 dark:hover:bg-gray-700'}`}

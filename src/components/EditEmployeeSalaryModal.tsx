@@ -81,7 +81,10 @@ export default function EditEmployeeSalaryModal({
             {t('employees.edit_salary')}
           </h2>
           <button
+            type="button"
             onClick={onClose}
+            aria-label={t('common.close')}
+            title={t('common.close')}
             className="text-gray-400 hover:text-gray-500 dark:hover:text-gray-300"
           >
             <LuX className="w-6 h-6" />

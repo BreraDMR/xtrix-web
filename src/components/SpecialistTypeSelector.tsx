@@ -16,6 +16,8 @@ interface SpecialistTypeSelectorProps {
   onChange: (value: string) => void
   required?: boolean
   disabled?: boolean
+  // the select's id, for a <label htmlFor> outside
+  id?: string
 }
 
 export default function SpecialistTypeSelector({
@@ -23,6 +25,7 @@ export default function SpecialistTypeSelector({
   onChange,
   required = false,
   disabled = false,
+  id = 'specialist_type',
 }: SpecialistTypeSelectorProps) {
   const { t, locale } = useTranslation()
   const [typesData, setTypesData] = useState<SpecialistTypesResponse | null>(null)
@@ -65,6 +68,7 @@ export default function SpecialistTypeSelector({
   return (
     <div className="space-y-2">
       <select
+        id={id}
         value={value || ''}
         onChange={(e) => onChange(e.target.value)}
         required={required}

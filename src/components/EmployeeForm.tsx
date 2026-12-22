@@ -306,8 +306,9 @@ export default function EmployeeForm({ employeeId, onSuccess, onCancel }: Employ
           <p className="text-xs text-gray-500 dark:text-gray-400">{t('register.contactRequired')}</p>
 
           <div>
-            <label className="block text-sm font-medium mb-1">{t('register.specialistType')}</label>
+            <label htmlFor="employee_specialist_type" className="block text-sm font-medium mb-1">{t('register.specialistType')}</label>
             <SpecialistTypeSelector
+              id="employee_specialist_type"
               value={newUserData.specialist_type}
               onChange={(value) => setNewUserData({ ...newUserData, specialist_type: value })}
             />
