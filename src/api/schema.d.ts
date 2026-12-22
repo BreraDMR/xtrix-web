@@ -7864,6 +7864,8 @@ export interface components {
              * @default 3
              */
             noshow_rule_threshold: number;
+            /** Payment Iban */
+            payment_iban?: string | null;
             /** Phone */
             phone?: string | null;
             /**
@@ -7953,6 +7955,11 @@ export interface components {
             noshow_rule_tag?: string | null;
             /** Noshow Rule Threshold */
             noshow_rule_threshold?: number | null;
+            /**
+             * Payment Iban
+             * @description R21: IBAN for QR bank payments from guests; empty turns the QR off
+             */
+            payment_iban?: string | null;
             /** Phone */
             phone?: string | null;
             /**
@@ -13674,6 +13681,30 @@ export interface components {
             price: string;
         };
         /**
+         * PublicBankPaymentOut
+         * @description R21: pay the salon by bank transfer - its IBAN, what is left to pay and the visit number as the variable symbol.
+         */
+        PublicBankPaymentOut: {
+            /** Amount */
+            amount: string;
+            /** Currency */
+            currency: string;
+            /** Iban */
+            iban: string;
+            /**
+             * Qr Png Base64
+             * @description the QR code as a PNG; null when the server cannot draw it
+             */
+            qr_png_base64?: string | null;
+            /**
+             * Spd
+             * @description SPD 1.0 text the QR code carries
+             */
+            spd: string;
+            /** Variable Symbol */
+            variable_symbol: string;
+        };
+        /**
          * PublicBookingCreate
          * @description Only what a guest may choose. Price, status, payment and tenant ids come from the server.
          */
@@ -13760,6 +13791,7 @@ export interface components {
         };
         /** PublicBookingManageOut */
         PublicBookingManageOut: {
+            bank_payment?: components["schemas"]["PublicBankPaymentOut"] | null;
             /** Booking Id */
             booking_id: number;
             /** Business Address */
