@@ -1,4 +1,5 @@
 import { create } from 'zustand'
+import { isLocaleLoaded, loadLocale } from '../i18n/runtime'
 
 export type Locale = 'en' | 'ru' | 'cs' | 'pl' | 'de'
 
@@ -34,14 +35,24 @@ const initialLocale = getInitialLocale()
 // index.html ships lang="en"; the saved choice must reach the page on load, not only on a switch
 if (typeof window !== 'undefined') document.documentElement.lang = initialLocale
 
+// the last language asked for: a slow load of an earlier choice must not win over it
+let wanted: Locale = initialLocale
+
 export const useLocaleStore = create<LocaleState>((set) => ({
   locale: initialLocale,
   setLocale: (locale: Locale) => {
-    if (typeof window !== 'undefined') {
-      localStorage.setItem('app_locale', locale)
-      document.documentElement.lang = locale
+    wanted = locale
+    const apply = () => {
+      if (wanted !== locale) return
+      if (typeof window !== 'undefined') {
+        localStorage.setItem('app_locale', locale)
+        document.documentElement.lang = locale
+      }
+      set({ locale })
     }
-    set({ locale })
+    // the words come first, so the screen never shows a half-translated page
+    if (isLocaleLoaded(locale)) apply()
+    else loadLocale(locale).then(apply, () => { /* offline: stay in the current language */ })
   },
   getInitialLocale,
 }))

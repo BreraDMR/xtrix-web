@@ -9,6 +9,8 @@ import './ui/theme.css'
 import { applyTheme, savedTheme } from './utils/theme'
 import { bindSessionCache } from './api/sessionCache'
 import { bindVisitorCache } from './api/visitorClient'
+import { loadLocale } from './i18n/runtime'
+import { useLocaleStore } from './store/localeStore'
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -24,12 +26,15 @@ bindVisitorCache(queryClient)
 
 applyTheme(savedTheme())
 
-ReactDOM.createRoot(document.getElementById('root')!).render(
+const render = () => ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>
     <QueryClientProvider client={queryClient}>
       <App />
     </QueryClientProvider>
   </React.StrictMode>,
 )
+
+// the chosen language's words before the first screen; if they can't load, English is in the bundle
+loadLocale(useLocaleStore.getState().locale).catch(() => undefined).finally(render)
 
 

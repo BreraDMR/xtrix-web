@@ -1,17 +1,12 @@
 import { useLocaleStore, type Locale } from '../store/localeStore'
-import translations, { TranslationKey } from '../i18n/translations'
+import type { TranslationKey } from '../i18n/translations'
+import { translate } from '../i18n/runtime'
 
 export function useTranslation() {
   const locale = useLocaleStore((state) => state.locale)
 
   const t = (key: TranslationKey, fallback?: string): string => {
-    const translation = translations[key]?.[locale]
-    if (translation) return translation
-    
-    const enTranslation = translations[key]?.en
-    if (enTranslation) return enTranslation
-    
-    return fallback || key
+    return translate(key, locale) || fallback || key
   }
 
   return { t, locale }
@@ -54,7 +49,7 @@ const SPECIALIST_TYPE_MAP: Record<string, TranslationKey> = {
 export function getTranslatedSpecialistType(type: string, locale: Locale = 'en'): string {
   const key = SPECIALIST_TYPE_MAP[type]
   if (key) {
-    return translations[key]?.[locale] || translations[key]?.en || type
+    return translate(key, locale) || type
   }
   return type.split('_').map(word => 
     word.charAt(0).toUpperCase() + word.slice(1)
