@@ -233,7 +233,7 @@ export default function Layout() {
               onClick={() => setIsCompact((compact) => !compact)}>
               {isCompact ? <LuChevronRight className="h-5 w-5" /> : <LuChevronLeft className="h-5 w-5" />}
             </button>
-            <button className="-ml-2.5 inline-grid h-10 w-10 place-items-center rounded-lg text-gray-600 lg:hidden dark:text-gray-300"
+            <button className="-ml-2.5 inline-grid h-10 w-10 shrink-0 place-items-center rounded-lg text-gray-600 lg:hidden dark:text-gray-300"
               aria-label={t('nav.menu')} aria-controls="workspace-navigation" aria-expanded={isMobileMenuOpen}
               onClick={() => setIsMobileMenuOpen((open) => !open)}><LuMenu className="h-5 w-5" /></button>
             <div className="min-w-0 items-center gap-2 text-xs text-gray-500 flex"><span className="max-w-28 truncate sm:max-w-40">{workspaceName}</span>{active && <><LuChevronRight className="hidden h-3 w-3 sm:block" /><span className="hidden truncate text-gray-800 sm:block dark:text-gray-200">{active.label}</span></>}</div>
