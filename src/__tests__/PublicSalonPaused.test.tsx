@@ -41,3 +41,29 @@ describe('public pages of a salon without a subscription', () => {
     expect(screen.queryByRole('button', { name: 'Повторить' })).not.toBeInTheDocument()
   })
 })
+
+describe('the paused booking page keeps the salon reachable', () => {
+  const salon = { name: 'Studio Lena', address: 'Vinohradská 1, Praha', phone: '+420700000001', email: 'salon@example.com' }
+
+  it('shows the salon name and contacts the API kept with the 402', async () => {
+    vi.mocked(api.get).mockRejectedValue(apiError(402, 'HTTP error occurred', { code: 'subscription_required', salon }))
+    window.history.replaceState(null, '', '/booking/demo')
+    renderWithProviders(<BrowserRouter><Routes><Route path="/booking/:slug" element={<BookingPage />} /></Routes></BrowserRouter>, { router: false })
+    expect(await screen.findByText('Онлайн-запись сейчас недоступна')).toBeInTheDocument()
+    expect(screen.getByText('Studio Lena')).toBeInTheDocument()
+    expect(screen.getByText('Vinohradská 1, Praha')).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: '+420700000001' })).toHaveAttribute('href', 'tel:+420700000001')
+    expect(screen.getByRole('link', { name: 'salon@example.com' })).toHaveAttribute('href', 'mailto:salon@example.com')
+  })
+
+  it('leaves the contacts out when the salon has none', async () => {
+    vi.mocked(api.get).mockRejectedValue(apiError(402, 'HTTP error occurred', {
+      code: 'subscription_required', salon: { name: 'Studio Lena', address: null, phone: null, email: null },
+    }))
+    window.history.replaceState(null, '', '/booking/demo')
+    renderWithProviders(<BrowserRouter><Routes><Route path="/booking/:slug" element={<BookingPage />} /></Routes></BrowserRouter>, { router: false })
+    expect(await screen.findByText('Studio Lena')).toBeInTheDocument()
+    expect(document.querySelector('a[href^="tel:"], a[href^="mailto:"]')).toBeNull()
+    expect(screen.queryByText('Контакты')).not.toBeInTheDocument()
+  })
+})
