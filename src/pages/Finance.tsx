@@ -10,7 +10,7 @@ import { apiErrorStatus, apiFormErrors } from '../api/errors'
 import LoadingSpinner from '../components/LoadingSpinner'
 import FormError from '../components/FormError'
 import { useBusinessCurrency } from '../hooks/useBusinessCurrency'
-import { CURRENCY_SYMBOLS, formatCurrency, type Currency } from '../utils/currency'
+import { formatCurrency, formatMoney } from '../utils/currency'
 import ExportButton from '../components/ExportButton'
 import ServicePayments from '../components/payments/ServicePayments'
 import MoneyAccountsCard from '../components/finance/MoneyAccountsCard'
@@ -21,12 +21,10 @@ import Card from '../ui/Card'
 import Input from '../ui/Input'
 import Select from '../ui/Select'
 import Button from '../ui/Button'
-import { LuChartPie, LuPercent, LuPlus, LuReceiptText, LuTags, LuTrash2, LuTrendingUp, LuWallet, LuShoppingBag } from 'react-icons/lu'
+import Modal from '../ui/Modal'
+import { LuChartPie, LuPercent, LuPlus, LuReceiptText, LuTags, LuTrash2, LuTrendingUp, LuWallet, LuShoppingBag, LuPackage } from 'react-icons/lu'
 import StatTile from '../ui/StatTile'
 
-// an expense keeps its own currency; show the symbol like every other amount, the code only if we don't know it
-const expenseAmount = (amount: number, code: string) =>
-  code in CURRENCY_SYMBOLS ? formatCurrency(amount, code as Currency) : `${amount.toFixed(2)} ${code}`
 
 // system categories and automatic expenses come with codes (category.code, source) we translate
 type Expense = Schema<'ExpenseOut'>
@@ -34,6 +32,9 @@ type ExpenseCategory = Schema<'ExpenseCategoryOut'>
 type NewExpense = Omit<Schema<'ExpenseCreate'>, 'business_id'>
 // one row from the profit report's expenses_by_category
 type CategoryTotal = { category_id: number; category_name: string; category_code: string | null; color: string | null; total: number }
+
+// tailwind needs whole class names: 4 fixed tiles plus product sales and materials when there are any
+const TILE_COLUMNS = ['xl:grid-cols-4', 'xl:grid-cols-5', 'xl:grid-cols-6']
 
 export default function Finance() {
   const { t } = useTranslation()
@@ -120,6 +121,7 @@ export default function Finance() {
     },
   })
 
+  const materialsCost = ((profitReport?.materials_cost ?? []) as Schema<'MaterialsCostSlice'>[]).filter(slice => slice.amount)
   const retryQueries = () => { void retryQuery0(); void retryQuery1(); void retryQuery2(); void retryQuery3() }
   // the API says 403 when the role has no finance access - a retry can't fix that, so say so
   // (the menu hides Finance from such staff, but a saved link still lands here)
@@ -155,10 +157,13 @@ export default function Finance() {
       {(queryError0 || queryError1 || queryError2 || queryError3) && <QueryError retry={retryQueries} />}
 
       {isLoadingProfit ? <LoadingSpinner /> : profitReport ? (
-        <dl className={`grid grid-cols-2 gap-3 sm:gap-4 ${profitReport.product_sales ? 'xl:grid-cols-5' : 'xl:grid-cols-4'}`}>
+        <dl className={`grid grid-cols-2 gap-3 sm:gap-4 ${TILE_COLUMNS[Number(!!profitReport.product_sales) + Number(!!materialsCost.length)]}`}>
           <StatTile icon={LuTrendingUp} label={t('finance.revenue')} value={formatCurrency(profitReport.revenue, currency)} />
           {/* only for salons that sell something - it is in the profit, not in the revenue */}
           {!!profitReport.product_sales && <StatTile icon={LuShoppingBag} label={t('finance.product_sales')} value={formatCurrency(profitReport.product_sales, currency)} />}
+          {/* what completed visits used up from the stock - next to the profit, the stock purchase is already an expense */}
+          {!!materialsCost.length && <StatTile icon={LuPackage} label={t('finance.materials_cost')}
+            value={materialsCost.map(slice => formatMoney(slice.amount, slice.currency || currency)).join(' · ')} />}
           <StatTile icon={LuReceiptText} label={t('finance.expenses')} value={formatCurrency(profitReport.expenses, currency)} />
           <StatTile icon={LuWallet} label={t('finance.profit')} value={formatCurrency(profitReport.profit, currency)} tone={(profitReport.profit || 0) >= 0 ? 'positive' : 'negative'} />
           <StatTile icon={LuPercent} label={t('finance.profit_margin')} value={`${profitReport.profit_margin?.toFixed(2) || '0.00'}%`} tone={(profitReport.profit_margin || 0) >= 0 ? 'positive' : 'negative'} />
@@ -334,7 +339,7 @@ export default function Finance() {
                         <div><dt className="sr-only">{t('finance.payment_method')}</dt><dd>{expense.payment_method}</dd></div>
                       </dl>
                     </td>
-                    <td className="px-3 py-3 text-right align-top text-[15px] font-semibold tabular-nums tracking-[-0.01em] [overflow-wrap:anywhere] sm:px-5">{expenseAmount(expense.amount, expense.currency)}</td>
+                    <td className="px-3 py-3 text-right align-top text-[15px] font-semibold tabular-nums tracking-[-0.01em] [overflow-wrap:anywhere] sm:px-5">{formatMoney(expense.amount, expense.currency)}</td>
                     {(user?.role === 'admin' || user?.role === 'business_owner') && <td className="px-1 py-3 text-right align-top sm:px-4">
                       <Button variant="quiet" aria-label={t('common.delete')} title={t('common.delete')} className="min-h-8 px-1.5 py-1 text-[var(--tint-red-ink)]"
                         onClick={() => { if (confirm(t('finance.confirm_delete'))) deleteMutation.mutate(expense.id) }}><LuTrash2 /></Button>
@@ -374,6 +379,7 @@ function ExpenseForm({
   onCancel: () => void
   onSuccess: () => void
 }) {
+  const fid = useId()
   const { t } = useTranslation()
   const labels = useLabels()
   const { user } = useAuthStore()
@@ -448,24 +454,16 @@ function ExpenseForm({
   }
 
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/25 p-4 backdrop-blur-sm"
-      onClick={onCancel}
-    >
-      <div
-        className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-[28px] border border-[var(--workspace-card-border)] bg-[var(--workspace-panel)] p-6 text-[var(--workspace-ink)] shadow-[var(--x-shadow-lift)] sm:p-7"
-        onClick={(e) => e.stopPropagation()}
-      >
-        <h3 className="mb-5 flex items-center gap-3 text-[19px] font-semibold tracking-[-0.02em]"><span className="x-icon" aria-hidden="true"><LuReceiptText /></span>{t('finance.add_expense')}</h3>
-        <form onSubmit={handleSubmit}>
+    <Modal title={t('finance.add_expense')} onClose={onCancel} busy={createMutation.isPending} wide>
+        <form onSubmit={handleSubmit} className="p-6">
           {formError && <div role="alert" className="mb-4"><FormError message={formError} /></div>}
           <div className="space-y-4">
             <div className="grid grid-cols-2 gap-4">
               <div>
-                <label className="mb-1.5 block text-xs font-medium text-[var(--workspace-muted)]">
+                <label htmlFor={`${fid}-amount`} className="mb-1.5 block text-xs font-medium text-[var(--workspace-muted)]">
                   {t('finance.amount')} *
                 </label>
-                <input
+                <input id={`${fid}-amount`}
                   type="number"
                   step="0.01"
                   min="0"
@@ -477,10 +475,10 @@ function ExpenseForm({
                 {errors.amount && <p className="text-[var(--tint-red-ink)] text-xs mt-1">{errors.amount}</p>}
               </div>
               <div>
-                <label className="mb-1.5 block text-xs font-medium text-[var(--workspace-muted)]">
+                <label htmlFor={`${fid}-currency`} className="mb-1.5 block text-xs font-medium text-[var(--workspace-muted)]">
                   {t('finance.currency')}
                 </label>
-                <select
+                <select id={`${fid}-currency`}
                   value={formData.currency}
                   onChange={(e) => setFormData({ ...formData, currency: e.target.value })}
                   className="ui-input"
@@ -493,10 +491,10 @@ function ExpenseForm({
             </div>
 
             <div>
-              <label className="mb-1.5 block text-xs font-medium text-[var(--workspace-muted)]">
+              <label htmlFor={`${fid}-date`} className="mb-1.5 block text-xs font-medium text-[var(--workspace-muted)]">
                 {t('finance.date')} *
               </label>
-              <input
+              <input id={`${fid}-date`}
                 type="date"
                 value={formData.expense_date}
                 onChange={(e) => setFormData({ ...formData, expense_date: e.target.value })}
@@ -509,10 +507,10 @@ function ExpenseForm({
             </div>
 
             <div>
-              <label className="mb-1.5 block text-xs font-medium text-[var(--workspace-muted)]">
+              <label htmlFor={`${fid}-category`} className="mb-1.5 block text-xs font-medium text-[var(--workspace-muted)]">
                 {t('finance.category')}
               </label>
-              <select
+              <select id={`${fid}-category`}
                 value={formData.category_id}
                 onChange={(e) => setFormData({ ...formData, category_id: e.target.value })}
                 className="ui-input"
@@ -527,10 +525,10 @@ function ExpenseForm({
             </div>
 
             <div>
-              <label className="mb-1.5 block text-xs font-medium text-[var(--workspace-muted)]">
+              <label htmlFor={`${fid}-payment_method`} className="mb-1.5 block text-xs font-medium text-[var(--workspace-muted)]">
                 {t('finance.payment_method')}
               </label>
-              <select
+              <select id={`${fid}-payment_method`}
                 value={formData.payment_method}
                 onChange={(e) => setFormData({ ...formData, payment_method: e.target.value })}
                 className="ui-input"
@@ -543,10 +541,10 @@ function ExpenseForm({
             </div>
 
             <div>
-              <label className="mb-1.5 block text-xs font-medium text-[var(--workspace-muted)]">
+              <label htmlFor={`${fid}-description`} className="mb-1.5 block text-xs font-medium text-[var(--workspace-muted)]">
                 {t('finance.description')}
               </label>
-              <textarea
+              <textarea id={`${fid}-description`}
                 value={formData.description}
                 onChange={(e) => setFormData({ ...formData, description: e.target.value })}
                 className="ui-input"
@@ -573,8 +571,7 @@ function ExpenseForm({
             </button>
           </div>
         </form>
-      </div>
-    </div>
+    </Modal>
   )
 }
 

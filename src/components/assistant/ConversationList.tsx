@@ -123,6 +123,7 @@ export default function ConversationList({
                     onChange={(e) => setEditingTitle(e.target.value)}
                     autoFocus
                     maxLength={160}
+                    aria-label={assistantT(locale, 'renameConversation')}
                     className="min-w-0 flex-1 rounded px-1.5 py-0.5 text-xs text-gray-900 border border-[var(--workspace-focus)] focus:outline-hidden dark:text-white"
                   />
                   <button
@@ -181,8 +182,10 @@ export default function ConversationList({
                     : 'text-gray-700 hover:bg-gray-200/50 dark:text-gray-300 dark:hover:bg-gray-700/50'
                 }`}
               >
-                <span className="truncate">{conv.title}</span>
-                <div className="flex shrink-0 items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
+                {/* the row stays clickable for the mouse; the title is the keyboard's way in */}
+                <button type="button" onClick={(e) => { e.stopPropagation(); onSelect(conv.id) }} aria-current={isSelected ? 'true' : undefined}
+                  className="min-w-0 flex-1 truncate text-left">{conv.title}</button>
+                <div className="flex shrink-0 items-center gap-1 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity">
                   <button
                     type="button"
                     onClick={(e) => handleStartRename(e, conv)}

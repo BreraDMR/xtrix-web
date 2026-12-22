@@ -49,6 +49,7 @@ export default function BusinessForm({ businessId, onSuccess, onCancel }: Busine
   const { t, locale } = useTranslation()
   const labels = useLabels()
   const timezoneId = useId()
+  const fid = useId()
   const [loading, setLoading] = useState(false)
   const [formError, setFormError] = useState('')
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({})
@@ -134,8 +135,8 @@ export default function BusinessForm({ businessId, onSuccess, onCancel }: Busine
     <form onSubmit={handleSubmit} className="space-y-4">
       {formError && <div role="alert"><FormError message={formError} /></div>}
       <div>
-        <label className="block text-sm font-medium mb-1">{t('business.name')} *</label>
-        <input
+        <label htmlFor={`${fid}-name`} className="block text-sm font-medium mb-1">{t('business.name')} *</label>
+        <input id={`${fid}-name`}
           aria-invalid={fieldErrors.name ? true : undefined}
           type="text"
           value={formData.name}
@@ -148,8 +149,8 @@ export default function BusinessForm({ businessId, onSuccess, onCancel }: Busine
       </div>
 
       <div>
-        <label className="block text-sm font-medium mb-1">{t('business.type')} *</label>
-        <select
+        <label htmlFor={`${fid}-type`} className="block text-sm font-medium mb-1">{t('business.type')} *</label>
+        <select id={`${fid}-type`}
           aria-invalid={fieldErrors.business_type ? true : undefined}
           value={formData.business_type}
           onChange={(e) => setFormData({ ...formData, business_type: e.target.value as BusinessType })}
@@ -164,8 +165,8 @@ export default function BusinessForm({ businessId, onSuccess, onCancel }: Busine
       </div>
 
       <div>
-        <label className="block text-sm font-medium mb-1">{t('business.address')}</label>
-        <input
+        <label htmlFor={`${fid}-address`} className="block text-sm font-medium mb-1">{t('business.address')}</label>
+        <input id={`${fid}-address`}
           aria-invalid={fieldErrors.address ? true : undefined}
           type="text"
           value={formData.address || ''}
@@ -178,8 +179,8 @@ export default function BusinessForm({ businessId, onSuccess, onCancel }: Busine
 
       <div className="grid grid-cols-2 gap-4">
         <div>
-          <label className="block text-sm font-medium mb-1">{t('clients.phone')}</label>
-          <input
+          <label htmlFor={`${fid}-phone`} className="block text-sm font-medium mb-1">{t('clients.phone')}</label>
+          <input id={`${fid}-phone`}
             aria-invalid={fieldErrors.phone ? true : undefined}
             type="tel"
             value={formData.phone || ''}
@@ -190,8 +191,8 @@ export default function BusinessForm({ businessId, onSuccess, onCancel }: Busine
           {fieldErrors.phone && <FormError message={fieldErrors.phone} />}
         </div>
         <div>
-          <label className="block text-sm font-medium mb-1">{t('clients.email')}</label>
-          <input
+          <label htmlFor={`${fid}-email`} className="block text-sm font-medium mb-1">{t('clients.email')}</label>
+          <input id={`${fid}-email`}
             aria-invalid={fieldErrors.email ? true : undefined}
             type="email"
             value={formData.email || ''}
@@ -204,8 +205,8 @@ export default function BusinessForm({ businessId, onSuccess, onCancel }: Busine
       </div>
 
       <div>
-        <label className="block text-sm font-medium mb-1">{t('business.description')}</label>
-        <textarea
+        <label htmlFor={`${fid}-description`} className="block text-sm font-medium mb-1">{t('business.description')}</label>
+        <textarea id={`${fid}-description`}
           aria-invalid={fieldErrors.description ? true : undefined}
           value={formData.description || ''}
           onChange={(e) => setFormData({ ...formData, description: e.target.value })}
@@ -217,8 +218,8 @@ export default function BusinessForm({ businessId, onSuccess, onCancel }: Busine
       </div>
 
       <div>
-        <label className="block text-sm font-medium mb-1">{t('business.currency')}</label>
-        <select
+        <label htmlFor={`${fid}-currency`} className="block text-sm font-medium mb-1">{t('business.currency')}</label>
+        <select id={`${fid}-currency`}
           aria-invalid={fieldErrors.currency ? true : undefined}
           value={formData.currency || 'EUR'}
           onChange={(e) => setFormData({ ...formData, currency: e.target.value })}

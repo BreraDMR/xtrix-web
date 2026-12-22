@@ -6,6 +6,7 @@ import { useTranslation } from '../hooks/useTranslation'
 import { useAuthStore } from '../store/authStore'
 import { useBusinessCurrency } from '../hooks/useBusinessCurrency'
 import { formatCurrency } from '../utils/currency'
+import { localDay } from '../utils/dates'
 import { LuCircleAlert, LuCircleCheck, LuCircleX } from 'react-icons/lu'
 import ExportButton from '../components/ExportButton'
 import Tabs from '../ui/Tabs'
@@ -67,7 +68,7 @@ export default function MySalary() {
   const [activeTab, setActiveTab] = useState<'current' | 'details' | 'history' | 'export'>('current')
   const [paymentMethodFilter, setPaymentMethodFilter] = useState<string>('')
 
-  const { data: currentSalary, isLoading: isLoadingCurrent } = useQuery<SalaryCalculation>({
+  const { data: currentSalary, isLoading: isLoadingCurrent } = useQuery<SalaryCalculation | null>({
     queryKey: ['my-salary-current'],
     queryFn: async () => {
       const { data } = await api.get('/employees/me/salary/current')
@@ -317,6 +318,7 @@ export default function MySalary() {
               <h2 className="text-xl font-semibold dark:text-white">{t('salary.payments')}</h2>
               <div className="flex gap-2">
                 <select
+                  aria-label={t('salary.paymentMethod')}
                   value={paymentMethodFilter}
                   onChange={(e) => setPaymentMethodFilter(e.target.value)}
                   className="px-3 py-1 text-sm border rounded-md dark:bg-gray-700 dark:border-gray-600 dark:text-white"
@@ -463,7 +465,7 @@ export default function MySalary() {
                 { key: 'item', label: t('common.item') },
                 { key: 'value', label: t('common.value') },
               ]}
-              filename={`my-salary-${currentSalary.period_start.slice(0, 10)}`}
+              filename={`my-salary-${localDay(currentSalary.period_start)}`}
               title={t('salary.currentSalary')}
             />
             <button

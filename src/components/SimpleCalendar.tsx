@@ -173,7 +173,12 @@ export default function SimpleCalendar({ visits, onRefresh, month, onMonthChange
                 dayVisits.map((visit) => (
                   <div
                     key={visit.id}
+                    role="button"
+                    tabIndex={0}
                     onClick={() => handleVisitClick(visit)}
+                    onKeyDown={(event) => {
+                      if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); handleVisitClick(visit) }
+                    }}
                     className="cursor-pointer rounded-xl bg-[var(--workspace-fill)] p-3 transition-colors hover:bg-[var(--x-lavender)]"
                   >
                     <p className="text-sm font-medium text-gray-900 dark:text-gray-100">

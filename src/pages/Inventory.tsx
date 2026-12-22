@@ -19,6 +19,8 @@ import { useWorkspaceAccessContext } from '../hooks/useWorkspaceAccess'
 import Button from '../ui/Button'
 import Input from '../ui/Input'
 import Card from '../ui/Card'
+import Modal from '../ui/Modal'
+import SidePanel from '../ui/SidePanel'
 import { LuChevronRight, LuPlus, LuTrash2 } from 'react-icons/lu'
 
 type Product = Schema<'ProductOut'>
@@ -114,11 +116,12 @@ export default function Inventory() {
 
   const addQuantityMutation = useMutation({
     mutationFn: async ({ id, quantity }: { id: number; quantity: number }) => {
-      const { data } = await api.post(`/products/${id}/add-quantity?quantity=${quantity}`)
+      // a receipt to the main location: same stock change, but it lands in the stock journal
+      const { data } = await api.post('/stock/receipts', { product_id: id, quantity })
       return data
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['products'] })
+      for (const key of ['products', 'stock-movements', 'stock-levels']) queryClient.invalidateQueries({ queryKey: [key] })
       setAddQuantityProduct(null)
       setAddQuantityValue('')
     },
@@ -252,11 +255,9 @@ export default function Inventory() {
       )}
 
       {canManage && addQuantityProduct && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4">
-          <Card className="w-full max-w-md p-5">
-            <h3 className="mb-4 text-base font-semibold [overflow-wrap:anywhere]">
-              {t('inventory.add_quantity_to')} {addQuantityProduct.name}
-            </h3>
+        <Modal title={`${t('inventory.add_quantity_to')} ${addQuantityProduct.name}`} busy={addQuantityMutation.isPending}
+          onClose={() => { setAddQuantityProduct(null); setAddQuantityValue('') }}>
+          <div className="p-5">
             <label htmlFor="inventory-add-quantity" className="mb-1.5 block text-sm font-medium">{t('inventory.quantity')}</label>
             <Input
               id="inventory-add-quantity"
@@ -288,8 +289,8 @@ export default function Inventory() {
                 {t('common.save')}
               </Button>
             </div>
-          </Card>
-        </div>
+          </div>
+        </Modal>
       )}
 
       {/* stock by location (I4); a read-only or blocked subscription keeps just the list */}
@@ -346,18 +347,10 @@ function ProductForm({
     onSubmit(formData)
   }
 
+  // a native dialog sits above the page, a fixed overlay inside it could end up under the list
   return (
-    <div 
-      className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50"
-      onClick={onCancel}
-    >
-      <div 
-        className="ui-card rounded-lg p-6 max-w-2xl w-full max-h-[90vh] overflow-y-auto"
-        onClick={(e) => e.stopPropagation()}
-      >
-        <h3 className="text-lg font-semibold mb-4">
-          {product ? t('inventory.edit_product') : t('inventory.add_product')}
-        </h3>
+    <SidePanel title={product ? t('inventory.edit_product') : t('inventory.add_product')} onClose={onCancel}>
+      <div className="p-6">
         <form onSubmit={handleSubmit}>
           {error && <div role="alert" className="mb-4"><FormError message={error} /></div>}
           <div className="space-y-4">
@@ -503,13 +496,9 @@ function ProductForm({
           </div>
           </div>
           <div className="flex gap-2 justify-end mt-6">
-            <button
-              type="button"
-              onClick={onCancel}
-              className="px-4 py-2 text-gray-700 bg-gray-100 rounded-lg hover:bg-gray-200 dark:text-gray-300 dark:bg-gray-700 dark:hover:bg-gray-700"
-            >
+            <Button variant="secondary" onClick={onCancel}>
               {t('common.cancel')}
-            </button>
+            </Button>
             <Button
               type="submit"
               disabled={isLoading}
@@ -519,7 +508,7 @@ function ProductForm({
           </div>
         </form>
       </div>
-    </div>
+    </SidePanel>
   )
 }
 

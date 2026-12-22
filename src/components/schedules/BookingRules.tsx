@@ -120,6 +120,7 @@ export default function BookingRules({ business, canEdit }: Props) {
   const [timezone, setTimezone] = useState(business?.timezone ?? 'UTC')
   const [horizon, setHorizon] = useState(String(business?.booking_horizon_days ?? 30))
   const [lead, setLead] = useState(String(business?.booking_lead_time_minutes ?? 0))
+  const [cancelWindow, setCancelWindow] = useState(String(business?.cancel_window_hours ?? 24))
   const [error, setError] = useState<string | null>(null)
   const [saved, setSaved] = useState(false)
   const [saving, setSaving] = useState(false)
@@ -141,6 +142,11 @@ export default function BookingRules({ business, canEdit }: Props) {
       setError(t('schedule.error.leadRange'))
       return
     }
+    const windowValue = Number(cancelWindow)
+    if (!Number.isInteger(windowValue) || windowValue < 0 || windowValue > 336) {
+      setError(t('schedule.error.cancelWindowRange'))
+      return
+    }
     setSaving(true)
     setError(null)
     setSaved(false)
@@ -149,6 +155,7 @@ export default function BookingRules({ business, canEdit }: Props) {
         timezone: timezone.trim(),
         booking_horizon_days: horizonValue,
         booking_lead_time_minutes: leadValue,
+        cancel_window_hours: windowValue,
       })
       setSaved(true)
       queryClient.invalidateQueries({ queryKey: MY_BUSINESS_KEY })
@@ -216,6 +223,21 @@ export default function BookingRules({ business, canEdit }: Props) {
                 }}
               />
               <span className="mt-1 block text-xs text-[var(--workspace-muted)]">{t('schedule.rules.leadHint')}</span>
+            </label>
+            <label className="w-60 text-sm">
+              <span className="mb-1 block">{t('schedule.rules.cancelWindow')}</span>
+              <Input
+                type="number"
+                min={0}
+                max={336}
+                value={cancelWindow}
+                disabled={!canEdit}
+                onChange={(event) => {
+                  setCancelWindow(event.target.value)
+                  setSaved(false)
+                }}
+              />
+              <span className="mt-1 block text-xs text-[var(--workspace-muted)]">{t('schedule.rules.cancelWindowHint')}</span>
             </label>
           </div>
         )}

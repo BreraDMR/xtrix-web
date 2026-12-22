@@ -5,6 +5,8 @@ import { apiErrorMessage } from '../../api/errors'
 import { useOnboarding, useUpdateOnboarding } from '../../hooks/useOnboarding'
 import { useTranslation } from '../../hooks/useTranslation'
 import type { OnboardingStepKey } from '../../api/types'
+import { useAuthStore } from '../../store/authStore'
+import { canImportData } from '../../utils/importAccess'
 
 const STEP_ROUTE: Partial<Record<OnboardingStepKey, string>> = {
   business: '/app/business',
@@ -18,6 +20,7 @@ export default function Welcome() {
   const { t } = useTranslation()
   const { data } = useOnboarding()
   const update = useUpdateOnboarding()
+  const user = useAuthStore((state) => state.user)
 
   // nothing left to set up means nothing to welcome the user to
   if (!data || data.welcome_dismissed || (data.persona !== 'staff' && data.next_step == null)) return null
@@ -31,6 +34,8 @@ export default function Welcome() {
   const nextRoute = data.next_step ? STEP_ROUTE[data.next_step] : undefined
   const to = data.persona === 'staff' ? '/app/calendar' : nextRoute || '/app'
   const cta = data.persona === 'staff' || !nextRoute ? t('onboarding.welcome.open') : t('onboarding.welcome.start')
+  // coming from another system, the clients and visits can be brought over instead of typed in
+  const offerImport = canImportData(user) && (data.persona === 'solo' || (data.persona === 'owner' && businessDone))
 
   return (
     <Card className="mb-5 overflow-hidden p-4">
@@ -44,6 +49,11 @@ export default function Welcome() {
           <Link to={to} className="ui-button ui-button-primary" onClick={() => update.mutate({ welcome_dismissed: true })}>
             {cta}
           </Link>
+          {offerImport && (
+            <Link to="/app/import" className="ui-button ui-button-secondary" onClick={() => update.mutate({ welcome_dismissed: true })}>
+              {t('onboarding.import.cta')}
+            </Link>
+          )}
           <Button
             variant="quiet"
             onClick={() => update.mutate({ welcome_dismissed: true })}

@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState, type DragEvent, type MouseEvent as ReactMouseEvent, type TouchEvent as ReactTouchEvent } from 'react'
+import { Fragment, useEffect, useMemo, useRef, useState, type DragEvent, type MouseEvent as ReactMouseEvent, type TouchEvent as ReactTouchEvent } from 'react'
 import { format, parseISO } from 'date-fns'
 import { cs, enUS, ru } from 'date-fns/locale'
 import { useTranslation } from '../../hooks/useTranslation'
@@ -10,10 +10,14 @@ import { zonedDayKey } from '../../utils/dates'
 import { dayTimeline, timelineIso, timelineLabel } from './timeline'
 import type { DayOverlay, MinuteInterval } from './schedule'
 import type { CalendarEvent } from './chain'
-import { VISIT_STATUS_MARK } from '../../utils/statusPill'
+import { CONFIRMED_MARK, VISIT_STATUS_MARK, confirmedByClient } from '../../utils/statusPill'
 import { TOUCH_DROP, useTouchDrag, type DragPayload, type TouchDrop } from './touchDrag'
 
 export type { CalendarVisit } from './chain'
+
+// why a stretched visit was not taken: it runs into a visit or block of the same master, or past the working hours
+export type ResizeProblem = 'overlap' | 'after_hours'
+export type ResizeVisitHandler = (visitId: number, dayKey: string, endMin: number, problem?: ResizeProblem) => void
 
 export interface MovePreview {
   dayKey: string
@@ -31,6 +35,7 @@ interface DayGridProps {
   overlay?: DayOverlay
   preview?: MovePreview
   onDropVisit?: (visitId: number, dayKey: string, startMin: number) => void
+  onResizeVisit?: ResizeVisitHandler
   hourHeight?: number
   className?: string
   showHeader?: boolean
@@ -70,6 +75,8 @@ function rangeForDay(visit: CalendarEvent, dayKey: string, timeZone: string) {
 }
 
 const MIN_CARD_HEIGHT = 30
+// a stretched visit snaps to this many minutes and is never shorter
+const RESIZE_STEP = 5
 
 // overlapping events get side-by-side lanes inside a connected cluster. A card never gets
 // shorter than MIN_CARD_HEIGHT, so lanes are packed by how tall the card is drawn, not by
@@ -170,6 +177,7 @@ export default function DayGrid({
   overlay,
   preview,
   onDropVisit,
+  onResizeVisit,
   hourHeight = DEFAULT_HOUR_HEIGHT,
   className = '',
   showHeader = true,
@@ -250,6 +258,32 @@ export default function DayGrid({
     const rect = dropEvent.currentTarget.getBoundingClientRect()
     const startMin = ((dropEvent.clientY - rect.top) / hourHeight) * 60 - grabOffset - chainOffset
     onDropVisit(payload.id, dayKey, startMin)
+  }
+
+  // W3: the bottom edge of a card stretches the visit - mouse and finger through pointer events, or the keyboard.
+  // Nothing is saved here: the page shows the new time and saves it only after a confirm, like a move.
+  const [resizing, setResizing] = useState<{ key: string; endMin: number } | null>(null)
+  const resizeDrag = useRef<{ key: string; pointerId: number; startY: number; baseEnd: number; endMin: number } | null>(null)
+  const snapEnd = (event: DayEvent, endMin: number) =>
+    Math.min(timeline.minutes, Math.max(event.startMin + RESIZE_STEP, Math.round(endMin / RESIZE_STEP) * RESIZE_STEP))
+  const resizeProblem = (event: DayEvent, endMin: number): ResizeProblem | undefined => {
+    // only the newly covered minutes count: a shorter visit never runs into anything
+    if (endMin <= event.endMin) return undefined
+    const covers = (interval: { start: number; end: number }) => interval.start < endMin && interval.end > event.endMin
+    const clash = events.some((other) => other.visit.id !== event.visit.id
+      && other.visit.specialist_id === event.visit.specialist_id
+      && other.visit.status !== 'cancelled'
+      && covers({ start: other.startMin, end: other.endMin }))
+    if (clash || overlay?.blocks.some(covers)) return 'overlap'
+    const shift = overlay?.working.find((interval) => interval.start <= event.startMin && event.startMin < interval.end)
+    if (shift && endMin > shift.end) return 'after_hours'
+    return undefined
+  }
+  const finishResize = (event: DayEvent, endMin: number) => {
+    resizeDrag.current = null
+    setResizing(null)
+    if (endMin === event.endMin) return
+    onResizeVisit?.(event.visit.id, dayKey, endMin, resizeProblem(event, endMin))
   }
 
   const body = (
@@ -348,7 +382,8 @@ export default function DayGrid({
               const clientName = clientNames?.get(visit.client_id) || visit.client_name
               const serviceName = segment?.serviceName || visit.service_name
               const name = clientName || serviceName || `#${visit.id}`
-              const statusLabel = visitStatus(visit.status)
+              const confirmed = confirmedByClient(visit)
+              const statusLabel = [visitStatus(visit.status), confirmed ? t('calendar.clientConfirmed') : ''].filter(Boolean).join(' · ')
               const priceLabel = visit.price === null || visit.price === undefined
                 ? '—'
                 : formatCurrency(visit.price, currency)
@@ -376,11 +411,18 @@ export default function DayGrid({
                 `${t('visits.price')} ${priceLabel}`,
                 statusLabel,
               ].filter(Boolean).join(', ')
-              const top = (event.startMin / 60) * hourHeight
-              const height = Math.max(((event.endMin - event.startMin) / 60) * hourHeight, MIN_CARD_HEIGHT)
-              const width = 100 / event.lanes
               const blockKey = segment?.key ?? String(visit.id)
+              const stretched = resizing?.key === blockKey ? resizing.endMin : null
+              const endMin = stretched ?? event.endMin
+              const top = (event.startMin / 60) * hourHeight
+              const height = Math.max(((endMin - event.startMin) / 60) * hourHeight, MIN_CARD_HEIGHT)
+              const width = 100 / event.lanes
               const lifted = lift?.key === blockKey ? lift : null
+              // a chain is changed in the visit form; a visit running over midnight has its edge on another day
+              const realEnd = visit.date_end ? (Date.parse(visit.date_end) - timeline.start) / 60_000 : event.endMin
+              // a chain (several items) is stretched item by item in the visit form, never here
+              const resizable = Boolean(onResizeVisit) && !segment?.isChain && (visit.items?.length ?? 0) <= 1 && !lifted
+                && Date.parse(visit.date_start) >= timeline.start && realEnd <= timeline.minutes
               const style = {
                 top,
                 height,
@@ -407,18 +449,73 @@ export default function DayGrid({
                     className={`block truncate text-[11px] font-semibold leading-tight ${segment?.isChain ? 'pr-6' : ''}`}
                   >
                     <span data-status-mark aria-hidden="true" className="mr-1">
-                      {VISIT_STATUS_MARK[visit.status ?? ''] ?? VISIT_STATUS_MARK.planned}
+                      {confirmed ? CONFIRMED_MARK : VISIT_STATUS_MARK[visit.status ?? ''] ?? VISIT_STATUS_MARK.planned}
                     </span>
                     {name}
                   </span>
                   <span className="block truncate text-[10px] leading-tight opacity-80">{detail}</span>
                 </>
               )
+              const duration = endMin - event.startMin
+              const handle = resizable ? (
+                <div
+                  role="slider"
+                  tabIndex={0}
+                  aria-label={`${t('calendar.resizeTitle')}: ${name}`}
+                  aria-orientation="vertical"
+                  aria-valuemin={RESIZE_STEP}
+                  aria-valuemax={timeline.minutes - event.startMin}
+                  aria-valuenow={duration}
+                  aria-valuetext={`${duration} ${t('services.min')}`}
+                  title={t('calendar.resizeHint')}
+                  data-resize-handle={visit.id}
+                  className="absolute z-20 flex h-3 cursor-ns-resize touch-none select-none items-center justify-center rounded-b-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--workspace-accent)]"
+                  style={{ top: top + height - 8, left: style.left, width: style.width }}
+                  onPointerDown={(pointerEvent) => {
+                    if (pointerEvent.button > 0) return
+                    pointerEvent.preventDefault()
+                    pointerEvent.stopPropagation()
+                    pointerEvent.currentTarget.setPointerCapture?.(pointerEvent.pointerId)
+                    resizeDrag.current = { key: blockKey, pointerId: pointerEvent.pointerId, startY: pointerEvent.clientY,
+                      baseEnd: event.endMin, endMin: event.endMin }
+                    setResizing({ key: blockKey, endMin: event.endMin })
+                  }}
+                  onPointerMove={(pointerEvent) => {
+                    const drag = resizeDrag.current
+                    if (!drag || drag.key !== blockKey || drag.pointerId !== pointerEvent.pointerId) return
+                    drag.endMin = snapEnd(event, drag.baseEnd + ((pointerEvent.clientY - drag.startY) / hourHeight) * 60)
+                    setResizing({ key: blockKey, endMin: drag.endMin })
+                  }}
+                  onPointerUp={(pointerEvent) => {
+                    const drag = resizeDrag.current
+                    if (!drag || drag.key !== blockKey || drag.pointerId !== pointerEvent.pointerId) return
+                    finishResize(event, drag.endMin)
+                  }}
+                  onPointerCancel={() => { resizeDrag.current = null; setResizing(null) }}
+                  onKeyDown={(keyEvent) => {
+                    if (keyEvent.key === 'ArrowDown' || keyEvent.key === 'ArrowUp') {
+                      keyEvent.preventDefault()
+                      const step = (keyEvent.shiftKey ? 3 : 1) * RESIZE_STEP * (keyEvent.key === 'ArrowDown' ? 1 : -1)
+                      setResizing({ key: blockKey, endMin: snapEnd(event, endMin + step) })
+                    } else if (keyEvent.key === 'Enter' && stretched !== null) {
+                      keyEvent.preventDefault()
+                      finishResize(event, stretched)
+                    } else if (keyEvent.key === 'Escape' && stretched !== null) {
+                      keyEvent.preventDefault()
+                      keyEvent.stopPropagation()
+                      setResizing(null)
+                    }
+                  }}
+                  onBlur={() => { if (!resizeDrag.current && stretched !== null) setResizing(null) }}
+                >
+                  <span aria-hidden="true" className="h-1 w-6 rounded-full bg-current opacity-40" />
+                </div>
+              ) : null
 
               if (!onSelectVisit) {
                 return (
+                  <Fragment key={segment?.key ?? visit.id}>
                   <div
-                    key={segment?.key ?? visit.id}
                     data-visit-id={visit.id}
                     data-status={visit.status ?? 'planned'}
                     draggable={Boolean(onDropVisit)}
@@ -431,11 +528,13 @@ export default function DayGrid({
                   >
                     {content}
                   </div>
+                  {handle}
+                  </Fragment>
                 )
               }
               return (
+                <Fragment key={segment?.key ?? visit.id}>
                 <button
-                  key={segment?.key ?? visit.id}
                   type="button"
                   data-visit-id={visit.id}
                   data-status={visit.status ?? 'planned'}
@@ -450,6 +549,8 @@ export default function DayGrid({
                 >
                   {content}
                 </button>
+                {handle}
+                </Fragment>
               )
         })}
       </div>

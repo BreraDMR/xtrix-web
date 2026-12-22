@@ -1,11 +1,12 @@
-import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react'
+import { useEffect, useId, useRef, useState, type FormEvent, type ReactNode } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import axios from 'axios'
 
 import api from '../../api/client'
 import { useLinkToken } from '../../hooks/useLinkToken'
-import { apiErrorMessage, apiErrorStatus } from '../../api/errors'
+import { apiErrorMessage, apiErrorStatus, isSalonPaused } from '../../api/errors'
 import PublicShell from '../../components/public/PublicShell'
+import SalonPaused from '../../components/public/SalonPaused'
 import LoadingSpinner from '../../components/LoadingSpinner'
 import FormError from '../../components/FormError'
 import { INTL_LOCALE } from '../../components/booking/intl'
@@ -243,6 +244,7 @@ export default function QuestionnairePage() {
 
 function QuestionnaireSession({ token }: { token: string | null }) {
   const { t, locale } = useTranslation()
+  const fid = useId()
   const [answers, setAnswers] = useState<AnswerMap>(() => readDraft(token))
   const [errors, setErrors] = useState<Record<string, string>>({})
   const [submitError, setSubmitError] = useState('')
@@ -344,6 +346,7 @@ function QuestionnaireSession({ token }: { token: string | null }) {
 
   if (formQuery.isError) {
     if (apiErrorStatus(formQuery.error) === 404) return <Unavailable />
+    if (isSalonPaused(formQuery.error)) return <PublicFrame><SalonPaused /></PublicFrame>
     return (
       <PublicFrame>
         <section
@@ -403,6 +406,7 @@ function QuestionnaireSession({ token }: { token: string | null }) {
       case 'text':
         return (
           <input
+            aria-labelledby={`${fid}-q-${field.key}`}
             type="text"
             maxLength={field.max_length}
             value={typeof value === 'string' ? value : ''}
@@ -415,6 +419,7 @@ function QuestionnaireSession({ token }: { token: string | null }) {
       case 'long_text':
         return (
           <textarea
+            aria-labelledby={`${fid}-q-${field.key}`}
             rows={4}
             maxLength={field.max_length}
             value={typeof value === 'string' ? value : ''}
@@ -531,7 +536,7 @@ function QuestionnaireSession({ token }: { token: string | null }) {
             const code = errors[field.key]
             return (
               <div key={field.key} className="rounded-xl border border-[var(--workspace-line)] p-4">
-                <p className="text-sm font-medium">
+                <p id={`${fid}-q-${field.key}`} className="text-sm font-medium">
                   {field.label}
                   {field.required && <span className="ml-1 text-[var(--tint-red-ink)]">*</span>}
                 </p>

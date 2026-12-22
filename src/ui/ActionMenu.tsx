@@ -71,7 +71,7 @@ export default function ActionMenu({ label, items, className = '' }: {
         const Icon = item.icon
         return <button key={item.key} ref={node => { itemRefs.current[index] = node }} type="button" role="menuitem" tabIndex={-1}
           onClick={() => { close(false); item.onSelect() }}
-          className="flex w-full items-center gap-2 rounded-[calc(var(--radius-control)-2px)] px-3 py-2 text-left text-sm text-[var(--workspace-ink)] hover:bg-[var(--workspace-fill)] focus:bg-[var(--workspace-fill)] focus:outline-none">
+          className="flex w-full items-center gap-2 rounded-[calc(var(--radius-control)-2px)] px-3 py-2 text-left text-sm text-[var(--workspace-ink)] hover:bg-[var(--workspace-fill)] focus:bg-[var(--workspace-fill)]">
           {Icon && <Icon className="h-4 w-4 text-[var(--workspace-muted)]" />}
           {item.label}
         </button>

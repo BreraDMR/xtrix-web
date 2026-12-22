@@ -12,20 +12,30 @@ import type { TranslationKey } from '../../i18n/translations'
 
 const MODES: MaterialsMode[] = ['none', 'full', 'commission']
 
-// Owner-only: how payroll treats materials and tips (F1.1). A period keeps the rules it was first counted with.
+// Owner-only: how payroll treats materials, tips (F1.1) and product sales (R1). A period keeps the rules it was first counted with.
 export default function PayrollSettingsCard() {
   const { t } = useTranslation()
   const { data: settings } = usePayrollSettings()
   const update = useUpdatePayrollSettings()
   const [share, setShare] = useState('')
+  const [salesShare, setSalesShare] = useState('')
 
   useEffect(() => {
-    if (settings) setShare(String(settings.tips_share))
+    if (settings) {
+      setShare(String(settings.tips_share))
+      setSalesShare(String(settings.sales_share))
+    }
   }, [settings])
 
   if (!settings) return null
   const shareValue = Number(share)
-  const shareValid = share.trim() !== '' && Number.isFinite(shareValue) && shareValue >= 0 && shareValue <= 100
+  const percentValid = (raw: string) => {
+    const value = Number(raw)
+    return raw.trim() !== '' && Number.isFinite(value) && value >= 0 && value <= 100
+  }
+  const shareValid = percentValid(share)
+  const salesValue = Number(salesShare)
+  const salesValid = percentValid(salesShare)
 
   return (
     <Card id="settings-payroll" className="scroll-mt-6 p-5 sm:p-6 target:border-[var(--workspace-accent)]">
@@ -86,6 +96,21 @@ export default function PayrollSettingsCard() {
             </div>
           </div>
         )}
+        <div>
+          <label htmlFor="payroll-sales-share" className="text-sm font-medium text-[var(--workspace-ink)]">
+            {t('settings.payroll_sales_share')}
+          </label>
+          <p className="text-xs text-[var(--workspace-muted)]">{t('settings.payroll_sales_share_description')}</p>
+          <div className="mt-1 flex gap-2">
+            <Input id="payroll-sales-share" type="number" min={0} max={100} step="0.01" value={salesShare}
+                   aria-invalid={!salesValid} onChange={(e) => setSalesShare(e.target.value)} className="w-32" />
+            <Button variant="secondary" aria-label={t('settings.payroll_sales_share_save')}
+                    disabled={!salesValid || update.isPending || salesValue === settings.sales_share}
+                    onClick={() => update.mutate({ sales_share: salesValue })}>
+              {t('common.save')}
+            </Button>
+          </div>
+        </div>
         {update.isSuccess && <p className="text-sm text-[var(--tint-green-ink)]">{t('settings.saved')}</p>}
         {update.isError && (
           <p className="text-sm text-[var(--tint-red-ink)]">{apiErrorMessage(update.error, t('settings.error_saving'))}</p>

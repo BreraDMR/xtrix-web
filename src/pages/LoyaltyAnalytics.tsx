@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useId } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import { useTranslation } from '../hooks/useTranslation'
 import api from '../api/client'
@@ -7,6 +7,7 @@ import LoadingSpinner from '../components/LoadingSpinner'
 import { dayEnd, dayStart, today } from '../utils/dates'
 
 export default function LoyaltyAnalytics() {
+  const fid = useId()
   const { t } = useTranslation()
   const [dateFrom, setDateFrom] = useState<string>(() => {
     const now = new Date()
@@ -61,8 +62,8 @@ export default function LoyaltyAnalytics() {
       <div className="ui-card p-4 rounded-lg">
         <div className="flex flex-wrap gap-4 items-end">
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1 dark:text-gray-300">{t('analytics.date_from')}</label>
-            <input
+            <label htmlFor={`${fid}-date_from`} className="block text-sm font-medium text-gray-700 mb-1 dark:text-gray-300">{t('analytics.date_from')}</label>
+            <input id={`${fid}-date_from`}
               type="date"
               value={dateFrom}
               onChange={(e) => setDateFrom(e.target.value)}
@@ -70,8 +71,8 @@ export default function LoyaltyAnalytics() {
             />
           </div>
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1 dark:text-gray-300">{t('analytics.date_to')}</label>
-            <input
+            <label htmlFor={`${fid}-date_to`} className="block text-sm font-medium text-gray-700 mb-1 dark:text-gray-300">{t('analytics.date_to')}</label>
+            <input id={`${fid}-date_to`}
               type="date"
               value={dateTo}
               onChange={(e) => setDateTo(e.target.value)}
@@ -135,12 +136,12 @@ export default function LoyaltyAnalytics() {
         <LoadingSpinner />
       ) : topClients?.clients && topClients.clients.length > 0 ? (
         <div className="ui-card p-6 rounded-xl">
-          <h2 className="text-2xl font-bold text-gray-900 mb-4 dark:text-gray-100">Top Clients</h2>
+          <h2 className="text-2xl font-bold text-gray-900 mb-4 dark:text-gray-100">{t('loyalty.topClients')}</h2>
           <div className="overflow-x-auto">
             <table className="min-w-full divide-y divide-gray-200 dark:divide-gray-700">
               <thead className="bg-gray-50 dark:bg-gray-900">
                 <tr>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase dark:text-gray-400">Client</th>
+                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase dark:text-gray-400">{t('loyalty.client')}</th>
                   <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase dark:text-gray-400">{t('loyalty.points')}</th>
                   <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase dark:text-gray-400">{t('loyalty.cashback')}</th>
                 </tr>
@@ -170,15 +171,15 @@ export default function LoyaltyAnalytics() {
         <LoadingSpinner />
       ) : promotions?.promotions && promotions.promotions.length > 0 ? (
         <div className="ui-card p-6 rounded-xl">
-          <h2 className="text-2xl font-bold text-gray-900 mb-4 dark:text-gray-100">Promotion Effectiveness</h2>
+          <h2 className="text-2xl font-bold text-gray-900 mb-4 dark:text-gray-100">{t('loyalty.promotionEffect')}</h2>
           <div className="overflow-x-auto">
             <table className="min-w-full divide-y divide-gray-200 dark:divide-gray-700">
               <thead className="bg-gray-50 dark:bg-gray-900">
                 <tr>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase dark:text-gray-400">Promotion</th>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase dark:text-gray-400">Usage Count</th>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase dark:text-gray-400">Unique Clients</th>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase dark:text-gray-400">{t('loyalty.points')} Awarded</th>
+                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase dark:text-gray-400">{t('loyalty.promotion')}</th>
+                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase dark:text-gray-400">{t('loyalty.usageCount')}</th>
+                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase dark:text-gray-400">{t('loyalty.uniqueClients')}</th>
+                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase dark:text-gray-400">{t('loyalty.pointsAwarded')}</th>
                 </tr>
               </thead>
               <tbody className="bg-white divide-y divide-gray-200 dark:bg-gray-800 dark:divide-gray-700">

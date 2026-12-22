@@ -35,6 +35,8 @@ it('shows the locations, the journal and the sales', async () => {
   expect(within(screen.getByRole('region', { name: 'Stock journal' })).getByText(/Receipt/)).toBeInTheDocument()
   const sales = screen.getByRole('region', { name: 'Sales' })
   expect(within(sales).getByText(/Hair oil/)).toBeInTheDocument()
+  // the sign like every other amount, not the code
+  expect(within(sales).getByText(/500\.00 Kč/)).toBeInTheDocument()
 })
 
 it('adds a location', async () => {

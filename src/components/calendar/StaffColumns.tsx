@@ -5,6 +5,7 @@ import DayGrid, {
   HourAxis,
   type CalendarVisit,
   type MovePreview,
+  type ResizeVisitHandler,
 } from './DayGrid'
 import { expandVisit, type CalendarEvent } from './chain'
 import { zonedDayKey } from '../../utils/dates'
@@ -30,6 +31,7 @@ interface StaffColumnsProps {
   onSelectVisit?: (visit: CalendarVisit) => void
   preview?: MovePreview
   onDropVisit?: (visitId: number, dayKey: string, startMin: number) => void
+  onResizeVisit?: ResizeVisitHandler
   hourHeight?: number
 }
 
@@ -48,6 +50,7 @@ export default function StaffColumns({
   onSelectVisit,
   preview,
   onDropVisit,
+  onResizeVisit,
   hourHeight = 64,
 }: StaffColumnsProps) {
   const { t } = useTranslation()
@@ -181,6 +184,7 @@ export default function StaffColumns({
                     overlay={overlays.get(column.id)}
                     preview={preview}
                     onDropVisit={onDropVisit}
+                    onResizeVisit={onResizeVisit}
                     hourHeight={hourHeight}
                     showHeader={false}
                     showAxis={false}

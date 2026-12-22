@@ -40,10 +40,11 @@ function answerText(field: QuestionnaireField, value: unknown, yes: string, no: 
 export default function QuestionnaireAnswers({ visitId, serviceId }: QuestionnaireAnswersProps) {
   const { t, locale } = useTranslation()
 
-  const { data, isLoading, isError, error, refetch } = useQuery<QuestionnaireAnswersOut>({
+  // null - the guest has not answered yet (R4: an empty answer, no longer a 404)
+  const { data, isLoading, isError, error, refetch } = useQuery<QuestionnaireAnswersOut | null>({
     queryKey: ['visit-questionnaire', visitId],
     queryFn: async () => {
-      const { data } = await api.get<QuestionnaireAnswersOut>(`/visits/${visitId}/questionnaire`)
+      const { data } = await api.get<QuestionnaireAnswersOut | null>(`/visits/${visitId}/questionnaire`)
       return data
     },
     retry: false,
@@ -90,7 +91,7 @@ export default function QuestionnaireAnswers({ visitId, serviceId }: Questionnai
     )
   }
 
-  if (!data) return null
+  if (!data) return <QuestionnaireLink visitId={visitId} serviceId={serviceId} />
 
   return (
     <section className="border-t border-gray-200 pt-4 dark:border-gray-700">

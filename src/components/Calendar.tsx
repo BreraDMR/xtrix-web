@@ -3,6 +3,7 @@ import { format } from 'date-fns'
 import { ru } from 'date-fns/locale'
 import { cs } from 'date-fns/locale'
 import { enUS } from 'date-fns/locale'
+import { shortWeekday } from '../utils/dates'
 import { useQueryClient } from '@tanstack/react-query'
 import VisitForm from './VisitForm'
 import { useTranslation } from '../hooks/useTranslation'
@@ -107,7 +108,7 @@ export default function Calendar({ visits, onRefresh, month, onMonthChange }: Ca
     const days = []
     for (let i = 0; i < 7; i++) {
       const date = new Date(2024, 0, i + 1)
-      days.push(format(date, 'EEE', { locale: dateLocale }))
+      days.push(shortWeekday(date, dateLocale))
     }
     return days
   }, [dateLocale])
@@ -174,7 +175,14 @@ export default function Calendar({ visits, onRefresh, month, onMonthChange }: Ca
               return (
                 <div
                   key={idx}
+                  role="button"
+                  tabIndex={0}
+                  aria-pressed={Boolean(isSelected)}
+                  aria-label={`${format(day, 'EEEE, d MMMM yyyy', { locale: dateLocale })}: ${dayVisits.length}`}
                   onClick={() => handleDateClick(day)}
+                  onKeyDown={(event) => {
+                    if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); handleDateClick(day) }
+                  }}
                   className={`p-2 min-h-[80px] border dark:border-gray-700 rounded cursor-pointer transition-colors ${
                     !isCurrentMonth ? 'text-gray-400' : ''
                   } ${isSelected ? 'bg-[var(--workspace-accent-soft)] border-[var(--workspace-accent-line)]' : isToday ? 'bg-gray-50 border-gray-300 dark:bg-gray-900 dark:border-gray-600' : 'hover:bg-gray-50 dark:hover:bg-gray-700'}`}

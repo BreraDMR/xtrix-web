@@ -1,5 +1,6 @@
 import axios from 'axios'
-import translations, { type TranslationKey } from '../i18n/translations'
+import type { TranslationKey } from '../i18n/translations'
+import { translate } from '../i18n/runtime'
 import { useLocaleStore } from '../store/localeStore'
 
 // The API wraps every error as { error: { message, status_code, type?, detail? } }. Most messages
@@ -32,7 +33,7 @@ interface ApiErrorBody {
 // plain function, not a hook: errors get turned into text inside callbacks
 function tr(key: TranslationKey, params: Record<string, unknown> = {}): string {
   const locale = useLocaleStore.getState().locale
-  let text = translations[key]?.[locale] || translations[key]?.en || key
+  let text = translate(key, locale) || key
   for (const [name, value] of Object.entries(params)) {
     text = text.split(`{${name}}`).join(Array.isArray(value) ? value.join(', ') : String(value))
   }
@@ -221,6 +222,22 @@ function accessMessage(err: unknown): string | undefined {
   if (detail?.code === 'visit_limit_reached' && typeof detail.limit === 'number') return tr('errors.visitLimit', { limit: detail.limit })
   const key = detail?.code ? ACCESS_CODE_KEYS[detail.code] : undefined
   return key ? tr(key) : undefined
+}
+
+// Public links of a salon whose subscription ran out answer 402. That is not a network failure
+// the visitor can retry: the salon is simply not taking bookings here right now.
+export function isSalonPaused(err: unknown): boolean {
+  return apiErrorStatus(err) === 402
+}
+
+// The booking card's 402 keeps the salon's public name and contacts so the guest can still reach it.
+export type PausedSalon = { name: string; address?: string | null; phone?: string | null; email?: string | null }
+
+export function pausedSalon(err: unknown): PausedSalon | null {
+  if (!isSalonPaused(err)) return null
+  const salon = (errorObject(err)?.detail as { salon?: unknown } | undefined)?.salon
+  if (!salon || typeof salon !== 'object' || typeof (salon as PausedSalon).name !== 'string') return null
+  return salon as PausedSalon
 }
 
 export function apiErrorMessage(err: unknown, fallback: string): string {

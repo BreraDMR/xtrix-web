@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useId } from 'react'
 
 interface FilterOption {
   label: string
@@ -18,6 +18,7 @@ interface FilterPanelProps {
 }
 
 export default function FilterPanel({ filters, onReset }: FilterPanelProps) {
+  const fid = useId()
   const [isOpen, setIsOpen] = useState(false)
 
   const hasActiveFilters = Object.values(filters).some((f) => f.value !== null)
@@ -70,10 +71,10 @@ export default function FilterPanel({ filters, onReset }: FilterPanelProps) {
             <div className="space-y-4">
               {Object.entries(filters).map(([key, filter]) => (
                 <div key={key}>
-                  <label className="mb-1.5 block text-xs font-semibold text-[var(--workspace-muted)]">
+                  <label htmlFor={`${fid}-${key}`} className="mb-1.5 block text-xs font-semibold text-[var(--workspace-muted)]">
                     {filter.label}
                   </label>
-                  <select
+                  <select id={`${fid}-${key}`}
                     value={filter.value || ''}
                     onChange={(e) => filter.onChange(e.target.value || null)}
                     className="w-full px-3 py-2 border rounded-md"

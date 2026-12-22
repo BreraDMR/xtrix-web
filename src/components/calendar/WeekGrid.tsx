@@ -5,10 +5,11 @@ import DayGrid, {
   HourAxis,
   type CalendarVisit,
   type MovePreview,
+  type ResizeVisitHandler,
 } from './DayGrid'
 import { chainOverview } from './chain'
 import { addCalendarDays, calendarDate, dayTimeline } from './timeline'
-import { zonedDayKey } from '../../utils/dates'
+import { shortWeekday, zonedDayKey } from '../../utils/dates'
 import { useGridViewport } from './viewport'
 import OffscreenHint from './OffscreenHint'
 import { useTranslation } from '../../hooks/useTranslation'
@@ -22,6 +23,7 @@ interface WeekGridProps {
   onSelectVisit?: (visit: CalendarVisit) => void
   preview?: MovePreview
   onDropVisit?: (visitId: number, dayKey: string, startMin: number) => void
+  onResizeVisit?: ResizeVisitHandler
   hourHeight?: number
 }
 
@@ -35,6 +37,7 @@ export default function WeekGrid({
   onSelectVisit,
   preview,
   onDropVisit,
+  onResizeVisit,
   hourHeight = 64,
 }: WeekGridProps) {
   const { t } = useTranslation()
@@ -96,7 +99,7 @@ export default function WeekGrid({
                   isToday ? 'text-[var(--workspace-accent)]' : 'text-[var(--workspace-ink)]'
                 }`}
               >
-                {format(parseISO(zonedDayKey(date, zone)), 'EEE d', { locale: dateLocale })}
+                {`${shortWeekday(parseISO(zonedDayKey(date, zone)), dateLocale)} ${format(parseISO(zonedDayKey(date, zone)), 'd')}`}
               </div>
             )
           })}
@@ -118,6 +121,7 @@ export default function WeekGrid({
                 onSelectVisit={onSelectVisit}
                 preview={preview}
                 onDropVisit={onDropVisit}
+                    onResizeVisit={onResizeVisit}
                 hourHeight={hourHeight}
                 showHeader={false}
                 showAxis={variedDays}

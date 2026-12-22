@@ -11,6 +11,7 @@ import { useLabels } from '../../i18n/labels'
 import { useLocaleStore } from '../../store/localeStore'
 import { useBusinessCurrency } from '../../hooks/useBusinessCurrency'
 import { formatCurrency } from '../../utils/currency'
+import { INTL_LOCALE } from '../booking/intl'
 import { isoToZonedWallTime, zonedWallTimeToIso } from '../../utils/dates'
 import { dayTimeline, timelineLabel } from './timeline'
 import type { CalendarVisit } from './DayGrid'
@@ -76,6 +77,12 @@ export default function VisitDetailsDialog({
   // a no-show only makes sense once the visit should have begun; the API checks it too
   const started = new Date(visit.date_start).getTime() <= Date.now()
   const status = visit.status ?? 'planned'
+  // the client confirms by the booking link or a Telegram button; a planned visit without it is one to call about
+  const confirmedAt = visit.client_confirmed_at
+    ? new Intl.DateTimeFormat(INTL_LOCALE[locale], { dateStyle: 'medium', timeStyle: 'short', timeZone }).format(new Date(visit.client_confirmed_at))
+    : null
+  const confirmation = confirmedAt ? `${t('calendar.clientConfirmed')} · ${confirmedAt}`
+    : status === 'planned' ? t('calendar.clientNotConfirmed') : null
   const attendanceAction: { label: string; body: Record<string, unknown> } | null =
     status === 'no_show' ? { label: t('calendar.undoNoShow'), body: { status: 'planned' } }
       : status === 'cancelled' ? (visit.late_cancel
@@ -195,6 +202,12 @@ export default function VisitDetailsDialog({
               )}
             </dd>
           </div>
+          {confirmation && (
+            <div className={row}>
+              <dt className={term}>{t('calendar.confirmation')}</dt>
+              <dd className="min-w-0">{confirmation}</dd>
+            </div>
+          )}
           <div className={row}>
             <dt className={term}>{t('visits.price')}</dt>
             <dd className="min-w-0 tabular-nums">{price}</dd>

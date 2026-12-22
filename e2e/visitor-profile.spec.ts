@@ -95,7 +95,7 @@ for (const locale of ['en', 'ru', 'cs'] as const) {
         const digest = createHash('sha256').update(current.token).digest('hex')
         sql(`UPDATE visitor_sessions SET created_at=now() at time zone 'utc' - interval '6 minutes' WHERE token_hash='${digest}'`)
         await page.goto(proofLink(f.newEmail)!)
-        expect(new URL(page.url()).hash).toBe('')
+        await expect.poll(() => new URL(page.url()).hash).toBe('')
         const staleConfirm = page.waitForResponse(r => r.url() === `${apiUrl}/visitor/auth/email/change/confirm`)
         await page.getByRole('button', { name: t('visitor.email.confirm'), exact: true }).click()
         expect((await staleConfirm).status()).toBe(403)

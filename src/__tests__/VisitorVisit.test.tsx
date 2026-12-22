@@ -18,7 +18,7 @@ const visit: Schema<'VisitorHistoryVisit'> = {
     { id: 1, position: 0, service_name: 'Haircut', staff_name: 'Eva', start: '2030-11-20T09:00:00Z', end: '2030-11-20T10:00:00Z', duration_minutes: 60, price: { amount: '650.00', currency: 'CZK' } },
     { id: 2, position: 1, service_name: 'Styling', staff_name: 'Eva', start: '2030-11-20T10:00:00Z', end: '2030-11-20T10:30:00Z', duration_minutes: 30, price: null },
   ],
-  business: { name: 'Salon Anna', address: 'Main 1, Prague', phone: '+420 600 000 000', email: 'hi@anna.cz', timezone: 'Europe/Prague' },
+  business: { name: 'Salon Anna', address: 'Main 1, Prague', phone: '+420 600 000 000', email: 'hi@anna.cz', timezone: 'Europe/Prague', cancel_window_hours: 24 },
 }
 const allowed = { allowed: true, reason: null }
 const actions = (overrides: Partial<Schema<'VisitorBookingActions'>> = {}): Reply => ({ status: 200, data: {

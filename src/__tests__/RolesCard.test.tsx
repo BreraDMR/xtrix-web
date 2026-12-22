@@ -62,3 +62,13 @@ it('edits and removes a salon role, and says when it is still in use', async () 
   await userEvent.click(within(row('Front desk')).getByRole('button', { name: 'Remove' }))
   expect(await screen.findByRole('alert')).toHaveTextContent('Staff still have this role')
 })
+
+it('says in the list which roles hide contacts or amounts', async () => {
+  body.roles.push({ ref: 'custom:8', id: 8, name: 'Quiet', builtin: false, sections: all('none'), hide_contacts: false,
+    hide_amounts: true })
+  renderWithProviders(<RolesCard />)
+  await screen.findByText('Front desk')
+  expect(within(row('Front desk')).getByText(/Phone and e-mail hidden/)).toBeInTheDocument()
+  expect(within(row('Quiet')).getByText(/Amounts hidden/)).toBeInTheDocument()
+  expect(within(row('Master')).queryByText(/hidden/)).not.toBeInTheDocument()
+})

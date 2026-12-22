@@ -7,6 +7,7 @@ import Button from '../ui/Button'
 import StatusBadge from '../ui/StatusBadge'
 import type { SalaryDiscrepancies, SalaryLineOut } from '../api/types'
 import type { TranslationKey } from '../i18n/translations'
+import { localDay } from '../utils/dates'
 
 export interface StatementSalary {
   id: number
@@ -56,7 +57,7 @@ export default function SalaryStatement({ salary, manager, onChanged }: {
       const url = URL.createObjectURL(data as Blob)
       const link = document.createElement('a')
       link.href = url
-      link.download = `salary-${salary.period_start.slice(0, 10)}.pdf`
+      link.download = `salary-${localDay(salary.period_start)}.pdf`
       document.body.appendChild(link)
       link.click()
       link.remove()

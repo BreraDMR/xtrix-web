@@ -16,6 +16,8 @@ interface SpecialistTypeSelectorProps {
   onChange: (value: string) => void
   required?: boolean
   disabled?: boolean
+  // the select's id, for a <label htmlFor> outside
+  id?: string
 }
 
 export default function SpecialistTypeSelector({
@@ -23,11 +25,12 @@ export default function SpecialistTypeSelector({
   onChange,
   required = false,
   disabled = false,
+  id = 'specialist_type',
 }: SpecialistTypeSelectorProps) {
   const { t, locale } = useTranslation()
   const [typesData, setTypesData] = useState<SpecialistTypesResponse | null>(null)
   const [loading, setLoading] = useState(true)
-  const [error, setError] = useState<string | null>(null)
+  const [error, setError] = useState(false)
 
   useEffect(() => {
     loadTypes()
@@ -40,7 +43,7 @@ export default function SpecialistTypeSelector({
       setTypesData(data)
     } catch (err) {
       console.error('Failed to load specialist types:', err)
-      setError('Failed to load specialist types')
+      setError(true)
     } finally {
       setLoading(false)
     }
@@ -57,7 +60,7 @@ export default function SpecialistTypeSelector({
   if (error || !typesData) {
     return (
       <div className="w-full px-4 py-3 border border-[color-mix(in_srgb,var(--tint-red-ink)_30%,transparent)] rounded-lg bg-[var(--tint-red)] text-[var(--tint-red-ink)]">
-        {error || t('common.error')}
+        {t(error ? 'specialistProfile.typesLoadError' : 'common.error')}
       </div>
     )
   }
@@ -65,6 +68,7 @@ export default function SpecialistTypeSelector({
   return (
     <div className="space-y-2">
       <select
+        id={id}
         value={value || ''}
         onChange={(e) => onChange(e.target.value)}
         required={required}

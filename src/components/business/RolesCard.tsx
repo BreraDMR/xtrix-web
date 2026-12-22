@@ -91,9 +91,13 @@ export default function RolesCard() {
             <div className="min-w-0">
               <span className="break-words font-medium text-[var(--workspace-ink)]">{roleName(role)}</span>
               <span className="block text-xs text-[var(--workspace-muted)]">
-                {sections.filter((s) => role.sections[s] && role.sections[s] !== 'none')
-                  .map((s) => `${sectionName(s)}: ${t(`roles.level.${role.sections[s]}` as TranslationKey)}`).join(' · ')
-                  || t('roles.nothing')}
+                {[
+                  sections.filter((s) => role.sections[s] && role.sections[s] !== 'none')
+                    .map((s) => `${sectionName(s)}: ${t(`roles.level.${role.sections[s]}` as TranslationKey)}`).join(' · ')
+                    || t('roles.nothing'),
+                  ...(role.hide_contacts ? [t('roles.contactsHidden')] : []),
+                  ...(role.hide_amounts ? [t('roles.amountsHidden')] : []),
+                ].join(' · ')}
               </span>
             </div>
             {!role.builtin && (

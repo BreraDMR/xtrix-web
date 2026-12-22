@@ -1,10 +1,6 @@
 import QueryError from '../components/QueryError'
 import { useState, useEffect } from 'react'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
-import { format, parseISO, startOfDay, endOfDay } from 'date-fns'
-import { ru } from 'date-fns/locale'
-import { cs } from 'date-fns/locale'
-import { enUS } from 'date-fns/locale'
 import api from '../api/client'
 import VisitForm from '../components/VisitForm'
 import Input from '../ui/Input'
@@ -26,7 +22,9 @@ import { useBusinessCurrency } from '../hooks/useBusinessCurrency'
 import { formatCurrency } from '../utils/currency'
 import { SortConfig } from '../utils/table'
 import type { VisitOut, Schema } from '../api/types'
-import { today } from '../utils/dates'
+import { today, zonedWallTimeToIso } from '../utils/dates'
+import { addCalendarDays } from '../components/calendar/timeline'
+import { useMyBusiness } from '../hooks/useMyBusiness'
 import { allPages } from '../api/allPages'
 import { useAuthStore } from '../store/authStore'
 import { useMediaQuery } from '../hooks/useMediaQuery'
@@ -41,7 +39,14 @@ export default function Visits() {
   const access = useWorkspaceAccessContext()
   const canEdit = access === undefined || access?.crm_mode === 'full'
   
-  const dateLocale = locale === 'ru' ? ru : locale === 'cs' ? cs : enUS
+  // dates and times in the salon's zone, as the calendar and public booking show them (R3)
+  const { data: business } = useMyBusiness()
+  const timeZone = business?.timezone || Intl.DateTimeFormat().resolvedOptions().timeZone
+  const showDate = (iso: string) => new Intl.DateTimeFormat(locale, { timeZone, dateStyle: 'medium' }).format(new Date(iso))
+  const showTime = (iso: string) => new Intl.DateTimeFormat(locale, { timeZone, timeStyle: 'short' }).format(new Date(iso))
+  // the API's date_to is inclusive: the salon day ends a millisecond before the next one starts
+  const dayFrom = (day: string) => zonedWallTimeToIso(day, '00:00', timeZone)
+  const dayTo = (day: string) => new Date(Date.parse(zonedWallTimeToIso(addCalendarDays(day, 1), '00:00', timeZone)) - 1).toISOString()
   
   const { visitStatus: getStatusTranslation } = useLabels()
 
@@ -58,11 +63,15 @@ export default function Visits() {
 
   const identity = useAuthStore(state => state.sessionRevision)
   const user = useAuthStore(state => state.user)
+  // the unpaid filter shows money owed - the owner's view, as the finance page
+  const seesMoney = user?.role === 'business_owner' || user?.role === 'admin'
   const filters = {
     q: searchQuery || undefined,
-    status: statusFilter || undefined,
-    date_from: dateFrom ? startOfDay(parseISO(dateFrom)).toISOString() : undefined,
-    date_to: dateTo ? endOfDay(parseISO(dateTo)).toISOString() : undefined,
+    // "unpaid" is not a status: completed visits that are not fully paid (R2)
+    status: statusFilter && statusFilter !== 'unpaid' ? statusFilter : undefined,
+    ...(statusFilter === 'unpaid' ? { unpaid: true } : {}),
+    date_from: dateFrom ? dayFrom(dateFrom) : undefined,
+    date_to: dateTo ? dayTo(dateTo) : undefined,
     sort_by: sortConfig.key ?? 'id',
     sort_order: sortConfig.direction ?? 'asc',
   }
@@ -143,7 +152,7 @@ export default function Visits() {
               totalItems={totalItems}
               loadData={loadExport}
               columns={[
-                { key: 'date_start', label: t('visits.date'), format: (val) => format(new Date(val), 'PP', { locale: dateLocale }) },
+                { key: 'date_start', label: t('visits.date'), format: (val) => showDate(val) },
                 { key: 'service_name', label: t('visits.service') },
                 { key: 'client_name', label: t('visits.client') },
                 { key: 'status', label: t('visits.status'), format: (val) => getStatusTranslation(val) },
@@ -180,6 +189,7 @@ export default function Visits() {
                 <option value="completed">{t('visits.completed')}</option>
                 <option value="cancelled">{t('visits.cancelled')}</option>
                 <option value="no_show">{t('visits.noShow')}</option>
+                {seesMoney && <option value="unpaid">{t('visits.unpaid')}</option>}
               </Select>
             </div>
             <div className="min-w-0">
@@ -229,8 +239,8 @@ export default function Visits() {
                 <tr role="row" key={visit.id} className="hover:bg-[var(--workspace-bg)]">
                   <td role="cell" className={`${phone ? 'px-3' : 'px-4'} py-3 align-top`}>
                     <time dateTime={visit.date_start} className="flex flex-col gap-0.5">
-                      <span>{format(new Date(visit.date_start), 'PP', { locale: dateLocale })}</span>
-                      <span className="text-xs tabular-nums text-[var(--workspace-muted)]">{format(new Date(visit.date_start), 'p', { locale: dateLocale })}</span>
+                      <span>{showDate(visit.date_start)}</span>
+                      <span className="text-xs tabular-nums text-[var(--workspace-muted)]">{showTime(visit.date_start)}</span>
                     </time>
                     {phone && <StatusBadge tone={visitStatusTone(visit.status)} className="mt-1.5 gap-1 text-[11px]">{statusMark(visit.status)}{getStatusTranslation(visit.status)}</StatusBadge>}
                   </td>

@@ -157,11 +157,16 @@ test('date exceptions replace weekly windows and all schedule resources stay in 
 test('business loading failure offers retry without editable UTC fallback', async ({ page, request }) => {
   const owner = await newOwner(request)
   await openAs(page, owner, '/app/schedules')
-  await page.route('**/businesses/me', route => route.fulfill({ status: 503, contentType: 'application/json', body: JSON.stringify({ error: { message: 'Unavailable' } }) }), { times: 1 })
+  // down until we say so: the layout and the page, which loads a moment later, both ask for the business
+  let down = true
+  await page.route('**/businesses/me', route => down
+    ? route.fulfill({ status: 503, contentType: 'application/json', body: JSON.stringify({ error: { message: 'Unavailable' } }) })
+    : route.continue())
   await page.reload()
   await expect(page.getByRole('alert')).toContainText(translations['common.loadError'].en)
   await expect(page.getByRole('heading', { name: 'Monday', exact: true })).toHaveCount(0)
   await expect(page.getByText('UTC', { exact: true })).toHaveCount(0)
+  down = false
   await page.getByRole('button', { name: 'Retry', exact: true }).click()
   await expect(page.getByRole('heading', { name: 'Monday', exact: true })).toBeVisible()
 })

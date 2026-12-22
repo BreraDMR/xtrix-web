@@ -4,6 +4,7 @@ import { useQuery } from '@tanstack/react-query'
 import api from '../../api/client'
 import { apiErrorMessage } from '../../api/errors'
 import type { Schema } from '../../api/types'
+import { useMyBusiness } from '../../hooks/useMyBusiness'
 import { useTranslation } from '../../hooks/useTranslation'
 import Button from '../../ui/Button'
 import Card from '../../ui/Card'
@@ -20,6 +21,7 @@ export default function SalonsCard() {
     queryKey: ['businesses-mine'],
     queryFn: async () => (await api.get<Salon[]>('/businesses/mine')).data,
   })
+  const { data: current } = useMyBusiness()
   const [adding, setAdding] = useState(false)
   const [name, setName] = useState('')
   const [busy, setBusy] = useState(false)
@@ -45,7 +47,14 @@ export default function SalonsCard() {
     setBusy(true)
     setError('')
     try {
-      await api.post('/businesses/', { name: name.trim(), business_type: 'salon' })
+      // the new salon starts in the current one's zone and currency, not the API's UTC and EUR;
+      // the owner can still change both in its settings, which is where they land next
+      const timezone = current?.timezone || Intl.DateTimeFormat().resolvedOptions().timeZone
+      await api.post('/businesses/', {
+        name: name.trim(), business_type: 'salon',
+        ...(timezone ? { timezone } : {}),
+        ...(current?.currency ? { currency: current.currency } : {}),
+      })
       // the new salon is the one the owner works in now; its settings are the first thing to fill
       window.location.assign('/app/business')
     } catch (err) {

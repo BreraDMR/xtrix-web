@@ -140,6 +140,13 @@ describe('salary calculation marks (F1.1)', () => {
     expect(marks).not.toHaveTextContent('The payment needs checking')
   })
 
+  it('goes back to the employees instead of showing Cancel next to Edit', async () => {
+    renderPage()
+    expect(await screen.findByRole('button', { name: 'Edit Salary' })).toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: 'Cancel' })).not.toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Employees' })).toBeInTheDocument()
+  })
+
   it('names the automatic lines and does not offer to delete them', async () => {
     renderPage()
     await userEvent.click(await screen.findByRole('tab', { name: /adjustments/i }))

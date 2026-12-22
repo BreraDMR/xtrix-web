@@ -1,5 +1,5 @@
-import { format } from 'date-fns'
 import VisitTipField from './VisitTipField'
+import VisitHistory from './visits/VisitHistory'
 import { useState, useEffect, useId, useRef } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import { chainMinutes } from '../utils/chainLayout'
@@ -12,10 +12,13 @@ import { allPages } from '../api/allPages'
 import QueryError from './QueryError'
 import { useAuthStore } from '../store/authStore'
 import { useBusinessCurrency } from '../hooks/useBusinessCurrency'
+import { useMyBusiness } from '../hooks/useMyBusiness'
+import { isoToZonedWallTime, zonedWallTimeToIso } from '../utils/dates'
 import { featureIsOn, useFeatures } from '../hooks/useFeatures'
 import { formatCurrency } from '../utils/currency'
 import LoadingSpinner from './LoadingSpinner'
 import QuestionnaireAnswers from './clients/QuestionnaireAnswers'
+import VisitWork from './work/VisitWork'
 import { useTranslation } from '../hooks/useTranslation'
 import Button from '../ui/Button'
 import { LuChevronDown } from 'react-icons/lu'
@@ -71,17 +74,25 @@ function specialistsFor(service: ServiceOut): ServiceSpecialistOut[] {
 
 type VisitInstant = { wall: string; iso: string }
 
-function visitInstant(date: Date): VisitInstant {
-  return { wall: format(date, "yyyy-MM-dd'T'HH:mm"), iso: date.toISOString() }
+// W16: the form speaks the salon's wall-clock time, like the calendar, whatever zone the browser is in
+function zonedWall(iso: string, timeZone: string): string {
+  const { day, time } = isoToZonedWallTime(iso, timeZone)
+  return `${day}T${time}`
 }
 
-function resolveVisitInstant(wall: string, saved: VisitInstant | null): Date {
+function visitInstant(date: Date, timeZone: string): VisitInstant {
+  const iso = date.toISOString()
+  return { wall: zonedWall(iso, timeZone), iso }
+}
+
+function resolveVisitInstant(wall: string, saved: VisitInstant | null, timeZone: string): Date {
   if (saved?.wall === wall) return new Date(saved.iso)
-  const date = new Date(wall)
-  if (!Number.isFinite(date.getTime()) || format(date, "yyyy-MM-dd'T'HH:mm") !== wall) {
-    return new Date(NaN)
-  }
-  return date
+  const match = /^(\d{4}-\d{2}-\d{2})T(\d{2}:\d{2})$/.exec(wall)
+  if (!match) return new Date(NaN)
+  const iso = zonedWallTimeToIso(match[1], match[2], timeZone)
+  // a time the spring clock change skips doesn't exist in the salon
+  if (!Number.isFinite(new Date(iso).getTime()) || zonedWall(iso, timeZone) !== wall) return new Date(NaN)
+  return new Date(iso)
 }
 
 const VISIT_FIELDS = ['client_id', 'service_id', 'specialist_id', 'service_name', 'date_start', 'date_end', 'price', 'status', 'payment_method', 'note']
@@ -97,6 +108,9 @@ export default function VisitForm({ visitId, onSuccess, onCancel, initialDateSta
   const { t } = useTranslation()
   const { user: currentUser } = useAuthStore()
   const currency = useBusinessCurrency()
+  const { data: business } = useMyBusiness()
+  const browserZone = Intl.DateTimeFormat().resolvedOptions().timeZone
+  const timeZone = business?.timezone || browserZone
   const submitting = useRef(false)
   const [loading, setLoading] = useState(false)
   const [formError, setFormError] = useState('')
@@ -132,6 +146,8 @@ export default function VisitForm({ visitId, onSuccess, onCancel, initialDateSta
   const [clientsFailed, setClientsFailed] = useState(false)
   const [servicesLoading, setServicesLoading] = useState(false)
   const [servicesFailed, setServicesFailed] = useState(false)
+  const [serviceDetailsLoading, setServiceDetailsLoading] = useState(false)
+  const serviceRequest = useRef(0)
   const [services, setServices] = useState<ServiceOut[]>([])
   const [availableSpecialists, setAvailableSpecialists] = useState<ServiceSpecialistOut[]>([])
   const [itemsMode, setItemsMode] = useState(false)
@@ -147,8 +163,8 @@ export default function VisitForm({ visitId, onSuccess, onCancel, initialDateSta
   
   // datetime-local cannot distinguish the two copies of an autumn hour.
   const initialStart = useRef(initialDateStart ?? new Date(Math.floor(Date.now() / 60000) * 60000))
-  const startInstant = useRef<VisitInstant | null>(visitInstant(initialStart.current))
-  const endInstant = useRef<VisitInstant | null>(initialDateEnd ? visitInstant(initialDateEnd) : null)
+  const startInstant = useRef<VisitInstant | null>(visitInstant(initialStart.current, timeZone))
+  const endInstant = useRef<VisitInstant | null>(initialDateEnd ? visitInstant(initialDateEnd, timeZone) : null)
 
   const [formData, setFormData] = useState<VisitData>(() => ({
     client_id: 0,
@@ -159,6 +175,27 @@ export default function VisitForm({ visitId, onSuccess, onCancel, initialDateSta
     status: 'planned',
   }))
   
+  // the salon's zone can arrive after the first render: times nobody has edited yet move to it
+  const shownZone = useRef(timeZone)
+  useEffect(() => {
+    if (shownZone.current === timeZone) return
+    shownZone.current = timeZone
+    const start = startInstant.current
+    const end = endInstant.current
+    setFormData((prev) => {
+      const next = { ...prev }
+      if (start && prev.date_start === start.wall) {
+        startInstant.current = visitInstant(new Date(start.iso), timeZone)
+        next.date_start = startInstant.current.wall
+      }
+      if (end && prev.date_end === end.wall) {
+        endInstant.current = visitInstant(new Date(end.iso), timeZone)
+        next.date_end = endInstant.current.wall
+      }
+      return next
+    })
+  }, [timeZone])
+
   // once the person touches the form again, the old mark goes; the message on top stays till the next try
   useEffect(() => { setInvalidField(null) }, [formData, showClientSearch])
 
@@ -295,17 +332,21 @@ export default function VisitForm({ visitId, onSuccess, onCancel, initialDateSta
     }
   }
 
+  // only the newest load fills the form, a late older one would wipe what is already typed
+  const visitLoad = useRef(0)
   const loadVisit = async () => {
+    const load = ++visitLoad.current
     try {
       const { data } = await api.get<VisitOut>(`/visits/${visitId}`)
+      if (load !== visitLoad.current) return
       // Null can mean redacted, so don't replace an unknown saved price from the catalogue.
       existingPricesUnknown.current = data.price == null || Boolean(data.items?.some(item => item.price == null))
       setSeriesId(data.series_id ?? null)
       initialItems.current = null
       setItems([])
       setItemsMode(false)
-      startInstant.current = data.date_start ? visitInstant(new Date(data.date_start)) : null
-      endInstant.current = data.date_end ? visitInstant(new Date(data.date_end)) : null
+      startInstant.current = data.date_start ? visitInstant(new Date(data.date_start), timeZone) : null
+      endInstant.current = data.date_end ? visitInstant(new Date(data.date_end), timeZone) : null
       setFormData({
         client_id: data.client_id,
         specialist_id: data.specialist_id,
@@ -315,8 +356,8 @@ export default function VisitForm({ visitId, onSuccess, onCancel, initialDateSta
         price: data.price ?? undefined,
         payment_method: data.payment_method ?? undefined,
         status: data.status ?? 'planned',
-        date_start: data.date_start ? format(new Date(data.date_start), "yyyy-MM-dd'T'HH:mm") : '',
-        date_end: data.date_end ? format(new Date(data.date_end), "yyyy-MM-dd'T'HH:mm") : '',
+        date_start: startInstant.current?.wall ?? '',
+        date_end: endInstant.current?.wall ?? '',
       })
       
       if (data.service_id) {
@@ -369,18 +410,11 @@ export default function VisitForm({ visitId, onSuccess, onCancel, initialDateSta
     if (!dateStart || !durationMinutes) return undefined
     
     try {
-      const start = resolveVisitInstant(dateStart, startInstant.current)
+      const start = resolveVisitInstant(dateStart, startInstant.current, timeZone)
       if (isNaN(start.getTime())) return undefined
-      
+
       const end = new Date(start.getTime() + durationMinutes * 60 * 1000)
-      
-      const endYear = end.getFullYear()
-      const endMonth = String(end.getMonth() + 1).padStart(2, '0')
-      const endDay = String(end.getDate()).padStart(2, '0')
-      const endHours = String(end.getHours()).padStart(2, '0')
-      const endMinutes = String(end.getMinutes()).padStart(2, '0')
-      
-      const wall = `${endYear}-${endMonth}-${endDay}T${endHours}:${endMinutes}`
+      const wall = zonedWall(end.toISOString(), timeZone)
       if (remember) endInstant.current = { wall, iso: end.toISOString() }
       return wall
     } catch (error) {
@@ -505,70 +539,76 @@ export default function VisitForm({ visitId, onSuccess, onCancel, initialDateSta
   const handleServiceChange = async (serviceId: string) => {
     const selectedServiceId = serviceId ? parseInt(serviceId) : undefined
     const selectedService = services.find(s => s.id === selectedServiceId)
-    
-    const updates: Partial<VisitData> = {
-      service_id: selectedServiceId,
-    }
+    const request = ++serviceRequest.current
 
-    if (selectedService) {
-      try {
-        const { data: serviceDetails } = await api.get<ServiceOut>(`/services/${selectedServiceId}`)
-        const specialists = specialistsFor(serviceDetails)
-        setAvailableSpecialists(specialists)
-        if (!specialists.find((s) => s.id === formData.specialist_id)) {
-          updates.specialist_id = specialists[0].id
+    // Everything the list already knows goes in at once: the choice must not wait for the details
+    // request, and fields changed while it runs must not be overwritten by a stale copy of the form.
+    setFormData((prev) => {
+      const previous = services.find(s => s.id === prev.service_id)
+      const updates: Partial<VisitData> = { service_id: selectedServiceId }
+      if (selectedService) {
+        if (selectedService.price != null && prev.price === undefined && !existingPricesUnknown.current) {
+          updates.price = selectedService.price
         }
-      } catch (error) {
-        console.error('Failed to load service specialists:', error)
-        // the list item has the service's own specialist too
-        setAvailableSpecialists(specialistsFor({ ...selectedService, specialists: null }))
-        updates.specialist_id = selectedService.specialist_id
-      }
-
-      if (selectedService.price != null && formData.price === undefined && !existingPricesUnknown.current) {
-        updates.price = selectedService.price
-      }
-
-      const previousName = services.find(s => s.id === formData.service_id)?.name
-      if (selectedService.name && (!formData.service_name || formData.service_name === previousName)) {
-        updates.service_name = selectedService.name
-      }
-
-      if (selectedService.duration_minutes && formData.date_start) {
-        const calculatedDateEnd = calculateDateEnd(formData.date_start, selectedService.duration_minutes, true)
-        if (calculatedDateEnd) {
-          updates.date_end = calculatedDateEnd
+        if (selectedService.name && (!prev.service_name || prev.service_name === previous?.name)) {
+          updates.service_name = selectedService.name
+        }
+        if (selectedService.duration_minutes && prev.date_start) {
+          const calculatedDateEnd = calculateDateEnd(prev.date_start, selectedService.duration_minutes, true)
+          if (calculatedDateEnd) {
+            updates.date_end = calculatedDateEnd
+          }
+        }
+      } else {
+        if (!prev.service_name || prev.service_name === previous?.name) {
+          updates.service_name = undefined
+        }
+        if (!prev.price || prev.price === previous?.price) {
+          updates.price = undefined
         }
       }
-    } else {
+      return { ...prev, ...updates }
+    })
+
+    if (!selectedService) {
+      setServiceDetailsLoading(false)
       setAvailableSpecialists([])
-      
-      if (!formData.service_name || formData.service_name === services.find(s => s.id === formData.service_id)?.name) {
-        updates.service_name = undefined
-      }
-      if (!formData.price || formData.price === services.find(s => s.id === formData.service_id)?.price) {
-        updates.price = undefined
-      }
+      return
     }
 
-    setFormData({ ...formData, ...updates })
+    setServiceDetailsLoading(true)
+    let specialists: ServiceSpecialistOut[]
+    try {
+      const { data: serviceDetails } = await api.get<ServiceOut>(`/services/${selectedServiceId}`)
+      specialists = specialistsFor(serviceDetails)
+    } catch (error) {
+      console.error('Failed to load service specialists:', error)
+      // the list item has the service's own specialist too
+      specialists = specialistsFor({ ...selectedService, specialists: null })
+    }
+    // a later choice wins over an answer that came back late
+    if (request !== serviceRequest.current) return
+    setAvailableSpecialists(specialists)
+    setFormData((prev) => specialists.find((s) => s.id === prev.specialist_id)
+      ? prev
+      : { ...prev, specialist_id: specialists[0].id })
+    setServiceDetailsLoading(false)
   }
 
   const handleDateStartChange = (dateStart: string) => {
     startInstant.current = null
     const updates: Partial<VisitData> = { date_start: dateStart }
 
-    if (formData.service_id) {
-      const selectedService = services.find(s => s.id === formData.service_id)
+    setFormData((prev) => {
+      const selectedService = prev.service_id ? services.find(s => s.id === prev.service_id) : undefined
       if (selectedService?.duration_minutes) {
         const calculatedDateEnd = calculateDateEnd(dateStart, selectedService.duration_minutes, true)
         if (calculatedDateEnd) {
-          updates.date_end = calculatedDateEnd
+          return { ...prev, ...updates, date_end: calculatedDateEnd }
         }
       }
-    }
-
-    setFormData({ ...formData, ...updates })
+      return { ...prev, ...updates }
+    })
   }
 
   const resetGift = () => {
@@ -640,7 +680,7 @@ export default function VisitForm({ visitId, onSuccess, onCancel, initialDateSta
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
-    if (clientsLoading || clientsFailed || servicesLoading || servicesFailed) return
+    if (clientsLoading || clientsFailed || servicesLoading || servicesFailed || serviceDetailsLoading) return
     if (submitting.current || visitSaved.current) return
     setFormError('')
     setFieldErrors({})
@@ -658,13 +698,13 @@ export default function VisitForm({ visitId, onSuccess, onCancel, initialDateSta
       setFormError(t('visits.itemsIncomplete'))
       return
     }
-    if (!Number.isFinite(resolveVisitInstant(formData.date_start, startInstant.current).getTime()) ||
-        (!itemsMode && formData.date_end && !Number.isFinite(resolveVisitInstant(formData.date_end, endInstant.current).getTime()))) {
+    if (!Number.isFinite(resolveVisitInstant(formData.date_start, startInstant.current, timeZone).getTime()) ||
+        (!itemsMode && formData.date_end && !Number.isFinite(resolveVisitInstant(formData.date_end, endInstant.current, timeZone).getTime()))) {
       refuse(t('validation.localTime'),
-        Number.isFinite(resolveVisitInstant(formData.date_start, startInstant.current).getTime()) ? 'date_end' : 'date_start')
+        Number.isFinite(resolveVisitInstant(formData.date_start, startInstant.current, timeZone).getTime()) ? 'date_end' : 'date_start')
       return
     }
-    if (!itemsMode && formData.date_end && (!Number.isFinite(resolveVisitInstant(formData.date_end, endInstant.current).getTime()) || resolveVisitInstant(formData.date_end, endInstant.current) <= resolveVisitInstant(formData.date_start, startInstant.current))) {
+    if (!itemsMode && formData.date_end && (!Number.isFinite(resolveVisitInstant(formData.date_end, endInstant.current, timeZone).getTime()) || resolveVisitInstant(formData.date_end, endInstant.current, timeZone) <= resolveVisitInstant(formData.date_start, startInstant.current, timeZone))) {
       refuse(t('validation.visitEnd'), 'date_end')
       return
     }
@@ -714,7 +754,7 @@ export default function VisitForm({ visitId, onSuccess, onCancel, initialDateSta
         ? {
             client_id: formData.client_id,
             specialist_id: itemPayload[0].specialist_id,
-            date_start: resolveVisitInstant(formData.date_start, startInstant.current).toISOString(),
+            date_start: resolveVisitInstant(formData.date_start, startInstant.current, timeZone).toISOString(),
             status: formData.status,
             note: formData.note,
             ...(formData.status === 'completed' ? payment : {}),
@@ -724,8 +764,8 @@ export default function VisitForm({ visitId, onSuccess, onCancel, initialDateSta
             ...details,
             ...(price !== undefined ? { price } : {}),
             ...payment,
-            date_start: resolveVisitInstant(formData.date_start, startInstant.current).toISOString(),
-            date_end: formData.date_end ? resolveVisitInstant(formData.date_end, endInstant.current).toISOString() : undefined,
+            date_start: resolveVisitInstant(formData.date_start, startInstant.current, timeZone).toISOString(),
+            date_end: formData.date_end ? resolveVisitInstant(formData.date_end, endInstant.current, timeZone).toISOString() : undefined,
           }
 
       const submitData = Object.fromEntries(Object.entries(draftPayload).filter(([, value]) => value !== undefined))
@@ -747,7 +787,7 @@ export default function VisitForm({ visitId, onSuccess, onCancel, initialDateSta
           visitSaved.current = true
           setSeriesNote(t('visits.seriesSkipped')
             .replace('{booked}', String(series.created.length))
-            .replace('{dates}', series.skipped.map(item => format(new Date(item.date_start), 'dd.MM.yyyy HH:mm')).join(', ')))
+            .replace('{dates}', series.skipped.map(item => { const { day, time } = isoToZonedWallTime(item.date_start, timeZone); return `${day.split('-').reverse().join('.')} ${time}` }).join(', ')))
           return
         }
       } else {
@@ -840,7 +880,7 @@ export default function VisitForm({ visitId, onSuccess, onCancel, initialDateSta
         {...invalid('service_name')}
         type="text"
         value={formData.service_name || ''}
-        onChange={(e) => setFormData({ ...formData, service_name: e.target.value })}
+        onChange={(e) => setFormData((prev) => ({ ...prev, service_name: e.target.value }))}
         className="ui-input"
       />
       {fieldError('service_name')}
@@ -972,7 +1012,7 @@ export default function VisitForm({ visitId, onSuccess, onCancel, initialDateSta
               id={fid('client_id')}
               {...invalid('client_id')}
               value={formData.client_id}
-              onChange={(e) => setFormData({ ...formData, client_id: parseInt(e.target.value) })}
+              onChange={(e) => setFormData((prev) => ({ ...prev, client_id: parseInt(e.target.value) }))}
               required
               className="ui-input"
             >
@@ -1124,7 +1164,7 @@ export default function VisitForm({ visitId, onSuccess, onCancel, initialDateSta
             {chainEnd && (
               <p>
                 <span className="text-[var(--workspace-muted)]">{t('visits.chainEnd')}: </span>
-                <span className="font-medium">{format(new Date(chainEnd), 'HH:mm')}</span>
+                <span className="font-medium">{chainEnd.slice(11, 16)}</span>
               </p>
             )}
           </div>
@@ -1162,7 +1202,7 @@ export default function VisitForm({ visitId, onSuccess, onCancel, initialDateSta
             id={fid('specialist_id')}
             {...invalid('specialist_id')}
             value={formData.specialist_id}
-            onChange={(e) => setFormData({ ...formData, specialist_id: parseInt(e.target.value) })}
+            onChange={(e) => setFormData((prev) => ({ ...prev, specialist_id: parseInt(e.target.value) }))}
             required
             className="ui-input"
           >
@@ -1178,6 +1218,9 @@ export default function VisitForm({ visitId, onSuccess, onCancel, initialDateSta
 
       {!itemsMode && !customNameIsRare && serviceNameField}
 
+      {timeZone !== browserZone && (
+        <p className="-mb-2 text-xs text-[var(--workspace-muted)]">{t('visits.timesInZone').replace('{zone}', timeZone)}</p>
+      )}
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <div>
           <label htmlFor={fid('date_start')} className={labelClass}>{t('visits.startDateTime')} *</label>
@@ -1202,7 +1245,7 @@ export default function VisitForm({ visitId, onSuccess, onCancel, initialDateSta
               type="datetime-local"
               style={{ minWidth: 0, maxWidth: '100%' }}
               value={formData.date_end || ''}
-              onChange={(e) => { endInstant.current = null; setFormData({ ...formData, date_end: e.target.value }) }}
+              onChange={(e) => { endInstant.current = null; setFormData((prev) => ({ ...prev, date_end: e.target.value })) }}
               className="ui-input"
             />
             {fieldError('date_end')}
@@ -1210,7 +1253,7 @@ export default function VisitForm({ visitId, onSuccess, onCancel, initialDateSta
         ) : (
           <div className={`flex items-end pb-2 text-sm text-[var(--workspace-muted)]`}>
             {chainEnd
-              ? `${t('visits.chainEnd')} ${format(new Date(chainEnd), 'HH:mm')}`
+              ? `${t('visits.chainEnd')} ${chainEnd.slice(11, 16)}`
               : t('visits.chainHint')}
           </div>
         )}
@@ -1228,7 +1271,7 @@ export default function VisitForm({ visitId, onSuccess, onCancel, initialDateSta
               step="0.01"
               value={formData.price ?? ''}
               onChange={(e) =>
-                setFormData({ ...formData, price: e.target.value ? parseFloat(e.target.value) : undefined })
+                setFormData((prev) => ({ ...prev, price: e.target.value ? parseFloat(e.target.value) : undefined }))
               }
               className="ui-input"
             />
@@ -1243,11 +1286,11 @@ export default function VisitForm({ visitId, onSuccess, onCancel, initialDateSta
             value={formData.status}
             onChange={(e) => {
               const newStatus = e.target.value
-              setFormData({
-                ...formData,
+              setFormData((prev) => ({
+                ...prev,
                 status: newStatus,
-                payment_method: newStatus === 'completed' ? formData.payment_method : undefined
-              })
+                payment_method: newStatus === 'completed' ? prev.payment_method : undefined
+              }))
             }}
             className="ui-input"
           >
@@ -1271,7 +1314,7 @@ export default function VisitForm({ visitId, onSuccess, onCancel, initialDateSta
             id={fid('payment_method')}
             {...invalid('payment_method')}
             value={formData.payment_method || ''}
-            onChange={(e) => setFormData({ ...formData, payment_method: e.target.value || undefined })}
+            onChange={(e) => setFormData((prev) => ({ ...prev, payment_method: e.target.value || undefined }))}
             required={!!amountDue}
             className="ui-input"
           >
@@ -1293,7 +1336,7 @@ export default function VisitForm({ visitId, onSuccess, onCancel, initialDateSta
           id={fid('note')}
           {...invalid('note')}
           value={formData.note || ''}
-          onChange={(e) => setFormData({ ...formData, note: e.target.value })}
+          onChange={(e) => setFormData((prev) => ({ ...prev, note: e.target.value }))}
           rows={3}
           className="ui-input"
         />
@@ -1526,6 +1569,9 @@ export default function VisitForm({ visitId, onSuccess, onCancel, initialDateSta
       )}
 
       {visitId && <QuestionnaireAnswers visitId={visitId} serviceId={formData.service_id} />}
+      {visitId && <VisitWork visitId={visitId} />}
+
+      {visitId && <VisitHistory visitId={visitId} />}
 
       <div className="flex justify-end gap-3 border-t border-[var(--workspace-line)] pt-4">
         <Button variant="secondary" onClick={onCancel}>
@@ -1533,7 +1579,7 @@ export default function VisitForm({ visitId, onSuccess, onCancel, initialDateSta
         </Button>
         <Button
           type="submit"
-          disabled={loading || clientsLoading || clientsFailed || servicesLoading || servicesFailed || Boolean(seriesNote)}
+          disabled={loading || clientsLoading || clientsFailed || servicesLoading || servicesFailed || serviceDetailsLoading || Boolean(seriesNote)}
         >
           {loading ? (
             <>

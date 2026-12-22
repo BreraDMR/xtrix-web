@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useId } from 'react'
 import { useParams, useNavigate } from 'react-router-dom'
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
 import api from '../api/client'
@@ -10,7 +10,7 @@ import { formatCurrency } from '../utils/currency'
 import SalaryAdjustmentModal from '../components/SalaryAdjustmentModal'
 import SalaryPaymentModal from '../components/SalaryPaymentModal'
 import EditEmployeeSalaryModal from '../components/EditEmployeeSalaryModal'
-import { LuCircleAlert, LuCircleCheck, LuCircleX, LuPencil, LuPlus, LuTrash2 } from 'react-icons/lu'
+import { LuArrowLeft, LuCircleAlert, LuCircleCheck, LuCircleX, LuPencil, LuPlus, LuTrash2 } from 'react-icons/lu'
 import { dayEnd, dayStart } from '../utils/dates'
 import FormError from '../components/FormError'
 import { apiErrorMessage } from '../api/errors'
@@ -24,8 +24,8 @@ import SalaryStatement from '../components/SalaryStatement'
 
 interface SalaryAdjustment {
   id: number
-  // materials and tips are lines the calculation writes itself and replaces on every recount (F1.1)
-  type: 'bonus' | 'penalty' | 'overtime' | 'allowance' | 'deduction' | 'materials' | 'tips'
+  // materials, tips (F1.1) and product sales (R1) are lines the calculation writes itself and replaces on every recount
+  type: 'bonus' | 'penalty' | 'overtime' | 'allowance' | 'deduction' | 'materials' | 'tips' | 'product_sales'
   amount: number
   description?: string
   created_at: string
@@ -75,10 +75,11 @@ interface SalaryCalculation {
   rule_applied?: PayrollRuleApplied | null
 }
 
-const AUTO_ADJUSTMENTS = new Set(['materials', 'tips'])
-const WARNINGS = ['payment_missing', 'payment_review', 'materials_currency'] as const
+const AUTO_ADJUSTMENTS = new Set(['materials', 'tips', 'product_sales'])
+const WARNINGS = ['payment_missing', 'payment_review', 'materials_currency', 'sales_currency'] as const
 
 export default function EmployeeSalary() {
+  const fid = useId()
   const { id } = useParams<{ id: string }>()
   const navigate = useNavigate()
   const { t } = useTranslation()
@@ -110,7 +111,7 @@ export default function EmployeeSalary() {
     enabled: !!employeeId && canManageSalaries,
   })
 
-  const { data: currentSalary, isLoading: isLoadingCurrent, refetch: refetchCurrentSalary } = useQuery<SalaryCalculation>({
+  const { data: currentSalary, isLoading: isLoadingCurrent, refetch: refetchCurrentSalary } = useQuery<SalaryCalculation | null>({
     queryKey: ['employee-salary-current', employeeId],
     queryFn: async () => {
       if (!employeeId) throw new Error('Employee ID is required')
@@ -218,6 +219,7 @@ export default function EmployeeSalary() {
       case 'materials':
         return 'text-[var(--tint-amber-ink)]'
       case 'tips':
+      case 'product_sales':
         return 'text-[var(--tint-green-ink)]'
       default:
         return 'text-gray-600'
@@ -266,8 +268,9 @@ export default function EmployeeSalary() {
               {t('employees.edit_salary')}
             </Button>
           )}
-          <Button variant="secondary" onClick={() => navigate('/employees')}>
-            {t('common.cancel')}
+          <Button variant="secondary" onClick={() => navigate('/app/employees')}>
+            <LuArrowLeft className="h-4 w-4" aria-hidden="true" />
+            {t('employees.title')}
           </Button>
         </div>
       </div>
@@ -449,10 +452,10 @@ export default function EmployeeSalary() {
                   <div className="max-w-md mx-auto mt-4 space-y-4">
                     {calculateError && <div role="alert"><FormError message={calculateError} /></div>}
                     <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-1 dark:text-gray-300">
+                      <label htmlFor={`${fid}-periodStart`} className="block text-sm font-medium text-gray-700 mb-1 dark:text-gray-300">
                         {t('salary.periodStart')}
                       </label>
-                      <input
+                      <input id={`${fid}-periodStart`}
                         type="date"
                         value={periodStart}
                         onChange={(e) => setPeriodStart(e.target.value)}
@@ -461,10 +464,10 @@ export default function EmployeeSalary() {
                       />
                     </div>
                     <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-1 dark:text-gray-300">
+                      <label htmlFor={`${fid}-periodEnd`} className="block text-sm font-medium text-gray-700 mb-1 dark:text-gray-300">
                         {t('salary.periodEnd')}
                       </label>
-                      <input
+                      <input id={`${fid}-periodEnd`}
                         type="date"
                         value={periodEnd}
                         onChange={(e) => setPeriodEnd(e.target.value)}
@@ -473,10 +476,10 @@ export default function EmployeeSalary() {
                       />
                     </div>
                     <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-1 dark:text-gray-300">
+                      <label htmlFor={`${fid}-notes`} className="block text-sm font-medium text-gray-700 mb-1 dark:text-gray-300">
                         {t('salary.notes')}
                       </label>
-                      <textarea
+                      <textarea id={`${fid}-notes`}
                         value={calculateNotes}
                         onChange={(e) => setCalculateNotes(e.target.value)}
                         className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-purple-500 dark:border-gray-600"
@@ -532,6 +535,7 @@ export default function EmployeeSalary() {
             {!currentSalary && salaryHistory && salaryHistory.length > 0 && (
               <div className="flex gap-2 items-center">
                 <select
+                  aria-label={t('salary.selectSalary')}
                   value={selectedSalaryId || ''}
                   onChange={(e) => {
                     const id = e.target.value ? parseInt(e.target.value, 10) : null
@@ -609,6 +613,8 @@ export default function EmployeeSalary() {
                     }}
                     className="text-[var(--tint-red-ink)] hover:text-[var(--tint-red-ink)] p-2"
                     disabled={deleteAdjustmentMutation.isPending}
+                    aria-label={t('common.delete')}
+                    title={t('common.delete')}
                   >
                     <LuTrash2 className="w-5 h-5" />
                   </button>}
@@ -633,6 +639,7 @@ export default function EmployeeSalary() {
             {(!currentSalary || (currentSalary && currentSalary.payment_status === 'paid')) && salaryHistory && salaryHistory.length > 0 && (
               <div className="flex gap-2 items-center">
                 <select
+                  aria-label={t('salary.selectSalary')}
                   value={selectedSalaryId || ''}
                   onChange={(e) => {
                     const id = e.target.value ? parseInt(e.target.value, 10) : null

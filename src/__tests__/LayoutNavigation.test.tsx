@@ -152,7 +152,7 @@ const groupLinks = (name: string) => within(within(screen.getByRole('navigation'
 it('splits daily work from management, reports and system pages for an owner', async () => {
   renderLayout()
   expect(await screen.findByRole('heading', { name: 'Clients screen' })).toBeInTheDocument()
-  expect(groupLinks('PRIMARY')).toEqual(['Today', 'Calendar', 'Clients', 'Visits', 'Inbox', 'Waitlist'])
+  expect(groupLinks('PRIMARY')).toEqual(['Today', 'Calendar', 'Clients', 'Visits', 'Tasks', 'Inbox', 'Waitlist'])
   expect(groupLinks('MANAGE')).toEqual(['Services', 'Schedule', 'Questionnaires', 'Employees', 'Products', 'Loyalty', 'Campaigns'])
   expect(groupLinks('REPORTS')).toEqual(['Payments', 'Analytics', 'Action log'])
   expect(groupLinks('SYSTEM')).toEqual(['Business', 'Billing', 'Notifications', 'Import', 'Settings'])
@@ -162,7 +162,7 @@ it('keeps staff on daily pages without empty report or manage groups', async () 
   signIn({ id: 5, role: 'employee', employer_id: 9 })
   renderLayout()
   expect(await screen.findByRole('heading', { name: 'Clients screen' })).toBeInTheDocument()
-  expect(groupLinks('PRIMARY')).toEqual(['Today', 'Calendar', 'Clients', 'Visits'])
+  expect(groupLinks('PRIMARY')).toEqual(['Today', 'Calendar', 'Clients', 'Visits', 'Tasks'])
   expect(groupLinks('MANAGE')).toEqual(['Services'])
   expect(screen.queryByRole('group', { name: 'REPORTS' })).not.toBeInTheDocument()
   expect(groupLinks('SYSTEM')).toEqual(['My Salary', 'Settings'])
@@ -207,4 +207,17 @@ it('offers no visit creation while the workspace is read-only', async () => {
   renderLayout()
   expect(await screen.findByRole('heading', { name: 'Clients screen' })).toBeInTheDocument()
   expect(screen.queryByRole('button', { name: 'New Visit' })).not.toBeInTheDocument()
+})
+
+it.each([['edit', true], ['view', false]])('shows the inbox to staff whose clients level is %s: %s', async (level, shown) => {
+  signIn({ id: 6, role: 'employee', employer_id: 9 })
+  vi.mocked(api.get).mockImplementation(routes({ '/businesses/me': null,
+    '/businesses/me/roles/mine': { role: null, sections: { clients: level }, hide_contacts: false, hide_amounts: false } }))
+  renderLayout()
+  const nav = await screen.findByRole('navigation', { name: 'PRIMARY' })
+  if (shown) expect(await within(nav).findByRole('link', { name: 'Inbox' })).toBeInTheDocument()
+  else {
+    await vi.waitFor(() => expect(api.get).toHaveBeenCalledWith('/businesses/me/roles/mine', expect.anything()))
+    expect(within(nav).queryByRole('link', { name: 'Inbox' })).not.toBeInTheDocument()
+  }
 })
