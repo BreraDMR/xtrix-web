@@ -2349,6 +2349,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/clients/{client_id}/erase": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Forget a client in this salon; financial records stay without a name (R15) */
+        post: operations["erase_client_clients__client_id__erase_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/clients/{client_id}/fields": {
         parameters: {
             query?: never;
@@ -2412,6 +2429,23 @@ export interface paths {
         };
         /** Get Client Overview */
         get: operations["get_client_overview_clients__client_id__overview_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/clients/{client_id}/personal-data": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Everything the salon keeps about one client, in a zip (R15) */
+        get: operations["export_client_personal_data_clients__client_id__personal_data_get"];
         put?: never;
         post?: never;
         delete?: never;
@@ -8183,6 +8217,20 @@ export interface components {
             location_lon?: number | null;
             /** Owner Id */
             owner_id?: number | null;
+        };
+        /** ClientEraseIn */
+        ClientEraseIn: {
+            /** Confirm Name */
+            confirm_name: string;
+        };
+        /** ClientEraseOut */
+        ClientEraseOut: {
+            /** Anonymised */
+            anonymised: boolean;
+            /** Client Id */
+            client_id: number;
+            /** Files Removed */
+            files_removed: number;
         };
         /** ClientFieldCreate */
         ClientFieldCreate: {
@@ -23466,6 +23514,43 @@ export interface operations {
             };
         };
     };
+    erase_client_clients__client_id__erase_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path: {
+                client_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ClientEraseIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ClientEraseOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     get_values_clients__client_id__fields_get: {
         parameters: {
             query?: never;
@@ -23698,6 +23783,39 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ClientOverviewOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    export_client_personal_data_clients__client_id__personal_data_get: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path: {
+                client_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
                 };
             };
             /** @description Validation Error */
