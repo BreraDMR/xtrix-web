@@ -622,13 +622,13 @@ export default function Loyalty() {
                       />
                     </div>
                     <div className="flex items-center">
-                      <input
+                      <input id={`${fid}-use_levels`}
                         type="checkbox"
                         name="use_levels"
                         defaultChecked={program?.use_levels}
                         className="mr-2"
                       />
-                      <label className="text-sm font-medium text-gray-700 dark:text-gray-300">{t('loyalty.use_levels')}</label>
+                      <label htmlFor={`${fid}-use_levels`} className="text-sm font-medium text-gray-700 dark:text-gray-300">{t('loyalty.use_levels')}</label>
                     </div>
                     <div>
                       <label htmlFor={`${fid}-points_expiry_days`} className="block text-sm font-medium text-gray-700 mb-1 dark:text-gray-300">{t('loyalty.points_expiry_days')}</label>
@@ -642,13 +642,13 @@ export default function Loyalty() {
                       />
                     </div>
                     <div className="flex items-center">
-                      <input
+                      <input id={`${fid}-birthday_bonus_enabled`}
                         type="checkbox"
                         name="birthday_bonus_enabled"
                         defaultChecked={program?.birthday_bonus_enabled}
                         className="mr-2"
                       />
-                      <label className="text-sm font-medium text-gray-700 dark:text-gray-300">{t('loyalty.birthday_bonus_enabled')}</label>
+                      <label htmlFor={`${fid}-birthday_bonus_enabled`} className="text-sm font-medium text-gray-700 dark:text-gray-300">{t('loyalty.birthday_bonus_enabled')}</label>
                     </div>
                     <div>
                       <label htmlFor={`${fid}-birthday_bonus_points`} className="block text-sm font-medium text-gray-700 mb-1 dark:text-gray-300">{t('loyalty.birthday_bonus_points')}</label>
@@ -689,13 +689,13 @@ export default function Loyalty() {
                       <p id="loyalty-referral-cashback-hint" className="mt-1 text-xs text-gray-500 dark:text-gray-400">{t('loyalty.referral_cashback_hint')}</p>
                     </div>
                     <div className="flex items-center">
-                      <input
+                      <input id={`${fid}-is_active`}
                         type="checkbox"
                         name="is_active"
                         defaultChecked={program?.is_active ?? true}
                         className="mr-2"
                       />
-                      <label className="text-sm font-medium text-gray-700 dark:text-gray-300">{t('loyalty.is_active')}</label>
+                      <label htmlFor={`${fid}-is_active`} className="text-sm font-medium text-gray-700 dark:text-gray-300">{t('loyalty.is_active')}</label>
                     </div>
                   </div>
                   <div className="flex gap-2 mt-6">
@@ -1177,13 +1177,13 @@ export default function Loyalty() {
                       </div>
                     )}
                     <div className="flex items-center">
-                      <input
+                      <input id={`${fid}-promotion_is_active`}
                         type="checkbox"
                         name="is_active"
                         defaultChecked={editingPromotion?.is_active ?? true}
                         className="mr-2"
                       />
-                      <label className="text-sm font-medium text-gray-700 dark:text-gray-300">{t('loyalty.is_active')}</label>
+                      <label htmlFor={`${fid}-promotion_is_active`} className="text-sm font-medium text-gray-700 dark:text-gray-300">{t('loyalty.is_active')}</label>
                     </div>
                   </div>
                   <div className="flex gap-2 mt-6">
