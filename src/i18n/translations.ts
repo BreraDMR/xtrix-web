@@ -1090,6 +1090,7 @@ export type TranslationKey =
   | 'visits.selectService'
   | 'visits.createVisit'
   | 'visits.updateVisit'
+  | 'visits.timesInZone'
   | 'visits.addService'
   | 'visits.removeService'
   | 'visits.moveServiceUp'
@@ -4684,6 +4685,7 @@ const translations: Record<TranslationKey, Record<Locale, string>> = {
   'visits.selectService': { en: 'Select service...', ru: 'Выберите услугу...', cs: 'Vyberte službu...', pl: 'Wybierz usługę...', de: 'Leistung auswählen...' },
   'visits.createVisit': { en: 'Create Visit', ru: 'Создать визит', cs: 'Vytvořit návštěvu', pl: 'Utwórz wizytę', de: 'Termin erstellen' },
   'visits.updateVisit': { en: 'Update Visit', ru: 'Обновить визит', cs: 'Aktualizovat návštěvu', pl: 'Zaktualizuj wizytę', de: 'Termin aktualisieren' },
+  'visits.timesInZone': { en: 'Times in the salon time zone ({zone})', ru: 'Время — в поясе салона ({zone})', cs: 'Časy v časovém pásmu salonu ({zone})', pl: 'Godziny w strefie czasowej salonu ({zone})', de: 'Zeiten in der Zeitzone des Salons ({zone})' },
   'visits.addService': { en: 'Add service', ru: 'Добавить услугу', cs: 'Přidat službu', pl: 'Dodaj usługę', de: 'Leistung hinzufügen' },
   'visits.removeService': { en: 'Remove service', ru: 'Убрать услугу', cs: 'Odebrat službu', pl: 'Usuń usługę', de: 'Leistung entfernen' },
   'visits.moveServiceUp': { en: 'Move up', ru: 'Выше', cs: 'Nahoru', pl: 'W górę', de: 'Nach oben' },

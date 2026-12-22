@@ -46,6 +46,30 @@ describe('VisitForm', () => {
     await waitFor(() => expect(api.post).toHaveBeenCalledWith('/visits/', expect.objectContaining({ service_id: 125 })))
   })
 
+  it('keeps a service chosen while its details are still loading', async () => {
+    const service = { id: 5, name: 'Haircut', duration_minutes: 45, price: 20, is_active: true, specialist_id: 7 }
+    let releaseDetails: () => void = () => {}
+    const details = new Promise<{ data: typeof service }>((resolve) => { releaseDetails = () => resolve({ data: service }) })
+    const read = routes({ '/clients/': [jana], '/services/': [service] })
+    vi.mocked(api.get).mockImplementation((url, config) => url === '/services/5' ? details as never : read(url, config))
+    vi.mocked(api.post).mockResolvedValue({ data: { id: 9 } })
+    renderWithProviders(<VisitForm onSuccess={() => {}} onCancel={() => {}} />)
+    const option = await screen.findByRole('option', { name: 'Haircut (45 min)' })
+    const select = option.closest('select')!
+    await userEvent.selectOptions(select, option)
+    expect(select).toHaveValue('5')
+    await pickClient()
+    // without the details the specialist is not known yet, so the visit can't go out half-filled
+    expect(screen.getByRole('button', { name: /create visit/i })).toBeDisabled()
+    releaseDetails()
+    await waitFor(() => expect(screen.getByRole('button', { name: /create visit/i })).toBeEnabled())
+    expect(select).toHaveValue('5')
+    await userEvent.click(screen.getByRole('button', { name: /create visit/i }))
+    await waitFor(() => expect(api.post).toHaveBeenCalledWith('/visits/', expect.objectContaining({
+      client_id: 3, service_id: 5, specialist_id: 7, price: 20,
+    })))
+  })
+
   it('blocks a visit with incomplete service options and allows retrying the directory', async () => {
     const services = Array.from({ length: 125 }, (_, i) => ({ id: i + 1,
       name: `Treatment ${i + 1}`, duration_minutes: 30, price: 20, is_active: true, specialist_id: 7 }))
