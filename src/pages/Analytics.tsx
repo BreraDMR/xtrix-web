@@ -9,13 +9,14 @@ type CohortRow = { cohort_month: string; total_clients: number } & Partial<Recor
 import LoadingSpinner from '../components/LoadingSpinner'
 import AttendanceStats from '../components/AttendanceStats'
 import SourcesPlanPanel from '../components/analytics/SourcesPlanPanel'
+import StaffLoadPanel from '../components/analytics/StaffLoadPanel'
 import Tabs from '../ui/Tabs'
 import StatusBadge from '../ui/StatusBadge'
 import { useBusinessCurrency } from '../hooks/useBusinessCurrency'
 import { formatCurrency } from '../utils/currency'
 import { dayEnd, dayStart, today } from '../utils/dates'
 
-type TabType = 'retention' | 'cohorts' | 'trends' | 'forecast' | 'services' | 'insights' | 'benchmarks' | 'sources'
+type TabType = 'retention' | 'cohorts' | 'trends' | 'forecast' | 'services' | 'insights' | 'benchmarks' | 'sources' | 'staffLoad'
 
 export default function Analytics() {
   const { t } = useTranslation()
@@ -44,6 +45,7 @@ export default function Analytics() {
     { id: 'insights', label: t('analytics.insights') },
     { id: 'benchmarks', label: t('analytics.benchmarks') },
     { id: 'sources', label: t('sources.tab') },
+    { id: 'staffLoad', label: t('staffLoad.tab') },
   ]
 
   const { data: retentionData, isLoading: isLoadingRetention } = useQuery({
@@ -140,7 +142,7 @@ export default function Analytics() {
       <Tabs tabs={tabs} value={activeTab} onChange={setActiveTab} label={t('analytics.title')} />
 
       {}
-      {(activeTab === 'retention' || activeTab === 'cohorts' || activeTab === 'services' || activeTab === 'sources') && (
+      {(activeTab === 'retention' || activeTab === 'cohorts' || activeTab === 'services' || activeTab === 'sources' || activeTab === 'staffLoad') && (
         <div className="ui-card p-4 rounded-lg mb-6">
           <div className="flex flex-wrap gap-4 items-end">
             <div>
@@ -505,6 +507,8 @@ export default function Analytics() {
       )}
 
       {}
+      {activeTab === 'staffLoad' && <StaffLoadPanel dateFrom={dateFrom} dateTo={dateTo} />}
+
       {activeTab === 'sources' && (
         // the plan is for the month the period ends in
         <SourcesPlanPanel month={dateTo.slice(0, 7)} dateFrom={dateFrom} dateTo={dateTo} />

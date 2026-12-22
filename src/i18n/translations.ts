@@ -1727,6 +1727,17 @@ export type TranslationKey =
   | 'catalogImport.error.balance_failed'
   | 'catalogImport.error.extra_columns'
   | 'catalogImport.error.cell_too_long'
+  | 'staffLoad.tab'
+  | 'staffLoad.title'
+  | 'staffLoad.hint'
+  | 'staffLoad.cut'
+  | 'staffLoad.master'
+  | 'staffLoad.working'
+  | 'staffLoad.booked'
+  | 'staffLoad.load'
+  | 'staffLoad.outside'
+  | 'staffLoad.byWeekday'
+  | 'staffLoad.byHour'
   | 'finance.expenses'
   | 'finance.profit'
   | 'finance.profit_margin'
@@ -5264,6 +5275,17 @@ const translations: Record<TranslationKey, Record<Locale, string>> = {
   'catalogImport.error.balance_failed': { en: 'Could not set the balance', ru: 'Не удалось записать остаток', cs: 'Zůstatek se nepodařilo nastavit', pl: 'Nie udało się ustawić salda', de: 'Guthaben konnte nicht gesetzt werden' },
   'catalogImport.error.extra_columns': { en: 'More cells than columns', ru: 'Ячеек больше, чем столбцов', cs: 'Více buněk než sloupců', pl: 'Więcej komórek niż kolumn', de: 'Mehr Zellen als Spalten' },
   'catalogImport.error.cell_too_long': { en: 'A cell is too long', ru: 'Слишком длинная ячейка', cs: 'Příliš dlouhá buňka', pl: 'Za długa komórka', de: 'Eine Zelle ist zu lang' },
+  'staffLoad.tab': { en: 'Staff load', ru: 'Загрузка мастеров', cs: 'Vytížení', pl: 'Obłożenie', de: 'Auslastung' },
+  'staffLoad.title': { en: 'Staff load', ru: 'Загрузка мастеров', cs: 'Vytížení pracovníků', pl: 'Obłożenie pracowników', de: 'Auslastung der Mitarbeitenden' },
+  'staffLoad.hint': { en: 'Booked time out of working time: the schedule minus breaks, visits and chain parts with their buffers.', ru: 'Занятое время из рабочего: график минус перерывы, визиты и части цепочек с буферами.', cs: 'Obsazený čas z pracovní doby: rozvrh bez přestávek, návštěvy a části řetězců s rezervami.', pl: 'Zajęty czas z czasu pracy: grafik bez przerw, wizyty i części łańcuchów z buforami.', de: 'Gebuchte Zeit von der Arbeitszeit: Dienstplan ohne Pausen, Termine und Kettenteile mit Puffern.' },
+  'staffLoad.cut': { en: 'Shown for the last 92 days of the period.', ru: 'Показаны последние 92 дня периода.', cs: 'Zobrazeno za posledních 92 dní období.', pl: 'Pokazano ostatnie 92 dni okresu.', de: 'Gezeigt für die letzten 92 Tage des Zeitraums.' },
+  'staffLoad.master': { en: 'Master', ru: 'Мастер', cs: 'Pracovník', pl: 'Pracownik', de: 'Mitarbeiter' },
+  'staffLoad.working': { en: 'Working time', ru: 'Рабочее время', cs: 'Pracovní doba', pl: 'Czas pracy', de: 'Arbeitszeit' },
+  'staffLoad.booked': { en: 'Booked', ru: 'Занято', cs: 'Obsazeno', pl: 'Zajęte', de: 'Gebucht' },
+  'staffLoad.load': { en: 'Load', ru: 'Загрузка', cs: 'Vytížení', pl: 'Obłożenie', de: 'Auslastung' },
+  'staffLoad.outside': { en: 'Outside the schedule', ru: 'Вне графика', cs: 'Mimo rozvrh', pl: 'Poza grafikiem', de: 'Außerhalb des Plans' },
+  'staffLoad.byWeekday': { en: 'Load by weekday', ru: 'Загрузка по дням недели', cs: 'Vytížení podle dnů', pl: 'Obłożenie wg dni tygodnia', de: 'Auslastung nach Wochentag' },
+  'staffLoad.byHour': { en: 'Load by hour', ru: 'Загрузка по часам', cs: 'Vytížení podle hodin', pl: 'Obłożenie wg godzin', de: 'Auslastung nach Stunde' },
   'finance.expenses': { en: 'Expenses', ru: 'Расходы', cs: 'Výdaje', pl: 'Wydatki', de: 'Ausgaben' },
   'finance.profit': { en: 'Profit', ru: 'Прибыль', cs: 'Zisk', pl: 'Zysk', de: 'Gewinn' },
   'finance.profit_margin': { en: 'Profit Margin', ru: 'Рентабельность', cs: 'Zisková marže', pl: 'Marża zysku', de: 'Gewinnmarge' },
