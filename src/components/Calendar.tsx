@@ -177,7 +177,7 @@ export default function Calendar({ visits, onRefresh, month, onMonthChange }: Ca
                   role="button"
                   tabIndex={0}
                   aria-pressed={Boolean(isSelected)}
-                  aria-label={`${format(day, 'PPPP', { locale: dateLocale })}: ${dayVisits.length}`}
+                  aria-label={`${format(day, 'EEEE, d MMMM yyyy', { locale: dateLocale })}: ${dayVisits.length}`}
                   onClick={() => handleDateClick(day)}
                   onKeyDown={(event) => {
                     if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); handleDateClick(day) }
