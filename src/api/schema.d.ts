@@ -4082,6 +4082,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/public/client-portal/certificates": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List the salon's certificates and visit packages the client received or bought */
+        get: operations["list_portal_certificates_public_client_portal_certificates_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/public/client-portal/logout": {
         parameters: {
             query?: never;
@@ -8183,6 +8200,48 @@ export interface components {
             specialist_name?: string | null;
             /** Status */
             status: string;
+        };
+        /** ClientPortalCertificateOut */
+        ClientPortalCertificateOut: {
+            /** Code Last4 */
+            code_last4: string;
+            /** Currency */
+            currency: string;
+            /**
+             * Expires At
+             * Format: date-time
+             */
+            expires_at: string;
+            /** Face Value */
+            face_value: number;
+            /** Id */
+            id: number;
+            /**
+             * Issued At
+             * Format: date-time
+             */
+            issued_at: string;
+            /** Kind */
+            kind: string;
+            /** Money Balance */
+            money_balance: number;
+            /** Offer Name */
+            offer_name: string;
+            /** Recipient Name */
+            recipient_name?: string | null;
+            /** Role */
+            role: string;
+            /** Status */
+            status: string;
+            /** Visits Remaining */
+            visits_remaining: number;
+            /** Visits Total */
+            visits_total: number;
+        };
+        /** ClientPortalCertificatesOut */
+        ClientPortalCertificatesOut: {
+            /** Items */
+            items: components["schemas"]["ClientPortalCertificateOut"][];
         };
         /** ClientPortalLoginIn */
         ClientPortalLoginIn: {
@@ -27301,6 +27360,38 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["PublicUnsubscribeOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_portal_certificates_public_client_portal_certificates_get: {
+        parameters: {
+            query?: never;
+            header?: {
+                "X-Portal-Token"?: string | null;
+                "Accept-Language"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ClientPortalCertificatesOut"];
                 };
             };
             /** @description Validation Error */

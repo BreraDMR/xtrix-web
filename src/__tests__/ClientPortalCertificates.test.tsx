@@ -62,7 +62,7 @@ describe('client portal certificates', () => {
     const section = (await screen.findByRole('heading', { name: 'Certificates and packages' })).closest('section')!
     const scope = within(section)
     expect(await scope.findByText('Birthday gift')).toBeInTheDocument()
-    expect(scope.getByText('€60.00 of €100.00')).toBeInTheDocument()
+    expect(scope.getByText('60.00 € of 100.00 €')).toBeInTheDocument()
     expect(scope.getByText('3 of 5 visits')).toBeInTheDocument()
     expect(scope.getByText('Code ending …K7Q2')).toBeInTheDocument()
     expect(scope.getByText('Bought as a gift for Mom')).toBeInTheDocument()
