@@ -54,6 +54,12 @@ describe('Inventory product form errors', () => {
     expect(screen.getByRole('heading', { name: /add product/i })).toBeInTheDocument()
   })
 
+  it('opens the product form as a dialog over the list, not under it', async () => {
+    renderWithProviders(<Inventory />)
+    await userEvent.click(await screen.findByRole('button', { name: /add product/i }))
+    expect(screen.getByRole('dialog', { name: 'Add Product' })).toContainElement(document.querySelector('form'))
+  })
+
   it('shows a failed edit too', async () => {
     vi.mocked(api.put).mockRejectedValue(apiError(400, 'Quantity is locked'))
     renderWithProviders(<Inventory />)
@@ -120,7 +126,8 @@ describe('Inventory workspace access and stock', () => {
     const quantity = screen.getByRole('spinbutton', { name: 'Quantity' })
     await userEvent.type(quantity, '2.5')
     await userEvent.click(screen.getByRole('button', { name: 'Save' }))
-    await waitFor(() => expect(api.post).toHaveBeenCalledWith('/products/3/add-quantity?quantity=2.5'))
+    // a receipt to the main location, so it shows up in the stock journal
+    await waitFor(() => expect(api.post).toHaveBeenCalledWith('/stock/receipts', { product_id: 3, quantity: 2.5 }))
     expect(screen.queryByRole('spinbutton', { name: 'Quantity' })).not.toBeInTheDocument()
   })
 })

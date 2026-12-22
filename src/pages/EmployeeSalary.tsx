@@ -10,7 +10,7 @@ import { formatCurrency } from '../utils/currency'
 import SalaryAdjustmentModal from '../components/SalaryAdjustmentModal'
 import SalaryPaymentModal from '../components/SalaryPaymentModal'
 import EditEmployeeSalaryModal from '../components/EditEmployeeSalaryModal'
-import { LuCircleAlert, LuCircleCheck, LuCircleX, LuPencil, LuPlus, LuTrash2 } from 'react-icons/lu'
+import { LuArrowLeft, LuCircleAlert, LuCircleCheck, LuCircleX, LuPencil, LuPlus, LuTrash2 } from 'react-icons/lu'
 import { dayEnd, dayStart } from '../utils/dates'
 import FormError from '../components/FormError'
 import { apiErrorMessage } from '../api/errors'
@@ -267,8 +267,9 @@ export default function EmployeeSalary() {
               {t('employees.edit_salary')}
             </Button>
           )}
-          <Button variant="secondary" onClick={() => navigate('/employees')}>
-            {t('common.cancel')}
+          <Button variant="secondary" onClick={() => navigate('/app/employees')}>
+            <LuArrowLeft className="h-4 w-4" aria-hidden="true" />
+            {t('employees.title')}
           </Button>
         </div>
       </div>

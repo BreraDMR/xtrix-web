@@ -6,6 +6,7 @@ import api from '../api/client'
 import type { Schema } from '../api/types'
 import ClientFieldsCard from '../components/business/ClientFieldsCard'
 import { renderWithProviders, resetStores, signIn } from '../test/render'
+import { useLocaleStore } from '../store/localeStore'
 
 vi.mock('../api/client', () => ({ default: { get: vi.fn(), put: vi.fn(), post: vi.fn(), delete: vi.fn() } }))
 
@@ -28,6 +29,14 @@ it('lists the salon fields with their type', async () => {
   expect(await screen.findByText('Allergy')).toBeInTheDocument()
   expect(screen.getByText('Skin type')).toBeInTheDocument()
   expect(screen.getByText(/dry, oily/)).toBeInTheDocument()
+  expect(screen.getByText('Allergy').closest('li')).toHaveTextContent(/^Allergy · Text · required/)
+})
+
+it('names the field type in Czech', async () => {
+  useLocaleStore.setState({ locale: 'cs' })
+  renderWithProviders(<ClientFieldsCard />)
+  expect(await screen.findByText('Allergy')).toBeInTheDocument()
+  expect(screen.getByText('Allergy').closest('li')).toHaveTextContent(/^Allergy · Textové pole/)
 })
 
 it('adds a list field with its choices', async () => {

@@ -9,6 +9,7 @@ import type { TranslationKey } from '../../i18n/translations'
 import Button from '../../ui/Button'
 import Card from '../../ui/Card'
 import Input from '../../ui/Input'
+import { formatMoney } from '../../utils/currency'
 
 type Product = Schema<'ProductOut'>
 type Location = Schema<'StockLocationOut'>
@@ -241,7 +242,7 @@ export default function StockCard({ products, canManage }: { products: Product[]
           {(sales.data ?? []).map((sale) => (
             <li key={sale.id} className="flex flex-wrap items-center justify-between gap-2">
               <span className={sale.voided ? 'line-through' : ''}>
-                {`${new Date(sale.sold_at).toLocaleDateString()} · ${productName(sale.product_id)} × ${Number(sale.quantity)} · ${sale.total} ${sale.currency}`}
+                {`${new Date(sale.sold_at).toLocaleDateString()} · ${productName(sale.product_id)} × ${Number(sale.quantity)} · ${formatMoney(Number(sale.total), sale.currency)}`}
               </span>
               {canManage && !sale.voided && (
                 <Button variant="quiet" className="min-h-8 px-1.5 py-1 text-xs" onClick={() => voidSale(sale)}>{t('stock.void')}</Button>

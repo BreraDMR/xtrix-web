@@ -8527,7 +8527,7 @@ const translations: Record<TranslationKey, Record<Locale, string>> = {
   "business.clientFields.inBookingOf": {"en": "Ask {label} in online booking", "ru": "Спрашивать «{label}» в онлайн-записи", "cs": "Ptát se na „{label}“ v online rezervaci", "pl": "Pytaj o „{label}” w rezerwacji online", "de": "„{label}“ bei der Online-Buchung abfragen"},
   "business.clientFields.inVisitOf": {"en": "Show {label} in the visit", "ru": "Показывать «{label}» в записи", "cs": "Zobrazit „{label}“ u návštěvy", "pl": "Pokazuj „{label}” przy wizycie", "de": "„{label}“ beim Termin anzeigen"},
   "booking.fieldRequired": {"en": "Fill in this field", "ru": "Заполните это поле", "cs": "Vyplňte toto pole", "pl": "Wypełnij to pole", "de": "Bitte füllen Sie dieses Feld aus"},
-  "business.clientFields.kind.text": {"en": "Text", "ru": "Текст", "cs": "Text", "pl": "Tekst", "de": "Text"},
+  "business.clientFields.kind.text": {"en": "Text", "ru": "Текст", "cs": "Textové pole", "pl": "Tekst", "de": "Text"},
   "business.clientFields.kind.number": {"en": "Number", "ru": "Число", "cs": "Číslo", "pl": "Liczba", "de": "Zahl"},
   "business.clientFields.kind.select": {"en": "List", "ru": "Список", "cs": "Seznam", "pl": "Lista", "de": "Liste"},
   "business.clientFields.kind.multiselect": {"en": "Several from a list", "ru": "Несколько из списка", "cs": "Více ze seznamu", "pl": "Kilka z listy", "de": "Mehrere aus einer Liste"},

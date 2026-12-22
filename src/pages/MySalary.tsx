@@ -6,6 +6,7 @@ import { useTranslation } from '../hooks/useTranslation'
 import { useAuthStore } from '../store/authStore'
 import { useBusinessCurrency } from '../hooks/useBusinessCurrency'
 import { formatCurrency } from '../utils/currency'
+import { localDay } from '../utils/dates'
 import { LuCircleAlert, LuCircleCheck, LuCircleX } from 'react-icons/lu'
 import ExportButton from '../components/ExportButton'
 import Tabs from '../ui/Tabs'
@@ -463,7 +464,7 @@ export default function MySalary() {
                 { key: 'item', label: t('common.item') },
                 { key: 'value', label: t('common.value') },
               ]}
-              filename={`my-salary-${currentSalary.period_start.slice(0, 10)}`}
+              filename={`my-salary-${localDay(currentSalary.period_start)}`}
               title={t('salary.currentSalary')}
             />
             <button
