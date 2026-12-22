@@ -48,6 +48,7 @@ const TARGETS: {
   { key: 'birth_date', label: 'importWizard.target.birthDate' },
   { key: 'gender', label: 'importWizard.target.gender' },
   { key: 'language', label: 'importWizard.target.language' },
+  { key: 'client_note', label: 'importWizard.target.clientNote' },
   { key: 'visit_date', label: 'importWizard.target.visitDate', visit: true },
   { key: 'visit_service', label: 'importWizard.target.visitService', visit: true },
   { key: 'visit_specialist', label: 'importWizard.target.visitSpecialist', visit: true },
@@ -55,6 +56,7 @@ const TARGETS: {
   { key: 'visit_status', label: 'importWizard.target.visitStatus', visit: true },
   { key: 'visit_payment_method', label: 'importWizard.target.visitPaymentMethod', visit: true },
   { key: 'visit_duration', label: 'importWizard.target.visitDuration', visit: true },
+  { key: 'visit_note', label: 'importWizard.target.visitNote', visit: true },
 ]
 
 const STATUS_KEYS: Record<string, TranslationKey> = {
