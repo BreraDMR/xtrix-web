@@ -10,7 +10,7 @@ import { zonedDayKey } from '../../utils/dates'
 import { dayTimeline, timelineIso, timelineLabel } from './timeline'
 import type { DayOverlay, MinuteInterval } from './schedule'
 import type { CalendarEvent } from './chain'
-import { VISIT_STATUS_MARK } from '../../utils/statusPill'
+import { CONFIRMED_MARK, VISIT_STATUS_MARK, confirmedByClient } from '../../utils/statusPill'
 import { TOUCH_DROP, useTouchDrag, type DragPayload, type TouchDrop } from './touchDrag'
 
 export type { CalendarVisit } from './chain'
@@ -348,7 +348,8 @@ export default function DayGrid({
               const clientName = clientNames?.get(visit.client_id) || visit.client_name
               const serviceName = segment?.serviceName || visit.service_name
               const name = clientName || serviceName || `#${visit.id}`
-              const statusLabel = visitStatus(visit.status)
+              const confirmed = confirmedByClient(visit)
+              const statusLabel = [visitStatus(visit.status), confirmed ? t('calendar.clientConfirmed') : ''].filter(Boolean).join(' · ')
               const priceLabel = visit.price === null || visit.price === undefined
                 ? '—'
                 : formatCurrency(visit.price, currency)
@@ -407,7 +408,7 @@ export default function DayGrid({
                     className={`block truncate text-[11px] font-semibold leading-tight ${segment?.isChain ? 'pr-6' : ''}`}
                   >
                     <span data-status-mark aria-hidden="true" className="mr-1">
-                      {VISIT_STATUS_MARK[visit.status ?? ''] ?? VISIT_STATUS_MARK.planned}
+                      {confirmed ? CONFIRMED_MARK : VISIT_STATUS_MARK[visit.status ?? ''] ?? VISIT_STATUS_MARK.planned}
                     </span>
                     {name}
                   </span>

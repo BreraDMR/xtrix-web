@@ -1148,6 +1148,9 @@ export type TranslationKey =
   | 'calendar.nonWorking'
   | 'calendar.moveTitle'
   | 'calendar.detailsTitle'
+  | 'calendar.confirmation'
+  | 'calendar.clientConfirmed'
+  | 'calendar.clientNotConfirmed'
   | 'calendar.detailsServices'
   | 'calendar.editVisit'
   | 'calendar.moveFromTo'
@@ -4472,6 +4475,9 @@ const translations: Record<TranslationKey, Record<Locale, string>> = {
   'calendar.blocked': { en: 'Blocked', ru: 'Заблокировано', cs: 'Blokováno', pl: 'Zablokowane', de: 'Blockiert' },
   'calendar.nonWorking': { en: 'Non-working hours', ru: 'Нерабочие часы', cs: 'Nepracovní hodiny', pl: 'Godziny niepracujące', de: 'Arbeitsfreie Zeiten' },
   'calendar.detailsTitle': { en: 'Visit details', ru: 'Детали визита', cs: 'Detail návštěvy', pl: 'Szczegóły wizyty', de: 'Termindetails' },
+  'calendar.confirmation': { en: 'Confirmation', ru: 'Подтверждение', cs: 'Potvrzení', pl: 'Potwierdzenie', de: 'Bestätigung' },
+  'calendar.clientConfirmed': { en: 'Confirmed by the client', ru: 'Клиент подтвердил', cs: 'Klient potvrdil', pl: 'Klient potwierdził', de: 'Vom Kunden bestätigt' },
+  'calendar.clientNotConfirmed': { en: 'Not confirmed by the client yet', ru: 'Клиент ещё не подтвердил', cs: 'Klient zatím nepotvrdil', pl: 'Klient jeszcze nie potwierdził', de: 'Vom Kunden noch nicht bestätigt' },
   'calendar.detailsServices': { en: 'Services', ru: 'Услуги', cs: 'Služby', pl: 'Usługi', de: 'Leistungen' },
   'calendar.editVisit': { en: 'Edit visit', ru: 'Изменить визит', cs: 'Upravit návštěvu', pl: 'Edytuj wizytę', de: 'Termin bearbeiten' },
   'calendar.moveFromTo': { en: 'Move: {from} → {to}', ru: 'Перенос: {from} → {to}', cs: 'Přesun: {from} → {to}', pl: 'Przeniesienie: {from} → {to}', de: 'Verschieben: {from} → {to}' },
