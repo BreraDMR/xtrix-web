@@ -1,4 +1,3 @@
-import { format } from 'date-fns'
 import VisitTipField from './VisitTipField'
 import { useState, useEffect, useId, useRef } from 'react'
 import { useQuery } from '@tanstack/react-query'
@@ -12,6 +11,8 @@ import { allPages } from '../api/allPages'
 import QueryError from './QueryError'
 import { useAuthStore } from '../store/authStore'
 import { useBusinessCurrency } from '../hooks/useBusinessCurrency'
+import { useMyBusiness } from '../hooks/useMyBusiness'
+import { isoToZonedWallTime, zonedWallTimeToIso } from '../utils/dates'
 import { featureIsOn, useFeatures } from '../hooks/useFeatures'
 import { formatCurrency } from '../utils/currency'
 import LoadingSpinner from './LoadingSpinner'
@@ -71,17 +72,25 @@ function specialistsFor(service: ServiceOut): ServiceSpecialistOut[] {
 
 type VisitInstant = { wall: string; iso: string }
 
-function visitInstant(date: Date): VisitInstant {
-  return { wall: format(date, "yyyy-MM-dd'T'HH:mm"), iso: date.toISOString() }
+// W16: the form speaks the salon's wall-clock time, like the calendar, whatever zone the browser is in
+function zonedWall(iso: string, timeZone: string): string {
+  const { day, time } = isoToZonedWallTime(iso, timeZone)
+  return `${day}T${time}`
 }
 
-function resolveVisitInstant(wall: string, saved: VisitInstant | null): Date {
+function visitInstant(date: Date, timeZone: string): VisitInstant {
+  const iso = date.toISOString()
+  return { wall: zonedWall(iso, timeZone), iso }
+}
+
+function resolveVisitInstant(wall: string, saved: VisitInstant | null, timeZone: string): Date {
   if (saved?.wall === wall) return new Date(saved.iso)
-  const date = new Date(wall)
-  if (!Number.isFinite(date.getTime()) || format(date, "yyyy-MM-dd'T'HH:mm") !== wall) {
-    return new Date(NaN)
-  }
-  return date
+  const match = /^(\d{4}-\d{2}-\d{2})T(\d{2}:\d{2})$/.exec(wall)
+  if (!match) return new Date(NaN)
+  const iso = zonedWallTimeToIso(match[1], match[2], timeZone)
+  // a time the spring clock change skips doesn't exist in the salon
+  if (!Number.isFinite(new Date(iso).getTime()) || zonedWall(iso, timeZone) !== wall) return new Date(NaN)
+  return new Date(iso)
 }
 
 const VISIT_FIELDS = ['client_id', 'service_id', 'specialist_id', 'service_name', 'date_start', 'date_end', 'price', 'status', 'payment_method', 'note']
@@ -97,6 +106,9 @@ export default function VisitForm({ visitId, onSuccess, onCancel, initialDateSta
   const { t } = useTranslation()
   const { user: currentUser } = useAuthStore()
   const currency = useBusinessCurrency()
+  const { data: business } = useMyBusiness()
+  const browserZone = Intl.DateTimeFormat().resolvedOptions().timeZone
+  const timeZone = business?.timezone || browserZone
   const submitting = useRef(false)
   const [loading, setLoading] = useState(false)
   const [formError, setFormError] = useState('')
@@ -149,8 +161,8 @@ export default function VisitForm({ visitId, onSuccess, onCancel, initialDateSta
   
   // datetime-local cannot distinguish the two copies of an autumn hour.
   const initialStart = useRef(initialDateStart ?? new Date(Math.floor(Date.now() / 60000) * 60000))
-  const startInstant = useRef<VisitInstant | null>(visitInstant(initialStart.current))
-  const endInstant = useRef<VisitInstant | null>(initialDateEnd ? visitInstant(initialDateEnd) : null)
+  const startInstant = useRef<VisitInstant | null>(visitInstant(initialStart.current, timeZone))
+  const endInstant = useRef<VisitInstant | null>(initialDateEnd ? visitInstant(initialDateEnd, timeZone) : null)
 
   const [formData, setFormData] = useState<VisitData>(() => ({
     client_id: 0,
@@ -161,6 +173,27 @@ export default function VisitForm({ visitId, onSuccess, onCancel, initialDateSta
     status: 'planned',
   }))
   
+  // the salon's zone can arrive after the first render: times nobody has edited yet move to it
+  const shownZone = useRef(timeZone)
+  useEffect(() => {
+    if (shownZone.current === timeZone) return
+    shownZone.current = timeZone
+    const start = startInstant.current
+    const end = endInstant.current
+    setFormData((prev) => {
+      const next = { ...prev }
+      if (start && prev.date_start === start.wall) {
+        startInstant.current = visitInstant(new Date(start.iso), timeZone)
+        next.date_start = startInstant.current.wall
+      }
+      if (end && prev.date_end === end.wall) {
+        endInstant.current = visitInstant(new Date(end.iso), timeZone)
+        next.date_end = endInstant.current.wall
+      }
+      return next
+    })
+  }, [timeZone])
+
   // once the person touches the form again, the old mark goes; the message on top stays till the next try
   useEffect(() => { setInvalidField(null) }, [formData, showClientSearch])
 
@@ -306,8 +339,8 @@ export default function VisitForm({ visitId, onSuccess, onCancel, initialDateSta
       initialItems.current = null
       setItems([])
       setItemsMode(false)
-      startInstant.current = data.date_start ? visitInstant(new Date(data.date_start)) : null
-      endInstant.current = data.date_end ? visitInstant(new Date(data.date_end)) : null
+      startInstant.current = data.date_start ? visitInstant(new Date(data.date_start), timeZone) : null
+      endInstant.current = data.date_end ? visitInstant(new Date(data.date_end), timeZone) : null
       setFormData({
         client_id: data.client_id,
         specialist_id: data.specialist_id,
@@ -317,8 +350,8 @@ export default function VisitForm({ visitId, onSuccess, onCancel, initialDateSta
         price: data.price ?? undefined,
         payment_method: data.payment_method ?? undefined,
         status: data.status ?? 'planned',
-        date_start: data.date_start ? format(new Date(data.date_start), "yyyy-MM-dd'T'HH:mm") : '',
-        date_end: data.date_end ? format(new Date(data.date_end), "yyyy-MM-dd'T'HH:mm") : '',
+        date_start: startInstant.current?.wall ?? '',
+        date_end: endInstant.current?.wall ?? '',
       })
       
       if (data.service_id) {
@@ -371,18 +404,11 @@ export default function VisitForm({ visitId, onSuccess, onCancel, initialDateSta
     if (!dateStart || !durationMinutes) return undefined
     
     try {
-      const start = resolveVisitInstant(dateStart, startInstant.current)
+      const start = resolveVisitInstant(dateStart, startInstant.current, timeZone)
       if (isNaN(start.getTime())) return undefined
-      
+
       const end = new Date(start.getTime() + durationMinutes * 60 * 1000)
-      
-      const endYear = end.getFullYear()
-      const endMonth = String(end.getMonth() + 1).padStart(2, '0')
-      const endDay = String(end.getDate()).padStart(2, '0')
-      const endHours = String(end.getHours()).padStart(2, '0')
-      const endMinutes = String(end.getMinutes()).padStart(2, '0')
-      
-      const wall = `${endYear}-${endMonth}-${endDay}T${endHours}:${endMinutes}`
+      const wall = zonedWall(end.toISOString(), timeZone)
       if (remember) endInstant.current = { wall, iso: end.toISOString() }
       return wall
     } catch (error) {
@@ -666,13 +692,13 @@ export default function VisitForm({ visitId, onSuccess, onCancel, initialDateSta
       setFormError(t('visits.itemsIncomplete'))
       return
     }
-    if (!Number.isFinite(resolveVisitInstant(formData.date_start, startInstant.current).getTime()) ||
-        (!itemsMode && formData.date_end && !Number.isFinite(resolveVisitInstant(formData.date_end, endInstant.current).getTime()))) {
+    if (!Number.isFinite(resolveVisitInstant(formData.date_start, startInstant.current, timeZone).getTime()) ||
+        (!itemsMode && formData.date_end && !Number.isFinite(resolveVisitInstant(formData.date_end, endInstant.current, timeZone).getTime()))) {
       refuse(t('validation.localTime'),
-        Number.isFinite(resolveVisitInstant(formData.date_start, startInstant.current).getTime()) ? 'date_end' : 'date_start')
+        Number.isFinite(resolveVisitInstant(formData.date_start, startInstant.current, timeZone).getTime()) ? 'date_end' : 'date_start')
       return
     }
-    if (!itemsMode && formData.date_end && (!Number.isFinite(resolveVisitInstant(formData.date_end, endInstant.current).getTime()) || resolveVisitInstant(formData.date_end, endInstant.current) <= resolveVisitInstant(formData.date_start, startInstant.current))) {
+    if (!itemsMode && formData.date_end && (!Number.isFinite(resolveVisitInstant(formData.date_end, endInstant.current, timeZone).getTime()) || resolveVisitInstant(formData.date_end, endInstant.current, timeZone) <= resolveVisitInstant(formData.date_start, startInstant.current, timeZone))) {
       refuse(t('validation.visitEnd'), 'date_end')
       return
     }
@@ -722,7 +748,7 @@ export default function VisitForm({ visitId, onSuccess, onCancel, initialDateSta
         ? {
             client_id: formData.client_id,
             specialist_id: itemPayload[0].specialist_id,
-            date_start: resolveVisitInstant(formData.date_start, startInstant.current).toISOString(),
+            date_start: resolveVisitInstant(formData.date_start, startInstant.current, timeZone).toISOString(),
             status: formData.status,
             note: formData.note,
             ...(formData.status === 'completed' ? payment : {}),
@@ -732,8 +758,8 @@ export default function VisitForm({ visitId, onSuccess, onCancel, initialDateSta
             ...details,
             ...(price !== undefined ? { price } : {}),
             ...payment,
-            date_start: resolveVisitInstant(formData.date_start, startInstant.current).toISOString(),
-            date_end: formData.date_end ? resolveVisitInstant(formData.date_end, endInstant.current).toISOString() : undefined,
+            date_start: resolveVisitInstant(formData.date_start, startInstant.current, timeZone).toISOString(),
+            date_end: formData.date_end ? resolveVisitInstant(formData.date_end, endInstant.current, timeZone).toISOString() : undefined,
           }
 
       const submitData = Object.fromEntries(Object.entries(draftPayload).filter(([, value]) => value !== undefined))
@@ -755,7 +781,7 @@ export default function VisitForm({ visitId, onSuccess, onCancel, initialDateSta
           visitSaved.current = true
           setSeriesNote(t('visits.seriesSkipped')
             .replace('{booked}', String(series.created.length))
-            .replace('{dates}', series.skipped.map(item => format(new Date(item.date_start), 'dd.MM.yyyy HH:mm')).join(', ')))
+            .replace('{dates}', series.skipped.map(item => { const { day, time } = isoToZonedWallTime(item.date_start, timeZone); return `${day.split('-').reverse().join('.')} ${time}` }).join(', ')))
           return
         }
       } else {
@@ -1132,7 +1158,7 @@ export default function VisitForm({ visitId, onSuccess, onCancel, initialDateSta
             {chainEnd && (
               <p>
                 <span className="text-[var(--workspace-muted)]">{t('visits.chainEnd')}: </span>
-                <span className="font-medium">{format(new Date(chainEnd), 'HH:mm')}</span>
+                <span className="font-medium">{chainEnd.slice(11, 16)}</span>
               </p>
             )}
           </div>
@@ -1186,6 +1212,9 @@ export default function VisitForm({ visitId, onSuccess, onCancel, initialDateSta
 
       {!itemsMode && !customNameIsRare && serviceNameField}
 
+      {timeZone !== browserZone && (
+        <p className="-mb-2 text-xs text-[var(--workspace-muted)]">{t('visits.timesInZone').replace('{zone}', timeZone)}</p>
+      )}
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <div>
           <label htmlFor={fid('date_start')} className={labelClass}>{t('visits.startDateTime')} *</label>
@@ -1218,7 +1247,7 @@ export default function VisitForm({ visitId, onSuccess, onCancel, initialDateSta
         ) : (
           <div className={`flex items-end pb-2 text-sm text-[var(--workspace-muted)]`}>
             {chainEnd
-              ? `${t('visits.chainEnd')} ${format(new Date(chainEnd), 'HH:mm')}`
+              ? `${t('visits.chainEnd')} ${chainEnd.slice(11, 16)}`
               : t('visits.chainHint')}
           </div>
         )}
