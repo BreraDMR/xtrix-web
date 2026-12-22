@@ -1537,6 +1537,9 @@ export type TranslationKey =
   | 'clientPrivacy.cancel'
   | 'clientPrivacy.exportFailed'
   | 'clientPrivacy.eraseFailed'
+  | 'notifications.reminderOffsets'
+  | 'notifications.reminderOffsetsHint'
+  | 'notifications.reminderOffsetsInvalid'
   | 'schedule.tab.leave'
   | 'leave.askTitle'
   | 'leave.kind'
@@ -4974,6 +4977,9 @@ const translations: Record<TranslationKey, Record<Locale, string>> = {
   'clientPrivacy.cancel': { en: 'Cancel', ru: 'Отмена', cs: 'Zrušit', pl: 'Anuluj', de: 'Abbrechen' },
   'clientPrivacy.exportFailed': { en: 'Could not download the client data', ru: 'Не удалось скачать данные клиента', cs: 'Údaje klienta se nepodařilo stáhnout', pl: 'Nie udało się pobrać danych klienta', de: 'Kundendaten konnten nicht heruntergeladen werden' },
   'clientPrivacy.eraseFailed': { en: 'Could not erase the client', ru: 'Не удалось стереть клиента', cs: 'Klienta se nepodařilo smazat', pl: 'Nie udało się usunąć klienta', de: 'Kunde konnte nicht gelöscht werden' },
+  'notifications.reminderOffsets': { en: 'Reminders, hours before the visit', ru: 'Напоминания, за сколько часов до визита', cs: 'Připomínky, kolik hodin před návštěvou', pl: 'Przypomnienia, ile godzin przed wizytą', de: 'Erinnerungen, Stunden vor dem Termin' },
+  'notifications.reminderOffsetsHint': { en: 'For example 24, 2 - up to three. Empty: one reminder the day before at the time above.', ru: 'Например 24, 2 — до трёх. Пусто: одно напоминание накануне во время выше.', cs: 'Například 24, 2 – nejvýš tři. Prázdné: jedna připomínka den předem v čase výše.', pl: 'Na przykład 24, 2 – maksymalnie trzy. Puste: jedno przypomnienie dzień wcześniej o godzinie powyżej.', de: 'Zum Beispiel 24, 2 – höchstens drei. Leer: eine Erinnerung am Vortag zur Uhrzeit oben.' },
+  'notifications.reminderOffsetsInvalid': { en: 'Up to three different numbers from 1 to 168', ru: 'До трёх разных чисел от 1 до 168', cs: 'Nejvýš tři různá čísla od 1 do 168', pl: 'Maksymalnie trzy różne liczby od 1 do 168', de: 'Höchstens drei verschiedene Zahlen von 1 bis 168' },
   'schedule.tab.leave': { en: 'Days off', ru: 'Отпуска', cs: 'Volno', pl: 'Urlopy', de: 'Urlaub' },
   'leave.askTitle': { en: 'Ask for days off', ru: 'Попросить выходные', cs: 'Požádat o volno', pl: 'Poproś o wolne', de: 'Freie Tage beantragen' },
   'leave.kind': { en: 'Kind', ru: 'Вид', cs: 'Druh', pl: 'Rodzaj', de: 'Art' },
