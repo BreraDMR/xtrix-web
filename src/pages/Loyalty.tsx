@@ -1062,7 +1062,7 @@ export default function Loyalty() {
                       </select>
                     </div>
                     <div>
-                      <label htmlFor={`${fid}-description`} className="block text-sm font-medium text-gray-700 mb-1 dark:text-gray-300">Description</label>
+                      <label htmlFor={`${fid}-description`} className="block text-sm font-medium text-gray-700 mb-1 dark:text-gray-300">{t('loyalty.description')}</label>
                       <textarea id={`${fid}-description`}
                         name="description"
                         defaultValue={editingPromotion?.description || ''}
@@ -1104,7 +1104,7 @@ export default function Loyalty() {
                       />
                     </div>
                     <div>
-                      <label htmlFor={`${fid}-client_id`} className="block text-sm font-medium text-gray-700 mb-1 dark:text-gray-300">Client ID (optional, leave empty for all clients)</label>
+                      <label htmlFor={`${fid}-client_id`} className="block text-sm font-medium text-gray-700 mb-1 dark:text-gray-300">{t('loyalty.promotionClientId')}</label>
                       <input id={`${fid}-client_id`}
                         type="number"
                         name="client_id"
@@ -1113,7 +1113,7 @@ export default function Loyalty() {
                       />
                     </div>
                     <div>
-                      <label htmlFor={`${fid}-service_ids`} className="block text-sm font-medium text-gray-700 mb-1 dark:text-gray-300">Service IDs (optional, comma-separated, leave empty for all services)</label>
+                      <label htmlFor={`${fid}-service_ids`} className="block text-sm font-medium text-gray-700 mb-1 dark:text-gray-300">{t('loyalty.promotionServiceIds')}</label>
                       <input id={`${fid}-service_ids`}
                         type="text"
                         name="service_ids"
@@ -1222,12 +1222,12 @@ export default function Loyalty() {
               {}
               <div className="mb-6 flex gap-4">
                 <div className="flex-1">
-                  <label htmlFor={`${fid}-client_id_tx`} className="block text-sm font-medium text-gray-700 mb-1 dark:text-gray-300">Client ID</label>
+                  <label htmlFor={`${fid}-client_id_tx`} className="block text-sm font-medium text-gray-700 mb-1 dark:text-gray-300">{t('loyalty.clientId')}</label>
                   <input id={`${fid}-client_id_tx`}
                     type="number"
                     value={selectedClientId || ''}
                     onChange={(e) => setSelectedClientId(e.target.value ? parseInt(e.target.value) : null)}
-                    placeholder="Enter client ID"
+                    placeholder={t('loyalty.clientIdPlaceholder')}
                     className="w-full px-4 py-2 border border-gray-300 rounded-lg dark:border-gray-600"
                   />
                 </div>
@@ -1238,7 +1238,7 @@ export default function Loyalty() {
                     onChange={(e) => setTransactionType(e.target.value || null)}
                     className="w-full px-4 py-2 border border-gray-300 rounded-lg dark:border-gray-600"
                   >
-                    <option value="">All</option>
+                    <option value="">{t('loyalty.allTypes')}</option>
                     <option value="earned">{t('loyalty.transaction_earned')}</option>
                     <option value="spent">{t('loyalty.transaction_spent')}</option>
                     <option value="birthday_bonus">{t('loyalty.transaction_birthday')}</option>
@@ -1251,7 +1251,7 @@ export default function Loyalty() {
               {selectedClientId ? (
                 <TransactionsList clientId={selectedClientId} transactionType={transactionType} />
               ) : (
-                <p className="text-gray-600 dark:text-gray-400">Please enter a client ID to view transactions</p>
+                <p className="text-gray-600 dark:text-gray-400">{t('loyalty.enterClientId')}</p>
               )}
             </>
           )}

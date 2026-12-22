@@ -1730,6 +1730,13 @@ export type TranslationKey =
   | 'loyalty.benefits'
   | 'loyalty.color'
   | 'loyalty.add_promotion'
+  | 'loyalty.description'
+  | 'loyalty.promotionClientId'
+  | 'loyalty.promotionServiceIds'
+  | 'loyalty.clientId'
+  | 'loyalty.clientIdPlaceholder'
+  | 'loyalty.allTypes'
+  | 'loyalty.enterClientId'
   | 'loyalty.edit_promotion'
   | 'loyalty.promotion_name'
   | 'loyalty.promotion_type'
@@ -4947,6 +4954,13 @@ const translations: Record<TranslationKey, Record<Locale, string>> = {
   'loyalty.benefits': { en: 'Benefits', ru: 'Привилегии', cs: 'Výhody', pl: 'Korzyści', de: 'Vorteile' },
   'loyalty.color': { en: 'Color', ru: 'Цвет', cs: 'Barva', pl: 'Kolor', de: 'Farbe' },
   'loyalty.add_promotion': { en: 'Add Promotion', ru: 'Добавить акцию', cs: 'Přidat akci', pl: 'Dodaj promocję', de: 'Aktion hinzufügen' },
+  'loyalty.description': { en: 'Description', ru: 'Описание', cs: 'Popis', pl: 'Opis', de: 'Beschreibung' },
+  'loyalty.promotionClientId': { en: 'Client ID (optional, empty for all clients)', ru: 'ID клиента (необязательно, пусто — для всех клиентов)', cs: 'ID klienta (nepovinné, prázdné pro všechny klienty)', pl: 'ID klienta (opcjonalnie, puste — dla wszystkich klientów)', de: 'Kunden-ID (optional, leer für alle Kunden)' },
+  'loyalty.promotionServiceIds': { en: 'Service IDs (optional, comma-separated, empty for all services)', ru: 'ID услуг (необязательно, через запятую, пусто — для всех услуг)', cs: 'ID služeb (nepovinné, oddělené čárkou, prázdné pro všechny služby)', pl: 'ID usług (opcjonalnie, po przecinku, puste — dla wszystkich usług)', de: 'Leistungs-IDs (optional, durch Komma getrennt, leer für alle Leistungen)' },
+  'loyalty.clientId': { en: 'Client ID', ru: 'ID клиента', cs: 'ID klienta', pl: 'ID klienta', de: 'Kunden-ID' },
+  'loyalty.clientIdPlaceholder': { en: 'Enter the client ID', ru: 'Введите ID клиента', cs: 'Zadejte ID klienta', pl: 'Wpisz ID klienta', de: 'Kunden-ID eingeben' },
+  'loyalty.allTypes': { en: 'All', ru: 'Все', cs: 'Vše', pl: 'Wszystkie', de: 'Alle' },
+  'loyalty.enterClientId': { en: 'Enter a client ID to see their transactions', ru: 'Введите ID клиента, чтобы увидеть его операции', cs: 'Zadejte ID klienta a uvidíte jeho transakce', pl: 'Wpisz ID klienta, aby zobaczyć jego transakcje', de: 'Geben Sie eine Kunden-ID ein, um die Transaktionen zu sehen' },
   'loyalty.edit_promotion': { en: 'Edit Promotion', ru: 'Редактировать акцию', cs: 'Upravit akci', pl: 'Edytuj promocję', de: 'Aktion bearbeiten' },
   'loyalty.promotion_name': { en: 'Promotion Name', ru: 'Название акции', cs: 'Název akce', pl: 'Nazwa promocji', de: 'Name der Aktion' },
   'loyalty.promotion_type': { en: 'Promotion Type', ru: 'Тип акции', cs: 'Typ akce', pl: 'Typ promocji', de: 'Aktionstyp' },
