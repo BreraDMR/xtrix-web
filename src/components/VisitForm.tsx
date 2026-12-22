@@ -1,4 +1,5 @@
 import VisitTipField from './VisitTipField'
+import VisitHistory from './visits/VisitHistory'
 import { useState, useEffect, useId, useRef } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import { chainMinutes } from '../utils/chainLayout'
@@ -1565,6 +1566,8 @@ export default function VisitForm({ visitId, onSuccess, onCancel, initialDateSta
 
       {visitId && <QuestionnaireAnswers visitId={visitId} serviceId={formData.service_id} />}
       {visitId && <VisitWork visitId={visitId} />}
+
+      {visitId && <VisitHistory visitId={visitId} />}
 
       <div className="flex justify-end gap-3 border-t border-[var(--workspace-line)] pt-4">
         <Button variant="secondary" onClick={onCancel}>

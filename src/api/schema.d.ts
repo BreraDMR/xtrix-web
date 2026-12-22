@@ -17159,6 +17159,34 @@ export interface components {
             via?: string | null;
         };
         /**
+         * VisitHistoryItemOut
+         * @description One step in a visit's life: a staff edit from the journal, or a client/system step.
+         */
+        VisitHistoryItemOut: {
+            /** Action */
+            action: string;
+            /** Actor Name */
+            actor_name?: string | null;
+            /** Actor Role */
+            actor_role?: string | null;
+            /**
+             * At
+             * Format: date-time
+             */
+            at: string;
+            /** Changes */
+            changes?: {
+                [key: string]: unknown;
+            } | null;
+            /**
+             * Source
+             * @enum {string}
+             */
+            source: "staff" | "client" | "system";
+            /** Via */
+            via?: string | null;
+        };
+        /**
          * VisitItemIn
          * @description One service in a chain. Price, duration and time are snapshotted by the server.
          */
