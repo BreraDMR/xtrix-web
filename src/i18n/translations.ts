@@ -1158,6 +1158,9 @@ export type TranslationKey =
   | 'calendar.next'
   | 'calendar.more'
   | 'calendar.monthView'
+  | 'calendar.monthCounts'
+  | 'calendar.allSpecialists'
+  | 'calendar.monthCountsDescription'
   | 'calendar.eventsThisMonth'
   | 'calendar.selectedDay'
   | 'calendar.insights'
@@ -4724,6 +4727,9 @@ const translations: Record<TranslationKey, Record<Locale, string>> = {
   'calendar.next': { en: 'Next', ru: 'Вперёд', cs: 'Další', pl: 'Następny', de: 'Weiter' },
   'calendar.more': { en: 'more', ru: 'еще', cs: 'více', pl: 'więcej', de: 'weitere' },
   'calendar.monthView': { en: 'Month view', ru: 'Вид месяца', cs: 'Měsíční zobrazení', pl: 'Widok miesiąca', de: 'Monatsansicht' },
+  'calendar.monthCounts': { en: 'Month · visits per day', ru: 'Месяц · визиты по дням', cs: 'Měsíc · návštěvy po dnech', pl: 'Miesiąc · wizyty według dni', de: 'Monat · Besuche pro Tag' },
+  'calendar.monthCountsDescription': { en: 'Visits per day; open a day to see it in full', ru: 'Число визитов по дням; день открывается целиком', cs: 'Počet návštěv po dnech; kliknutím otevřete celý den', pl: 'Liczba wizyt w poszczególnych dniach; kliknij dzień, aby zobaczyć całość', de: 'Termine pro Tag; ein Klick öffnet den ganzen Tag' },
+  'calendar.allSpecialists': { en: 'All specialists', ru: 'Все специалисты', cs: 'Všichni specialisté', pl: 'Wszyscy specjaliści', de: 'Alle Spezialisten' },
   'calendar.eventsThisMonth': { en: 'events this month', ru: 'событий в этом месяце', cs: 'událostí tento měsíc', pl: 'wydarzeń w tym miesiącu', de: 'Ereignisse in diesem Monat' },
   'calendar.selectedDay': { en: 'Selected day', ru: 'Выбранный день', cs: 'Vybraný den', pl: 'Wybrany dzień', de: 'Ausgewählter Tag' },
   'calendar.insights': { en: 'Insights', ru: 'Аналитика', cs: 'Přehledy', pl: 'Przeglądy', de: 'Übersichten' },

@@ -9,6 +9,21 @@ const DAY_FORMS: Record<Locale, Partial<Record<Intl.LDMLPluralRule, string>> & {
   de: { one: 'Tag', other: 'Tage' },
 }
 
+// "3 visits": визит/визита/визитов, návštěva/návštěvy/návštěv, wizyta/wizyty/wizyt; zero is said in words
+const VISIT_FORMS: Record<Locale, Partial<Record<Intl.LDMLPluralRule, string>> & { other: string; none: string }> = {
+  en: { one: 'visit', other: 'visits', none: 'no visits' },
+  ru: { one: 'визит', few: 'визита', many: 'визитов', other: 'визита', none: 'нет визитов' },
+  cs: { one: 'návštěva', few: 'návštěvy', many: 'návštěvy', other: 'návštěv', none: 'žádné návštěvy' },
+  pl: { one: 'wizyta', few: 'wizyty', many: 'wizyt', other: 'wizyty', none: 'brak wizyt' },
+  de: { one: 'Termin', other: 'Termine', none: 'keine Termine' },
+}
+
+export function formatVisits(count: number, locale: Locale): string {
+  const forms = VISIT_FORMS[locale]
+  if (count === 0) return forms.none
+  return `${count} ${forms[new Intl.PluralRules(locale).select(count)] ?? forms.other}`
+}
+
 export function formatDays(count: number, locale: Locale): string {
   const rule = new Intl.PluralRules(locale === 'cs' ? 'cs' : locale).select(count)
   const forms = DAY_FORMS[locale]
