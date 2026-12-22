@@ -1161,6 +1161,11 @@ export type TranslationKey =
   | 'calendar.moveConflict'
   | 'calendar.moveError'
   | 'calendar.moveInvalidTime'
+  | 'calendar.resizeTitle'
+  | 'calendar.resizeHint'
+  | 'calendar.resizeOverlap'
+  | 'calendar.resizeAfterHours'
+  | 'calendar.resizeError'
   | 'employees.title'
   | 'employees.add_employee'
   | 'employees.search_placeholder'
@@ -4633,6 +4638,11 @@ const translations: Record<TranslationKey, Record<Locale, string>> = {
   'calendar.moveConflict': { en: 'This time is already taken. The visit stayed where it was.', ru: 'Это время уже занято. Визит остался на прежнем месте.', cs: 'Tento čas je již obsazen. Návštěva zůstala na původním místě.', pl: 'Ten termin jest już zajęty. Wizyta pozostała na dotychczasowym miejscu.', de: 'Dieser Zeitpunkt ist bereits belegt. Der Termin blieb an seiner ursprünglichen Stelle.' },
   'calendar.moveError': { en: 'Could not move the visit', ru: 'Не удалось перенести визит', cs: 'Návštěvu se nepodařilo přesunout', pl: 'Nie udało się przenieść wizyty', de: 'Der Termin konnte nicht verschoben werden' },
   'calendar.moveInvalidTime': { en: 'Choose a valid date and time', ru: 'Укажите корректные дату и время', cs: 'Zadejte platné datum a čas', pl: 'Podaj prawidłową datę i godzinę', de: 'Geben Sie ein gültiges Datum und eine gültige Uhrzeit an' },
+  'calendar.resizeTitle': { en: 'Change the duration', ru: 'Изменить длительность', cs: 'Změnit délku', pl: 'Zmień czas trwania', de: 'Dauer ändern' },
+  'calendar.resizeHint': { en: 'Drag the edge, or use the arrow keys and Enter', ru: 'Потяните за край или нажимайте стрелки и Enter', cs: 'Táhněte za okraj nebo použijte šipky a Enter', pl: 'Przeciągnij krawędź albo użyj strzałek i Enter', de: 'Am Rand ziehen oder Pfeiltasten und Enter verwenden' },
+  'calendar.resizeOverlap': { en: 'This time is already taken. The visit kept its length.', ru: 'Это время уже занято. Длительность визита не изменилась.', cs: 'Tento čas je již obsazen. Délka návštěvy se nezměnila.', pl: 'Ten czas jest już zajęty. Długość wizyty się nie zmieniła.', de: 'Diese Zeit ist bereits belegt. Die Dauer des Termins blieb unverändert.' },
+  'calendar.resizeAfterHours': { en: 'The visit would end after working hours. It kept its length.', ru: 'Визит закончился бы после конца рабочего времени. Длительность не изменилась.', cs: 'Návštěva by skončila po pracovní době. Délka se nezměnila.', pl: 'Wizyta kończyłaby się po godzinach pracy. Długość się nie zmieniła.', de: 'Der Termin würde nach der Arbeitszeit enden. Die Dauer blieb unverändert.' },
+  'calendar.resizeError': { en: 'Could not change the duration', ru: 'Не удалось изменить длительность', cs: 'Délku se nepodařilo změnit', pl: 'Nie udało się zmienić czasu trwania', de: 'Die Dauer konnte nicht geändert werden' },
   
   'employees.title': { en: 'Employees', ru: 'Сотрудники', cs: 'Zaměstnanci', pl: 'Pracownicy', de: 'Mitarbeiter' },
   'employees.add_employee': { en: 'Add Employee', ru: 'Добавить сотрудника', cs: 'Přidat zaměstnance', pl: 'Dodaj pracownika', de: 'Mitarbeiter hinzufügen' },
