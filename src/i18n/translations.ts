@@ -1279,6 +1279,9 @@ export type TranslationKey =
   | 'settings.payroll_tips'
   | 'settings.payroll_tips_description'
   | 'settings.payroll_tips_share'
+  | 'settings.payroll_sales_share'
+  | 'settings.payroll_sales_share_description'
+  | 'settings.payroll_sales_share_save'
   | 'visits.tip'
   | 'visits.tip_given'
   | 'visits.tip_amount'
@@ -1287,9 +1290,11 @@ export type TranslationKey =
   | 'visits.tip_error'
   | 'salary.materials'
   | 'salary.tips'
+  | 'salary.product_sales'
   | 'salary.warning_payment_missing'
   | 'salary.warning_payment_review'
   | 'salary.warning_materials_currency'
+  | 'salary.warning_sales_currency'
   | 'inventory.currency'
   | 'inventory.currency_salon'
   | 'payroll.title'
@@ -2653,6 +2658,8 @@ export type TranslationKey =
   | 'stock.salePrice'
   | 'stock.supplier'
   | 'stock.paymentMethod'
+  | 'stock.specialist'
+  | 'stock.specialistNone'
   | 'stock.save'
   | 'stock.sales'
   | 'stock.void'
@@ -7220,6 +7227,8 @@ const translations: Record<TranslationKey, Record<Locale, string>> = {
   "stock.salePrice": {"en": "Sale price per unit (empty = product price)", "ru": "Цена продажи за единицу (пусто — цена товара)", "cs": "Prodejní cena za jednotku (prázdné = cena zboží)", "pl": "Cena sprzedaży za jednostkę (puste = cena produktu)", "de": "Verkaufspreis pro Einheit (leer = Produktpreis)"},
   "stock.supplier": {"en": "Supplier", "ru": "Поставщик", "cs": "Dodavatel", "pl": "Dostawca", "de": "Lieferant"},
   "stock.paymentMethod": {"en": "Payment method", "ru": "Способ оплаты", "cs": "Způsob platby", "pl": "Metoda płatności", "de": "Zahlungsart"},
+  "stock.specialist": {"en": "Counts for the master", "ru": "Засчитать мастеру", "cs": "Započítat mistrovi", "pl": "Zaliczyć mistrzowi", "de": "Dem Meister anrechnen"},
+  "stock.specialistNone": {"en": "Nobody", "ru": "Никому", "cs": "Nikomu", "pl": "Nikomu", "de": "Niemandem"},
   "stock.save": {"en": "Save", "ru": "Сохранить", "cs": "Uložit", "pl": "Zapisz", "de": "Speichern"},
   "stock.sales": {"en": "Sales", "ru": "Продажи", "cs": "Prodeje", "pl": "Sprzedaż", "de": "Verkäufe"},
   "stock.void": {"en": "Void", "ru": "Отменить", "cs": "Zrušit", "pl": "Anuluj", "de": "Stornieren"},
@@ -8285,6 +8294,9 @@ const translations: Record<TranslationKey, Record<Locale, string>> = {
   'settings.payroll_tips': { en: 'Tips', ru: 'Чаевые', cs: 'Spropitné', pl: 'Napiwki', de: 'Trinkgeld' },
   'settings.payroll_tips_description': { en: 'Adds a tip field to completed visits; tips go to the masters\' pay', ru: 'Поле «чаевые» в завершённом визите; чаевые идут в зарплату мастеров', cs: 'Pole „spropitné“ u dokončené návštěvy; spropitné jde do mezd mistrů', pl: 'Dodaje pole napiwku do zakończonych wizyt; napiwki idą do wynagrodzenia mistrzów', de: 'Fügt abgeschlossenen Terminen ein Trinkgeldfeld hinzu; Trinkgeld fließt in die Bezahlung der Meister' },
   'settings.payroll_tips_share': { en: 'Master\'s part of a tip, %', ru: 'Доля мастера в чаевых, %', cs: 'Podíl mistra na spropitném, %', pl: 'Część napiwku dla mistrza, %', de: 'Anteil des Meisters am Trinkgeld, %' },
+  'settings.payroll_sales_share': { en: 'Master\'s part of product sales, %', ru: 'Доля мастера с продажи товаров, %', cs: 'Podíl mistra z prodeje zboží, %', pl: 'Część mistrza ze sprzedaży produktów, %', de: 'Anteil des Meisters am Produktverkauf, %' },
+  'settings.payroll_sales_share_description': { en: 'Of the sales credited to the master; 0 - sales are not paid. A counted period keeps its share', ru: 'С продаж, записанных на мастера; 0 — не платим. Посчитанный период сохраняет свою долю', cs: 'Z prodejů připsaných mistrovi; 0 — neplatí se. Spočítané období si podíl ponechá', pl: 'Od sprzedaży przypisanej mistrzowi; 0 — nie płacimy. Policzony okres zachowuje swoją część', de: 'Von den dem Meister zugeschriebenen Verkäufen; 0 — wird nicht bezahlt. Ein berechneter Zeitraum behält seinen Anteil' },
+  'settings.payroll_sales_share_save': { en: 'Save sales share', ru: 'Сохранить долю с продаж', cs: 'Uložit podíl z prodeje', pl: 'Zapisz część ze sprzedaży', de: 'Verkaufsanteil speichern' },
   'visits.tip': { en: 'Tip', ru: 'Чаевые', cs: 'Spropitné', pl: 'Napiwek', de: 'Trinkgeld' },
   'visits.tip_given': { en: 'There was a tip', ru: 'Были чаевые', cs: 'Bylo spropitné', pl: 'Był napiwek', de: 'Es gab Trinkgeld' },
   'visits.tip_amount': { en: 'Tip amount', ru: 'Сумма чаевых', cs: 'Částka spropitného', pl: 'Kwota napiwku', de: 'Trinkgeldbetrag' },
@@ -8293,9 +8305,11 @@ const translations: Record<TranslationKey, Record<Locale, string>> = {
   'visits.tip_error': { en: 'Could not save the tip', ru: 'Не удалось сохранить чаевые', cs: 'Spropitné se nepodařilo uložit', pl: 'Nie udało się zapisać napiwku', de: 'Das Trinkgeld konnte nicht gespeichert werden' },
   'salary.materials': { en: 'Materials', ru: 'Материалы', cs: 'Materiál', pl: 'Materiały', de: 'Material' },
   'salary.tips': { en: 'Tips', ru: 'Чаевые', cs: 'Spropitné', pl: 'Napiwki', de: 'Trinkgeld' },
+  'salary.product_sales': { en: 'Product sales', ru: 'Продажи товаров', cs: 'Prodej zboží', pl: 'Sprzedaż produktów', de: 'Produktverkauf' },
   'salary.warning_payment_missing': { en: 'Attention: payment data not entered, counted at the price after discounts', ru: 'Внимание: данные об оплате не внесены, посчитано по цене после скидок', cs: 'Pozor: údaje o platbě nejsou zadány, počítáno z ceny po slevách', pl: 'Uwaga: nie wprowadzono danych o płatności, policzono według ceny po rabatach', de: 'Achtung: keine Zahlungsdaten eingetragen, mit dem Preis nach Rabatten berechnet' },
   'salary.warning_payment_review': { en: 'The payment needs checking, counted at the price after discounts', ru: 'Оплату нужно проверить, посчитано по цене после скидок', cs: 'Platbu je třeba zkontrolovat, počítáno z ceny po slevách', pl: 'Płatność wymaga sprawdzenia, policzono według ceny po rabatach', de: 'Die Zahlung muss geprüft werden, mit dem Preis nach Rabatten berechnet' },
   'salary.warning_materials_currency': { en: 'Materials priced in another currency were not deducted', ru: 'Материалы в другой валюте не вычтены', cs: 'Materiál v jiné měně nebyl odečten', pl: 'Materiały wycenione w innej walucie nie zostały potrącone', de: 'Material in einer anderen Währung wurde nicht abgezogen' },
+  'salary.warning_sales_currency': { en: 'Product sales in another currency were not counted', ru: 'Продажи в другой валюте не учтены', cs: 'Prodeje v jiné měně nebyly započteny', pl: 'Sprzedaż w innej walucie nie została policzona', de: 'Verkäufe in einer anderen Währung wurden nicht berücksichtigt' },
   'inventory.currency': { en: 'Price currency', ru: 'Валюта цены', cs: 'Měna ceny', pl: 'Waluta ceny', de: 'Preiswährung' },
   'inventory.currency_salon': { en: 'Salon currency', ru: 'Валюта салона', cs: 'Měna salonu', pl: 'Waluta salonu', de: 'Salonwährung' },
   'payroll.title': { en: 'Payroll rules and schemes', ru: 'Правила и схемы зарплаты', cs: 'Mzdová pravidla a schémata', pl: 'Zasady i schematy wynagrodzeń', de: 'Gehaltsregeln und -schemata' },

@@ -24,8 +24,8 @@ import SalaryStatement from '../components/SalaryStatement'
 
 interface SalaryAdjustment {
   id: number
-  // materials and tips are lines the calculation writes itself and replaces on every recount (F1.1)
-  type: 'bonus' | 'penalty' | 'overtime' | 'allowance' | 'deduction' | 'materials' | 'tips'
+  // materials, tips (F1.1) and product sales (R1) are lines the calculation writes itself and replaces on every recount
+  type: 'bonus' | 'penalty' | 'overtime' | 'allowance' | 'deduction' | 'materials' | 'tips' | 'product_sales'
   amount: number
   description?: string
   created_at: string
@@ -75,8 +75,8 @@ interface SalaryCalculation {
   rule_applied?: PayrollRuleApplied | null
 }
 
-const AUTO_ADJUSTMENTS = new Set(['materials', 'tips'])
-const WARNINGS = ['payment_missing', 'payment_review', 'materials_currency'] as const
+const AUTO_ADJUSTMENTS = new Set(['materials', 'tips', 'product_sales'])
+const WARNINGS = ['payment_missing', 'payment_review', 'materials_currency', 'sales_currency'] as const
 
 export default function EmployeeSalary() {
   const { id } = useParams<{ id: string }>()
@@ -218,6 +218,7 @@ export default function EmployeeSalary() {
       case 'materials':
         return 'text-[var(--tint-amber-ink)]'
       case 'tips':
+      case 'product_sales':
         return 'text-[var(--tint-green-ink)]'
       default:
         return 'text-gray-600'
