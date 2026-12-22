@@ -3,7 +3,7 @@ import { useQuery } from '@tanstack/react-query'
 import { useParams, useSearchParams } from 'react-router-dom'
 
 import api from '../../api/client'
-import { apiErrorStatus, isSalonPaused } from '../../api/errors'
+import { apiErrorStatus, isSalonPaused, pausedSalon } from '../../api/errors'
 import PublicShell from '../../components/public/PublicShell'
 import SalonPaused from '../../components/public/SalonPaused'
 import LoadingSpinner from '../../components/LoadingSpinner'
@@ -451,7 +451,7 @@ export default function BookingPage() {
 
   if (businessQuery.isError) {
     if (apiErrorStatus(businessQuery.error) === 404) return <Unavailable />
-    if (isSalonPaused(businessQuery.error)) return <PublicFrame><SalonPaused /></PublicFrame>
+    if (isSalonPaused(businessQuery.error)) return <PublicFrame><SalonPaused salon={pausedSalon(businessQuery.error)} /></PublicFrame>
     return <LoadError retry={businessQuery.refetch} />
   }
 
