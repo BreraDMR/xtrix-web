@@ -1512,6 +1512,18 @@ export type TranslationKey =
   | 'finance.subtitle'
   | 'finance.revenue'
   | 'finance.product_sales'
+  | 'digest.title'
+  | 'digest.description'
+  | 'digest.enable'
+  | 'digest.hour'
+  | 'digest.channel'
+  | 'digest.channel_email'
+  | 'digest.channel_telegram'
+  | 'digest.save'
+  | 'digest.saved'
+  | 'digest.saveFailed'
+  | 'digest.timezone'
+  | 'digest.telegram_hint'
   | 'visitWork.title'
   | 'visitWork.formula'
   | 'visitWork.saveFormula'
@@ -4875,6 +4887,18 @@ const translations: Record<TranslationKey, Record<Locale, string>> = {
   'finance.subtitle': { en: 'Revenue, expenses, and profit analysis', ru: 'Анализ доходов, расходов и прибыли', cs: 'Analýza příjmů, výdajů a zisku', pl: 'Analiza przychodów, wydatków i zysku', de: 'Analyse von Einnahmen, Ausgaben und Gewinn' },
   'finance.revenue': { en: 'Revenue', ru: 'Доходы', cs: 'Příjmy', pl: 'Przychody', de: 'Einnahmen' },
   'finance.product_sales': { en: 'Product sales', ru: 'Продажи товаров', cs: 'Prodej zboží', pl: 'Sprzedaż produktów', de: 'Produktverkäufe' },
+  'digest.title': { en: 'Morning digest', ru: 'Утренняя сводка', cs: 'Ranní přehled', pl: 'Poranne podsumowanie', de: 'Morgenübersicht' },
+  'digest.description': { en: 'One message a morning: today\'s visits and the unconfirmed ones, yesterday\'s no-shows and revenue, products below minimum and messages that did not go out.', ru: 'Одно сообщение утром: визиты на сегодня и неподтверждённые, неявки и выручка за вчера, товары ниже минимума и недоставленные сообщения.', cs: 'Jedna zpráva ráno: dnešní návštěvy a nepotvrzené, včerejší nedostavení a tržby, zboží pod minimem a nedoručené zprávy.', pl: 'Jedna wiadomość rano: dzisiejsze wizyty i niepotwierdzone, wczorajsze nieobecności i przychód, produkty poniżej minimum i niedostarczone wiadomości.', de: 'Eine Nachricht am Morgen: heutige Termine und unbestätigte, gestrige Nichterscheinen und Umsatz, Produkte unter Minimum und nicht zugestellte Nachrichten.' },
+  'digest.enable': { en: 'Send me a morning digest', ru: 'Присылать утреннюю сводку', cs: 'Posílat ranní přehled', pl: 'Wysyłaj poranne podsumowanie', de: 'Morgenübersicht senden' },
+  'digest.hour': { en: 'At', ru: 'Во сколько', cs: 'V kolik', pl: 'O której', de: 'Um' },
+  'digest.channel': { en: 'Send by', ru: 'Куда', cs: 'Kam', pl: 'Gdzie', de: 'Senden per' },
+  'digest.channel_email': { en: 'E-mail', ru: 'Почта', cs: 'E-mail', pl: 'E-mail', de: 'E-Mail' },
+  'digest.channel_telegram': { en: 'Telegram', ru: 'Telegram', cs: 'Telegram', pl: 'Telegram', de: 'Telegram' },
+  'digest.save': { en: 'Save digest', ru: 'Сохранить сводку', cs: 'Uložit přehled', pl: 'Zapisz podsumowanie', de: 'Übersicht speichern' },
+  'digest.saved': { en: 'Saved', ru: 'Сохранено', cs: 'Uloženo', pl: 'Zapisano', de: 'Gespeichert' },
+  'digest.saveFailed': { en: 'Could not save', ru: 'Не удалось сохранить', cs: 'Nepodařilo se uložit', pl: 'Nie udało się zapisać', de: 'Speichern fehlgeschlagen' },
+  'digest.timezone': { en: 'Time of the salon: {zone}.', ru: 'Время салона: {zone}.', cs: 'Čas salonu: {zone}.', pl: 'Czas salonu: {zone}.', de: 'Zeit des Salons: {zone}.' },
+  'digest.telegram_hint': { en: 'Without a linked Telegram chat the digest comes by e-mail.', ru: 'Если Telegram не привязан, сводка придёт на почту.', cs: 'Bez propojeného Telegramu přijde přehled e-mailem.', pl: 'Bez połączonego Telegrama podsumowanie przyjdzie e-mailem.', de: 'Ohne verknüpften Telegram-Chat kommt die Übersicht per E-Mail.' },
   'visitWork.title': { en: 'Formula and photos', ru: 'Формула и фото', cs: 'Receptura a fotky', pl: 'Receptura i zdjęcia', de: 'Rezeptur und Fotos' },
   'visitWork.formula': { en: 'Formula / mix', ru: 'Формула / состав', cs: 'Receptura / směs', pl: 'Receptura / mieszanka', de: 'Rezeptur / Mischung' },
   'visitWork.saveFormula': { en: 'Save formula', ru: 'Сохранить формулу', cs: 'Uložit recepturu', pl: 'Zapisz recepturę', de: 'Rezeptur speichern' },
