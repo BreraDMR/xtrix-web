@@ -32,6 +32,7 @@ import { allPages } from '../api/allPages'
 import { useAuthStore } from '../store/authStore'
 import ClientFieldFilter from '../components/clients/ClientFieldFilter'
 import ClientTagBulk from '../components/clients/ClientTagBulk'
+import ClientTaskBulk from '../components/clients/ClientTaskBulk'
 import ClientDuplicates from '../components/clients/ClientDuplicates'
 import ClientTagFilter from '../components/clients/ClientTagFilter'
 import { ClientSegmentPicker, SavedSegments } from '../components/clients/ClientSegments'
@@ -438,6 +439,8 @@ export default function Clients() {
             </div>
           </div>
         {canEdit && <ClientTagBulk clientIds={selectedOnPage} onDone={() => setSelected([])}
+          filters={savedFilters as Record<string, unknown>} total={totalItems} />}
+        {canEdit && <ClientTaskBulk clientIds={selectedOnPage}
           filters={savedFilters as Record<string, unknown>} total={totalItems} />}
         <div className="overflow-x-auto">
           <table className="w-full table-fixed divide-y divide-[var(--workspace-line)]">

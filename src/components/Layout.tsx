@@ -23,7 +23,7 @@ import Button from '../ui/Button'
 import SidePanel from '../ui/SidePanel'
 import { useLabels } from '../i18n/labels'
 import {
-  LuBell, LuBriefcase, LuInbox, LuCircleCheck, LuCalendar, LuChartLine, LuChevronLeft, LuChevronRight, LuCircleDollarSign, LuCircleUser, LuClipboardList, LuClock, LuDoorOpen, LuHandshake, LuHeart, LuIdCard, LuLayoutGrid, LuLogOut, LuMegaphone, LuMenu, LuPlus, LuReceiptText, LuSettings, LuShieldCheck, LuShoppingCart, LuUpload, LuUserPen, LuUserPlus, LuWallet, LuX,
+  LuBell, LuBriefcase, LuInbox, LuCircleCheck, LuListTodo, LuCalendar, LuChartLine, LuChevronLeft, LuChevronRight, LuCircleDollarSign, LuCircleUser, LuClipboardList, LuClock, LuDoorOpen, LuHandshake, LuHeart, LuIdCard, LuLayoutGrid, LuLogOut, LuMegaphone, LuMenu, LuPlus, LuReceiptText, LuSettings, LuShieldCheck, LuShoppingCart, LuUpload, LuUserPen, LuUserPlus, LuWallet, LuX,
 } from 'react-icons/lu'
 
 const icons: Record<string, ComponentType<{ className?: string }>> = {
@@ -35,7 +35,7 @@ const icons: Record<string, ComponentType<{ className?: string }>> = {
   '/app/my-salary': LuWallet, '/app/settings': LuSettings,
   '/app/notifications': LuBell, '/app/waitlist': LuUserPlus, '/app/inbox': LuInbox,
   '/app/campaigns': LuMegaphone, '/app/audit': LuShieldCheck, '/app/platform': LuChartLine,
-  '/app/import': LuUpload, '/app/profile': LuIdCard,
+  '/app/import': LuUpload, '/app/profile': LuIdCard, '/app/tasks': LuListTodo,
 }
 
 
@@ -113,6 +113,7 @@ export default function Layout() {
     { path: '/app/calendar', label: t('nav.calendar') },
     { path: '/app/clients', label: t('nav.clients') },
     { path: '/app/visits', label: t('nav.visits') },
+    { path: '/app/tasks', label: t('nav.tasks') },
     // the inbox has the same owner-level access as the notification settings
     ...(!access?.pilot_mode && (managesBusiness || (user?.role === 'specialist' && !user.employer_id)) ? [{ path: '/app/inbox', label: t('nav.inbox') }] : []),
     ...(managesWaitlist && isOn('waitlist') ? [{ path: '/app/waitlist', label: t('nav.waitlist') }] : []),

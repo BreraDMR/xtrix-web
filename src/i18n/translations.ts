@@ -1512,6 +1512,28 @@ export type TranslationKey =
   | 'finance.subtitle'
   | 'finance.revenue'
   | 'finance.product_sales'
+  | 'nav.tasks'
+  | 'tasks.title'
+  | 'tasks.subtitle'
+  | 'tasks.task'
+  | 'tasks.assignee'
+  | 'tasks.chooseAssignee'
+  | 'tasks.due'
+  | 'tasks.dueShort'
+  | 'tasks.overdue'
+  | 'tasks.add'
+  | 'tasks.mine'
+  | 'tasks.all'
+  | 'tasks.showDone'
+  | 'tasks.empty'
+  | 'tasks.done'
+  | 'tasks.unassigned'
+  | 'tasks.delete'
+  | 'tasks.deleteConfirm'
+  | 'tasks.saveFailed'
+  | 'tasks.bulkTitle'
+  | 'tasks.bulkCreate'
+  | 'tasks.bulkDone'
   | 'serviceMaterials.title'
   | 'serviceMaterials.hint'
   | 'serviceMaterials.none'
@@ -4842,6 +4864,28 @@ const translations: Record<TranslationKey, Record<Locale, string>> = {
   'finance.subtitle': { en: 'Revenue, expenses, and profit analysis', ru: 'Анализ доходов, расходов и прибыли', cs: 'Analýza příjmů, výdajů a zisku', pl: 'Analiza przychodów, wydatków i zysku', de: 'Analyse von Einnahmen, Ausgaben und Gewinn' },
   'finance.revenue': { en: 'Revenue', ru: 'Доходы', cs: 'Příjmy', pl: 'Przychody', de: 'Einnahmen' },
   'finance.product_sales': { en: 'Product sales', ru: 'Продажи товаров', cs: 'Prodej zboží', pl: 'Sprzedaż produktów', de: 'Produktverkäufe' },
+  'nav.tasks': { en: 'Tasks', ru: 'Задачи', cs: 'Úkoly', pl: 'Zadania', de: 'Aufgaben' },
+  'tasks.title': { en: 'Tasks', ru: 'Задачи', cs: 'Úkoly', pl: 'Zadania', de: 'Aufgaben' },
+  'tasks.subtitle': { en: 'Calls, orders and chores for the salon\'s people', ru: 'Звонки, заказы и поручения сотрудникам салона', cs: 'Hovory, objednávky a úkoly pro lidi salonu', pl: 'Telefony, zamówienia i sprawy dla zespołu salonu', de: 'Anrufe, Bestellungen und Aufgaben für das Salonteam' },
+  'tasks.task': { en: 'Task', ru: 'Задача', cs: 'Úkol', pl: 'Zadanie', de: 'Aufgabe' },
+  'tasks.assignee': { en: 'Assignee', ru: 'Исполнитель', cs: 'Řešitel', pl: 'Wykonawca', de: 'Zuständig' },
+  'tasks.chooseAssignee': { en: 'Choose who', ru: 'Выберите, кому', cs: 'Vyberte komu', pl: 'Wybierz osobę', de: 'Person wählen' },
+  'tasks.due': { en: 'Due', ru: 'Срок', cs: 'Termín', pl: 'Termin', de: 'Fällig' },
+  'tasks.dueShort': { en: 'due', ru: 'до', cs: 'do', pl: 'do', de: 'bis' },
+  'tasks.overdue': { en: 'overdue since', ru: 'просрочено с', cs: 'po termínu od', pl: 'po terminie od', de: 'überfällig seit' },
+  'tasks.add': { en: 'Add task', ru: 'Добавить задачу', cs: 'Přidat úkol', pl: 'Dodaj zadanie', de: 'Aufgabe hinzufügen' },
+  'tasks.mine': { en: 'My tasks', ru: 'Мои задачи', cs: 'Moje úkoly', pl: 'Moje zadania', de: 'Meine Aufgaben' },
+  'tasks.all': { en: 'All tasks', ru: 'Все задачи', cs: 'Všechny úkoly', pl: 'Wszystkie zadania', de: 'Alle Aufgaben' },
+  'tasks.showDone': { en: 'Show done', ru: 'Показать выполненные', cs: 'Zobrazit hotové', pl: 'Pokaż wykonane', de: 'Erledigte zeigen' },
+  'tasks.empty': { en: 'No tasks', ru: 'Задач нет', cs: 'Žádné úkoly', pl: 'Brak zadań', de: 'Keine Aufgaben' },
+  'tasks.done': { en: 'Done', ru: 'Выполнено', cs: 'Hotovo', pl: 'Wykonane', de: 'Erledigt' },
+  'tasks.unassigned': { en: 'Nobody', ru: 'Никто', cs: 'Nikdo', pl: 'Nikt', de: 'Niemand' },
+  'tasks.delete': { en: 'Delete task', ru: 'Удалить задачу', cs: 'Smazat úkol', pl: 'Usuń zadanie', de: 'Aufgabe löschen' },
+  'tasks.deleteConfirm': { en: 'Delete this task?', ru: 'Удалить задачу?', cs: 'Smazat tento úkol?', pl: 'Usunąć to zadanie?', de: 'Diese Aufgabe löschen?' },
+  'tasks.saveFailed': { en: 'Could not save the task', ru: 'Не удалось сохранить задачу', cs: 'Úkol se nepodařilo uložit', pl: 'Nie udało się zapisać zadania', de: 'Aufgabe konnte nicht gespeichert werden' },
+  'tasks.bulkTitle': { en: 'Task for these clients', ru: 'Задача по этим клиентам', cs: 'Úkol k těmto klientům', pl: 'Zadanie dla tych klientów', de: 'Aufgabe zu diesen Kunden' },
+  'tasks.bulkCreate': { en: 'Create tasks', ru: 'Создать задачи', cs: 'Vytvořit úkoly', pl: 'Utwórz zadania', de: 'Aufgaben erstellen' },
+  'tasks.bulkDone': { en: 'Tasks created: {count}', ru: 'Создано задач: {count}', cs: 'Vytvořeno úkolů: {count}', pl: 'Utworzono zadań: {count}', de: 'Erstellte Aufgaben: {count}' },
   'serviceMaterials.title': { en: 'Materials per service', ru: 'Расход материалов на услугу', cs: 'Spotřeba materiálu na službu', pl: 'Zużycie materiałów na usługę', de: 'Materialverbrauch pro Leistung' },
   'serviceMaterials.hint': { en: 'Completing a visit writes these off the stock once; taking the completion back returns them.', ru: 'При завершении визита это спишется со склада один раз; если снять завершение — вернётся.', cs: 'Dokončení návštěvy to jednou odepíše ze skladu; zrušení dokončení to vrátí.', pl: 'Zakończenie wizyty raz zdejmie to ze stanu; cofnięcie zakończenia zwróci.', de: 'Beim Abschluss eines Termins wird das einmal vom Lager abgebucht; wird der Abschluss zurückgenommen, kommt es zurück.' },
   'serviceMaterials.none': { en: 'No materials yet.', ru: 'Материалы не указаны.', cs: 'Zatím žádný materiál.', pl: 'Brak materiałów.', de: 'Noch keine Materialien.' },
