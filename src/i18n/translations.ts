@@ -1512,6 +1512,30 @@ export type TranslationKey =
   | 'finance.subtitle'
   | 'finance.revenue'
   | 'finance.product_sales'
+  | 'schedule.tab.leave'
+  | 'leave.askTitle'
+  | 'leave.kind'
+  | 'leave.kind.vacation'
+  | 'leave.kind.day_off'
+  | 'leave.kind.sick'
+  | 'leave.from'
+  | 'leave.to'
+  | 'leave.note'
+  | 'leave.ask'
+  | 'leave.salonTitle'
+  | 'leave.mineTitle'
+  | 'leave.empty'
+  | 'leave.status.pending'
+  | 'leave.status.approved'
+  | 'leave.status.rejected'
+  | 'leave.status.cancelled'
+  | 'leave.visits'
+  | 'leave.visitsWarning'
+  | 'leave.approve'
+  | 'leave.approveAnyway'
+  | 'leave.reject'
+  | 'leave.cancel'
+  | 'leave.saveFailed'
   | 'salonExit.title'
   | 'salonExit.description'
   | 'salonExit.subscriptionLink'
@@ -4900,6 +4924,30 @@ const translations: Record<TranslationKey, Record<Locale, string>> = {
   'finance.subtitle': { en: 'Revenue, expenses, and profit analysis', ru: 'Анализ доходов, расходов и прибыли', cs: 'Analýza příjmů, výdajů a zisku', pl: 'Analiza przychodów, wydatków i zysku', de: 'Analyse von Einnahmen, Ausgaben und Gewinn' },
   'finance.revenue': { en: 'Revenue', ru: 'Доходы', cs: 'Příjmy', pl: 'Przychody', de: 'Einnahmen' },
   'finance.product_sales': { en: 'Product sales', ru: 'Продажи товаров', cs: 'Prodej zboží', pl: 'Sprzedaż produktów', de: 'Produktverkäufe' },
+  'schedule.tab.leave': { en: 'Days off', ru: 'Отпуска', cs: 'Volno', pl: 'Urlopy', de: 'Urlaub' },
+  'leave.askTitle': { en: 'Ask for days off', ru: 'Попросить выходные', cs: 'Požádat o volno', pl: 'Poproś o wolne', de: 'Freie Tage beantragen' },
+  'leave.kind': { en: 'Kind', ru: 'Вид', cs: 'Druh', pl: 'Rodzaj', de: 'Art' },
+  'leave.kind.vacation': { en: 'Vacation', ru: 'Отпуск', cs: 'Dovolená', pl: 'Urlop', de: 'Urlaub' },
+  'leave.kind.day_off': { en: 'Day off', ru: 'Отгул', cs: 'Volno', pl: 'Dzień wolny', de: 'Freier Tag' },
+  'leave.kind.sick': { en: 'Sick leave', ru: 'Больничный', cs: 'Nemoc', pl: 'Zwolnienie lekarskie', de: 'Krankheit' },
+  'leave.from': { en: 'From', ru: 'С', cs: 'Od', pl: 'Od', de: 'Von' },
+  'leave.to': { en: 'To', ru: 'По', cs: 'Do', pl: 'Do', de: 'Bis' },
+  'leave.note': { en: 'Comment', ru: 'Комментарий', cs: 'Poznámka', pl: 'Komentarz', de: 'Kommentar' },
+  'leave.ask': { en: 'Ask for days off', ru: 'Отправить заявку', cs: 'Odeslat žádost', pl: 'Wyślij wniosek', de: 'Antrag senden' },
+  'leave.salonTitle': { en: 'Requests in the salon', ru: 'Заявки салона', cs: 'Žádosti v salonu', pl: 'Wnioski w salonie', de: 'Anträge im Salon' },
+  'leave.mineTitle': { en: 'My requests', ru: 'Мои заявки', cs: 'Moje žádosti', pl: 'Moje wnioski', de: 'Meine Anträge' },
+  'leave.empty': { en: 'No requests yet', ru: 'Заявок пока нет', cs: 'Zatím žádné žádosti', pl: 'Brak wniosków', de: 'Noch keine Anträge' },
+  'leave.status.pending': { en: 'Waiting', ru: 'Ждёт решения', cs: 'Čeká', pl: 'Oczekuje', de: 'Wartet' },
+  'leave.status.approved': { en: 'Approved', ru: 'Одобрена', cs: 'Schváleno', pl: 'Zatwierdzony', de: 'Genehmigt' },
+  'leave.status.rejected': { en: 'Rejected', ru: 'Отклонена', cs: 'Zamítnuto', pl: 'Odrzucony', de: 'Abgelehnt' },
+  'leave.status.cancelled': { en: 'Cancelled', ru: 'Отменена', cs: 'Zrušeno', pl: 'Anulowany', de: 'Storniert' },
+  'leave.visits': { en: '{count} visit(s) on these days', ru: 'Визитов в эти дни: {count}', cs: 'Návštěv v těchto dnech: {count}', pl: 'Wizyt w te dni: {count}', de: 'Termine an diesen Tagen: {count}' },
+  'leave.visitsWarning': { en: 'These visits are still standing. Move them or tell the clients before approving.', ru: 'Эти визиты ещё стоят. Перенесите их или предупредите клиентов до одобрения.', cs: 'Tyto návštěvy stále platí. Před schválením je přesuňte nebo informujte klienty.', pl: 'Te wizyty nadal są zaplanowane. Przenieś je lub uprzedź klientów przed zatwierdzeniem.', de: 'Diese Termine stehen noch. Verschieben Sie sie oder informieren Sie die Kunden vor der Genehmigung.' },
+  'leave.approve': { en: 'Approve', ru: 'Одобрить', cs: 'Schválit', pl: 'Zatwierdź', de: 'Genehmigen' },
+  'leave.approveAnyway': { en: 'Approve anyway', ru: 'Всё равно одобрить', cs: 'Přesto schválit', pl: 'Zatwierdź mimo to', de: 'Trotzdem genehmigen' },
+  'leave.reject': { en: 'Reject', ru: 'Отклонить', cs: 'Zamítnout', pl: 'Odrzuć', de: 'Ablehnen' },
+  'leave.cancel': { en: 'Take back', ru: 'Отозвать', cs: 'Stáhnout', pl: 'Wycofaj', de: 'Zurückziehen' },
+  'leave.saveFailed': { en: 'Could not save the request', ru: 'Не удалось сохранить заявку', cs: 'Žádost se nepodařilo uložit', pl: 'Nie udało się zapisać wniosku', de: 'Antrag konnte nicht gespeichert werden' },
   'salonExit.title': { en: 'Leave Xtrix', ru: 'Уйти из Xtrix', cs: 'Odejít z Xtrix', pl: 'Odejdź z Xtrix', de: 'Xtrix verlassen' },
   'salonExit.description': { en: 'Download everything the salon has, or delete the salon. Your plan can be cancelled on its own page:', ru: 'Скачайте все данные салона или удалите салон. Подписку можно отменить на её странице:', cs: 'Stáhněte všechna data salonu nebo salon smažte. Předplatné zrušíte na jeho stránce:', pl: 'Pobierz wszystkie dane salonu lub usuń salon. Subskrypcję anulujesz na jej stronie:', de: 'Laden Sie alle Daten des Salons herunter oder löschen Sie den Salon. Das Abo kündigen Sie auf seiner Seite:' },
   'salonExit.subscriptionLink': { en: 'Subscription', ru: 'Подписка', cs: 'Předplatné', pl: 'Subskrypcja', de: 'Abo' },
