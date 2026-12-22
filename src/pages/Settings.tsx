@@ -22,6 +22,7 @@ import TelegramCard from '../components/settings/TelegramCard'
 import CalendarFeedCard from '../components/settings/CalendarFeedCard'
 import PayrollSettingsCard from '../components/settings/PayrollSettingsCard'
 import MorningDigestCard from '../components/settings/MorningDigestCard'
+import SalonExitCard from '../components/settings/SalonExitCard'
 import type { TranslationKey } from '../i18n/translations'
 import type { UserPreferencesUpdate } from '../api/types'
 import { PREFERENCES_KEY, usePreferences, useSetUiLanguage } from '../hooks/useUiLanguage'
@@ -349,6 +350,7 @@ export default function Settings() {
         )}
         {showPayroll && <PayrollSettingsCard />}
         {showPayroll && <MorningDigestCard />}
+        {showPayroll && <SalonExitCard />}
 
         {preferences && (
         <Card id="settings-notifications" className="scroll-mt-6 p-5 sm:p-6 target:border-[var(--workspace-accent)]">

@@ -1512,6 +1512,19 @@ export type TranslationKey =
   | 'finance.subtitle'
   | 'finance.revenue'
   | 'finance.product_sales'
+  | 'salonExit.title'
+  | 'salonExit.description'
+  | 'salonExit.subscriptionLink'
+  | 'salonExit.export'
+  | 'salonExit.exportFailed'
+  | 'salonExit.delete'
+  | 'salonExit.confirmText'
+  | 'salonExit.typeName'
+  | 'salonExit.confirm'
+  | 'salonExit.cancel'
+  | 'salonExit.deleteFailed'
+  | 'salonExit.scheduled'
+  | 'salonExit.keep'
   | 'digest.title'
   | 'digest.description'
   | 'digest.enable'
@@ -4887,6 +4900,19 @@ const translations: Record<TranslationKey, Record<Locale, string>> = {
   'finance.subtitle': { en: 'Revenue, expenses, and profit analysis', ru: 'Анализ доходов, расходов и прибыли', cs: 'Analýza příjmů, výdajů a zisku', pl: 'Analiza przychodów, wydatków i zysku', de: 'Analyse von Einnahmen, Ausgaben und Gewinn' },
   'finance.revenue': { en: 'Revenue', ru: 'Доходы', cs: 'Příjmy', pl: 'Przychody', de: 'Einnahmen' },
   'finance.product_sales': { en: 'Product sales', ru: 'Продажи товаров', cs: 'Prodej zboží', pl: 'Sprzedaż produktów', de: 'Produktverkäufe' },
+  'salonExit.title': { en: 'Leave Xtrix', ru: 'Уйти из Xtrix', cs: 'Odejít z Xtrix', pl: 'Odejdź z Xtrix', de: 'Xtrix verlassen' },
+  'salonExit.description': { en: 'Download everything the salon has, or delete the salon. Your plan can be cancelled on its own page:', ru: 'Скачайте все данные салона или удалите салон. Подписку можно отменить на её странице:', cs: 'Stáhněte všechna data salonu nebo salon smažte. Předplatné zrušíte na jeho stránce:', pl: 'Pobierz wszystkie dane salonu lub usuń salon. Subskrypcję anulujesz na jej stronie:', de: 'Laden Sie alle Daten des Salons herunter oder löschen Sie den Salon. Das Abo kündigen Sie auf seiner Seite:' },
+  'salonExit.subscriptionLink': { en: 'Subscription', ru: 'Подписка', cs: 'Předplatné', pl: 'Subskrypcja', de: 'Abo' },
+  'salonExit.export': { en: 'Download all data', ru: 'Скачать все данные', cs: 'Stáhnout všechna data', pl: 'Pobierz wszystkie dane', de: 'Alle Daten herunterladen' },
+  'salonExit.exportFailed': { en: 'Could not prepare the download', ru: 'Не удалось подготовить выгрузку', cs: 'Export se nepodařilo připravit', pl: 'Nie udało się przygotować eksportu', de: 'Export konnte nicht erstellt werden' },
+  'salonExit.delete': { en: 'Delete the salon…', ru: 'Удалить салон…', cs: 'Smazat salon…', pl: 'Usuń salon…', de: 'Salon löschen…' },
+  'salonExit.confirmText': { en: 'The online booking link and the gift shop close at once. The salon and its data are deleted in 90 days; until then you can download everything and change your mind. The plan stops renewing.', ru: 'Ссылка на онлайн-запись и магазин сертификатов закроются сразу. Салон и его данные удалятся через 90 дней; до этого можно всё скачать и передумать. Подписка больше не продлится.', cs: 'Odkaz na online rezervace a obchod s poukazy se hned zavřou. Salon a jeho data se smažou za 90 dní; do té doby si vše můžete stáhnout a rozmyslet si to. Předplatné se už neprodlouží.', pl: 'Link do rezerwacji online i sklep z bonami zamkną się od razu. Salon i jego dane zostaną usunięte za 90 dni; do tego czasu możesz wszystko pobrać i zmienić zdanie. Subskrypcja nie zostanie przedłużona.', de: 'Der Online-Buchungslink und der Gutscheinshop schließen sofort. Salon und Daten werden in 90 Tagen gelöscht; bis dahin können Sie alles herunterladen und es sich anders überlegen. Das Abo verlängert sich nicht mehr.' },
+  'salonExit.typeName': { en: 'Type the salon name to confirm', ru: 'Введите название салона для подтверждения', cs: 'Pro potvrzení napište název salonu', pl: 'Wpisz nazwę salonu, aby potwierdzić', de: 'Salonnamen zur Bestätigung eingeben' },
+  'salonExit.confirm': { en: 'Delete in 90 days', ru: 'Удалить через 90 дней', cs: 'Smazat za 90 dní', pl: 'Usuń za 90 dni', de: 'In 90 Tagen löschen' },
+  'salonExit.cancel': { en: 'Cancel', ru: 'Отмена', cs: 'Zrušit', pl: 'Anuluj', de: 'Abbrechen' },
+  'salonExit.deleteFailed': { en: 'Could not save the request', ru: 'Не удалось сохранить запрос', cs: 'Žádost se nepodařilo uložit', pl: 'Nie udało się zapisać prośby', de: 'Anfrage konnte nicht gespeichert werden' },
+  'salonExit.scheduled': { en: 'The salon will be deleted on {date}. The booking link is closed.', ru: 'Салон будет удалён {date}. Ссылка на запись закрыта.', cs: 'Salon bude smazán {date}. Odkaz na rezervace je zavřený.', pl: 'Salon zostanie usunięty {date}. Link do rezerwacji jest zamknięty.', de: 'Der Salon wird am {date} gelöscht. Der Buchungslink ist geschlossen.' },
+  'salonExit.keep': { en: 'Keep the salon', ru: 'Оставить салон', cs: 'Ponechat salon', pl: 'Zachowaj salon', de: 'Salon behalten' },
   'digest.title': { en: 'Morning digest', ru: 'Утренняя сводка', cs: 'Ranní přehled', pl: 'Poranne podsumowanie', de: 'Morgenübersicht' },
   'digest.description': { en: 'One message a morning: today\'s visits and the unconfirmed ones, yesterday\'s no-shows and revenue, products below minimum and messages that did not go out.', ru: 'Одно сообщение утром: визиты на сегодня и неподтверждённые, неявки и выручка за вчера, товары ниже минимума и недоставленные сообщения.', cs: 'Jedna zpráva ráno: dnešní návštěvy a nepotvrzené, včerejší nedostavení a tržby, zboží pod minimem a nedoručené zprávy.', pl: 'Jedna wiadomość rano: dzisiejsze wizyty i niepotwierdzone, wczorajsze nieobecności i przychód, produkty poniżej minimum i niedostarczone wiadomości.', de: 'Eine Nachricht am Morgen: heutige Termine und unbestätigte, gestrige Nichterscheinen und Umsatz, Produkte unter Minimum und nicht zugestellte Nachrichten.' },
   'digest.enable': { en: 'Send me a morning digest', ru: 'Присылать утреннюю сводку', cs: 'Posílat ranní přehled', pl: 'Wysyłaj poranne podsumowanie', de: 'Morgenübersicht senden' },
