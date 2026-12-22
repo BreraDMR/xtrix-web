@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ComponentType } from 'react'
+import { Suspense, useEffect, useRef, useState, type ComponentType } from 'react'
 import { Outlet, Link, useLocation, useNavigate } from 'react-router-dom'
 import { useQueryClient } from '@tanstack/react-query'
 import { useAuthStore } from '../store/authStore'
@@ -12,6 +12,7 @@ import AssistantLauncher from './assistant/AssistantLauncher'
 import { useWorkspaceAccess, WorkspaceAccessContext } from '../hooks/useWorkspaceAccess'
 import AccessNotice from './subscription/AccessNotice'
 import PilotSubscription from './subscription/PilotSubscription'
+import RouteFallback from './RouteFallback'
 import LoadingSpinner from './LoadingSpinner'
 import QueryError from './QueryError'
 import VisitForm from './VisitForm'
@@ -258,7 +259,8 @@ export default function Layout() {
                 : <>
                   {!isBilling && <AccessNotice access={access} />}
                   {/* read-only keeps search, paging and calendar navigation working; the API refuses changes */}
-                  <Outlet />
+                  {/* the shell stays while a page's code loads */}
+                  <Suspense fallback={<RouteFallback />}><Outlet /></Suspense>
                 </>}
         </main>
       </div>
