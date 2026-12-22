@@ -176,6 +176,18 @@ export type TranslationKey =
   | 'portal.manageHint'
   | 'portal.bookAgain'
   | 'portal.bookingDisabled'
+  | 'portal.certificates.title'
+  | 'portal.certificates.kind.money'
+  | 'portal.certificates.kind.package'
+  | 'portal.certificates.moneyLeft'
+  | 'portal.certificates.visitsLeft'
+  | 'portal.certificates.validUntil'
+  | 'portal.certificates.code'
+  | 'portal.certificates.boughtFor'
+  | 'portal.certificates.status.active'
+  | 'portal.certificates.status.exhausted'
+  | 'portal.certificates.status.expired'
+  | 'portal.certificates.status.cancelled'
   | 'portal.loyalty.title'
   | 'portal.loyalty.points'
   | 'portal.loyalty.cashback'
@@ -2449,6 +2461,14 @@ export type TranslationKey =
   | 'questionnaireEditor.type.single_choice'
   | 'questionnaireEditor.type.multi_choice'
   | 'questionnaireEditor.type.boolean'
+  | 'questionnaireEditor.type.signature'
+  | 'questionnairePage.signature.hint'
+  | 'questionnairePage.signature.clear'
+  | 'questionnairePage.error.invalidSignature'
+  | 'questionnairePage.error.signatureTooLarge'
+  | 'questionnaireAnswers.signatureAlt'
+  | 'questionnaireAnswers.downloadPdf'
+  | 'questionnaireAnswers.pdfError'
   | 'questionnaireEditor.answerPlaceholder'
   | 'questionnaireEditor.saveDraft'
   | 'questionnaireEditor.publish'
@@ -2885,6 +2905,18 @@ export type TranslationKey =
   | 'plan.save'
   | 'plan.failed'
   | 'sources.title'
+  | 'funnel.title'
+  | 'funnel.hint'
+  | 'funnel.opened'
+  | 'funnel.service'
+  | 'funnel.time'
+  | 'funnel.booked'
+  | 'funnel.bySource'
+  | 'funnel.byDay'
+  | 'funnel.source'
+  | 'funnel.day'
+  | 'funnel.direct'
+  | 'funnel.empty'
   | 'sources.tab'
   | 'sources.source'
   | 'sources.campaign'
@@ -4117,6 +4149,18 @@ const translations: Record<TranslationKey, Record<Locale, string>> = {
   "portal.manageHint": {"en": "Rescheduling and cancellation follow the salon's booking rules.", "ru": "Перенос и отмена выполняются по правилам салона.", "cs": "Přeložení a zrušení se řídí pravidly salonu.", "pl": "Przekładanie i anulowanie podlegają zasadom rezerwacji salonu.", "de": "Für Umbuchung und Stornierung gelten die Buchungsregeln des Salons."},
   "portal.bookAgain": {"en": "Book again", "ru": "Записаться снова", "cs": "Rezervovat znovu", "pl": "Zarezerwuj ponownie", "de": "Erneut buchen"},
   "portal.bookingDisabled": {"en": "Online booking is currently off. Contact the salon to book again.", "ru": "Онлайн-запись сейчас выключена. Свяжитесь с салоном, чтобы записаться снова.", "cs": "Online rezervace je momentálně vypnutá. Pro novou rezervaci kontaktujte salon.", "pl": "Rezerwacja online jest obecnie wyłączona. Aby zarezerwować ponownie, skontaktuj się z salonem.", "de": "Die Online-Buchung ist derzeit deaktiviert. Wenden Sie sich an den Salon, um erneut zu buchen."},
+  "portal.certificates.title": {"en": "Certificates and packages", "ru": "Сертификаты и абонементы", "cs": "Poukazy a permanentky", "pl": "Bony i karnety", "de": "Gutscheine und Pakete"},
+  "portal.certificates.kind.money": {"en": "Gift certificate", "ru": "Подарочный сертификат", "cs": "Dárkový poukaz", "pl": "Bon podarunkowy", "de": "Geschenkgutschein"},
+  "portal.certificates.kind.package": {"en": "Visit package", "ru": "Абонемент", "cs": "Permanentka", "pl": "Karnet", "de": "Besuchspaket"},
+  "portal.certificates.moneyLeft": {"en": "{left} of {total}", "ru": "{left} из {total}", "cs": "{left} z {total}", "pl": "{left} z {total}", "de": "{left} von {total}"},
+  "portal.certificates.visitsLeft": {"en": "{left} of {total} visits", "ru": "{left} из {total} визитов", "cs": "{left} z {total} návštěv", "pl": "{left} z {total} wizyt", "de": "{left} von {total} Besuchen"},
+  "portal.certificates.validUntil": {"en": "Valid until {date}", "ru": "Действует до {date}", "cs": "Platí do {date}", "pl": "Ważny do {date}", "de": "Gültig bis {date}"},
+  "portal.certificates.code": {"en": "Code ending …{last4}", "ru": "Код на …{last4}", "cs": "Kód končící …{last4}", "pl": "Kod kończący się …{last4}", "de": "Code endet auf …{last4}"},
+  "portal.certificates.boughtFor": {"en": "Bought as a gift for {name}", "ru": "Куплен в подарок: {name}", "cs": "Zakoupeno jako dárek pro: {name}", "pl": "Kupiony w prezencie dla: {name}", "de": "Als Geschenk gekauft für: {name}"},
+  "portal.certificates.status.active": {"en": "Active", "ru": "Действует", "cs": "Platný", "pl": "Aktywny", "de": "Aktiv"},
+  "portal.certificates.status.exhausted": {"en": "Used up", "ru": "Использован", "cs": "Vyčerpán", "pl": "Wykorzystany", "de": "Aufgebraucht"},
+  "portal.certificates.status.expired": {"en": "Expired", "ru": "Истёк", "cs": "Propadlý", "pl": "Wygasł", "de": "Abgelaufen"},
+  "portal.certificates.status.cancelled": {"en": "Cancelled", "ru": "Отменён", "cs": "Zrušen", "pl": "Anulowany", "de": "Storniert"},
   "portal.loyalty.title": {"en": "Loyalty", "ru": "Лояльность", "cs": "Věrnostní program", "pl": "Program lojalnościowy", "de": "Treueprogramm"},
   "portal.loyalty.points": {"en": "Points", "ru": "Баллы", "cs": "Body", "pl": "Punkty", "de": "Punkte"},
   "portal.loyalty.cashback": {"en": "Cashback", "ru": "Кэшбэк", "cs": "Cashback", "pl": "Cashback", "de": "Cashback"},
@@ -6301,6 +6345,14 @@ const translations: Record<TranslationKey, Record<Locale, string>> = {
   'questionnaireEditor.type.single_choice': { en: 'One option', ru: 'Один вариант', cs: 'Jedna možnost', pl: 'Jedna opcja', de: 'Eine Option' },
   'questionnaireEditor.type.multi_choice': { en: 'Several options', ru: 'Несколько вариантов', cs: 'Několik možností', pl: 'Kilka opcji', de: 'Mehrere Optionen' },
   'questionnaireEditor.type.boolean': { en: 'Yes / no', ru: 'Да / нет', cs: 'Ano / ne', pl: 'Tak / nie', de: 'Ja / Nein' },
+  "questionnaireEditor.type.signature": {"en": "Signature", "ru": "Подпись", "cs": "Podpis", "pl": "Podpis", "de": "Unterschrift"},
+  "questionnairePage.signature.hint": {"en": "Sign with your finger or mouse.", "ru": "Распишитесь пальцем или мышью.", "cs": "Podepište se prstem nebo myší.", "pl": "Podpisz się palcem lub myszą.", "de": "Mit dem Finger oder der Maus unterschreiben."},
+  "questionnairePage.signature.clear": {"en": "Clear signature", "ru": "Стереть подпись", "cs": "Smazat podpis", "pl": "Wyczyść podpis", "de": "Unterschrift löschen"},
+  "questionnairePage.error.invalidSignature": {"en": "Sign again: the signature could not be read.", "ru": "Распишитесь ещё раз: подпись не прочиталась.", "cs": "Podepište se znovu: podpis se nepodařilo načíst.", "pl": "Podpisz się ponownie: nie udało się odczytać podpisu.", "de": "Bitte erneut unterschreiben: die Unterschrift war nicht lesbar."},
+  "questionnairePage.error.signatureTooLarge": {"en": "The signature is too large. Clear it and sign again.", "ru": "Подпись слишком большая. Сотрите её и распишитесь ещё раз.", "cs": "Podpis je příliš velký. Smažte ho a podepište se znovu.", "pl": "Podpis jest za duży. Wyczyść go i podpisz się ponownie.", "de": "Die Unterschrift ist zu groß. Bitte löschen und erneut unterschreiben."},
+  "questionnaireAnswers.signatureAlt": {"en": "Signature: {label}", "ru": "Подпись: {label}", "cs": "Podpis: {label}", "pl": "Podpis: {label}", "de": "Unterschrift: {label}"},
+  "questionnaireAnswers.downloadPdf": {"en": "Download PDF", "ru": "Скачать PDF", "cs": "Stáhnout PDF", "pl": "Pobierz PDF", "de": "PDF herunterladen"},
+  "questionnaireAnswers.pdfError": {"en": "Could not download the PDF. Try again.", "ru": "Не удалось скачать PDF. Попробуйте ещё раз.", "cs": "PDF se nepodařilo stáhnout. Zkuste to znovu.", "pl": "Nie udało się pobrać PDF. Spróbuj ponownie.", "de": "PDF konnte nicht heruntergeladen werden. Bitte erneut versuchen."},
   'questionnaireEditor.answerPlaceholder': { en: 'Guest answer', ru: 'Ответ гостя', cs: 'Odpověď hosta', pl: 'Odpowiedź gościa', de: 'Antwort des Gastes' },
   'questionnaireEditor.saveDraft': { en: 'Save draft', ru: 'Сохранить черновик', cs: 'Uložit koncept', pl: 'Zapisz wersję roboczą', de: 'Entwurf speichern' },
   'questionnaireEditor.publish': { en: 'Publish', ru: 'Опубликовать', cs: 'Publikovat', pl: 'Opublikuj', de: 'Veröffentlichen' },
@@ -7733,6 +7785,18 @@ const translations: Record<TranslationKey, Record<Locale, string>> = {
   "plan.save": {"en": "Save plan", "ru": "Сохранить план", "cs": "Uložit plán", "pl": "Zapisz plan", "de": "Plan speichern"},
   "plan.failed": {"en": "Could not save the plan", "ru": "Не удалось сохранить план", "cs": "Plán se nepodařilo uložit", "pl": "Nie udało się zapisać planu", "de": "Plan konnte nicht gespeichert werden"},
   "sources.title": {"en": "Where visits came from", "ru": "Откуда пришли визиты", "cs": "Odkud přišly návštěvy", "pl": "Skąd przyszły wizyty", "de": "Woher die Termine kamen"},
+  "funnel.title": {"en": "Online booking funnel", "ru": "Воронка онлайн-записи", "cs": "Trychtýř online rezervací", "pl": "Lejek rezerwacji online", "de": "Online-Buchungstrichter"},
+  "funnel.hint": {"en": "How many guests opened the booking page, picked a service, a time and booked. Counters only, nothing about the guest.", "ru": "Сколько гостей открыли страницу записи, выбрали услугу, время и записались. Только счётчики, ничего о самом госте.", "cs": "Kolik hostů otevřelo stránku rezervace, vybralo službu, čas a rezervovalo. Jen počty, nic o hostovi.", "pl": "Ilu gości otworzyło stronę rezerwacji, wybrało usługę, termin i zarezerwowało. Tylko liczniki, nic o gościu.", "de": "Wie viele Gäste die Buchungsseite geöffnet, eine Leistung und eine Zeit gewählt und gebucht haben. Nur Zähler, nichts über den Gast."},
+  "funnel.opened": {"en": "Opened the page", "ru": "Открыли страницу", "cs": "Otevřeli stránku", "pl": "Otworzyli stronę", "de": "Seite geöffnet"},
+  "funnel.service": {"en": "Picked a service", "ru": "Выбрали услугу", "cs": "Vybrali službu", "pl": "Wybrali usługę", "de": "Leistung gewählt"},
+  "funnel.time": {"en": "Picked a time", "ru": "Выбрали время", "cs": "Vybrali čas", "pl": "Wybrali termin", "de": "Zeit gewählt"},
+  "funnel.booked": {"en": "Booked", "ru": "Записались", "cs": "Rezervovali", "pl": "Zarezerwowali", "de": "Gebucht"},
+  "funnel.bySource": {"en": "Funnel by link source", "ru": "Воронка по источнику ссылки", "cs": "Trychtýř podle zdroje odkazu", "pl": "Lejek według źródła linku", "de": "Trichter nach Linkquelle"},
+  "funnel.byDay": {"en": "Funnel by day", "ru": "Воронка по дням", "cs": "Trychtýř po dnech", "pl": "Lejek według dni", "de": "Trichter nach Tagen"},
+  "funnel.source": {"en": "Source (utm_source)", "ru": "Источник (utm_source)", "cs": "Zdroj (utm_source)", "pl": "Źródło (utm_source)", "de": "Quelle (utm_source)"},
+  "funnel.day": {"en": "Day", "ru": "День", "cs": "Den", "pl": "Dzień", "de": "Tag"},
+  "funnel.direct": {"en": "Direct link", "ru": "Прямая ссылка", "cs": "Přímý odkaz", "pl": "Link bezpośredni", "de": "Direkter Link"},
+  "funnel.empty": {"en": "Nobody opened the booking page in these days yet.", "ru": "За эти дни страницу записи ещё никто не открывал.", "cs": "V těchto dnech zatím nikdo stránku rezervace neotevřel.", "pl": "W tych dniach nikt jeszcze nie otworzył strony rezerwacji.", "de": "In diesen Tagen hat noch niemand die Buchungsseite geöffnet."},
   "sources.tab": {"en": "Sources and plan", "ru": "Источники и план", "cs": "Zdroje a plán", "pl": "Źródła i plan", "de": "Quellen und Plan"},
   "sources.source": {"en": "Source", "ru": "Источник", "cs": "Zdroj", "pl": "Źródło", "de": "Quelle"},
   "sources.campaign": {"en": "Campaign (UTM)", "ru": "Кампания (UTM)", "cs": "Kampaň (UTM)", "pl": "Kampania (UTM)", "de": "Kampagne (UTM)"},

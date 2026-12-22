@@ -43,13 +43,14 @@ interface FieldErrors {
   maxSelected?: string
 }
 
-const FIELD_TYPES: QuestionnaireFieldType[] = ['text', 'long_text', 'single_choice', 'multi_choice', 'boolean']
+const FIELD_TYPES: QuestionnaireFieldType[] = ['text', 'long_text', 'single_choice', 'multi_choice', 'boolean', 'signature']
 const TYPE_LABEL_KEYS: Record<QuestionnaireFieldType, TranslationKey> = {
   text: 'questionnaireEditor.type.text',
   long_text: 'questionnaireEditor.type.long_text',
   single_choice: 'questionnaireEditor.type.single_choice',
   multi_choice: 'questionnaireEditor.type.multi_choice',
   boolean: 'questionnaireEditor.type.boolean',
+  signature: 'questionnaireEditor.type.signature',
 }
 const MAX_FIELDS = 50
 const MAX_OPTIONS = 20
@@ -174,6 +175,8 @@ function buildField(field: EditableField, index: number, usedKeys: Set<string>):
     }
     case 'boolean':
       return { ...base, type: 'boolean' }
+    case 'signature':
+      return { ...base, type: 'signature' }
   }
 }
 
@@ -211,6 +214,8 @@ function PreviewControl({ field, placeholder, labelId }: { field: EditableField;
       )
     case 'boolean':
       return <input type="checkbox" disabled aria-labelledby={labelId} />
+    case 'signature':
+      return <div role="img" aria-labelledby={labelId} className="h-20 w-full max-w-xs rounded-md border border-dashed bg-gray-50 dark:bg-gray-900" />
   }
 }
 
