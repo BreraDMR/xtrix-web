@@ -1414,6 +1414,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/businesses/me/imports/catalog/{kind}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Preview or import services, products, staff or loyalty balances
+         * @description R8: kind is services, products, employees or balances; importing the same file again never duplicates.
+         */
+        post: operations["import_catalog_businesses_me_imports_catalog__kind__post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/businesses/me/imports/{batch_id}": {
         parameters: {
             query?: never;
@@ -6967,6 +6987,11 @@ export interface components {
             /** Start */
             start?: string | null;
         };
+        /** Body_import_catalog_businesses_me_imports_catalog__kind__post */
+        Body_import_catalog_businesses_me_imports_catalog__kind__post: {
+            /** File */
+            file: string;
+        };
         /** Body_import_statement_businesses_me_accounts__account_id__import_post */
         Body_import_statement_businesses_me_accounts__account_id__import_post: {
             /**
@@ -7584,6 +7609,66 @@ export interface components {
             earned: string | null;
             /** Spent */
             spent: string | null;
+        };
+        /** CatalogImportCounts */
+        CatalogImportCounts: {
+            /**
+             * Create
+             * @default 0
+             */
+            create: number;
+            /**
+             * Error
+             * @default 0
+             */
+            error: number;
+            /**
+             * Unchanged
+             * @default 0
+             */
+            unchanged: number;
+            /**
+             * Update
+             * @default 0
+             */
+            update: number;
+        };
+        /** CatalogImportOut */
+        CatalogImportOut: {
+            /** Applied */
+            applied: boolean;
+            /**
+             * Columns
+             * @description target field -> the file's column it was read from
+             */
+            columns: {
+                [key: string]: string;
+            };
+            counts: components["schemas"]["CatalogImportCounts"];
+            /** Kind */
+            kind: string;
+            /** Rows */
+            rows: components["schemas"]["CatalogImportRowOut"][];
+        };
+        /**
+         * CatalogImportRowOut
+         * @description One source row: what importing it does, or why it cannot be taken (codes, never cell values).
+         */
+        CatalogImportRowOut: {
+            /**
+             * Action
+             * @enum {string}
+             */
+            action: "create" | "update" | "unchanged" | "error";
+            /**
+             * Errors
+             * @default []
+             */
+            errors: string[];
+            /** Key */
+            key?: string | null;
+            /** Row Number */
+            row_number: number;
         };
         /** ChannelAccountIn */
         ChannelAccountIn: {
@@ -20241,6 +20326,46 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ImportBatchOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    import_catalog_businesses_me_imports_catalog__kind__post: {
+        parameters: {
+            query?: {
+                /** @description false: only say what each row would do; true: write the good rows */
+                apply?: boolean;
+            };
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path: {
+                kind: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": components["schemas"]["Body_import_catalog_businesses_me_imports_catalog__kind__post"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CatalogImportOut"];
                 };
             };
             /** @description Validation Error */
