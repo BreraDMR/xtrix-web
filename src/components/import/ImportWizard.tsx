@@ -54,6 +54,7 @@ const TARGETS: {
   { key: 'visit_price', label: 'importWizard.target.visitPrice', visit: true },
   { key: 'visit_status', label: 'importWizard.target.visitStatus', visit: true },
   { key: 'visit_payment_method', label: 'importWizard.target.visitPaymentMethod', visit: true },
+  { key: 'visit_duration', label: 'importWizard.target.visitDuration', visit: true },
 ]
 
 const STATUS_KEYS: Record<string, TranslationKey> = {
@@ -89,6 +90,8 @@ const ERROR_KEYS: Record<string, TranslationKey> = {
   invalid_date: 'importWizard.error.invalidDate',
   invalid_choice: 'importWizard.error.invalidChoice',
   invalid_price: 'importWizard.error.invalidPrice',
+  invalid_duration: 'importWizard.error.invalidDuration',
+  too_many_services: 'importWizard.error.tooManyServices',
   ambiguous_match: 'importWizard.error.ambiguousMatch',
   contact_conflict: 'importWizard.error.contactConflict',
   unknown_specialist: 'importWizard.error.unknownSpecialist',
@@ -960,7 +963,10 @@ function rowDetails(row: ImportRow, batch: ImportBatch, t: (key: TranslationKey)
     const price = row.visit.price !== null && row.visit.price !== undefined
       ? ` · ${row.visit.price} ${batch.currency}`
       : ''
-    parts.push(`${when} · ${service}${price}`)
+    const length = row.visit.duration_minutes
+      ? ` · ${t('importWizard.minutes').replace('{minutes}', String(row.visit.duration_minutes))}`
+      : ''
+    parts.push(`${when} · ${service}${price}${length}`)
     if (row.visit.creates_service) parts.push(t('importWizard.createsService'))
   }
   return parts.join(' · ') || '—'

@@ -3246,6 +3246,7 @@ export type TranslationKey =
   | 'importWizard.target.visitPrice'
   | 'importWizard.target.visitStatus'
   | 'importWizard.target.visitPaymentMethod'
+  | 'importWizard.target.visitDuration'
   | 'importWizard.duplicatePolicy'
   | 'importWizard.policy.skip'
   | 'importWizard.policy.update'
@@ -3313,6 +3314,9 @@ export type TranslationKey =
   | 'importWizard.error.invalidDate'
   | 'importWizard.error.invalidChoice'
   | 'importWizard.error.invalidPrice'
+  | 'importWizard.error.invalidDuration'
+  | 'importWizard.error.tooManyServices'
+  | 'importWizard.minutes'
   | 'importWizard.error.ambiguousMatch'
   | 'importWizard.error.contactConflict'
   | 'importWizard.error.unknownSpecialist'
@@ -8240,6 +8244,7 @@ const translations: Record<TranslationKey, Record<Locale, string>> = {
   'importWizard.target.visitPrice': { en: 'Price', ru: 'Цена', cs: 'Cena', pl: 'Cena', de: 'Preis' },
   'importWizard.target.visitStatus': { en: 'Visit status', ru: 'Статус визита', cs: 'Stav návštěvy', pl: 'Status wizyty', de: 'Terminstatus' },
   'importWizard.target.visitPaymentMethod': { en: 'Payment method', ru: 'Способ оплаты', cs: 'Způsob platby', pl: 'Metoda płatności', de: 'Zahlungsmethode' },
+  'importWizard.target.visitDuration': { en: 'Duration', ru: 'Длительность', cs: 'Délka', pl: 'Czas trwania', de: 'Dauer' },
   'importWizard.duplicatePolicy': {
     en: 'If the phone or email already exists',
     ru: 'Если телефон или email уже существует',
@@ -8367,6 +8372,9 @@ const translations: Record<TranslationKey, Record<Locale, string>> = {
   'importWizard.error.invalidDate': { en: 'Invalid date', ru: 'Неверная дата', cs: 'Neplatné datum', pl: 'Nieprawidłowa data', de: 'Ungültiges Datum' },
   'importWizard.error.invalidChoice': { en: 'Unknown value', ru: 'Неизвестное значение', cs: 'Neznámá hodnota', pl: 'Nieznana wartość', de: 'Unbekannter Wert' },
   'importWizard.error.invalidPrice': { en: 'Invalid price', ru: 'Неверная цена', cs: 'Neplatná cena', pl: 'Nieprawidłowa cena', de: 'Ungültiger Preis' },
+  'importWizard.error.invalidDuration': { en: 'Invalid duration', ru: 'Неверная длительность', cs: 'Neplatná délka', pl: 'Nieprawidłowy czas trwania', de: 'Ungültige Dauer' },
+  'importWizard.error.tooManyServices': { en: 'Too many services in one visit (at most 20)', ru: 'Слишком много услуг в одном визите (не больше 20)', cs: 'Příliš mnoho služeb v jedné návštěvě (nejvýše 20)', pl: 'Za dużo usług w jednej wizycie (maks. 20)', de: 'Zu viele Leistungen in einem Termin (höchstens 20)' },
+  'importWizard.minutes': { en: '{minutes} min', ru: '{minutes} мин', cs: '{minutes} min', pl: '{minutes} min', de: '{minutes} Min.' },
   'importWizard.error.ambiguousMatch': {
     en: 'Several clients match this phone or email',
     ru: 'Несколько клиентов совпадают по телефону или email',
