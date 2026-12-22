@@ -402,7 +402,7 @@ describe('import wizard', () => {
 
     renderAt('/app/import?batch=1')
 
-    expect(await screen.findByText(/Repeat Person · .*Cut · 800 EUR · Visit already in Xtrix, not added again/))
+    expect(await screen.findByText(/Repeat Person · .*Cut · 800 EUR · visit already in Xtrix, not added again/))
       .toBeInTheDocument()
     expect(screen.getByText(/Fresh Person/).textContent).not.toMatch(/already/)
   })
