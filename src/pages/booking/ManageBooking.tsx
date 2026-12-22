@@ -19,7 +19,8 @@ import { VISIT_STATUS_TONE } from '../../utils/statusPill'
 import type { Locale } from '../../store/localeStore'
 
 const TOKEN_KEY = 'booking_manage_token'
-const CUTOFF_MS = 24 * 60 * 60 * 1000
+// the salon's online cancel/reschedule window (R5); older api builds don't send it - a day
+const DEFAULT_WINDOW_HOURS = 24
 
 const STATUS_KEYS: Record<string, TranslationKey> = {
   planned: 'bookingManage.status.planned',
@@ -169,7 +170,8 @@ function ManageBookingSession({ token }: { token: string | null }) {
   const booking = query.data
   const startMs = booking ? new Date(booking.start).getTime() : 0
   const started = Boolean(booking) && startMs <= Date.now()
-  const cutoffReached = Boolean(booking) && startMs - Date.now() < CUTOFF_MS
+  const windowHours = booking?.cancel_window_hours ?? DEFAULT_WINDOW_HOURS
+  const cutoffReached = Boolean(booking) && startMs - Date.now() < windowHours * 3600_000
   const canManage = booking?.status === 'planned' && !started
   const canChange = canManage && !cutoffReached
   const canConfirm = canManage && !booking?.confirmed_at
@@ -425,7 +427,9 @@ function ManageBookingSession({ token }: { token: string | null }) {
             <>
               {canManage && (
                 <p className="mt-2 text-sm text-[var(--workspace-muted)]">
-                  {cutoffReached ? t('bookingManage.cutoffReached') : t('bookingManage.cutoffNote')}
+                  {windowHours === 0 ? t('bookingManage.cutoffNoteStart')
+                    : (cutoffReached ? t('bookingManage.cutoffReached') : t('bookingManage.cutoffNote'))
+                      .replace('{hours}', String(windowHours))}
                 </p>
               )}
 

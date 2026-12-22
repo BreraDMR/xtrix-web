@@ -2099,6 +2099,7 @@ export type TranslationKey =
   | 'schedule.error.bufferRange'
   | 'schedule.error.horizonRange'
   | 'schedule.error.leadRange'
+  | 'schedule.error.cancelWindowRange'
   | 'schedule.error.save'
   | 'schedule.error.load'
   | 'schedule.exceptions.hint'
@@ -2122,6 +2123,8 @@ export type TranslationKey =
   | 'schedule.rules.horizonHint'
   | 'schedule.rules.lead'
   | 'schedule.rules.leadHint'
+  | 'schedule.rules.cancelWindow'
+  | 'schedule.rules.cancelWindowHint'
   | 'schedule.rules.readOnly'
   | 'schedule.rules.save'
   | 'schedule.rules.saved'
@@ -2224,6 +2227,7 @@ export type TranslationKey =
   | 'bookingManage.cancelled'
   | 'bookingManage.cancelError'
   | 'bookingManage.cutoffNote'
+  | 'bookingManage.cutoffNoteStart'
   | 'bookingManage.cutoffReached'
   | 'bookingManage.started'
   | 'bookingManage.linkValidUntil'
@@ -5598,6 +5602,7 @@ const translations: Record<TranslationKey, Record<Locale, string>> = {
   'schedule.error.bufferRange': { en: 'Buffers must be whole minutes from 0 to 1440.', ru: 'Буферы — целые минуты от 0 до 1440.', cs: 'Časové rezervy jsou celé minuty od 0 do 1440.', pl: 'Bufory muszą być pełnymi minutami od 0 do 1440.', de: 'Pufferzeiten müssen ganze Minuten von 0 bis 1440 sein.' },
   'schedule.error.horizonRange': { en: 'The horizon must be from 1 to 365 days.', ru: 'Горизонт должен быть от 1 до 365 дней.', cs: 'Horizont musí být 1 až 365 dní.', pl: 'Horyzont musi wynosić od 1 do 365 dni.', de: 'Der Zeitraum muss zwischen 1 und 365 Tagen liegen.' },
   'schedule.error.leadRange': { en: 'Lead time must be from 0 to 10080 minutes.', ru: 'Время до записи должно быть от 0 до 10080 минут.', cs: 'Čas před rezervací musí být 0 až 10080 minut.', pl: 'Czas wyprzedzenia musi wynosić od 0 do 10080 minut.', de: 'Die Vorlaufzeit muss zwischen 0 und 10080 Minuten liegen.' },
+  'schedule.error.cancelWindowRange': { en: 'The cancel window must be from 0 to 336 hours.', ru: 'Окно отмены — от 0 до 336 часов.', cs: 'Okno pro zrušení musí být 0 až 336 hodin.', pl: 'Okno anulowania musi wynosić od 0 do 336 godzin.', de: 'Das Stornofenster muss zwischen 0 und 336 Stunden liegen.' },
   'schedule.error.save': { en: 'Could not save the changes. Try again.', ru: 'Не удалось сохранить изменения. Попробуйте ещё раз.', cs: 'Změny se nepodařilo uložit. Zkuste to znovu.', pl: 'Nie udało się zapisać zmian. Spróbuj ponownie.', de: 'Die Änderungen konnten nicht gespeichert werden. Bitte versuchen Sie es erneut.' },
   'schedule.error.load': { en: 'Could not load the schedule.', ru: 'Не удалось загрузить график.', cs: 'Rozvrh se nepodařilo načíst.', pl: 'Nie udało się wczytać grafiku.', de: 'Der Dienstplan konnte nicht geladen werden.' },
   'schedule.exceptions.hint': { en: 'A day off or custom hours replace the weekly schedule for that date only.', ru: 'Выходной или свои часы заменяют недельный график только на эту дату.', cs: 'Volno nebo vlastní hodiny nahradí týdenní rozvrh pouze pro dané datum.', pl: 'Dzień wolny lub własne godziny zastępują grafik tygodniowy tylko dla danej daty.', de: 'Ein freier Tag oder eigene Zeiten ersetzen den Wochenplan nur für das jeweilige Datum.' },
@@ -5621,6 +5626,8 @@ const translations: Record<TranslationKey, Record<Locale, string>> = {
   'schedule.rules.horizonHint': { en: 'How far ahead clients can book', ru: 'На сколько дней вперёд можно записаться', cs: 'Jak daleko dopředu lze rezervovat', pl: 'Jak daleko naprzód można rezerwować', de: 'Wie weit im Voraus gebucht werden kann' },
   'schedule.rules.lead': { en: 'Minimum notice, minutes', ru: 'Минимум до записи, минут', cs: 'Minimální předstih, minuty', pl: 'Minimalne wyprzedzenie, minuty', de: 'Mindestvorlaufzeit, Minuten' },
   'schedule.rules.leadHint': { en: '0 means clients can book the next free slot', ru: '0 — можно записаться на ближайшее свободное время', cs: '0 znamená rezervaci nejbližšího volného termínu', pl: '0 oznacza, że klienci mogą zarezerwować najbliższy wolny termin', de: '0 bedeutet, dass Kunden den nächsten freien Termin buchen können' },
+  'schedule.rules.cancelWindow': { en: 'Online cancel and reschedule until, hours before', ru: 'Онлайн-отмена и перенос — за сколько часов', cs: 'Online zrušení a přeložení nejpozději, hodin předem', pl: 'Anulowanie i zmiana online najpóźniej, godzin przed', de: 'Online-Storno und -Umbuchung bis, Stunden vorher' },
+  'schedule.rules.cancelWindowHint': { en: 'Later the client has to contact you; 0 means until the visit starts', ru: 'Позже клиент связывается с вами; 0 — до начала визита', cs: 'Později vás klient musí kontaktovat; 0 znamená do začátku návštěvy', pl: 'Później klient musi się z Tobą skontaktować; 0 oznacza do rozpoczęcia wizyty', de: 'Danach muss sich der Kunde bei Ihnen melden; 0 bedeutet bis zum Terminbeginn' },
   'schedule.rules.readOnly': { en: 'Only the business owner can change these rules.', ru: 'Эти правила может менять только владелец бизнеса.', cs: 'Tato pravidla může měnit pouze majitel firmy.', pl: 'Te zasady może zmieniać tylko właściciel firmy.', de: 'Diese Regeln kann nur der Inhaber des Unternehmens ändern.' },
   'schedule.rules.save': { en: 'Save rules', ru: 'Сохранить правила', cs: 'Uložit pravidla', pl: 'Zapisz zasady', de: 'Regeln speichern' },
   'schedule.rules.saved': { en: 'Rules saved.', ru: 'Правила сохранены.', cs: 'Pravidla uložena.', pl: 'Zasady zapisane.', de: 'Regeln gespeichert.' },
@@ -5930,18 +5937,25 @@ const translations: Record<TranslationKey, Record<Locale, string>> = {
     de: 'Die Buchung konnte nicht storniert werden.',
   },
   'bookingManage.cutoffNote': {
-    en: 'Online rescheduling and cancellation are available until 24 hours before the visit.',
-    ru: 'Онлайн-перенос и отмена доступны не позднее чем за 24 часа до визита.',
-    cs: 'Online přeložení a zrušení je možné nejpozději 24 hodin před návštěvou.',
-    pl: 'Zmiana terminu i anulowanie online są możliwe najpóźniej 24 godziny przed wizytą.',
-    de: 'Online-Umbuchung und -Stornierung sind bis spätestens 24 Stunden vor dem Termin möglich.',
+    en: 'Online rescheduling and cancellation are available until {hours} hours before the visit.',
+    ru: 'Онлайн-перенос и отмена доступны не позднее чем за {hours} ч до визита.',
+    cs: 'Online přeložení a zrušení je možné nejpozději {hours} h před návštěvou.',
+    pl: 'Zmiana terminu i anulowanie online są możliwe najpóźniej {hours} godz. przed wizytą.',
+    de: 'Online-Umbuchung und -Stornierung sind bis spätestens {hours} Std. vor dem Termin möglich.',
+  },
+  'bookingManage.cutoffNoteStart': {
+    en: 'Online rescheduling and cancellation are available until the visit starts.',
+    ru: 'Онлайн-перенос и отмена доступны до начала визита.',
+    cs: 'Online přeložení a zrušení je možné až do začátku návštěvy.',
+    pl: 'Zmiana terminu i anulowanie online są możliwe do rozpoczęcia wizyty.',
+    de: 'Online-Umbuchung und -Stornierung sind bis zum Terminbeginn möglich.',
   },
   'bookingManage.cutoffReached': {
-    en: 'Online rescheduling and cancellation are closed less than 24 hours before the visit. Contact the business.',
-    ru: 'Онлайн-перенос и отмена закрыты менее чем за 24 часа до визита. Свяжитесь с салоном.',
-    cs: 'Online přeložení a zrušení je uzavřeno méně než 24 hodin před návštěvou. Kontaktujte firmu.',
-    pl: 'Zmiana terminu i anulowanie online są zamknięte na mniej niż 24 godziny przed wizytą. Skontaktuj się z firmą.',
-    de: 'Online-Umbuchung und -Stornierung sind weniger als 24 Stunden vor dem Termin nicht mehr möglich. Bitte wenden Sie sich an das Unternehmen.',
+    en: 'Online rescheduling and cancellation are closed less than {hours} hours before the visit. Contact the business.',
+    ru: 'Онлайн-перенос и отмена закрыты менее чем за {hours} ч до визита. Свяжитесь с салоном.',
+    cs: 'Online přeložení a zrušení je uzavřeno méně než {hours} h před návštěvou. Kontaktujte firmu.',
+    pl: 'Zmiana terminu i anulowanie online są zamknięte na mniej niż {hours} godz. przed wizytą. Skontaktuj się z firmą.',
+    de: 'Online-Umbuchung und -Stornierung sind weniger als {hours} Std. vor dem Termin nicht mehr möglich. Bitte wenden Sie sich an das Unternehmen.',
   },
   'bookingManage.started': {
     en: 'This visit has already started.',
