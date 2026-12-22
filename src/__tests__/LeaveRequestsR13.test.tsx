@@ -11,7 +11,7 @@ const pending = {
   id: 7, specialist_id: 5, specialist_name: 'Lena', kind: 'vacation', date_from: '2027-01-10', date_to: '2027-01-12',
   note: 'Sea', status: 'pending', created_at: '2026-12-22T10:00:00Z', visits_in_period: 1,
 }
-const blocked = { response: { status: 409, data: { error: { detail: { code: 'leave_has_visits', visits: 1 } } } } }
+const blocked = { isAxiosError: true, response: { status: 409, data: { error: { detail: { code: 'leave_has_visits', visits: 1 } } } } }
 
 beforeEach(() => {
   vi.clearAllMocks()
