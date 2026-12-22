@@ -7,6 +7,7 @@ import { useTranslation } from '../hooks/useTranslation'
 import { useSyncUiLanguage } from '../hooks/useUiLanguage'
 import { useMyBusiness } from '../hooks/useMyBusiness'
 import { featureIsOn, useFeatures } from '../hooks/useFeatures'
+import { useMyPermissions } from '../hooks/useMyPermissions'
 import { useSidebarPreference } from '../hooks/useSidebarPreference'
 import AssistantLauncher from './assistant/AssistantLauncher'
 import { useWorkspaceAccess, WorkspaceAccessContext } from '../hooks/useWorkspaceAccess'
@@ -103,6 +104,8 @@ export default function Layout() {
   }, [isMobileMenuOpen])
 
   const managesBusiness = user?.role === 'admin' || user?.role === 'business_owner'
+  const isStaff = user?.role === 'employee' || (user?.role === 'specialist' && !!user.employer_id)
+  const myPermissions = useMyPermissions(user?.id, isStaff).data
   const managesSchedule = managesBusiness || user?.role === 'specialist'
   const managesQuestionnaires = managesBusiness || (user?.role === 'specialist' && !user.employer_id)
   const managesWaitlist = managesBusiness || (user?.role === 'specialist' && !user.employer_id)
@@ -113,8 +116,9 @@ export default function Layout() {
     { path: '/app/calendar', label: t('nav.calendar') },
     { path: '/app/clients', label: t('nav.clients') },
     { path: '/app/visits', label: t('nav.visits') },
-    // the inbox has the same owner-level access as the notification settings
-    ...(!access?.pilot_mode && (managesBusiness || (user?.role === 'specialist' && !user.employer_id)) ? [{ path: '/app/inbox', label: t('nav.inbox') }] : []),
+    // the inbox: owners, solo specialists and staff who may edit clients (C5)
+    ...(!access?.pilot_mode && (managesBusiness || (user?.role === 'specialist' && !user.employer_id)
+      || (isStaff && myPermissions?.sections.clients === 'edit')) ? [{ path: '/app/inbox', label: t('nav.inbox') }] : []),
     ...(managesWaitlist && isOn('waitlist') ? [{ path: '/app/waitlist', label: t('nav.waitlist') }] : []),
   ]
   const manageItems = [
