@@ -4682,6 +4682,24 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/services/{service_id}/materials": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The products one service uses up (R6) */
+        get: operations["get_service_materials_services__service_id__materials_get"];
+        /** Replace the products one service uses up (R6); completing a visit writes them off */
+        put: operations["put_service_materials_services__service_id__materials_put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/services/{service_id}/restore": {
         parameters: {
             query?: never;
@@ -10928,6 +10946,13 @@ export interface components {
             /** Subscribed At */
             subscribed_at?: string | null;
         };
+        /** MaterialsCostSlice */
+        MaterialsCostSlice: {
+            /** Amount */
+            amount: number;
+            /** Currency */
+            currency?: string | null;
+        };
         /** MergeMoveOut */
         MergeMoveOut: {
             /** Area */
@@ -12486,6 +12511,11 @@ export interface components {
             expenses?: number | null;
             /** Expenses By Category */
             expenses_by_category: components["schemas"]["ExpenseCategoryTotal"][];
+            /**
+             * Materials Cost
+             * @description R6: materials used up on completed visits at the products' prices, per currency; shown next to the profit, not taken off it - buying the stock is already an expense
+             */
+            materials_cost?: components["schemas"]["MaterialsCostSlice"][];
             period: components["schemas"]["ProfitReportPeriod"];
             /**
              * Product Sales
@@ -14628,6 +14658,35 @@ export interface components {
              * @description IDs of specialists who provide this service
              */
             specialist_ids?: number[] | null;
+        };
+        /** ServiceMaterialIn */
+        ServiceMaterialIn: {
+            /** Product Id */
+            product_id: number;
+            /**
+             * Quantity
+             * @description How much of the product one service uses up, in the product's unit
+             */
+            quantity: number | string;
+        };
+        /** ServiceMaterialOut */
+        ServiceMaterialOut: {
+            /** Product Id */
+            product_id: number;
+            /** Product Name */
+            product_name: string;
+            /** Quantity */
+            quantity: string;
+            /** Unit */
+            unit?: string | null;
+        };
+        /** ServiceMaterialsIn */
+        ServiceMaterialsIn: {
+            /**
+             * Materials
+             * @description The whole list; replaces the service's norms
+             */
+            materials?: components["schemas"]["ServiceMaterialIn"][];
         };
         /** ServiceOut */
         ServiceOut: {
@@ -28859,6 +28918,76 @@ export interface operations {
                 };
                 content: {
                     "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_service_materials_services__service_id__materials_get: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path: {
+                service_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ServiceMaterialOut"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    put_service_materials_services__service_id__materials_put: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path: {
+                service_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ServiceMaterialsIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ServiceMaterialOut"][];
                 };
             };
             /** @description Validation Error */
