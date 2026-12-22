@@ -332,9 +332,13 @@ export default function VisitForm({ visitId, onSuccess, onCancel, initialDateSta
     }
   }
 
+  // only the newest load fills the form, a late older one would wipe what is already typed
+  const visitLoad = useRef(0)
   const loadVisit = async () => {
+    const load = ++visitLoad.current
     try {
       const { data } = await api.get<VisitOut>(`/visits/${visitId}`)
+      if (load !== visitLoad.current) return
       // Null can mean redacted, so don't replace an unknown saved price from the catalogue.
       existingPricesUnknown.current = data.price == null || Boolean(data.items?.some(item => item.price == null))
       setSeriesId(data.series_id ?? null)
