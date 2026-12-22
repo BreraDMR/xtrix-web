@@ -18,6 +18,7 @@ import StatusBadge from '../ui/StatusBadge'
 import Tabs from '../ui/Tabs'
 import FeatureSwitches from '../components/business/FeatureSwitches'
 import StripeConnectCard from '../components/business/StripeConnectCard'
+import BankQrCard from '../components/business/BankQrCard'
 import ChannelAccountsCard from '../components/business/ChannelAccountsCard'
 import SalonsCard from '../components/business/SalonsCard'
 import OwnersCard from '../components/business/OwnersCard'
@@ -172,6 +173,7 @@ export default function Business() {
           </div>
           <PublicBookingCard salonName={business?.name ?? ''} />
           {user?.role === 'business_owner' && <StripeConnectCard />}
+          {user?.role === 'business_owner' && <BankQrCard />}
           {user?.role === 'business_owner' && <ChannelAccountsCard />}
           {user?.role === 'business_owner' && <SalonsCard />}
           {user?.role === 'business_owner' && <OwnersCard />}
