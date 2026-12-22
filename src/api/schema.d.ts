@@ -11918,6 +11918,8 @@ export interface components {
             is_enabled: boolean;
             /** Provider Ready */
             provider_ready: boolean;
+            /** Reminder Hours Before */
+            reminder_hours_before?: number[] | null;
             /** Reminder Time */
             reminder_time: string;
             /**
@@ -11943,6 +11945,8 @@ export interface components {
             google_review_url?: string | null;
             /** Is Enabled */
             is_enabled?: boolean | null;
+            /** Reminder Hours Before */
+            reminder_hours_before?: number[] | null;
             /** Reminder Time */
             reminder_time?: string | null;
             /** Review Requests Enabled */
