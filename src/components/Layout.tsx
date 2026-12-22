@@ -22,6 +22,7 @@ import { useLocaleStore } from '../store/localeStore'
 import type { VisitOut } from '../api/types'
 import Button from '../ui/Button'
 import HelpPanel from './HelpPanel'
+import { canImportData } from '../utils/importAccess'
 import SidePanel from '../ui/SidePanel'
 import { useLabels } from '../i18n/labels'
 import {
@@ -113,7 +114,7 @@ export default function Layout() {
   const managesQuestionnaires = managesBusiness || (user?.role === 'specialist' && !user.employer_id)
   const managesWaitlist = managesBusiness || (user?.role === 'specialist' && !user.employer_id)
   const canReadAudit = managesBusiness || (user?.role === 'specialist' && !user.employer_id)
-  const canImport = canReadAudit
+  const canImport = canImportData(user)
   const primaryItems = [
     { path: '/app', label: t('nav.dashboard') },
     { path: '/app/calendar', label: t('nav.calendar') },

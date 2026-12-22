@@ -892,6 +892,9 @@ export type TranslationKey =
   | 'clients.clearFilters'
   | 'clients.noClientsMatch'
   | 'clients.noClientsFound'
+  | 'clients.emptyTitle'
+  | 'clients.emptyBody'
+  | 'onboarding.import.cta'
   | 'clients.name'
   | 'clients.phone'
   | 'clients.email'
@@ -4440,6 +4443,9 @@ const translations: Record<TranslationKey, Record<Locale, string>> = {
   'clients.other': { en: 'Other', ru: 'Другое', cs: 'Jiné', pl: 'Inna', de: 'Divers' },
   'clients.clearFilters': { en: 'Clear filters', ru: 'Очистить фильтры', cs: 'Vymazat filtry', pl: 'Wyczyść filtry', de: 'Filter zurücksetzen' },
   'clients.noClientsMatch': { en: 'No clients match your filters', ru: 'Нет клиентов, соответствующих фильтрам', cs: 'Žádní klienti neodpovídají filtru', pl: 'Żaden klient nie pasuje do filtrów', de: 'Keine Kunden entsprechen Ihren Filtern' },
+  'clients.emptyTitle': { en: 'No clients yet', ru: 'Клиентов пока нет', cs: 'Zatím žádní klienti', pl: 'Na razie brak klientów', de: 'Noch keine Kunden' },
+  'clients.emptyBody': { en: 'Add the first client by hand, or bring your whole client base over from another system with a CSV or Excel file.', ru: 'Добавьте первого клиента вручную или перенесите всю базу из другой системы файлом CSV или Excel.', cs: 'Přidejte prvního klienta ručně, nebo přeneste celou databázi z jiného systému souborem CSV či Excel.', pl: 'Dodaj pierwszego klienta ręcznie albo przenieś całą bazę z innego systemu plikiem CSV lub Excel.', de: 'Legen Sie den ersten Kunden von Hand an oder übernehmen Sie Ihren ganzen Kundenstamm per CSV- oder Excel-Datei aus einem anderen System.' },
+  'onboarding.import.cta': { en: 'Import from another system', ru: 'Импорт из другой системы', cs: 'Import z jiného systému', pl: 'Import z innego systemu', de: 'Aus anderem System importieren' },
   'clients.noClientsFound': { en: 'No clients found', ru: 'Клиенты не найдены', cs: 'Klienti nenalezeni', pl: 'Nie znaleziono klientów', de: 'Keine Kunden gefunden' },
   'clients.name': { en: 'Name', ru: 'Имя', cs: 'Jméno', pl: 'Imię i nazwisko', de: 'Name' },
   'clients.phone': { en: 'Phone', ru: 'Телефон', cs: 'Telefon', pl: 'Telefon', de: 'Telefon' },

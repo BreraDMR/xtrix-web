@@ -6,7 +6,7 @@ import Card from '../ui/Card'
 import QueryError from '../components/QueryError'
 import ContextHint from '../components/onboarding/ContextHint'
 import { useState, useEffect } from 'react'
-import { useSearchParams } from 'react-router-dom'
+import { Link, useSearchParams } from 'react-router-dom'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import api from '../api/client'
 import ClientForm from '../components/ClientForm'
@@ -29,6 +29,7 @@ import { SortConfig } from '../utils/table'
 import type { ClientListItemOut, ClientListLoyalty, ClientPage, Schema } from '../api/types'
 import { showDay, today } from '../utils/dates'
 import { allPages } from '../api/allPages'
+import { canImportData } from '../utils/importAccess'
 import { useAuthStore } from '../store/authStore'
 import ClientFieldFilter from '../components/clients/ClientFieldFilter'
 import ClientTagBulk from '../components/clients/ClientTagBulk'
@@ -523,11 +524,21 @@ export default function Clients() {
           {/* states sit outside the table: a colSpan over columns hidden on a phone squeezed the name column */}
           {isError ? <QueryError retry={refetch} />
             : isLoading ? <div className="py-8"><LoadingSpinner /></div>
-              : paginatedData.length === 0 && (
-                <p className="px-4 py-4 text-center text-[var(--workspace-muted)] sm:px-5">
-                  {searchQuery || genderFilter || attendanceFilter || tagFilter || segmentFilter ? t('clients.noClientsMatch') : t('clients.noClientsFound')}
-                </p>
-              )}
+              : paginatedData.length === 0 && (searchQuery || genderFilter || attendanceFilter || tagFilter || segmentFilter || fieldFilter ? (
+                <p className="px-4 py-4 text-center text-[var(--workspace-muted)] sm:px-5">{t('clients.noClientsMatch')}</p>
+              ) : (
+                // an empty salon: say what to do, not just "nothing found"
+                <div className="px-4 py-8 text-center sm:px-5">
+                  <p className="font-semibold">{t('clients.emptyTitle')}</p>
+                  <p className="mx-auto mt-1 max-w-md text-sm text-[var(--workspace-muted)]">{t('clients.emptyBody')}</p>
+                  {canEdit && (
+                    <div className="mt-4 flex flex-wrap justify-center gap-2">
+                      <Button onClick={() => { setEditingId(undefined); setShowForm(true) }}>{t('onboarding.hint.clients.cta')}</Button>
+                      {canImportData(user) && <Link to="/app/import" className="ui-button ui-button-secondary">{t('onboarding.import.cta')}</Link>}
+                    </div>
+                  )}
+                </div>
+              ))}
         </div>
         {totalPages > 1 ? (
           <TablePagination
