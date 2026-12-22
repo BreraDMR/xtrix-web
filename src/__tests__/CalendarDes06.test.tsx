@@ -144,6 +144,6 @@ it('names the calendar views by what they show', async () => {
   renderWithProviders(<CalendarPage />)
   const view = screen.getByRole('combobox', { name: 'Calendar view' })
   await waitFor(() => expect(within(view).getAllByRole('option').map(option => option.textContent)).toEqual([
-    'Day', 'Week', 'Month · day list', 'Month · grid',
+    'Day', 'Week', 'Month · visits per day', 'Month · day list', 'Month · grid',
   ]))
 })
