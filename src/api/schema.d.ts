@@ -5328,6 +5328,62 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/tasks/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Tasks */
+        get: operations["list_tasks_tasks__get"];
+        put?: never;
+        /** Create Task */
+        post: operations["create_task_tasks__post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/tasks/for-clients": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Create Tasks For Clients
+         * @description The "task" action of a segment (D4): one task per client.
+         */
+        post: operations["create_tasks_for_clients_tasks_for_clients_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/tasks/{task_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Delete Task */
+        delete: operations["delete_task_tasks__task_id__delete"];
+        options?: never;
+        head?: never;
+        /** Update Task */
+        patch: operations["update_task_tasks__task_id__patch"];
+        trace?: never;
+    };
     "/telegram/2fa": {
         parameters: {
             query?: never;
@@ -11762,6 +11818,19 @@ export interface components {
             /** Total */
             total: number;
         };
+        /** PaginatedResponse[StaffTaskOut] */
+        PaginatedResponse_StaffTaskOut_: {
+            /** Items */
+            items: components["schemas"]["StaffTaskOut"][];
+            /** Page */
+            page: number;
+            /** Pages */
+            pages: number;
+            /** Per Page */
+            per_page: number;
+            /** Total */
+            total: number;
+        };
         /** PaginatedResponse[UserOut] */
         PaginatedResponse_UserOut_: {
             /** Items */
@@ -15119,6 +15188,94 @@ export interface components {
          * @enum {string}
          */
         SpecialistType: "massage" | "cosmetologist" | "barber" | "hairdresser" | "physiotherapist" | "nutritionist" | "therapist" | "dentist" | "dermatologist" | "doctor" | "esthetician" | "nail_technician" | "lash_technician" | "makeup_artist" | "pmu_artist" | "depilation_specialist" | "aromatherapist" | "fitness_coach" | "yoga_instructor" | "psychologist" | "psychotherapist" | "cardiologist" | "neurologist" | "orthopedist" | "gynecologist" | "urologist" | "ophthalmologist" | "endocrinologist" | "pediatrician" | "surgeon" | "oncologist";
+        /** StaffTaskCreate */
+        StaffTaskCreate: {
+            /** Assignee Id */
+            assignee_id: number;
+            /** Client Id */
+            client_id?: number | null;
+            /** Description */
+            description?: string | null;
+            /** Due At */
+            due_at?: string | null;
+            /** Title */
+            title: string;
+        };
+        /** StaffTaskOut */
+        StaffTaskOut: {
+            /** Assignee Id */
+            assignee_id?: number | null;
+            /** Assignee Name */
+            assignee_name?: string | null;
+            /** Client Id */
+            client_id?: number | null;
+            /** Client Name */
+            client_name?: string | null;
+            /** Completed At */
+            completed_at?: string | null;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Created By Id */
+            created_by_id?: number | null;
+            /** Created By Name */
+            created_by_name?: string | null;
+            /** Description */
+            description?: string | null;
+            /** Due At */
+            due_at?: string | null;
+            /** Id */
+            id: number;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "open" | "done";
+            /** Title */
+            title: string;
+        };
+        /**
+         * StaffTaskUpdate
+         * @description Only the fields sent change; due_at and client_id may be cleared with null.
+         */
+        StaffTaskUpdate: {
+            /** Assignee Id */
+            assignee_id?: number | null;
+            /** Client Id */
+            client_id?: number | null;
+            /** Description */
+            description?: string | null;
+            /** Due At */
+            due_at?: string | null;
+            /** Status */
+            status?: ("open" | "done") | null;
+            /** Title */
+            title?: string | null;
+        };
+        /** StaffTasksCreatedOut */
+        StaffTasksCreatedOut: {
+            /** Created */
+            created: number;
+        };
+        /**
+         * StaffTasksForClientsIn
+         * @description One task per client: the ticked ones or everyone the list's filters match (a segment, D4) - never both.
+         */
+        StaffTasksForClientsIn: {
+            /** Assignee Id */
+            assignee_id: number;
+            /** Client Ids */
+            client_ids?: number[] | null;
+            /** Description */
+            description?: string | null;
+            /** Due At */
+            due_at?: string | null;
+            filters?: components["schemas"]["ClientSegmentFilters"] | null;
+            /** Title */
+            title: string;
+        };
         /** StatementImportOut */
         StatementImportOut: {
             /**
@@ -30388,6 +30545,181 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["TransactionOut"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_tasks_tasks__get: {
+        parameters: {
+            query?: {
+                scope?: "mine" | "all";
+                status?: ("open" | "done") | null;
+                client_id?: number | null;
+                page?: number;
+                per_page?: number;
+            };
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedResponse_StaffTaskOut_"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    create_task_tasks__post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["StaffTaskCreate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StaffTaskOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    create_tasks_for_clients_tasks_for_clients_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["StaffTasksForClientsIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StaffTasksCreatedOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    delete_task_tasks__task_id__delete: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path: {
+                task_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    update_task_tasks__task_id__patch: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path: {
+                task_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["StaffTaskUpdate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StaffTaskOut"];
                 };
             };
             /** @description Validation Error */
