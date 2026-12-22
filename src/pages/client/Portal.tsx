@@ -19,6 +19,7 @@ import type {
   ClientPortalVisitsOut,
 } from '../../api/types'
 import { formatCurrency, type Currency } from '../../utils/currency'
+import { signatureSource } from '../../utils/signature'
 import { clearPortalToken, portalHeaders, readPortalToken } from '../../utils/portalSession'
 import StatusBadge from '../../ui/StatusBadge'
 import { VISIT_STATUS_TONE } from '../../utils/statusPill'
@@ -427,11 +428,15 @@ export default function Portal() {
                           typeof field.label === 'string' && field.label
                             ? field.label
                             : key || `${t('portal.forms.answers')} ${index + 1}`
-                        const value = answerText(key ? form.answers[key] : '')
+                        const signature = field.type === 'signature' ? signatureSource(key ? form.answers[key] : null) : null
+                        const value = signature ? '' : answerText(key ? form.answers[key] : '')
                         return (
                           <div key={`${form.id}-${key || index}`} className="flex justify-between gap-3">
                             <dt className="text-[var(--workspace-muted)]">{label}</dt>
-                            <dd className="text-right font-medium">{value || '—'}</dd>
+                            <dd className="text-right font-medium">{signature ? (
+                              <img src={signature} alt={t('questionnaireAnswers.signatureAlt').replace('{label}', label)}
+                                className="ml-auto h-auto max-h-24 w-full max-w-[12rem] rounded-md border border-[var(--workspace-line)] bg-white" />
+                            ) : value || '—'}</dd>
                           </div>
                         )
                       })}

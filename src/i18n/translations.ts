@@ -2177,6 +2177,12 @@ export type TranslationKey =
   | 'questionnaireEditor.type.single_choice'
   | 'questionnaireEditor.type.multi_choice'
   | 'questionnaireEditor.type.boolean'
+  | 'questionnaireEditor.type.signature'
+  | 'questionnairePage.signature.hint'
+  | 'questionnairePage.signature.clear'
+  | 'questionnairePage.error.invalidSignature'
+  | 'questionnairePage.error.signatureTooLarge'
+  | 'questionnaireAnswers.signatureAlt'
   | 'questionnaireEditor.answerPlaceholder'
   | 'questionnaireEditor.saveDraft'
   | 'questionnaireEditor.publish'
@@ -5754,6 +5760,12 @@ const translations: Record<TranslationKey, Record<Locale, string>> = {
   'questionnaireEditor.type.single_choice': { en: 'One option', ru: 'Один вариант', cs: 'Jedna možnost', pl: 'Jedna opcja', de: 'Eine Option' },
   'questionnaireEditor.type.multi_choice': { en: 'Several options', ru: 'Несколько вариантов', cs: 'Několik možností', pl: 'Kilka opcji', de: 'Mehrere Optionen' },
   'questionnaireEditor.type.boolean': { en: 'Yes / no', ru: 'Да / нет', cs: 'Ano / ne', pl: 'Tak / nie', de: 'Ja / Nein' },
+  "questionnaireEditor.type.signature": {"en": "Signature", "ru": "Подпись", "cs": "Podpis", "pl": "Podpis", "de": "Unterschrift"},
+  "questionnairePage.signature.hint": {"en": "Sign with your finger or mouse.", "ru": "Распишитесь пальцем или мышью.", "cs": "Podepište se prstem nebo myší.", "pl": "Podpisz się palcem lub myszą.", "de": "Mit dem Finger oder der Maus unterschreiben."},
+  "questionnairePage.signature.clear": {"en": "Clear signature", "ru": "Стереть подпись", "cs": "Smazat podpis", "pl": "Wyczyść podpis", "de": "Unterschrift löschen"},
+  "questionnairePage.error.invalidSignature": {"en": "Sign again: the signature could not be read.", "ru": "Распишитесь ещё раз: подпись не прочиталась.", "cs": "Podepište se znovu: podpis se nepodařilo načíst.", "pl": "Podpisz się ponownie: nie udało się odczytać podpisu.", "de": "Bitte erneut unterschreiben: die Unterschrift war nicht lesbar."},
+  "questionnairePage.error.signatureTooLarge": {"en": "The signature is too large. Clear it and sign again.", "ru": "Подпись слишком большая. Сотрите её и распишитесь ещё раз.", "cs": "Podpis je příliš velký. Smažte ho a podepište se znovu.", "pl": "Podpis jest za duży. Wyczyść go i podpisz się ponownie.", "de": "Die Unterschrift ist zu groß. Bitte löschen und erneut unterschreiben."},
+  "questionnaireAnswers.signatureAlt": {"en": "Signature: {label}", "ru": "Подпись: {label}", "cs": "Podpis: {label}", "pl": "Podpis: {label}", "de": "Unterschrift: {label}"},
   'questionnaireEditor.answerPlaceholder': { en: 'Guest answer', ru: 'Ответ гостя', cs: 'Odpověď hosta', pl: 'Odpowiedź gościa', de: 'Antwort des Gastes' },
   'questionnaireEditor.saveDraft': { en: 'Save draft', ru: 'Сохранить черновик', cs: 'Uložit koncept', pl: 'Zapisz wersję roboczą', de: 'Entwurf speichern' },
   'questionnaireEditor.publish': { en: 'Publish', ru: 'Опубликовать', cs: 'Publikovat', pl: 'Opublikuj', de: 'Veröffentlichen' },

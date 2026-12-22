@@ -8,6 +8,7 @@ import { apiErrorMessage, apiErrorStatus } from '../../api/errors'
 import PublicShell from '../../components/public/PublicShell'
 import LoadingSpinner from '../../components/LoadingSpinner'
 import FormError from '../../components/FormError'
+import SignaturePad from '../../components/questionnaires/SignaturePad'
 import { INTL_LOCALE } from '../../components/booking/intl'
 import { useTranslation } from '../../hooks/useTranslation'
 import type { TranslationKey } from '../../i18n/translations'
@@ -38,6 +39,8 @@ const ERROR_KEYS: Record<string, TranslationKey> = {
   empty: 'questionnairePage.error.required',
   too_large: 'questionnairePage.error.tooLarge',
   invalid_version: 'questionnairePage.error.unexpected',
+  invalid_signature: 'questionnairePage.error.invalidSignature',
+  signature_too_large: 'questionnairePage.error.signatureTooLarge',
 }
 
 // the token arrives in the fragment, so it never reaches the static host's access log;
@@ -179,6 +182,11 @@ function validateAnswers(fields: QuestionnaireField[], answers: AnswerMap): Reco
       }
       case 'boolean': {
         if (typeof value !== 'boolean' && field.required) errors[field.key] = 'required'
+        break
+      }
+      case 'signature': {
+        // a drawing has its own size budget on the server, outside the text total
+        if ((typeof value !== 'string' || !value) && field.required) errors[field.key] = 'required'
         break
       }
     }
@@ -476,6 +484,15 @@ function QuestionnaireSession({ token }: { token: string | null }) {
           </div>
         )
       }
+      case 'signature':
+        return (
+          <SignaturePad
+            label={field.label}
+            value={typeof value === 'string' ? value : ''}
+            invalid={invalid}
+            onChange={(next) => setAnswer(field.key, next)}
+          />
+        )
       case 'boolean':
         return (
           <div className="flex flex-wrap gap-5">
