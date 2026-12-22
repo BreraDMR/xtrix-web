@@ -67,7 +67,7 @@ export default function MySalary() {
   const [activeTab, setActiveTab] = useState<'current' | 'details' | 'history' | 'export'>('current')
   const [paymentMethodFilter, setPaymentMethodFilter] = useState<string>('')
 
-  const { data: currentSalary, isLoading: isLoadingCurrent } = useQuery<SalaryCalculation>({
+  const { data: currentSalary, isLoading: isLoadingCurrent } = useQuery<SalaryCalculation | null>({
     queryKey: ['my-salary-current'],
     queryFn: async () => {
       const { data } = await api.get('/employees/me/salary/current')

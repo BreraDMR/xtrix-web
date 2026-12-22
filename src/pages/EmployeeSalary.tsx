@@ -110,7 +110,7 @@ export default function EmployeeSalary() {
     enabled: !!employeeId && canManageSalaries,
   })
 
-  const { data: currentSalary, isLoading: isLoadingCurrent, refetch: refetchCurrentSalary } = useQuery<SalaryCalculation>({
+  const { data: currentSalary, isLoading: isLoadingCurrent, refetch: refetchCurrentSalary } = useQuery<SalaryCalculation | null>({
     queryKey: ['employee-salary-current', employeeId],
     queryFn: async () => {
       if (!employeeId) throw new Error('Employee ID is required')

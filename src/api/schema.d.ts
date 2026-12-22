@@ -1198,7 +1198,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Read a client's marketing consent */
+        /** Read a client's marketing consent; null - none on record yet */
         get: operations["get_marketing_consent_businesses_me_clients__client_id__marketing_consent_get"];
         put?: never;
         post?: never;
@@ -2582,7 +2582,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Get current unpaid salary */
+        /** Get current unpaid salary; null - none counted yet */
         get: operations["get_my_current_salary_employees_me_salary_current_get"];
         put?: never;
         post?: never;
@@ -2687,7 +2687,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Get current unpaid salary for employee */
+        /** Get current unpaid salary for employee; null - none counted yet */
         get: operations["get_employee_current_salary_employees__employee_id__salary_current_get"];
         put?: never;
         post?: never;
@@ -3377,7 +3377,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Get Loyalty Program */
+        /** The salon's loyalty program; null - none yet */
         get: operations["get_loyalty_program_loyalty_program_get"];
         /** Update Loyalty Program */
         put: operations["update_loyalty_program_loyalty_program_put"];
@@ -6692,7 +6692,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Read a visit's questionnaire answers */
+        /** Read a visit's questionnaire answers; null - not filled in yet */
         get: operations["get_visit_questionnaire_visits__visit_id__questionnaire_get"];
         put?: never;
         post?: never;
@@ -20666,7 +20666,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["MarketingConsentOut"];
+                    "application/json": components["schemas"]["MarketingConsentOut"] | null;
                 };
             };
             /** @description Validation Error */
@@ -24231,7 +24231,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["SalaryCalculationDetail"];
+                    "application/json": components["schemas"]["SalaryCalculationDetail"] | null;
                 };
             };
             /** @description Validation Error */
@@ -24544,7 +24544,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["SalaryCalculationDetail"];
+                    "application/json": components["schemas"]["SalaryCalculationDetail"] | null;
                 };
             };
             /** @description Validation Error */
@@ -26426,7 +26426,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["LoyaltyProgramOut"];
+                    "application/json": components["schemas"]["LoyaltyProgramOut"] | null;
                 };
             };
             /** @description Validation Error */
@@ -34394,7 +34394,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["QuestionnaireAnswersOut"];
+                    "application/json": components["schemas"]["QuestionnaireAnswersOut"] | null;
                 };
             };
             /** @description Validation Error */
