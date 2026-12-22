@@ -1512,6 +1512,18 @@ export type TranslationKey =
   | 'finance.subtitle'
   | 'finance.revenue'
   | 'finance.product_sales'
+  | 'serviceMaterials.title'
+  | 'serviceMaterials.hint'
+  | 'serviceMaterials.none'
+  | 'serviceMaterials.material'
+  | 'serviceMaterials.choose'
+  | 'serviceMaterials.quantity'
+  | 'serviceMaterials.add'
+  | 'serviceMaterials.remove'
+  | 'serviceMaterials.save'
+  | 'serviceMaterials.saved'
+  | 'serviceMaterials.saveFailed'
+  | 'finance.materials_cost'
   | 'finance.expenses'
   | 'finance.profit'
   | 'finance.profit_margin'
@@ -4830,6 +4842,18 @@ const translations: Record<TranslationKey, Record<Locale, string>> = {
   'finance.subtitle': { en: 'Revenue, expenses, and profit analysis', ru: 'Анализ доходов, расходов и прибыли', cs: 'Analýza příjmů, výdajů a zisku', pl: 'Analiza przychodów, wydatków i zysku', de: 'Analyse von Einnahmen, Ausgaben und Gewinn' },
   'finance.revenue': { en: 'Revenue', ru: 'Доходы', cs: 'Příjmy', pl: 'Przychody', de: 'Einnahmen' },
   'finance.product_sales': { en: 'Product sales', ru: 'Продажи товаров', cs: 'Prodej zboží', pl: 'Sprzedaż produktów', de: 'Produktverkäufe' },
+  'serviceMaterials.title': { en: 'Materials per service', ru: 'Расход материалов на услугу', cs: 'Spotřeba materiálu na službu', pl: 'Zużycie materiałów na usługę', de: 'Materialverbrauch pro Leistung' },
+  'serviceMaterials.hint': { en: 'Completing a visit writes these off the stock once; taking the completion back returns them.', ru: 'При завершении визита это спишется со склада один раз; если снять завершение — вернётся.', cs: 'Dokončení návštěvy to jednou odepíše ze skladu; zrušení dokončení to vrátí.', pl: 'Zakończenie wizyty raz zdejmie to ze stanu; cofnięcie zakończenia zwróci.', de: 'Beim Abschluss eines Termins wird das einmal vom Lager abgebucht; wird der Abschluss zurückgenommen, kommt es zurück.' },
+  'serviceMaterials.none': { en: 'No materials yet.', ru: 'Материалы не указаны.', cs: 'Zatím žádný materiál.', pl: 'Brak materiałów.', de: 'Noch keine Materialien.' },
+  'serviceMaterials.material': { en: 'Material', ru: 'Материал', cs: 'Materiál', pl: 'Materiał', de: 'Material' },
+  'serviceMaterials.choose': { en: 'Choose a product', ru: 'Выберите товар', cs: 'Vyberte zboží', pl: 'Wybierz produkt', de: 'Produkt wählen' },
+  'serviceMaterials.quantity': { en: 'Quantity per service', ru: 'Количество на услугу', cs: 'Množství na službu', pl: 'Ilość na usługę', de: 'Menge pro Leistung' },
+  'serviceMaterials.add': { en: 'Add material', ru: 'Добавить материал', cs: 'Přidat materiál', pl: 'Dodaj materiał', de: 'Material hinzufügen' },
+  'serviceMaterials.remove': { en: 'Remove material', ru: 'Убрать материал', cs: 'Odebrat materiál', pl: 'Usuń materiał', de: 'Material entfernen' },
+  'serviceMaterials.save': { en: 'Save materials', ru: 'Сохранить материалы', cs: 'Uložit materiál', pl: 'Zapisz materiały', de: 'Materialien speichern' },
+  'serviceMaterials.saved': { en: 'Materials saved', ru: 'Материалы сохранены', cs: 'Materiál uložen', pl: 'Materiały zapisane', de: 'Materialien gespeichert' },
+  'serviceMaterials.saveFailed': { en: 'Could not save the materials', ru: 'Не удалось сохранить материалы', cs: 'Materiál se nepodařilo uložit', pl: 'Nie udało się zapisać materiałów', de: 'Materialien konnten nicht gespeichert werden' },
+  'finance.materials_cost': { en: 'Materials used', ru: 'Израсходовано материалов', cs: 'Spotřebovaný materiál', pl: 'Zużyte materiały', de: 'Verbrauchtes Material' },
   'finance.expenses': { en: 'Expenses', ru: 'Расходы', cs: 'Výdaje', pl: 'Wydatki', de: 'Ausgaben' },
   'finance.profit': { en: 'Profit', ru: 'Прибыль', cs: 'Zisk', pl: 'Zysk', de: 'Gewinn' },
   'finance.profit_margin': { en: 'Profit Margin', ru: 'Рентабельность', cs: 'Zisková marže', pl: 'Marża zysku', de: 'Gewinnmarge' },
