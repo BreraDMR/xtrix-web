@@ -11052,6 +11052,11 @@ export interface components {
             /** Duration Minutes */
             duration_minutes?: number | null;
             /**
+             * Exists
+             * @default false
+             */
+            exists: boolean;
+            /**
              * Items
              * @default []
              */
