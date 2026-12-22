@@ -372,6 +372,41 @@ describe('import wizard', () => {
     expect(screen.getByLabelText('Tags')).toHaveValue('Categories')
   })
 
+  it('marks a visit the client already has instead of offering it again', async () => {
+    const previewed = batch({
+      status: 'previewed',
+      headers: ['Client name', 'Date', 'Service name'],
+      mapping: { full_name: 'Client name', visit_date: 'Date', visit_service: 'Service name' },
+      mapping_version: 1,
+      preview_version: 1,
+      valid_count: 2,
+    })
+    const visit = {
+      date_start: '2026-03-01T09:00:00Z', service_id: 3, service_name: 'Cut', specialist_id: 7, price: 800,
+      status: 'completed', creates_service: false, items: [],
+    }
+    vi.mocked(api.get).mockImplementation(((url: string) => {
+      if (url === '/businesses/me/imports/1') return Promise.resolve({ data: previewed })
+      if (url === '/businesses/me/imports/1/rows') {
+        return Promise.resolve({
+          data: rowsPage([
+            row({ action: 'update', client: { full_name: 'Repeat Person', phone: null, email: null },
+              visit: { ...visit, exists: true } }),
+            row({ row_number: 3, action: 'update', client: { full_name: 'Fresh Person', phone: null, email: null },
+              visit: { ...visit, exists: false } }),
+          ]),
+        })
+      }
+      return Promise.reject(apiError(404, 'no mock'))
+    }) as typeof api.get)
+
+    renderAt('/app/import?batch=1')
+
+    expect(await screen.findByText(/Repeat Person · .*Cut · 800 EUR · Visit already in Xtrix, not added again/))
+      .toBeInTheDocument()
+    expect(screen.getByText(/Fresh Person/).textContent).not.toMatch(/already/)
+  })
+
   it('keeps staff out of the import page', () => {
     signIn({ id: 8, role: 'employee', full_name: 'Eva Employee', employer_id: 1 })
     renderAt('/app/import')
