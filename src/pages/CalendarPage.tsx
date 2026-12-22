@@ -5,7 +5,7 @@ import { allPages } from '../api/allPages'
 import Calendar from '../components/Calendar'
 import SimpleCalendar from '../components/SimpleCalendar'
 import { zonedDayKey } from '../utils/dates'
-import type { CalendarVisit, MovePreview } from '../components/calendar/DayGrid'
+import type { CalendarVisit, MovePreview, ResizeVisitHandler } from '../components/calendar/DayGrid'
 import StaffColumns, { type StaffColumn } from '../components/calendar/StaffColumns'
 import WeekGrid from '../components/calendar/WeekGrid'
 import VisitDetailsDialog from '../components/calendar/VisitDetailsDialog'
@@ -38,6 +38,8 @@ interface DragPreview {
   dayKey: string
   startMin: number
   endMin: number
+  // a stretched visit (W3): same start, new end
+  resize?: boolean
 }
 
 const visitDurationMinutes = (visit: VisitOut): number => {
@@ -202,6 +204,20 @@ export default function CalendarPage() {
     setDragPreview({ visit, dayKey: targetDayKey, startMin, endMin: startMin + duration })
   }
 
+  const handleResizeVisit: ResizeVisitHandler = (visitId, targetDayKey, endMin, problem) => {
+    const visit = (rangeQuery.data ?? []).find((item) => item.id === visitId)
+    if (!visit) return
+    if (problem) {
+      // the grid has already drawn the card back
+      setDragPreview(null)
+      setMoveError(t(problem === 'overlap' ? 'calendar.resizeOverlap' : 'calendar.resizeAfterHours'))
+      return
+    }
+    const startMin = (Date.parse(visit.date_start) - dayTimeline(targetDayKey, timeZone).start) / 60_000
+    setMoveError('')
+    setDragPreview({ visit, dayKey: targetDayKey, startMin, endMin, resize: true })
+  }
+
   const cancelDragPreview = () => {
     if (moveSaving) return
     setDragPreview(null)
@@ -212,7 +228,7 @@ export default function CalendarPage() {
     if (!dragPreview || moveSaving) return
     const startIso = timelineIso(dragPreview.dayKey, dragPreview.startMin, timeZone)
     const payload: { date_start: string; date_end?: string } = { date_start: startIso }
-    if (dragPreview.visit.date_end) {
+    if (dragPreview.resize || dragPreview.visit.date_end) {
       const duration = dragPreview.endMin - dragPreview.startMin
       payload.date_end = new Date(new Date(startIso).getTime() + duration * 60_000).toISOString()
     }
@@ -225,11 +241,12 @@ export default function CalendarPage() {
       setDragPreview(null)
       rangeQuery.refetch()
     } catch (error) {
+      const resize = dragPreview.resize
       setDragPreview(null)
       setMoveError(
         apiErrorStatus(error) === 409
-          ? t('calendar.moveConflict')
-          : apiErrorMessage(error, t('calendar.moveError')),
+          ? t(resize ? 'calendar.resizeOverlap' : 'calendar.moveConflict')
+          : apiErrorMessage(error, t(resize ? 'calendar.resizeError' : 'calendar.moveError')),
       )
     } finally {
       setMoveSaving(false)
@@ -241,7 +258,7 @@ export default function CalendarPage() {
         dayKey: dragPreview.dayKey,
         startMin: dragPreview.startMin,
         endMin: dragPreview.endMin,
-        label: `${t('calendar.moveSubmit')} ${timelineLabel(timelineIso(dragPreview.dayKey, dragPreview.startMin, timeZone), timeZone, dayTimeline(dragPreview.dayKey, timeZone).minutes !== 1440)}–${timelineLabel(timelineIso(dragPreview.dayKey, dragPreview.endMin, timeZone), timeZone, dayTimeline(dragPreview.dayKey, timeZone).minutes !== 1440)}`,
+        label: `${t(dragPreview.resize ? 'calendar.resizeTitle' : 'calendar.moveSubmit')} ${timelineLabel(timelineIso(dragPreview.dayKey, dragPreview.startMin, timeZone), timeZone, dayTimeline(dragPreview.dayKey, timeZone).minutes !== 1440)}–${timelineLabel(timelineIso(dragPreview.dayKey, dragPreview.endMin, timeZone), timeZone, dayTimeline(dragPreview.dayKey, timeZone).minutes !== 1440)}`,
       }
     : undefined
 
@@ -343,6 +360,7 @@ export default function CalendarPage() {
               onSelectVisit={setSelectedVisit}
               preview={movePreview}
               onDropVisit={canManage ? handleDropVisit : undefined}
+              onResizeVisit={canManage ? handleResizeVisit : undefined}
             />
           ) : (
             <WeekGrid
@@ -353,6 +371,7 @@ export default function CalendarPage() {
               onSelectVisit={setSelectedVisit}
               preview={movePreview}
               onDropVisit={canManage ? handleDropVisit : undefined}
+              onResizeVisit={canManage ? handleResizeVisit : undefined}
             />
           )
         )}
@@ -371,11 +390,11 @@ export default function CalendarPage() {
         <div
           role="region"
           aria-live="polite"
-          aria-label={t('calendar.moveTitle')}
+          aria-label={t(dragPreview.resize ? 'calendar.resizeTitle' : 'calendar.moveTitle')}
           className="fixed inset-x-4 bottom-20 z-40 lg:bottom-4 mx-auto max-w-xl rounded-xl border border-[var(--workspace-line)] bg-[var(--workspace-panel)] p-4 shadow-xl"
         >
           <p className="text-sm font-medium text-[var(--workspace-ink)]">
-            {t('calendar.moveTitle')}: {dragPreviewName}
+            {t(dragPreview.resize ? 'calendar.resizeTitle' : 'calendar.moveTitle')}: {dragPreviewName}
           </p>
           <p className="mt-1 text-xs text-[var(--workspace-muted)]">
             {dragPreview.dayKey} · {timelineLabel(timelineIso(dragPreview.dayKey, dragPreview.startMin, timeZone), timeZone, dayTimeline(dragPreview.dayKey, timeZone).minutes !== 1440)}–{timelineLabel(timelineIso(dragPreview.dayKey, dragPreview.endMin, timeZone), timeZone, dayTimeline(dragPreview.dayKey, timeZone).minutes !== 1440)}
@@ -385,7 +404,7 @@ export default function CalendarPage() {
               {t('common.cancel')}
             </Button>
             <Button onClick={confirmDragMove} disabled={moveSaving}>
-              {moveSaving ? t('calendar.moving') : t('calendar.moveSubmit')}
+              {moveSaving ? t('calendar.moving') : t(dragPreview.resize ? 'common.save' : 'calendar.moveSubmit')}
             </Button>
           </div>
         </div>
