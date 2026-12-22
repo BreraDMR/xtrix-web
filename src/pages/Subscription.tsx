@@ -17,6 +17,7 @@ import Button from '../ui/Button'
 import StatusBadge from '../ui/StatusBadge'
 import InvoicesCard from '../components/subscription/InvoicesCard'
 import BankTransferButton from '../components/subscription/BankTransferButton'
+import CardPortalButton from '../components/subscription/CardPortalButton'
 import InvoiceDetailsCard from '../components/subscription/InvoiceDetailsCard'
 
 type Subscription = Schema<'SubscriptionOut'>
@@ -348,7 +349,8 @@ function LegacySubscription() {
             <h2 className="text-xl font-semibold">
               {t('subscription.currentSubscription')}
             </h2>
-            <div className="flex gap-2">
+            <div className="flex flex-wrap items-start justify-end gap-2">
+              {subscription.provider === 'stripe' && !subscription.is_trial && <CardPortalButton />}
               {subscription.status === 'pending_cancellation' && (
                 <Button
                   variant="primary"
