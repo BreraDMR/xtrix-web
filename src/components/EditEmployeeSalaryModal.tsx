@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useId } from 'react'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import api from '../api/client'
 import { useTranslation } from '../hooks/useTranslation'
@@ -22,6 +22,7 @@ export default function EditEmployeeSalaryModal({
   currentBaseSalary = 0,
   currentCommissionPercentage = 0,
 }: EditEmployeeSalaryModalProps) {
+  const fid = useId()
   const { t } = useTranslation()
   const queryClient = useQueryClient()
   const [baseSalary, setBaseSalary] = useState<string>(currentBaseSalary.toString())
@@ -78,10 +79,10 @@ export default function EditEmployeeSalaryModal({
         <form onSubmit={handleSubmit} className="p-6 space-y-4">
           {error && <div role="alert"><FormError message={error} /></div>}
           <div>
-            <label className="block text-sm font-medium mb-1 text-gray-700 dark:text-gray-300">
+            <label htmlFor={`${fid}-base_salary`} className="block text-sm font-medium mb-1 text-gray-700 dark:text-gray-300">
               {t('employees.base_salary')} *
             </label>
-            <input
+            <input id={`${fid}-base_salary`}
               type="number"
               step="0.01"
               min="0"
@@ -94,10 +95,10 @@ export default function EditEmployeeSalaryModal({
           </div>
 
           <div>
-            <label className="block text-sm font-medium mb-1 text-gray-700 dark:text-gray-300">
+            <label htmlFor={`${fid}-commission`} className="block text-sm font-medium mb-1 text-gray-700 dark:text-gray-300">
               {t('employees.commission')} (%) *
             </label>
-            <input
+            <input id={`${fid}-commission`}
               type="number"
               step="0.01"
               min="0"

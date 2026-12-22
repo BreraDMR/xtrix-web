@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useId } from 'react'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { useTranslation } from '../hooks/useTranslation'
 import api from '../api/client'
@@ -26,6 +26,7 @@ export default function SalaryPaymentModal({
   salaryId,
   remainingAmount,
 }: SalaryPaymentModalProps) {
+  const fid = useId()
   const { t } = useTranslation()
   const currency = useBusinessCurrency()
   const queryClient = useQueryClient()
@@ -109,10 +110,10 @@ export default function SalaryPaymentModal({
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1 dark:text-gray-300">
+            <label htmlFor={`${fid}-amount`} className="block text-sm font-medium text-gray-700 mb-1 dark:text-gray-300">
               {t('salary.amount')}
             </label>
-            <input
+            <input id={`${fid}-amount`}
               type="number"
               step="0.01"
               min="0"
@@ -126,10 +127,10 @@ export default function SalaryPaymentModal({
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1 dark:text-gray-300">
+            <label htmlFor={`${fid}-paymentDate`} className="block text-sm font-medium text-gray-700 mb-1 dark:text-gray-300">
               {t('salary.paymentDate')}
             </label>
-            <input
+            <input id={`${fid}-paymentDate`}
               type="date"
               value={paymentDate}
               onChange={(e) => setPaymentDate(e.target.value)}
@@ -139,10 +140,10 @@ export default function SalaryPaymentModal({
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1 dark:text-gray-300">
+            <label htmlFor={`${fid}-paymentMethod`} className="block text-sm font-medium text-gray-700 mb-1 dark:text-gray-300">
               {t('salary.paymentMethod')}
             </label>
-            <select
+            <select id={`${fid}-paymentMethod`}
               value={paymentMethod}
               onChange={(e) => setPaymentMethod(e.target.value as SalaryPaymentCreate['payment_method'])}
               className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-purple-500 dark:border-gray-600"
@@ -156,10 +157,10 @@ export default function SalaryPaymentModal({
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1 dark:text-gray-300">
+            <label htmlFor={`${fid}-status`} className="block text-sm font-medium text-gray-700 mb-1 dark:text-gray-300">
               {t('salary.status')}
             </label>
-            <select
+            <select id={`${fid}-status`}
               value={status}
               onChange={(e) => setStatus(e.target.value as SalaryPaymentCreate['status'])}
               className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-purple-500 dark:border-gray-600"
@@ -172,10 +173,10 @@ export default function SalaryPaymentModal({
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1 dark:text-gray-300">
+            <label htmlFor={`${fid}-notes`} className="block text-sm font-medium text-gray-700 mb-1 dark:text-gray-300">
               {t('salary.notes')}
             </label>
-            <textarea
+            <textarea id={`${fid}-notes`}
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
               className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-purple-500 dark:border-gray-600"

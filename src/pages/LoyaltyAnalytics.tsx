@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useId } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import { useTranslation } from '../hooks/useTranslation'
 import api from '../api/client'
@@ -7,6 +7,7 @@ import LoadingSpinner from '../components/LoadingSpinner'
 import { dayEnd, dayStart, today } from '../utils/dates'
 
 export default function LoyaltyAnalytics() {
+  const fid = useId()
   const { t } = useTranslation()
   const [dateFrom, setDateFrom] = useState<string>(() => {
     const now = new Date()
@@ -61,8 +62,8 @@ export default function LoyaltyAnalytics() {
       <div className="ui-card p-4 rounded-lg">
         <div className="flex flex-wrap gap-4 items-end">
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1 dark:text-gray-300">{t('analytics.date_from')}</label>
-            <input
+            <label htmlFor={`${fid}-date_from`} className="block text-sm font-medium text-gray-700 mb-1 dark:text-gray-300">{t('analytics.date_from')}</label>
+            <input id={`${fid}-date_from`}
               type="date"
               value={dateFrom}
               onChange={(e) => setDateFrom(e.target.value)}
@@ -70,8 +71,8 @@ export default function LoyaltyAnalytics() {
             />
           </div>
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1 dark:text-gray-300">{t('analytics.date_to')}</label>
-            <input
+            <label htmlFor={`${fid}-date_to`} className="block text-sm font-medium text-gray-700 mb-1 dark:text-gray-300">{t('analytics.date_to')}</label>
+            <input id={`${fid}-date_to`}
               type="date"
               value={dateTo}
               onChange={(e) => setDateTo(e.target.value)}

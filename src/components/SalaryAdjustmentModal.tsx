@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useId } from 'react'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import type { AdjustmentTemplateOut } from '../api/types'
 import { useTranslation } from '../hooks/useTranslation'
@@ -24,6 +24,7 @@ export default function SalaryAdjustmentModal({
   employeeId,
   salaryId,
 }: SalaryAdjustmentModalProps) {
+  const fid = useId()
   const { t } = useTranslation()
   const queryClient = useQueryClient()
   const [type, setType] = useState<AdjustmentType>('bonus')
@@ -122,10 +123,10 @@ export default function SalaryAdjustmentModal({
             </div>
           )}
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1 dark:text-gray-300">
+            <label htmlFor={`${fid}-adjustmentType`} className="block text-sm font-medium text-gray-700 mb-1 dark:text-gray-300">
               {t('salary.adjustmentType')}
             </label>
-            <select
+            <select id={`${fid}-adjustmentType`}
               value={type}
               onChange={(e) => setType(e.target.value as AdjustmentType)}
               className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-purple-500 dark:border-gray-600"
@@ -140,10 +141,10 @@ export default function SalaryAdjustmentModal({
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1 dark:text-gray-300">
+            <label htmlFor={`${fid}-amount`} className="block text-sm font-medium text-gray-700 mb-1 dark:text-gray-300">
               {t('salary.amount')}
             </label>
-            <input
+            <input id={`${fid}-amount`}
               type="number"
               step="0.01"
               min="0"
@@ -161,10 +162,10 @@ export default function SalaryAdjustmentModal({
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1 dark:text-gray-300">
+            <label htmlFor={`${fid}-description`} className="block text-sm font-medium text-gray-700 mb-1 dark:text-gray-300">
               {t('salary.description')}
             </label>
-            <textarea
+            <textarea id={`${fid}-description`}
               value={description}
               onChange={(e) => setDescription(e.target.value)}
               className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-purple-500 dark:border-gray-600"
