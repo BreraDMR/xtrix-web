@@ -6590,6 +6590,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/visitor/wallet": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Points, cashback and certificates in each salon that gave this visitor the client card */
+        get: operations["read_wallet_visitor_wallet_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/visits/": {
         parameters: {
             query?: never;
@@ -18155,6 +18172,35 @@ export interface components {
         VisitorRegistrationRequestOut: {
             /** Message */
             message: string;
+        };
+        /** VisitorWalletOut */
+        VisitorWalletOut: {
+            /** Salons */
+            salons: components["schemas"]["VisitorWalletSalon"][];
+        };
+        /** VisitorWalletSalon */
+        VisitorWalletSalon: {
+            /** Business Id */
+            business_id: number;
+            /** Business Name */
+            business_name: string;
+            /** Cashback */
+            cashback?: number | null;
+            /** Cashback Balances */
+            cashback_balances?: components["schemas"]["CashbackBalanceOut"][];
+            /** Cashback Currency */
+            cashback_currency?: string | null;
+            /** Certificates */
+            certificates?: components["schemas"]["ClientPortalCertificateOut"][];
+            /** Level Benefits */
+            level_benefits?: string | null;
+            /** Level Name */
+            level_name?: string | null;
+            /**
+             * Points
+             * @default 0
+             */
+            points: number;
         };
         /** WaitlistEntryOut */
         WaitlistEntryOut: {
@@ -34483,6 +34529,38 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    read_wallet_visitor_wallet_get: {
+        parameters: {
+            query?: never;
+            header?: {
+                "X-Visitor-Token"?: string | null;
+                "Accept-Language"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["VisitorWalletOut"];
+                };
             };
             /** @description Validation Error */
             422: {
