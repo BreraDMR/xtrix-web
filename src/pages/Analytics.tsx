@@ -9,6 +9,7 @@ type CohortRow = { cohort_month: string; total_clients: number } & Partial<Recor
 import LoadingSpinner from '../components/LoadingSpinner'
 import AttendanceStats from '../components/AttendanceStats'
 import SourcesPlanPanel from '../components/analytics/SourcesPlanPanel'
+import BookingFunnelPanel from '../components/analytics/BookingFunnelPanel'
 import Tabs from '../ui/Tabs'
 import StatusBadge from '../ui/StatusBadge'
 import { useBusinessCurrency } from '../hooks/useBusinessCurrency'
@@ -507,7 +508,10 @@ export default function Analytics() {
       {}
       {activeTab === 'sources' && (
         // the plan is for the month the period ends in
-        <SourcesPlanPanel month={dateTo.slice(0, 7)} dateFrom={dateFrom} dateTo={dateTo} />
+        <div className="space-y-6">
+          <SourcesPlanPanel month={dateTo.slice(0, 7)} dateFrom={dateFrom} dateTo={dateTo} />
+          <BookingFunnelPanel dateFrom={dateFrom} dateTo={dateTo} />
+        </div>
       )}
 
       {activeTab === 'benchmarks' && (

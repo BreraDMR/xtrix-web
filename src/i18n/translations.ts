@@ -2752,6 +2752,18 @@ export type TranslationKey =
   | 'plan.save'
   | 'plan.failed'
   | 'sources.title'
+  | 'funnel.title'
+  | 'funnel.hint'
+  | 'funnel.opened'
+  | 'funnel.service'
+  | 'funnel.time'
+  | 'funnel.booked'
+  | 'funnel.bySource'
+  | 'funnel.byDay'
+  | 'funnel.source'
+  | 'funnel.day'
+  | 'funnel.direct'
+  | 'funnel.empty'
   | 'sources.tab'
   | 'sources.source'
   | 'sources.campaign'
@@ -7462,6 +7474,18 @@ const translations: Record<TranslationKey, Record<Locale, string>> = {
   "plan.save": {"en": "Save plan", "ru": "Сохранить план", "cs": "Uložit plán", "pl": "Zapisz plan", "de": "Plan speichern"},
   "plan.failed": {"en": "Could not save the plan", "ru": "Не удалось сохранить план", "cs": "Plán se nepodařilo uložit", "pl": "Nie udało się zapisać planu", "de": "Plan konnte nicht gespeichert werden"},
   "sources.title": {"en": "Where visits came from", "ru": "Откуда пришли визиты", "cs": "Odkud přišly návštěvy", "pl": "Skąd przyszły wizyty", "de": "Woher die Termine kamen"},
+  "funnel.title": {"en": "Online booking funnel", "ru": "Воронка онлайн-записи", "cs": "Trychtýř online rezervací", "pl": "Lejek rezerwacji online", "de": "Online-Buchungstrichter"},
+  "funnel.hint": {"en": "How many guests opened the booking page, picked a service, a time and booked. Counters only, nothing about the guest.", "ru": "Сколько гостей открыли страницу записи, выбрали услугу, время и записались. Только счётчики, ничего о самом госте.", "cs": "Kolik hostů otevřelo stránku rezervace, vybralo službu, čas a rezervovalo. Jen počty, nic o hostovi.", "pl": "Ilu gości otworzyło stronę rezerwacji, wybrało usługę, termin i zarezerwowało. Tylko liczniki, nic o gościu.", "de": "Wie viele Gäste die Buchungsseite geöffnet, eine Leistung und eine Zeit gewählt und gebucht haben. Nur Zähler, nichts über den Gast."},
+  "funnel.opened": {"en": "Opened the page", "ru": "Открыли страницу", "cs": "Otevřeli stránku", "pl": "Otworzyli stronę", "de": "Seite geöffnet"},
+  "funnel.service": {"en": "Picked a service", "ru": "Выбрали услугу", "cs": "Vybrali službu", "pl": "Wybrali usługę", "de": "Leistung gewählt"},
+  "funnel.time": {"en": "Picked a time", "ru": "Выбрали время", "cs": "Vybrali čas", "pl": "Wybrali termin", "de": "Zeit gewählt"},
+  "funnel.booked": {"en": "Booked", "ru": "Записались", "cs": "Rezervovali", "pl": "Zarezerwowali", "de": "Gebucht"},
+  "funnel.bySource": {"en": "Funnel by link source", "ru": "Воронка по источнику ссылки", "cs": "Trychtýř podle zdroje odkazu", "pl": "Lejek według źródła linku", "de": "Trichter nach Linkquelle"},
+  "funnel.byDay": {"en": "Funnel by day", "ru": "Воронка по дням", "cs": "Trychtýř po dnech", "pl": "Lejek według dni", "de": "Trichter nach Tagen"},
+  "funnel.source": {"en": "Source (utm_source)", "ru": "Источник (utm_source)", "cs": "Zdroj (utm_source)", "pl": "Źródło (utm_source)", "de": "Quelle (utm_source)"},
+  "funnel.day": {"en": "Day", "ru": "День", "cs": "Den", "pl": "Dzień", "de": "Tag"},
+  "funnel.direct": {"en": "Direct link", "ru": "Прямая ссылка", "cs": "Přímý odkaz", "pl": "Link bezpośredni", "de": "Direkter Link"},
+  "funnel.empty": {"en": "Nobody opened the booking page in these days yet.", "ru": "За эти дни страницу записи ещё никто не открывал.", "cs": "V těchto dnech zatím nikdo stránku rezervace neotevřel.", "pl": "W tych dniach nikt jeszcze nie otworzył strony rezerwacji.", "de": "In diesen Tagen hat noch niemand die Buchungsseite geöffnet."},
   "sources.tab": {"en": "Sources and plan", "ru": "Источники и план", "cs": "Zdroje a plán", "pl": "Źródła i plan", "de": "Quellen und Plan"},
   "sources.source": {"en": "Source", "ru": "Источник", "cs": "Zdroj", "pl": "Źródło", "de": "Quelle"},
   "sources.campaign": {"en": "Campaign (UTM)", "ru": "Кампания (UTM)", "cs": "Kampaň (UTM)", "pl": "Kampania (UTM)", "de": "Kampagne (UTM)"},
