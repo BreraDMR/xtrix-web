@@ -7229,6 +7229,25 @@ export interface components {
              * @default 24
              */
             late_cancel_window_hours: number;
+            /**
+             * Morning Digest Channel
+             * @description telegram falls back to e-mail for an owner without a linked chat
+             * @default email
+             * @enum {string}
+             */
+            morning_digest_channel: "email" | "telegram";
+            /**
+             * Morning Digest Enabled
+             * @description Owners get a morning digest (R11)
+             * @default false
+             */
+            morning_digest_enabled: boolean;
+            /**
+             * Morning Digest Hour
+             * @description Hour of the salon's day the digest goes
+             * @default 8
+             */
+            morning_digest_hour: number;
             /** Name */
             name: string;
             /**
@@ -7333,6 +7352,25 @@ export interface components {
              * @default 24
              */
             late_cancel_window_hours: number;
+            /**
+             * Morning Digest Channel
+             * @description telegram falls back to e-mail for an owner without a linked chat
+             * @default email
+             * @enum {string}
+             */
+            morning_digest_channel: "email" | "telegram";
+            /**
+             * Morning Digest Enabled
+             * @description Owners get a morning digest (R11)
+             * @default false
+             */
+            morning_digest_enabled: boolean;
+            /**
+             * Morning Digest Hour
+             * @description Hour of the salon's day the digest goes
+             * @default 8
+             */
+            morning_digest_hour: number;
             /** Name */
             name: string;
             /**
@@ -7436,6 +7474,12 @@ export interface components {
             ico?: string | null;
             /** Late Cancel Window Hours */
             late_cancel_window_hours?: number | null;
+            /** Morning Digest Channel */
+            morning_digest_channel?: ("email" | "telegram") | null;
+            /** Morning Digest Enabled */
+            morning_digest_enabled?: boolean | null;
+            /** Morning Digest Hour */
+            morning_digest_hour?: number | null;
             /** Name */
             name?: string | null;
             /** Noshow Rule Block Online */
