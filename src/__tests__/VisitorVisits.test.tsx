@@ -9,7 +9,7 @@ import type { Schema } from '../api/types'
 import { browserTimeZone } from '../components/visitor/format'
 
 type Visit = Schema<'VisitorHistoryVisit'>
-const business = (name: string, timezone: string | null = 'Europe/Prague') => ({ name, address: 'Main 1', phone: null, email: null, timezone })
+const business = (name: string, timezone: string | null = 'Europe/Prague') => ({ name, address: 'Main 1', phone: null, email: null, timezone, cancel_window_hours: 24 })
 const visit = (id: number, overrides: Partial<Visit> = {}): Visit => ({
   id, business_id: 3, start: '2030-11-20T09:00:00Z', end: '2030-11-20T10:00:00Z', status: 'planned', confirmed_at: null,
   service_name: 'Haircut', staff_name: 'Eva', price: { amount: '650.00', currency: 'CZK' }, items: [], business: business('Salon Anna'), ...overrides,
