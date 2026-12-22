@@ -21,10 +21,12 @@ import { cs, enUS, ru } from 'date-fns/locale'
 import { useLocaleStore } from '../store/localeStore'
 import type { VisitOut } from '../api/types'
 import Button from '../ui/Button'
+import HelpPanel from './HelpPanel'
 import SidePanel from '../ui/SidePanel'
 import { useLabels } from '../i18n/labels'
 import {
   LuBell, LuBriefcase, LuInbox, LuCircleCheck, LuListTodo, LuCalendar, LuChartLine, LuChevronLeft, LuChevronRight, LuCircleDollarSign, LuCircleUser, LuClipboardList, LuClock, LuDoorOpen, LuHandshake, LuHeart, LuIdCard, LuLayoutGrid, LuLogOut, LuMegaphone, LuMenu, LuPlus, LuReceiptText, LuSettings, LuShieldCheck, LuShoppingCart, LuUpload, LuUserPen, LuUserPlus, LuWallet, LuX,
+  LuCircleHelp,
 } from 'react-icons/lu'
 
 const icons: Record<string, ComponentType<{ className?: string }>> = {
@@ -53,6 +55,7 @@ export default function Layout() {
   const { role: roleLabel } = useLabels()
   const queryClient = useQueryClient()
   const [isCreatingVisit, setIsCreatingVisit] = useState(false)
+  const [isHelpOpen, setIsHelpOpen] = useState(false)
   // after a visit is made from the header: say which one and offer to open it again
   const [createdVisit, setCreatedVisit] = useState<VisitOut | null>(null)
   const [openedVisit, setOpenedVisit] = useState<number | null>(null)
@@ -237,6 +240,9 @@ export default function Layout() {
             {canCreateVisit && <Button aria-label={t('visits.newVisit')} title={t('visits.newVisit')} className="max-sm:!px-2.5"
               onClick={() => setIsCreatingVisit(true)}><LuPlus aria-hidden="true" /><span className="hidden sm:inline">{t('visits.newVisit')}</span></Button>}
             {access && access.crm_mode !== 'blocked' && isOn('assistant') && <AssistantLauncher />}
+            <button type="button" aria-label={t('help.title')} title={t('help.title')} aria-haspopup="dialog"
+              className="grid h-9 w-9 place-items-center rounded-full text-[var(--workspace-muted)] transition-colors hover:bg-[var(--workspace-hover)] hover:text-[var(--workspace-ink)]"
+              onClick={() => setIsHelpOpen(true)}><LuCircleHelp aria-hidden="true" className="h-5 w-5" /></button>
             <div className="flex items-center gap-2" title={user?.full_name}><span aria-hidden="true" className="grid h-8 w-8 place-items-center rounded-full bg-brand-gradient-diag text-[11px] font-semibold text-white">{initials(user?.full_name || 'U')}</span><span className="max-w-40 truncate text-[13px] font-medium max-xl:sr-only">{user?.full_name}</span></div>
             <button className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[13px] text-[var(--workspace-muted)] transition-colors hover:bg-[var(--workspace-hover)] hover:text-[var(--workspace-ink)]" onClick={() => { signOut(); navigate('/login', { replace: true }) }}><LuLogOut aria-hidden="true" className="h-4 w-4" />{t('nav.logout')}</button>
           </div>
@@ -267,6 +273,7 @@ export default function Layout() {
                 </>}
         </main>
       </div>
+      {isHelpOpen && <HelpPanel onClose={() => setIsHelpOpen(false)} />}
       {isCreatingVisit && canCreateVisit && <SidePanel title={t('visits.newVisit')} onClose={() => setIsCreatingVisit(false)}>
         <VisitForm onSuccess={savedVisit} onCancel={() => setIsCreatingVisit(false)} />
       </SidePanel>}
