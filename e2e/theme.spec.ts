@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test'
-import { apiUrl, newOwner, openAs, stabilizeTrialDate } from './helpers'
+import { apiUrl, newOwner, openAs, stabilizeTrialDate, stabilizeSessions } from './helpers'
 
 // read the colour a theme token resolves to right now, so the test follows theme.css
 // instead of pinning hex values that go stale with every palette change
@@ -53,6 +53,7 @@ for (const width of [1280, 375]) {
       expect(saved.ok()).toBeTruthy()
       await page.setViewportSize({ width, height: 900 })
       await stabilizeTrialDate(page)
+      await stabilizeSessions(page)
       await openAs(page, owner, path)
       await expect(page.locator('html')).toHaveClass(/dark/)
       await page.waitForLoadState('networkidle')

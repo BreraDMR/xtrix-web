@@ -1,5 +1,5 @@
 import { test, expect, request as apiRequest, type Locator, type Page } from '@playwright/test'
-import { PASSWORD, apiLogin, apiPost, apiUrl, openAs, stabilizeTrialDate } from './helpers'
+import { PASSWORD, apiLogin, apiPost, apiUrl, openAs, stabilizeTrialDate, stabilizeSessions } from './helpers'
 
 // Visual baselines for the key screens. All data here is fixed and sits in June 2030, and the
 // browser clock starts in that month (and runs normally, so chart animations finish), so only
@@ -77,6 +77,7 @@ test.describe('screenshots', () => {
         await page.clock.resume()
         if (screen.heading) {
           await stabilizeTrialDate(page)
+          await stabilizeSessions(page)
           await openAs(page, OWNER, screen.path)
           await expect(page.getByRole('heading', { name: screen.heading, level: 1 })).toBeVisible()
         } else {
@@ -109,6 +110,7 @@ test.describe('screenshots', () => {
       await page.clock.install({ time: CLOCK_START })
       await page.clock.resume()
       await stabilizeTrialDate(page)
+      await stabilizeSessions(page)
       await openAs(page, OWNER, '/app')
       await expect(page.getByRole('heading', { name: 'Workday', level: 1 })).toBeVisible()
       await page.waitForLoadState('networkidle')
