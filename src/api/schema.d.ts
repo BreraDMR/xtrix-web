@@ -2437,6 +2437,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/clients/{client_id}/work": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Formulas and photos of the client's visits, newest first */
+        get: operations["get_client_work_clients__client_id__work_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/employees/": {
         parameters: {
             query?: never;
@@ -6561,6 +6578,75 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/visits/{visit_id}/work": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The formula and photos of a visit */
+        get: operations["get_visit_work_visits__visit_id__work_get"];
+        /** Save the formula of a visit */
+        put: operations["put_visit_work_visits__visit_id__work_put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/visits/{visit_id}/work/photos": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Add a before or after photo to a visit */
+        post: operations["add_visit_photo_visits__visit_id__work_photos_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/visits/{visit_id}/work/photos/{photo_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Delete a visit photo and its file */
+        delete: operations["delete_visit_photo_visits__visit_id__work_photos__photo_id__delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/visits/{visit_id}/work/photos/{photo_id}/file": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Download a visit photo */
+        get: operations["get_visit_photo_file_visits__visit_id__work_photos__photo_id__file_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/waitlist": {
         parameters: {
             query?: never;
@@ -7040,6 +7126,11 @@ export interface components {
             reason?: string | null;
             /** Start */
             start?: string | null;
+        };
+        /** Body_add_visit_photo_visits__visit_id__work_photos_post */
+        Body_add_visit_photo_visits__visit_id__work_photos_post: {
+            /** File */
+            file: string;
         };
         /** Body_import_statement_businesses_me_accounts__account_id__import_post */
         Body_import_statement_businesses_me_accounts__account_id__import_post: {
@@ -8695,6 +8786,29 @@ export interface components {
             location_lat?: number | null;
             /** Location Lon */
             location_lon?: number | null;
+        };
+        /** ClientWorkOut */
+        ClientWorkOut: {
+            /**
+             * Date Start
+             * Format: date-time
+             */
+            date_start: string;
+            /** Formula */
+            formula?: string | null;
+            /**
+             * Photos
+             * @default []
+             */
+            photos: components["schemas"]["VisitPhotoOut"][];
+            /** Service Name */
+            service_name?: string | null;
+            /** Updated At */
+            updated_at?: string | null;
+            /** Updated By Name */
+            updated_by_name?: string | null;
+            /** Visit Id */
+            visit_id: number;
         };
         /** CohortData */
         CohortData: {
@@ -16421,6 +16535,29 @@ export interface components {
              */
             used_products?: components["schemas"]["UsedProduct"][] | null;
         };
+        /** VisitPhotoOut */
+        VisitPhotoOut: {
+            /** Content Type */
+            content_type: string;
+            /** Filename */
+            filename: string;
+            /** Id */
+            id: number;
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "before" | "after";
+            /** Size Bytes */
+            size_bytes: number;
+            /**
+             * Uploaded At
+             * Format: date-time
+             */
+            uploaded_at: string;
+            /** Url */
+            url: string;
+        };
         /** VisitPriceChange */
         VisitPriceChange: {
             /** Currency */
@@ -16738,6 +16875,30 @@ export interface components {
              * @description planned|completed|cancelled|in_progress|no_show; no_show only once the visit has started
              */
             status?: string | null;
+        };
+        /** VisitWorkIn */
+        VisitWorkIn: {
+            /**
+             * Formula
+             * @description Formula / mix used in the visit
+             */
+            formula?: string | null;
+        };
+        /** VisitWorkOut */
+        VisitWorkOut: {
+            /** Formula */
+            formula?: string | null;
+            /**
+             * Photos
+             * @default []
+             */
+            photos: components["schemas"]["VisitPhotoOut"][];
+            /** Updated At */
+            updated_at?: string | null;
+            /** Updated By Name */
+            updated_by_name?: string | null;
+            /** Visit Id */
+            visit_id: number;
         };
         /** VisitorAccountOut */
         VisitorAccountOut: {
@@ -23208,6 +23369,39 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ClientInviteIssueOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_client_work_clients__client_id__work_get: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path: {
+                client_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ClientWorkOut"][];
                 };
             };
             /** @description Validation Error */
@@ -33468,6 +33662,182 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_visit_work_visits__visit_id__work_get: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path: {
+                visit_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["VisitWorkOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    put_visit_work_visits__visit_id__work_put: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path: {
+                visit_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["VisitWorkIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["VisitWorkOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    add_visit_photo_visits__visit_id__work_photos_post: {
+        parameters: {
+            query: {
+                /** @description before or after */
+                kind: string;
+            };
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path: {
+                visit_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": components["schemas"]["Body_add_visit_photo_visits__visit_id__work_photos_post"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["VisitPhotoOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    delete_visit_photo_visits__visit_id__work_photos__photo_id__delete: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path: {
+                visit_id: number;
+                photo_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_visit_photo_file_visits__visit_id__work_photos__photo_id__file_get: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path: {
+                visit_id: number;
+                photo_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
             };
             /** @description Validation Error */
             422: {
