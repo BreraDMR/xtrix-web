@@ -8,6 +8,8 @@ import { zonedDayKey } from '../utils/dates'
 import type { CalendarVisit, MovePreview } from '../components/calendar/DayGrid'
 import StaffColumns, { type StaffColumn } from '../components/calendar/StaffColumns'
 import WeekGrid from '../components/calendar/WeekGrid'
+import MonthGrid from '../components/calendar/MonthGrid'
+import { MONTH_GRID_DAYS, addCalendarMonths, monthGridStart } from '../components/calendar/monthRange'
 import VisitDetailsDialog from '../components/calendar/VisitDetailsDialog'
 import VisitForm from '../components/VisitForm'
 import SidePanel from '../ui/SidePanel'
@@ -26,7 +28,7 @@ import { addCalendarDays, calendarDate, dayTimeline, timelineIso, timelineLabel 
 import ContextHint from '../components/onboarding/ContextHint'
 import type { Schema, VisitOut } from '../api/types'
 
-type CalendarView = 'day' | 'week' | 'simple' | 'advanced'
+type CalendarView = 'day' | 'week' | 'month' | 'simple' | 'advanced'
 
 interface EmployeeRow {
   employee_user_id: number
@@ -119,6 +121,7 @@ export default function CalendarPage() {
   const dayKey = pickedDay ?? today
   const day = useMemo(() => calendarDate(dayKey, timeZone), [dayKey, timeZone])
   const isRangeView = view === 'day' || view === 'week'
+  const isLegacyMonth = view === 'simple' || view === 'advanced'
   const weekKey = addCalendarDays(dayKey, -((new Date(`${dayKey}T12:00:00Z`).getUTCDay() + 6) % 7))
   const weekStart = useMemo(() => calendarDate(weekKey, timeZone), [weekKey, timeZone])
   const range = useMemo(() => {
@@ -132,7 +135,7 @@ export default function CalendarPage() {
   const legacyQuery = useQuery<VisitOut[]>({
     queryKey: ['visits', 'calendar', 'month', sessionRevision, user?.id, user?.business_id, user?.employer_id, monthRange.start, monthRange.end],
     queryFn: ({ signal }) => fetchVisits(monthRange.start, monthRange.end, signal),
-    enabled: !isRangeView,
+    enabled: isLegacyMonth,
   })
   const followMonth = (date: Date) => {
     const next = monthStart(date)
@@ -150,8 +153,32 @@ export default function CalendarPage() {
   const { data: employees, isPending: employeesPending } = useQuery<EmployeeRow[]>({
     queryKey: ['employees', true],
     queryFn: ({ signal }) => fetchActiveEmployees(signal),
-    enabled: view === 'day' && managesStaff,
+    enabled: (view === 'day' || view === 'month') && managesStaff,
   })
+
+  // the month (W4): visits per salon day in one small answer, not every visit of six weeks
+  const monthKey = dayKey.slice(0, 7)
+  const [monthStaff, setMonthStaff] = useState<number | null>(null)
+  const monthCountsRange = useMemo(() => {
+    const first = monthGridStart(monthKey)
+    return { start: timelineIso(first, 0, timeZone), end: timelineIso(addCalendarDays(first, MONTH_GRID_DAYS), 0, timeZone) }
+  }, [monthKey, timeZone])
+  const monthCounts = useQuery({
+    queryKey: ['visits', 'calendar', 'day-counts', sessionRevision, user?.id, user?.business_id, user?.employer_id,
+      monthCountsRange.start, monthCountsRange.end, monthStaff],
+    queryFn: async ({ signal }) => {
+      const { data } = await api.get<Schema<'VisitDayCountOut'>[]>('/visits/day-counts', {
+        params: { date_from: monthCountsRange.start, date_to: monthCountsRange.end, ...(monthStaff ? { specialist_id: monthStaff } : {}) },
+        signal,
+      })
+      return new Map(data.map((row) => [row.day, row.count]))
+    },
+    enabled: view === 'month',
+  })
+  const openDay = (key: string) => {
+    setPickedDay(key)
+    setView('day')
+  }
 
   const staff = useMemo<StaffColumn[]>(() => {
     if (!user) return []
@@ -259,12 +286,14 @@ export default function CalendarPage() {
     ? t('calendar.dayViewDescription')
     : view === 'week'
       ? t('calendar.weekViewDescription')
-      : view === 'simple'
-        ? t('calendar.simpleViewDescription')
-        : t('calendar.advancedViewDescription')
+      : view === 'month'
+        ? t('calendar.monthCountsDescription')
+        : view === 'simple'
+          ? t('calendar.simpleViewDescription')
+          : t('calendar.advancedViewDescription')
 
   const rangeEmpty = isRangeView && !rangeQuery.isLoading && !rangeQuery.isError && (rangeQuery.data?.length ?? 0) === 0
-  const monthEmpty = !isRangeView && !legacyQuery.isLoading && !legacyQuery.isError && (visits?.length ?? 0) === 0
+  const monthEmpty = isLegacyMonth && !legacyQuery.isLoading && !legacyQuery.isError && (visits?.length ?? 0) === 0
   // an empty day is not an empty salon: the first-visit hint waits until we know there are none at all
   const anyVisit = useQuery({
     queryKey: ['visits', 'calendar', 'any', sessionRevision, user?.id, user?.business_id, user?.employer_id],
@@ -290,6 +319,7 @@ export default function CalendarPage() {
             onChange={event => setView(event.target.value as CalendarView)}>
             <option value="day">{t('calendar.dayView')}</option>
             <option value="week">{t('calendar.weekView')}</option>
+            <option value="month">{t('calendar.monthCounts')}</option>
             <option value="simple">{t('calendar.simpleView')}</option>
             <option value="advanced">{t('calendar.advancedView')}</option>
           </Select>
@@ -313,6 +343,27 @@ export default function CalendarPage() {
           <Button variant="quiet" onClick={goToToday}>
             {t('calendar.today')}
           </Button>
+        </div>
+      )}
+
+      {view === 'month' && (
+        <div className="mb-4 flex flex-wrap items-center gap-2">
+          <Button variant="secondary" onClick={() => setPickedDay(`${addCalendarMonths(monthKey, -1)}-01`)}>
+            {t('calendar.previous')}
+          </Button>
+          <Button variant="secondary" onClick={() => setPickedDay(`${addCalendarMonths(monthKey, 1)}-01`)}>
+            {t('calendar.next')}
+          </Button>
+          <Button variant="quiet" onClick={goToToday}>
+            {t('calendar.today')}
+          </Button>
+          {managesStaff && (
+            <Select aria-label={t('visits.specialist')} className="ml-auto sm:w-56" value={monthStaff ?? ''}
+              onChange={(event) => setMonthStaff(event.target.value ? Number(event.target.value) : null)}>
+              <option value="">{t('calendar.allSpecialists')}</option>
+              {staff.map((member) => <option key={member.id} value={member.id}>{member.name}</option>)}
+            </Select>
+          )}
         </div>
       )}
 
@@ -356,7 +407,14 @@ export default function CalendarPage() {
             />
           )
         )}
-        {!isRangeView && (legacyQuery.isError ? (
+        {view === 'month' && (monthCounts.isError ? (
+          <QueryError retry={() => monthCounts.refetch()} />
+        ) : monthCounts.isLoading ? (
+          <div className="flex h-64 items-center justify-center"><LoadingSpinner size="lg" /></div>
+        ) : (
+          <MonthGrid monthKey={monthKey} counts={monthCounts.data ?? new Map()} today={today} onPickDay={openDay} />
+        ))}
+        {isLegacyMonth && (legacyQuery.isError ? (
           <QueryError retry={() => refetch()} />
         ) : legacyQuery.isLoading ? (
           <div className="flex h-64 items-center justify-center"><LoadingSpinner size="lg" /></div>
