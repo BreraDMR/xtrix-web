@@ -12,6 +12,7 @@ export const ACTION_KEYS: Record<string, TranslationKey> = {
   'visit.updated': 'audit.action.visitUpdated',
   'visit.moved': 'audit.action.visitMoved',
   'visit.cancelled': 'audit.action.visitCancelled',
+  'visit.rescheduled': 'audit.action.visitRescheduled',
   'visit.deleted': 'audit.action.visitDeleted',
   'visit.restored': 'audit.action.visitRestored',
   'visit.no_show': 'audit.action.visitNoShow',

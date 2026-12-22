@@ -1787,6 +1787,11 @@ export type TranslationKey =
   | 'visits.repeatDaily'
   | 'visits.repeatCount'
   | 'visits.inSeries'
+  | 'visits.history.title'
+  | 'visits.history.empty'
+  | 'visits.history.byClient'
+  | 'visits.history.online'
+  | 'visits.history.someone'
   | 'visits.cancelFollowing'
   | 'visits.seriesSkipped'
   | 'common.days'
@@ -2830,6 +2835,7 @@ export type TranslationKey =
   | 'audit.action.visitUpdated'
   | 'audit.action.visitMoved'
   | 'audit.action.visitCancelled'
+  | 'audit.action.visitRescheduled'
   | 'audit.action.paymentPaid'
   | 'audit.action.paymentFailed'
   | 'audit.action.paymentRefunded'
@@ -5005,6 +5011,11 @@ const translations: Record<TranslationKey, Record<Locale, string>> = {
   'visits.repeatDaily': {"en": "Every day", "ru": "Каждый день", "cs": "Každý den", "pl": "Codziennie", "de": "Jeden Tag"},
   'visits.repeatCount': {"en": "Visits in all", "ru": "Всего визитов", "cs": "Návštěv celkem", "pl": "Wizyt łącznie", "de": "Termine insgesamt"},
   'visits.inSeries': {"en": "This visit is part of a recurring series", "ru": "Визит из серии повторяющихся", "cs": "Návštěva je součástí opakované série", "pl": "Wizyta należy do serii cyklicznej", "de": "Dieser Termin gehört zu einer Serie"},
+  'visits.history.title': { en: 'History of changes', ru: 'История изменений', cs: 'Historie změn', pl: 'Historia zmian', de: 'Änderungsverlauf' },
+  'visits.history.empty': { en: 'No changes recorded yet', ru: 'Изменений пока нет', cs: 'Zatím žádné změny', pl: 'Brak zapisanych zmian', de: 'Noch keine Änderungen' },
+  'visits.history.byClient': { en: 'The client, by the booking link', ru: 'Клиент, по ссылке записи', cs: 'Klient, přes odkaz rezervace', pl: 'Klient, przez link rezerwacji', de: 'Kunde, über den Buchungslink' },
+  'visits.history.online': { en: 'The client, online booking', ru: 'Клиент, онлайн-запись', cs: 'Klient, online rezervace', pl: 'Klient, rezerwacja online', de: 'Kunde, Online-Buchung' },
+  'visits.history.someone': { en: 'Staff member', ru: 'Сотрудник', cs: 'Zaměstnanec', pl: 'Pracownik', de: 'Mitarbeiter' },
   'visits.cancelFollowing': {"en": "Cancel this and the following", "ru": "Отменить этот и следующие", "cs": "Zrušit tuto a následující", "pl": "Anuluj tę i następne", "de": "Diesen und die folgenden stornieren"},
   'visits.seriesSkipped': {"en": "Booked {booked}. These times were taken and skipped: {dates}", "ru": "Записано {booked}. Эти времена заняты и пропущены: {dates}", "cs": "Rezervováno {booked}. Tyto časy byly obsazené a vynechané: {dates}", "pl": "Zarezerwowano {booked}. Te terminy były zajęte i pominięte: {dates}", "de": "Gebucht: {booked}. Diese Zeiten waren belegt und wurden übersprungen: {dates}"},
   'common.days': { en: 'days', ru: 'дней', cs: 'dny', pl: 'dni', de: 'Tage' },
@@ -7433,6 +7444,7 @@ const translations: Record<TranslationKey, Record<Locale, string>> = {
   'audit.action.visitUpdated': { en: 'Visit updated', ru: 'Визит изменён', cs: 'Návštěva upravena', pl: 'Wizyta zmieniona', de: 'Termin geändert' },
   'audit.action.visitMoved': { en: 'Visit moved', ru: 'Визит перенесён', cs: 'Návštěva přesunuta', pl: 'Wizyta przeniesiona', de: 'Termin verschoben' },
   'audit.action.visitCancelled': { en: 'Visit cancelled', ru: 'Визит отменён', cs: 'Návštěva zrušena', pl: 'Wizyta anulowana', de: 'Termin storniert' },
+  'audit.action.visitRescheduled': { en: 'Visit moved by the client', ru: 'Визит перенесён клиентом', cs: 'Návštěvu přesunul klient', pl: 'Wizyta przeniesiona przez klienta', de: 'Termin vom Kunden verschoben' },
   'audit.action.paymentPaid': { en: 'Payment received', ru: 'Платёж получен', cs: 'Platba přijata', pl: 'Płatność przyjęta', de: 'Zahlung erhalten' },
   'audit.action.paymentFailed': { en: 'Payment failed', ru: 'Платёж не прошёл', cs: 'Platba selhala', pl: 'Płatność nie powiodła się', de: 'Zahlung fehlgeschlagen' },
   'audit.action.paymentRefunded': { en: 'Refund issued', ru: 'Возврат выполнен', cs: 'Vrácení provedeno', pl: 'Zwrot zrealizowany', de: 'Rückerstattung erfolgt' },

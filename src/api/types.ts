@@ -163,6 +163,7 @@ export type SalonReviewOut = Schema<'SalonReviewOut'>
 export type VisitSeriesOut = Schema<'VisitSeriesOut'>
 export type BusinessAuditEventOut = Schema<'BusinessAuditEventOut'>
 export type BusinessAuditEventPage = Schema<'PaginatedResponse_BusinessAuditEventOut_'>
+export type VisitHistoryItemOut = Schema<'VisitHistoryItemOut'>
 export type ImportBatch = Schema<'ImportBatchOut'>
 export type ImportBatchPage = Schema<'PaginatedResponse_ImportBatchOut_'>
 export type ImportRow = Schema<'ImportRowOut'>
