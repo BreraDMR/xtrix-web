@@ -971,6 +971,7 @@ export type TranslationKey =
   | 'clientSegments.birthday_week'
   | 'clientSegments.vip'
   | 'clientSegments.no_show'
+  | 'clientSegments.debtors'
   | 'clientSegments.saved'
   | 'clientSegments.saveAs'
   | 'clientSegments.name'
@@ -3166,6 +3167,7 @@ export type TranslationKey =
   | 'visitor.sessions.everywhereText'
   | 'landing.nav.clientCabinet'
   | 'visits.noShow'
+  | 'visits.unpaid'
   | 'visits.lateCancel'
   | 'calendar.attendanceTitle'
   | 'calendar.markNoShow'
@@ -4293,6 +4295,7 @@ const translations: Record<TranslationKey, Record<Locale, string>> = {
   'clientSegments.birthday_week': {"en": "Birthday this week", "ru": "ДР на этой неделе", "cs": "Narozeniny tento týden", "pl": "Urodziny w tym tygodniu", "de": "Geburtstag diese Woche"},
   'clientSegments.vip': {"en": "VIP", "ru": "VIP", "cs": "VIP", "pl": "VIP", "de": "VIP"},
   'clientSegments.no_show': {"en": "With a no-show", "ru": "С неявкой", "cs": "S nedostavením", "pl": "Z nieobecnością", "de": "Mit Nichterscheinen"},
+  'clientSegments.debtors': { en: 'Owe for a visit', ru: 'Должны за визит', cs: 'Dluží za návštěvu', pl: 'Zalegają za wizytę', de: 'Schulden für einen Termin' },
   'clientSegments.saved': {"en": "Saved segments", "ru": "Сохранённые сегменты", "cs": "Uložené segmenty", "pl": "Zapisane segmenty", "de": "Gespeicherte Segmente"},
   'clientSegments.saveAs': {"en": "Save as segment", "ru": "Сохранить как сегмент", "cs": "Uložit jako segment", "pl": "Zapisz jako segment", "de": "Als Segment speichern"},
   'clientSegments.name': {"en": "Segment name", "ru": "Название сегмента", "cs": "Název segmentu", "pl": "Nazwa segmentu", "de": "Segmentname"},
@@ -8049,6 +8052,7 @@ const translations: Record<TranslationKey, Record<Locale, string>> = {
   'visitor.sessions.everywhereText': {"en":"Every device signed in to this account will be signed out, this one included.","ru":"Аккаунт выйдет на всех устройствах, включая это.","cs":"Účet se odhlásí na všech zařízeních, včetně tohoto.", "pl": "Konto zostanie wylogowane na wszystkich urządzeniach, także na tym.", "de": "Das Konto wird auf allen Geräten abgemeldet, auch auf diesem."},
   'landing.nav.clientCabinet': {"en":"Client account","ru":"Кабинет клиента","cs":"Účet klienta", "pl": "Konto klienta", "de": "Kundenkonto"},
   'visits.noShow': {"en": "No-show", "ru": "Неявка", "cs": "Nedostavení", "pl": "Nieobecność", "de": "Nichterscheinen"},
+  'visits.unpaid': { en: 'Not fully paid', ru: 'Оплачен не полностью', cs: 'Nezaplaceno celé', pl: 'Nie w pełni opłacone', de: 'Nicht vollständig bezahlt' },
   'visits.lateCancel': {"en": "Late cancellation", "ru": "Поздняя отмена", "cs": "Pozdní zrušení", "pl": "Późne anulowanie", "de": "Späte Stornierung"},
   'calendar.attendanceTitle': {"en": "Attendance", "ru": "Явка", "cs": "Docházka", "pl": "Obecność", "de": "Anwesenheit"},
   'calendar.markNoShow': {"en": "Client didn't come", "ru": "Клиент не пришёл", "cs": "Klient nepřišel", "pl": "Klient nie przyszedł", "de": "Kunde nicht erschienen"},

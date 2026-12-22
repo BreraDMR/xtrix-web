@@ -58,9 +58,13 @@ export default function Visits() {
 
   const identity = useAuthStore(state => state.sessionRevision)
   const user = useAuthStore(state => state.user)
+  // the unpaid filter shows money owed - the owner's view, as the finance page
+  const seesMoney = user?.role === 'business_owner' || user?.role === 'admin'
   const filters = {
     q: searchQuery || undefined,
-    status: statusFilter || undefined,
+    // "unpaid" is not a status: completed visits that are not fully paid (R2)
+    status: statusFilter && statusFilter !== 'unpaid' ? statusFilter : undefined,
+    ...(statusFilter === 'unpaid' ? { unpaid: true } : {}),
     date_from: dateFrom ? startOfDay(parseISO(dateFrom)).toISOString() : undefined,
     date_to: dateTo ? endOfDay(parseISO(dateTo)).toISOString() : undefined,
     sort_by: sortConfig.key ?? 'id',
@@ -180,6 +184,7 @@ export default function Visits() {
                 <option value="completed">{t('visits.completed')}</option>
                 <option value="cancelled">{t('visits.cancelled')}</option>
                 <option value="no_show">{t('visits.noShow')}</option>
+                {seesMoney && <option value="unpaid">{t('visits.unpaid')}</option>}
               </Select>
             </div>
             <div className="min-w-0">
