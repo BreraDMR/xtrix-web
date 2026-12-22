@@ -23,6 +23,7 @@ import type { TranslationKey } from '../../i18n/translations'
 import Button from '../../ui/Button'
 import Card from '../../ui/Card'
 import { CLIENT_FIELDS_KEY } from '../business/clientFields'
+import CatalogImport from './CatalogImport'
 
 const MAX_FILE_BYTES = 10 * 1024 * 1024
 const ROWS_PER_PAGE = 50
@@ -305,6 +306,9 @@ export default function ImportWizard() {
           </Card>
         </>
       )}
+
+      {/* services, products, staff and balances (R8) - a simpler path than the client wizard */}
+      {!batchId && <CatalogImport />}
     </div>
   )
 }

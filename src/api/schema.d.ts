@@ -259,6 +259,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/analytics/staff-load": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * How much of their working time the salon's masters are booked
+         * @description R10: schedule minus breaks is the working time; visits and chain items with buffers are the booked time.
+         */
+        get: operations["get_staff_load_analytics_staff_load_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/analytics/trends": {
         parameters: {
             query?: never;
@@ -816,6 +836,26 @@ export interface paths {
         };
         /** Export this business's action journal */
         get: operations["export_business_audit_csv_businesses_me_audit_export_csv_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/businesses/me/audit/visits/{visit_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Read one visit's history
+         * @description Staff edits from the journal plus client and system steps (cancel or move by the manage link, unpaid booking cancelled), newest first. Same rights as the journal.
+         */
+        get: operations["read_visit_history_businesses_me_audit_visits__visit_id__get"];
         put?: never;
         post?: never;
         delete?: never;
@@ -1443,6 +1483,26 @@ export interface paths {
         put?: never;
         /** Upload a client import file */
         post: operations["upload_import_businesses_me_imports_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/businesses/me/imports/catalog/{kind}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Preview or import services, products, staff or loyalty balances
+         * @description R8: kind is services, products, employees or balances; importing the same file again never duplicates.
+         */
+        post: operations["import_catalog_businesses_me_imports_catalog__kind__post"];
         delete?: never;
         options?: never;
         head?: never;
@@ -4194,7 +4254,7 @@ export interface paths {
         put?: never;
         /**
          * Book an available slot
-         * @description Stores the visit as planned. No email confirmation is sent until the notification relay is connected, so the guest sees only the stored booking.
+         * @description Stores the visit as planned and queues the guest's confirmation through the salon's notification channel. When the salon asks for a deposit, the answer carries the checkout, the slot is held until it expires, and the confirmation goes out only once the deposit clears.
          */
         post: operations["create_public_booking_public_booking__slug__bookings_post"];
         delete?: never;
@@ -5253,6 +5313,26 @@ export interface paths {
          *     then the CRM is read-only until a platform admin marks the money as received.
          */
         post: operations["pay_by_bank_transfer_subscriptions_bank_transfer_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/subscriptions/billing-portal": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Open Stripe's customer portal
+         * @description Change or remove the card and see Stripe invoices without touching the account. Only the payer, and only once they have a Stripe customer (after a card checkout).
+         */
+        post: operations["open_billing_portal_subscriptions_billing_portal_post"];
         delete?: never;
         options?: never;
         head?: never;
@@ -6474,6 +6554,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/visits/day-counts": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Visits per salon day, for the calendar month view */
+        get: operations["visit_day_counts_visits_day_counts_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/visits/export/csv": {
         parameters: {
             query?: never;
@@ -7333,6 +7430,14 @@ export interface components {
             /** Visit Count */
             visit_count: number;
         };
+        /**
+         * BillingPortalOut
+         * @description A one-time link to Stripe's customer portal: change or remove the card, see Stripe invoices.
+         */
+        BillingPortalOut: {
+            /** Url */
+            url: string;
+        };
         /** BlockSlotCreate */
         BlockSlotCreate: {
             /**
@@ -7380,6 +7485,11 @@ export interface components {
         };
         /** Body_add_visit_photo_visits__visit_id__work_photos_post */
         Body_add_visit_photo_visits__visit_id__work_photos_post: {
+            /** File */
+            file: string;
+        };
+        /** Body_import_catalog_businesses_me_imports_catalog__kind__post */
+        Body_import_catalog_businesses_me_imports_catalog__kind__post: {
             /** File */
             file: string;
         };
@@ -8059,6 +8169,66 @@ export interface components {
             earned: string | null;
             /** Spent */
             spent: string | null;
+        };
+        /** CatalogImportCounts */
+        CatalogImportCounts: {
+            /**
+             * Create
+             * @default 0
+             */
+            create: number;
+            /**
+             * Error
+             * @default 0
+             */
+            error: number;
+            /**
+             * Unchanged
+             * @default 0
+             */
+            unchanged: number;
+            /**
+             * Update
+             * @default 0
+             */
+            update: number;
+        };
+        /** CatalogImportOut */
+        CatalogImportOut: {
+            /** Applied */
+            applied: boolean;
+            /**
+             * Columns
+             * @description target field -> the file's column it was read from
+             */
+            columns: {
+                [key: string]: string;
+            };
+            counts: components["schemas"]["CatalogImportCounts"];
+            /** Kind */
+            kind: string;
+            /** Rows */
+            rows: components["schemas"]["CatalogImportRowOut"][];
+        };
+        /**
+         * CatalogImportRowOut
+         * @description One source row: what importing it does, or why it cannot be taken (codes, never cell values).
+         */
+        CatalogImportRowOut: {
+            /**
+             * Action
+             * @enum {string}
+             */
+            action: "create" | "update" | "unchanged" | "error";
+            /**
+             * Errors
+             * @default []
+             */
+            errors: string[];
+            /** Key */
+            key?: string | null;
+            /** Row Number */
+            row_number: number;
         };
         /** ChannelAccountIn */
         ChannelAccountIn: {
@@ -15755,6 +15925,78 @@ export interface components {
          * @enum {string}
          */
         SpecialistType: "massage" | "cosmetologist" | "barber" | "hairdresser" | "physiotherapist" | "nutritionist" | "therapist" | "dentist" | "dermatologist" | "doctor" | "esthetician" | "nail_technician" | "lash_technician" | "makeup_artist" | "pmu_artist" | "depilation_specialist" | "aromatherapist" | "fitness_coach" | "yoga_instructor" | "psychologist" | "psychotherapist" | "cardiologist" | "neurologist" | "orthopedist" | "gynecologist" | "urologist" | "ophthalmologist" | "endocrinologist" | "pediatrician" | "surgeon" | "oncologist";
+        /** StaffLoadHour */
+        StaffLoadHour: {
+            /** Available Minutes */
+            available_minutes: number;
+            /** Booked Minutes */
+            booked_minutes: number;
+            /**
+             * Hour
+             * @description 0-23, in the salon's time zone
+             */
+            hour: number;
+        };
+        /** StaffLoadMaster */
+        StaffLoadMaster: {
+            /**
+             * Available Minutes
+             * @description Working time: schedule minus blocked time (breaks)
+             */
+            available_minutes: number;
+            /**
+             * Booked Minutes
+             * @description Booked inside working time, overlaps counted once
+             */
+            booked_minutes: number;
+            /** By Hour */
+            by_hour: components["schemas"]["StaffLoadHour"][];
+            /** By Weekday */
+            by_weekday: components["schemas"]["StaffLoadWeekday"][];
+            /**
+             * Load Percent
+             * @description booked / available; null without working time
+             */
+            load_percent?: number | null;
+            /** Name */
+            name?: string | null;
+            /**
+             * Outside Minutes
+             * @description Booked outside working time
+             */
+            outside_minutes: number;
+            /** Specialist Id */
+            specialist_id: number;
+        };
+        /** StaffLoadResponse */
+        StaffLoadResponse: {
+            /**
+             * Date From
+             * Format: date
+             */
+            date_from: string;
+            /**
+             * Date To
+             * Format: date
+             */
+            date_to: string;
+            /** Masters */
+            masters: components["schemas"]["StaffLoadMaster"][];
+            /** Timezone */
+            timezone: string;
+        };
+        /** StaffLoadWeekday */
+        StaffLoadWeekday: {
+            /** Available Minutes */
+            available_minutes: number;
+            /** Booked Minutes */
+            booked_minutes: number;
+            /**
+             * Weekday
+             * @description 0 = Monday, in the salon's time zone
+             */
+            weekday: number;
+        };
         /** StaffTaskCreate */
         StaffTaskCreate: {
             /** Assignee Id */
@@ -16876,6 +17118,45 @@ export interface components {
              * @description Products used
              */
             used_products?: components["schemas"]["UsedProduct"][] | null;
+        };
+        /** VisitDayCountOut */
+        VisitDayCountOut: {
+            /** Count */
+            count: number;
+            /**
+             * Day
+             * Format: date
+             * @description A day in the salon's time zone
+             */
+            day: string;
+        };
+        /**
+         * VisitHistoryItemOut
+         * @description One step in a visit's life: a staff edit from the journal, or a client/system step.
+         */
+        VisitHistoryItemOut: {
+            /** Action */
+            action: string;
+            /** Actor Name */
+            actor_name?: string | null;
+            /** Actor Role */
+            actor_role?: string | null;
+            /**
+             * At
+             * Format: date-time
+             */
+            at: string;
+            /** Changes */
+            changes?: {
+                [key: string]: unknown;
+            } | null;
+            /**
+             * Source
+             * @enum {string}
+             */
+            source: "staff" | "client" | "system";
+            /** Via */
+            via?: string | null;
         };
         /**
          * VisitItemIn
@@ -18401,6 +18682,42 @@ export interface operations {
             };
         };
     };
+    get_staff_load_analytics_staff_load_get: {
+        parameters: {
+            query: {
+                /** @description First day, in the salon's time zone */
+                date_from: string;
+                /** @description Last day (inclusive), at most 92 days after date_from */
+                date_to: string;
+            };
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StaffLoadResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     get_trends_endpoint_analytics_trends_get: {
         parameters: {
             query?: {
@@ -19690,6 +20007,46 @@ export interface operations {
                 content: {
                     "application/json": unknown;
                 };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    read_visit_history_businesses_me_audit_visits__visit_id__get: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path: {
+                visit_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["VisitHistoryItemOut"][];
+                };
+            };
+            /** @description No such visit in this business. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
             /** @description Validation Error */
             422: {
@@ -21243,6 +21600,46 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ImportBatchOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    import_catalog_businesses_me_imports_catalog__kind__post: {
+        parameters: {
+            query?: {
+                /** @description false: only say what each row would do; true: write the good rows */
+                apply?: boolean;
+            };
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path: {
+                kind: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": components["schemas"]["Body_import_catalog_businesses_me_imports_catalog__kind__post"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CatalogImportOut"];
                 };
             };
             /** @description Validation Error */
@@ -28470,6 +28867,13 @@ export interface operations {
                     "application/json": components["schemas"]["PublicBusinessOut"];
                 };
             };
+            /** @description The salon's subscription ran out. `detail.salon` keeps the name and contacts this card shows anyway, so the guest can reach the salon. */
+            402: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
             /** @description Validation Error */
             422: {
                 headers: {
@@ -31167,6 +31571,51 @@ export interface operations {
             };
         };
     };
+    open_billing_portal_subscriptions_billing_portal_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BillingPortalOut"];
+                };
+            };
+            /** @description No Stripe customer yet (`no_billing_customer`). */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+            /** @description Pilot, Stripe not configured, or the portal is not set up in Stripe (`billing_portal_unavailable`). */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
     create_checkout_session_subscriptions_checkout_create_session_post: {
         parameters: {
             query?: {
@@ -33771,6 +34220,42 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["VisitOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    visit_day_counts_visits_day_counts_get: {
+        parameters: {
+            query: {
+                date_from: string;
+                /** @description Exclusive */
+                date_to: string;
+                specialist_id?: number | null;
+            };
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["VisitDayCountOut"][];
                 };
             };
             /** @description Validation Error */
