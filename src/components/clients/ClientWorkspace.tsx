@@ -23,6 +23,7 @@ import ClientTags from './ClientTags'
 import ClientFields from './ClientFields'
 import ClientReferral from './ClientReferral'
 import ClientConsent from './ClientConsent'
+import ClientPrivacy from './ClientPrivacy'
 import { useAuthStore } from '../../store/authStore'
 import ClientAttendance from './ClientAttendance'
 import QuestionnaireFiles from './QuestionnaireFiles'
@@ -451,6 +452,13 @@ export default function ClientWorkspace({ embeddedClientId, onClose }: {
                 <ClientConsent clientId={clientId} />
               </Card>
             )}
+
+            <Card className="p-5 empty:hidden">
+              <ClientPrivacy clientId={clientId} clientName={data.full_name} onErased={() => {
+                void queryClient.invalidateQueries({ queryKey: ['clients'] })
+                back()
+              }} />
+            </Card>
           </div>
         </div>
       )}

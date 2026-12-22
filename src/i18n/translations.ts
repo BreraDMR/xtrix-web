@@ -1527,6 +1527,16 @@ export type TranslationKey =
   | 'inbox.original'
   | 'inbox.translated'
   | 'inbox.clientGot'
+  | 'clientPrivacy.title'
+  | 'clientPrivacy.description'
+  | 'clientPrivacy.export'
+  | 'clientPrivacy.erase'
+  | 'clientPrivacy.confirmText'
+  | 'clientPrivacy.typeName'
+  | 'clientPrivacy.confirm'
+  | 'clientPrivacy.cancel'
+  | 'clientPrivacy.exportFailed'
+  | 'clientPrivacy.eraseFailed'
   | 'schedule.tab.leave'
   | 'leave.askTitle'
   | 'leave.kind'
@@ -4954,6 +4964,16 @@ const translations: Record<TranslationKey, Record<Locale, string>> = {
   'inbox.original': { en: 'Original', ru: 'Оригинал', cs: 'Originál', pl: 'Oryginał', de: 'Original' },
   'inbox.translated': { en: 'Translation', ru: 'Перевод', cs: 'Překlad', pl: 'Tłumaczenie', de: 'Übersetzung' },
   'inbox.clientGot': { en: 'What the client got', ru: 'Что получил клиент', cs: 'Co dostal klient', pl: 'Co otrzymał klient', de: 'Was der Kunde erhielt' },
+  'clientPrivacy.title': { en: 'Client data (GDPR)', ru: 'Данные клиента (GDPR)', cs: 'Údaje klienta (GDPR)', pl: 'Dane klienta (RODO)', de: 'Kundendaten (DSGVO)' },
+  'clientPrivacy.description': { en: 'When the client asks: download everything the salon keeps about them, or erase them. Visits and payments stay in the books without a name.', ru: 'По запросу клиента: скачать всё, что салон о нём хранит, или стереть его. Визиты и оплаты остаются в учёте без имени.', cs: 'Na žádost klienta: stáhněte vše, co o něm salon uchovává, nebo ho smažte. Návštěvy a platby zůstanou v evidenci bez jména.', pl: 'Na prośbę klienta: pobierz wszystko, co salon o nim przechowuje, albo go usuń. Wizyty i płatności zostają w ewidencji bez imienia.', de: 'Auf Wunsch des Kunden: alles herunterladen, was der Salon über ihn speichert, oder ihn löschen. Termine und Zahlungen bleiben ohne Namen in der Buchhaltung.' },
+  'clientPrivacy.export': { en: 'Download client data', ru: 'Скачать данные клиента', cs: 'Stáhnout údaje klienta', pl: 'Pobierz dane klienta', de: 'Kundendaten herunterladen' },
+  'clientPrivacy.erase': { en: 'Erase client', ru: 'Стереть клиента', cs: 'Smazat klienta', pl: 'Usuń klienta', de: 'Kunden löschen' },
+  'clientPrivacy.confirmText': { en: 'Notes, fields, chats, formulas, photos, consents and reviews of this client are deleted for good; the card stays as “Deleted client”.', ru: 'Заметки, поля, переписка, формулы, фото, согласия и отзывы клиента удаляются навсегда; карточка остаётся как «Deleted client».', cs: 'Poznámky, pole, konverzace, receptury, fotky, souhlasy a recenze klienta se smažou natrvalo; karta zůstane jako „Deleted client“.', pl: 'Notatki, pola, rozmowy, receptury, zdjęcia, zgody i opinie klienta zostaną usunięte na zawsze; karta zostanie jako „Deleted client”.', de: 'Notizen, Felder, Chats, Rezepturen, Fotos, Einwilligungen und Bewertungen des Kunden werden endgültig gelöscht; die Karte bleibt als „Deleted client“.' },
+  'clientPrivacy.typeName': { en: 'Type the client’s name', ru: 'Введите имя клиента', cs: 'Napište jméno klienta', pl: 'Wpisz imię klienta', de: 'Namen des Kunden eingeben' },
+  'clientPrivacy.confirm': { en: 'Erase for good', ru: 'Стереть навсегда', cs: 'Smazat natrvalo', pl: 'Usuń na zawsze', de: 'Endgültig löschen' },
+  'clientPrivacy.cancel': { en: 'Cancel', ru: 'Отмена', cs: 'Zrušit', pl: 'Anuluj', de: 'Abbrechen' },
+  'clientPrivacy.exportFailed': { en: 'Could not download the client data', ru: 'Не удалось скачать данные клиента', cs: 'Údaje klienta se nepodařilo stáhnout', pl: 'Nie udało się pobrać danych klienta', de: 'Kundendaten konnten nicht heruntergeladen werden' },
+  'clientPrivacy.eraseFailed': { en: 'Could not erase the client', ru: 'Не удалось стереть клиента', cs: 'Klienta se nepodařilo smazat', pl: 'Nie udało się usunąć klienta', de: 'Kunde konnte nicht gelöscht werden' },
   'schedule.tab.leave': { en: 'Days off', ru: 'Отпуска', cs: 'Volno', pl: 'Urlopy', de: 'Urlaub' },
   'leave.askTitle': { en: 'Ask for days off', ru: 'Попросить выходные', cs: 'Požádat o volno', pl: 'Poproś o wolne', de: 'Freie Tage beantragen' },
   'leave.kind': { en: 'Kind', ru: 'Вид', cs: 'Druh', pl: 'Rodzaj', de: 'Art' },
