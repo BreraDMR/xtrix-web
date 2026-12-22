@@ -3,6 +3,7 @@ import { format } from 'date-fns'
 import { ru } from 'date-fns/locale'
 import { cs } from 'date-fns/locale'
 import { enUS } from 'date-fns/locale'
+import { shortWeekday } from '../utils/dates'
 import { useQueryClient } from '@tanstack/react-query'
 import VisitForm from './VisitForm'
 import { useTranslation } from '../hooks/useTranslation'
@@ -107,7 +108,7 @@ export default function Calendar({ visits, onRefresh, month, onMonthChange }: Ca
     const days = []
     for (let i = 0; i < 7; i++) {
       const date = new Date(2024, 0, i + 1)
-      days.push(format(date, 'EEE', { locale: dateLocale }))
+      days.push(shortWeekday(date, dateLocale))
     }
     return days
   }, [dateLocale])

@@ -1,4 +1,4 @@
-import { endOfDay, format, parseISO, startOfDay } from 'date-fns'
+import { endOfDay, format, parseISO, startOfDay, type Locale } from 'date-fns'
 
 // The API sends times as UTC with a Z and takes ISO with Z or an offset back.
 // A naive time would be read as UTC by the API, so we always send toISOString().
@@ -12,6 +12,9 @@ export const dayNoon = (day: string) => new Date(`${day}T12:00:00`).toISOString(
 
 export const today = (now = new Date()) => format(now, 'yyyy-MM-dd')
 export const localDay = (iso: string) => format(new Date(iso), 'yyyy-MM-dd')
+
+// date-fns gives Russian three-letter forms (пнд, втр) for 'EEE'; people write пн, вт
+export const shortWeekday = (date: Date, locale: Locale) => format(date, locale.code === 'ru' ? 'EEEEEE' : 'EEE', { locale })
 
 // date-only fields (birth date, promotion dates) carry no time zone, show the same day
 export const showDay = (day?: string | null) => (day ? parseISO(day).toLocaleDateString() : '-')

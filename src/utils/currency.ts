@@ -20,6 +20,11 @@ export function formatCurrency(amount: number | null | undefined, currency: Curr
 }
 
 
+// an amount in any currency code: the sign like everywhere else, the code only if we don't know it
+export function formatMoney(amount: number, code: string): string {
+  return code in CURRENCY_SYMBOLS ? formatCurrency(amount, code as Currency) : `${amount.toFixed(2)} ${code}`
+}
+
 export function getCurrencySymbol(currency: Currency = 'EUR'): string {
   return CURRENCY_SYMBOLS[currency]
 }

@@ -8,7 +8,7 @@ import DayGrid, {
 } from './DayGrid'
 import { chainOverview } from './chain'
 import { addCalendarDays, calendarDate, dayTimeline } from './timeline'
-import { zonedDayKey } from '../../utils/dates'
+import { shortWeekday, zonedDayKey } from '../../utils/dates'
 import { useGridViewport } from './viewport'
 import OffscreenHint from './OffscreenHint'
 import { useTranslation } from '../../hooks/useTranslation'
@@ -96,7 +96,7 @@ export default function WeekGrid({
                   isToday ? 'text-[var(--workspace-accent)]' : 'text-[var(--workspace-ink)]'
                 }`}
               >
-                {format(parseISO(zonedDayKey(date, zone)), 'EEE d', { locale: dateLocale })}
+                {`${shortWeekday(parseISO(zonedDayKey(date, zone)), dateLocale)} ${format(parseISO(zonedDayKey(date, zone)), 'd')}`}
               </div>
             )
           })}
