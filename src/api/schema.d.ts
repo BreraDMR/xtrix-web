@@ -11005,6 +11005,8 @@ export interface components {
             gender?: string | null;
             /** Language */
             language?: string | null;
+            /** Note */
+            note?: string | null;
             /** Phone */
             phone?: string | null;
         };
@@ -11049,6 +11051,8 @@ export interface components {
              * @default []
              */
             items: components["schemas"]["ImportRowVisitItem"][];
+            /** Note */
+            note?: string | null;
             /** Payment Method */
             payment_method?: string | null;
             /** Price */
