@@ -3057,6 +3057,58 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/inbox/conversations/{conversation_id}/messages/{message_id}/translate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Translate a client's message into my language; the original stays (R14) */
+        post: operations["translate_message_inbox_conversations__conversation_id__messages__message_id__translate_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/inbox/conversations/{conversation_id}/translation-preview": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Translate an answer into the client's language and check its facts before sending (R14) */
+        post: operations["translation_preview_inbox_conversations__conversation_id__translation_preview_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/inbox/translation-settings": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Translated chats: the salon's switch and my language (R14) */
+        get: operations["get_translation_settings_inbox_translation_settings_get"];
+        /** Turn translated chats on or off, choose my language (R14) */
+        put: operations["put_translation_settings_inbox_translation_settings_put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/leave-requests/": {
         parameters: {
             query?: never;
@@ -10555,6 +10607,8 @@ export interface components {
             channel: string;
             /** Client Id */
             client_id?: number | null;
+            /** Client Language */
+            client_language?: string | null;
             /** Client Name */
             client_name?: string | null;
             /** Id */
@@ -10584,15 +10638,28 @@ export interface components {
             error?: string | null;
             /** Id */
             id: number;
+            /** Original Text */
+            original_text?: string | null;
             /** Status */
             status: string;
             /** Text */
             text: string;
+            /** Translation */
+            translation?: string | null;
+            /** Translation Language */
+            translation_language?: string | null;
         };
         /** InboxReplyIn */
         InboxReplyIn: {
+            /**
+             * Accept Mismatches
+             * @default false
+             */
+            accept_mismatches: boolean;
             /** Text */
             text: string;
+            /** Translation */
+            translation?: string | null;
         };
         /** InsightData */
         InsightData: {
@@ -16191,6 +16258,39 @@ export interface components {
         TranscribeOut: {
             /** Text */
             text: string;
+        };
+        /** TranslationPreviewIn */
+        TranslationPreviewIn: {
+            /** Text */
+            text: string;
+        };
+        /** TranslationPreviewOut */
+        TranslationPreviewOut: {
+            /** Language */
+            language: string;
+            /** Mismatches */
+            mismatches: string[];
+            /** Translation */
+            translation: string;
+        };
+        /** TranslationSettingsIn */
+        TranslationSettingsIn: {
+            /** Enabled */
+            enabled?: boolean | null;
+            /** Language */
+            language?: string | null;
+        };
+        /**
+         * TranslationSettingsOut
+         * @description R14: the salon's switch and the language the signed-in person reads and writes chats in.
+         */
+        TranslationSettingsOut: {
+            /** Enabled */
+            enabled: boolean;
+            /** Language */
+            language?: string | null;
+            /** Languages */
+            languages: string[];
         };
         /** TrendCurrencyValue */
         TrendCurrencyValue: {
@@ -25430,6 +25530,143 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["InboxMessageOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    translate_message_inbox_conversations__conversation_id__messages__message_id__translate_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path: {
+                conversation_id: number;
+                message_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InboxMessageOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    translation_preview_inbox_conversations__conversation_id__translation_preview_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path: {
+                conversation_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TranslationPreviewIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TranslationPreviewOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_translation_settings_inbox_translation_settings_get: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TranslationSettingsOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    put_translation_settings_inbox_translation_settings_put: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TranslationSettingsIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TranslationSettingsOut"];
                 };
             };
             /** @description Validation Error */
