@@ -824,6 +824,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/businesses/me/audit/visits/{visit_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Read one visit's history
+         * @description Staff edits from the journal plus client and system steps (cancel or move by the manage link, unpaid booking cancelled), newest first. Same rights as the journal.
+         */
+        get: operations["read_visit_history_businesses_me_audit_visits__visit_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/businesses/me/campaigns": {
         parameters: {
             query?: never;
@@ -16025,6 +16045,34 @@ export interface components {
             used_products?: components["schemas"]["UsedProduct"][] | null;
         };
         /**
+         * VisitHistoryItemOut
+         * @description One step in a visit's life: a staff edit from the journal, or a client/system step.
+         */
+        VisitHistoryItemOut: {
+            /** Action */
+            action: string;
+            /** Actor Name */
+            actor_name?: string | null;
+            /** Actor Role */
+            actor_role?: string | null;
+            /**
+             * At
+             * Format: date-time
+             */
+            at: string;
+            /** Changes */
+            changes?: {
+                [key: string]: unknown;
+            } | null;
+            /**
+             * Source
+             * @enum {string}
+             */
+            source: "staff" | "client" | "system";
+            /** Via */
+            via?: string | null;
+        };
+        /**
          * VisitItemIn
          * @description One service in a chain. Price, duration and time are snapshotted by the server.
          */
@@ -18785,6 +18833,46 @@ export interface operations {
                 content: {
                     "application/json": unknown;
                 };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    read_visit_history_businesses_me_audit_visits__visit_id__get: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path: {
+                visit_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["VisitHistoryItemOut"][];
+                };
+            };
+            /** @description No such visit in this business. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
             /** @description Validation Error */
             422: {
