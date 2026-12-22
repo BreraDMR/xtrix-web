@@ -306,6 +306,23 @@ export type TranslationKey =
   | 'validation.code.empty'
   | 'validation.code.string_too_short'
   | 'validation.code.string_too_long'
+  | 'validation.code.webhook_url_invalid'
+  | 'salonApi.title'
+  | 'salonApi.hint'
+  | 'salonApi.keys'
+  | 'salonApi.keyName'
+  | 'salonApi.issue'
+  | 'salonApi.keyOnce'
+  | 'salonApi.revoke'
+  | 'salonApi.confirmRevoke'
+  | 'salonApi.webhooks'
+  | 'salonApi.webhooksHint'
+  | 'salonApi.webhookUrl'
+  | 'salonApi.addWebhook'
+  | 'salonApi.secretOnce'
+  | 'salonApi.remove'
+  | 'salonApi.confirmRemove'
+  | 'salonApi.failed'
   | 'validation.code.iban_invalid'
   | 'bankQr.title'
   | 'bankQr.hint'
@@ -3810,6 +3827,23 @@ const translations: Record<TranslationKey, Record<Locale, string>> = {
   "validation.code.empty": {"en": "This field can't be empty", "ru": "Поле не может быть пустым", "cs": "Pole nesmí být prázdné", "pl": "Pole nie może być puste", "de": "Das Feld darf nicht leer sein"},
   "validation.code.string_too_short": {"en": "At least {min_length} characters", "ru": "Минимальная длина — {min_length}", "cs": "Minimální délka je {min_length}", "pl": "Minimalna długość: {min_length}", "de": "Mindestens {min_length} Zeichen"},
   "validation.code.string_too_long": {"en": "At most {max_length} characters", "ru": "Максимальная длина — {max_length}", "cs": "Maximální délka je {max_length}", "pl": "Maksymalna długość: {max_length}", "de": "Höchstens {max_length} Zeichen"},
+  "validation.code.webhook_url_invalid": {"en": "The webhook URL must be a public https:// address", "ru": "Адрес вебхука должен быть публичным https://", "cs": "Adresa webhooku musí být veřejná https://", "pl": "Adres webhooka musi być publicznym https://", "de": "Die Webhook-Adresse muss eine öffentliche https://-Adresse sein"},
+  "salonApi.title": {"en": "API and webhooks", "ru": "API и вебхуки", "cs": "API a webhooky", "pl": "API i webhooki", "de": "API und Webhooks"},
+  "salonApi.hint": {"en": "Connect other apps: a key reads your clients, visits and services (read only, header X-Api-Key, /integrations/v1); a webhook gets visit created, changed and cancelled, signed with its secret.", "ru": "Подключение других приложений: ключ читает клиентов, визиты и услуги (только чтение, заголовок X-Api-Key, /integrations/v1); вебхук получает «визит создан, изменён, отменён» с подписью своим секретом.", "cs": "Propojení s dalšími aplikacemi: klíč čte klienty, návštěvy a služby (jen čtení, hlavička X-Api-Key, /integrations/v1); webhook dostává vytvoření, změnu a zrušení návštěvy, podepsané svým tajemstvím.", "pl": "Połączenie z innymi aplikacjami: klucz odczytuje klientów, wizyty i usługi (tylko odczyt, nagłówek X-Api-Key, /integrations/v1); webhook otrzymuje utworzenie, zmianę i odwołanie wizyty, podpisane swoim sekretem.", "de": "Andere Apps anbinden: ein Schlüssel liest Kunden, Termine und Leistungen (nur lesen, Header X-Api-Key, /integrations/v1); ein Webhook erhält Termin erstellt, geändert und storniert, signiert mit seinem Geheimnis."},
+  "salonApi.keys": {"en": "API keys", "ru": "Ключи API", "cs": "Klíče API", "pl": "Klucze API", "de": "API-Schlüssel"},
+  "salonApi.keyName": {"en": "Key name", "ru": "Название ключа", "cs": "Název klíče", "pl": "Nazwa klucza", "de": "Name des Schlüssels"},
+  "salonApi.issue": {"en": "Issue key", "ru": "Выпустить ключ", "cs": "Vydat klíč", "pl": "Wydaj klucz", "de": "Schlüssel erstellen"},
+  "salonApi.keyOnce": {"en": "Copy it now - the key is shown only once:", "ru": "Скопируйте сейчас — ключ показывается один раз:", "cs": "Zkopírujte si ho teď – klíč se zobrazí jen jednou:", "pl": "Skopiuj teraz – klucz jest pokazywany tylko raz:", "de": "Jetzt kopieren – der Schlüssel wird nur einmal angezeigt:"},
+  "salonApi.revoke": {"en": "Revoke", "ru": "Отозвать", "cs": "Zrušit", "pl": "Unieważnij", "de": "Widerrufen"},
+  "salonApi.confirmRevoke": {"en": "Revoke the key {name}? Apps using it lose access at once.", "ru": "Отозвать ключ {name}? Приложения с ним сразу потеряют доступ.", "cs": "Zrušit klíč {name}? Aplikace, které ho používají, ihned ztratí přístup.", "pl": "Unieważnić klucz {name}? Aplikacje, które go używają, od razu stracą dostęp.", "de": "Schlüssel {name} widerrufen? Apps, die ihn nutzen, verlieren sofort den Zugriff."},
+  "salonApi.webhooks": {"en": "Webhooks", "ru": "Вебхуки", "cs": "Webhooky", "pl": "Webhooki", "de": "Webhooks"},
+  "salonApi.webhooksHint": {"en": "Body: event and visit id; header X-Xtrix-Signature = sha256 HMAC of \"timestamp.body\" with the secret.", "ru": "Тело: событие и номер визита; заголовок X-Xtrix-Signature = HMAC sha256 от «timestamp.body» секретом.", "cs": "Tělo: událost a číslo návštěvy; hlavička X-Xtrix-Signature = HMAC sha256 z „timestamp.body“ tajemstvím.", "pl": "Treść: zdarzenie i numer wizyty; nagłówek X-Xtrix-Signature = HMAC sha256 z „timestamp.body” sekretem.", "de": "Inhalt: Ereignis und Terminnummer; Header X-Xtrix-Signature = HMAC sha256 von „timestamp.body“ mit dem Geheimnis."},
+  "salonApi.webhookUrl": {"en": "Webhook URL", "ru": "Адрес вебхука", "cs": "Adresa webhooku", "pl": "Adres webhooka", "de": "Webhook-Adresse"},
+  "salonApi.addWebhook": {"en": "Add webhook", "ru": "Добавить вебхук", "cs": "Přidat webhook", "pl": "Dodaj webhook", "de": "Webhook hinzufügen"},
+  "salonApi.secretOnce": {"en": "Signing secret - shown only once:", "ru": "Секрет подписи — показывается один раз:", "cs": "Tajemství pro podpis – zobrazí se jen jednou:", "pl": "Sekret podpisu – pokazywany tylko raz:", "de": "Signatur-Geheimnis – wird nur einmal angezeigt:"},
+  "salonApi.remove": {"en": "Remove", "ru": "Удалить", "cs": "Odstranit", "pl": "Usuń", "de": "Entfernen"},
+  "salonApi.confirmRemove": {"en": "Remove the webhook {url}?", "ru": "Удалить вебхук {url}?", "cs": "Odstranit webhook {url}?", "pl": "Usunąć webhook {url}?", "de": "Webhook {url} entfernen?"},
+  "salonApi.failed": {"en": "Could not save", "ru": "Не удалось сохранить", "cs": "Nepodařilo se uložit", "pl": "Nie udało się zapisać", "de": "Konnte nicht gespeichert werden"},
   "validation.code.iban_invalid": {"en": "This is not a valid IBAN", "ru": "Это не похоже на правильный IBAN", "cs": "Toto není platný IBAN", "pl": "To nie jest poprawny IBAN", "de": "Das ist keine gültige IBAN"},
   "bankQr.title": {"en": "QR payment by bank transfer", "ru": "QR-оплата переводом", "cs": "QR platba převodem", "pl": "Płatność QR przelewem", "de": "QR-Zahlung per Überweisung"},
   "bankQr.hint": {"en": "Guests see a QR code with the amount and the visit number (variable symbol) in Manage booking and in the reminder email. Money goes straight to your account; Xtrix does not check whether it came.", "ru": "Гости видят QR-код с суммой и номером визита (вариабильный символ) в «Управлении записью» и в письме-напоминании. Деньги идут прямо на ваш счёт, Xtrix не проверяет, пришли ли они.", "cs": "Hosté uvidí QR kód s částkou a číslem návštěvy (variabilní symbol) ve správě rezervace a v připomínce e-mailem. Peníze jdou přímo na váš účet, Xtrix nekontroluje, zda dorazily.", "pl": "Goście zobaczą kod QR z kwotą i numerem wizyty (symbol zmienny) w zarządzaniu rezerwacją i w e-mailu z przypomnieniem. Pieniądze trafiają prosto na Twoje konto, Xtrix nie sprawdza, czy dotarły.", "de": "Gäste sehen einen QR-Code mit Betrag und Terminnummer (variables Symbol) in der Buchungsverwaltung und in der Erinnerungs-E-Mail. Das Geld geht direkt auf Ihr Konto, Xtrix prüft nicht, ob es angekommen ist."},
