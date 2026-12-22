@@ -224,6 +224,22 @@ function accessMessage(err: unknown): string | undefined {
   return key ? tr(key) : undefined
 }
 
+// Public links of a salon whose subscription ran out answer 402. That is not a network failure
+// the visitor can retry: the salon is simply not taking bookings here right now.
+export function isSalonPaused(err: unknown): boolean {
+  return apiErrorStatus(err) === 402
+}
+
+// The booking card's 402 keeps the salon's public name and contacts so the guest can still reach it.
+export type PausedSalon = { name: string; address?: string | null; phone?: string | null; email?: string | null }
+
+export function pausedSalon(err: unknown): PausedSalon | null {
+  if (!isSalonPaused(err)) return null
+  const salon = (errorObject(err)?.detail as { salon?: unknown } | undefined)?.salon
+  if (!salon || typeof salon !== 'object' || typeof (salon as PausedSalon).name !== 'string') return null
+  return salon as PausedSalon
+}
+
 export function apiErrorMessage(err: unknown, fallback: string): string {
   const status = apiErrorStatus(err)
   const body = errorBody(err)
