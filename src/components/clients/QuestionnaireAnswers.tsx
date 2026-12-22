@@ -8,6 +8,7 @@ import LoadingSpinner from '../LoadingSpinner'
 import QuestionnaireLink from './QuestionnaireLink'
 import { useTranslation } from '../../hooks/useTranslation'
 import type { QuestionnaireAnswersOut, QuestionnaireField } from '../../api/types'
+import { signatureSource } from '../../utils/signature'
 
 interface QuestionnaireAnswersProps {
   visitId: number
@@ -34,6 +35,8 @@ function answerText(field: QuestionnaireField, value: unknown, yes: string, no: 
         : blank
     case 'boolean':
       return value === true ? yes : value === false ? no : blank
+    case 'signature':
+      return blank
   }
 }
 
@@ -113,7 +116,13 @@ export default function QuestionnaireAnswers({ visitId, serviceId }: Questionnai
           <div key={field.key} className="py-2">
             <dt className="text-xs font-medium text-gray-500 dark:text-gray-400">{field.label}</dt>
             <dd className="mt-0.5 whitespace-pre-wrap break-words text-gray-900 dark:text-gray-100">
-              {answerText(
+              {field.type === 'signature' && signatureSource(data.answers[field.key]) ? (
+                <img
+                  src={signatureSource(data.answers[field.key]) ?? undefined}
+                  alt={t('questionnaireAnswers.signatureAlt').replace('{label}', field.label)}
+                  className="h-auto max-h-32 w-full max-w-xs rounded-md border border-gray-200 bg-white dark:border-gray-700"
+                />
+              ) : answerText(
                 field,
                 data.answers[field.key],
                 t('questionnairePage.yes'),

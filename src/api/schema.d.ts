@@ -14020,7 +14020,7 @@ export interface components {
             /** Description */
             description?: string | null;
             /** Fields */
-            fields: (components["schemas"]["QuestionnaireTextField"] | components["schemas"]["QuestionnaireLongTextField"] | components["schemas"]["QuestionnaireSingleChoiceField"] | components["schemas"]["QuestionnaireMultiChoiceField"] | components["schemas"]["QuestionnaireBooleanField"])[];
+            fields: (components["schemas"]["QuestionnaireTextField"] | components["schemas"]["QuestionnaireLongTextField"] | components["schemas"]["QuestionnaireSingleChoiceField"] | components["schemas"]["QuestionnaireMultiChoiceField"] | components["schemas"]["QuestionnaireBooleanField"] | components["schemas"]["QuestionnaireSignatureField"])[];
             /** Name */
             name: string;
             /**
@@ -14107,7 +14107,7 @@ export interface components {
              */
             expires_at: string;
             /** Fields */
-            fields: (components["schemas"]["QuestionnaireTextField"] | components["schemas"]["QuestionnaireLongTextField"] | components["schemas"]["QuestionnaireSingleChoiceField"] | components["schemas"]["QuestionnaireMultiChoiceField"] | components["schemas"]["QuestionnaireBooleanField"])[];
+            fields: (components["schemas"]["QuestionnaireTextField"] | components["schemas"]["QuestionnaireLongTextField"] | components["schemas"]["QuestionnaireSingleChoiceField"] | components["schemas"]["QuestionnaireMultiChoiceField"] | components["schemas"]["QuestionnaireBooleanField"] | components["schemas"]["QuestionnaireSignatureField"])[];
             /** Name */
             name: string;
             /** Submitted At */
@@ -14186,6 +14186,31 @@ export interface components {
              */
             service_id?: number | null;
         };
+        /**
+         * QuestionnaireSignatureField
+         * @description A drawn signature; the answer is a small PNG as a data URL.
+         */
+        QuestionnaireSignatureField: {
+            /** Description */
+            description?: string | null;
+            /**
+             * Key
+             * @description Stable key used in answers; lowercase letters, digits and underscores
+             */
+            key: string;
+            /** Label */
+            label: string;
+            /**
+             * Required
+             * @default false
+             */
+            required: boolean;
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            type: "signature";
+        };
         /** QuestionnaireSingleChoiceField */
         QuestionnaireSingleChoiceField: {
             /** Description */
@@ -14225,7 +14250,7 @@ export interface components {
             /** Description */
             description?: string | null;
             /** Fields */
-            fields: (components["schemas"]["QuestionnaireTextField"] | components["schemas"]["QuestionnaireLongTextField"] | components["schemas"]["QuestionnaireSingleChoiceField"] | components["schemas"]["QuestionnaireMultiChoiceField"] | components["schemas"]["QuestionnaireBooleanField"])[];
+            fields: (components["schemas"]["QuestionnaireTextField"] | components["schemas"]["QuestionnaireLongTextField"] | components["schemas"]["QuestionnaireSingleChoiceField"] | components["schemas"]["QuestionnaireMultiChoiceField"] | components["schemas"]["QuestionnaireBooleanField"] | components["schemas"]["QuestionnaireSignatureField"])[];
             /** Name */
             name: string;
         };
@@ -14234,7 +14259,7 @@ export interface components {
             /** Description */
             description?: string | null;
             /** Fields */
-            fields: (components["schemas"]["QuestionnaireTextField"] | components["schemas"]["QuestionnaireLongTextField"] | components["schemas"]["QuestionnaireSingleChoiceField"] | components["schemas"]["QuestionnaireMultiChoiceField"] | components["schemas"]["QuestionnaireBooleanField"])[];
+            fields: (components["schemas"]["QuestionnaireTextField"] | components["schemas"]["QuestionnaireLongTextField"] | components["schemas"]["QuestionnaireSingleChoiceField"] | components["schemas"]["QuestionnaireMultiChoiceField"] | components["schemas"]["QuestionnaireBooleanField"] | components["schemas"]["QuestionnaireSignatureField"])[];
             /** Id */
             id: number;
             /** Name */
@@ -14257,7 +14282,7 @@ export interface components {
             /** Description */
             description?: string | null;
             /** Fields */
-            fields?: (components["schemas"]["QuestionnaireTextField"] | components["schemas"]["QuestionnaireLongTextField"] | components["schemas"]["QuestionnaireSingleChoiceField"] | components["schemas"]["QuestionnaireMultiChoiceField"] | components["schemas"]["QuestionnaireBooleanField"])[] | null;
+            fields?: (components["schemas"]["QuestionnaireTextField"] | components["schemas"]["QuestionnaireLongTextField"] | components["schemas"]["QuestionnaireSingleChoiceField"] | components["schemas"]["QuestionnaireMultiChoiceField"] | components["schemas"]["QuestionnaireBooleanField"] | components["schemas"]["QuestionnaireSignatureField"])[] | null;
             /** Name */
             name?: string | null;
         };
@@ -14310,7 +14335,7 @@ export interface components {
             /** Description */
             description?: string | null;
             /** Fields */
-            fields: (components["schemas"]["QuestionnaireTextField"] | components["schemas"]["QuestionnaireLongTextField"] | components["schemas"]["QuestionnaireSingleChoiceField"] | components["schemas"]["QuestionnaireMultiChoiceField"] | components["schemas"]["QuestionnaireBooleanField"])[];
+            fields: (components["schemas"]["QuestionnaireTextField"] | components["schemas"]["QuestionnaireLongTextField"] | components["schemas"]["QuestionnaireSingleChoiceField"] | components["schemas"]["QuestionnaireMultiChoiceField"] | components["schemas"]["QuestionnaireBooleanField"] | components["schemas"]["QuestionnaireSignatureField"])[];
             /** Id */
             id: number;
             /** Name */
