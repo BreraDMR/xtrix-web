@@ -39,6 +39,7 @@ import Unsubscribe from './pages/Unsubscribe'
 import ReviewPage from './pages/ReviewPage'
 import NotFound from './pages/NotFound'
 import BookingPage from './pages/booking/BookingPage'
+import { EmbedContext } from './components/public/embed'
 import ManageBookingPage from './pages/booking/ManageBooking'
 import WaitlistOfferPage from './pages/booking/WaitlistOffer'
 import QuestionnairePage from './pages/booking/Questionnaire'
@@ -69,6 +70,8 @@ function App() {
         <Route path="/reset-password" element={<PublicFeatureGate feature="email"><ResetPassword /></PublicFeatureGate>} />
         <Route path="/register" element={<Register />} />
         <Route path="/booking/:slug" element={<BookingPage />} />
+        {/* the only address another site may frame (vercel.json) */}
+        <Route path="/embed/booking/:slug" element={<EmbedContext.Provider value><BookingPage /></EmbedContext.Provider>} />
         <Route path="/manage" element={<ManageBookingPage />} />
         <Route path="/waitlist/offer" element={<WaitlistOfferPage />} />
         <Route path="/questionnaire" element={<PublicFeatureGate feature="forms"><QuestionnairePage /></PublicFeatureGate>} />

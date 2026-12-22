@@ -5,6 +5,7 @@ import { useParams, useSearchParams } from 'react-router-dom'
 import api from '../../api/client'
 import { apiErrorStatus } from '../../api/errors'
 import PublicShell from '../../components/public/PublicShell'
+import { outsideLink, useEmbedded } from '../../components/public/embed'
 import LoadingSpinner from '../../components/LoadingSpinner'
 import BookingSummary from '../../components/booking/BookingSummary'
 import DepositStep from '../../components/booking/DepositStep'
@@ -99,6 +100,8 @@ function LoadError({ retry }: { retry: () => unknown }) {
 
 function BookingSuccess({ booking, onNew }: { booking: PublicBookingOut; onNew: () => void }) {
   const { t, locale } = useTranslation()
+  // the manage page refuses frames, so from the widget it opens in a new tab
+  const embedded = useEmbedded()
   const dateTime = new Intl.DateTimeFormat(INTL_LOCALE[locale], {
     dateStyle: 'full',
     timeStyle: 'short',
@@ -177,6 +180,7 @@ function BookingSuccess({ booking, onNew }: { booking: PublicBookingOut; onNew: 
         {booking.manage_token && (
           <a
             href={`/manage#token=${encodeURIComponent(booking.manage_token)}`}
+            {...outsideLink(embedded)}
             className="ui-button ui-button-primary"
           >
             {t('booking.manageLink')}
