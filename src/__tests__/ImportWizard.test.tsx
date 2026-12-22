@@ -327,6 +327,51 @@ describe('import wizard', () => {
     expect(screen.getByLabelText('Visit comment')).toHaveValue('')
   })
 
+  it('maps a surname and a tags column and shows the tags of a row', async () => {
+    const previewed = batch({
+      status: 'previewed',
+      headers: ['First name', 'Last name', 'Tags'],
+      mapping: { full_name: 'First name', last_name: 'Last name', client_tags: 'Tags' },
+      mapping_version: 1,
+      preview_version: 1,
+      valid_count: 1,
+      error_count: 2,
+    })
+    vi.mocked(api.get).mockImplementation(((url: string) => {
+      if (url === '/businesses/me/imports/1') return Promise.resolve({ data: previewed })
+      if (url === '/businesses/me/imports/1/rows') {
+        return Promise.resolve({
+          data: rowsPage([
+            row({ client: { full_name: 'Jana Nováková', phone: null, email: null, tags: ['VIP', 'Barvení'] } }),
+            row({ row_number: 3, status: 'error', error_code: 'invalid_tag', client: null }),
+            row({ row_number: 4, status: 'error', error_code: 'too_many_tags', client: null }),
+          ]),
+        })
+      }
+      return Promise.reject(apiError(404, 'no mock'))
+    }) as typeof api.get)
+
+    renderAt('/app/import?batch=1')
+
+    expect(await screen.findByText(/Jana Nováková · VIP, Barvení/)).toBeInTheDocument()
+    expect(screen.getByText('Invalid tag')).toBeInTheDocument()
+    expect(screen.getByText('Too many tags (at most 20 per client)')).toBeInTheDocument()
+  })
+
+  it('offers the surname and the tags among the client columns', async () => {
+    vi.mocked(api.get).mockResolvedValue({
+      data: batch({
+        headers: ['Name', 'Surname', 'Categories'],
+        suggested_mapping: { full_name: 'Name', last_name: 'Surname', client_tags: 'Categories' },
+      }),
+    } as never)
+
+    renderAt('/app/import?batch=1')
+
+    expect(await screen.findByLabelText('Surname')).toHaveValue('Surname')
+    expect(screen.getByLabelText('Tags')).toHaveValue('Categories')
+  })
+
   it('keeps staff out of the import page', () => {
     signIn({ id: 8, role: 'employee', full_name: 'Eva Employee', employer_id: 1 })
     renderAt('/app/import')
