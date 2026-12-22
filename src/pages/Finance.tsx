@@ -163,7 +163,7 @@ export default function Finance() {
           {!!profitReport.product_sales && <StatTile icon={LuShoppingBag} label={t('finance.product_sales')} value={formatCurrency(profitReport.product_sales, currency)} />}
           {/* what completed visits used up from the stock - next to the profit, the stock purchase is already an expense */}
           {!!materialsCost.length && <StatTile icon={LuPackage} label={t('finance.materials_cost')}
-            value={materialsCost.map(slice => formatCurrency(slice.amount, (slice.currency || currency) as Currency)).join(' · ')} />}
+            value={materialsCost.map(slice => formatMoney(slice.amount, slice.currency || currency)).join(' · ')} />}
           <StatTile icon={LuReceiptText} label={t('finance.expenses')} value={formatCurrency(profitReport.expenses, currency)} />
           <StatTile icon={LuWallet} label={t('finance.profit')} value={formatCurrency(profitReport.profit, currency)} tone={(profitReport.profit || 0) >= 0 ? 'positive' : 'negative'} />
           <StatTile icon={LuPercent} label={t('finance.profit_margin')} value={`${profitReport.profit_margin?.toFixed(2) || '0.00'}%`} tone={(profitReport.profit_margin || 0) >= 0 ? 'positive' : 'negative'} />
