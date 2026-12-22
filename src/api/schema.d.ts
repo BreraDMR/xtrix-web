@@ -6132,6 +6132,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/visits/day-counts": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Visits per salon day, for the calendar month view */
+        get: operations["visit_day_counts_visits_day_counts_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/visits/export/csv": {
         parameters: {
             query?: never;
@@ -16023,6 +16040,17 @@ export interface components {
              * @description Products used
              */
             used_products?: components["schemas"]["UsedProduct"][] | null;
+        };
+        /** VisitDayCountOut */
+        VisitDayCountOut: {
+            /** Count */
+            count: number;
+            /**
+             * Day
+             * Format: date
+             * @description A day in the salon's time zone
+             */
+            day: string;
         };
         /**
          * VisitItemIn
@@ -32022,6 +32050,42 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["VisitOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    visit_day_counts_visits_day_counts_get: {
+        parameters: {
+            query: {
+                date_from: string;
+                /** @description Exclusive */
+                date_to: string;
+                specialist_id?: number | null;
+            };
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["VisitDayCountOut"][];
                 };
             };
             /** @description Validation Error */
