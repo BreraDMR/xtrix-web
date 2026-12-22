@@ -1964,6 +1964,24 @@ export type TranslationKey =
   | 'loyalty.benefits'
   | 'loyalty.color'
   | 'loyalty.add_promotion'
+  | 'loyalty.topClients'
+  | 'loyalty.client'
+  | 'loyalty.promotionEffect'
+  | 'loyalty.promotion'
+  | 'loyalty.usageCount'
+  | 'loyalty.uniqueClients'
+  | 'loyalty.pointsAwarded'
+  | 'export.formatDocument'
+  | 'export.formatSpreadsheet'
+  | 'export.formatText'
+  | 'export.formatPrint'
+  | 'loyalty.description'
+  | 'loyalty.promotionClientId'
+  | 'loyalty.promotionServiceIds'
+  | 'loyalty.clientId'
+  | 'loyalty.clientIdPlaceholder'
+  | 'loyalty.allTypes'
+  | 'loyalty.enterClientId'
   | 'loyalty.edit_promotion'
   | 'loyalty.promotion_name'
   | 'loyalty.promotion_type'
@@ -5420,6 +5438,24 @@ const translations: Record<TranslationKey, Record<Locale, string>> = {
   'loyalty.benefits': { en: 'Benefits', ru: 'Привилегии', cs: 'Výhody', pl: 'Korzyści', de: 'Vorteile' },
   'loyalty.color': { en: 'Color', ru: 'Цвет', cs: 'Barva', pl: 'Kolor', de: 'Farbe' },
   'loyalty.add_promotion': { en: 'Add Promotion', ru: 'Добавить акцию', cs: 'Přidat akci', pl: 'Dodaj promocję', de: 'Aktion hinzufügen' },
+  'loyalty.topClients': { en: 'Top clients', ru: 'Лучшие клиенты', cs: 'Nejlepší klienti', pl: 'Najlepsi klienci', de: 'Top-Kunden' },
+  'loyalty.client': { en: 'Client', ru: 'Клиент', cs: 'Klient', pl: 'Klient', de: 'Kunde' },
+  'loyalty.promotionEffect': { en: 'How promotions work', ru: 'Отдача от акций', cs: 'Účinnost akcí', pl: 'Skuteczność promocji', de: 'Wirkung der Aktionen' },
+  'loyalty.promotion': { en: 'Promotion', ru: 'Акция', cs: 'Akce', pl: 'Promocja', de: 'Aktion' },
+  'loyalty.usageCount': { en: 'Times used', ru: 'Применений', cs: 'Použito', pl: 'Użycia', de: 'Verwendet' },
+  'loyalty.uniqueClients': { en: 'Clients', ru: 'Клиентов', cs: 'Klientů', pl: 'Klientów', de: 'Kunden' },
+  'loyalty.pointsAwarded': { en: 'Points awarded', ru: 'Начислено баллов', cs: 'Přiděleno bodů', pl: 'Przyznane punkty', de: 'Vergebene Punkte' },
+  'export.formatDocument': { en: 'Document', ru: 'Документ', cs: 'Dokument', pl: 'Dokument', de: 'Dokument' },
+  'export.formatSpreadsheet': { en: 'Spreadsheet', ru: 'Таблица', cs: 'Tabulka', pl: 'Arkusz', de: 'Tabelle' },
+  'export.formatText': { en: 'Text file', ru: 'Текстовый файл', cs: 'Textový soubor', pl: 'Plik tekstowy', de: 'Textdatei' },
+  'export.formatPrint': { en: 'Print', ru: 'Печать', cs: 'Tisk', pl: 'Drukuj', de: 'Drucken' },
+  'loyalty.description': { en: 'Description', ru: 'Описание', cs: 'Popis', pl: 'Opis', de: 'Beschreibung' },
+  'loyalty.promotionClientId': { en: 'Client ID (optional, empty for all clients)', ru: 'ID клиента (необязательно, пусто — для всех клиентов)', cs: 'ID klienta (nepovinné, prázdné pro všechny klienty)', pl: 'ID klienta (opcjonalnie, puste — dla wszystkich klientów)', de: 'Kunden-ID (optional, leer für alle Kunden)' },
+  'loyalty.promotionServiceIds': { en: 'Service IDs (optional, comma-separated, empty for all services)', ru: 'ID услуг (необязательно, через запятую, пусто — для всех услуг)', cs: 'ID služeb (nepovinné, oddělené čárkou, prázdné pro všechny služby)', pl: 'ID usług (opcjonalnie, po przecinku, puste — dla wszystkich usług)', de: 'Leistungs-IDs (optional, durch Komma getrennt, leer für alle Leistungen)' },
+  'loyalty.clientId': { en: 'Client ID', ru: 'ID клиента', cs: 'ID klienta', pl: 'ID klienta', de: 'Kunden-ID' },
+  'loyalty.clientIdPlaceholder': { en: 'Enter the client ID', ru: 'Введите ID клиента', cs: 'Zadejte ID klienta', pl: 'Wpisz ID klienta', de: 'Kunden-ID eingeben' },
+  'loyalty.allTypes': { en: 'All', ru: 'Все', cs: 'Vše', pl: 'Wszystkie', de: 'Alle' },
+  'loyalty.enterClientId': { en: 'Enter a client ID to see their transactions', ru: 'Введите ID клиента, чтобы увидеть его операции', cs: 'Zadejte ID klienta a uvidíte jeho transakce', pl: 'Wpisz ID klienta, aby zobaczyć jego transakcje', de: 'Geben Sie eine Kunden-ID ein, um die Transaktionen zu sehen' },
   'loyalty.edit_promotion': { en: 'Edit Promotion', ru: 'Редактировать акцию', cs: 'Upravit akci', pl: 'Edytuj promocję', de: 'Aktion bearbeiten' },
   'loyalty.promotion_name': { en: 'Promotion Name', ru: 'Название акции', cs: 'Název akce', pl: 'Nazwa promocji', de: 'Name der Aktion' },
   'loyalty.promotion_type': { en: 'Promotion Type', ru: 'Тип акции', cs: 'Typ akce', pl: 'Typ promocji', de: 'Aktionstyp' },

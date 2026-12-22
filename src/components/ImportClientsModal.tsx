@@ -1,6 +1,6 @@
 import { useState, useRef } from 'react'
 import { useQueryClient } from '@tanstack/react-query'
-import { LuCircleAlert, LuCircleCheck, LuCircleX, LuUpload, LuX } from 'react-icons/lu'
+import { LuCircleAlert, LuCircleCheck, LuCircleX, LuUpload } from 'react-icons/lu'
 import { useTranslation } from '../hooks/useTranslation'
 import api from '../api/client'
 import { useAuthStore } from '../store/authStore'
@@ -10,6 +10,7 @@ import type { ClientOut, ClientPage } from '../api/types'
 import { allPages } from '../api/allPages'
 import FormError from './FormError'
 import Button from '../ui/Button'
+import Modal from '../ui/Modal'
 import { isEmailValid } from '../utils/email'
 
 interface ImportClientsModalProps {
@@ -266,23 +267,7 @@ export default function ImportClientsModal({ isOpen, onClose, onOpenClient }: Im
   ).length
 
   return (
-    <div className="fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4">
-      <div className="ui-card rounded-lg shadow-xl max-w-4xl w-full max-h-[90vh] overflow-y-auto">
-        {}
-        <div className="flex items-center justify-between p-6 border-b border-gray-200 dark:border-gray-700">
-          <h2 className="text-xl font-semibold text-gray-900 dark:text-gray-100">
-            {t('import.title')}
-          </h2>
-          <button
-            aria-label={t('common.close')}
-            onClick={onClose}
-            className="text-gray-400 hover:text-gray-600 transition-colors dark:hover:text-gray-400"
-            disabled={isImporting}
-          >
-            <LuX className="w-6 h-6" />
-          </button>
-        </div>
-
+    <Modal title={t('import.title')} onClose={onClose} busy={isImporting} wide>
         {}
         <div className="p-6 space-y-6">
           {}
@@ -296,6 +281,7 @@ export default function ImportClientsModal({ isOpen, onClose, onOpenClient }: Im
                 <input
                   ref={fileInputRef}
                   type="file"
+                  aria-label={t('import.selectFile')}
                   accept=".xlsx,.xls"
                   onChange={handleFileSelect}
                   className="block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-md file:border-0 file:text-sm file:font-semibold file:bg-purple-50 file:text-purple-700 hover:file:bg-purple-100 dark:text-gray-400"
@@ -523,7 +509,6 @@ export default function ImportClientsModal({ isOpen, onClose, onOpenClient }: Im
             </Button>
           )}
         </div>
-      </div>
-    </div>
+    </Modal>
   )
 }

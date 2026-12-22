@@ -1,4 +1,4 @@
-import { useState, FormEvent, useEffect } from 'react'
+import { useState, FormEvent, useEffect, useId } from 'react'
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
 import { useTranslation } from '../hooks/useTranslation'
 import { useAuthStore } from '../store/authStore'
@@ -15,6 +15,7 @@ import FormError from '../components/FormError'
 import { apiErrorMessage, validationMessage } from '../api/errors'
 import type { TranslationKey } from '../i18n/translations'
 import Button from '../ui/Button'
+import Modal from '../ui/Modal'
 
 type TabType = 'program' | 'levels' | 'promotions' | 'promo' | 'transactions' | 'analytics' | 'gifts'
 
@@ -213,6 +214,7 @@ function programLimitError(data: Partial<LoyaltyProgram>, t: (key: TranslationKe
 }
 
 export default function Loyalty() {
+  const fid = useId()
   const { t, locale } = useTranslation()
   const { user } = useAuthStore()
   const queryClient = useQueryClient()
@@ -556,15 +558,13 @@ export default function Loyalty() {
 
           {}
           {showProgramForm && isAdmin && (
-            <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50" onClick={() => setShowProgramForm(false)}>
-              <div className="ui-card rounded-lg p-6 max-w-2xl w-full max-h-[90vh] overflow-y-auto" onClick={(e) => e.stopPropagation()}>
-                <h3 className="text-2xl font-bold text-gray-900 mb-4 dark:text-gray-100">{program ? t('loyalty.edit_program') : t('loyalty.create_program')}</h3>
-                <form onSubmit={program ? handleUpdateProgram : handleCreateProgram} noValidate>
+            <Modal title={program ? t('loyalty.edit_program') : t('loyalty.create_program')} onClose={() => setShowProgramForm(false)} busy={programMutation.isPending} wide>
+                <form className="p-6" onSubmit={program ? handleUpdateProgram : handleCreateProgram} noValidate>
                   {programError && <div role="alert" className="mb-4"><FormError message={programError} /></div>}
                   <div className="space-y-4">
                     <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-1 dark:text-gray-300">{t('loyalty.program_type')}</label>
-                      <select
+                      <label htmlFor={`${fid}-program_type`} className="block text-sm font-medium text-gray-700 mb-1 dark:text-gray-300">{t('loyalty.program_type')}</label>
+                      <select id={`${fid}-program_type`}
                         name="program_type"
                         defaultValue={program?.program_type}
                         className="w-full px-4 py-2 border border-gray-300 rounded-lg dark:border-gray-600"
@@ -576,8 +576,8 @@ export default function Loyalty() {
                       </select>
                     </div>
                     <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-1 dark:text-gray-300">{t('loyalty.points_per_currency')}</label>
-                      <input
+                      <label htmlFor={`${fid}-points_per_currency`} className="block text-sm font-medium text-gray-700 mb-1 dark:text-gray-300">{t('loyalty.points_per_currency')}</label>
+                      <input id={`${fid}-points_per_currency`}
                         type="number"
                         name="points_per_currency"
                         min="0"
@@ -589,8 +589,8 @@ export default function Loyalty() {
                       />
                     </div>
                     <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-1 dark:text-gray-300">{t('loyalty.points_name')}</label>
-                      <input
+                      <label htmlFor={`${fid}-points_name`} className="block text-sm font-medium text-gray-700 mb-1 dark:text-gray-300">{t('loyalty.points_name')}</label>
+                      <input id={`${fid}-points_name`}
                         type="text"
                         name="points_name"
                         defaultValue={program?.points_name || 'Points'}
@@ -598,8 +598,8 @@ export default function Loyalty() {
                       />
                     </div>
                     <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-1 dark:text-gray-300">{t('loyalty.currency_per_point')}</label>
-                      <input
+                      <label htmlFor={`${fid}-currency_per_point`} className="block text-sm font-medium text-gray-700 mb-1 dark:text-gray-300">{t('loyalty.currency_per_point')}</label>
+                      <input id={`${fid}-currency_per_point`}
                         type="number"
                         name="currency_per_point"
                         min="0"
@@ -610,8 +610,8 @@ export default function Loyalty() {
                       />
                     </div>
                     <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-1 dark:text-gray-300">{t('loyalty.cashback_percent')}</label>
-                      <input
+                      <label htmlFor={`${fid}-cashback_percent`} className="block text-sm font-medium text-gray-700 mb-1 dark:text-gray-300">{t('loyalty.cashback_percent')}</label>
+                      <input id={`${fid}-cashback_percent`}
                         type="number"
                         name="cashback_percent"
                         min="0"
@@ -622,17 +622,17 @@ export default function Loyalty() {
                       />
                     </div>
                     <div className="flex items-center">
-                      <input
+                      <input id={`${fid}-use_levels`}
                         type="checkbox"
                         name="use_levels"
                         defaultChecked={program?.use_levels}
                         className="mr-2"
                       />
-                      <label className="text-sm font-medium text-gray-700 dark:text-gray-300">{t('loyalty.use_levels')}</label>
+                      <label htmlFor={`${fid}-use_levels`} className="text-sm font-medium text-gray-700 dark:text-gray-300">{t('loyalty.use_levels')}</label>
                     </div>
                     <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-1 dark:text-gray-300">{t('loyalty.points_expiry_days')}</label>
-                      <input
+                      <label htmlFor={`${fid}-points_expiry_days`} className="block text-sm font-medium text-gray-700 mb-1 dark:text-gray-300">{t('loyalty.points_expiry_days')}</label>
+                      <input id={`${fid}-points_expiry_days`}
                         type="number"
                         name="points_expiry_days"
                         min="1"
@@ -642,17 +642,17 @@ export default function Loyalty() {
                       />
                     </div>
                     <div className="flex items-center">
-                      <input
+                      <input id={`${fid}-birthday_bonus_enabled`}
                         type="checkbox"
                         name="birthday_bonus_enabled"
                         defaultChecked={program?.birthday_bonus_enabled}
                         className="mr-2"
                       />
-                      <label className="text-sm font-medium text-gray-700 dark:text-gray-300">{t('loyalty.birthday_bonus_enabled')}</label>
+                      <label htmlFor={`${fid}-birthday_bonus_enabled`} className="text-sm font-medium text-gray-700 dark:text-gray-300">{t('loyalty.birthday_bonus_enabled')}</label>
                     </div>
                     <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-1 dark:text-gray-300">{t('loyalty.birthday_bonus_points')}</label>
-                      <input
+                      <label htmlFor={`${fid}-birthday_bonus_points`} className="block text-sm font-medium text-gray-700 mb-1 dark:text-gray-300">{t('loyalty.birthday_bonus_points')}</label>
+                      <input id={`${fid}-birthday_bonus_points`}
                         type="number"
                         name="birthday_bonus_points"
                         min="0"
@@ -663,8 +663,8 @@ export default function Loyalty() {
                       />
                     </div>
                     <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-1 dark:text-gray-300">{t('loyalty.max_bonus_payment_percent')}</label>
-                      <input
+                      <label htmlFor={`${fid}-max_bonus_payment_percent`} className="block text-sm font-medium text-gray-700 mb-1 dark:text-gray-300">{t('loyalty.max_bonus_payment_percent')}</label>
+                      <input id={`${fid}-max_bonus_payment_percent`}
                         type="number"
                         name="max_bonus_payment_percent"
                         min="0"
@@ -689,13 +689,13 @@ export default function Loyalty() {
                       <p id="loyalty-referral-cashback-hint" className="mt-1 text-xs text-gray-500 dark:text-gray-400">{t('loyalty.referral_cashback_hint')}</p>
                     </div>
                     <div className="flex items-center">
-                      <input
+                      <input id={`${fid}-is_active`}
                         type="checkbox"
                         name="is_active"
                         defaultChecked={program?.is_active ?? true}
                         className="mr-2"
                       />
-                      <label className="text-sm font-medium text-gray-700 dark:text-gray-300">{t('loyalty.is_active')}</label>
+                      <label htmlFor={`${fid}-is_active`} className="text-sm font-medium text-gray-700 dark:text-gray-300">{t('loyalty.is_active')}</label>
                     </div>
                   </div>
                   <div className="flex gap-2 mt-6">
@@ -713,8 +713,7 @@ export default function Loyalty() {
                     </button>
                   </div>
                 </form>
-              </div>
-            </div>
+            </Modal>
           )}
         </div>
       )}
@@ -793,10 +792,8 @@ export default function Loyalty() {
 
           {}
           {showLevelForm && isAdmin && program && (
-            <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50" onClick={() => setShowLevelForm(false)}>
-              <div className="ui-card rounded-lg p-6 max-w-2xl w-full max-h-[90vh] overflow-y-auto" onClick={(e) => e.stopPropagation()}>
-                <h3 className="text-2xl font-bold text-gray-900 mb-4 dark:text-gray-100">{editingLevel ? t('loyalty.edit_level') : t('loyalty.add_level')}</h3>
-                <form
+            <Modal title={editingLevel ? t('loyalty.edit_level') : t('loyalty.add_level')} onClose={() => setShowLevelForm(false)} busy={createLevelMutation.isPending || updateLevelMutation.isPending} wide>
+                <form className="p-6"
                   onSubmit={async (e) => {
                     e.preventDefault()
                     const formData = new FormData(e.currentTarget)
@@ -825,8 +822,8 @@ export default function Loyalty() {
                 >
                   <div className="space-y-4">
                     <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-1 dark:text-gray-300">{t('loyalty.level_name')} *</label>
-                      <input
+                      <label htmlFor={`${fid}-level_name`} className="block text-sm font-medium text-gray-700 mb-1 dark:text-gray-300">{t('loyalty.level_name')} *</label>
+                      <input id={`${fid}-level_name`}
                         type="text"
                         name="name"
                         defaultValue={editingLevel?.name}
@@ -835,8 +832,8 @@ export default function Loyalty() {
                       />
                     </div>
                     <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-1 dark:text-gray-300">{t('loyalty.level_number')} *</label>
-                      <input
+                      <label htmlFor={`${fid}-level_number`} className="block text-sm font-medium text-gray-700 mb-1 dark:text-gray-300">{t('loyalty.level_number')} *</label>
+                      <input id={`${fid}-level_number`}
                         type="number"
                         name="level_number"
                         min="1"
@@ -846,8 +843,8 @@ export default function Loyalty() {
                       />
                     </div>
                     <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-1 dark:text-gray-300">{t('loyalty.min_spending')} *</label>
-                      <input
+                      <label htmlFor={`${fid}-min_spending`} className="block text-sm font-medium text-gray-700 mb-1 dark:text-gray-300">{t('loyalty.min_spending')} *</label>
+                      <input id={`${fid}-min_spending`}
                         type="number"
                         name="min_spending"
                         step="0.01"
@@ -858,8 +855,8 @@ export default function Loyalty() {
                       />
                     </div>
                     <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-1 dark:text-gray-300">{t('loyalty.points_multiplier')}</label>
-                      <input
+                      <label htmlFor={`${fid}-points_multiplier`} className="block text-sm font-medium text-gray-700 mb-1 dark:text-gray-300">{t('loyalty.points_multiplier')}</label>
+                      <input id={`${fid}-points_multiplier`}
                         type="number"
                         name="points_multiplier"
                         step="0.01"
@@ -869,8 +866,8 @@ export default function Loyalty() {
                       />
                     </div>
                     <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-1 dark:text-gray-300">{t('loyalty.cashback_multiplier')}</label>
-                      <input
+                      <label htmlFor={`${fid}-cashback_multiplier`} className="block text-sm font-medium text-gray-700 mb-1 dark:text-gray-300">{t('loyalty.cashback_multiplier')}</label>
+                      <input id={`${fid}-cashback_multiplier`}
                         type="number"
                         name="cashback_multiplier"
                         step="0.01"
@@ -880,8 +877,8 @@ export default function Loyalty() {
                       />
                     </div>
                     <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-1 dark:text-gray-300">{t('loyalty.benefits')}</label>
-                      <textarea
+                      <label htmlFor={`${fid}-benefits`} className="block text-sm font-medium text-gray-700 mb-1 dark:text-gray-300">{t('loyalty.benefits')}</label>
+                      <textarea id={`${fid}-benefits`}
                         name="benefits"
                         rows={3}
                         defaultValue={editingLevel?.benefits}
@@ -889,8 +886,8 @@ export default function Loyalty() {
                       />
                     </div>
                     <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-1 dark:text-gray-300">{t('loyalty.color')}</label>
-                      <input
+                      <label htmlFor={`${fid}-color`} className="block text-sm font-medium text-gray-700 mb-1 dark:text-gray-300">{t('loyalty.color')}</label>
+                      <input id={`${fid}-color`}
                         type="color"
                         name="color"
                         defaultValue={editingLevel?.color || '#3B82F6'}
@@ -916,8 +913,7 @@ export default function Loyalty() {
                     </button>
                   </div>
                 </form>
-              </div>
-            </div>
+            </Modal>
           )}
         </div>
       )}
@@ -994,10 +990,8 @@ export default function Loyalty() {
 
           {}
           {showPromotionForm && isAdmin && program && (
-            <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50" onClick={() => setShowPromotionForm(false)}>
-              <div className="ui-card rounded-lg p-6 max-w-3xl w-full max-h-[90vh] overflow-y-auto" onClick={(e) => e.stopPropagation()}>
-                <h3 className="text-2xl font-bold text-gray-900 mb-4 dark:text-gray-100">{editingPromotion ? t('loyalty.edit_promotion') : t('loyalty.add_promotion')}</h3>
-                <form
+            <Modal title={editingPromotion ? t('loyalty.edit_promotion') : t('loyalty.add_promotion')} onClose={() => setShowPromotionForm(false)} busy={createPromotionMutation.isPending || updatePromotionMutation.isPending} wide>
+                <form className="p-6"
                   onSubmit={async (e) => {
                     e.preventDefault()
                     setPromotionError('')
@@ -1043,8 +1037,8 @@ export default function Loyalty() {
                   {promotionError && <div role="alert" className="mb-4"><FormError message={promotionError} /></div>}
                   <div className="space-y-4">
                     <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-1 dark:text-gray-300">{t('loyalty.promotion_name')} *</label>
-                      <input
+                      <label htmlFor={`${fid}-promotion_name`} className="block text-sm font-medium text-gray-700 mb-1 dark:text-gray-300">{t('loyalty.promotion_name')} *</label>
+                      <input id={`${fid}-promotion_name`}
                         type="text"
                         name="name"
                         defaultValue={editingPromotion?.name}
@@ -1053,8 +1047,8 @@ export default function Loyalty() {
                       />
                     </div>
                     <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-1 dark:text-gray-300">{t('loyalty.promotion_type')} *</label>
-                      <select
+                      <label htmlFor={`${fid}-promotion_type`} className="block text-sm font-medium text-gray-700 mb-1 dark:text-gray-300">{t('loyalty.promotion_type')} *</label>
+                      <select id={`${fid}-promotion_type`}
                         name="promotion_type"
                         value={promotionType}
                         onChange={(e) => setPromotionType(e.target.value)}
@@ -1068,8 +1062,8 @@ export default function Loyalty() {
                       </select>
                     </div>
                     <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-1 dark:text-gray-300">Description</label>
-                      <textarea
+                      <label htmlFor={`${fid}-description`} className="block text-sm font-medium text-gray-700 mb-1 dark:text-gray-300">{t('loyalty.description')}</label>
+                      <textarea id={`${fid}-description`}
                         name="description"
                         defaultValue={editingPromotion?.description || ''}
                         rows={3}
@@ -1078,8 +1072,8 @@ export default function Loyalty() {
                     </div>
                     <div className="grid grid-cols-2 gap-4">
                       <div>
-                        <label className="block text-sm font-medium text-gray-700 mb-1 dark:text-gray-300">{t('loyalty.start_date')} *</label>
-                        <input
+                        <label htmlFor={`${fid}-start_date`} className="block text-sm font-medium text-gray-700 mb-1 dark:text-gray-300">{t('loyalty.start_date')} *</label>
+                        <input id={`${fid}-start_date`}
                           type="date"
                           name="start_date"
                           defaultValue={editingPromotion?.start_date ? editingPromotion.start_date.split('T')[0] : ''}
@@ -1088,8 +1082,8 @@ export default function Loyalty() {
                         />
                       </div>
                       <div>
-                        <label className="block text-sm font-medium text-gray-700 mb-1 dark:text-gray-300">{t('loyalty.end_date')} *</label>
-                        <input
+                        <label htmlFor={`${fid}-end_date`} className="block text-sm font-medium text-gray-700 mb-1 dark:text-gray-300">{t('loyalty.end_date')} *</label>
+                        <input id={`${fid}-end_date`}
                           type="date"
                           name="end_date"
                           defaultValue={editingPromotion?.end_date ? editingPromotion.end_date.split('T')[0] : ''}
@@ -1099,8 +1093,8 @@ export default function Loyalty() {
                       </div>
                     </div>
                     <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-1 dark:text-gray-300">{t('loyalty.min_amount')}</label>
-                      <input
+                      <label htmlFor={`${fid}-min_amount`} className="block text-sm font-medium text-gray-700 mb-1 dark:text-gray-300">{t('loyalty.min_amount')}</label>
+                      <input id={`${fid}-min_amount`}
                         type="number"
                         name="min_amount"
                         step="0.01"
@@ -1110,8 +1104,8 @@ export default function Loyalty() {
                       />
                     </div>
                     <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-1 dark:text-gray-300">Client ID (optional, leave empty for all clients)</label>
-                      <input
+                      <label htmlFor={`${fid}-client_id`} className="block text-sm font-medium text-gray-700 mb-1 dark:text-gray-300">{t('loyalty.promotionClientId')}</label>
+                      <input id={`${fid}-client_id`}
                         type="number"
                         name="client_id"
                         defaultValue={editingPromotion?.client_id}
@@ -1119,8 +1113,8 @@ export default function Loyalty() {
                       />
                     </div>
                     <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-1 dark:text-gray-300">Service IDs (optional, comma-separated, leave empty for all services)</label>
-                      <input
+                      <label htmlFor={`${fid}-service_ids`} className="block text-sm font-medium text-gray-700 mb-1 dark:text-gray-300">{t('loyalty.promotionServiceIds')}</label>
+                      <input id={`${fid}-service_ids`}
                         type="text"
                         name="service_ids"
                         defaultValue={editingPromotion?.service_ids ? JSON.parse(editingPromotion.service_ids).join(', ') : ''}
@@ -1130,8 +1124,8 @@ export default function Loyalty() {
                     </div>
                     {promotionType === 'double_points' && (
                       <div>
-                        <label className="block text-sm font-medium text-gray-700 mb-1 dark:text-gray-300">{t('loyalty.points_multiplier')}</label>
-                        <input
+                        <label htmlFor={`${fid}-points_multiplier2`} className="block text-sm font-medium text-gray-700 mb-1 dark:text-gray-300">{t('loyalty.points_multiplier')}</label>
+                        <input id={`${fid}-points_multiplier2`}
                           type="number"
                           name="points_multiplier"
                           step="0.01"
@@ -1143,8 +1137,8 @@ export default function Loyalty() {
                     )}
                     {promotionType === 'extra_cashback' && (
                       <div>
-                        <label className="block text-sm font-medium text-gray-700 mb-1 dark:text-gray-300">{t('loyalty.cashback_percent')}</label>
-                        <input
+                        <label htmlFor={`${fid}-cashback_percent2`} className="block text-sm font-medium text-gray-700 mb-1 dark:text-gray-300">{t('loyalty.cashback_percent')}</label>
+                        <input id={`${fid}-cashback_percent2`}
                           type="number"
                           name="cashback_percent"
                           step="0.01"
@@ -1157,8 +1151,8 @@ export default function Loyalty() {
                     )}
                     {promotionType === 'bonus_points' && (
                       <div>
-                        <label className="block text-sm font-medium text-gray-700 mb-1 dark:text-gray-300">{t('loyalty.bonus_points')}</label>
-                        <input
+                        <label htmlFor={`${fid}-bonus_points`} className="block text-sm font-medium text-gray-700 mb-1 dark:text-gray-300">{t('loyalty.bonus_points')}</label>
+                        <input id={`${fid}-bonus_points`}
                           type="number"
                           name="bonus_points"
                           step="0.01"
@@ -1170,8 +1164,8 @@ export default function Loyalty() {
                     )}
                     {promotionType === 'discount' && (
                       <div>
-                        <label className="block text-sm font-medium text-gray-700 mb-1 dark:text-gray-300">{t('loyalty.discount_percent')}</label>
-                        <input
+                        <label htmlFor={`${fid}-discount_percent`} className="block text-sm font-medium text-gray-700 mb-1 dark:text-gray-300">{t('loyalty.discount_percent')}</label>
+                        <input id={`${fid}-discount_percent`}
                           type="number"
                           name="discount_percent"
                           step="0.01"
@@ -1183,13 +1177,13 @@ export default function Loyalty() {
                       </div>
                     )}
                     <div className="flex items-center">
-                      <input
+                      <input id={`${fid}-promotion_is_active`}
                         type="checkbox"
                         name="is_active"
                         defaultChecked={editingPromotion?.is_active ?? true}
                         className="mr-2"
                       />
-                      <label className="text-sm font-medium text-gray-700 dark:text-gray-300">{t('loyalty.is_active')}</label>
+                      <label htmlFor={`${fid}-promotion_is_active`} className="text-sm font-medium text-gray-700 dark:text-gray-300">{t('loyalty.is_active')}</label>
                     </div>
                   </div>
                   <div className="flex gap-2 mt-6">
@@ -1211,8 +1205,7 @@ export default function Loyalty() {
                     </button>
                   </div>
                 </form>
-              </div>
-            </div>
+            </Modal>
           )}
         </div>
       )}
@@ -1229,23 +1222,23 @@ export default function Loyalty() {
               {}
               <div className="mb-6 flex gap-4">
                 <div className="flex-1">
-                  <label className="block text-sm font-medium text-gray-700 mb-1 dark:text-gray-300">Client ID</label>
-                  <input
+                  <label htmlFor={`${fid}-client_id_tx`} className="block text-sm font-medium text-gray-700 mb-1 dark:text-gray-300">{t('loyalty.clientId')}</label>
+                  <input id={`${fid}-client_id_tx`}
                     type="number"
                     value={selectedClientId || ''}
                     onChange={(e) => setSelectedClientId(e.target.value ? parseInt(e.target.value) : null)}
-                    placeholder="Enter client ID"
+                    placeholder={t('loyalty.clientIdPlaceholder')}
                     className="w-full px-4 py-2 border border-gray-300 rounded-lg dark:border-gray-600"
                   />
                 </div>
                 <div className="flex-1">
-                  <label className="block text-sm font-medium text-gray-700 mb-1 dark:text-gray-300">{t('loyalty.transaction_type')}</label>
-                  <select
+                  <label htmlFor={`${fid}-transaction_type`} className="block text-sm font-medium text-gray-700 mb-1 dark:text-gray-300">{t('loyalty.transaction_type')}</label>
+                  <select id={`${fid}-transaction_type`}
                     value={transactionType || ''}
                     onChange={(e) => setTransactionType(e.target.value || null)}
                     className="w-full px-4 py-2 border border-gray-300 rounded-lg dark:border-gray-600"
                   >
-                    <option value="">All</option>
+                    <option value="">{t('loyalty.allTypes')}</option>
                     <option value="earned">{t('loyalty.transaction_earned')}</option>
                     <option value="spent">{t('loyalty.transaction_spent')}</option>
                     <option value="birthday_bonus">{t('loyalty.transaction_birthday')}</option>
@@ -1258,7 +1251,7 @@ export default function Loyalty() {
               {selectedClientId ? (
                 <TransactionsList clientId={selectedClientId} transactionType={transactionType} />
               ) : (
-                <p className="text-gray-600 dark:text-gray-400">Please enter a client ID to view transactions</p>
+                <p className="text-gray-600 dark:text-gray-400">{t('loyalty.enterClientId')}</p>
               )}
             </>
           )}

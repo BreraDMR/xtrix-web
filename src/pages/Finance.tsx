@@ -21,6 +21,7 @@ import Card from '../ui/Card'
 import Input from '../ui/Input'
 import Select from '../ui/Select'
 import Button from '../ui/Button'
+import Modal from '../ui/Modal'
 import { LuChartPie, LuPercent, LuPlus, LuReceiptText, LuTags, LuTrash2, LuTrendingUp, LuWallet, LuShoppingBag, LuPackage } from 'react-icons/lu'
 import StatTile from '../ui/StatTile'
 
@@ -378,6 +379,7 @@ function ExpenseForm({
   onCancel: () => void
   onSuccess: () => void
 }) {
+  const fid = useId()
   const { t } = useTranslation()
   const labels = useLabels()
   const { user } = useAuthStore()
@@ -452,24 +454,16 @@ function ExpenseForm({
   }
 
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/25 p-4 backdrop-blur-sm"
-      onClick={onCancel}
-    >
-      <div
-        className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-[28px] border border-[var(--workspace-card-border)] bg-[var(--workspace-panel)] p-6 text-[var(--workspace-ink)] shadow-[var(--x-shadow-lift)] sm:p-7"
-        onClick={(e) => e.stopPropagation()}
-      >
-        <h3 className="mb-5 flex items-center gap-3 text-[19px] font-semibold tracking-[-0.02em]"><span className="x-icon" aria-hidden="true"><LuReceiptText /></span>{t('finance.add_expense')}</h3>
-        <form onSubmit={handleSubmit}>
+    <Modal title={t('finance.add_expense')} onClose={onCancel} busy={createMutation.isPending} wide>
+        <form onSubmit={handleSubmit} className="p-6">
           {formError && <div role="alert" className="mb-4"><FormError message={formError} /></div>}
           <div className="space-y-4">
             <div className="grid grid-cols-2 gap-4">
               <div>
-                <label className="mb-1.5 block text-xs font-medium text-[var(--workspace-muted)]">
+                <label htmlFor={`${fid}-amount`} className="mb-1.5 block text-xs font-medium text-[var(--workspace-muted)]">
                   {t('finance.amount')} *
                 </label>
-                <input
+                <input id={`${fid}-amount`}
                   type="number"
                   step="0.01"
                   min="0"
@@ -481,10 +475,10 @@ function ExpenseForm({
                 {errors.amount && <p className="text-[var(--tint-red-ink)] text-xs mt-1">{errors.amount}</p>}
               </div>
               <div>
-                <label className="mb-1.5 block text-xs font-medium text-[var(--workspace-muted)]">
+                <label htmlFor={`${fid}-currency`} className="mb-1.5 block text-xs font-medium text-[var(--workspace-muted)]">
                   {t('finance.currency')}
                 </label>
-                <select
+                <select id={`${fid}-currency`}
                   value={formData.currency}
                   onChange={(e) => setFormData({ ...formData, currency: e.target.value })}
                   className="ui-input"
@@ -497,10 +491,10 @@ function ExpenseForm({
             </div>
 
             <div>
-              <label className="mb-1.5 block text-xs font-medium text-[var(--workspace-muted)]">
+              <label htmlFor={`${fid}-date`} className="mb-1.5 block text-xs font-medium text-[var(--workspace-muted)]">
                 {t('finance.date')} *
               </label>
-              <input
+              <input id={`${fid}-date`}
                 type="date"
                 value={formData.expense_date}
                 onChange={(e) => setFormData({ ...formData, expense_date: e.target.value })}
@@ -513,10 +507,10 @@ function ExpenseForm({
             </div>
 
             <div>
-              <label className="mb-1.5 block text-xs font-medium text-[var(--workspace-muted)]">
+              <label htmlFor={`${fid}-category`} className="mb-1.5 block text-xs font-medium text-[var(--workspace-muted)]">
                 {t('finance.category')}
               </label>
-              <select
+              <select id={`${fid}-category`}
                 value={formData.category_id}
                 onChange={(e) => setFormData({ ...formData, category_id: e.target.value })}
                 className="ui-input"
@@ -531,10 +525,10 @@ function ExpenseForm({
             </div>
 
             <div>
-              <label className="mb-1.5 block text-xs font-medium text-[var(--workspace-muted)]">
+              <label htmlFor={`${fid}-payment_method`} className="mb-1.5 block text-xs font-medium text-[var(--workspace-muted)]">
                 {t('finance.payment_method')}
               </label>
-              <select
+              <select id={`${fid}-payment_method`}
                 value={formData.payment_method}
                 onChange={(e) => setFormData({ ...formData, payment_method: e.target.value })}
                 className="ui-input"
@@ -547,10 +541,10 @@ function ExpenseForm({
             </div>
 
             <div>
-              <label className="mb-1.5 block text-xs font-medium text-[var(--workspace-muted)]">
+              <label htmlFor={`${fid}-description`} className="mb-1.5 block text-xs font-medium text-[var(--workspace-muted)]">
                 {t('finance.description')}
               </label>
-              <textarea
+              <textarea id={`${fid}-description`}
                 value={formData.description}
                 onChange={(e) => setFormData({ ...formData, description: e.target.value })}
                 className="ui-input"
@@ -577,8 +571,7 @@ function ExpenseForm({
             </button>
           </div>
         </form>
-      </div>
-    </div>
+    </Modal>
   )
 }
 

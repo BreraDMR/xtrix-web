@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { useId, useRef, useState } from 'react'
 import api from '../../api/client'
 import { apiErrorMessage } from '../../api/errors'
 import { useTranslation } from '../../hooks/useTranslation'
@@ -177,14 +177,14 @@ function buildField(field: EditableField, index: number, usedKeys: Set<string>):
   }
 }
 
-function PreviewControl({ field, placeholder }: { field: EditableField; placeholder: string }) {
+function PreviewControl({ field, placeholder, labelId }: { field: EditableField; placeholder: string; labelId: string }) {
   const options = optionLabels(field)
   const inputClass = 'w-full rounded-md border bg-gray-50 px-3 py-2 text-sm dark:bg-gray-900'
   switch (field.type) {
     case 'text':
-      return <input disabled placeholder={placeholder} className={inputClass} />
+      return <input disabled aria-labelledby={labelId} placeholder={placeholder} className={inputClass} />
     case 'long_text':
-      return <textarea disabled placeholder={placeholder} rows={3} className={inputClass} />
+      return <textarea disabled aria-labelledby={labelId} placeholder={placeholder} rows={3} className={inputClass} />
     case 'single_choice':
       return (
         <div className="space-y-1.5">
@@ -210,12 +210,13 @@ function PreviewControl({ field, placeholder }: { field: EditableField; placehol
         </div>
       )
     case 'boolean':
-      return <input type="checkbox" disabled />
+      return <input type="checkbox" disabled aria-labelledby={labelId} />
   }
 }
 
 export default function TemplateEditor({ template, services, onChanged, onClose }: TemplateEditorProps) {
   const { t } = useTranslation()
+  const fid = useId()
   const [templateId, setTemplateId] = useState<number | null>(template?.id ?? null)
   const [publishedVersion, setPublishedVersion] = useState<number | null>(template?.published_version ?? null)
   const [name, setName] = useState(template?.name ?? '')
@@ -648,7 +649,7 @@ export default function TemplateEditor({ template, services, onChanged, onClose 
             ) : (
               fields.map((field) => (
                 <div key={field.uid}>
-                  <p className="text-sm font-medium">
+                  <p id={`${fid}-preview-${field.uid}`} className="text-sm font-medium">
                     {field.label.trim() || t('questionnaireEditor.label')}
                     {field.required && <span className="ml-1 text-[var(--tint-red-ink)]">*</span>}
                   </p>
@@ -656,7 +657,7 @@ export default function TemplateEditor({ template, services, onChanged, onClose 
                     <p className="mt-0.5 text-xs text-gray-500 dark:text-gray-400">{field.description.trim()}</p>
                   )}
                   <div className="mt-2">
-                    <PreviewControl field={field} placeholder={t('questionnaireEditor.answerPlaceholder')} />
+                    <PreviewControl field={field} placeholder={t('questionnaireEditor.answerPlaceholder')} labelId={`${fid}-preview-${field.uid}`} />
                   </div>
                 </div>
               ))

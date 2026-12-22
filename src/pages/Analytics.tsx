@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useId } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import { useTranslation } from '../hooks/useTranslation'
 import api from '../api/client'
@@ -19,6 +19,7 @@ import { dayEnd, dayStart, today } from '../utils/dates'
 type TabType = 'retention' | 'cohorts' | 'trends' | 'forecast' | 'services' | 'insights' | 'benchmarks' | 'sources' | 'staffLoad'
 
 export default function Analytics() {
+  const fid = useId()
   const { t } = useTranslation()
   const currency = useBusinessCurrency()
   const [activeTab, setActiveTab] = useState<TabType>('retention')
@@ -146,8 +147,8 @@ export default function Analytics() {
         <div className="ui-card p-4 rounded-lg mb-6">
           <div className="flex flex-wrap gap-4 items-end">
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1 dark:text-gray-300">{t('analytics.date_from')}</label>
-              <input
+              <label htmlFor={`${fid}-date_from`} className="block text-sm font-medium text-gray-700 mb-1 dark:text-gray-300">{t('analytics.date_from')}</label>
+              <input id={`${fid}-date_from`}
                 type="date"
                 value={dateFrom}
                 onChange={(e) => setDateFrom(e.target.value)}
@@ -155,8 +156,8 @@ export default function Analytics() {
               />
             </div>
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1 dark:text-gray-300">{t('analytics.date_to')}</label>
-              <input
+              <label htmlFor={`${fid}-date_to`} className="block text-sm font-medium text-gray-700 mb-1 dark:text-gray-300">{t('analytics.date_to')}</label>
+              <input id={`${fid}-date_to`}
                 type="date"
                 value={dateTo}
                 onChange={(e) => setDateTo(e.target.value)}
@@ -259,8 +260,8 @@ export default function Analytics() {
           <div className="ui-card p-4 rounded-lg">
             <div className="flex flex-wrap gap-4 items-end">
               <div className="flex-1">
-                <label className="block text-sm font-medium text-gray-700 mb-1 dark:text-gray-300">{t('analytics.trend_metric')}</label>
-                <select
+                <label htmlFor={`${fid}-trend_metric`} className="block text-sm font-medium text-gray-700 mb-1 dark:text-gray-300">{t('analytics.trend_metric')}</label>
+                <select id={`${fid}-trend_metric`}
                   value={trendMetric}
                   onChange={(e) => setTrendMetric(e.target.value as typeof trendMetric)}
                   className="w-full px-4 py-2 border border-gray-300 rounded-lg dark:border-gray-600"
@@ -273,8 +274,8 @@ export default function Analytics() {
                 </select>
               </div>
               <div className="flex-1">
-                <label className="block text-sm font-medium text-gray-700 mb-1 dark:text-gray-300">{t('analytics.trend_comparison')}</label>
-                <select
+                <label htmlFor={`${fid}-trend_comparison`} className="block text-sm font-medium text-gray-700 mb-1 dark:text-gray-300">{t('analytics.trend_comparison')}</label>
+                <select id={`${fid}-trend_comparison`}
                   value={trendComparison}
                   onChange={(e) => setTrendComparison(e.target.value as typeof trendComparison)}
                   className="w-full px-4 py-2 border border-gray-300 rounded-lg dark:border-gray-600"
@@ -329,8 +330,8 @@ export default function Analytics() {
           <div className="ui-card p-4 rounded-lg">
             <div className="flex flex-wrap gap-4 items-end">
               <div className="flex-1">
-                <label className="block text-sm font-medium text-gray-700 mb-1 dark:text-gray-300">{t('analytics.forecast_type')}</label>
-                <select
+                <label htmlFor={`${fid}-forecast_type`} className="block text-sm font-medium text-gray-700 mb-1 dark:text-gray-300">{t('analytics.forecast_type')}</label>
+                <select id={`${fid}-forecast_type`}
                   value={forecastType}
                   onChange={(e) => setForecastType(e.target.value as typeof forecastType)}
                   className="w-full px-4 py-2 border border-gray-300 rounded-lg dark:border-gray-600"
@@ -340,8 +341,8 @@ export default function Analytics() {
                 </select>
               </div>
               <div className="flex-1">
-                <label className="block text-sm font-medium text-gray-700 mb-1 dark:text-gray-300">{t('analytics.forecast_periods')}</label>
-                <input
+                <label htmlFor={`${fid}-forecast_periods`} className="block text-sm font-medium text-gray-700 mb-1 dark:text-gray-300">{t('analytics.forecast_periods')}</label>
+                <input id={`${fid}-forecast_periods`}
                   type="number"
                   min="1"
                   max="12"

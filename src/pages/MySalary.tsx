@@ -318,6 +318,7 @@ export default function MySalary() {
               <h2 className="text-xl font-semibold dark:text-white">{t('salary.payments')}</h2>
               <div className="flex gap-2">
                 <select
+                  aria-label={t('salary.paymentMethod')}
                   value={paymentMethodFilter}
                   onChange={(e) => setPaymentMethodFilter(e.target.value)}
                   className="px-3 py-1 text-sm border rounded-md dark:bg-gray-700 dark:border-gray-600 dark:text-white"
