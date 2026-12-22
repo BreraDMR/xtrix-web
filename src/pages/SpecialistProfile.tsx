@@ -63,7 +63,7 @@ export default function SpecialistProfile() {
       queryClient.invalidateQueries({ queryKey: ['specialist-profile'] })
       setIsEditing(false)
     } catch (err) {
-      setError(apiErrorMessage(err, 'Failed to update profile'))
+      setError(apiErrorMessage(err, t('specialistProfile.saveError')))
     } finally {
       setLoading(false)
     }

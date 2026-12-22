@@ -40,7 +40,7 @@ export default function SpecialistTypeSelector({
       setTypesData(data)
     } catch (err) {
       console.error('Failed to load specialist types:', err)
-      setError('Failed to load specialist types')
+      setError(t('specialistProfile.typesLoadError'))
     } finally {
       setLoading(false)
     }
