@@ -37,7 +37,7 @@ describe('questionnaire access in the action log', () => {
     expect(within(table).getAllByText('Questionnaire file downloaded')).toHaveLength(2)
     expect(within(table).getByText(/File: PDF of the answers/)).toBeInTheDocument()
     expect(within(table).getByText(/File: Attached file/)).toBeInTheDocument()
-    expect(within(table).getAllByText(/Visit: 11/)).toHaveLength(3)
+    expect(within(table).getAllByText(/Visit: #11/)).toHaveLength(3)
     const action = screen.getByLabelText('Action')
     expect(within(action).getByRole('option', { name: 'Questionnaire answers opened' })).toBeInTheDocument()
   })
