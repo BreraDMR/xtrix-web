@@ -51,6 +51,9 @@ export function zonedWallTimeToIso(day: string, time: string, timeZone: string):
   const [year, month, date] = day.split('-').map(Number)
   const [hour, minute] = time.split(':').map(Number)
   const wallAsUtc = Date.UTC(year, month - 1, date, hour, minute)
+  // when the clocks go back an hour happens twice: take the first one, like Date does
+  const offsetBefore = zoneOffsetMs(wallAsUtc - 24 * 60 * 60 * 1000, timeZone)
+  if (zoneOffsetMs(wallAsUtc - offsetBefore, timeZone) === offsetBefore) return new Date(wallAsUtc - offsetBefore).toISOString()
   let utc = wallAsUtc - zoneOffsetMs(wallAsUtc, timeZone)
   utc = wallAsUtc - zoneOffsetMs(utc, timeZone)
   return new Date(utc).toISOString()

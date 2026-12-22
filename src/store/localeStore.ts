@@ -38,21 +38,29 @@ if (typeof window !== 'undefined') document.documentElement.lang = initialLocale
 // the last language asked for: a slow load of an earlier choice must not win over it
 let wanted: Locale = initialLocale
 
-export const useLocaleStore = create<LocaleState>((set) => ({
+const remember = (locale: Locale) => {
+  if (typeof window !== 'undefined') localStorage.setItem('app_locale', locale)
+}
+
+export const useLocaleStore = create<LocaleState>((set, get) => ({
   locale: initialLocale,
   setLocale: (locale: Locale) => {
     wanted = locale
+    // kept before the words arrive: a page opened right after the click must already be in this language
+    remember(locale)
     const apply = () => {
       if (wanted !== locale) return
-      if (typeof window !== 'undefined') {
-        localStorage.setItem('app_locale', locale)
-        document.documentElement.lang = locale
-      }
+      if (typeof window !== 'undefined') document.documentElement.lang = locale
       set({ locale })
     }
     // the words come first, so the screen never shows a half-translated page
     if (isLocaleLoaded(locale)) apply()
-    else loadLocale(locale).then(apply, () => { /* offline: stay in the current language */ })
+    else loadLocale(locale).then(apply, () => {
+      // offline: stay in the current language
+      if (wanted !== locale) return
+      wanted = get().locale
+      remember(wanted)
+    })
   },
   getInitialLocale,
 }))
