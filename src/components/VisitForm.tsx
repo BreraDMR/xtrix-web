@@ -132,6 +132,8 @@ export default function VisitForm({ visitId, onSuccess, onCancel, initialDateSta
   const [clientsFailed, setClientsFailed] = useState(false)
   const [servicesLoading, setServicesLoading] = useState(false)
   const [servicesFailed, setServicesFailed] = useState(false)
+  const [serviceDetailsLoading, setServiceDetailsLoading] = useState(false)
+  const serviceRequest = useRef(0)
   const [services, setServices] = useState<ServiceOut[]>([])
   const [availableSpecialists, setAvailableSpecialists] = useState<ServiceSpecialistOut[]>([])
   const [itemsMode, setItemsMode] = useState(false)
@@ -505,70 +507,76 @@ export default function VisitForm({ visitId, onSuccess, onCancel, initialDateSta
   const handleServiceChange = async (serviceId: string) => {
     const selectedServiceId = serviceId ? parseInt(serviceId) : undefined
     const selectedService = services.find(s => s.id === selectedServiceId)
-    
-    const updates: Partial<VisitData> = {
-      service_id: selectedServiceId,
-    }
+    const request = ++serviceRequest.current
 
-    if (selectedService) {
-      try {
-        const { data: serviceDetails } = await api.get<ServiceOut>(`/services/${selectedServiceId}`)
-        const specialists = specialistsFor(serviceDetails)
-        setAvailableSpecialists(specialists)
-        if (!specialists.find((s) => s.id === formData.specialist_id)) {
-          updates.specialist_id = specialists[0].id
+    // Everything the list already knows goes in at once: the choice must not wait for the details
+    // request, and fields changed while it runs must not be overwritten by a stale copy of the form.
+    setFormData((prev) => {
+      const previous = services.find(s => s.id === prev.service_id)
+      const updates: Partial<VisitData> = { service_id: selectedServiceId }
+      if (selectedService) {
+        if (selectedService.price != null && prev.price === undefined && !existingPricesUnknown.current) {
+          updates.price = selectedService.price
         }
-      } catch (error) {
-        console.error('Failed to load service specialists:', error)
-        // the list item has the service's own specialist too
-        setAvailableSpecialists(specialistsFor({ ...selectedService, specialists: null }))
-        updates.specialist_id = selectedService.specialist_id
-      }
-
-      if (selectedService.price != null && formData.price === undefined && !existingPricesUnknown.current) {
-        updates.price = selectedService.price
-      }
-
-      const previousName = services.find(s => s.id === formData.service_id)?.name
-      if (selectedService.name && (!formData.service_name || formData.service_name === previousName)) {
-        updates.service_name = selectedService.name
-      }
-
-      if (selectedService.duration_minutes && formData.date_start) {
-        const calculatedDateEnd = calculateDateEnd(formData.date_start, selectedService.duration_minutes, true)
-        if (calculatedDateEnd) {
-          updates.date_end = calculatedDateEnd
+        if (selectedService.name && (!prev.service_name || prev.service_name === previous?.name)) {
+          updates.service_name = selectedService.name
+        }
+        if (selectedService.duration_minutes && prev.date_start) {
+          const calculatedDateEnd = calculateDateEnd(prev.date_start, selectedService.duration_minutes, true)
+          if (calculatedDateEnd) {
+            updates.date_end = calculatedDateEnd
+          }
+        }
+      } else {
+        if (!prev.service_name || prev.service_name === previous?.name) {
+          updates.service_name = undefined
+        }
+        if (!prev.price || prev.price === previous?.price) {
+          updates.price = undefined
         }
       }
-    } else {
+      return { ...prev, ...updates }
+    })
+
+    if (!selectedService) {
+      setServiceDetailsLoading(false)
       setAvailableSpecialists([])
-      
-      if (!formData.service_name || formData.service_name === services.find(s => s.id === formData.service_id)?.name) {
-        updates.service_name = undefined
-      }
-      if (!formData.price || formData.price === services.find(s => s.id === formData.service_id)?.price) {
-        updates.price = undefined
-      }
+      return
     }
 
-    setFormData({ ...formData, ...updates })
+    setServiceDetailsLoading(true)
+    let specialists: ServiceSpecialistOut[]
+    try {
+      const { data: serviceDetails } = await api.get<ServiceOut>(`/services/${selectedServiceId}`)
+      specialists = specialistsFor(serviceDetails)
+    } catch (error) {
+      console.error('Failed to load service specialists:', error)
+      // the list item has the service's own specialist too
+      specialists = specialistsFor({ ...selectedService, specialists: null })
+    }
+    // a later choice wins over an answer that came back late
+    if (request !== serviceRequest.current) return
+    setAvailableSpecialists(specialists)
+    setFormData((prev) => specialists.find((s) => s.id === prev.specialist_id)
+      ? prev
+      : { ...prev, specialist_id: specialists[0].id })
+    setServiceDetailsLoading(false)
   }
 
   const handleDateStartChange = (dateStart: string) => {
     startInstant.current = null
     const updates: Partial<VisitData> = { date_start: dateStart }
 
-    if (formData.service_id) {
-      const selectedService = services.find(s => s.id === formData.service_id)
+    setFormData((prev) => {
+      const selectedService = prev.service_id ? services.find(s => s.id === prev.service_id) : undefined
       if (selectedService?.duration_minutes) {
         const calculatedDateEnd = calculateDateEnd(dateStart, selectedService.duration_minutes, true)
         if (calculatedDateEnd) {
-          updates.date_end = calculatedDateEnd
+          return { ...prev, ...updates, date_end: calculatedDateEnd }
         }
       }
-    }
-
-    setFormData({ ...formData, ...updates })
+      return { ...prev, ...updates }
+    })
   }
 
   const resetGift = () => {
@@ -640,7 +648,7 @@ export default function VisitForm({ visitId, onSuccess, onCancel, initialDateSta
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
-    if (clientsLoading || clientsFailed || servicesLoading || servicesFailed) return
+    if (clientsLoading || clientsFailed || servicesLoading || servicesFailed || serviceDetailsLoading) return
     if (submitting.current || visitSaved.current) return
     setFormError('')
     setFieldErrors({})
@@ -840,7 +848,7 @@ export default function VisitForm({ visitId, onSuccess, onCancel, initialDateSta
         {...invalid('service_name')}
         type="text"
         value={formData.service_name || ''}
-        onChange={(e) => setFormData({ ...formData, service_name: e.target.value })}
+        onChange={(e) => setFormData((prev) => ({ ...prev, service_name: e.target.value }))}
         className="ui-input"
       />
       {fieldError('service_name')}
@@ -972,7 +980,7 @@ export default function VisitForm({ visitId, onSuccess, onCancel, initialDateSta
               id={fid('client_id')}
               {...invalid('client_id')}
               value={formData.client_id}
-              onChange={(e) => setFormData({ ...formData, client_id: parseInt(e.target.value) })}
+              onChange={(e) => setFormData((prev) => ({ ...prev, client_id: parseInt(e.target.value) }))}
               required
               className="ui-input"
             >
@@ -1162,7 +1170,7 @@ export default function VisitForm({ visitId, onSuccess, onCancel, initialDateSta
             id={fid('specialist_id')}
             {...invalid('specialist_id')}
             value={formData.specialist_id}
-            onChange={(e) => setFormData({ ...formData, specialist_id: parseInt(e.target.value) })}
+            onChange={(e) => setFormData((prev) => ({ ...prev, specialist_id: parseInt(e.target.value) }))}
             required
             className="ui-input"
           >
@@ -1202,7 +1210,7 @@ export default function VisitForm({ visitId, onSuccess, onCancel, initialDateSta
               type="datetime-local"
               style={{ minWidth: 0, maxWidth: '100%' }}
               value={formData.date_end || ''}
-              onChange={(e) => { endInstant.current = null; setFormData({ ...formData, date_end: e.target.value }) }}
+              onChange={(e) => { endInstant.current = null; setFormData((prev) => ({ ...prev, date_end: e.target.value })) }}
               className="ui-input"
             />
             {fieldError('date_end')}
@@ -1228,7 +1236,7 @@ export default function VisitForm({ visitId, onSuccess, onCancel, initialDateSta
               step="0.01"
               value={formData.price ?? ''}
               onChange={(e) =>
-                setFormData({ ...formData, price: e.target.value ? parseFloat(e.target.value) : undefined })
+                setFormData((prev) => ({ ...prev, price: e.target.value ? parseFloat(e.target.value) : undefined }))
               }
               className="ui-input"
             />
@@ -1243,11 +1251,11 @@ export default function VisitForm({ visitId, onSuccess, onCancel, initialDateSta
             value={formData.status}
             onChange={(e) => {
               const newStatus = e.target.value
-              setFormData({
-                ...formData,
+              setFormData((prev) => ({
+                ...prev,
                 status: newStatus,
-                payment_method: newStatus === 'completed' ? formData.payment_method : undefined
-              })
+                payment_method: newStatus === 'completed' ? prev.payment_method : undefined
+              }))
             }}
             className="ui-input"
           >
@@ -1271,7 +1279,7 @@ export default function VisitForm({ visitId, onSuccess, onCancel, initialDateSta
             id={fid('payment_method')}
             {...invalid('payment_method')}
             value={formData.payment_method || ''}
-            onChange={(e) => setFormData({ ...formData, payment_method: e.target.value || undefined })}
+            onChange={(e) => setFormData((prev) => ({ ...prev, payment_method: e.target.value || undefined }))}
             required={!!amountDue}
             className="ui-input"
           >
@@ -1293,7 +1301,7 @@ export default function VisitForm({ visitId, onSuccess, onCancel, initialDateSta
           id={fid('note')}
           {...invalid('note')}
           value={formData.note || ''}
-          onChange={(e) => setFormData({ ...formData, note: e.target.value })}
+          onChange={(e) => setFormData((prev) => ({ ...prev, note: e.target.value }))}
           rows={3}
           className="ui-input"
         />
@@ -1533,7 +1541,7 @@ export default function VisitForm({ visitId, onSuccess, onCancel, initialDateSta
         </Button>
         <Button
           type="submit"
-          disabled={loading || clientsLoading || clientsFailed || servicesLoading || servicesFailed || Boolean(seriesNote)}
+          disabled={loading || clientsLoading || clientsFailed || servicesLoading || servicesFailed || serviceDetailsLoading || Boolean(seriesNote)}
         >
           {loading ? (
             <>
