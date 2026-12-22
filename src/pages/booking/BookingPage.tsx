@@ -30,6 +30,7 @@ import type {
 } from '../../api/types'
 import SaveToCabinet from '../../components/visitor/SaveToCabinet'
 import { formatCurrency, type Currency } from '../../utils/currency'
+import { linkUtm, reportFunnelStep, type FunnelStep } from './funnel'
 import StatusBadge from '../../ui/StatusBadge'
 
 type BookingStep = 'service' | 'staff' | 'time' | 'waitlist' | 'contact' | 'summary' | 'done'
@@ -218,6 +219,14 @@ export default function BookingPage() {
   const [submitError, setSubmitError] = useState<unknown>(null)
   const [result, setResult] = useState<PublicBookingOut | null>(null)
   const submitLock = useRef(false)
+  const utm = linkUtm(searchParams)
+  // R20: each step once per page load, nothing kept in the browser
+  const reportedSteps = useRef(new Set<FunnelStep>())
+  const reportStep = (funnelStep: FunnelStep) => {
+    if (!slug || reportedSteps.current.has(funnelStep)) return
+    reportedSteps.current.add(funnelStep)
+    reportFunnelStep(slug, funnelStep, utm.utm_source)
+  }
 
   const businessQuery = useQuery<PublicBusinessOut>({
     queryKey: ['public-booking', slug, 'business'],
@@ -230,6 +239,10 @@ export default function BookingPage() {
   })
 
   const business = businessQuery.data
+  useEffect(() => {
+    if (business) reportStep('opened')
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- once, when the salon page is there
+  }, [business])
   const presetServiceId = Number(searchParams.get('service'))
   const presetApplied = useRef(false)
   const servicesQuery = useQuery<PublicServiceOut[]>({
@@ -248,7 +261,9 @@ export default function BookingPage() {
     if (!match) return
     presetApplied.current = true
     setSelectedServices([match])
+    reportStep('service')
     setStep('staff')
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- reportStep only adds to a ref
   }, [presetServiceId, servicesQuery.data])
 
   const selectedServiceIds = selectedServices.map((service) => service.id)
@@ -334,6 +349,7 @@ export default function BookingPage() {
 
   const handleServicesContinue = () => {
     if (selectedServices.length === 0) return
+    reportStep('service')
     setStep('staff')
   }
 
@@ -362,6 +378,7 @@ export default function BookingPage() {
     }
     setSelectedSlot(slot)
     setSubmitError(null)
+    reportStep('time')
     setStep('contact')
   }
 
@@ -403,6 +420,7 @@ export default function BookingPage() {
       marketing_consent: details.marketingConsent,
       processing_consent: details.processingConsent,
       client_request_id: id,
+      ...utm,
       ...(Object.keys(answers).length > 0 ? { fields: answers } : {}),
     }
 

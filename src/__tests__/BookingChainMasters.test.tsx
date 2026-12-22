@@ -91,7 +91,7 @@ describe('a chain with a master per service', () => {
     // the polish master is only known once the booking lands
     expect(await screen.findByText('Mia Master + Any available master')).toBeInTheDocument()
     await userEvent.click(screen.getByRole('button', { name: 'Confirm booking' }))
-    const body = vi.mocked(api.post).mock.calls[0][1] as Record<string, unknown>
+    const body = vi.mocked(api.post).mock.calls.find(([url]) => String(url).endsWith('/bookings'))![1] as Record<string, unknown>
     expect(body.service_ids).toEqual([1, 2])
     expect(body.staff_ids).toEqual([3, null])
     expect(body).not.toHaveProperty('staff_id')
@@ -127,7 +127,7 @@ describe('a chain with a master per service', () => {
     )
     await userEvent.click(screen.getByRole('button', { name: 'Continue' }))
     await userEvent.click(await screen.findByRole('button', { name: 'Confirm booking' }))
-    const body = vi.mocked(api.post).mock.calls[0][1] as Record<string, unknown>
+    const body = vi.mocked(api.post).mock.calls.find(([url]) => String(url).endsWith('/bookings'))![1] as Record<string, unknown>
     expect(body.staff_ids).toEqual([3, 7])
     expect(body.parallel).toEqual([false, true])
   })
