@@ -374,6 +374,11 @@ export type TranslationKey =
   | 'business.publicBooking.setupServices'
   | 'business.publicBooking.setupSchedule'
   | 'business.publicBooking.disabledHint'
+  | 'business.publicBooking.embedTitle'
+  | 'business.publicBooking.embedHint'
+  | 'business.publicBooking.embedCode'
+  | 'business.publicBooking.embedCopy'
+  | 'business.publicBooking.embedFrameTitle'
   | 'business.publicBooking.enabledNotReady'
   | 'booking.title'
   | 'booking.servicesTitle'
@@ -3570,6 +3575,11 @@ const translations: Record<TranslationKey, Record<Locale, string>> = {
   "business.publicBooking.scheduleMissing": {"en": "The master has no working hours", "ru": "У мастера нет рабочего графика", "cs": "Specialista nemá pracovní rozvrh", "pl": "Specjalista nie ma grafiku pracy", "de": "Der Spezialist hat keinen Arbeitsplan"},
   "business.publicBooking.setupServices": {"en": "Set up services", "ru": "Настроить услуги", "cs": "Nastavit služby", "pl": "Skonfiguruj usługi", "de": "Leistungen einrichten"},
   "business.publicBooking.setupSchedule": {"en": "Set up working hours", "ru": "Настроить график", "cs": "Nastavit rozvrh", "pl": "Skonfiguruj grafik", "de": "Arbeitsplan einrichten"},
+  'business.publicBooking.embedTitle': { en: 'Booking on your website', ru: 'Запись на вашем сайте', cs: 'Rezervace na vašem webu', pl: 'Rezerwacja na Twojej stronie', de: 'Buchung auf Ihrer Website' },
+  'business.publicBooking.embedHint': { en: 'Paste this code into a page of your site: guests book without leaving it.', ru: 'Вставьте этот код на страницу своего сайта: гости запишутся, не уходя с него.', cs: 'Vložte tento kód na stránku svého webu: hosté se objednají, aniž by z něj odešli.', pl: 'Wklej ten kod na stronę swojej witryny: goście zarezerwują wizytę, nie opuszczając jej.', de: 'Fügen Sie diesen Code in eine Seite Ihrer Website ein: Gäste buchen, ohne sie zu verlassen.' },
+  'business.publicBooking.embedCode': { en: 'Code for your website', ru: 'Код для вашего сайта', cs: 'Kód pro váš web', pl: 'Kod dla Twojej strony', de: 'Code für Ihre Website' },
+  'business.publicBooking.embedCopy': { en: 'Copy code', ru: 'Скопировать код', cs: 'Zkopírovat kód', pl: 'Kopiuj kod', de: 'Code kopieren' },
+  'business.publicBooking.embedFrameTitle': { en: 'online booking', ru: 'онлайн-запись', cs: 'online rezervace', pl: 'rezerwacja online', de: 'Online-Buchung' },
   "business.publicBooking.disabledHint": {"en": "Guests opening the link see that booking is unavailable.", "ru": "Гости по ссылке увидят, что запись недоступна.", "cs": "Hosté přes odkaz uvidí, že rezervace není dostupná.", "pl": "Goście, którzy otworzą link, zobaczą, że rezerwacja jest niedostępna.", "de": "Gäste, die den Link öffnen, sehen, dass die Buchung nicht verfügbar ist."},
   "business.publicBooking.enabledNotReady": {"en": "The link is on, but guests won't see any free times until the checklist is complete.", "ru": "Ссылка включена, но свободных окон не будет, пока не выполнены условия выше.", "cs": "Odkaz je zapnutý, ale hosté neuvidí volné termíny, dokud nebudou podmínky splněné.", "pl": "Link jest włączony, ale goście nie zobaczą wolnych terminów, dopóki warunki nie zostaną spełnione.", "de": "Der Link ist aktiviert, aber Gäste sehen keine freien Termine, bis die Voraussetzungen erfüllt sind."},
   "booking.title": {"en": "Online booking", "ru": "Онлайн-запись", "cs": "Online rezervace", "pl": "Rezerwacja online", "de": "Online-Buchung"},

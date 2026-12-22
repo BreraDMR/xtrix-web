@@ -1,4 +1,5 @@
 import { useTranslation } from '../hooks/useTranslation'
+import BookingEmbedCode from '../components/business/BookingEmbedCode'
 import { useEffect, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
@@ -169,7 +170,7 @@ export default function Business() {
               <AssistantInfo business={business} />
             </div>
           </div>
-          <PublicBookingCard />
+          <PublicBookingCard salonName={business?.name ?? ''} />
           {user?.role === 'business_owner' && <StripeConnectCard />}
           {user?.role === 'business_owner' && <ChannelAccountsCard />}
           {user?.role === 'business_owner' && <SalonsCard />}
@@ -216,7 +217,7 @@ function AssistantInfo({ business }: { business: BusinessOut }) {
   )
 }
 
-function PublicBookingCard() {
+function PublicBookingCard({ salonName }: { salonName: string }) {
   const { t } = useTranslation()
   const currency = useBusinessCurrency()
   const queryClient = useQueryClient()
@@ -381,6 +382,7 @@ function PublicBookingCard() {
           {!settings.is_enabled && (
             <p className="mt-2 text-sm text-gray-500 dark:text-gray-400">{t('business.publicBooking.disabledHint')}</p>
           )}
+          <BookingEmbedCode slug={settings.slug} salonName={salonName} />
 
           <ul className="mt-4 space-y-2 text-sm">
             <li className="flex items-start gap-2">
