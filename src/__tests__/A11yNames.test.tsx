@@ -48,7 +48,9 @@ describe('accessible names and keyboard reach', () => {
     expect(day).toHaveAttribute('aria-pressed', 'false')
     day.focus()
     await userEvent.keyboard('{Enter}')
-    expect(day).toHaveAttribute('aria-pressed', 'true')
+    // the day opens the new visit form in place of the grid; back on the grid the day stays chosen
+    await userEvent.click(await screen.findByRole('button', { name: /Back to calendar/i }))
+    expect(screen.getByRole('button', { name: /15 October 2026/ })).toHaveAttribute('aria-pressed', 'true')
   })
 
   it('names the close button of the salary editor', () => {
