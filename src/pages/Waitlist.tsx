@@ -8,7 +8,9 @@ import LoadingSpinner from '../components/LoadingSpinner'
 import QueryError from '../components/QueryError'
 import TablePagination from '../components/TablePagination'
 import { INTL_LOCALE } from '../components/booking/intl'
+import { useMyPermissions } from '../hooks/useMyPermissions'
 import { useTranslation } from '../hooks/useTranslation'
+import { useAuthStore } from '../store/authStore'
 import type { TranslationKey } from '../i18n/translations'
 import type { ServiceOut, WaitlistEntryOut, WaitlistPage } from '../api/types'
 import StatusBadge, { type StatusTone } from '../ui/StatusBadge'
@@ -62,6 +64,11 @@ function formatDateRange(entry: WaitlistEntryOut, locale: Locale) {
 export default function Waitlist() {
   const { t, locale } = useTranslation()
   const queryClient = useQueryClient()
+  const { user } = useAuthStore()
+  // W61: staff reach this screen through a role; "visits: view" reads the requests, only "edit" closes them
+  const isStaff = user?.role === 'employee' || (user?.role === 'specialist' && !!user.employer_id)
+  const myPermissions = useMyPermissions(user?.id, isStaff).data
+  const canClose = !isStaff || myPermissions?.sections.visits === 'edit'
 
   const [status, setStatus] = useState('active')
   const [serviceId, setServiceId] = useState('')
@@ -235,7 +242,9 @@ export default function Waitlist() {
                   <tr key={entry.id} className="align-top">
                     <td className="px-4 py-3">
                       <p className="font-medium">{entry.full_name}</p>
-                      <p className="mt-0.5 text-xs text-slate-500 dark:text-gray-400">{entry.email}</p>
+                      {entry.email && (
+                        <p className="mt-0.5 text-xs text-slate-500 dark:text-gray-400">{entry.email}</p>
+                      )}
                       {entry.phone && (
                         <p className="text-xs text-slate-500 dark:text-gray-400">{entry.phone}</p>
                       )}
@@ -273,7 +282,7 @@ export default function Waitlist() {
                       {formatDateTime(entry.created_at, locale)}
                     </td>
                     <td className="px-4 py-3 text-right">
-                      {entry.status === 'active' && (
+                      {entry.status === 'active' && canClose && (
                         <button
                           type="button"
                           disabled={cancelEntry.isPending}

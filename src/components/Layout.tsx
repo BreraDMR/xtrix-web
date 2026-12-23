@@ -113,7 +113,9 @@ export default function Layout() {
   const myPermissions = useMyPermissions(user?.id, isStaff).data
   const managesSchedule = managesBusiness || user?.role === 'specialist'
   const managesQuestionnaires = managesBusiness || (user?.role === 'specialist' && !user.employer_id)
+  // W61: a role (not the old checkboxes) whose "visits" section is open shows the waitlist to staff
   const managesWaitlist = managesBusiness || (user?.role === 'specialist' && !user.employer_id)
+    || (isStaff && !!myPermissions?.role && (myPermissions.sections.visits ?? 'none') !== 'none')
   const canReadAudit = managesBusiness || (user?.role === 'specialist' && !user.employer_id)
   const canImport = canImportData(user)
   const primaryItems = [
