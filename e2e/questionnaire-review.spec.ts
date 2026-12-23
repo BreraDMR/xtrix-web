@@ -97,6 +97,7 @@ for (const [language, theme, width] of [['en', 'light', 1280], ['ru', 'dark', 37
       await guest.locator('div.rounded-xl').filter({ hasText: 'Hair length' }).locator('input').fill('Short bob')
       await guest.locator('div.rounded-xl').filter({ hasText: 'Booked with us before?' })
         .getByRole('radio', { name: 'No' }).check()
+      await guest.getByRole('checkbox', { name: /including health data/i }).check()
       await guest.getByRole('button', { name: 'Send answers' }).click()
       await expect(guest.getByRole('heading', { name: 'Thank you' })).toBeVisible()
     } finally {

@@ -2615,6 +2615,8 @@ export type TranslationKey =
   | 'questionnairePage.version'
   | 'questionnairePage.validUntil'
   | 'questionnairePage.draftHint'
+  | 'questionnairePage.healthConsent'
+  | 'questionnairePage.error.consentRequired'
   | 'questionnairePage.required'
   | 'questionnairePage.yes'
   | 'questionnairePage.no'
@@ -6879,6 +6881,20 @@ const translations: Record<TranslationKey, Record<Locale, string>> = {
   },
   'questionnairePage.version': { en: 'Version', ru: 'Версия', cs: 'Verze', pl: 'Wersja', de: 'Version' },
   'questionnairePage.validUntil': { en: 'Valid until', ru: 'Действует до', cs: 'Platný do', pl: 'Ważny do', de: 'Gültig bis' },
+  'questionnairePage.healthConsent': {
+    en: 'I agree that the salon processes the data from this questionnaire, including health data, to provide the service. I can withdraw this consent at any time by contacting the salon.',
+    ru: 'Даю согласие салону на обработку данных из этой анкеты, включая данные о здоровье, для оказания услуги. Согласие можно в любой момент отозвать, обратившись в салон.',
+    cs: 'Souhlasím, aby salon zpracoval údaje z tohoto dotazníku, včetně údajů o zdraví, pro poskytnutí služby. Souhlas mohu kdykoli odvolat u salonu.',
+    pl: 'Wyrażam zgodę na przetwarzanie przez salon danych z tej ankiety, w tym danych o zdrowiu, w celu wykonania usługi. Zgodę mogę w każdej chwili wycofać, kontaktując się z salonem.',
+    de: 'Ich willige ein, dass der Salon die Angaben aus diesem Fragebogen, einschließlich Gesundheitsdaten, zur Erbringung der Leistung verarbeitet. Ich kann diese Einwilligung jederzeit gegenüber dem Salon widerrufen.',
+  },
+  'questionnairePage.error.consentRequired': {
+    en: 'Tick the consent to send the questionnaire.',
+    ru: 'Чтобы отправить анкету, отметьте согласие.',
+    cs: 'Pro odeslání dotazníku zaškrtněte souhlas.',
+    pl: 'Aby wysłać ankietę, zaznacz zgodę.',
+    de: 'Bitte stimmen Sie zu, um den Fragebogen zu senden.',
+  },
   'questionnairePage.draftHint': {
     en: 'Answers are kept in this browser tab until you send them.',
     ru: 'Ответы сохраняются в этой вкладке браузера до отправки.',
