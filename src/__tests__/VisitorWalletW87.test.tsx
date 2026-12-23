@@ -58,6 +58,6 @@ it('offers a retry when the wallet cannot be loaded', async () => {
   renderVisitor(routes, '/visitor/wallet')
   expect(await screen.findByRole('alert')).toBeInTheDocument()
   fail = false
-  await userEvent.click(screen.getByRole('button', { name: 'Try again' }))
+  await userEvent.click(screen.getByRole('button', { name: 'Retry' }))
   expect(await screen.findByText('No points or certificates yet.')).toBeInTheDocument()
 })

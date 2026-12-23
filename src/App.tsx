@@ -63,6 +63,7 @@ const VisitorVisits = lazy(() => import('./pages/visitor/VisitorVisits'))
 const VisitorVisit = lazy(() => import('./pages/visitor/VisitorVisit'))
 const VisitorClaim = lazy(() => import('./pages/visitor/VisitorClaim'))
 const VisitorProfile = lazy(() => import('./pages/visitor/VisitorProfile'))
+const VisitorWallet = lazy(() => import('./pages/visitor/VisitorWallet'))
 const VisitorEmailChange = lazy(() => import('./pages/visitor/VisitorEmailChange'))
 const VisitorForgotPassword = lazy(() => import('./pages/visitor/VisitorAuth').then((m) => ({ default: m.VisitorForgotPassword })))
 const VisitorLogin = lazy(() => import('./pages/visitor/VisitorAuth').then((m) => ({ default: m.VisitorLogin })))
@@ -102,6 +103,7 @@ function App() {
         <Route path="/visitor/visits/:visitId" element={<RequireVisitor><VisitorVisit /></RequireVisitor>} />
         <Route path="/visitor/claim" element={<VisitorClaim />} />
         <Route path="/visitor/profile" element={<RequireVisitor><VisitorProfile /></RequireVisitor>} />
+        <Route path="/visitor/wallet" element={<RequireVisitor><VisitorWallet /></RequireVisitor>} />
         <Route path="/visitor/email-change" element={<VisitorEmailChange />} />
         <Route path="/visitor/login" element={<VisitorLogin />} />
         <Route path="/visitor/signup" element={<VisitorSignup />} />
