@@ -7,6 +7,7 @@ import { apiErrorMessage } from '../api/errors'
 import type { ClientPage, Schema } from '../api/types'
 import QueryError from '../components/QueryError'
 import { useTranslation } from '../hooks/useTranslation'
+import type { TranslationKey } from '../i18n/translations'
 import Button from '../ui/Button'
 import StatusBadge from '../ui/StatusBadge'
 
@@ -88,7 +89,8 @@ export default function Inbox() {
     setError('')
     try {
       const { data } = await request()
-      if (data.status !== 'sent') setError(`${t('inbox.notSent')} ${data.error ?? data.status}`)
+      if (data.error === 'instagram_window_closed') setError(t('inbox.instagramWindowClosed'))
+      else if (data.status !== 'sent') setError(`${t('inbox.notSent')} ${data.error ?? data.status}`)
       setText('')
       setEditing(null)
       setPreview(null)
@@ -207,6 +209,7 @@ export default function Inbox() {
                     <span className="min-w-0 flex-1 truncate text-sm font-medium text-[var(--workspace-ink)]">
                       {item.client_name ?? item.title}
                     </span>
+                    <StatusBadge tone="neutral">{t(`channels.channel.${item.channel}` as TranslationKey, item.channel)}</StatusBadge>
                     {item.client_id === null && <StatusBadge tone="info">{t('inbox.lead')}</StatusBadge>}
                     {item.unread > 0 && <StatusBadge tone="accent">{item.unread}</StatusBadge>}
                   </span>

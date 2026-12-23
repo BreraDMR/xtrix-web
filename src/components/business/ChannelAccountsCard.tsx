@@ -19,13 +19,13 @@ type Provider = Schema<'ChannelProviderOut'>
 type TestResult = Schema<'ChannelAccountTestOut'>
 
 // keys typed once and never shown again: these fields hide what is typed
-const SECRET_FIELDS = new Set(['password', 'auth_token', 'bot_token', 'application_token'])
+const SECRET_FIELDS = new Set(['password', 'auth_token', 'bot_token', 'application_token', 'access_token', 'app_secret'])
 const STATUS_TONE: Record<string, StatusTone> = { verified: 'success', unverified: 'warning', failed: 'danger' }
 const ACCOUNTS_KEY = ['channel-accounts']
 // names from the api; an unknown one shows as it is
 const label = (prefix: string, value: string) => `channels.${prefix}.${value}` as TranslationKey
 
-// The salon's own SMTP, Twilio number or Telegram bot. Client messages leave through an account only
+// The salon's own SMTP, Twilio number, Telegram bot or Instagram account (C12). Client messages leave through an account only
 // after the owner's test message went through; until then the platform sends as before.
 export default function ChannelAccountsCard() {
   const { t } = useTranslation()
@@ -133,9 +133,19 @@ export default function ChannelAccountsCard() {
                 {account.delivery_report_url && (
                   <div className="mt-2 grid gap-1">
                     <label htmlFor={`channel-report-${account.id}`} className="text-xs text-[var(--workspace-muted)]">
-                      {t(account.provider === 'twilio' ? 'channels.webhookUrl' : 'channels.reportUrl')}
+                      {t(account.provider === 'twilio' ? 'channels.webhookUrl'
+                        : account.provider === 'meta_instagram' ? 'channels.instagramWebhookUrl' : 'channels.reportUrl')}
                     </label>
                     <Input id={`channel-report-${account.id}`} readOnly value={account.delivery_report_url}
+                      onFocus={(event) => event.currentTarget.select()} />
+                  </div>
+                )}
+                {account.webhook_verify_token && (
+                  <div className="mt-2 grid gap-1">
+                    <label htmlFor={`channel-verify-${account.id}`} className="text-xs text-[var(--workspace-muted)]">
+                      {t('channels.verifyToken')}
+                    </label>
+                    <Input id={`channel-verify-${account.id}`} readOnly value={account.webhook_verify_token}
                       onFocus={(event) => event.currentTarget.select()} />
                   </div>
                 )}

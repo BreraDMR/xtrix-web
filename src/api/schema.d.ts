@@ -8335,7 +8335,7 @@ export interface components {
              * Channel
              * @enum {string}
              */
-            channel: "email" | "sms" | "whatsapp" | "telegram";
+            channel: "email" | "sms" | "whatsapp" | "telegram" | "instagram";
             /** Credentials */
             credentials: {
                 [key: string]: string;
@@ -8344,7 +8344,7 @@ export interface components {
              * Provider
              * @enum {string}
              */
-            provider: "smtp" | "twilio" | "bulkgate" | "telegram_bot";
+            provider: "smtp" | "twilio" | "bulkgate" | "telegram_bot" | "meta_instagram";
             /** Sender */
             sender: string;
         };
@@ -8366,6 +8366,8 @@ export interface components {
             sender: string;
             /** Status */
             status: string;
+            /** Webhook Verify Token */
+            webhook_verify_token?: string | null;
             /** Whatsapp Templates */
             whatsapp_templates?: {
                 [key: string]: components["schemas"]["WhatsAppTemplate"];
