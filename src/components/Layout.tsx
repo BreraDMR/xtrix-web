@@ -116,6 +116,9 @@ export default function Layout() {
   const managesWaitlist = managesBusiness || (user?.role === 'specialist' && !user.employer_id)
   const canReadAudit = managesBusiness || (user?.role === 'specialist' && !user.employer_id)
   const canImport = canImportData(user)
+  // W50: a role (not the old checkboxes) may open campaigns and the notifications screen to staff
+  const roleOpens = (section: 'campaigns' | 'settings') =>
+    isStaff && !!myPermissions?.role && (myPermissions.sections[section] ?? 'none') !== 'none'
   const primaryItems = [
     { path: '/app', label: t('nav.dashboard') },
     { path: '/app/calendar', label: t('nav.calendar') },
@@ -136,7 +139,7 @@ export default function Layout() {
       { path: '/app/inventory', label: t('nav.inventory') },
       ...(isOn('loyalty') ? [{ path: '/app/loyalty', label: t('nav.loyalty') }] : []),
     ] : []),
-    ...(managesBusiness && !access?.pilot_mode && isOn('campaigns') ? [{ path: '/app/campaigns', label: t('nav.campaigns') }] : []),
+    ...((managesBusiness || roleOpens('campaigns')) && !access?.pilot_mode && isOn('campaigns') ? [{ path: '/app/campaigns', label: t('nav.campaigns') }] : []),
   ]
   // money and history pages people open now and then, not every day
   const reportItems = [
@@ -150,7 +153,8 @@ export default function Layout() {
   const systemItems = [
     ...(managesBusiness ? [{ path: '/app/business', label: t('nav.business') }] : []),
     ...(managesBusiness || (user?.role === 'specialist' && !user.employer_id) ? [{ path: '/app/subscription', label: t('nav.subscription') }] : []),
-    ...(!access?.pilot_mode && (managesBusiness || (user?.role === 'specialist' && !user.employer_id)) ? [{ path: '/app/notifications', label: t('nav.notifications') }] : []),
+    ...(!access?.pilot_mode && (managesBusiness || (user?.role === 'specialist' && !user.employer_id)
+      || roleOpens('settings') || roleOpens('campaigns')) ? [{ path: '/app/notifications', label: t('nav.notifications') }] : []),
     ...(canImport ? [{ path: '/app/import', label: t('nav.import') }] : []),
     // only people someone pays have a salary - a solo specialist works for themselves
     ...(user?.role === 'employee' || (user?.role === 'specialist' && user.employer_id) ? [{ path: '/app/my-salary', label: t('nav.my_salary') }] : []),

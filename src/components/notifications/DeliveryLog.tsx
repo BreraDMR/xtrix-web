@@ -40,7 +40,8 @@ const statusTone = (status: string): StatusTone => {
   return 'neutral'
 }
 
-export default function DeliveryLog() {
+// readOnly (W50): a role that may read the log but not resend
+export default function DeliveryLog({ readOnly = false }: { readOnly?: boolean }) {
   const { t, locale } = useTranslation()
   const queryClient = useQueryClient()
   const [status, setStatus] = useState('')
@@ -187,7 +188,7 @@ export default function DeliveryLog() {
                         </p>
                       )}
                     </div>
-                    {row.retryable && (
+                    {row.retryable && !readOnly && (
                       <button
                         type="button"
                         disabled={retry.isPending}
