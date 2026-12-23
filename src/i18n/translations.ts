@@ -3146,6 +3146,17 @@ export type TranslationKey =
   | 'audit.action.paymentRefunded'
   | 'audit.action.questionnaireSubmitted'
   | 'audit.action.clientUpdated'
+  | 'audit.action.visitTipChanged'
+  | 'audit.action.clientErased'
+  | 'audit.action.ownerAdded'
+  | 'audit.action.ownerRemoved'
+  | 'audit.action.superOwnerChanged'
+  | 'audit.field.tipAmount'
+  | 'audit.field.contacts'
+  | 'audit.field.anonymised'
+  | 'audit.field.filesRemoved'
+  | 'audit.field.ownerUserId'
+  | 'audit.field.previousOwnerUserId'
   | 'audit.entity.visit'
   | 'audit.entity.payment'
   | 'audit.entity.questionnaire'
@@ -8153,6 +8164,17 @@ const translations: Record<TranslationKey, Record<Locale, string>> = {
   'audit.value.manualRefund': { en: 'Manual refund', ru: 'Ручной возврат', cs: 'Ruční vrácení', pl: 'Zwrot ręczny', de: 'Manuelle Rückerstattung' },
   'audit.value.refundDue': { en: 'Refund due', ru: 'Нужен возврат', cs: 'Nutné vrácení', pl: 'Wymagany zwrot', de: 'Rückerstattung fällig' },
   'audit.value.retained': { en: 'Kept', ru: 'Оставлена', cs: 'Ponechána', pl: 'Zatrzymana', de: 'Einbehalten' },
+  'audit.action.visitTipChanged': {"en": "Tip changed", "ru": "Чаевые изменены", "cs": "Spropitné změněno", "pl": "Napiwek zmieniony", "de": "Trinkgeld geändert"},
+  'audit.action.clientErased': {"en": "Client data erased", "ru": "Данные клиента удалены", "cs": "Údaje klienta vymazány", "pl": "Dane klienta usunięte", "de": "Kundendaten gelöscht"},
+  'audit.action.ownerAdded': {"en": "Co-owner added", "ru": "Совладелец добавлен", "cs": "Spoluvlastník přidán", "pl": "Współwłaściciel dodany", "de": "Mitinhaber hinzugefügt"},
+  'audit.action.ownerRemoved': {"en": "Co-owner removed", "ru": "Совладелец удалён", "cs": "Spoluvlastník odebrán", "pl": "Współwłaściciel usunięty", "de": "Mitinhaber entfernt"},
+  'audit.action.superOwnerChanged': {"en": "Main owner changed", "ru": "Главный владелец сменился", "cs": "Hlavní vlastník změněn", "pl": "Główny właściciel zmieniony", "de": "Hauptinhaber geändert"},
+  'audit.field.tipAmount': {"en": "Tip", "ru": "Чаевые", "cs": "Spropitné", "pl": "Napiwek", "de": "Trinkgeld"},
+  'audit.field.contacts': {"en": "Contacts", "ru": "Контакты", "cs": "Kontakty", "pl": "Kontakty", "de": "Kontakte"},
+  'audit.field.anonymised': {"en": "Anonymised", "ru": "Обезличен", "cs": "Anonymizováno", "pl": "Zanonimizowano", "de": "Anonymisiert"},
+  'audit.field.filesRemoved': {"en": "Files removed", "ru": "Удалено файлов", "cs": "Odstraněno souborů", "pl": "Usunięte pliki", "de": "Entfernte Dateien"},
+  'audit.field.ownerUserId': {"en": "Owner", "ru": "Владелец", "cs": "Vlastník", "pl": "Właściciel", "de": "Inhaber"},
+  'audit.field.previousOwnerUserId': {"en": "Previous owner", "ru": "Прежний владелец", "cs": "Předchozí vlastník", "pl": "Poprzedni właściciel", "de": "Vorheriger Inhaber"},
   'nav.import': { en: 'Import', ru: 'Импорт', cs: 'Import', pl: 'Import', de: 'Import' },
   'importWizard.title': {
     en: 'Import clients and visit history',
