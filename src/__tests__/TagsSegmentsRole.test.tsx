@@ -53,8 +53,9 @@ it('W64: a staff role opens the salon tags from the clients menu', async () => {
   await rendered(true)
   await userEvent.click(screen.getByRole('button', { name: 'More actions' }))
   await userEvent.click(screen.getByRole('menuitem', { name: 'Client tags' }))
-  expect(await screen.findByRole('heading', { name: 'Client tags' })).toBeInTheDocument()
-  expect(await screen.findByText('blonde')).toBeInTheDocument()
+  const panel = await screen.findByRole('dialog', { name: 'Client tags' })
+  expect(await within(panel).findByText('blonde')).toBeInTheDocument()
+  expect(within(panel).getAllByRole('heading', { name: 'Client tags' })).toHaveLength(1)
 })
 
 it('W64: the owner keeps the tags on the business page, the clients menu is unchanged', async () => {
