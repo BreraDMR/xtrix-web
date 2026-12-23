@@ -140,6 +140,9 @@ export default function Layout() {
   ]
   // money and history pages people open now and then, not every day
   const reportItems = [
+    // W54: a role that opens "reports" shows the analytics to staff (staff without a role - as before)
+    ...(!managesBusiness && isStaff && !!myPermissions?.role && (myPermissions.sections.reports ?? 'none') !== 'none'
+      ? [{ path: '/app/analytics', label: t('nav.analytics') }] : []),
     ...(managesBusiness ? [
       { path: '/app/finance', label: t('nav.finance') },
       { path: '/app/analytics', label: t('nav.analytics') },
