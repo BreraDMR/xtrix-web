@@ -31,6 +31,7 @@ import { showDay, today } from '../utils/dates'
 import { allPages } from '../api/allPages'
 import { canImportData } from '../utils/importAccess'
 import { useAuthStore } from '../store/authStore'
+import { useMyPermissions } from '../hooks/useMyPermissions'
 import ClientFieldFilter from '../components/clients/ClientFieldFilter'
 import ClientTagBulk from '../components/clients/ClientTagBulk'
 import ClientTaskBulk from '../components/clients/ClientTaskBulk'
@@ -243,11 +244,16 @@ export default function Clients() {
     queryClient.invalidateQueries({ queryKey: ['clients-statistics'] })
   }
 
+  // W63: a staff role (not the old checkboxes) with "clients: edit" merges duplicates too
+  const isStaff = user?.role === 'employee' || (user?.role === 'specialist' && !!user?.employer_id)
+  const myPermissions = useMyPermissions(user?.id, isStaff).data
+  const mergesDuplicates = (user?.role === 'business_owner' && !user?.employer_id)
+    || (isStaff && !!myPermissions?.role && myPermissions.sections.clients === 'edit')
   const moreActions: ActionMenuItem[] = [
     ...(canEdit ? [{ key: 'import', label: t('import.title'), icon: LuUpload, onSelect: () => setShowImportModal(true) }] : []),
     ...(canExport && totalItems > 0 ? [{ key: 'export', label: t('common.export'), icon: LuDownload, onSelect: () => setShowExport(true) }] : []),
-    // merging rewrites the salon's records: the owner's call (the api checks it too)
-    ...(canEdit && user?.role === 'business_owner' && !user?.employer_id
+    // merging rewrites the salon's records: the owner's call or a role's (the api checks it too)
+    ...(canEdit && mergesDuplicates
       ? [{ key: 'duplicates', label: t('clientDuplicates.title'), icon: LuUsers, onSelect: () => setShowDuplicates(true) }] : []),
   ]
 
