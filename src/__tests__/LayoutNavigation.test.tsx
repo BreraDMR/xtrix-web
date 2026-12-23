@@ -221,3 +221,18 @@ it.each([['edit', true], ['view', false]])('shows the inbox to staff whose clien
     expect(within(nav).queryByRole('link', { name: 'Inbox' })).not.toBeInTheDocument()
   }
 })
+
+it.each([
+  ['custom:3', 'view', true], ['accountant', 'view', true], ['master', 'none', false], [null, 'view', false],
+])('W62: visit ratings in the menu for a staff role %s with reports %s: %s', async (role, level, shown) => {
+  signIn({ id: 6, role: 'employee', employer_id: 9 })
+  vi.mocked(api.get).mockImplementation(routes({ '/businesses/me': null,
+    '/businesses/me/roles/mine': { role, sections: { reports: level }, hide_contacts: false, hide_amounts: false } }))
+  renderLayout()
+  await vi.waitFor(() => expect(api.get).toHaveBeenCalledWith('/businesses/me/roles/mine', expect.anything()))
+  if (shown) expect(await screen.findByRole('link', { name: 'Visit ratings' })).toBeInTheDocument()
+  else {
+    await screen.findByRole('navigation', { name: 'PRIMARY' })
+    expect(screen.queryByRole('link', { name: 'Visit ratings' })).not.toBeInTheDocument()
+  }
+})
