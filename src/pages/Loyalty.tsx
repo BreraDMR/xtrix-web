@@ -1,6 +1,7 @@
 import { useState, FormEvent, useEffect, useId } from 'react'
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
 import { useTranslation } from '../hooks/useTranslation'
+import { useMyPermissions } from '../hooks/useMyPermissions'
 import { useAuthStore } from '../store/authStore'
 import api from '../api/client'
 import { apiErrorStatus } from '../api/errors'
@@ -221,12 +222,21 @@ export default function Loyalty() {
   const [activeTab, setActiveTab] = useState<TabType>('program')
 
   const isAdmin = user?.role === 'admin' || user?.role === 'business_owner'
-  
+  // W57: a role whose "campaigns" section is open keeps the program and the promo codes - loyalty is money, so only
+  // with the money section open too (the api asks for both)
+  const isStaff = user?.role === 'employee' || (user?.role === 'specialist' && !!user.employer_id)
+  const { data: myPermissions } = useMyPermissions(user?.id, isStaff)
+  const byRole = (level: 'view' | 'edit') => isStaff && !!myPermissions?.role
+    && (myPermissions.sections.money ?? 'none') !== 'none'
+    && (level === 'view' ? (myPermissions.sections.campaigns ?? 'none') !== 'none' : myPermissions.sections.campaigns === 'edit')
+  const canKeep = isAdmin || byRole('edit')
+  const seesCodes = isAdmin || byRole('view')
+
   const tabs: { id: TabType; label: string }[] = [
     { id: 'program', label: t('loyalty.program_settings') },
     { id: 'levels', label: t('loyalty.levels') },
     { id: 'promotions', label: t('loyalty.promotions') },
-    ...(isAdmin ? [{ id: 'promo' as TabType, label: t('loyalty.promoCodes') }] : []),
+    ...(seesCodes ? [{ id: 'promo' as TabType, label: t('loyalty.promoCodes') }] : []),
     { id: 'transactions', label: t('loyalty.transactions') },
     { id: 'analytics', label: t('analytics.title') },
     ...(isAdmin ? [{ id: 'gifts' as TabType, label: t('gift.tab') }] : []),
@@ -469,7 +479,7 @@ export default function Loyalty() {
           ) : !program ? (
             <div>
               <p className="text-gray-600 mb-4 dark:text-gray-400">{t('loyalty.no_program')}</p>
-              {isAdmin && (
+              {canKeep && (
                 <Button
                   onClick={() => setShowProgramForm(true)}
                 >
@@ -486,7 +496,7 @@ export default function Loyalty() {
                     {program.is_active ? t('loyalty.is_active') : t('loyalty.program_not_active')}
                   </p>
                 </div>
-                {isAdmin && (
+                {canKeep && (
                   <div className="flex gap-2">
                     <Button
                       variant={program.is_active ? 'secondary' : 'primary'}
@@ -557,7 +567,7 @@ export default function Loyalty() {
           )}
 
           {}
-          {showProgramForm && isAdmin && (
+          {showProgramForm && canKeep && (
             <Modal title={program ? t('loyalty.edit_program') : t('loyalty.create_program')} onClose={() => setShowProgramForm(false)} busy={programMutation.isPending} wide>
                 <form className="p-6" onSubmit={program ? handleUpdateProgram : handleCreateProgram} noValidate>
                   {programError && <div role="alert" className="mb-4"><FormError message={programError} /></div>}
@@ -729,7 +739,7 @@ export default function Loyalty() {
             <div>
               <div className="flex justify-between items-center mb-6">
                 <h2 className="text-2xl font-bold text-gray-900 dark:text-gray-100">{t('loyalty.levels')}</h2>
-                {isAdmin && (
+                {canKeep && (
                   <Button
                     onClick={() => {
                       setEditingLevel(null)
@@ -760,7 +770,7 @@ export default function Loyalty() {
                             {level.benefits && <p className="text-sm text-gray-600 mt-1 dark:text-gray-400">{level.benefits}</p>}
                           </div>
                         </div>
-                        {isAdmin && (
+                        {canKeep && (
                           <div className="flex gap-2">
                             <Button
                               onClick={() => {
@@ -791,7 +801,7 @@ export default function Loyalty() {
           )}
 
           {}
-          {showLevelForm && isAdmin && program && (
+          {showLevelForm && canKeep && program && (
             <Modal title={editingLevel ? t('loyalty.edit_level') : t('loyalty.add_level')} onClose={() => setShowLevelForm(false)} busy={createLevelMutation.isPending || updateLevelMutation.isPending} wide>
                 <form className="p-6"
                   onSubmit={async (e) => {
@@ -929,7 +939,7 @@ export default function Loyalty() {
             <div>
               <div className="flex justify-between items-center mb-6">
                 <h2 className="text-2xl font-bold text-gray-900 dark:text-gray-100">{t('loyalty.promotions')}</h2>
-                {isAdmin && (
+                {canKeep && (
                   <Button
                     onClick={() => {
                       setEditingPromotion(null)
@@ -957,7 +967,7 @@ export default function Loyalty() {
                             {promotion.is_active ? 'Active' : 'Inactive'}
                           </p>
                         </div>
-                        {isAdmin && (
+                        {canKeep && (
                           <div className="flex gap-2">
                             <Button
                               onClick={() => {
@@ -989,7 +999,7 @@ export default function Loyalty() {
           )}
 
           {}
-          {showPromotionForm && isAdmin && program && (
+          {showPromotionForm && canKeep && program && (
             <Modal title={editingPromotion ? t('loyalty.edit_promotion') : t('loyalty.add_promotion')} onClose={() => setShowPromotionForm(false)} busy={createPromotionMutation.isPending || updatePromotionMutation.isPending} wide>
                 <form className="p-6"
                   onSubmit={async (e) => {
@@ -1266,7 +1276,7 @@ export default function Loyalty() {
       )}
 
       {}
-      {activeTab === 'promo' && isAdmin && <PromoCodesCard />}
+      {activeTab === 'promo' && seesCodes && <PromoCodesCard readOnly={!canKeep} />}
       {activeTab === 'gifts' && isAdmin && <GiftOffers canReverse={isAdmin} />}
     </div>
   )
