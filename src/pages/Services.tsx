@@ -24,6 +24,11 @@ import { formatCurrency } from '../utils/currency'
 import { sortData, SortConfig } from '../utils/table'
 import { today } from '../utils/dates'
 import type { ServiceOut } from '../api/types'
+import { useAuthStore } from '../store/authStore'
+import { useMyPermissions } from '../hooks/useMyPermissions'
+import { useFeatureOn } from '../hooks/useFeatures'
+import ClientFieldsCard from '../components/business/ClientFieldsCard'
+import ResourcesCard from '../components/business/ResourcesCard'
 
 type Service = ServiceOut
 
@@ -32,6 +37,14 @@ export default function Services() {
   const currency = useBusinessCurrency()
   const access = useWorkspaceAccessContext()
   const canEdit = !access || access.crm_mode === 'full'
+  // the salon's client fields and resources: owners keep them on the business page, staff here through a role
+  // with "settings: edit" (W65) - the old checkboxes don't open them
+  const { user } = useAuthStore()
+  const isStaff = user?.role === 'employee' || (user?.role === 'specialist' && !!user.employer_id)
+  const myPermissions = useMyPermissions(user?.id, isStaff).data
+  const keepsSettings = isStaff && !!myPermissions?.role && myPermissions.sections.settings === 'edit'
+  const fieldsOn = useFeatureOn('client_fields')
+  const resourcesOn = useFeatureOn('resources')
 
   const [showForm, setShowForm] = useState(false)
   const [editingId, setEditingId] = useState<number | undefined>()
@@ -213,6 +226,11 @@ export default function Services() {
           perPage={perPage} onPageChange={setCurrentPage} onPerPageChange={value => { setPerPage(value); setCurrentPage(1) }} />
           : <p className="border-t border-[var(--workspace-line)] px-5 py-3 text-xs text-[var(--workspace-muted)]">{t('pagination.range').replace('{start}', String(totalItems ? 1 : 0)).replace('{end}', String(totalItems)).replace('{total}', String(totalItems))}</p>)}
       </Card>
+
+      {keepsSettings && canEdit && (fieldsOn || resourcesOn) && <div className="mt-6 space-y-6">
+        {fieldsOn && <ClientFieldsCard />}
+        {resourcesOn && <ResourcesCard />}
+      </div>}
 
       {showForm && canEdit && <SidePanel fallbackFocusId="service-directory-search" title={t(editingId ? 'services.editService' : 'services.addService')} onClose={() => { setShowForm(false); setEditingId(undefined) }}>
         <ServiceForm key={editingId ?? 'new'} serviceId={editingId} onSuccess={handleSuccess} onCancel={() => { setShowForm(false); setEditingId(undefined) }} />
