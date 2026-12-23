@@ -20,6 +20,7 @@ import LoadingSpinner from '../components/LoadingSpinner'
 import PasswordCard from '../components/settings/PasswordCard'
 import SessionsCard from '../components/settings/SessionsCard'
 import TelegramCard from '../components/settings/TelegramCard'
+import AuthenticatorCard from '../components/settings/AuthenticatorCard'
 import CalendarFeedCard from '../components/settings/CalendarFeedCard'
 import PayrollSettingsCard from '../components/settings/PayrollSettingsCard'
 import MorningDigestCard from '../components/settings/MorningDigestCard'
@@ -478,6 +479,7 @@ export default function Settings() {
         <PasswordCard />
         <SessionsCard />
         <TelegramCard />
+        <AuthenticatorCard />
         <CalendarFeedCard />
 
         <Card id="settings-onboarding" className="scroll-mt-6 p-5 sm:p-6 target:border-[var(--workspace-accent)]">
