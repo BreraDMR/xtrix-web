@@ -420,7 +420,7 @@ function ManageBookingSession({ token }: { token: string | null }) {
                 </dd>
               </div>
               <div className="flex justify-between gap-4 py-2">
-                <dt className="text-[var(--workspace-muted)]">{t('bankQr.variableSymbol')}</dt>
+                <dt className="text-[var(--workspace-muted)]">{t(booking.bank_payment.qr_format === 'epc' ? 'bankQr.reference' : 'bankQr.variableSymbol')}</dt>
                 <dd className="text-right font-mono">{booking.bank_payment.variable_symbol}</dd>
               </div>
             </dl>
