@@ -9,8 +9,10 @@ import { useTranslation } from '../../hooks/useTranslation'
 import Button from '../../ui/Button'
 import Card from '../../ui/Card'
 import Input from '../../ui/Input'
+import { SUPPORT_EMAIL } from '../../utils/support'
 
-// Owner-only (R12): take everything and leave without asking support; deletion waits 90 days and can be undone.
+// Owner-only (R12): take everything and leave without asking support; closing waits 90 days and can be undone.
+// The data is then archived; it is erased only at a written request.
 export default function SalonExitCard() {
   const { t, locale } = useTranslation()
   const queryClient = useQueryClient()
@@ -76,7 +78,7 @@ export default function SalonExitCard() {
       </div>
       {!due && asking && (
         <div className="mt-4 space-y-2">
-          <p className="text-sm">{t('salonExit.confirmText')}</p>
+          <p className="text-sm">{t('salonExit.confirmText').replace('{email}', SUPPORT_EMAIL)}</p>
           <label htmlFor="salon-exit-name" className="block text-xs font-medium">{t('salonExit.typeName')}</label>
           <Input id="salon-exit-name" value={typed} onChange={event => setTyped(event.target.value)}
             placeholder={business.name} autoComplete="off" />
