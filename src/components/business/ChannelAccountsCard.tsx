@@ -24,6 +24,9 @@ const STATUS_TONE: Record<string, StatusTone> = { verified: 'success', unverifie
 const ACCOUNTS_KEY = ['channel-accounts']
 // names from the api; an unknown one shows as it is
 const label = (prefix: string, value: string) => `channels.${prefix}.${value}` as TranslationKey
+// C8 until the Google app review (C0): Gmail is the salon's SMTP at Google with an app password
+const GMAIL = 'email:gmail'
+const GMAIL_SMTP = { host: 'smtp.gmail.com', port: '587' }
 
 // The salon's own SMTP, Twilio number or Telegram bot. Client messages leave through an account only
 // after the owner's test message went through; until then the platform sends as before.
@@ -48,7 +51,9 @@ export default function ChannelAccountsCard() {
   const [notice, setNotice] = useState('')
 
   if (!accounts.data?.keys_available) return null
-  const provider = providers.data?.find((p) => `${p.channel}:${p.provider}` === choice)
+  const gmail = choice === GMAIL
+  const provider = providers.data?.find((p) => `${p.channel}:${p.provider}` === (gmail ? 'email:smtp' : choice))
+  const canGmail = Boolean(providers.data?.some((p) => p.channel === 'email' && p.provider === 'smtp'))
 
   const refresh = () => queryClient.invalidateQueries({ queryKey: ACCOUNTS_KEY })
 
@@ -65,7 +70,10 @@ export default function ChannelAccountsCard() {
     setError('')
     setNotice('')
     try {
-      const keys = Object.fromEntries(provider.credential_fields.map((field) => [field, credentials[field] ?? '']))
+      const keys = gmail
+        // Google shows the app password in groups of four; the spaces are not part of it
+        ? { ...GMAIL_SMTP, username: sender.trim(), password: (credentials.password ?? '').replace(/\s+/g, '') }
+        : Object.fromEntries(provider.credential_fields.map((field) => [field, credentials[field] ?? '']))
       await api.put('/channels/accounts', {
         channel: provider.channel, provider: provider.provider, sender: sender.trim(), credentials: keys,
       })
@@ -171,6 +179,7 @@ export default function ChannelAccountsCard() {
                 {t(label('channel', p.channel), p.channel)} · {t(label('provider', p.provider), p.provider)}
               </option>
             ))}
+            {canGmail && <option value={GMAIL}>{t('channels.channel.email')} · {t('channels.provider.gmail')}</option>}
           </Select>
         </div>
         {provider && (
@@ -183,7 +192,20 @@ export default function ChannelAccountsCard() {
                 placeholder={t(label('senderHint', provider.channel), '')}
                 onChange={(event) => setSender(event.target.value)} />
             </div>
-            {provider.credential_fields.map((field) => (
+            {gmail && (
+              <>
+                <p className="text-sm text-[var(--workspace-muted)]">{t('channels.gmailHint')}</p>
+                <div className="grid gap-1">
+                  <label htmlFor="channel-gmail-password" className="text-sm font-medium text-[var(--workspace-ink)]">
+                    {t('channels.field.gmailAppPassword')}
+                  </label>
+                  <Input id="channel-gmail-password" required autoComplete="off" type="password"
+                    value={credentials.password ?? ''}
+                    onChange={(event) => setCredentials({ password: event.target.value })} />
+                </div>
+              </>
+            )}
+            {!gmail && provider.credential_fields.map((field) => (
               <div key={field} className="grid gap-1">
                 <label htmlFor={`channel-${field}`} className="text-sm font-medium text-[var(--workspace-ink)]">
                   {t(label('field', field), field)}
