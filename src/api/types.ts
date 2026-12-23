@@ -139,6 +139,7 @@ export type QuestionnaireAnswersIn = Schema<'QuestionnaireAnswersIn'>
 export type QuestionnaireSubmittedOut = Schema<'QuestionnaireSubmittedOut'>
 export type QuestionnaireAnswersOut = Schema<'QuestionnaireAnswersOut'>
 export type QuestionnaireTokenOut = Schema<'QuestionnaireTokenOut'>
+export type QuestionnaireAvailabilityOut = Schema<'QuestionnaireAvailabilityOut'>
 export type QuestionnaireField = QuestionnaireTemplateOut['fields'][number]
 export type QuestionnaireFieldType = QuestionnaireField['type']
 export type QuestionnaireOption = Schema<'QuestionnaireOption'>
