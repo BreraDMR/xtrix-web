@@ -2191,6 +2191,40 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/channels/accounts/{channel_account_id}/telegram-business": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Forget the Telegram Business connection (C11); it stays connected in Telegram until removed there */
+        delete: operations["forget_telegram_business_channels_accounts__channel_account_id__telegram_business_delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/channels/accounts/{channel_account_id}/telegram-business/accept": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Accept the Telegram Business connection of the owner's own account (C11) */
+        post: operations["accept_telegram_business_channels_accounts__channel_account_id__telegram_business_accept_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/channels/accounts/{channel_account_id}/test": {
         parameters: {
             query?: never;
@@ -8366,6 +8400,7 @@ export interface components {
             sender: string;
             /** Status */
             status: string;
+            telegram_business?: components["schemas"]["TelegramBusinessOut"] | null;
             /** Webhook Verify Token */
             webhook_verify_token?: string | null;
             /** Whatsapp Templates */
@@ -16746,6 +16781,20 @@ export interface components {
             /** Text */
             text?: string | null;
         };
+        /** TelegramBusinessOut */
+        TelegramBusinessOut: {
+            /** Can Reply */
+            can_reply: boolean;
+            /** Name */
+            name: string;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "pending" | "active";
+            /** Username */
+            username?: string | null;
+        };
         /** TelegramLinkOut */
         TelegramLinkOut: {
             /**
@@ -23712,6 +23761,70 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    forget_telegram_business_channels_accounts__channel_account_id__telegram_business_delete: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path: {
+                channel_account_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    accept_telegram_business_channels_accounts__channel_account_id__telegram_business_accept_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path: {
+                channel_account_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ChannelAccountOut"];
+                };
             };
             /** @description Validation Error */
             422: {
