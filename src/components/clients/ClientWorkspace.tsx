@@ -23,6 +23,7 @@ import ClientTags from './ClientTags'
 import ClientFields from './ClientFields'
 import ClientReferral from './ClientReferral'
 import ClientConsent from './ClientConsent'
+import ClientVisitorInvite from './ClientVisitorInvite'
 import ClientPrivacy from './ClientPrivacy'
 import { useAuthStore } from '../../store/authStore'
 import ClientAttendance from './ClientAttendance'
@@ -446,6 +447,12 @@ export default function ClientWorkspace({ embeddedClientId, onClose }: {
             <Card className="p-5 empty:hidden">
               <ClientReferral clientId={clientId} />
             </Card>
+
+            {canEdit && (
+              <Card className="p-5">
+                <ClientVisitorInvite clientId={clientId} email={data.contact_email} />
+              </Card>
+            )}
 
             {isOwner && (
               <Card className="p-5">
