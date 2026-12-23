@@ -3391,6 +3391,11 @@ export type TranslationKey =
   | 'visitor.feed.howInviteText'
   | 'visitor.visit.title'
   | 'visitor.visit.back'
+  | 'visitor.questionnaire.title'
+  | 'visitor.questionnaire.hint'
+  | 'visitor.questionnaire.fill'
+  | 'visitor.questionnaire.sent'
+  | 'visitor.questionnaire.failed'
   | 'visitor.visit.gone'
   | 'visitor.visit.address'
   | 'visitor.visit.phone'
@@ -8587,6 +8592,11 @@ const translations: Record<TranslationKey, Record<Locale, string>> = {
   'visitor.feed.howInviteText': {"en":"Your salon can send you a link that adds your visits with them. Open it while signed in.","ru":"Салон может прислать ссылку, которая добавит ваши визиты в нём. Откройте её, войдя в кабинет.","cs":"Salon vám může poslat odkaz, který přidá vaše návštěvy u něj. Otevřete ho po přihlášení.", "pl": "Salon może wysłać link, który doda Twoje wizyty u niego. Otwórz go po zalogowaniu.", "de": "Der Salon kann Ihnen einen Link senden, der Ihre Termine dort hinzufügt. Öffnen Sie ihn, während Sie angemeldet sind."},
   'visitor.visit.title': {"en":"Visit","ru":"Визит","cs":"Návštěva", "pl": "Wizyta", "de": "Termin"},
   'visitor.visit.back': {"en":"All visits","ru":"Все визиты","cs":"Všechny návštěvy", "pl": "Wszystkie wizyty", "de": "Alle Termine"},
+  'visitor.questionnaire.title': {"en": "Form before the visit", "ru": "Анкета перед визитом", "cs": "Dotazník před návštěvou", "pl": "Ankieta przed wizytą", "de": "Fragebogen vor dem Besuch"},
+  'visitor.questionnaire.hint': {"en": "The salon asks you to fill in a short form before your visit.", "ru": "Салон просит заполнить короткую анкету перед визитом.", "cs": "Salon vás žádá o vyplnění krátkého dotazníku před návštěvou.", "pl": "Salon prosi o wypełnienie krótkiej ankiety przed wizytą.", "de": "Der Salon bittet Sie, vor Ihrem Besuch einen kurzen Fragebogen auszufüllen."},
+  'visitor.questionnaire.fill': {"en": "Fill in the form", "ru": "Заполнить анкету", "cs": "Vyplnit dotazník", "pl": "Wypełnij ankietę", "de": "Fragebogen ausfüllen"},
+  'visitor.questionnaire.sent': {"en": "The form for this visit has been sent.", "ru": "Анкета к этому визиту отправлена.", "cs": "Dotazník k této návštěvě byl odeslán.", "pl": "Ankieta do tej wizyty została wysłana.", "de": "Der Fragebogen für diesen Besuch wurde gesendet."},
+  'visitor.questionnaire.failed': {"en": "The form could not be opened. Try again.", "ru": "Не удалось открыть анкету. Попробуйте ещё раз.", "cs": "Dotazník se nepodařilo otevřít. Zkuste to znovu.", "pl": "Nie udało się otworzyć ankiety. Spróbuj ponownie.", "de": "Der Fragebogen konnte nicht geöffnet werden. Bitte erneut versuchen."},
   'visitor.visit.gone': {"en":"This visit is no longer available. It may have been removed or moved to another account.","ru":"Этот визит больше недоступен. Возможно, он удалён или привязан к другому аккаунту.","cs":"Tato návštěva už není dostupná. Mohla být odstraněna nebo přiřazena k jinému účtu.", "pl": "Ta wizyta nie jest już dostępna. Mogła zostać usunięta lub przypisana do innego konta.", "de": "Dieser Termin ist nicht mehr verfügbar. Er wurde möglicherweise entfernt oder einem anderen Konto zugeordnet."},
   'visitor.visit.address': {"en":"Address","ru":"Адрес","cs":"Adresa", "pl": "Adres", "de": "Adresse"},
   'visitor.visit.phone': {"en":"Phone","ru":"Телефон","cs":"Telefon", "pl": "Telefon", "de": "Telefon"},
