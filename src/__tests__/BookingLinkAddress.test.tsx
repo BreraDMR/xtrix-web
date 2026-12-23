@@ -3,7 +3,8 @@ import { screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { AxiosError, AxiosHeaders, type InternalAxiosRequestConfig } from 'axios'
 
-import BookingLinkAddress, { bookingSlugPreview } from '../components/business/BookingLinkAddress'
+import BookingLinkAddress from '../components/business/BookingLinkAddress'
+import { bookingSlugPreview } from '../components/business/bookingSlug'
 import api from '../api/client'
 import { renderWithProviders, resetStores } from '../test/render'
 

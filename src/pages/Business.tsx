@@ -1,5 +1,6 @@
 import { useTranslation } from '../hooks/useTranslation'
 import BookingEmbedCode from '../components/business/BookingEmbedCode'
+import BookingLinkAddress from '../components/business/BookingLinkAddress'
 import { useEffect, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
@@ -375,6 +376,15 @@ function PublicBookingCard({ salonName }: { salonName: string }) {
               {t('business.publicBooking.copyError')}
             </p>
           )}
+          <BookingLinkAddress
+            slug={settings.slug}
+            onSaved={(data) => {
+              // the link, the embed code and the gift links all read these settings
+              queryClient.setQueryData<PublicBookingSettingsOut>(['public-booking-settings'], data)
+              setCopied(false)
+              setCopyError(false)
+            }}
+          />
 
           <p className="mt-4"><StatusBadge tone={settings.is_enabled ? 'success' : 'neutral'} className="px-3 py-1">
             {settings.is_enabled ? t('business.publicBooking.enabled') : t('business.publicBooking.disabled')}
