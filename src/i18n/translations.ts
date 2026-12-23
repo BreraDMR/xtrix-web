@@ -3470,6 +3470,13 @@ export type TranslationKey =
   | 'visitor.methods.googleText'
   | 'visitor.methods.googleAgain'
   | 'visitor.methods.googleLinked'
+  | 'visitor.delete.title'
+  | 'visitor.delete.text'
+  | 'visitor.delete.button'
+  | 'visitor.delete.confirmTitle'
+  | 'visitor.delete.confirmText'
+  | 'visitor.delete.confirm'
+  | 'visitor.delete.done'
   | 'visitor.sessions.title'
   | 'visitor.sessions.signOut'
   | 'visitor.sessions.everywhere'
@@ -8666,6 +8673,13 @@ const translations: Record<TranslationKey, Record<Locale, string>> = {
   'visitor.methods.googleText': {"en":"Sign in with your Google account instead of a password.","ru":"Входите через аккаунт Google вместо пароля.","cs":"Přihlašujte se účtem Google místo hesla.", "pl": "Loguj się kontem Google zamiast hasłem.", "de": "Melden Sie sich statt mit einem Passwort mit Ihrem Google-Konto an."},
   'visitor.methods.googleAgain': {"en":"You're signed in again. Now connect Google.","ru":"Вы снова вошли. Теперь подключите Google.","cs":"Jste znovu přihlášeni. Nyní propojte Google.", "pl": "Zalogowano ponownie. Teraz połącz Google.", "de": "Sie sind wieder angemeldet. Verknüpfen Sie jetzt Google."},
   'visitor.methods.googleLinked': {"en":"Google is connected.","ru":"Google подключён.","cs":"Google je propojen.", "pl": "Google zostało połączone.", "de": "Google ist verknüpft."},
+  'visitor.delete.title': {"en": "Delete account", "ru": "Удаление аккаунта", "cs": "Smazání účtu", "pl": "Usunięcie konta", "de": "Konto löschen"},
+  'visitor.delete.text': {"en": "Your Xtrix sign-in, devices and links to your salon cards are removed. Salons keep their own records of your visits; to have them erased, contact the salon.", "ru": "Удаляются вход в Xtrix, устройства и привязки к карточкам в салонах. Записи о ваших визитах остаются у салонов; чтобы их стёрли, обратитесь в салон.", "cs": "Smaže se přihlášení do Xtrix, zařízení a propojení s vašimi kartami v salonech. Záznamy o návštěvách si salony ponechávají; o jejich smazání požádejte salon.", "pl": "Usuwane są logowanie do Xtrix, urządzenia i powiązania z Twoimi kartami w salonach. Salony zachowują własne zapisy Twoich wizyt; aby je usunąć, skontaktuj się z salonem.", "de": "Ihre Xtrix-Anmeldung, Geräte und Verknüpfungen zu Ihren Salonkarten werden entfernt. Salons behalten ihre eigenen Aufzeichnungen Ihrer Besuche; für deren Löschung wenden Sie sich an den Salon."},
+  'visitor.delete.button': {"en": "Delete account", "ru": "Удалить аккаунт", "cs": "Smazat účet", "pl": "Usuń konto", "de": "Konto löschen"},
+  'visitor.delete.confirmTitle': {"en": "Delete your account?", "ru": "Удалить аккаунт?", "cs": "Smazat účet?", "pl": "Usunąć konto?", "de": "Konto löschen?"},
+  'visitor.delete.confirmText': {"en": "This can't be undone. You will be signed out on all devices.", "ru": "Это нельзя отменить. Вы выйдете на всех устройствах.", "cs": "Tuto akci nelze vrátit. Budete odhlášeni na všech zařízeních.", "pl": "Tego nie można cofnąć. Zostaniesz wylogowany na wszystkich urządzeniach.", "de": "Das kann nicht rückgängig gemacht werden. Sie werden auf allen Geräten abgemeldet."},
+  'visitor.delete.confirm': {"en": "Delete for good", "ru": "Удалить навсегда", "cs": "Smazat natrvalo", "pl": "Usuń na zawsze", "de": "Endgültig löschen"},
+  'visitor.delete.done': {"en": "Your account has been deleted.", "ru": "Аккаунт удалён.", "cs": "Váš účet byl smazán.", "pl": "Twoje konto zostało usunięte.", "de": "Ihr Konto wurde gelöscht."},
   'visitor.sessions.title': {"en":"Signing out","ru":"Выход","cs":"Odhlášení", "pl": "Wylogowanie", "de": "Abmelden"},
   'visitor.sessions.signOut': {"en":"Sign out","ru":"Выйти","cs":"Odhlásit se", "pl": "Wyloguj się", "de": "Abmelden"},
   'visitor.sessions.everywhere': {"en":"Sign out everywhere","ru":"Выйти на всех устройствах","cs":"Odhlásit všude", "pl": "Wyloguj wszędzie", "de": "Überall abmelden"},
