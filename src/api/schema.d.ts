@@ -6870,6 +6870,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/visits/{visit_id}/questionnaire-availability": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Whether a questionnaire link can be issued for the visit */
+        get: operations["questionnaire_availability_visits__visit_id__questionnaire_availability_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/visits/{visit_id}/questionnaire-token": {
         parameters: {
             query?: never;
@@ -14251,6 +14268,19 @@ export interface components {
              * @description API path: POST the file there as multipart `file` with the same X-Questionnaire-Token
              */
             upload_url: string;
+        };
+        /** QuestionnaireAvailabilityOut */
+        QuestionnaireAvailabilityOut: {
+            /**
+             * Available
+             * @description The visit's service has a published questionnaire, a link can be issued
+             */
+            available: boolean;
+            /**
+             * Version
+             * @description Version a link issued now would carry
+             */
+            version?: number | null;
         };
         /** QuestionnaireBooleanField */
         QuestionnaireBooleanField: {
@@ -35305,6 +35335,39 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["QuestionnaireAnswersOut"] | null;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    questionnaire_availability_visits__visit_id__questionnaire_availability_get: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path: {
+                visit_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["QuestionnaireAvailabilityOut"];
                 };
             };
             /** @description Validation Error */
