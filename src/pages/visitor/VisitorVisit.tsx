@@ -146,7 +146,7 @@ function BookAgain({ visit }: { visit: Visit }) {
   const href = bookAgainHref(visit)
   if (!href) return null
   return <div className="flex justify-end">
-    <Link to={href} className="ui-button ui-button-primary"><LuCalendarPlus aria-hidden="true" />{t('visitor.visit.bookAgain')}</Link>
+    <Link to={href} className="ui-button ui-button-primary"><LuCalendarPlus aria-hidden="true" />{t('portal.bookAgain')}</Link>
   </div>
 }
 

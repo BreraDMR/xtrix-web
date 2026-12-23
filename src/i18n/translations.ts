@@ -3391,7 +3391,6 @@ export type TranslationKey =
   | 'visitor.feed.howInviteText'
   | 'visitor.visit.title'
   | 'visitor.visit.back'
-  | 'visitor.visit.bookAgain'
   | 'visitor.visit.gone'
   | 'visitor.visit.address'
   | 'visitor.visit.phone'
@@ -8588,7 +8587,6 @@ const translations: Record<TranslationKey, Record<Locale, string>> = {
   'visitor.feed.howInviteText': {"en":"Your salon can send you a link that adds your visits with them. Open it while signed in.","ru":"Салон может прислать ссылку, которая добавит ваши визиты в нём. Откройте её, войдя в кабинет.","cs":"Salon vám může poslat odkaz, který přidá vaše návštěvy u něj. Otevřete ho po přihlášení.", "pl": "Salon może wysłać link, który doda Twoje wizyty u niego. Otwórz go po zalogowaniu.", "de": "Der Salon kann Ihnen einen Link senden, der Ihre Termine dort hinzufügt. Öffnen Sie ihn, während Sie angemeldet sind."},
   'visitor.visit.title': {"en":"Visit","ru":"Визит","cs":"Návštěva", "pl": "Wizyta", "de": "Termin"},
   'visitor.visit.back': {"en":"All visits","ru":"Все визиты","cs":"Všechny návštěvy", "pl": "Wszystkie wizyty", "de": "Alle Termine"},
-  'visitor.visit.bookAgain': {"en":"Book again","ru":"Записаться снова","cs":"Objednat se znovu", "pl": "Umów się ponownie", "de": "Erneut buchen"},
   'visitor.visit.gone': {"en":"This visit is no longer available. It may have been removed or moved to another account.","ru":"Этот визит больше недоступен. Возможно, он удалён или привязан к другому аккаунту.","cs":"Tato návštěva už není dostupná. Mohla být odstraněna nebo přiřazena k jinému účtu.", "pl": "Ta wizyta nie jest już dostępna. Mogła zostać usunięta lub przypisana do innego konta.", "de": "Dieser Termin ist nicht mehr verfügbar. Er wurde möglicherweise entfernt oder einem anderen Konto zugeordnet."},
   'visitor.visit.address': {"en":"Address","ru":"Адрес","cs":"Adresa", "pl": "Adres", "de": "Adresse"},
   'visitor.visit.phone': {"en":"Phone","ru":"Телефон","cs":"Telefon", "pl": "Telefon", "de": "Telefon"},
