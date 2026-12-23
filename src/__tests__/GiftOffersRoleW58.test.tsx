@@ -13,7 +13,7 @@ vi.mock('../api/client', async (importOriginal) => ({
 
 const mine = (role: string | null, settings: string, money: string) =>
   ({ role, sections: { settings, money, visits: 'view' }, hide_contacts: false, hide_amounts: false })
-const offer = { id: 1, name: 'Spa Gift', description: null, kind: 'money', price: '40.00', face_value: '50.00',
+const offer = { id: 1, name: 'Spa Gift', description: null, kind: 'money', price: 40, face_value: 50,
   visits_count: null, validity_days: 60, service_ids: [], is_active: true, currency: 'EUR' }
 
 function mockApi(permissions: ReturnType<typeof mine>) {
