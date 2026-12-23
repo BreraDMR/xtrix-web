@@ -1347,6 +1347,30 @@ export type TranslationKey =
   | 'visits.tip_save'
   | 'visits.tip_saved'
   | 'visits.tip_error'
+  | 'visits.settlement.title'
+  | 'visits.settlement.price'
+  | 'visits.settlement.bonuses'
+  | 'visits.settlement.charges'
+  | 'visits.settlement.gift'
+  | 'visits.settlement.online'
+  | 'visits.settlement.received'
+  | 'visits.settlement.refunded'
+  | 'visits.settlement.outstanding'
+  | 'visits.settlement.overpayment'
+  | 'visits.settlement.paid'
+  | 'visits.settlement.marker'
+  | 'visits.settlement.kind'
+  | 'visits.settlement.kindReceipt'
+  | 'visits.settlement.kindRefund'
+  | 'visits.settlement.kindCharge'
+  | 'visits.settlement.amount'
+  | 'visits.settlement.reason'
+  | 'visits.settlement.reference'
+  | 'visits.settlement.appendOnly'
+  | 'visits.settlement.save'
+  | 'visits.settlement.cancel'
+  | 'visits.settlement.open'
+  | 'visits.settlement.failed'
   | 'visits.priceCorrection.title'
   | 'visits.priceCorrection.needed'
   | 'visits.priceCorrection.open'
@@ -8936,6 +8960,30 @@ const translations: Record<TranslationKey, Record<Locale, string>> = {
   'visits.tip_save': { en: 'Save tip', ru: 'Сохранить чаевые', cs: 'Uložit spropitné', pl: 'Zapisz napiwek', de: 'Trinkgeld speichern' },
   'visits.tip_saved': { en: 'Tip saved', ru: 'Чаевые сохранены', cs: 'Spropitné uloženo', pl: 'Napiwek zapisany', de: 'Trinkgeld gespeichert' },
   'visits.tip_error': { en: 'Could not save the tip', ru: 'Не удалось сохранить чаевые', cs: 'Spropitné se nepodařilo uložit', pl: 'Nie udało się zapisać napiwku', de: 'Das Trinkgeld konnte nicht gespeichert werden' },
+  "visits.settlement.title": {"en": "Payment", "ru": "Оплата", "cs": "Platba", "pl": "Płatność", "de": "Zahlung"},
+  "visits.settlement.price": {"en": "Price", "ru": "Цена", "cs": "Cena", "pl": "Cena", "de": "Preis"},
+  "visits.settlement.bonuses": {"en": "Bonuses", "ru": "Бонусы", "cs": "Bonusy", "pl": "Bonusy", "de": "Bonuspunkte"},
+  "visits.settlement.charges": {"en": "Charged extra", "ru": "Доначислено", "cs": "Doúčtováno", "pl": "Doliczono", "de": "Zusätzlich berechnet"},
+  "visits.settlement.gift": {"en": "Gift certificate", "ru": "Подарочный сертификат", "cs": "Dárkový poukaz", "pl": "Bon podarunkowy", "de": "Geschenkgutschein"},
+  "visits.settlement.online": {"en": "Paid online", "ru": "Оплачено онлайн", "cs": "Zaplaceno online", "pl": "Zapłacono online", "de": "Online bezahlt"},
+  "visits.settlement.received": {"en": "Received at the salon", "ru": "Получено в салоне", "cs": "Přijato v salonu", "pl": "Otrzymano w salonie", "de": "Im Salon erhalten"},
+  "visits.settlement.refunded": {"en": "Refunded to the client", "ru": "Возвращено клиенту", "cs": "Vráceno klientovi", "pl": "Zwrócono klientowi", "de": "An den Kunden erstattet"},
+  "visits.settlement.outstanding": {"en": "Still to pay", "ru": "Осталось оплатить", "cs": "Zbývá zaplatit", "pl": "Pozostało do zapłaty", "de": "Noch zu zahlen"},
+  "visits.settlement.overpayment": {"en": "Overpaid", "ru": "Переплата", "cs": "Přeplatek", "pl": "Nadpłata", "de": "Überzahlt"},
+  "visits.settlement.paid": {"en": "Paid in full", "ru": "Оплачено полностью", "cs": "Zaplaceno v plné výši", "pl": "Zapłacono w całości", "de": "Vollständig bezahlt"},
+  "visits.settlement.marker": {"en": "Marked as paid, without an amount", "ru": "Отмечен как оплаченный, без суммы", "cs": "Označeno jako zaplacené, bez částky", "pl": "Oznaczono jako zapłacone, bez kwoty", "de": "Als bezahlt markiert, ohne Betrag"},
+  "visits.settlement.kind": {"en": "What happened", "ru": "Что произошло", "cs": "Co se stalo", "pl": "Co się stało", "de": "Was ist passiert"},
+  "visits.settlement.kindReceipt": {"en": "Received from the client", "ru": "Получено от клиента", "cs": "Přijato od klienta", "pl": "Otrzymano od klienta", "de": "Vom Kunden erhalten"},
+  "visits.settlement.kindRefund": {"en": "Refunded to the client", "ru": "Возвращено клиенту", "cs": "Vráceno klientovi", "pl": "Zwrócono klientowi", "de": "An den Kunden erstattet"},
+  "visits.settlement.kindCharge": {"en": "Charged extra", "ru": "Доначислено", "cs": "Doúčtováno", "pl": "Doliczono", "de": "Zusätzlich berechnet"},
+  "visits.settlement.amount": {"en": "Amount, {currency}", "ru": "Сумма, {currency}", "cs": "Částka, {currency}", "pl": "Kwota, {currency}", "de": "Betrag, {currency}"},
+  "visits.settlement.reason": {"en": "Reason", "ru": "Причина", "cs": "Důvod", "pl": "Powód", "de": "Grund"},
+  "visits.settlement.reference": {"en": "Document number (optional)", "ru": "Номер документа (необязательно)", "cs": "Číslo dokladu (nepovinné)", "pl": "Numer dokumentu (opcjonalnie)", "de": "Belegnummer (optional)"},
+  "visits.settlement.appendOnly": {"en": "Entries can't be edited: a mistake is fixed with another entry. Nothing is charged or paid out here, the amount is only recorded.", "ru": "Записи не правятся: ошибку исправляют новой записью. Здесь ничего не списывается и не выплачивается — сумма только записывается.", "cs": "Záznamy nelze upravit: chybu opravíte dalším záznamem. Nic se tu neúčtuje ani nevyplácí, částka se jen zapíše.", "pl": "Wpisów nie można edytować: błąd poprawia się kolejnym wpisem. Nic tu nie jest pobierane ani wypłacane, kwota jest tylko zapisywana.", "de": "Einträge lassen sich nicht bearbeiten: Ein Fehler wird mit einem weiteren Eintrag korrigiert. Hier wird nichts abgebucht oder ausgezahlt, der Betrag wird nur erfasst."},
+  "visits.settlement.save": {"en": "Record", "ru": "Записать", "cs": "Zapsat", "pl": "Zapisz", "de": "Erfassen"},
+  "visits.settlement.cancel": {"en": "Cancel", "ru": "Отмена", "cs": "Zrušit", "pl": "Anuluj", "de": "Abbrechen"},
+  "visits.settlement.open": {"en": "Record a payment", "ru": "Записать оплату", "cs": "Zapsat platbu", "pl": "Zapisz płatność", "de": "Zahlung erfassen"},
+  "visits.settlement.failed": {"en": "Could not record the payment.", "ru": "Не удалось записать оплату.", "cs": "Platbu se nepodařilo zapsat.", "pl": "Nie udało się zapisać płatności.", "de": "Die Zahlung konnte nicht erfasst werden."},
   "visits.priceCorrection.title": {"en": "Price correction", "ru": "Корректировка цены", "cs": "Oprava ceny", "pl": "Korekta ceny", "de": "Preiskorrektur"},
   "visits.priceCorrection.needed": {"en": "This visit already has payments or bonuses, so its price changes only through a correction. The money already received stays as it was.", "ru": "По визиту уже есть оплата или бонусы, поэтому цена меняется только корректировкой. Полученные деньги остаются как есть.", "cs": "U návštěvy už jsou platby nebo bonusy, proto se cena mění jen opravou. Přijaté peníze zůstávají beze změny.", "pl": "Ta wizyta ma już płatności lub bonusy, więc cenę zmienia się tylko korektą. Otrzymane pieniądze pozostają bez zmian.", "de": "Für diesen Besuch gibt es bereits Zahlungen oder Bonuspunkte, daher ändert sich der Preis nur per Korrektur. Bereits erhaltenes Geld bleibt unverändert."},
   "visits.priceCorrection.open": {"en": "Correct the price", "ru": "Исправить цену", "cs": "Opravit cenu", "pl": "Popraw cenę", "de": "Preis korrigieren"},

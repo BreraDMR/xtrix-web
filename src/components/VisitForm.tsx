@@ -1,5 +1,6 @@
 import VisitTipField from './VisitTipField'
 import VisitPriceCorrection from './VisitPriceCorrection'
+import VisitSettlement from './VisitSettlement'
 import VisitHistory from './visits/VisitHistory'
 import { useState, useEffect, useId, useRef } from 'react'
 import { useQuery } from '@tanstack/react-query'
@@ -1348,6 +1349,7 @@ export default function VisitForm({ visitId, onSuccess, onCancel, initialDateSta
           }}
         />
       )}
+      {visitId && <VisitSettlement visitId={visitId} completed={formData.status === 'completed'} />}
 
       <div>
         <label htmlFor={fid('note')} className={labelClass}>{t('visits.notes')}</label>
