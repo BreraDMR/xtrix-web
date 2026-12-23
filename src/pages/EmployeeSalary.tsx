@@ -21,6 +21,7 @@ import { paymentMethodTone, salaryPaymentTone, salaryStatusTone } from '../utils
 import type { PayrollRuleApplied, PayrollWarnings } from '../api/types'
 import PayrollSchemeCard from '../components/PayrollSchemeCard'
 import SalaryStatement from '../components/SalaryStatement'
+import PendingPaymentActions from '../components/PendingPaymentActions'
 
 interface SalaryAdjustment {
   id: number
@@ -173,6 +174,14 @@ export default function EmployeeSalary() {
     },
     onError: (err) => setCalculateError(apiErrorMessage(err, t('common.error_saving'))),
   })
+
+  // W83: a pending payout was paid, changed or deleted
+  const paymentChanged = () => {
+    queryClient.invalidateQueries({ queryKey: ['employee-salary-current', employeeId] })
+    queryClient.invalidateQueries({ queryKey: ['employee-salary-history', employeeId] })
+    queryClient.invalidateQueries({ queryKey: ['expenses'] })
+    if (selectedSalaryId) refetchSelectedSalary()
+  }
 
   const deleteAdjustmentMutation = useMutation({
     mutationFn: async (adjustmentId: number) => {
@@ -729,6 +738,12 @@ export default function EmployeeSalary() {
                         {t(`salary.status.${payment.status}`)}
                       </StatusBadge>
                     </div>
+                    <PendingPaymentActions
+                      employeeId={salaryToShow.employee_id}
+                      salaryId={salaryToShow.id}
+                      payment={payment}
+                      onChanged={paymentChanged}
+                    />
                   </div>
                 </div>
               ))}

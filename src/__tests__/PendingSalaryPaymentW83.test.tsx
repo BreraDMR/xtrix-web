@@ -79,3 +79,35 @@ it('shows the api refusal', async () => {
   expect(await screen.findByRole('alert')).toHaveTextContent('The payout would be more than what is left to pay.')
   expect(onChanged).not.toHaveBeenCalled()
 })
+
+it('puts the actions on the pending payout of the salary page, not on the done one', async () => {
+  const { MemoryRouter, Route, Routes } = await import('react-router-dom')
+  const { default: EmployeeSalary } = await import('../pages/EmployeeSalary')
+  const { routes } = await import('../test/render')
+  const calc = {
+    id: 12, employee_id: 4, period_start: '2026-12-01T00:00:00Z', period_end: '2026-12-31T00:00:00Z',
+    total_visits: 0, completed_visits: 0, cancelled_visits: 0, total_revenue: 0, commission_percentage: 0,
+    commission_amount: 0, base_salary: 9000, total_salary: 9000, adjustments_total: 0, total_with_adjustments: 9000,
+    paid_amount: 3000, payment_status: 'partial', is_paid: false, paid_at: null, notes: null,
+    calculated_at: '2026-12-06T10:00:00Z', adjustments: [],
+    payments: [
+      { ...pending, created_at: '2026-12-20T12:00:00Z' },
+      { ...pending, id: 30, amount: 3000, status: 'completed', notes: 'Advance', created_at: '2026-12-10T12:00:00Z' },
+    ],
+  }
+  vi.mocked(api.get).mockImplementation(routes({
+    '/employees/4': { id: 4, employee_user: { full_name: 'Anna' }, base_salary: 9000, commission_percentage: 0 },
+    '/employees/4/salary/current': calc,
+    '/employees/4/salary/history': [calc],
+    '/businesses/me': { id: 1, currency: 'EUR' },
+  }))
+  renderWithProviders(
+    <MemoryRouter initialEntries={['/app/employees/4/salary']}>
+      <Routes><Route path="/app/employees/:id/salary" element={<EmployeeSalary />} /></Routes>
+    </MemoryRouter>, { router: false })
+  await userEvent.click(await screen.findByRole('tab', { name: /payments/i }))
+  expect(await screen.findByText('Advance')).toBeInTheDocument()
+  expect(screen.getAllByRole('button', { name: 'Mark as paid' })).toHaveLength(1)
+  await userEvent.click(screen.getByRole('button', { name: 'Mark as paid' }))
+  expect(api.put).toHaveBeenCalledWith(base, { status: 'completed' })
+})
