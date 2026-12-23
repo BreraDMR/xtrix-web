@@ -111,7 +111,6 @@ export default function Layout() {
   const managesBusiness = user?.role === 'admin' || user?.role === 'business_owner'
   const isStaff = user?.role === 'employee' || (user?.role === 'specialist' && !!user.employer_id)
   const myPermissions = useMyPermissions(user?.id, isStaff).data
-  const managesSchedule = managesBusiness || user?.role === 'specialist'
   const managesQuestionnaires = managesBusiness || (user?.role === 'specialist' && !user.employer_id)
   const managesWaitlist = managesBusiness || (user?.role === 'specialist' && !user.employer_id)
   const canReadAudit = managesBusiness || (user?.role === 'specialist' && !user.employer_id)
@@ -119,6 +118,8 @@ export default function Layout() {
   // W50: a role (not the old checkboxes) may open campaigns and the notifications screen to staff
   const roleOpens = (section: 'campaigns' | 'settings' | 'payroll') =>
     isStaff && !!myPermissions?.role && (myPermissions.sections[section] ?? 'none') !== 'none'
+  // W56: staff whose role opens "settings" keep the masters' schedules, also a staff member without a specialist account
+  const managesSchedule = managesBusiness || user?.role === 'specialist' || roleOpens('settings')
   const primaryItems = [
     { path: '/app', label: t('nav.dashboard') },
     { path: '/app/calendar', label: t('nav.calendar') },
