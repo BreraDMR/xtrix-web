@@ -138,3 +138,43 @@ describe('client directory loyalty', () => {
     expect(vi.mocked(api.get).mock.calls.filter(([url]) => String(url).startsWith('/loyalty/'))).toEqual([])
   })
 })
+
+// W42: when each client last came and how many times, sortable on the server
+describe('last visit and visit count in the directory', () => {
+  const serve = () => vi.mocked(api.get).mockImplementation((url, config) => {
+    if (url !== '/clients/') return routes({})(url, config)
+    return Promise.resolve({ data: { page: 1, per_page: 20, total: 2, pages: 1, items: [
+      { id: 1, full_name: 'Regular Rita', last_visit_at: '2026-12-20T09:00:00Z', visits_count: 7, created_at: '2026-01-01T00:00:00Z' },
+      { id: 2, full_name: 'Never Nina', last_visit_at: null, visits_count: 0, created_at: '2026-01-01T00:00:00Z' },
+    ] } })
+  })
+
+  it('shows the last visit day and the count in each row', async () => {
+    serve()
+    renderWithProviders(<Clients />)
+    const rita = (await screen.findByText('Regular Rita')).closest('tr')!
+    expect(rita).toHaveTextContent(new Intl.DateTimeFormat('en', { dateStyle: 'medium' }).format(new Date('2026-12-20T09:00:00Z')))
+    expect(rita.querySelector('[data-visits-count]')).toHaveTextContent('7')
+    const nina = screen.getByText('Never Nina').closest('tr')!
+    expect(nina.querySelector('[data-last-visit]')).toHaveTextContent('—')
+  })
+
+  it('sorts by the last visit and by the count on the server, and keeps it in the address', async () => {
+    serve()
+    renderWithProviders(<Clients />)
+    await screen.findByText('Regular Rita')
+    await userEvent.click(screen.getByRole('button', { name: 'Last visit' }))
+    await waitFor(() => expect(api.get).toHaveBeenLastCalledWith('/clients/', expect.objectContaining({
+      params: expect.objectContaining({ sort_by: 'last_visit_at', sort_order: 'asc' }) })))
+    await userEvent.click(screen.getByRole('button', { name: 'Visits' }))
+    await waitFor(() => expect(api.get).toHaveBeenLastCalledWith('/clients/', expect.objectContaining({
+      params: expect.objectContaining({ sort_by: 'visits_count' }) })))
+  })
+
+  it('opens with the sort from the address', async () => {
+    serve()
+    renderWithProviders(<MemoryRouter initialEntries={['/clients?sort=last_visit_at&order=desc']}><Clients /></MemoryRouter>, { router: false })
+    await waitFor(() => expect(api.get).toHaveBeenCalledWith('/clients/', expect.objectContaining({
+      params: expect.objectContaining({ sort_by: 'last_visit_at', sort_order: 'desc' }) })))
+  })
+})
