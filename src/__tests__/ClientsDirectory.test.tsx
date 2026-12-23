@@ -153,7 +153,7 @@ describe('last visit and visit count in the directory', () => {
     serve()
     renderWithProviders(<Clients />)
     const rita = (await screen.findByText('Regular Rita')).closest('tr')!
-    expect(rita).toHaveTextContent(new Intl.DateTimeFormat('en', { dateStyle: 'medium' }).format(new Date('2026-12-20T09:00:00Z')))
+    expect(rita).toHaveTextContent(new Intl.DateTimeFormat('en-GB', { dateStyle: 'medium' }).format(new Date('2026-12-20T09:00:00Z')))
     expect(rita.querySelector('[data-visits-count]')).toHaveTextContent('7')
     const nina = screen.getByText('Never Nina').closest('tr')!
     expect(nina.querySelector('[data-last-visit]')).toHaveTextContent('—')

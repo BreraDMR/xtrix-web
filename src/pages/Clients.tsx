@@ -28,6 +28,8 @@ import { CURRENCY_SYMBOLS, formatCurrency, type Currency } from '../utils/curren
 import { SortConfig } from '../utils/table'
 import type { ClientListItemOut, ClientListLoyalty, ClientPage, Schema } from '../api/types'
 import { showDay, today } from '../utils/dates'
+import { useLocaleStore } from '../store/localeStore'
+import { INTL_LOCALE } from '../components/booking/intl'
 import { allPages } from '../api/allPages'
 import { canImportData } from '../utils/importAccess'
 import { useAuthStore } from '../store/authStore'
@@ -43,7 +45,7 @@ import { useFeatureOn } from '../hooks/useFeatures'
 type Client = ClientListItemOut
 
 // the columns the directory can sort by; anything else in the URL falls back to the default order
-const SORT_KEYS = ['full_name', 'contact_phone', 'contact_email'] as const
+const SORT_KEYS = ['full_name', 'contact_phone', 'contact_email', 'last_visit_at', 'visits_count'] as const
 type SortKey = typeof SORT_KEYS[number]
 
 function sortFromUrl(params: URLSearchParams): SortConfig<Client> {
@@ -128,6 +130,9 @@ export default function Clients() {
   const [segmentFilter, setSegmentFilter] = useState(() => searchParams.get('segment') ?? '')
   // clients ticked for a bulk tag change (D2); only those still on the page count
   const [selected, setSelected] = useState<number[]>([])
+  // completed visits in this salon (W42); the day as the person's browser sees it
+  const locale = useLocaleStore((state) => state.locale)
+  const visitDay = new Intl.DateTimeFormat(INTL_LOCALE[locale], { dateStyle: 'medium' })
   const [sortConfig, setSortConfig] = useState<SortConfig<Client>>(() => sortFromUrl(searchParams))
   const [currentPage, setCurrentPage] = useState(() => {
     const page = Number(searchParams.get('page'))
@@ -475,6 +480,20 @@ export default function Clients() {
                   onSort={handleSort}
                   className="px-4 sm:px-5 hidden md:table-cell"
                 />
+                <TableSortHeader
+                  columnKey="last_visit_at"
+                  label={t('clients.lastVisit')}
+                  currentSort={sortConfig}
+                  onSort={handleSort}
+                  className="px-4 sm:px-5 hidden md:table-cell md:w-[16%]"
+                />
+                <TableSortHeader
+                  columnKey="visits_count"
+                  label={t('clients.visitsCount')}
+                  currentSort={sortConfig}
+                  onSort={handleSort}
+                  className="px-4 sm:px-5 hidden lg:table-cell lg:w-[10%]"
+                />
                 <th className="px-4 sm:px-5 py-3 text-left text-xs font-medium uppercase text-[var(--workspace-muted)] hidden lg:table-cell lg:w-[12%]">
                   {t('loyalty.points')}
                 </th>
@@ -511,6 +530,12 @@ export default function Clients() {
                   </td>
                   <td className="px-4 sm:px-5 py-2 truncate text-sm text-[var(--workspace-muted)] hidden md:table-cell">
                     {client.contact_email || '-'}
+                  </td>
+                  <td data-last-visit className="px-4 sm:px-5 py-2 truncate text-sm tabular-nums text-[var(--workspace-muted)] hidden md:table-cell">
+                    {client.last_visit_at ? visitDay.format(new Date(client.last_visit_at)) : '—'}
+                  </td>
+                  <td data-visits-count className="px-4 sm:px-5 py-2 text-sm tabular-nums text-[var(--workspace-muted)] hidden lg:table-cell">
+                    {client.visits_count ?? 0}
                   </td>
                   <td className="px-4 sm:px-5 py-2 text-sm text-[var(--workspace-muted)] hidden lg:table-cell">
                     <ClientLoyaltyBalance loyalty={client.loyalty} />

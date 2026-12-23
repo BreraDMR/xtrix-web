@@ -2022,6 +2022,8 @@ export type TranslationKey =
   | 'loyalty.for_specific_client'
   | 'loyalty.client_balance'
   | 'loyalty.points'
+  | 'clients.lastVisit'
+  | 'clients.visitsCount'
   | 'loyalty.stats.participants'
   | 'loyalty.stats.earned'
   | 'loyalty.stats.spent'
@@ -5546,6 +5548,8 @@ const translations: Record<TranslationKey, Record<Locale, string>> = {
   'loyalty.for_specific_client': { en: 'For Specific Client', ru: 'Для конкретного клиента', cs: 'Pro konkrétního klienta', pl: 'Dla wybranego klienta', de: 'Für einen bestimmten Kunden' },
   'loyalty.client_balance': { en: 'Client Balance', ru: 'Баланс клиента', cs: 'Zůstatek klienta', pl: 'Saldo klienta', de: 'Kundensaldo' },
   'loyalty.points': { en: 'Points', ru: 'Баллы', cs: 'Body', pl: 'Punkty', de: 'Punkte' },
+  'clients.lastVisit': { en: 'Last visit', ru: 'Последний визит', cs: 'Poslední návštěva', pl: 'Ostatnia wizyta', de: 'Letzter Besuch' },
+  'clients.visitsCount': { en: 'Visits', ru: 'Визитов', cs: 'Návštěv', pl: 'Wizyt', de: 'Besuche' },
   'loyalty.stats.participants': { en: 'Total Participants', ru: 'Участников', cs: 'Účastníků celkem', pl: 'Łącznie uczestników', de: 'Teilnehmer gesamt' },
   'loyalty.stats.earned': { en: 'Points Earned', ru: 'Начислено баллов', cs: 'Získané body', pl: 'Zdobyte punkty', de: 'Gesammelte Punkte' },
   'loyalty.stats.spent': { en: 'Points Spent', ru: 'Списано баллов', cs: 'Utracené body', pl: 'Wykorzystane punkty', de: 'Eingelöste Punkte' },
