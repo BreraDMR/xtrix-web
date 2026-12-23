@@ -24,6 +24,7 @@ export const ACTION_KEYS: Record<string, TranslationKey> = {
   'visit.price_corrected': 'audit.action.visitPriceCorrected',
   'visit.settlement_entry_recorded': 'audit.action.visitSettlementEntryRecorded',
   'business.legacy_visit_currency_confirmed': 'audit.action.legacyVisitCurrencyConfirmed',
+  'business.auto_export_sent': 'audit.action.autoExportSent',
   'payment.paid': 'audit.action.paymentPaid',
   'payment.failed': 'audit.action.paymentFailed',
   'payment.refunded': 'audit.action.paymentRefunded',

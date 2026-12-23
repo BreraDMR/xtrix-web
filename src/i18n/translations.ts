@@ -1657,6 +1657,27 @@ export type TranslationKey =
   | 'digest.saveFailed'
   | 'digest.timezone'
   | 'digest.telegram_hint'
+  | 'autoExport.title'
+  | 'autoExport.description'
+  | 'autoExport.enable'
+  | 'autoExport.interval'
+  | 'autoExport.every24h'
+  | 'autoExport.every12h'
+  | 'autoExport.every6h'
+  | 'autoExport.every4h'
+  | 'autoExport.every15m'
+  | 'autoExport.paid'
+  | 'autoExport.paidRefused'
+  | 'autoExport.channel'
+  | 'autoExport.save'
+  | 'autoExport.saved'
+  | 'autoExport.saveFailed'
+  | 'autoExport.contents'
+  | 'autoExport.telegramHint'
+  | 'autoExport.notYet'
+  | 'autoExport.lastSent'
+  | 'features.auto_export'
+  | 'audit.action.autoExportSent'
   | 'visitWork.title'
   | 'visitWork.formula'
   | 'visitWork.saveFormula'
@@ -5275,6 +5296,27 @@ const translations: Record<TranslationKey, Record<Locale, string>> = {
   'digest.saved': { en: 'Saved', ru: 'Сохранено', cs: 'Uloženo', pl: 'Zapisano', de: 'Gespeichert' },
   'digest.saveFailed': { en: 'Could not save', ru: 'Не удалось сохранить', cs: 'Nepodařilo se uložit', pl: 'Nie udało się zapisać', de: 'Speichern fehlgeschlagen' },
   'digest.timezone': { en: 'Time of the salon: {zone}.', ru: 'Время салона: {zone}.', cs: 'Čas salonu: {zone}.', pl: 'Czas salonu: {zone}.', de: 'Zeit des Salons: {zone}.' },
+  'autoExport.title': { en: 'Scheduled data export', ru: 'Автовыгрузка данных', cs: 'Pravidelný export dat', pl: 'Eksport danych według harmonogramu', de: 'Geplanter Datenexport' },
+  'autoExport.description': { en: 'A copy of the salon data comes to the owners as a zip with CSV tables, so you always have it outside Xtrix.', ru: 'Копия данных салона приходит владельцам архивом zip с таблицами CSV — чтобы она всегда была у вас и вне Xtrix.', cs: 'Kopie dat salonu přichází majitelům jako zip s tabulkami CSV, abyste ji měli vždy i mimo Xtrix.', pl: 'Kopia danych salonu trafia do właścicieli jako zip z tabelami CSV, aby zawsze była dostępna także poza Xtrix.', de: 'Eine Kopie der Salondaten kommt als Zip mit CSV-Tabellen an die Inhaber, damit Sie sie immer auch außerhalb von Xtrix haben.' },
+  'autoExport.enable': { en: 'Send me the salon data on a schedule', ru: 'Присылать мне данные салона по расписанию', cs: 'Posílat mi data salonu pravidelně', pl: 'Wysyłaj mi dane salonu według harmonogramu', de: 'Salondaten regelmäßig an mich senden' },
+  'autoExport.interval': { en: 'Every', ru: 'Каждые', cs: 'Každých', pl: 'Co', de: 'Alle' },
+  'autoExport.every24h': { en: '24 hours', ru: '24 часа', cs: '24 hodin', pl: '24 godziny', de: '24 Stunden' },
+  'autoExport.every12h': { en: '12 hours', ru: '12 часов', cs: '12 hodin', pl: '12 godzin', de: '12 Stunden' },
+  'autoExport.every6h': { en: '6 hours', ru: '6 часов', cs: '6 hodin', pl: '6 godzin', de: '6 Stunden' },
+  'autoExport.every4h': { en: '4 hours', ru: '4 часа', cs: '4 hodiny', pl: '4 godziny', de: '4 Stunden' },
+  'autoExport.every15m': { en: '15 minutes', ru: '15 минут', cs: '15 minut', pl: '15 minut', de: '15 Minuten' },
+  'autoExport.paid': { en: 'paid', ru: 'платно', cs: 'placené', pl: 'płatne', de: 'kostenpflichtig' },
+  'autoExport.paidRefused': { en: 'Attention, you have chosen a paid service. Sorry, this is not possible at the moment. Choose any other interval among the free ones.', ru: 'Внимание Вами была выбрана платная услуга. Извините, в актуальный момент это не возможно. Выберите любой другой интервал среди бесплатных.', cs: 'Pozor, zvolili jste placenou službu. Omlouváme se, v tuto chvíli to není možné. Vyberte jakýkoli jiný z bezplatných intervalů.', pl: 'Uwaga, wybrano płatną usługę. Przepraszamy, w tej chwili nie jest to możliwe. Wybierz dowolny inny z bezpłatnych interwałów.', de: 'Achtung, Sie haben einen kostenpflichtigen Dienst gewählt. Leider ist das derzeit nicht möglich. Wählen Sie ein anderes der kostenlosen Intervalle.' },
+  'autoExport.channel': { en: 'Send export by', ru: 'Способ отправки', cs: 'Způsob odeslání', pl: 'Sposób wysyłki', de: 'Senden per' },
+  'autoExport.save': { en: 'Save export schedule', ru: 'Сохранить расписание выгрузки', cs: 'Uložit plán exportu', pl: 'Zapisz harmonogram eksportu', de: 'Exportplan speichern' },
+  'autoExport.saved': { en: 'Export schedule saved', ru: 'Расписание выгрузки сохранено', cs: 'Plán exportu uložen', pl: 'Harmonogram eksportu zapisany', de: 'Exportplan gespeichert' },
+  'autoExport.saveFailed': { en: 'Could not save the export schedule', ru: 'Не удалось сохранить расписание выгрузки', cs: 'Plán exportu se nepodařilo uložit', pl: 'Nie udało się zapisać harmonogramu eksportu', de: 'Exportplan konnte nicht gespeichert werden' },
+  'autoExport.contents': { en: 'Questionnaire answers, medical data and files are not included: download them with “Download all data”.', ru: 'Ответов анкет, медданных и файлов в выгрузке нет: их можно скачать кнопкой «Скачать все данные».', cs: 'Odpovědi z dotazníků, zdravotní údaje a soubory v exportu nejsou: stáhnete je tlačítkem „Stáhnout všechna data“.', pl: 'Odpowiedzi z ankiet, dane medyczne i pliki nie są zawarte: pobierzesz je przyciskiem „Pobierz wszystkie dane”.', de: 'Antworten aus Fragebögen, Gesundheitsdaten und Dateien sind nicht enthalten: Sie erhalten sie über „Alle Daten herunterladen“.' },
+  'autoExport.telegramHint': { en: 'Without a linked Telegram chat the export comes by e-mail.', ru: 'Если Telegram не привязан, выгрузка придёт на почту.', cs: 'Bez propojeného Telegramu přijde export e-mailem.', pl: 'Bez połączonego Telegrama eksport przyjdzie e-mailem.', de: 'Ohne verknüpften Telegram-Chat kommt der Export per E-Mail.' },
+  'autoExport.notYet': { en: 'Sending is not switched on in Xtrix yet: your choice is saved and exports start once it is.', ru: 'Отправка в Xtrix пока не включена: выбор сохранится, выгрузки начнут приходить, когда её включат.', cs: 'Odesílání v Xtrix zatím není zapnuté: volba se uloží a exporty začnou chodit, až se zapne.', pl: 'Wysyłka w Xtrix nie jest jeszcze włączona: wybór zostanie zapisany, a eksporty zaczną przychodzić po jej włączeniu.', de: 'Der Versand ist in Xtrix noch nicht eingeschaltet: Ihre Auswahl wird gespeichert, die Exporte kommen, sobald er aktiv ist.' },
+  'autoExport.lastSent': { en: 'Last sent:', ru: 'Последняя отправка:', cs: 'Naposledy odesláno:', pl: 'Ostatnio wysłano:', de: 'Zuletzt gesendet:' },
+  'features.auto_export': { en: 'Scheduled data export', ru: 'Автовыгрузка данных', cs: 'Pravidelný export dat', pl: 'Eksport danych według harmonogramu', de: 'Geplanter Datenexport' },
+  'audit.action.autoExportSent': { en: 'Scheduled export sent', ru: 'Автовыгрузка отправлена', cs: 'Pravidelný export odeslán', pl: 'Wysłano eksport według harmonogramu', de: 'Geplanter Export gesendet' },
   'digest.telegram_hint': { en: 'Without a linked Telegram chat the digest comes by e-mail.', ru: 'Если Telegram не привязан, сводка придёт на почту.', cs: 'Bez propojeného Telegramu přijde přehled e-mailem.', pl: 'Bez połączonego Telegrama podsumowanie przyjdzie e-mailem.', de: 'Ohne verknüpften Telegram-Chat kommt die Übersicht per E-Mail.' },
   'visitWork.title': { en: 'Formula and photos', ru: 'Формула и фото', cs: 'Receptura a fotky', pl: 'Receptura i zdjęcia', de: 'Rezeptur und Fotos' },
   'visitWork.formula': { en: 'Formula / mix', ru: 'Формула / состав', cs: 'Receptura / směs', pl: 'Receptura / mieszanka', de: 'Rezeptur / Mischung' },

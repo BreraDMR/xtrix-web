@@ -57,6 +57,7 @@ const ACTION_OPTIONS: { value: string; key: TranslationKey; family: string }[] =
     key: 'audit.action.legacyVisitCurrencyConfirmed',
     family: 'business',
   },
+  { value: 'business.auto_export_sent', key: 'audit.action.autoExportSent', family: 'business' },
   { value: 'client.updated', key: 'audit.action.clientUpdated', family: 'client' },
   { value: 'client.no_show_rule_applied', key: 'audit.action.clientNoShowRule', family: 'client' },
   { value: 'client.online_booking_blocked', key: 'audit.action.clientBookingBlocked', family: 'client' },
