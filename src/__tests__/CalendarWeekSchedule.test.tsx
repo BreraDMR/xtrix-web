@@ -130,7 +130,8 @@ it('a master sees their own working hours on their week', async () => {
   await openWeek()
   await waitFor(() => expect(screen.getAllByTitle('Free').length).toBeGreaterThan(0))
   expect(screen.queryByRole('combobox', { name: 'Specialist' })).not.toBeInTheDocument()
-  expect(callsTo('/schedules/calendar')[0][1]?.params).toEqual(expect.objectContaining({ specialist_id: [101], date_from: monday, date_to: sunday }))
+  // the day view read today's hours first; the week asks for all seven days
+  expect(callsTo('/schedules/calendar').at(-1)?.[1]?.params).toEqual(expect.objectContaining({ specialist_id: [101], date_from: monday, date_to: sunday }))
   expect(callsTo('/employees/')).toHaveLength(0)
 })
 

@@ -75,13 +75,13 @@ async function fetchActiveEmployees(signal?: AbortSignal): Promise<EmployeeRow[]
 // /schedules/calendar takes up to 100 masters a call
 const SCHEDULES_CHUNK = 100
 
-async function fetchDaySchedules(staffIds: number[], dayKey: string, signal?: AbortSignal) {
+async function fetchSchedules(staffIds: number[], dateFrom: string, dateTo: string, signal?: AbortSignal) {
   const chunks: number[][] = []
   for (let index = 0; index < staffIds.length; index += SCHEDULES_CHUNK) chunks.push(staffIds.slice(index, index + SCHEDULES_CHUNK))
   const byStaff = new Map<number, StaffScheduleData>()
   // a refused or failed chunk leaves its masters without data, so the grid shades nothing it doesn't know
   await Promise.all(chunks.map((chunk) => api.get<Schema<'SpecialistScheduleOut'>[]>('/schedules/calendar', {
-    params: { specialist_id: chunk, date_from: dayKey, date_to: dayKey },
+    params: { specialist_id: chunk, date_from: dateFrom, date_to: dateTo },
     paramsSerializer: { indexes: null },
     signal,
   }).then(({ data }) => {
@@ -155,22 +155,23 @@ export default function CalendarPage() {
   const { data: employees, isPending: employeesPending } = useQuery<EmployeeRow[]>({
     queryKey: ['employees', true],
     queryFn: ({ signal }) => fetchActiveEmployees(signal),
-    enabled: (view === 'day' || view === 'month') && managesStaff,
+    enabled: (view === 'day' || view === 'week' || view === 'month') && managesStaff,
   })
 
   // the month (W4): visits per salon day in one small answer, not every visit of six weeks
   const monthKey = dayKey.slice(0, 7)
-  const [monthStaff, setMonthStaff] = useState<number | null>(null)
+  // one master for the week and the month (owner and admin); null = everyone
+  const [staffFilter, setStaffFilter] = useState<number | null>(null)
   const monthCountsRange = useMemo(() => {
     const first = monthGridStart(monthKey)
     return { start: timelineIso(first, 0, timeZone), end: timelineIso(addCalendarDays(first, MONTH_GRID_DAYS), 0, timeZone) }
   }, [monthKey, timeZone])
   const monthCounts = useQuery({
     queryKey: ['visits', 'calendar', 'day-counts', sessionRevision, user?.id, user?.business_id, user?.employer_id,
-      monthCountsRange.start, monthCountsRange.end, monthStaff],
+      monthCountsRange.start, monthCountsRange.end, staffFilter],
     queryFn: async ({ signal }) => {
       const { data } = await api.get<Schema<'VisitDayCountOut'>[]>('/visits/day-counts', {
-        params: { date_from: monthCountsRange.start, date_to: monthCountsRange.end, ...(monthStaff ? { specialist_id: monthStaff } : {}) },
+        params: { date_from: monthCountsRange.start, date_to: monthCountsRange.end, ...(staffFilter ? { specialist_id: staffFilter } : {}) },
         signal,
       })
       return new Map(data.map((row) => [row.day, row.count]))
@@ -292,12 +293,22 @@ export default function CalendarPage() {
   const staffIds = useMemo(() => staff.map((member) => member.id), [staff])
   const scheduleQuery = useQuery({
     queryKey: ['schedules', 'calendar', dayKey, staffIds],
-    queryFn: ({ signal }) => fetchDaySchedules(staffIds, dayKey, signal),
+    queryFn: ({ signal }) => fetchSchedules(staffIds, dayKey, dayKey, signal),
     // wait for the employees, or the owner's own column is asked first and then everyone again
     enabled: view === 'day' && staffIds.length > 0 && (!managesStaff || !employeesPending),
     staleTime: 60_000,
   })
   const schedules = scheduleQuery.data
+
+  // the week shades one master's hours: the one picked, or a master's own week
+  const weekStaff = managesStaff ? staffFilter : user?.id ?? null
+  const weekScheduleQuery = useQuery({
+    queryKey: ['schedules', 'calendar', 'week', weekKey, weekStaff],
+    queryFn: ({ signal }) => fetchSchedules([weekStaff as number], weekKey, addCalendarDays(weekKey, 6), signal),
+    enabled: view === 'week' && weekStaff != null,
+    staleTime: 60_000,
+  })
+  const weekSchedule = weekStaff != null ? weekScheduleQuery.data?.get(weekStaff) : undefined
 
   const description = view === 'day'
     ? t('calendar.dayViewDescription')
@@ -360,6 +371,13 @@ export default function CalendarPage() {
           <Button variant="quiet" onClick={goToToday}>
             {t('calendar.today')}
           </Button>
+          {view === 'week' && managesStaff && (
+            <Select aria-label={t('visits.specialist')} className="ml-auto sm:w-56" value={staffFilter ?? ''}
+              onChange={(event) => setStaffFilter(event.target.value ? Number(event.target.value) : null)}>
+              <option value="">{t('calendar.allSpecialists')}</option>
+              {staff.map((member) => <option key={member.id} value={member.id}>{member.name}</option>)}
+            </Select>
+          )}
         </div>
       )}
 
@@ -375,8 +393,8 @@ export default function CalendarPage() {
             {t('calendar.today')}
           </Button>
           {managesStaff && (
-            <Select aria-label={t('visits.specialist')} className="ml-auto sm:w-56" value={monthStaff ?? ''}
-              onChange={(event) => setMonthStaff(event.target.value ? Number(event.target.value) : null)}>
+            <Select aria-label={t('visits.specialist')} className="ml-auto sm:w-56" value={staffFilter ?? ''}
+              onChange={(event) => setStaffFilter(event.target.value ? Number(event.target.value) : null)}>
               <option value="">{t('calendar.allSpecialists')}</option>
               {staff.map((member) => <option key={member.id} value={member.id}>{member.name}</option>)}
             </Select>
@@ -417,6 +435,8 @@ export default function CalendarPage() {
             <WeekGrid
               weekStart={weekStart}
               visits={rangeQuery.data ?? []}
+              staffId={managesStaff ? staffFilter : null}
+              schedule={weekSchedule}
               timeZone={timeZone}
               clientNames={clientNames}
               onSelectVisit={setSelectedVisit}
