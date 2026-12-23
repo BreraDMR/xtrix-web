@@ -19,6 +19,7 @@ import Tabs from '../ui/Tabs'
 import FeatureSwitches from '../components/business/FeatureSwitches'
 import StripeConnectCard from '../components/business/StripeConnectCard'
 import ChannelAccountsCard from '../components/business/ChannelAccountsCard'
+import ChannelChainCard from '../components/business/ChannelChainCard'
 import SalonsCard from '../components/business/SalonsCard'
 import OwnersCard from '../components/business/OwnersCard'
 import RolesCard from '../components/business/RolesCard'
@@ -173,6 +174,7 @@ export default function Business() {
           <PublicBookingCard salonName={business?.name ?? ''} />
           {user?.role === 'business_owner' && <StripeConnectCard />}
           {user?.role === 'business_owner' && <ChannelAccountsCard />}
+          {user?.role === 'business_owner' && <ChannelChainCard />}
           {user?.role === 'business_owner' && <SalonsCard />}
           {user?.role === 'business_owner' && <OwnersCard />}
           {user?.role === 'business_owner' && <RolesCard />}
