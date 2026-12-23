@@ -19,25 +19,25 @@ function httpError(status: number) {
   })
 }
 
-const TEMPLATE = {
-  id: 1, name: 'Intake', description: null, fields: [], service_id: 5, published_version: 2,
-  updated_at: '2030-01-01T10:00:00Z',
-}
+// W76: the block asks the api whether the visit's service has a published questionnaire,
+// so plain staff (403 on the template list) see it only where a link can be issued.
+const AVAILABLE = { available: true, version: 2 }
 
-// answers: 404 = the guest has not answered yet; templates: what the owner has bound
-function mockGets(templates: unknown) {
+// answers: 404 = the guest has not answered yet; availability: what the visit's service has
+function mockGets(availability: unknown) {
   vi.mocked(api.get).mockImplementation(async (url: string) => {
-    if (url === '/businesses/me/questionnaires/') {
-      if (templates instanceof Error) throw templates
-      return { data: templates }
+    if (url.endsWith('/questionnaire-availability')) {
+      if (availability instanceof Error) throw availability
+      return { data: availability }
     }
+    if (url === '/businesses/me/questionnaires/') throw new Error('the template list is not for staff')
     throw httpError(404)
   })
 }
 
 beforeEach(() => {
   resetStores()
-  mockGets([TEMPLATE])
+  mockGets(AVAILABLE)
 })
 
 afterEach(() => {
@@ -68,17 +68,25 @@ it('creates a one-visit link for an unanswered visit and lets staff copy it', as
   expect(await screen.findByText('Link copied')).toBeInTheDocument()
 })
 
-it('stays out of the way when the owner bound no questionnaire to the service', async () => {
-  mockGets([{ ...TEMPLATE, service_id: 99 }, { ...TEMPLATE, id: 2, service_id: 5, published_version: null }])
+it('stays out of the way when the visit has no published questionnaire', async () => {
+  mockGets({ available: false, version: null })
   renderWithProviders(<QuestionnaireAnswers visitId={8} serviceId={5} />)
-  await waitFor(() => expect(api.get).toHaveBeenCalledWith('/businesses/me/questionnaires/'))
+  await waitFor(() => expect(api.get).toHaveBeenCalledWith('/visits/8/questionnaire-availability'))
   await waitFor(() => expect(api.get).toHaveBeenCalledWith('/visits/8/questionnaire'))
   expect(screen.queryByRole('button', { name: 'Create questionnaire link' })).not.toBeInTheDocument()
   expect(screen.queryByText('Questionnaire')).not.toBeInTheDocument()
+  expect(api.get).not.toHaveBeenCalledWith('/businesses/me/questionnaires/')
 })
 
-it('lets staff ask and explains when the service has no published questionnaire', async () => {
-  mockGets(httpError(403))
+it('offers the link to staff who cannot list templates', async () => {
+  mockGets(AVAILABLE)
+  renderWithProviders(<QuestionnaireAnswers visitId={8} serviceId={5} />)
+  expect(await screen.findByRole('button', { name: 'Create questionnaire link' })).toBeInTheDocument()
+  expect(api.get).toHaveBeenCalledWith('/visits/8/questionnaire-availability')
+})
+
+it('keeps the button when the check fails and lets the api explain', async () => {
+  mockGets(httpError(500))
   vi.mocked(api.post).mockRejectedValue(httpError(404))
   renderWithProviders(<QuestionnaireAnswers visitId={8} serviceId={5} />)
   await userEvent.click(await screen.findByRole('button', { name: 'Create questionnaire link' }))
@@ -93,7 +101,7 @@ it('does not offer a link when the answers are already there', async () => {
       fields: [{ key: 'hair', label: 'Hair', type: 'text', required: true, max_length: 10 }],
       answers: { hair: 'short' },
     },
-  } : { data: [TEMPLATE] }))
+  } : { data: AVAILABLE }))
   renderWithProviders(<QuestionnaireAnswers visitId={9} serviceId={5} />)
   expect(await screen.findByText('short')).toBeInTheDocument()
   await waitFor(() => expect(screen.queryByRole('button', { name: 'Create questionnaire link' })).not.toBeInTheDocument())
