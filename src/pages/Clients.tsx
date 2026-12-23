@@ -19,7 +19,7 @@ import ClientWorkspace from '../components/clients/ClientWorkspace'
 import SidePanel from '../ui/SidePanel'
 import { useWorkspaceAccessContext } from '../hooks/useWorkspaceAccess'
 import ImportClientsModal from '../components/ImportClientsModal'
-import { LuChevronRight, LuDownload, LuUpload, LuUserPlus, LuUsers, LuWallet } from 'react-icons/lu'
+import { LuChevronRight, LuDownload, LuTags, LuUpload, LuUserPlus, LuUsers, LuWallet } from 'react-icons/lu'
 import StatTile from '../ui/StatTile'
 import Avatar from '../ui/Avatar'
 import { useTranslation } from '../hooks/useTranslation'
@@ -36,6 +36,7 @@ import ClientFieldFilter from '../components/clients/ClientFieldFilter'
 import ClientTagBulk from '../components/clients/ClientTagBulk'
 import ClientTaskBulk from '../components/clients/ClientTaskBulk'
 import ClientDuplicates from '../components/clients/ClientDuplicates'
+import ClientTagsCard from '../components/business/ClientTagsCard'
 import ClientTagFilter from '../components/clients/ClientTagFilter'
 import { ClientSegmentPicker, SavedSegments } from '../components/clients/ClientSegments'
 import type { SegmentFilters } from '../components/clients/segmentQueries'
@@ -142,6 +143,7 @@ export default function Clients() {
   const [showImportModal, setShowImportModal] = useState(false)
   const [showExport, setShowExport] = useState(false)
   const [showDuplicates, setShowDuplicates] = useState(false)
+  const [showTags, setShowTags] = useState(false)
   const queryClient = useQueryClient()
 
   useEffect(() => {
@@ -247,14 +249,17 @@ export default function Clients() {
   // W63: a staff role (not the old checkboxes) with "clients: edit" merges duplicates too
   const isStaff = user?.role === 'employee' || (user?.role === 'specialist' && !!user?.employer_id)
   const myPermissions = useMyPermissions(user?.id, isStaff).data
-  const mergesDuplicates = (user?.role === 'business_owner' && !user?.employer_id)
-    || (isStaff && !!myPermissions?.role && myPermissions.sections.clients === 'edit')
+  const keepsClients = isStaff && !!myPermissions?.role && myPermissions.sections.clients === 'edit'
+  const mergesDuplicates = (user?.role === 'business_owner' && !user?.employer_id) || keepsClients
   const moreActions: ActionMenuItem[] = [
     ...(canEdit ? [{ key: 'import', label: t('import.title'), icon: LuUpload, onSelect: () => setShowImportModal(true) }] : []),
     ...(canExport && totalItems > 0 ? [{ key: 'export', label: t('common.export'), icon: LuDownload, onSelect: () => setShowExport(true) }] : []),
     // merging rewrites the salon's records: the owner's call or a role's (the api checks it too)
     ...(canEdit && mergesDuplicates
       ? [{ key: 'duplicates', label: t('clientDuplicates.title'), icon: LuUsers, onSelect: () => setShowDuplicates(true) }] : []),
+    // W64: the owner keeps the salon tags on the business page; staff whose role edits clients - here
+    ...(canEdit && keepsClients
+      ? [{ key: 'tags', label: t('clientTags.title'), icon: LuTags, onSelect: () => setShowTags(true) }] : []),
   ]
 
   const handleEdit = (id: number) => {
@@ -301,6 +306,10 @@ export default function Clients() {
 
       {showDuplicates && <SidePanel title={t('clientDuplicates.title')} onClose={() => setShowDuplicates(false)} fallbackFocusId="client-directory-search">
         <ClientDuplicates />
+      </SidePanel>}
+
+      {showTags && <SidePanel title={t('clientTags.title')} onClose={() => setShowTags(false)} fallbackFocusId="client-directory-search">
+        <ClientTagsCard inPanel />
       </SidePanel>}
 
       {selectedId !== null && <SidePanel title={t('clientWorkspace.record')} onClose={() => setSelectedId(null)} fallbackFocusId="client-directory-search">
