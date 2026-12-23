@@ -2097,6 +2097,24 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/businesses/me/web-analytics": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The salon's GA4 and Meta Pixel for its booking page */
+        get: operations["get_web_analytics_businesses_me_web_analytics_get"];
+        /** Set the salon's GA4 and Meta Pixel ids and switch them */
+        put: operations["put_web_analytics_businesses_me_web_analytics_put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/businesses/mine": {
         parameters: {
             query?: never;
@@ -13674,6 +13692,16 @@ export interface components {
             price: string;
         };
         /**
+         * PublicAnalyticsOut
+         * @description I5: the salon's own trackers; the page loads them only after the visitor agrees.
+         */
+        PublicAnalyticsOut: {
+            /** Ga4 Id */
+            ga4_id?: string | null;
+            /** Meta Pixel Id */
+            meta_pixel_id?: string | null;
+        };
+        /**
          * PublicBookingCreate
          * @description Only what a guest may choose. Price, status, payment and tenant ids come from the server.
          */
@@ -13906,6 +13934,7 @@ export interface components {
         PublicBusinessOut: {
             /** Address */
             address?: string | null;
+            analytics?: components["schemas"]["PublicAnalyticsOut"] | null;
             /** Business Type */
             business_type: string;
             /** Currency */
@@ -18392,6 +18421,24 @@ export interface components {
             start: string;
             /** Status */
             status: string;
+        };
+        /** WebAnalyticsIn */
+        WebAnalyticsIn: {
+            /** Enabled */
+            enabled: boolean;
+            /** Ga4 Id */
+            ga4_id?: string | null;
+            /** Meta Pixel Id */
+            meta_pixel_id?: string | null;
+        };
+        /** WebAnalyticsOut */
+        WebAnalyticsOut: {
+            /** Enabled */
+            enabled: boolean;
+            /** Ga4 Id */
+            ga4_id?: string | null;
+            /** Meta Pixel Id */
+            meta_pixel_id?: string | null;
         };
         /**
          * WhatsAppTemplate
@@ -23457,6 +23504,72 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_web_analytics_businesses_me_web_analytics_get: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WebAnalyticsOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    put_web_analytics_businesses_me_web_analytics_put: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["WebAnalyticsIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WebAnalyticsOut"];
+                };
             };
             /** @description Validation Error */
             422: {

@@ -27,6 +27,7 @@ export type UserPreferencesOut = Schema<'UserPreferencesOut'>
 export type UserPreferencesUpdate = Schema<'UserPreferencesUpdate'>
 export type VisitOut = Schema<'VisitOut'>
 export type BusinessOut = Schema<'BusinessOut'>
+export type WebAnalyticsOut = Schema<'WebAnalyticsOut'>
 export type PayrollSettingsOut = Schema<'PayrollSettingsOut'>
 export type PayrollSettingsIn = Schema<'PayrollSettingsIn'>
 export type MaterialsMode = PayrollSettingsOut['materials_mode']

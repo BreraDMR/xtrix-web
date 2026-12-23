@@ -33,6 +33,8 @@ import type {
 import SaveToCabinet from '../../components/visitor/SaveToCabinet'
 import { formatCurrency, type Currency } from '../../utils/currency'
 import { linkUtm, reportFunnelStep, type FunnelStep } from './funnel'
+import SalonTrackingConsent from '../../components/public/SalonTrackingConsent'
+import { trackBooking } from '../../components/public/salonTrackers'
 import StatusBadge from '../../ui/StatusBadge'
 
 type BookingStep = 'service' | 'staff' | 'time' | 'waitlist' | 'contact' | 'summary' | 'done'
@@ -438,6 +440,7 @@ export default function BookingPage() {
       )
       setResult(data)
       setStep('done')
+      trackBooking()
     } catch (error) {
       setSubmitError(error)
     } finally {
@@ -502,6 +505,7 @@ export default function BookingPage() {
 
   return (
     <PublicFrame>
+      <SalonTrackingConsent slug={slug} analytics={business.analytics} />
       <section className="ui-card p-6 sm:p-8">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>

@@ -1657,6 +1657,20 @@ export type TranslationKey =
   | 'digest.saveFailed'
   | 'digest.timezone'
   | 'digest.telegram_hint'
+  | 'webAnalytics.title'
+  | 'webAnalytics.description'
+  | 'webAnalytics.enable'
+  | 'webAnalytics.ga4'
+  | 'webAnalytics.pixel'
+  | 'webAnalytics.save'
+  | 'webAnalytics.saved'
+  | 'webAnalytics.saveFailed'
+  | 'webAnalytics.consentNote'
+  | 'tracking.title'
+  | 'tracking.text'
+  | 'tracking.allow'
+  | 'tracking.decline'
+  | 'features.web_analytics'
   | 'visitWork.title'
   | 'visitWork.formula'
   | 'visitWork.saveFormula'
@@ -5275,6 +5289,20 @@ const translations: Record<TranslationKey, Record<Locale, string>> = {
   'digest.saved': { en: 'Saved', ru: 'Сохранено', cs: 'Uloženo', pl: 'Zapisano', de: 'Gespeichert' },
   'digest.saveFailed': { en: 'Could not save', ru: 'Не удалось сохранить', cs: 'Nepodařilo se uložit', pl: 'Nie udało się zapisać', de: 'Speichern fehlgeschlagen' },
   'digest.timezone': { en: 'Time of the salon: {zone}.', ru: 'Время салона: {zone}.', cs: 'Čas salonu: {zone}.', pl: 'Czas salonu: {zone}.', de: 'Zeit des Salons: {zone}.' },
+  'webAnalytics.title': { en: 'Google Analytics and Meta Pixel', ru: 'Google Analytics и Meta Pixel', cs: 'Google Analytics a Meta Pixel', pl: 'Google Analytics i Meta Pixel', de: 'Google Analytics und Meta Pixel' },
+  'webAnalytics.description': { en: 'Your own GA4 and Meta Pixel on the online booking page: visits and finished bookings go to your accounts.', ru: 'Ваши GA4 и Meta Pixel на странице онлайн-записи: посещения и завершённые записи попадут в ваши аккаунты.', cs: 'Vaše GA4 a Meta Pixel na stránce online rezervace: návštěvy a dokončené rezervace se dostanou do vašich účtů.', pl: 'Twoje GA4 i Meta Pixel na stronie rezerwacji online: wizyty i ukończone rezerwacje trafią na Twoje konta.', de: 'Ihr eigenes GA4 und Meta Pixel auf der Online-Buchungsseite: Besuche und abgeschlossene Buchungen landen in Ihren Konten.' },
+  'webAnalytics.enable': { en: 'Use Google Analytics and Meta Pixel on my booking page', ru: 'Подключить Google Analytics и Meta Pixel к странице записи', cs: 'Použít Google Analytics a Meta Pixel na stránce rezervace', pl: 'Używaj Google Analytics i Meta Pixel na stronie rezerwacji', de: 'Google Analytics und Meta Pixel auf meiner Buchungsseite verwenden' },
+  'webAnalytics.ga4': { en: 'GA4 measurement ID', ru: 'Идентификатор GA4', cs: 'ID měření GA4', pl: 'Identyfikator GA4', de: 'GA4-Mess-ID' },
+  'webAnalytics.pixel': { en: 'Meta Pixel ID', ru: 'Идентификатор Meta Pixel', cs: 'ID Meta Pixel', pl: 'Identyfikator Meta Pixel', de: 'Meta-Pixel-ID' },
+  'webAnalytics.save': { en: 'Save analytics', ru: 'Сохранить аналитику', cs: 'Uložit analytiku', pl: 'Zapisz analitykę', de: 'Analyse speichern' },
+  'webAnalytics.saved': { en: 'Analytics saved', ru: 'Аналитика сохранена', cs: 'Analytika uložena', pl: 'Analityka zapisana', de: 'Analyse gespeichert' },
+  'webAnalytics.saveFailed': { en: 'Could not save analytics', ru: 'Не удалось сохранить аналитику', cs: 'Analytiku se nepodařilo uložit', pl: 'Nie udało się zapisać analityki', de: 'Analyse konnte nicht gespeichert werden' },
+  'webAnalytics.consentNote': { en: 'Visitors are asked first: the trackers load only after they agree. You are responsible for these accounts and their data.', ru: 'Посетителя сначала спросят: счётчики загрузятся только после его согласия. За эти аккаунты и их данные отвечает салон.', cs: 'Návštěvníka se nejdřív zeptáme: měřicí kódy se načtou až po jeho souhlasu. Za tyto účty a jejich data odpovídá salon.', pl: 'Odwiedzający zostanie najpierw zapytany: liczniki załadują się dopiero po jego zgodzie. Za te konta i ich dane odpowiada salon.', de: 'Besucher werden zuerst gefragt: Die Tracker laden erst nach ihrer Zustimmung. Für diese Konten und ihre Daten ist der Salon verantwortlich.' },
+  'tracking.title': { en: 'Cookies', ru: 'Cookies', cs: 'Cookies', pl: 'Pliki cookie', de: 'Cookies' },
+  'tracking.text': { en: 'The salon would like to measure visits to this page with Google Analytics and Meta Pixel. They store cookies and send data about your visit to Google and Meta.', ru: 'Салон хотел бы измерять посещения этой страницы с помощью Google Analytics и Meta Pixel. Они сохраняют cookies и передают данные о посещении в Google и Meta.', cs: 'Salon by rád měřil návštěvy této stránky pomocí Google Analytics a Meta Pixel. Ukládají cookies a posílají údaje o vaší návštěvě společnostem Google a Meta.', pl: 'Salon chciałby mierzyć wizyty na tej stronie za pomocą Google Analytics i Meta Pixel. Zapisują one pliki cookie i przesyłają dane o wizycie do Google i Meta.', de: 'Der Salon möchte Besuche dieser Seite mit Google Analytics und Meta Pixel messen. Sie speichern Cookies und senden Daten über Ihren Besuch an Google und Meta.' },
+  'tracking.allow': { en: 'Allow', ru: 'Разрешить', cs: 'Povolit', pl: 'Zezwól', de: 'Erlauben' },
+  'tracking.decline': { en: 'Decline', ru: 'Отказаться', cs: 'Odmítnout', pl: 'Odrzuć', de: 'Ablehnen' },
+  'features.web_analytics': { en: 'Google Analytics and Meta Pixel', ru: 'Google Analytics и Meta Pixel', cs: 'Google Analytics a Meta Pixel', pl: 'Google Analytics i Meta Pixel', de: 'Google Analytics und Meta Pixel' },
   'digest.telegram_hint': { en: 'Without a linked Telegram chat the digest comes by e-mail.', ru: 'Если Telegram не привязан, сводка придёт на почту.', cs: 'Bez propojeného Telegramu přijde přehled e-mailem.', pl: 'Bez połączonego Telegrama podsumowanie przyjdzie e-mailem.', de: 'Ohne verknüpften Telegram-Chat kommt die Übersicht per E-Mail.' },
   'visitWork.title': { en: 'Formula and photos', ru: 'Формула и фото', cs: 'Receptura a fotky', pl: 'Receptura i zdjęcia', de: 'Rezeptur und Fotos' },
   'visitWork.formula': { en: 'Formula / mix', ru: 'Формула / состав', cs: 'Receptura / směs', pl: 'Receptura / mieszanka', de: 'Rezeptur / Mischung' },

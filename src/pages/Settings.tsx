@@ -23,6 +23,7 @@ import TelegramCard from '../components/settings/TelegramCard'
 import CalendarFeedCard from '../components/settings/CalendarFeedCard'
 import PayrollSettingsCard from '../components/settings/PayrollSettingsCard'
 import MorningDigestCard from '../components/settings/MorningDigestCard'
+import WebAnalyticsCard from '../components/settings/WebAnalyticsCard'
 import SalonExitCard from '../components/settings/SalonExitCard'
 import type { TranslationKey } from '../i18n/translations'
 import type { UserPreferencesUpdate } from '../api/types'
@@ -351,6 +352,7 @@ export default function Settings() {
         )}
         {showPayroll && <PayrollSettingsCard />}
         {showPayroll && <MorningDigestCard />}
+        {showPayroll && <WebAnalyticsCard />}
         {showPayroll && <SalonExitCard />}
 
         {preferences && (
