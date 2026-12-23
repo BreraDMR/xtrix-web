@@ -117,7 +117,7 @@ export default function Layout() {
   const canReadAudit = managesBusiness || (user?.role === 'specialist' && !user.employer_id)
   const canImport = canImportData(user)
   // W50: a role (not the old checkboxes) may open campaigns and the notifications screen to staff
-  const roleOpens = (section: 'campaigns' | 'settings') =>
+  const roleOpens = (section: 'campaigns' | 'settings' | 'payroll') =>
     isStaff && !!myPermissions?.role && (myPermissions.sections[section] ?? 'none') !== 'none'
   const primaryItems = [
     { path: '/app', label: t('nav.dashboard') },
@@ -134,6 +134,8 @@ export default function Layout() {
     { path: '/app/services', label: t('nav.services') },
     ...(managesSchedule ? [{ path: '/app/schedules', label: t('nav.schedule') }] : []),
     ...(managesQuestionnaires && !access?.pilot_mode && isOn('questionnaires') ? [{ path: '/app/questionnaires', label: t('nav.questionnaires') }] : []),
+    // W51: a payroll role sees the staff list to pay them
+    ...(!managesBusiness && roleOpens('payroll') ? [{ path: '/app/employees', label: t('nav.employees') }] : []),
     ...(managesBusiness ? [
       { path: '/app/employees', label: t('nav.employees') },
       { path: '/app/inventory', label: t('nav.inventory') },

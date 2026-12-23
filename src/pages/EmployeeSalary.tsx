@@ -5,6 +5,7 @@ import api from '../api/client'
 import LoadingSpinner from '../components/LoadingSpinner'
 import { useTranslation } from '../hooks/useTranslation'
 import { useAuthStore } from '../store/authStore'
+import { useMyPermissions } from '../hooks/useMyPermissions'
 import { useBusinessCurrency } from '../hooks/useBusinessCurrency'
 import { formatCurrency } from '../utils/currency'
 import SalaryAdjustmentModal from '../components/SalaryAdjustmentModal'
@@ -99,7 +100,12 @@ export default function EmployeeSalary() {
   const [calculateNotes, setCalculateNotes] = useState<string>('')
   const [calculateError, setCalculateError] = useState('')
 
-  const canManageSalaries = user?.role === 'admin' || user?.role === 'business_owner'
+  const isOwner = user?.role === 'admin' || user?.role === 'business_owner'
+  // W51: a staff member whose role opens "payroll" reads (view) or pays (edit) the others' salaries
+  const isStaff = user?.role === 'employee' || (user?.role === 'specialist' && !!user.employer_id)
+  const permissions = useMyPermissions(user?.id, isStaff).data
+  const payrollLevel = isStaff && permissions?.role ? (permissions.sections.payroll ?? 'none') : 'none'
+  const canManageSalaries = isOwner || payrollLevel === 'view' || payrollLevel === 'edit'
 
   const { data: employee, isLoading: isLoadingEmployee } = useQuery({
     queryKey: ['employee', employeeId],
@@ -110,6 +116,8 @@ export default function EmployeeSalary() {
     },
     enabled: !!employeeId && canManageSalaries,
   })
+  // nobody changes their own pay, whatever their role says
+  const canPay = isOwner || (payrollLevel === 'edit' && !!employee && employee.employee_user_id !== user?.id)
 
   const { data: currentSalary, isLoading: isLoadingCurrent, refetch: refetchCurrentSalary } = useQuery<SalaryCalculation | null>({
     queryKey: ['employee-salary-current', employeeId],
@@ -262,7 +270,7 @@ export default function EmployeeSalary() {
           )}
         </div>
         <div className="page-actions">
-          {employee && (
+          {employee && isOwner && (
             <Button onClick={() => setShowEditSalaryModal(true)} title={t('employees.edit_salary')}>
               <LuPencil className="h-4 w-4" aria-hidden="true" />
               {t('employees.edit_salary')}
@@ -285,7 +293,7 @@ export default function EmployeeSalary() {
       {}
       {activeTab === 'current' && (
         <>
-          {user?.role === 'business_owner' && employeeId ? (
+          {(user?.role === 'business_owner' || (isStaff && canPay)) && employeeId ? (
             <div className="mb-6"><PayrollSchemeCard employeeId={employeeId} /></div>
           ) : null}
           {currentSalary ? (
@@ -332,7 +340,7 @@ export default function EmployeeSalary() {
 
                 <div className="border-t border-gray-200 pt-4 mt-4 dark:border-gray-700">
 
-                  <SalaryStatement salary={currentSalary} manager={true} onChanged={() => { refetchCurrentSalary(); refetchHistory() }} />
+                  <SalaryStatement salary={currentSalary} manager={canPay} onChanged={() => { refetchCurrentSalary(); refetchHistory() }} />
 
                 </div>
 
@@ -402,7 +410,7 @@ export default function EmployeeSalary() {
                         {t(`salary.status.${currentSalary.payment_status}`)}
                       </StatusBadge>
                     </div>
-                    <div className="flex gap-2">
+                    {canPay && <div className="flex gap-2">
                       <Button
                         onClick={() => {
                           setSelectedSalaryId(currentSalary.id)
@@ -424,7 +432,7 @@ export default function EmployeeSalary() {
                           {t('salary.recordPayment')}
                         </Button>
                       )}
-                    </div>
+                    </div>}
                   </div>
                   {currentSalary.notes && (
                     <div className="mt-3">
@@ -442,7 +450,7 @@ export default function EmployeeSalary() {
             <div className="ui-card rounded-lg p-6">
               <div className="text-center py-8">
                 <p className="text-gray-600 mb-4 dark:text-gray-400">{t('salary.noUnpaidSalary')}</p>
-                {!showCalculateForm ? (
+                {!canPay ? null : !showCalculateForm ? (
                   <Button
                     onClick={() => setShowCalculateForm(true)}
                   >
@@ -553,7 +561,7 @@ export default function EmployeeSalary() {
                 </select>
               </div>
             )}
-            {(currentSalary || selectedSalary) && (
+            {canPay && (currentSalary || selectedSalary) && (
               <Button
                 onClick={() => {
                   const salaryId = currentSalary?.id || selectedSalary?.id
@@ -605,7 +613,7 @@ export default function EmployeeSalary() {
                       {new Date(adj.created_at).toLocaleString()}
                     </p>
                   </div>
-                  {!AUTO_ADJUSTMENTS.has(adj.type) && <button
+                  {canPay && !AUTO_ADJUSTMENTS.has(adj.type) && <button
                     onClick={() => {
                       if (confirm(t('salary.deleteAdjustmentConfirm'))) {
                         deleteAdjustmentMutation.mutate(adj.id)
@@ -661,7 +669,7 @@ export default function EmployeeSalary() {
               const salaryToShow = currentSalary || selectedSalary
               if (!salaryToShow) return null
               const remAmount = salaryToShow.total_with_adjustments - salaryToShow.paid_amount
-              if (remAmount > 0) {
+              if (canPay && remAmount > 0) {
                 return (
                   <Button
                     variant="primary"

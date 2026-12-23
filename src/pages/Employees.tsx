@@ -13,6 +13,7 @@ import ExportButton from '../components/ExportButton'
 import { useTranslation } from '../hooks/useTranslation'
 import type { TranslationKey } from '../i18n/translations'
 import { useAuthStore } from '../store/authStore'
+import { useMyPermissions } from '../hooks/useMyPermissions'
 import { useWorkspaceAccessContext } from '../hooks/useWorkspaceAccess'
 import { useBusinessCurrency } from '../hooks/useBusinessCurrency'
 import { formatCurrency } from '../utils/currency'
@@ -38,6 +39,10 @@ export default function Employees() {
   const access = useWorkspaceAccessContext()
   const canManageEmployees = user?.role === 'admin' || user?.role === 'business_owner'
   const canEdit = canManageEmployees && (!access || access.crm_mode === 'full')
+  // W51: a role that opens "payroll" sees the staff list to pay them; hiring, editing and firing stay the owner's
+  const isStaff = user?.role === 'employee' || (user?.role === 'specialist' && !!user.employer_id)
+  const permissions = useMyPermissions(user?.id, isStaff).data
+  const canSeeStaff = canManageEmployees || (isStaff && !!permissions?.role && (permissions.sections.payroll ?? 'none') !== 'none')
   const queryClient = useQueryClient()
   const currency = useBusinessCurrency()
   const [showForm, setShowForm] = useState(false)
@@ -88,7 +93,7 @@ export default function Employees() {
       }
       throw new Error('Incomplete employee directory')
     },
-    enabled: canManageEmployees,
+    enabled: canSeeStaff,
   })
 
   const fireEmployeeMutation = useMutation({
@@ -113,7 +118,7 @@ export default function Employees() {
     setCurrentPage(1)
   }
 
-  if (!canManageEmployees) return <Card className="p-5"><p>{t('employees.access_denied')}</p></Card>
+  if (!canSeeStaff) return <Card className="p-5"><p>{t('employees.access_denied')}</p></Card>
 
   return (
     <div className="min-w-0">
