@@ -231,6 +231,12 @@ export default function Loyalty() {
     && (level === 'view' ? (myPermissions.sections.campaigns ?? 'none') !== 'none' : myPermissions.sections.campaigns === 'edit')
   const canKeep = isAdmin || byRole('edit')
   const seesCodes = isAdmin || byRole('view')
+  // W58: the gift offers follow "settings" (like the service catalogue); the sold certificates are money
+  const staffSection = (section: 'settings' | 'money') =>
+    isStaff && myPermissions?.role ? (myPermissions.sections[section] ?? 'none') : 'none'
+  const seesOffers = isAdmin || staffSection('settings') !== 'none'
+  const keepsOffers = isAdmin || staffSection('settings') === 'edit'
+  const seesCertificates = isAdmin || staffSection('money') !== 'none'
 
   const tabs: { id: TabType; label: string }[] = [
     { id: 'program', label: t('loyalty.program_settings') },
@@ -239,7 +245,7 @@ export default function Loyalty() {
     ...(seesCodes ? [{ id: 'promo' as TabType, label: t('loyalty.promoCodes') }] : []),
     { id: 'transactions', label: t('loyalty.transactions') },
     { id: 'analytics', label: t('analytics.title') },
-    ...(isAdmin ? [{ id: 'gifts' as TabType, label: t('gift.tab') }] : []),
+    ...(seesOffers ? [{ id: 'gifts' as TabType, label: t('gift.tab') }] : []),
   ]
 
   const { data: program, isLoading: isLoadingProgram } = useQuery({
@@ -1277,7 +1283,9 @@ export default function Loyalty() {
 
       {}
       {activeTab === 'promo' && seesCodes && <PromoCodesCard readOnly={!canKeep} />}
-      {activeTab === 'gifts' && isAdmin && <GiftOffers canReverse={isAdmin} />}
+      {activeTab === 'gifts' && seesOffers && (
+        <GiftOffers canReverse={isAdmin} canEdit={keepsOffers} showCertificates={seesCertificates} />
+      )}
     </div>
   )
 }
