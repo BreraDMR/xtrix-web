@@ -27,7 +27,8 @@ const locationId = (value: string) => (value === MAIN ? null : Number(value))
 const requestId = () => (globalThis.crypto?.randomUUID?.() ?? `${Date.now()}-${Math.random().toString(36).slice(2)}`)
 
 // Stock by location (I4): extra locations, receipts, transfers, counts, sales and the stock journal.
-export default function StockCard({ products, canManage }: { products: Product[]; canManage: boolean }) {
+// canCredit: the owner credits a counter sale to a master (reads the staff list); staff selling are credited themselves
+export default function StockCard({ products, canManage, canCredit = canManage }: { products: Product[]; canManage: boolean; canCredit?: boolean }) {
   const { t } = useTranslation()
   const queryClient = useQueryClient()
   const locations = useQuery<Location[]>({
@@ -48,7 +49,7 @@ export default function StockCard({ products, canManage }: { products: Product[]
   const masters = useQuery<Employee[]>({
     queryKey: ['employees', 'active'],
     queryFn: async () => (await api.get<Employee[]>('/employees/', { params: { is_active: true } })).data,
-    enabled: canManage && operation === 'sale',
+    enabled: canCredit && operation === 'sale',
   })
   const levels = useQuery<Levels>({
     queryKey: ['stock-levels', productId],
@@ -215,7 +216,7 @@ export default function StockCard({ products, canManage }: { products: Product[]
                 <select id="stock-method" value={method} onChange={(e) => setMethod(e.target.value)} className={select}>
                   {METHODS.map((m) => <option key={m} value={m}>{t(`accounts.method.${m}` as TranslationKey)}</option>)}
                 </select>
-                {canManage && (masters.data ?? []).length > 0 && (
+                {canCredit && (masters.data ?? []).length > 0 && (
                   <>
                     <label htmlFor="stock-specialist" className="text-sm">{t('stock.specialist')}</label>
                     <select id="stock-specialist" value={specialist} onChange={(e) => setSpecialist(e.target.value)} className={select}>

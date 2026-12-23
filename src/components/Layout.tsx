@@ -131,6 +131,9 @@ export default function Layout() {
     { path: '/app/services', label: t('nav.services') },
     ...(managesSchedule ? [{ path: '/app/schedules', label: t('nav.schedule') }] : []),
     ...(managesQuestionnaires && !access?.pilot_mode && isOn('questionnaires') ? [{ path: '/app/questionnaires', label: t('nav.questionnaires') }] : []),
+    // W52: a role that opens "stock" shows the products to staff (staff without a role - as before)
+    ...(!managesBusiness && isStaff && !!myPermissions?.role && (myPermissions.sections.stock ?? 'none') !== 'none'
+      ? [{ path: '/app/inventory', label: t('nav.inventory') }] : []),
     ...(managesBusiness ? [
       { path: '/app/employees', label: t('nav.employees') },
       { path: '/app/inventory', label: t('nav.inventory') },
