@@ -6590,6 +6590,24 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/visitor/visits/{visit_id}/review": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The visitor's rating of a completed visit and whether it can be given now (W46) */
+        get: operations["read_visit_review_visitor_visits__visit_id__review_get"];
+        /** Rate a completed visit 1-5, or change the rating (W46) */
+        put: operations["rate_visit_visitor_visits__visit_id__review_put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/visitor/wallet": {
         parameters: {
             query?: never;
@@ -18172,6 +18190,24 @@ export interface components {
         VisitorRegistrationRequestOut: {
             /** Message */
             message: string;
+        };
+        /** VisitorReviewIn */
+        VisitorReviewIn: {
+            /** Comment */
+            comment?: string | null;
+            /** Rating */
+            rating: number;
+        };
+        /** VisitorReviewOut */
+        VisitorReviewOut: {
+            /** Available */
+            available: boolean;
+            /** Comment */
+            comment?: string | null;
+            /** Google Review Url */
+            google_review_url?: string | null;
+            /** Rating */
+            rating?: number | null;
         };
         /** VisitorWalletOut */
         VisitorWalletOut: {
@@ -34529,6 +34565,78 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    read_visit_review_visitor_visits__visit_id__review_get: {
+        parameters: {
+            query?: never;
+            header?: {
+                "X-Visitor-Token"?: string | null;
+                "Accept-Language"?: string | null;
+            };
+            path: {
+                visit_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["VisitorReviewOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    rate_visit_visitor_visits__visit_id__review_put: {
+        parameters: {
+            query?: never;
+            header?: {
+                "X-Visitor-Token"?: string | null;
+                "Accept-Language"?: string | null;
+            };
+            path: {
+                visit_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["VisitorReviewIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["VisitorReviewOut"];
+                };
             };
             /** @description Validation Error */
             422: {
