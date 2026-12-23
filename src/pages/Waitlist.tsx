@@ -1,6 +1,7 @@
 import { fetchAllServices } from '../api/services'
 import { useMemo, useState } from 'react'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import { Link } from 'react-router-dom'
 
 import api from '../api/client'
 import { apiErrorMessage } from '../api/errors'
@@ -10,7 +11,7 @@ import TablePagination from '../components/TablePagination'
 import { INTL_LOCALE } from '../components/booking/intl'
 import { useTranslation } from '../hooks/useTranslation'
 import type { TranslationKey } from '../i18n/translations'
-import type { ServiceOut, WaitlistEntryOut, WaitlistPage } from '../api/types'
+import type { Schema, ServiceOut, WaitlistEntryOut, WaitlistPage } from '../api/types'
 import StatusBadge, { type StatusTone } from '../ui/StatusBadge'
 import type { Locale } from '../store/localeStore'
 
@@ -71,6 +72,15 @@ export default function Waitlist() {
   const [perPage, setPerPage] = useState(20)
   const [actionError, setActionError] = useState<unknown>(null)
 
+  // offers go out only through the salon's notifications (WAIT 19.11); those who can see the switch learn it's off
+  const notificationsQuery = useQuery<Schema<'NotificationSettingsOut'>>({
+    queryKey: ['notification-settings'],
+    queryFn: async ({ signal }) => (await api.get('/businesses/me/notification-settings', { signal })).data,
+    retry: false,
+  })
+  const offersOff = !!notificationsQuery.data
+    && (!notificationsQuery.data.is_enabled || !notificationsQuery.data.provider_ready)
+
   const servicesQuery = useQuery<ServiceOut[]>({
     queryKey: ['services'],
     queryFn: ({ signal }) => fetchAllServices(signal),
@@ -120,6 +130,13 @@ export default function Waitlist() {
         <h1 className="page-title">{t('waitlist.title')}</h1>
         <p className="page-subtitle">{t('waitlist.subtitle')}</p>
       </header>
+
+      {offersOff && (
+        <div role="alert" className="rounded-lg border border-[color-mix(in_srgb,var(--tint-amber-ink)_40%,transparent)] bg-[var(--tint-amber)] p-3 text-sm text-[var(--tint-amber-ink)]">
+          <p>{t('waitlist.offersOff')}</p>
+          <Link to="/app/notifications" className="mt-1 inline-block font-medium underline">{t('waitlist.offersOffLink')}</Link>
+        </div>
+      )}
 
       <section className="ui-card rounded-xl p-4">
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
