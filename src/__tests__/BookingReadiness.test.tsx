@@ -21,7 +21,7 @@ function show(settings: Partial<PublicBookingSettingsOut>) {
 
 it('shows the first day a guest can book and calls the link ready', () => {
   show({ first_free_day: '2030-03-05' })
-  expect(screen.getByText(/Guests can book from/)).toHaveTextContent(/March 5/)
+  expect(screen.getByText(/Guests can book from/)).toHaveTextContent(/5 March/)
   expect(screen.getByText('Ready to accept bookings')).toBeInTheDocument()
 })
 

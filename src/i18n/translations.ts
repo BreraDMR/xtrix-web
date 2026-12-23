@@ -405,6 +405,9 @@ export type TranslationKey =
   | 'business.publicBooking.servicesMissing'
   | 'business.publicBooking.scheduleReady'
   | 'business.publicBooking.scheduleMissing'
+  | 'business.publicBooking.freeFrom'
+  | 'business.publicBooking.noFreeTime'
+  | 'business.publicBooking.checkSchedule'
   | 'business.publicBooking.setupServices'
   | 'business.publicBooking.setupSchedule'
   | 'business.publicBooking.disabledHint'
@@ -3902,6 +3905,9 @@ const translations: Record<TranslationKey, Record<Locale, string>> = {
   "business.publicBooking.servicesMissing": {"en": "No active service with a duration and a master", "ru": "Нет активной услуги с длительностью и мастером", "cs": "Chybí aktivní služba s délkou a specialistou", "pl": "Brak aktywnej usługi z czasem trwania i specjalistą", "de": "Keine aktive Leistung mit Dauer und Spezialist vorhanden"},
   "business.publicBooking.scheduleReady": {"en": "The master has working hours", "ru": "У мастера заполнен график", "cs": "Specialista má vyplněný rozvrh", "pl": "Specjalista ma uzupełniony grafik", "de": "Der Spezialist hat einen Arbeitsplan hinterlegt"},
   "business.publicBooking.scheduleMissing": {"en": "The master has no working hours", "ru": "У мастера нет рабочего графика", "cs": "Specialista nemá pracovní rozvrh", "pl": "Specjalista nie ma grafiku pracy", "de": "Der Spezialist hat keinen Arbeitsplan"},
+  "business.publicBooking.freeFrom": {"en": "Guests can book from", "ru": "Гости могут записаться с", "cs": "Hosté se mohou objednat od", "pl": "Goście mogą się zapisać od", "de": "Gäste können buchen ab"},
+  "business.publicBooking.noFreeTime": {"en": "No free time in the next 14 days — guests will see empty days. Check working hours, days off and how far ahead booking is open.", "ru": "В ближайшие 14 дней нет свободного времени — гости увидят пустые дни. Проверьте график, выходные и на сколько дней вперёд открыта запись.", "cs": "V příštích 14 dnech není volný termín — hosté uvidí prázdné dny. Zkontrolujte pracovní dobu, volna a na kolik dní dopředu je rezervace otevřená.", "pl": "W ciągu najbliższych 14 dni nie ma wolnych terminów — goście zobaczą puste dni. Sprawdź godziny pracy, dni wolne i na ile dni naprzód otwarte są zapisy.", "de": "In den nächsten 14 Tagen gibt es keine freie Zeit — Gäste sehen leere Tage. Prüfen Sie Arbeitszeiten, freie Tage und wie weit im Voraus gebucht werden kann."},
+  "business.publicBooking.checkSchedule": {"en": "Check working hours", "ru": "Проверить график", "cs": "Zkontrolovat rozvrh", "pl": "Sprawdź grafik", "de": "Arbeitszeiten prüfen"},
   "business.publicBooking.setupServices": {"en": "Set up services", "ru": "Настроить услуги", "cs": "Nastavit služby", "pl": "Skonfiguruj usługi", "de": "Leistungen einrichten"},
   "business.publicBooking.setupSchedule": {"en": "Set up working hours", "ru": "Настроить график", "cs": "Nastavit rozvrh", "pl": "Skonfiguruj grafik", "de": "Arbeitsplan einrichten"},
   'business.publicBooking.embedTitle': { en: 'Booking on your website', ru: 'Запись на вашем сайте', cs: 'Rezervace na vašem webu', pl: 'Rezerwacja na Twojej stronie', de: 'Buchung auf Ihrer Website' },
