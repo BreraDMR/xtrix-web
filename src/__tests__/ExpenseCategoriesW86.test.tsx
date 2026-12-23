@@ -59,8 +59,10 @@ it('adds a salon category', async () => {
 })
 
 it('renames a salon category and hides it', async () => {
-  vi.mocked(api.put).mockImplementation(async (url, body) => {
-    const changed = { ...training, ...(body as object) } as Category
+  let current = training
+  vi.mocked(api.put).mockImplementation(async (_url, body) => {
+    const changed = { ...current, ...(body as object) } as Category
+    current = changed
     if (changed.is_active) active = [rent, changed]
     else { active = [rent]; hidden = [oldRoom, changed] }
     return { data: changed }
