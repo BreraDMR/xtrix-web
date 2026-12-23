@@ -51,7 +51,7 @@ export function loadTrackers(ids: SalonAnalyticsIds) {
     addScript(`https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(ids.ga4_id)}`)
   }
   if (ids.meta_pixel_id && !w.fbq) {
-    const fbq = function fbq() {
+    const fbq = function () {
       // eslint-disable-next-line prefer-rest-params
       fbq.queue.push(arguments)
     } as unknown as Queue
