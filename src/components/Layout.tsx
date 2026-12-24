@@ -152,6 +152,9 @@ export default function Layout() {
     // W53: a role that opens "money" (amounts not hidden) shows the payments page to staff
     ...(!managesBusiness && isStaff && !!myPermissions?.role && !myPermissions.hide_amounts
       && (myPermissions.sections.money ?? 'none') !== 'none' ? [{ path: '/app/finance', label: t('nav.finance') }] : []),
+    // W54: a role that opens "reports" shows the analytics to staff (staff without a role - as before)
+    ...(!managesBusiness && isStaff && !!myPermissions?.role && (myPermissions.sections.reports ?? 'none') !== 'none'
+      ? [{ path: '/app/analytics', label: t('nav.analytics') }] : []),
     ...(managesBusiness ? [
       { path: '/app/finance', label: t('nav.finance') },
       { path: '/app/analytics', label: t('nav.analytics') },
