@@ -216,8 +216,8 @@ function Avatar({ who, className }: { who: Who; className: string }) {
 
 function PriorityMark({ priority }: { priority: Priority }) {
   const { label, mark, color } = PRIORITIES.find(p => p.id === priority) ?? PRIORITIES[2]
-  return <span title={`Приоритет: ${label}`} className="inline-flex items-center gap-1 font-semibold" style={{ color }}>
-    <span aria-hidden>{mark}</span>{priority === 'rush' ? label : <span className="sr-only">{label}</span>}
+  return <span role="img" aria-label={`Приоритет: ${label}`} title={`Приоритет: ${label}`} className="font-semibold" style={{ color }}>
+    {mark}{priority === 'rush' && ` ${label}`}
   </span>
 }
 

@@ -41,7 +41,7 @@ export const PEOPLE: { id: Who; name: string }[] = [
 export const AUTHORS: { id: Author; name: string }[] = [...PEOPLE, { id: 'dezhurny', name: 'Дежурный' }]
 
 export const PRIORITIES: { id: Priority; label: string; mark: string; color: string }[] = [
-  { id: 'rush', label: 'Раш', mark: '⏫', color: 'var(--tint-red-ink)' },
+  { id: 'rush', label: 'Раш', mark: '⇈', color: 'var(--tint-red-ink)' },
   { id: 'high', label: 'Высокий', mark: '↑', color: 'var(--tint-amber-ink)' },
   { id: 'medium', label: 'Средний', mark: '=', color: 'var(--workspace-muted)' },
   { id: 'low', label: 'Низкий', mark: '↓', color: 'var(--tint-blue-ink)' },
