@@ -1569,6 +1569,20 @@ export type TranslationKey =
   | 'settings.telegram.codeSent'
   | 'settings.telegram.confirm'
   | 'settings.telegram.cancel'
+  | 'settings.authenticator.title'
+  | 'settings.authenticator.hint'
+  | 'settings.authenticator.on'
+  | 'settings.authenticator.setUp'
+  | 'settings.authenticator.scan'
+  | 'settings.authenticator.qrAlt'
+  | 'settings.authenticator.keyLabel'
+  | 'settings.authenticator.keepKey'
+  | 'settings.authenticator.codeLabel'
+  | 'settings.authenticator.confirmOn'
+  | 'settings.authenticator.confirmOff'
+  | 'settings.authenticator.cancel'
+  | 'settings.authenticator.turnOff'
+  | 'settings.authenticator.failed'
   | 'settings.password.title'
   | 'settings.password.googleOnly'
   | 'settings.password.set'
@@ -5260,6 +5274,20 @@ const translations: Record<TranslationKey, Record<Locale, string>> = {
   "settings.telegram.codeSent": {"en": "The bot has sent a 6-digit code to this chat. It works for 5 minutes.", "ru": "Бот прислал в этот чат 6-значный код. Он действует 5 минут.", "cs": "Bot poslal do tohoto chatu 6místný kód. Platí 5 minut.", "pl": "Bot wysłał na ten czat 6-cyfrowy kod. Jest ważny 5 minut.", "de": "Der Bot hat einen 6-stelligen Code an diesen Chat gesendet. Er ist 5 Minuten gültig."},
   "settings.telegram.confirm": {"en": "Confirm", "ru": "Подтвердить", "cs": "Potvrdit", "pl": "Potwierdź", "de": "Bestätigen"},
   "settings.telegram.cancel": {"en": "Cancel", "ru": "Отмена", "cs": "Zrušit", "pl": "Anuluj", "de": "Abbrechen"},
+  "settings.authenticator.title": {"en": "Authenticator app", "ru": "Приложение-аутентификатор", "cs": "Ověřovací aplikace", "pl": "Aplikacja uwierzytelniająca", "de": "Authenticator-App"},
+  "settings.authenticator.hint": {"en": "Second factor without Telegram: after the password, Xtrix asks for a 6-digit code from Google Authenticator, Microsoft Authenticator, 1Password or a similar app.", "ru": "Второй фактор без Telegram: после пароля Xtrix спросит 6-значный код из Google Authenticator, Microsoft Authenticator, 1Password или похожего приложения.", "cs": "Druhý faktor bez Telegramu: po hesle Xtrix požádá o 6místný kód z Google Authenticator, Microsoft Authenticator, 1Password nebo podobné aplikace.", "pl": "Drugi składnik bez Telegrama: po haśle Xtrix poprosi o 6-cyfrowy kod z Google Authenticator, Microsoft Authenticator, 1Password lub podobnej aplikacji.", "de": "Zweiter Faktor ohne Telegram: Nach dem Passwort fragt Xtrix einen 6-stelligen Code aus Google Authenticator, Microsoft Authenticator, 1Password oder einer ähnlichen App ab."},
+  "settings.authenticator.on": {"en": "Authenticator app is on: signing in needs the code from the app.", "ru": "Приложение-аутентификатор включено: для входа нужен код из приложения.", "cs": "Ověřovací aplikace je zapnutá: přihlášení vyžaduje kód z aplikace.", "pl": "Aplikacja uwierzytelniająca jest włączona: logowanie wymaga kodu z aplikacji.", "de": "Die Authenticator-App ist aktiviert: Für die Anmeldung wird der Code aus der App benötigt."},
+  "settings.authenticator.setUp": {"en": "Set up an authenticator app", "ru": "Подключить приложение-аутентификатор", "cs": "Nastavit ověřovací aplikaci", "pl": "Skonfiguruj aplikację uwierzytelniającą", "de": "Authenticator-App einrichten"},
+  "settings.authenticator.scan": {"en": "Scan the QR code in the app, then enter the code it shows.", "ru": "Отсканируйте QR-код в приложении и введите код, который оно покажет.", "cs": "Naskenujte QR kód v aplikaci a zadejte kód, který zobrazí.", "pl": "Zeskanuj kod QR w aplikacji i wpisz kod, który pokaże.", "de": "Scannen Sie den QR-Code in der App und geben Sie den angezeigten Code ein."},
+  "settings.authenticator.qrAlt": {"en": "QR code for the authenticator app", "ru": "QR-код для приложения-аутентификатора", "cs": "QR kód pro ověřovací aplikaci", "pl": "Kod QR dla aplikacji uwierzytelniającej", "de": "QR-Code für die Authenticator-App"},
+  "settings.authenticator.keyLabel": {"en": "Or enter the key by hand:", "ru": "Или введите ключ вручную:", "cs": "Nebo zadejte klíč ručně:", "pl": "Albo wpisz klucz ręcznie:", "de": "Oder geben Sie den Schlüssel von Hand ein:"},
+  "settings.authenticator.keepKey": {"en": "Keep this key in a safe place: with it you can add the account to a new phone. Lost phone and no key — sign-in only through Xtrix support.", "ru": "Сохраните ключ в надёжном месте: с ним аккаунт можно добавить на новый телефон. Без телефона и без ключа войти можно только через поддержку Xtrix.", "cs": "Uložte si klíč na bezpečné místo: s ním přidáte účet do nového telefonu. Bez telefonu a bez klíče se přihlásíte jen přes podporu Xtrix.", "pl": "Zachowaj ten klucz w bezpiecznym miejscu: dzięki niemu dodasz konto na nowym telefonie. Bez telefonu i bez klucza zalogujesz się tylko przez wsparcie Xtrix.", "de": "Bewahren Sie den Schlüssel sicher auf: Damit fügen Sie das Konto auf einem neuen Telefon hinzu. Ohne Telefon und Schlüssel ist die Anmeldung nur über den Xtrix-Support möglich."},
+  "settings.authenticator.codeLabel": {"en": "Code from the app", "ru": "Код из приложения", "cs": "Kód z aplikace", "pl": "Kod z aplikacji", "de": "Code aus der App"},
+  "settings.authenticator.confirmOn": {"en": "Turn on", "ru": "Включить", "cs": "Zapnout", "pl": "Włącz", "de": "Aktivieren"},
+  "settings.authenticator.confirmOff": {"en": "Turn off", "ru": "Выключить", "cs": "Vypnout", "pl": "Wyłącz", "de": "Deaktivieren"},
+  "settings.authenticator.cancel": {"en": "Cancel", "ru": "Отмена", "cs": "Zrušit", "pl": "Anuluj", "de": "Abbrechen"},
+  "settings.authenticator.turnOff": {"en": "Turn off the authenticator app", "ru": "Выключить приложение-аутентификатор", "cs": "Vypnout ověřovací aplikaci", "pl": "Wyłącz aplikację uwierzytelniającą", "de": "Authenticator-App deaktivieren"},
+  "settings.authenticator.failed": {"en": "Could not change two-factor sign-in. Try again.", "ru": "Не удалось изменить двухфакторный вход. Попробуйте ещё раз.", "cs": "Dvoufázové přihlášení se nepodařilo změnit. Zkuste to znovu.", "pl": "Nie udało się zmienić logowania dwuskładnikowego. Spróbuj ponownie.", "de": "Die Zwei-Faktor-Anmeldung konnte nicht geändert werden. Bitte versuchen Sie es erneut."},
   "settings.password.title": {"en": "Password", "ru": "Пароль", "cs": "Heslo", "pl": "Hasło", "de": "Passwort"},
   "settings.password.googleOnly": {"en": "You sign in with Google. Add a password to sign in with your email as well.", "ru": "Вы входите через Google. Добавьте пароль, чтобы входить и по email.", "cs": "Přihlašujete se přes Google. Přidejte heslo, abyste se mohli přihlásit i e-mailem.", "pl": "Logujesz się przez Google. Dodaj hasło, aby móc logować się także e-mailem.", "de": "Sie melden sich über Google an. Legen Sie ein Passwort fest, um sich auch per E-Mail anmelden zu können."},
   "settings.password.set": {"en": "Set password", "ru": "Установить пароль", "cs": "Nastavit heslo", "pl": "Ustaw hasło", "de": "Passwort festlegen"},
