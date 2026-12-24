@@ -26,6 +26,8 @@ const hhmm = (value: string) => value.slice(0, 5)
 
 interface Props {
   specialistId: number
+  /** W56: a role that only views the salon's settings sees another master's week without changing it */
+  readOnly?: boolean
 }
 
 function IntervalRow({ item, onChanged }: { item: WorkScheduleOut; onChanged: () => void }) {
@@ -108,7 +110,7 @@ function IntervalRow({ item, onChanged }: { item: WorkScheduleOut; onChanged: ()
   )
 }
 
-export default function WeeklyEditor({ specialistId }: Props) {
+export default function WeeklyEditor({ specialistId, readOnly = false }: Props) {
   const { t } = useTranslation()
   const queryClient = useQueryClient()
   const [addingDay, setAddingDay] = useState<number | null>(null)
@@ -178,18 +180,21 @@ export default function WeeklyEditor({ specialistId }: Props) {
             <Card key={day} className="p-4">
               <div className="mb-2 flex items-center justify-between gap-2">
                 <h3 className="font-medium">{t(name)}</h3>
-                <Button variant="quiet" onClick={() => openAdd(day)}>
-                  {t('schedule.addWindow')}
-                </Button>
+                {!readOnly && (
+                  <Button variant="quiet" onClick={() => openAdd(day)}>
+                    {t('schedule.addWindow')}
+                  </Button>
+                )}
               </div>
               <div className="space-y-2">
                 {rows.length === 0 && addingDay !== day && (
                   <p className="text-sm text-[var(--workspace-muted)]">{t('schedule.dayOff')}</p>
                 )}
-                {rows.map((item) => (
-                  <IntervalRow key={item.id} item={item} onChanged={refresh} />
+                {rows.map((item) => (readOnly
+                  ? <p key={item.id} className="text-sm">{hhmm(item.start_time)}–{hhmm(item.end_time)}</p>
+                  : <IntervalRow key={item.id} item={item} onChanged={refresh} />
                 ))}
-                {addingDay === day && (
+                {addingDay === day && !readOnly && (
                   <div className="flex flex-wrap items-center gap-2 border-t border-[var(--workspace-line)] pt-2">
                     <Input
                       type="time"
