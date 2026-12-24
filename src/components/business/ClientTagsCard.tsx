@@ -16,8 +16,9 @@ const colorNames: Record<TagColor, TranslationKey> = {
   pink: 'clientTags.color.pink', red: 'clientTags.color.red',
 }
 
-// The salon's client tags (D2): colours, rename and remove for every client at once. Owner-level; the api checks it.
-export default function ClientTagsCard() {
+// The salon's client tags (D2): colours, rename and remove for every client at once. Owner-level or a staff role
+// with "clients: edit" (W64, from the clients menu); the api checks it.
+export default function ClientTagsCard({ inPanel = false }: { inPanel?: boolean }) {
   const { t } = useTranslation()
   const queryClient = useQueryClient()
   const tags = useSalonTags()
@@ -40,7 +41,8 @@ export default function ClientTagsCard() {
 
   return (
     <Card className="p-5">
-      <h2 className="text-[15px] font-semibold text-[var(--workspace-ink)]">{t('clientTags.title')}</h2>
+      {/* in the side panel its title already names the card */}
+      {!inPanel && <h2 className="text-[15px] font-semibold text-[var(--workspace-ink)]">{t('clientTags.title')}</h2>}
       <p className="mt-1 text-sm text-[var(--workspace-muted)]">{t('clientTags.hint')}</p>
       {list.length === 0
         ? <p className="mt-3 text-sm text-[var(--workspace-muted)]">{t('clientTags.empty')}</p>
