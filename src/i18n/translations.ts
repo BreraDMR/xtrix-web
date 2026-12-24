@@ -1400,6 +1400,23 @@ export type TranslationKey =
   | 'visits.tip_save'
   | 'visits.tip_saved'
   | 'visits.tip_error'
+  | 'visits.priceCorrection.title'
+  | 'visits.priceCorrection.needed'
+  | 'visits.priceCorrection.open'
+  | 'visits.priceCorrection.newPrice'
+  | 'visits.priceCorrection.item'
+  | 'visits.priceCorrection.itemPrice'
+  | 'visits.priceCorrection.currency'
+  | 'visits.priceCorrection.reason'
+  | 'visits.priceCorrection.paidBefore'
+  | 'visits.priceCorrection.keep'
+  | 'visits.priceCorrection.refund'
+  | 'visits.priceCorrection.save'
+  | 'visits.priceCorrection.cancel'
+  | 'visits.priceCorrection.failed'
+  | 'visits.priceCorrection.priceInvalid'
+  | 'visits.priceCorrection.kept'
+  | 'visits.priceCorrection.refundDue'
   | 'salary.materials'
   | 'salary.tips'
   | 'salary.product_sales'
@@ -9355,6 +9372,23 @@ const translations: Record<TranslationKey, Record<Locale, string>> = {
   'visits.tip_save': { en: 'Save tip', ru: 'Сохранить чаевые', cs: 'Uložit spropitné', pl: 'Zapisz napiwek', de: 'Trinkgeld speichern' },
   'visits.tip_saved': { en: 'Tip saved', ru: 'Чаевые сохранены', cs: 'Spropitné uloženo', pl: 'Napiwek zapisany', de: 'Trinkgeld gespeichert' },
   'visits.tip_error': { en: 'Could not save the tip', ru: 'Не удалось сохранить чаевые', cs: 'Spropitné se nepodařilo uložit', pl: 'Nie udało się zapisać napiwku', de: 'Das Trinkgeld konnte nicht gespeichert werden' },
+  "visits.priceCorrection.title": {"en": "Price correction", "ru": "Корректировка цены", "cs": "Oprava ceny", "pl": "Korekta ceny", "de": "Preiskorrektur"},
+  "visits.priceCorrection.needed": {"en": "This visit already has payments or bonuses, so its price changes only through a correction. The money already received stays as it was.", "ru": "По визиту уже есть оплата или бонусы, поэтому цена меняется только корректировкой. Полученные деньги остаются как есть.", "cs": "U návštěvy už jsou platby nebo bonusy, proto se cena mění jen opravou. Přijaté peníze zůstávají beze změny.", "pl": "Ta wizyta ma już płatności lub bonusy, więc cenę zmienia się tylko korektą. Otrzymane pieniądze pozostają bez zmian.", "de": "Für diesen Besuch gibt es bereits Zahlungen oder Bonuspunkte, daher ändert sich der Preis nur per Korrektur. Bereits erhaltenes Geld bleibt unverändert."},
+  "visits.priceCorrection.open": {"en": "Correct the price", "ru": "Исправить цену", "cs": "Opravit cenu", "pl": "Popraw cenę", "de": "Preis korrigieren"},
+  "visits.priceCorrection.newPrice": {"en": "New price", "ru": "Новая цена", "cs": "Nová cena", "pl": "Nowa cena", "de": "Neuer Preis"},
+  "visits.priceCorrection.item": {"en": "Item {n}", "ru": "Позиция {n}", "cs": "Položka {n}", "pl": "Pozycja {n}", "de": "Position {n}"},
+  "visits.priceCorrection.itemPrice": {"en": "{service}: new price", "ru": "{service}: новая цена", "cs": "{service}: nová cena", "pl": "{service}: nowa cena", "de": "{service}: neuer Preis"},
+  "visits.priceCorrection.currency": {"en": "Currency", "ru": "Валюта", "cs": "Měna", "pl": "Waluta", "de": "Währung"},
+  "visits.priceCorrection.reason": {"en": "Reason", "ru": "Причина", "cs": "Důvod", "pl": "Powód", "de": "Grund"},
+  "visits.priceCorrection.paidBefore": {"en": "Money already received for the visit", "ru": "Деньги, уже полученные за визит", "cs": "Peníze už přijaté za návštěvu", "pl": "Pieniądze już otrzymane za wizytę", "de": "Bereits erhaltenes Geld für den Besuch"},
+  "visits.priceCorrection.keep": {"en": "Kept: the difference is settled with the client", "ru": "Остаются: разницу решаете с клиентом", "cs": "Zůstávají: rozdíl vyřešíte s klientem", "pl": "Zostają: różnicę rozliczasz z klientem", "de": "Bleibt: Die Differenz klären Sie mit dem Kunden"},
+  "visits.priceCorrection.refund": {"en": "Refund it to the client (the refund itself is a separate step)", "ru": "Вернуть клиенту (сам возврат — отдельным шагом)", "cs": "Vrátit klientovi (samotné vrácení je samostatný krok)", "pl": "Zwrócić klientowi (sam zwrot to osobny krok)", "de": "An den Kunden erstatten (die Erstattung selbst ist ein eigener Schritt)"},
+  "visits.priceCorrection.save": {"en": "Save the correction", "ru": "Сохранить корректировку", "cs": "Uložit opravu", "pl": "Zapisz korektę", "de": "Korrektur speichern"},
+  "visits.priceCorrection.cancel": {"en": "Cancel", "ru": "Отмена", "cs": "Zrušit", "pl": "Anuluj", "de": "Abbrechen"},
+  "visits.priceCorrection.failed": {"en": "Could not save the price correction.", "ru": "Не удалось сохранить корректировку цены.", "cs": "Opravu ceny se nepodařilo uložit.", "pl": "Nie udało się zapisać korekty ceny.", "de": "Die Preiskorrektur konnte nicht gespeichert werden."},
+  "visits.priceCorrection.priceInvalid": {"en": "Up to two decimals, for example 450.50.", "ru": "Не больше двух знаков после запятой, например 450,50.", "cs": "Nejvýše dvě desetinná místa, například 450,50.", "pl": "Najwyżej dwa miejsca po przecinku, na przykład 450,50.", "de": "Höchstens zwei Nachkommastellen, zum Beispiel 450,50."},
+  "visits.priceCorrection.kept": {"en": "payment kept", "ru": "оплата осталась", "cs": "platba zůstala", "pl": "płatność została", "de": "Zahlung bleibt"},
+  "visits.priceCorrection.refundDue": {"en": "refund due", "ru": "нужен возврат", "cs": "k vrácení", "pl": "do zwrotu", "de": "Erstattung fällig"},
   'salary.materials': { en: 'Materials', ru: 'Материалы', cs: 'Materiál', pl: 'Materiały', de: 'Material' },
   'salary.tips': { en: 'Tips', ru: 'Чаевые', cs: 'Spropitné', pl: 'Napiwki', de: 'Trinkgeld' },
   'salary.product_sales': { en: 'Product sales', ru: 'Продажи товаров', cs: 'Prodej zboží', pl: 'Sprzedaż produktów', de: 'Produktverkauf' },
