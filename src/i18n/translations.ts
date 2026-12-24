@@ -3288,6 +3288,8 @@ export type TranslationKey =
   | 'importWizard.target.visitStatus'
   | 'importWizard.target.visitPaymentMethod'
   | 'importWizard.target.visitDuration'
+  | 'importWizard.target.clientNote'
+  | 'importWizard.target.visitNote'
   | 'importWizard.duplicatePolicy'
   | 'importWizard.policy.skip'
   | 'importWizard.policy.update'
@@ -8327,6 +8329,8 @@ const translations: Record<TranslationKey, Record<Locale, string>> = {
   'importWizard.target.visitStatus': { en: 'Visit status', ru: 'Статус визита', cs: 'Stav návštěvy', pl: 'Status wizyty', de: 'Terminstatus' },
   'importWizard.target.visitPaymentMethod': { en: 'Payment method', ru: 'Способ оплаты', cs: 'Způsob platby', pl: 'Metoda płatności', de: 'Zahlungsmethode' },
   'importWizard.target.visitDuration': { en: 'Duration', ru: 'Длительность', cs: 'Délka', pl: 'Czas trwania', de: 'Dauer' },
+  'importWizard.target.clientNote': { en: 'Note about the client', ru: 'Заметка о клиенте', cs: 'Poznámka ke klientovi', pl: 'Notatka o kliencie', de: 'Notiz zum Kunden' },
+  'importWizard.target.visitNote': { en: 'Visit comment', ru: 'Комментарий визита', cs: 'Poznámka k návštěvě', pl: 'Komentarz do wizyty', de: 'Kommentar zum Termin' },
   'importWizard.duplicatePolicy': {
     en: 'If the phone or email already exists',
     ru: 'Если телефон или email уже существует',
