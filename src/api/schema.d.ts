@@ -2168,6 +2168,24 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/businesses/me/web-analytics": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The salon's GA4 and Meta Pixel for its booking page */
+        get: operations["get_web_analytics_businesses_me_web_analytics_get"];
+        /** Set the salon's GA4 and Meta Pixel ids and switch them */
+        put: operations["put_web_analytics_businesses_me_web_analytics_put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/businesses/me/webhooks": {
         parameters: {
             query?: never;
@@ -6405,6 +6423,63 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/visitor/auth/google/app/config": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Google App Config
+         * @description W55: Google sign-in in the visitor app - on when a native client id is configured.
+         */
+        get: operations["google_app_config_visitor_auth_google_app_config_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/visitor/auth/google/app/login": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Google App Login
+         * @description The same login as the web one, with a token for the app's native client id and the app's nonce.
+         */
+        post: operations["google_app_login_visitor_auth_google_app_login_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/visitor/auth/google/app/nonce": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Google App Nonce */
+        post: operations["google_app_nonce_visitor_auth_google_app_nonce_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/visitor/auth/google/config": {
         parameters: {
             query?: never;
@@ -6777,6 +6852,40 @@ export interface paths {
         put?: never;
         /** Confirm an explicitly granted visitor booking */
         post: operations["confirm_visit_visitor_visits__visit_id__confirm_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/visitor/visits/{visit_id}/questionnaire": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Is there a questionnaire to fill in for this visit (W45) */
+        get: operations["read_visit_questionnaire_visitor_visits__visit_id__questionnaire_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/visitor/visits/{visit_id}/questionnaire-link": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** A one-visit link to the visit's questionnaire (W45) */
+        post: operations["create_visit_questionnaire_link_visitor_visits__visit_id__questionnaire_link_post"];
         delete?: never;
         options?: never;
         head?: never;
@@ -7356,40 +7465,6 @@ export interface paths {
         put?: never;
         /** Close one waitlist request */
         post: operations["cancel_waitlist_entry_waitlist__entry_id__cancel_post"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/visitor/visits/{visit_id}/questionnaire": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Is there a questionnaire to fill in for this visit (W45) */
-        get: operations["read_visit_questionnaire_visitor_visits__visit_id__questionnaire_get"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/visitor/visits/{visit_id}/questionnaire-link": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /** A one-visit link to the visit's questionnaire (W45) */
-        post: operations["create_visit_questionnaire_link_visitor_visits__visit_id__questionnaire_link_post"];
         delete?: never;
         options?: never;
         head?: never;
@@ -11214,6 +11289,18 @@ export interface components {
             /** Slug */
             slug: string;
         };
+        /**
+         * GoogleAppConfigOut
+         * @description Google sign-in in the visitor app (W55): the native client ids, none - off.
+         */
+        GoogleAppConfigOut: {
+            /** Android Client Id */
+            android_client_id: string | null;
+            /** Enabled */
+            enabled: boolean;
+            /** Ios Client Id */
+            ios_client_id: string | null;
+        };
         /** GoogleConfigOut */
         GoogleConfigOut: {
             /** Client Id */
@@ -14214,6 +14301,16 @@ export interface components {
             price: string;
         };
         /**
+         * PublicAnalyticsOut
+         * @description I5: the salon's own trackers; the page loads them only after the visitor agrees.
+         */
+        PublicAnalyticsOut: {
+            /** Ga4 Id */
+            ga4_id?: string | null;
+            /** Meta Pixel Id */
+            meta_pixel_id?: string | null;
+        };
+        /**
          * PublicBankPaymentOut
          * @description R21: pay the salon by bank transfer - its IBAN, what is left to pay and the visit number as the variable symbol.
          */
@@ -14482,6 +14579,7 @@ export interface components {
         PublicBusinessOut: {
             /** Address */
             address?: string | null;
+            analytics?: components["schemas"]["PublicAnalyticsOut"] | null;
             /** Business Type */
             business_type: string;
             /** Currency */
@@ -18773,6 +18871,23 @@ export interface components {
              */
             token: string;
         };
+        /** VisitorQuestionnaireLinkOut */
+        VisitorQuestionnaireLinkOut: {
+            /**
+             * Expires At
+             * Format: date-time
+             */
+            expires_at: string;
+            /** Url */
+            url: string;
+        };
+        /** VisitorQuestionnaireOut */
+        VisitorQuestionnaireOut: {
+            /** Available */
+            available: boolean;
+            /** Submitted */
+            submitted: boolean;
+        };
         /** VisitorRegistrationIn */
         VisitorRegistrationIn: {
             /**
@@ -19034,6 +19149,24 @@ export interface components {
             /** Status */
             status: string;
         };
+        /** WebAnalyticsIn */
+        WebAnalyticsIn: {
+            /** Enabled */
+            enabled: boolean;
+            /** Ga4 Id */
+            ga4_id?: string | null;
+            /** Meta Pixel Id */
+            meta_pixel_id?: string | null;
+        };
+        /** WebAnalyticsOut */
+        WebAnalyticsOut: {
+            /** Enabled */
+            enabled: boolean;
+            /** Ga4 Id */
+            ga4_id?: string | null;
+            /** Meta Pixel Id */
+            meta_pixel_id?: string | null;
+        };
         /** WebhookCreate */
         WebhookCreate: {
             /** Events */
@@ -19158,23 +19291,6 @@ export interface components {
             end_time?: string | null;
             /** Start Time */
             start_time?: string | null;
-        };
-        /** VisitorQuestionnaireLinkOut */
-        VisitorQuestionnaireLinkOut: {
-            /**
-             * Expires At
-             * Format: date-time
-             */
-            expires_at: string;
-            /** Url */
-            url: string;
-        };
-        /** VisitorQuestionnaireOut */
-        VisitorQuestionnaireOut: {
-            /** Available */
-            available: boolean;
-            /** Submitted */
-            submitted: boolean;
         };
     };
     responses: never;
@@ -24403,6 +24519,72 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_web_analytics_businesses_me_web_analytics_get: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WebAnalyticsOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    put_web_analytics_businesses_me_web_analytics_put: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["WebAnalyticsIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WebAnalyticsOut"];
+                };
             };
             /** @description Validation Error */
             422: {
@@ -35068,6 +35250,96 @@ export interface operations {
             };
         };
     };
+    google_app_config_visitor_auth_google_app_config_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GoogleAppConfigOut"];
+                };
+            };
+        };
+    };
+    google_app_login_visitor_auth_google_app_login_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["VisitorGoogleLoginIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["VisitorLoginOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    google_app_nonce_visitor_auth_google_app_nonce_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["VisitorGoogleNonceIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GoogleNonceOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     google_config_visitor_auth_google_config_get: {
         parameters: {
             query?: never;
@@ -35814,6 +36086,74 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    read_visit_questionnaire_visitor_visits__visit_id__questionnaire_get: {
+        parameters: {
+            query?: never;
+            header?: {
+                "X-Visitor-Token"?: string | null;
+                "Accept-Language"?: string | null;
+            };
+            path: {
+                visit_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["VisitorQuestionnaireOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    create_visit_questionnaire_link_visitor_visits__visit_id__questionnaire_link_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "X-Visitor-Token"?: string | null;
+                "Accept-Language"?: string | null;
+            };
+            path: {
+                visit_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["VisitorQuestionnaireLinkOut"];
+                };
             };
             /** @description Validation Error */
             422: {
@@ -37332,74 +37672,6 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["WaitlistEntryOut"];
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-        };
-    };
-    read_visit_questionnaire_visitor_visits__visit_id__questionnaire_get: {
-        parameters: {
-            query?: never;
-            header?: {
-                "X-Visitor-Token"?: string | null;
-                "Accept-Language"?: string | null;
-            };
-            path: {
-                visit_id: number;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["VisitorQuestionnaireOut"];
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-        };
-    };
-    create_visit_questionnaire_link_visitor_visits__visit_id__questionnaire_link_post: {
-        parameters: {
-            query?: never;
-            header?: {
-                "X-Visitor-Token"?: string | null;
-                "Accept-Language"?: string | null;
-            };
-            path: {
-                visit_id: number;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["VisitorQuestionnaireLinkOut"];
                 };
             };
             /** @description Validation Error */
