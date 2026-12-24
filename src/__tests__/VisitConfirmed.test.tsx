@@ -1,10 +1,12 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { screen, within } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
 
 import DayGrid from '../components/calendar/DayGrid'
 import VisitDetailsDialog from '../components/calendar/VisitDetailsDialog'
 import { calendarDate } from '../components/calendar/timeline'
 import { useLocaleStore } from '../store/localeStore'
+import api from '../api/client'
 import { renderWithProviders, resetStores, signIn } from '../test/render'
 import type { CalendarVisit } from '../components/calendar/DayGrid'
 
@@ -56,5 +58,31 @@ describe('whether the client confirmed the visit', () => {
     expect(mark(1)).not.toBe(mark(2))
     expect(card(1).getAttribute('aria-label') ?? card(1).textContent).toMatch(/Клиент подтвердил/)
     expect(card(2).getAttribute('aria-label') ?? card(2).textContent).not.toMatch(/подтвердил/)
+  })
+})
+
+// W40: a planned visit nobody confirmed is a call to make - one press puts it in the user's tasks (R7).
+describe('a call task for an unconfirmed visit', () => {
+  it('puts a task to call the client on the user, due when the visit starts', async () => {
+    vi.mocked(api.post).mockResolvedValue({ data: { id: 9 } })
+    open(visit())
+    await userEvent.click(within(screen.getByRole('dialog')).getByRole('button', { name: 'Задача: позвонить' }))
+    expect(api.post).toHaveBeenCalledWith('/tasks/', {
+      title: 'Позвонить: Anna Novak', assignee_id: 1, client_id: 1, due_at: '2030-05-06T08:00:00Z',
+    })
+    expect(await screen.findByText('Задача добавлена в «Задачи»')).toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: 'Задача: позвонить' })).not.toBeInTheDocument()
+  })
+
+  it('offers no call task once the client confirmed, the visit began or the workspace is read-only', () => {
+    const { unmount } = open(visit({ client_confirmed_at: '2030-05-05T12:05:00Z' }))
+    expect(screen.queryByRole('button', { name: 'Задача: позвонить' })).not.toBeInTheDocument()
+    unmount()
+    const again = open(visit({ date_start: '2020-05-06T08:00:00Z', date_end: '2020-05-06T09:00:00Z' }))
+    expect(screen.queryByRole('button', { name: 'Задача: позвонить' })).not.toBeInTheDocument()
+    again.unmount()
+    renderWithProviders(<VisitDetailsDialog visit={visit()} name="Anna Novak" timeZone={ZONE} canManage={false}
+      onClose={vi.fn()} onMoved={vi.fn()} onEdit={vi.fn()} />)
+    expect(screen.queryByRole('button', { name: 'Задача: позвонить' })).not.toBeInTheDocument()
   })
 })

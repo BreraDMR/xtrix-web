@@ -3,7 +3,7 @@ import { useMutation, useQuery } from '@tanstack/react-query'
 
 import api from '../../api/client'
 import { apiErrorStatus } from '../../api/errors'
-import type { QuestionnaireTemplateOut, QuestionnaireTokenOut } from '../../api/types'
+import type { QuestionnaireAvailabilityOut, QuestionnaireTokenOut } from '../../api/types'
 import { useTranslation } from '../../hooks/useTranslation'
 import { INTL_LOCALE } from '../booking/intl'
 import FormError from '../FormError'
@@ -22,14 +22,14 @@ function guestUrl(token: string): string {
 export default function QuestionnaireLink({ visitId, serviceId }: QuestionnaireLinkProps) {
   const { t, locale } = useTranslation()
 
-  // Owners see their templates, so the block shows up only where a questionnaire is
-  // actually bound to the service. Staff get 403 on that list; for them the button stays
-  // and the API answers "no questionnaire" itself.
-  const templates = useQuery<QuestionnaireTemplateOut[]>({
-    queryKey: ['questionnaires'],
+  // The api answers for this visit with the same lookup the token call uses and the same
+  // access rule, so plain staff (403 on the template list) see the block only where a link
+  // can be issued. If the check itself fails, the button stays and the api explains on click.
+  const availability = useQuery<QuestionnaireAvailabilityOut>({
+    queryKey: ['questionnaire-availability', visitId, serviceId ?? null],
     queryFn: async () => {
-      const { data } = await api.get('/businesses/me/questionnaires/')
-      return Array.isArray(data) ? data : []
+      const { data } = await api.get<QuestionnaireAvailabilityOut>(`/visits/${visitId}/questionnaire-availability`)
+      return data
     },
     retry: false,
   })
@@ -62,11 +62,8 @@ export default function QuestionnaireLink({ visitId, serviceId }: QuestionnaireL
     }
   }
 
-  if (templates.isLoading) return null
-  const bound = templates.data?.some(
-    (template) => template.service_id != null && template.service_id === serviceId && template.published_version != null,
-  )
-  if (templates.data && !bound) return null
+  if (availability.isLoading) return null
+  if (availability.data && !availability.data.available) return null
 
   return (
     <section className="border-t border-gray-200 pt-4 dark:border-gray-700">

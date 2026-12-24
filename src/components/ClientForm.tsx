@@ -12,6 +12,8 @@ import type { TranslationKey } from '../i18n/translations'
 import Button from '../ui/Button'
 import ContactsEditor from './clients/ContactsEditor'
 import { contactErrors, contactsFromClient, contactsPayload, type ContactRow } from './clients/contacts'
+import { useMyBusiness } from '../hooks/useMyBusiness'
+import { phoneLanguage } from '../utils/phoneLanguage'
 
 // native names on purpose - this is the client's language, not ours
 const CLIENT_LANGUAGES: { code: ClientLanguage; label: string }[] = [
@@ -61,6 +63,13 @@ export default function ClientForm({ clientId, onSuccess, onCancel, onOpenExisti
     // a new client most likely speaks what the salon's staff use
     language: locale,
   })
+  // a new client with a foreign number gets its language until the staff pick one (same rule as the API)
+  const [languagePicked, setLanguagePicked] = useState(false)
+  const { data: business } = useMyBusiness(!clientId)
+  const phones = contacts.filter((row) => row.kind === 'phone' && row.value.trim())
+  const primaryPhone = (phones.find((row) => row.is_primary) ?? phones[0])?.value.trim()
+  const languageFromPhone = !clientId && !languagePicked ? phoneLanguage(primaryPhone, business?.timezone) : null
+  const language = languageFromPhone ?? formData.language
 
   useEffect(() => {
     if (clientId) {
@@ -125,7 +134,7 @@ export default function ClientForm({ clientId, onSuccess, onCancel, onOpenExisti
         gender: formData.gender || undefined,
         location_lat: formData.location_lat || undefined,
         location_lon: formData.location_lon || undefined,
-        language: formData.language,
+        language,
         // the whole list; an edit with every field emptied clears them. The API fills
         // contact_phone / contact_email from the primary ones
         contacts: clientId || contactList.length ? contactList : undefined,
@@ -259,11 +268,14 @@ export default function ClientForm({ clientId, onSuccess, onCancel, onOpenExisti
       <FormField
         label={t('clientForm.messageLanguage')}
         error={errors.language}
-        hint={t('clientForm.messageLanguageHint')}
+        hint={languageFromPhone ? t('clientForm.languageFromPhone') : t('clientForm.messageLanguageHint')}
       >
         <select
-          value={formData.language}
-          onChange={(e) => setFormData({ ...formData, language: e.target.value as ClientLanguage })}
+          value={language}
+          onChange={(e) => {
+            setLanguagePicked(true)
+            setFormData({ ...formData, language: e.target.value as ClientLanguage })
+          }}
           className="w-full px-3 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-purple-500 border-gray-300 dark:border-gray-600"
         >
           {CLIENT_LANGUAGES.map((lang) => (

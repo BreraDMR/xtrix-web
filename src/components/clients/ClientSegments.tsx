@@ -5,6 +5,7 @@ import api from '../../api/client'
 import { apiErrorMessage } from '../../api/errors'
 import { useTranslation } from '../../hooks/useTranslation'
 import { useAuthStore } from '../../store/authStore'
+import { useMyPermissions } from '../../hooks/useMyPermissions'
 import Button from '../../ui/Button'
 import Input from '../../ui/Input'
 import Select from '../../ui/Select'
@@ -25,12 +26,16 @@ export function ClientSegmentPicker({ value, onChange }: { value: string; onChan
   )
 }
 
-// Saved segments (D3): one click applies the filters; the owner saves the current ones and deletes them.
+// Saved segments (D3): one click applies the filters; the owner (or a role, W64) saves the current ones and deletes them.
 export function SavedSegments({ current, onApply }: { current: SegmentFilters; onApply: (filters: SegmentFilters) => void }) {
   const { t } = useTranslation()
   const queryClient = useQueryClient()
   const user = useAuthStore((state) => state.user)
-  const isOwner = user?.role === 'business_owner' && !user?.employer_id
+  // W64: a staff role (not the old checkboxes) with "clients: edit" keeps the segments too
+  const isStaff = user?.role === 'employee' || (user?.role === 'specialist' && !!user?.employer_id)
+  const myPermissions = useMyPermissions(user?.id, isStaff).data
+  const isOwner = (user?.role === 'business_owner' && !user?.employer_id)
+    || (isStaff && !!myPermissions?.role && myPermissions.sections.clients === 'edit')
   const saved = useSavedSegments()
   const [naming, setNaming] = useState(false)
   const [name, setName] = useState('')

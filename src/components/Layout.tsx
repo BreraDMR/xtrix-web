@@ -28,7 +28,7 @@ import SidePanel from '../ui/SidePanel'
 import { useLabels } from '../i18n/labels'
 import {
   LuBell, LuBriefcase, LuInbox, LuCircleCheck, LuListTodo, LuCalendar, LuChartLine, LuChevronLeft, LuChevronRight, LuCircleDollarSign, LuCircleUser, LuClipboardList, LuClock, LuDoorOpen, LuHandshake, LuHeart, LuIdCard, LuLayoutGrid, LuLogOut, LuMegaphone, LuMenu, LuPlus, LuReceiptText, LuSettings, LuShieldCheck, LuShoppingCart, LuUpload, LuUserPen, LuUserPlus, LuWallet, LuX,
-  LuCircleHelp,
+  LuCircleHelp, LuStar,
 } from 'react-icons/lu'
 
 const icons: Record<string, ComponentType<{ className?: string }>> = {
@@ -40,7 +40,7 @@ const icons: Record<string, ComponentType<{ className?: string }>> = {
   '/app/my-salary': LuWallet, '/app/settings': LuSettings,
   '/app/notifications': LuBell, '/app/waitlist': LuUserPlus, '/app/inbox': LuInbox,
   '/app/campaigns': LuMegaphone, '/app/audit': LuShieldCheck, '/app/platform': LuChartLine,
-  '/app/import': LuUpload, '/app/profile': LuIdCard, '/app/tasks': LuListTodo,
+  '/app/import': LuUpload, '/app/profile': LuIdCard, '/app/tasks': LuListTodo, '/app/reviews': LuStar,
 }
 
 
@@ -111,11 +111,21 @@ export default function Layout() {
   const managesBusiness = user?.role === 'admin' || user?.role === 'business_owner'
   const isStaff = user?.role === 'employee' || (user?.role === 'specialist' && !!user.employer_id)
   const myPermissions = useMyPermissions(user?.id, isStaff).data
-  const managesSchedule = managesBusiness || user?.role === 'specialist'
+  // W60: a role (not the old checkboxes) whose "settings" section is open shows the questionnaire templates to staff
   const managesQuestionnaires = managesBusiness || (user?.role === 'specialist' && !user.employer_id)
+    || (isStaff && !!myPermissions?.role && (myPermissions.sections.settings ?? 'none') !== 'none')
+  // W61: a role (not the old checkboxes) whose "visits" section is open shows the waitlist to staff
   const managesWaitlist = managesBusiness || (user?.role === 'specialist' && !user.employer_id)
+    || (isStaff && !!myPermissions?.role && (myPermissions.sections.visits ?? 'none') !== 'none')
   const canReadAudit = managesBusiness || (user?.role === 'specialist' && !user.employer_id)
+  // W62: a role (not the old checkboxes) whose "reports" section is open shows staff the visit ratings
+  const readsReviews = isStaff && !!myPermissions?.role && (myPermissions.sections.reports ?? 'none') !== 'none'
   const canImport = canImportData(user)
+  // W50: a role (not the old checkboxes) may open campaigns and the notifications screen to staff
+  const roleOpens = (section: 'campaigns' | 'settings' | 'payroll') =>
+    isStaff && !!myPermissions?.role && (myPermissions.sections[section] ?? 'none') !== 'none'
+  // W56: staff whose role opens "settings" keep the masters' schedules, also a staff member without a specialist account
+  const managesSchedule = managesBusiness || user?.role === 'specialist' || roleOpens('settings')
   const primaryItems = [
     { path: '/app', label: t('nav.dashboard') },
     { path: '/app/calendar', label: t('nav.calendar') },
@@ -131,26 +141,39 @@ export default function Layout() {
     { path: '/app/services', label: t('nav.services') },
     ...(managesSchedule ? [{ path: '/app/schedules', label: t('nav.schedule') }] : []),
     ...(managesQuestionnaires && !access?.pilot_mode && isOn('questionnaires') ? [{ path: '/app/questionnaires', label: t('nav.questionnaires') }] : []),
+    // W51: a payroll role sees the staff list to pay them
+    ...(!managesBusiness && roleOpens('payroll') ? [{ path: '/app/employees', label: t('nav.employees') }] : []),
+    // W52: a role that opens "stock" shows the products to staff (staff without a role - as before)
+    ...(!managesBusiness && isStaff && !!myPermissions?.role && (myPermissions.sections.stock ?? 'none') !== 'none'
+      ? [{ path: '/app/inventory', label: t('nav.inventory') }] : []),
     ...(managesBusiness ? [
       { path: '/app/employees', label: t('nav.employees') },
       { path: '/app/inventory', label: t('nav.inventory') },
       ...(isOn('loyalty') ? [{ path: '/app/loyalty', label: t('nav.loyalty') }] : []),
     ] : []),
-    ...(managesBusiness && !access?.pilot_mode && isOn('campaigns') ? [{ path: '/app/campaigns', label: t('nav.campaigns') }] : []),
+    ...((managesBusiness || roleOpens('campaigns')) && !access?.pilot_mode && isOn('campaigns') ? [{ path: '/app/campaigns', label: t('nav.campaigns') }] : []),
   ]
   // money and history pages people open now and then, not every day
   const reportItems = [
+    // W53: a role that opens "money" (amounts not hidden) shows the payments page to staff
+    ...(!managesBusiness && isStaff && !!myPermissions?.role && !myPermissions.hide_amounts
+      && (myPermissions.sections.money ?? 'none') !== 'none' ? [{ path: '/app/finance', label: t('nav.finance') }] : []),
+    // W54: a role that opens "reports" shows the analytics to staff (staff without a role - as before)
+    ...(!managesBusiness && isStaff && !!myPermissions?.role && (myPermissions.sections.reports ?? 'none') !== 'none'
+      ? [{ path: '/app/analytics', label: t('nav.analytics') }] : []),
     ...(managesBusiness ? [
       { path: '/app/finance', label: t('nav.finance') },
       { path: '/app/analytics', label: t('nav.analytics') },
     ] : []),
+    ...(readsReviews && isOn('reviews') ? [{ path: '/app/reviews', label: t('reviews.title') }] : []),
     ...(canReadAudit ? [{ path: '/app/audit', label: t('nav.audit') }] : []),
     ...(user?.role === 'admin' ? [{ path: '/app/platform', label: t('nav.platform') }] : []),
   ]
   const systemItems = [
     ...(managesBusiness ? [{ path: '/app/business', label: t('nav.business') }] : []),
     ...(managesBusiness || (user?.role === 'specialist' && !user.employer_id) ? [{ path: '/app/subscription', label: t('nav.subscription') }] : []),
-    ...(!access?.pilot_mode && (managesBusiness || (user?.role === 'specialist' && !user.employer_id)) ? [{ path: '/app/notifications', label: t('nav.notifications') }] : []),
+    ...(!access?.pilot_mode && (managesBusiness || (user?.role === 'specialist' && !user.employer_id)
+      || roleOpens('settings') || roleOpens('campaigns')) ? [{ path: '/app/notifications', label: t('nav.notifications') }] : []),
     ...(canImport ? [{ path: '/app/import', label: t('nav.import') }] : []),
     // only people someone pays have a salary - a solo specialist works for themselves
     ...(user?.role === 'employee' || (user?.role === 'specialist' && user.employer_id) ? [{ path: '/app/my-salary', label: t('nav.my_salary') }] : []),

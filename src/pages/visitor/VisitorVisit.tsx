@@ -1,7 +1,7 @@
 import { useState, type FormEvent, type ReactNode } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
-import { LuArrowLeft, LuCalendarClock, LuCircleCheck, LuMail, LuMapPin, LuPhone, LuUser, LuX } from 'react-icons/lu'
+import { LuArrowLeft, LuCalendarClock, LuCalendarPlus, LuCircleCheck, LuMail, LuMapPin, LuPhone, LuUser, LuX } from 'react-icons/lu'
 import visitorApi, { visitorKey } from '../../api/visitorClient'
 import { apiErrorCode, apiErrorMessage, apiErrorStatus } from '../../api/errors'
 import type { Schema } from '../../api/types'
@@ -13,6 +13,8 @@ import StatusBadge from '../../ui/StatusBadge'
 import LoadingSpinner from '../../components/LoadingSpinner'
 import { Isolated, Notice, VisitorShell } from '../../components/visitor/VisitorUi'
 import { Price, VisitStatus } from '../../components/visitor/VisitSummary'
+import VisitReview from '../../components/visitor/VisitReview'
+import VisitQuestionnaire from '../../components/visitor/VisitQuestionnaire'
 import { browserTimeZone, formatClock, formatVisitTime, safeTimeZone, upperFirst, visitServices } from '../../components/visitor/format'
 import { useTranslation } from '../../hooks/useTranslation'
 import { isoToZonedWallTime, zonedWallTimeToIso } from '../../utils/dates'
@@ -121,9 +123,40 @@ function VisitDetails({ visit }: { visit: Visit }) {
       <Price price={visit.price} className="font-display text-[22px] font-semibold tracking-[-0.02em]" />
     </section>
 
+    <Isolated key={`questionnaire-${visit.id}`} fallback={null}>
+      <VisitQuestionnaire visitId={visit.id} />
+    </Isolated>
+
+    <BookAgain visit={visit} />
+
     <Isolated key={visit.id} fallback={<Notice tone="warning">{t('visitor.action.loadFailed')}</Notice>}>
       <VisitActions visit={visit} />
     </Isolated>
+
+    {visit.status === 'completed' && <Isolated key={`review-${visit.id}`} fallback={null}>
+      <VisitReview visitId={visit.id} />
+    </Isolated>}
+  </div>
+}
+
+// W89: a visit that is over or cancelled - the same services on the salon's booking page,
+// only while the salon takes online bookings (api sends the address only then)
+function bookAgainHref(visit: Visit, now = Date.now()): string | null {
+  const slug = visit.business.booking_slug
+  if (!slug) return null
+  const over = visit.status === 'cancelled' || visit.status === 'completed' || visit.status === 'no_show'
+    || new Date(visit.end ?? visit.start).getTime() < now
+  if (!over) return null
+  const services = visit.rebook_service_ids ?? []
+  return `/booking/${encodeURIComponent(slug)}${services.length ? `?service=${services.join(',')}` : ''}`
+}
+
+function BookAgain({ visit }: { visit: Visit }) {
+  const { t } = useTranslation()
+  const href = bookAgainHref(visit)
+  if (!href) return null
+  return <div className="flex justify-end">
+    <Link to={href} className="ui-button ui-button-primary"><LuCalendarPlus aria-hidden="true" />{t('portal.bookAgain')}</Link>
   </div>
 }
 

@@ -1,6 +1,7 @@
 import { fetchAllServices } from '../api/services'
 import { useMemo, useState } from 'react'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import { Link } from 'react-router-dom'
 
 import api from '../api/client'
 import { apiErrorMessage } from '../api/errors'
@@ -8,9 +9,11 @@ import LoadingSpinner from '../components/LoadingSpinner'
 import QueryError from '../components/QueryError'
 import TablePagination from '../components/TablePagination'
 import { INTL_LOCALE } from '../components/booking/intl'
+import { useMyPermissions } from '../hooks/useMyPermissions'
 import { useTranslation } from '../hooks/useTranslation'
+import { useAuthStore } from '../store/authStore'
 import type { TranslationKey } from '../i18n/translations'
-import type { ServiceOut, WaitlistEntryOut, WaitlistPage } from '../api/types'
+import type { Schema, ServiceOut, WaitlistEntryOut, WaitlistPage } from '../api/types'
 import StatusBadge, { type StatusTone } from '../ui/StatusBadge'
 import type { Locale } from '../store/localeStore'
 
@@ -62,6 +65,11 @@ function formatDateRange(entry: WaitlistEntryOut, locale: Locale) {
 export default function Waitlist() {
   const { t, locale } = useTranslation()
   const queryClient = useQueryClient()
+  const { user } = useAuthStore()
+  // W61: staff reach this screen through a role; "visits: view" reads the requests, only "edit" closes them
+  const isStaff = user?.role === 'employee' || (user?.role === 'specialist' && !!user.employer_id)
+  const myPermissions = useMyPermissions(user?.id, isStaff).data
+  const canClose = !isStaff || myPermissions?.sections.visits === 'edit'
 
   const [status, setStatus] = useState('active')
   const [serviceId, setServiceId] = useState('')
@@ -70,6 +78,15 @@ export default function Waitlist() {
   const [page, setPage] = useState(1)
   const [perPage, setPerPage] = useState(20)
   const [actionError, setActionError] = useState<unknown>(null)
+
+  // offers go out only through the salon's notifications (WAIT 19.11); those who can see the switch learn it's off
+  const notificationsQuery = useQuery<Schema<'NotificationSettingsOut'>>({
+    queryKey: ['notification-settings'],
+    queryFn: async ({ signal }) => (await api.get('/businesses/me/notification-settings', { signal })).data,
+    retry: false,
+  })
+  const offersOff = !!notificationsQuery.data
+    && (!notificationsQuery.data.is_enabled || !notificationsQuery.data.provider_ready)
 
   const servicesQuery = useQuery<ServiceOut[]>({
     queryKey: ['services'],
@@ -120,6 +137,13 @@ export default function Waitlist() {
         <h1 className="page-title">{t('waitlist.title')}</h1>
         <p className="page-subtitle">{t('waitlist.subtitle')}</p>
       </header>
+
+      {offersOff && (
+        <div role="alert" className="rounded-lg border border-[color-mix(in_srgb,var(--tint-amber-ink)_40%,transparent)] bg-[var(--tint-amber)] p-3 text-sm text-[var(--tint-amber-ink)]">
+          <p>{t('waitlist.offersOff')}</p>
+          <Link to="/app/notifications" className="mt-1 inline-block font-medium underline">{t('waitlist.offersOffLink')}</Link>
+        </div>
+      )}
 
       <section className="ui-card rounded-xl p-4">
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
@@ -235,7 +259,9 @@ export default function Waitlist() {
                   <tr key={entry.id} className="align-top">
                     <td className="px-4 py-3">
                       <p className="font-medium">{entry.full_name}</p>
-                      <p className="mt-0.5 text-xs text-slate-500 dark:text-gray-400">{entry.email}</p>
+                      {entry.email && (
+                        <p className="mt-0.5 text-xs text-slate-500 dark:text-gray-400">{entry.email}</p>
+                      )}
                       {entry.phone && (
                         <p className="text-xs text-slate-500 dark:text-gray-400">{entry.phone}</p>
                       )}
@@ -273,7 +299,7 @@ export default function Waitlist() {
                       {formatDateTime(entry.created_at, locale)}
                     </td>
                     <td className="px-4 py-3 text-right">
-                      {entry.status === 'active' && (
+                      {entry.status === 'active' && canClose && (
                         <button
                           type="button"
                           disabled={cancelEntry.isPending}

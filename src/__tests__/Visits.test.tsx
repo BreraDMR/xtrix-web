@@ -47,6 +47,16 @@ describe('Visits client names', () => {
     expect(vi.mocked(api.get).mock.calls.map(call => call[0]).every(url => ['/visits/', '/businesses/me'].includes(url))).toBe(true)
   })
 
+  it('asks the server for the planned visits the client has not confirmed - whom to call (W40)', async () => {
+    renderWithProviders(<Visits />)
+    await screen.findByRole('cell', { name: 'Jana Nováková' })
+    await userEvent.selectOptions(screen.getByRole('combobox', { name: /status/i }), 'unconfirmed')
+    const params = vi.mocked(api.get).mock.calls.filter(call => call[0] === '/visits/').at(-1)?.[1]?.params as VisitQuery
+    expect(params.confirmed).toBe(false)
+    expect(params.status).toBeUndefined()
+    expect(screen.getByRole('option', { name: /not confirmed/i })).toBeInTheDocument()
+  })
+
   it('marks each status with a sign, not only a colour', async () => {
     vi.mocked(api.get).mockImplementation(visitRoutes([
       { ...visits[0], status: 'completed' }, { ...visits[1], client_name: 'Eva', status: 'cancelled' },

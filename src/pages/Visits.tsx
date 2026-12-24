@@ -32,6 +32,13 @@ import { visitStatusTone, visitStatusMark } from '../utils/statusPill'
 
 type Visit = VisitOut
 
+// filter choices in the status list that are not visit statuses
+const PSEUDO_STATUS: Partial<Record<string, { unpaid?: true; confirmed?: boolean }>> = {
+  unpaid: { unpaid: true },
+  unconfirmed: { confirmed: false },
+  confirmed: { confirmed: true },
+}
+
 export default function Visits() {
   const { t } = useTranslation()
   const locale = useLocaleStore((state) => state.locale)
@@ -49,6 +56,14 @@ export default function Visits() {
   const dayTo = (day: string) => new Date(Date.parse(zonedWallTimeToIso(addCalendarDays(day, 1), '00:00', timeZone)) - 1).toISOString()
   
   const { visitStatus: getStatusTranslation } = useLabels()
+  const paymentLabel = (method: string | null | undefined) => {
+    if (!method) return '-'
+    const label: Record<string, string> = {
+      card: t('finance.payment_card'), cash: t('finance.payment_cash'),
+      transfer: t('finance.payment_transfer'), other: t('visits.paymentOther'),
+    }
+    return label[method] ?? method
+  }
 
   const [showForm, setShowForm] = useState(false)
   const [editingId, setEditingId] = useState<number | undefined>()
@@ -65,11 +80,13 @@ export default function Visits() {
   const user = useAuthStore(state => state.user)
   // the unpaid filter shows money owed - the owner's view, as the finance page
   const seesMoney = user?.role === 'business_owner' || user?.role === 'admin'
+  const pseudoStatus = statusFilter ? PSEUDO_STATUS[statusFilter] : undefined
   const filters = {
     q: searchQuery || undefined,
-    // "unpaid" is not a status: completed visits that are not fully paid (R2)
-    status: statusFilter && statusFilter !== 'unpaid' ? statusFilter : undefined,
-    ...(statusFilter === 'unpaid' ? { unpaid: true } : {}),
+    // "unpaid" is not a status: completed visits that are not fully paid (R2);
+    // "unconfirmed" / "confirmed" are planned visits with or without the client's own yes - whom to call (W40)
+    status: statusFilter && !pseudoStatus ? statusFilter : undefined,
+    ...pseudoStatus,
     date_from: dateFrom ? dayFrom(dateFrom) : undefined,
     date_to: dateTo ? dayTo(dateTo) : undefined,
     sort_by: sortConfig.key ?? 'id',
@@ -152,11 +169,17 @@ export default function Visits() {
               totalItems={totalItems}
               loadData={loadExport}
               columns={[
-                { key: 'date_start', label: t('visits.date'), format: (val) => showDate(val) },
+                // a spreadsheet has no salon zone: start and end carry the date and the time in it (W41)
+                { key: 'date_start', label: t('visits.startDateTime'), format: (val) => `${showDate(val)} ${showTime(val)}` },
+                { key: 'date_end', label: t('visits.endDateTime'), format: (val) => val ? `${showDate(val)} ${showTime(val)}` : '-' },
+                { key: 'specialist_name', label: t('visits.specialist'), format: (val, row) => val || (row ? `#${row.specialist_id}` : '-') },
                 { key: 'service_name', label: t('visits.service') },
                 { key: 'client_name', label: t('visits.client') },
                 { key: 'status', label: t('visits.status'), format: (val) => getStatusTranslation(val) },
                 { key: 'price', label: t('visits.price'), format: (val) => val == null ? '-' : formatCurrency(val, currency) },
+                // hidden by the API, as the price, for those who don't see money
+                { key: 'payment_method', label: t('finance.payment_method'), format: (val) => paymentLabel(val) },
+                { key: 'note', label: t('visits.notes'), format: (val) => val || '' },
               ]}
               filename={`visits-${today()}`}
               title={t('export.visitsReport')}
@@ -185,6 +208,8 @@ export default function Visits() {
                 onChange={event => { setStatusFilter(event.target.value || null); setCurrentPage(1) }}>
                 <option value="">{t('visits.allStatuses')}</option>
                 <option value="planned">{t('visits.planned')}</option>
+                <option value="unconfirmed">{t('visits.unconfirmed')}</option>
+                <option value="confirmed">{t('visits.confirmedByClient')}</option>
                 <option value="in_progress">{t('visits.inProgress')}</option>
                 <option value="completed">{t('visits.completed')}</option>
                 <option value="cancelled">{t('visits.cancelled')}</option>

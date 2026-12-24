@@ -26,7 +26,7 @@ it.each([['native','confirm'],['native','cancel'],['native','reschedule'],['rout
 })
 it.each(['success','403'] as const)('does not let late questionnaire A %s change B draft or submitted state',async result=>{
  const pending=deferred();vi.mocked(api.post).mockImplementation(()=>pending.promise as never);
- const{queryClient}=mount('/questionnaire');await screen.findByText('Questionnaire A');await userEvent.type(screen.getByRole('textbox'),'A submitted answer');await userEvent.click(screen.getByRole('button',{name:'Send answers'}));await waitFor(()=>expect(api.post).toHaveBeenCalled());
+ const{queryClient}=mount('/questionnaire');await screen.findByText('Questionnaire A');await userEvent.type(screen.getByRole('textbox'),'A submitted answer');await userEvent.click(screen.getByRole('checkbox',{name:/including health data/i}));await userEvent.click(screen.getByRole('button',{name:'Send answers'}));await waitFor(()=>expect(api.post).toHaveBeenCalled());
  await next('native');await screen.findByText('Questionnaire B');
  expect(screen.getByRole('textbox')).toHaveValue('');await userEvent.type(screen.getByRole('textbox'),'B draft answer');
  await act(async()=>{if(result==='success')pending.resolve({data:{version:1,submitted_at:'2026-10-24T10:00:00Z'}});else pending.reject(apiError(403,'A expired error'));await Promise.resolve()});
@@ -76,7 +76,7 @@ it.each([['/questionnaire','native'],['/questionnaire','router'],['/manage','nat
  mount(path);await screen.findByText(path==='/manage'?'Business A':'Questionnaire A');await next(method);
  const title=path==='/manage'?'Business B':'Questionnaire B';await screen.findByText(title);
  if(path==='/manage')await userEvent.click(screen.getByRole('button',{name:'Confirm booking'}));
- else{await userEvent.type(screen.getByRole('textbox'),'B answer');await userEvent.click(screen.getByRole('button',{name:'Send answers'}));}
+ else{await userEvent.type(screen.getByRole('textbox'),'B answer');await userEvent.click(screen.getByRole('checkbox',{name:/including health data/i}));await userEvent.click(screen.getByRole('button',{name:'Send answers'}));}
  await waitFor(()=>expect(api.post).toHaveBeenCalled());
  expect(vi.mocked(api.post).mock.calls[0][2]?.headers?.[path==='/manage'?'X-Booking-Token':'X-Questionnaire-Token']).toBe('token-B');
  await act(async()=>{window.location.hash='token=';await new Promise(resolve=>setTimeout(resolve,10))});

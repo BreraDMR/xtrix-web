@@ -1,6 +1,8 @@
 import { useState, useId } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import { useTranslation } from '../hooks/useTranslation'
+import { useAuthStore } from '../store/authStore'
+import { useMyPermissions } from '../hooks/useMyPermissions'
 import api from '../api/client'
 import type { Schema } from '../api/types'
 
@@ -23,7 +25,12 @@ export default function Analytics() {
   const fid = useId()
   const { t } = useTranslation()
   const currency = useBusinessCurrency()
-  const [activeTab, setActiveTab] = useState<TabType>('retention')
+  const [tabChoice, setActiveTab] = useState<TabType>('retention')
+  // W54: staff read the salon's reports by their role; money needs the money section and amounts not hidden
+  const { user } = useAuthStore()
+  const isStaff = user?.role === 'employee' || (user?.role === 'specialist' && !!user.employer_id)
+  const permissions = useMyPermissions(user?.id, isStaff).data
+  const seesMoney = !isStaff || (!!permissions && !permissions.hide_amounts && (permissions.sections.money ?? 'none') !== 'none')
   const [dateFrom, setDateFrom] = useState<string>(() => {
     const now = new Date()
     return today(new Date(now.getFullYear(), now.getMonth() - 3, 1))
@@ -33,9 +40,11 @@ export default function Analytics() {
     return today(new Date(now.getFullYear(), now.getMonth() + 1, 0))
   })
   
-  const [trendMetric, setTrendMetric] = useState<'revenue' | 'clients' | 'visits' | 'average_check' | 'load'>('revenue')
+  const [trendChoice, setTrendMetric] = useState<'revenue' | 'clients' | 'visits' | 'average_check' | 'load'>('revenue')
+  const trendMetric = seesMoney || (trendChoice !== 'revenue' && trendChoice !== 'average_check') ? trendChoice : 'visits'
   const [trendComparison, setTrendComparison] = useState<'MoM' | 'WoW' | 'YoY'>('MoM')
-  const [forecastType, setForecastType] = useState<'revenue' | 'visits'>('revenue')
+  const [forecastChoice, setForecastType] = useState<'revenue' | 'visits'>('revenue')
+  const forecastType = seesMoney ? forecastChoice : 'visits'
   const [forecastPeriods, setForecastPeriods] = useState(3)
 
   const tabs: { id: TabType; label: string }[] = [
@@ -43,12 +52,15 @@ export default function Analytics() {
     { id: 'cohorts', label: t('analytics.cohorts') },
     { id: 'trends', label: t('analytics.trends') },
     { id: 'forecast', label: t('analytics.forecast') },
-    { id: 'services', label: t('analytics.services_specialists') },
-    { id: 'insights', label: t('analytics.insights') },
-    { id: 'benchmarks', label: t('analytics.benchmarks') },
-    { id: 'sources', label: t('sources.tab') },
+    ...(seesMoney ? [
+      { id: 'services' as const, label: t('analytics.services_specialists') },
+      { id: 'insights' as const, label: t('analytics.insights') },
+      { id: 'benchmarks' as const, label: t('analytics.benchmarks') },
+      { id: 'sources' as const, label: t('sources.tab') },
+    ] : []),
     { id: 'staffLoad', label: t('staffLoad.tab') },
   ]
+  const activeTab: TabType = tabs.some(({ id }) => id === tabChoice) ? tabChoice : 'retention'
 
   const { data: retentionData, isLoading: isLoadingRetention } = useQuery({
     queryKey: ['retention-metrics', dateFrom, dateTo],
@@ -267,10 +279,10 @@ export default function Analytics() {
                   onChange={(e) => setTrendMetric(e.target.value as typeof trendMetric)}
                   className="w-full px-4 py-2 border border-gray-300 rounded-lg dark:border-gray-600"
                 >
-                  <option value="revenue">{t('analytics.metric_revenue')}</option>
+                  {seesMoney && <option value="revenue">{t('analytics.metric_revenue')}</option>}
                   <option value="clients">{t('analytics.metric_clients')}</option>
                   <option value="visits">{t('analytics.metric_visits')}</option>
-                  <option value="average_check">{t('analytics.metric_average_check')}</option>
+                  {seesMoney && <option value="average_check">{t('analytics.metric_average_check')}</option>}
                   <option value="load">{t('analytics.metric_load')}</option>
                 </select>
               </div>
@@ -337,7 +349,7 @@ export default function Analytics() {
                   onChange={(e) => setForecastType(e.target.value as typeof forecastType)}
                   className="w-full px-4 py-2 border border-gray-300 rounded-lg dark:border-gray-600"
                 >
-                  <option value="revenue">{t('analytics.forecast_revenue')}</option>
+                  {seesMoney && <option value="revenue">{t('analytics.forecast_revenue')}</option>}
                   <option value="visits">{t('analytics.forecast_visits')}</option>
                 </select>
               </div>

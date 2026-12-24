@@ -195,6 +195,8 @@ describe('avatars', () => {
 // The public landing keeps its own illustration colours (DES-10), and a few values are
 // data, not paint: a colour picker default, the theme preview swatches and the print sheet.
 const ALLOWED = new Set([
+  // the eight colours an owner may give an expense category; the choice is saved with the category
+  'src/components/finance/ExpenseCategoriesCard.tsx',
   'src/pages/Loyalty.tsx',
   'src/pages/Settings.tsx',
   'src/utils/export.ts',

@@ -5,6 +5,7 @@ import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
 import { PieChart, Pie, Cell, ResponsiveContainer } from 'recharts'
 import { useTranslation } from '../hooks/useTranslation'
 import { useAuthStore } from '../store/authStore'
+import { useMyPermissions } from '../hooks/useMyPermissions'
 import api from '../api/client'
 import { apiErrorStatus, apiFormErrors } from '../api/errors'
 import LoadingSpinner from '../components/LoadingSpinner'
@@ -14,6 +15,7 @@ import { formatCurrency, formatMoney } from '../utils/currency'
 import ExportButton from '../components/ExportButton'
 import ServicePayments from '../components/payments/ServicePayments'
 import MoneyAccountsCard from '../components/finance/MoneyAccountsCard'
+import ExpenseCategoriesCard from '../components/finance/ExpenseCategoriesCard'
 import { dayEnd, dayNoon, dayStart, today } from '../utils/dates'
 import { useLabels } from '../i18n/labels'
 import type { Schema } from '../api/types'
@@ -46,6 +48,12 @@ export default function Finance() {
     return expense.description || '-'
   }
   const { user } = useAuthStore()
+  const isOwner = user?.role === 'admin' || user?.role === 'business_owner'
+  // W53: staff whose role opens "money" read the accounts, at edit they keep the books (hidden amounts - never)
+  const isStaff = user?.role === 'employee' || (user?.role === 'specialist' && !!user.employer_id)
+  const permissions = useMyPermissions(user?.id, isStaff).data
+  const roleMoney = isStaff && !!permissions?.role && !permissions.hide_amounts ? (permissions.sections.money ?? 'none') : 'none'
+  const canEdit = isOwner || roleMoney === 'edit'
   const queryClient = useQueryClient()
   const currency = useBusinessCurrency()
   
@@ -136,7 +144,7 @@ export default function Finance() {
           <h1 className="page-title">{t('finance.title')}</h1>
           <p className="page-subtitle">{t('finance.subtitle')}</p>
         </div>
-        {(user?.role === 'admin' || user?.role === 'business_owner') && (
+        {canEdit && (
           <Button onClick={() => setShowAddExpense(true)} className="shrink-0"><LuPlus />{t('finance.add_expense')}</Button>
         )}
       </div>
@@ -288,7 +296,8 @@ export default function Finance() {
         )}
       </div>
 
-      {user?.role === 'business_owner' && <MoneyAccountsCard />}
+      {(user?.role === 'business_owner' || roleMoney !== 'none') && <MoneyAccountsCard canManage={user?.role === 'business_owner' || roleMoney === 'edit'} />}
+      {user?.role === 'business_owner' && <ExpenseCategoriesCard />}
 
       <Card className="overflow-hidden" role="region" aria-labelledby={`${pageId}-expenses`}>
         <div className="flex flex-wrap items-center gap-3 border-b border-[var(--workspace-line)] p-4 sm:p-5">
@@ -326,7 +335,7 @@ export default function Finance() {
                   <tr>
                     <th className="px-4 py-3 sm:px-5">{t('finance.description')}</th>
                     <th className="w-28 px-3 py-3 text-right sm:w-36 sm:px-5">{t('finance.amount')}</th>
-                    {(user?.role === 'admin' || user?.role === 'business_owner') && <th className="w-12 px-1 py-3 text-right sm:w-20 sm:px-4">{t('finance.actions')}</th>}
+                    {canEdit && <th className="w-12 px-1 py-3 text-right sm:w-20 sm:px-4">{t('finance.actions')}</th>}
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-[var(--workspace-line)]">
@@ -340,7 +349,7 @@ export default function Finance() {
                       </dl>
                     </td>
                     <td className="px-3 py-3 text-right align-top text-[15px] font-semibold tabular-nums tracking-[-0.01em] [overflow-wrap:anywhere] sm:px-5">{formatMoney(expense.amount, expense.currency)}</td>
-                    {(user?.role === 'admin' || user?.role === 'business_owner') && <td className="px-1 py-3 text-right align-top sm:px-4">
+                    {canEdit && <td className="px-1 py-3 text-right align-top sm:px-4">
                       <Button variant="quiet" aria-label={t('common.delete')} title={t('common.delete')} className="min-h-8 px-1.5 py-1 text-[var(--tint-red-ink)]"
                         onClick={() => { if (confirm(t('finance.confirm_delete'))) deleteMutation.mutate(expense.id) }}><LuTrash2 /></Button>
                     </td>}

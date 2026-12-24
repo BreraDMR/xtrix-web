@@ -7,7 +7,8 @@ import DayGrid, {
   type MovePreview,
   type ResizeVisitHandler,
 } from './DayGrid'
-import { chainOverview } from './chain'
+import { chainOverview, expandVisit, type CalendarEvent } from './chain'
+import { buildDayOverlay, type DayOverlay, type StaffScheduleData } from './schedule'
 import { addCalendarDays, calendarDate, dayTimeline } from './timeline'
 import { shortWeekday, zonedDayKey } from '../../utils/dates'
 import { useGridViewport } from './viewport'
@@ -25,6 +26,10 @@ interface WeekGridProps {
   onDropVisit?: (visitId: number, dayKey: string, startMin: number) => void
   onResizeVisit?: ResizeVisitHandler
   hourHeight?: number
+  // one master's week: only their visits and chain steps
+  staffId?: number | null
+  // that master's working hours, breaks and day-offs for the week; shaded like the day view
+  schedule?: StaffScheduleData
 }
 
 const DAYS_IN_WEEK = 7
@@ -39,6 +44,8 @@ export default function WeekGrid({
   onDropVisit,
   onResizeVisit,
   hourHeight = 64,
+  staffId,
+  schedule,
 }: WeekGridProps) {
   const { t } = useTranslation()
   const locale = useLocaleStore((state) => state.locale)
@@ -49,7 +56,12 @@ export default function WeekGrid({
     () => Array.from({ length: DAYS_IN_WEEK }, (_, index) => calendarDate(addCalendarDays(zonedDayKey(weekStart, zone), index), zone)),
     [weekStart, zone],
   )
-  const events = useMemo(() => visits.map(chainOverview), [visits])
+  const events = useMemo<CalendarEvent[]>(
+    () => staffId == null
+      ? visits.map(chainOverview)
+      : visits.flatMap(expandVisit).filter(event => event.specialist_id === staffId),
+    [visits, staffId],
+  )
   const todayKey = zonedDayKey(new Date(), zone)
   const title = `${format(parseISO(zonedDayKey(weekStart, zone)), 'd MMM', { locale: dateLocale })} – ${format(
     parseISO(addCalendarDays(zonedDayKey(weekStart, zone), DAYS_IN_WEEK - 1)),
@@ -70,14 +82,28 @@ export default function WeekGrid({
       return to > from ? [{ start: (from - timeline.start) / 60_000, end: (to - timeline.start) / 60_000 }] : []
     })
   }), [days, events, zone])
-  const viewport = useGridViewport(zonedDayKey(weekStart, zone), visitRanges, hourHeight)
+  // an unreadable schedule shades nothing rather than closing the whole week
+  const overlays = useMemo(() => {
+    const built = new Map<string, DayOverlay>()
+    if (!schedule?.complete) return built
+    for (const date of days) {
+      const key = zonedDayKey(date, zone)
+      built.set(key, buildDayOverlay(key, zone, schedule, events))
+    }
+    return built
+  }, [days, events, schedule, zone])
+  const workStarts = useMemo(
+    () => [...overlays.values()].flatMap(overlay => overlay.working.map(window => window.start)),
+    [overlays],
+  )
+  const viewport = useGridViewport(zonedDayKey(weekStart, zone), visitRanges, hourHeight, workStarts)
 
   return (
     <section aria-label={`${t('calendar.weekView')} ${title}`}>
       <div className="mb-2 flex flex-wrap items-baseline justify-between gap-2">
         <h3 className="text-sm font-semibold text-[var(--workspace-ink)]">{title}</h3>
         <span className="text-xs text-[var(--workspace-muted)]">
-          {visits.length === 0 ? t('calendar.noVisits') : t('calendar.weekView')}
+          {events.length === 0 ? t('calendar.noVisits') : t('calendar.weekView')}
         </span>
       </div>
 
@@ -116,12 +142,13 @@ export default function WeekGrid({
               <DayGrid
                 day={date}
                 visits={events}
+                overlay={overlays.get(zonedDayKey(date, zone))}
                 timeZone={zone}
                 clientNames={clientNames}
-                onSelectVisit={onSelectVisit}
+                onSelectVisit={onSelectVisit && (event => onSelectVisit(event.origin ?? event))}
                 preview={preview}
                 onDropVisit={onDropVisit}
-                    onResizeVisit={onResizeVisit}
+                onResizeVisit={onResizeVisit}
                 hourHeight={hourHeight}
                 showHeader={false}
                 showAxis={variedDays}

@@ -4,7 +4,7 @@ import api from '../../api/client'
 import { apiErrorMessage, apiErrorStatus } from '../../api/errors'
 import Button from '../../ui/Button'
 import Input from '../../ui/Input'
-import { useWorkspaceAccessContext } from '../../hooks/useWorkspaceAccess'
+import { useClientEditing } from '../../hooks/useClientEditing'
 import LoadingSpinner from '../LoadingSpinner'
 import { useTranslation } from '../../hooks/useTranslation'
 import type { ClientProfileOut } from '../../api/types'
@@ -21,8 +21,7 @@ export default function ClientTags({ clientId }: { clientId: number }) {
 function ClientTagsEditor({ clientId }: { clientId: number }) {
   const { t } = useTranslation()
   const queryClient = useQueryClient()
-  const access = useWorkspaceAccessContext()
-  const canEdit = access == null || access.crm_mode === 'full'
+  const canEdit = useClientEditing()
   const queryKey = ['client-profile', clientId]
   const [tags, setTags] = useState<string[] | null>(null)
   const [preferences, setPreferences] = useState<string | null>(null)

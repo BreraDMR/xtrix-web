@@ -1,11 +1,13 @@
 import VisitTipField from './VisitTipField'
+import VisitPriceCorrection from './VisitPriceCorrection'
+import VisitSettlement from './VisitSettlement'
 import VisitHistory from './visits/VisitHistory'
 import { useState, useEffect, useId, useRef } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import { chainMinutes } from '../utils/chainLayout'
 import api from '../api/client'
 import FormError from './FormError'
-import { apiErrorMessage, apiErrorStatus, apiFormErrors } from '../api/errors'
+import { apiErrorCode, apiErrorMessage, apiErrorStatus, apiFormErrors } from '../api/errors'
 import type { ClientLoyaltyBalance, ClientOut, ClientPage, GiftCertificateDetailOut, Schema, ServiceOut, ServiceSpecialistOut, VisitOut, VisitSeriesOut } from '../api/types'
 import { fetchAllServices } from '../api/services'
 import { allPages } from '../api/allPages'
@@ -117,6 +119,8 @@ export default function VisitForm({ visitId, onSuccess, onCancel, initialDateSta
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({})
   const [savedWithLoyaltyError, setSavedWithLoyaltyError] = useState(false)
   const [savedWithGiftError, setSavedWithGiftError] = useState(false)
+  // W81: the api refused a new price because the visit already has money on it
+  const [priceCorrectionNeeded, setPriceCorrectionNeeded] = useState(false)
   // H1: a new visit can repeat; an existing one may belong to a series
   const [repeat, setRepeat] = useState<'' | 'day' | 'week' | 'week2'>('')
   const seriesOn = useFeatureOn('visit_series')
@@ -831,6 +835,7 @@ export default function VisitForm({ visitId, onSuccess, onCancel, initialDateSta
       const { fields, general } = apiFormErrors(error, VISIT_FIELDS, t('visits.saveError'))
       setFieldErrors(fields)
       setFormError(general)
+      if (apiErrorCode(error) === 'visit_price_settlement_required') setPriceCorrectionNeeded(true)
     } finally {
       submitting.current = false
       setLoading(false)
@@ -1329,6 +1334,22 @@ export default function VisitForm({ visitId, onSuccess, onCancel, initialDateSta
       )}
 
       {visitId && formData.status === 'completed' && <VisitTipField visitId={visitId} />}
+      {visitId && (
+        <VisitPriceCorrection
+          visitId={visitId}
+          needed={priceCorrectionNeeded}
+          proposedTotal={itemsMode ? undefined : formData.price}
+          serviceName={(id) => services.find((service) => service.id === id)?.name}
+          onCorrected={(quote) => {
+            setPriceCorrectionNeeded(false)
+            setFormError('')
+            setFieldErrors({})
+            // the form now holds the corrected price, so saving the other changes doesn't ask again
+            if (!itemsMode && quote.total != null) setFormData((prev) => ({ ...prev, price: Number(quote.total) }))
+          }}
+        />
+      )}
+      {visitId && <VisitSettlement visitId={visitId} completed={formData.status === 'completed'} />}
 
       <div>
         <label htmlFor={fid('note')} className={labelClass}>{t('visits.notes')}</label>

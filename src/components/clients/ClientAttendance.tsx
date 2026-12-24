@@ -3,17 +3,19 @@ import { useQueryClient } from '@tanstack/react-query'
 import api from '../../api/client'
 import { apiErrorMessage } from '../../api/errors'
 import { useTranslation } from '../../hooks/useTranslation'
+import { useClientEditing } from '../../hooks/useClientEditing'
 import Button from '../../ui/Button'
 import StatusBadge from '../../ui/StatusBadge'
 import type { ClientAttendanceOut } from '../../api/types'
 
 // no-show counters on the client card, plus the switch for this client's online booking
-export default function ClientAttendance({ clientId, attendance, canEdit }: {
+export default function ClientAttendance({ clientId, attendance }: {
   clientId: number
   attendance: ClientAttendanceOut
-  canEdit: boolean
 }) {
   const { t } = useTranslation()
+  // the same profile write as tags: needs "clients: edit" (W72)
+  const canEdit = useClientEditing()
   const queryClient = useQueryClient()
   const [saving, setSaving] = useState(false)
   const [error, setError] = useState<string | null>(null)

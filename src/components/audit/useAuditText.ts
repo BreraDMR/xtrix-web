@@ -5,6 +5,7 @@ import { useLabels } from '../../i18n/labels'
 import type { TranslationKey } from '../../i18n/translations'
 
 // Labels for the business journal, shared by the journal page and a visit's history.
+// Actions and fields follow EVENT_CATALOG in api app/api/core/audit_service.py (W79).
 export type AuditTextEvent = { action: string; changes?: Record<string, unknown> | null }
 
 export const ACTION_KEYS: Record<string, TranslationKey> = {
@@ -24,11 +25,19 @@ export const ACTION_KEYS: Record<string, TranslationKey> = {
   'visit.price_corrected': 'audit.action.visitPriceCorrected',
   'visit.settlement_entry_recorded': 'audit.action.visitSettlementEntryRecorded',
   'business.legacy_visit_currency_confirmed': 'audit.action.legacyVisitCurrencyConfirmed',
+  'business.auto_export_sent': 'audit.action.autoExportSent',
   'payment.paid': 'audit.action.paymentPaid',
   'payment.failed': 'audit.action.paymentFailed',
   'payment.refunded': 'audit.action.paymentRefunded',
   'questionnaire.submitted': 'audit.action.questionnaireSubmitted',
+  'questionnaire.viewed': 'audit.action.questionnaireViewed',
+  'questionnaire.downloaded': 'audit.action.questionnaireDownloaded',
   'client.updated': 'audit.action.clientUpdated',
+  'visit.tip_changed': 'audit.action.visitTipChanged',
+  'client.erased': 'audit.action.clientErased',
+  'business.owner_added': 'audit.action.ownerAdded',
+  'business.owner_removed': 'audit.action.ownerRemoved',
+  'business.super_owner_changed': 'audit.action.superOwnerChanged',
 }
 
 const ROLE_KEYS: Record<string, TranslationKey> = {
@@ -67,6 +76,9 @@ const FIELD_KEYS: Record<string, TranslationKey> = {
   version: 'audit.field.version',
   fields_count: 'audit.field.fieldsCount',
   answered_count: 'audit.field.answeredCount',
+  visit_id: 'audit.field.visitId',
+  file: 'audit.field.file',
+  attachment_id: 'audit.field.attachmentId',
   photo_url: 'audit.field.photoUrl',
   note: 'audit.field.note',
   currency_snapshot: 'audit.field.currency',
@@ -79,6 +91,12 @@ const FIELD_KEYS: Record<string, TranslationKey> = {
   no_show_count: 'audit.field.noShowCount',
   tag_added: 'audit.field.tagAdded',
   online_booking_blocked: 'audit.field.onlineBookingBlocked',
+  tip_amount: 'audit.field.tipAmount',
+  contacts: 'audit.field.contacts',
+  anonymised: 'audit.field.anonymised',
+  files: 'audit.field.filesRemoved',
+  owner_user_id: 'audit.field.ownerUserId',
+  previous_owner_user_id: 'audit.field.previousOwnerUserId',
 }
 
 // Enum values the API stores as codes; anything new still falls back to the raw code.
@@ -91,6 +109,10 @@ const VALUE_KEYS: Record<string, Record<string, TranslationKey>> = {
   prior_payment_action: {
     refund_due: 'audit.value.refundDue',
     retained: 'audit.value.retained',
+  },
+  file: {
+    pdf: 'audit.value.filePdf',
+    attachment: 'audit.value.fileAttachment',
   },
 }
 

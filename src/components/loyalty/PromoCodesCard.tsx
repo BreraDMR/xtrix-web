@@ -14,7 +14,8 @@ type PromoCode = Schema<'PromoCodeOut'>
 const KEY = ['loyalty', 'promo-codes']
 
 // I6a: the salon's promo codes. A code is a discount at payment under the loyalty cap; owner-level, the api checks it too.
-export default function PromoCodesCard() {
+/** `readOnly` (W57): a role that only views campaigns sees the codes without making or switching them */
+export default function PromoCodesCard({ readOnly = false }: { readOnly?: boolean }) {
   const { t } = useTranslation()
   const queryClient = useQueryClient()
   const codes = useQuery<PromoCode[]>({
@@ -84,7 +85,7 @@ export default function PromoCodesCard() {
                 </span>
               </div>
               <label className="flex items-center gap-2 text-sm">
-                <input type="checkbox" checked={item.is_active} disabled={busy}
+                <input type="checkbox" checked={item.is_active} disabled={busy || readOnly}
                   aria-label={`${item.code}: ${t('promoCodes.active')}`}
                   onChange={() => void run(() => api.patch(`/loyalty/promo-codes/${item.id}`, { is_active: !item.is_active }))} />
                 {t('promoCodes.active')}
@@ -94,6 +95,8 @@ export default function PromoCodesCard() {
         </ul>
       )}
 
+      {!readOnly && (
+        <>
       <div className="mt-4 grid gap-3 sm:grid-cols-3">
         <div>
           <label htmlFor="promo-code" className="text-sm font-medium text-[var(--workspace-ink)]">{t('promoCodes.code')}</label>
@@ -129,6 +132,8 @@ export default function PromoCodesCard() {
       <div className="mt-3">
         <Button disabled={!ready || busy} onClick={() => void add()}>{t('promoCodes.add')}</Button>
       </div>
+        </>
+      )}
     </Card>
   )
 }

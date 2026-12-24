@@ -398,6 +398,36 @@ function ManageBookingSession({ token }: { token: string | null }) {
         </p>
       </section>
 
+      {booking.bank_payment && booking.status === 'planned' && (
+        // R21: QR bank payment to the salon's own account; the salon sees the money on its account
+        <section aria-label={t('bankQr.payTitle')} className="mt-4 ui-card p-6 sm:p-8">
+          <h2 className="text-lg font-semibold tracking-tight">{t('bankQr.payTitle')}</h2>
+          <p className="mt-1 text-sm text-[var(--workspace-muted)]">{t('bankQr.payHint')}</p>
+          <div className="mt-4 flex flex-col items-center gap-4 sm:flex-row sm:items-start">
+            {booking.bank_payment.qr_png_base64 && (
+              <img src={`data:image/png;base64,${booking.bank_payment.qr_png_base64}`} alt={t('bankQr.qrAlt')}
+                width={176} height={176} className="rounded-lg bg-white p-2" />
+            )}
+            <dl className="w-full divide-y divide-[var(--workspace-line)] text-sm">
+              <div className="flex justify-between gap-4 py-2">
+                <dt className="text-[var(--workspace-muted)]">{t('bankQr.account')}</dt>
+                <dd className="break-all text-right font-mono">{booking.bank_payment.iban}</dd>
+              </div>
+              <div className="flex justify-between gap-4 py-2">
+                <dt className="text-[var(--workspace-muted)]">{t('bankQr.amount')}</dt>
+                <dd className="text-right font-medium">
+                  {formatCurrency(Number(booking.bank_payment.amount), booking.bank_payment.currency as Currency)}
+                </dd>
+              </div>
+              <div className="flex justify-between gap-4 py-2">
+                <dt className="text-[var(--workspace-muted)]">{t(booking.bank_payment.qr_format === 'epc' ? 'bankQr.reference' : 'bankQr.variableSymbol')}</dt>
+                <dd className="text-right font-mono">{booking.bank_payment.variable_symbol}</dd>
+              </div>
+            </dl>
+          </div>
+        </section>
+      )}
+
       <SaveToCabinet manageToken={token} />
       {booking.telegram_available && booking.status === 'planned' && <TelegramOptIn manageToken={token} />}
 

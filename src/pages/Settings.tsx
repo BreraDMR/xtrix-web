@@ -20,9 +20,13 @@ import LoadingSpinner from '../components/LoadingSpinner'
 import PasswordCard from '../components/settings/PasswordCard'
 import SessionsCard from '../components/settings/SessionsCard'
 import TelegramCard from '../components/settings/TelegramCard'
+import AuthenticatorCard from '../components/settings/AuthenticatorCard'
+import LegacyVisitCurrencyCard from '../components/settings/LegacyVisitCurrencyCard'
 import CalendarFeedCard from '../components/settings/CalendarFeedCard'
 import PayrollSettingsCard from '../components/settings/PayrollSettingsCard'
 import MorningDigestCard from '../components/settings/MorningDigestCard'
+import AutoExportCard from '../components/settings/AutoExportCard'
+import WebAnalyticsCard from '../components/settings/WebAnalyticsCard'
 import SalonExitCard from '../components/settings/SalonExitCard'
 import type { TranslationKey } from '../i18n/translations'
 import type { UserPreferencesUpdate } from '../api/types'
@@ -261,6 +265,9 @@ export default function Settings() {
             )}
           </Card>
         )}
+        {business && user?.role === 'business_owner' && (
+          <LegacyVisitCurrencyCard />
+        )}
 
         {preferences && (
         <Card id="settings-theme" className="scroll-mt-6 p-5 sm:p-6 target:border-[var(--workspace-accent)]">
@@ -351,6 +358,8 @@ export default function Settings() {
         )}
         {showPayroll && <PayrollSettingsCard />}
         {showPayroll && <MorningDigestCard />}
+        {showPayroll && <AutoExportCard />}
+        {showPayroll && <WebAnalyticsCard />}
         {showPayroll && <SalonExitCard />}
 
         {preferences && (
@@ -478,6 +487,7 @@ export default function Settings() {
         <PasswordCard />
         <SessionsCard />
         <TelegramCard />
+        <AuthenticatorCard />
         <CalendarFeedCard />
 
         <Card id="settings-onboarding" className="scroll-mt-6 p-5 sm:p-6 target:border-[var(--workspace-accent)]">

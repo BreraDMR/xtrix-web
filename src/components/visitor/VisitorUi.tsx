@@ -1,6 +1,6 @@
 import { Component, type ReactNode } from 'react'
 import { Link, NavLink, Navigate, useLocation } from 'react-router-dom'
-import { LuCalendarDays, LuCircleUser } from 'react-icons/lu'
+import { LuCalendarDays, LuCircleUser, LuWallet } from 'react-icons/lu'
 import LanguageSwitcher from '../LanguageSwitcher'
 import { useTranslation } from '../../hooks/useTranslation'
 import { useVisitorSession } from '../../store/visitorSession'
@@ -35,6 +35,7 @@ export function VisitorShell({ title, subtitle, actions, children }: { title: st
       </div>
       <nav aria-label={t('visitor.cabinet')} className="mx-auto flex max-w-3xl gap-1 px-3 pb-2.5 sm:px-5">
         <NavLink to="/visitor/visits" className={link}><LuCalendarDays className="h-4 w-4" aria-hidden="true" />{t('visitor.nav.visits')}</NavLink>
+        <NavLink to="/visitor/wallet" className={link}><LuWallet className="h-4 w-4" aria-hidden="true" />{t('visitor.nav.wallet')}</NavLink>
         <NavLink to="/visitor/profile" className={link}><LuCircleUser className="h-4 w-4" aria-hidden="true" />{t('visitor.nav.profile')}</NavLink>
       </nav>
     </header>

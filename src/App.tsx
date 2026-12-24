@@ -40,6 +40,7 @@ const Settings = lazy(() => import('./pages/Settings'))
 const NotificationSettings = lazy(() => import('./pages/NotificationSettings'))
 const Inbox = lazy(() => import('./pages/Inbox'))
 const Waitlist = lazy(() => import('./pages/Waitlist'))
+const Reviews = lazy(() => import('./pages/Reviews'))
 const Campaigns = lazy(() => import('./pages/Campaigns'))
 const AuditLog = lazy(() => import('./pages/AuditLog'))
 const PlatformStats = lazy(() => import('./pages/PlatformStats'))
@@ -63,6 +64,7 @@ const VisitorVisits = lazy(() => import('./pages/visitor/VisitorVisits'))
 const VisitorVisit = lazy(() => import('./pages/visitor/VisitorVisit'))
 const VisitorClaim = lazy(() => import('./pages/visitor/VisitorClaim'))
 const VisitorProfile = lazy(() => import('./pages/visitor/VisitorProfile'))
+const VisitorWallet = lazy(() => import('./pages/visitor/VisitorWallet'))
 const VisitorEmailChange = lazy(() => import('./pages/visitor/VisitorEmailChange'))
 const VisitorForgotPassword = lazy(() => import('./pages/visitor/VisitorAuth').then((m) => ({ default: m.VisitorForgotPassword })))
 const VisitorLogin = lazy(() => import('./pages/visitor/VisitorAuth').then((m) => ({ default: m.VisitorLogin })))
@@ -102,6 +104,7 @@ function App() {
         <Route path="/visitor/visits/:visitId" element={<RequireVisitor><VisitorVisit /></RequireVisitor>} />
         <Route path="/visitor/claim" element={<VisitorClaim />} />
         <Route path="/visitor/profile" element={<RequireVisitor><VisitorProfile /></RequireVisitor>} />
+        <Route path="/visitor/wallet" element={<RequireVisitor><VisitorWallet /></RequireVisitor>} />
         <Route path="/visitor/email-change" element={<VisitorEmailChange />} />
         <Route path="/visitor/login" element={<VisitorLogin />} />
         <Route path="/visitor/signup" element={<VisitorSignup />} />
@@ -168,6 +171,7 @@ function App() {
           <Route path="notifications" element={<NotificationSettings />} />
           <Route path="inbox" element={<Inbox />} />
           <Route path="waitlist" element={<Waitlist />} />
+          <Route path="reviews" element={<Reviews />} />
           <Route path="campaigns" element={<Campaigns />} />
           <Route path="audit" element={<AuditLog />} />
           <Route path="platform" element={<PlatformStats />} />

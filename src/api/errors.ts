@@ -97,6 +97,7 @@ export function fieldName(path: string): string {
 
 const FIELD_LABELS: Record<string, TranslationKey> = {
   full_name: 'field.full_name',
+  payment_iban: 'bankQr.iban',
   name: 'field.name',
   email: 'field.email',
   contact_email: 'field.email',
@@ -128,6 +129,8 @@ const CODE_KEYS: Record<string, TranslationKey> = {
   null_not_allowed: 'validation.code.empty',
   string_too_short: 'validation.code.string_too_short',
   string_too_long: 'validation.code.string_too_long',
+  webhook_url_invalid: 'validation.code.webhook_url_invalid',
+  iban_invalid: 'validation.code.iban_invalid',
   greater_than_equal: 'validation.code.greater_than_equal',
   greater_than: 'validation.code.greater_than',
   less_than_equal: 'validation.code.less_than_equal',
