@@ -43,9 +43,11 @@ export default function Schedule() {
   const settingsLevel = isStaff && myPermissions?.role ? (myPermissions.sections.settings ?? 'none') : 'none'
   const listsStaff = managesBusiness || settingsLevel !== 'none'
   const canManageSchedule = managesBusiness || user?.role === 'specialist' || listsStaff
+  // W59: "settings: edit" in a role also keeps the booking and no-show rules (the api lets only those fields through)
   const canEditBusiness = !!user && (
     user.role === 'admin'
     || ((user.role === 'business_owner' || user.role === 'specialist') && !user.employer_id)
+    || settingsLevel === 'edit'
   )
 
   const { data: business, isLoading: businessLoading, isError: businessError, refetch: refetchBusiness } = useMyBusiness(!!user && canManageSchedule)
