@@ -8888,6 +8888,8 @@ export interface components {
              * @enum {string}
              */
             language: "en" | "ru" | "cs" | "pl" | "de";
+            /** Last Visit At */
+            last_visit_at?: string | null;
             /** Location Lat */
             location_lat?: number | null;
             /** Location Lon */
@@ -8895,6 +8897,11 @@ export interface components {
             loyalty?: components["schemas"]["ClientListLoyalty"] | null;
             /** Owner Id */
             owner_id?: number | null;
+            /**
+             * Visits Count
+             * @default 0
+             */
+            visits_count: number;
         };
         /**
          * ClientListLoyalty
@@ -24568,7 +24575,7 @@ export interface operations {
                 gender?: ("male" | "female" | "other") | null;
                 /** @description Only clients with a no-show, a late cancel or a blocked online booking */
                 attendance?: ("no_show" | "late_cancel" | "online_booking_blocked") | null;
-                sort_by?: "id" | "full_name" | "contact_phone" | "contact_email" | "gender" | "birth_date" | "created_at";
+                sort_by?: "id" | "full_name" | "contact_phone" | "contact_email" | "gender" | "birth_date" | "created_at" | "last_visit_at" | "visits_count";
                 sort_order?: "asc" | "desc";
                 page?: number;
                 per_page?: number;
@@ -24687,7 +24694,7 @@ export interface operations {
                 name?: string | null;
                 q?: string | null;
                 gender?: ("male" | "female" | "other") | null;
-                sort_by?: "id" | "full_name" | "contact_phone" | "contact_email" | "gender" | "birth_date" | "created_at";
+                sort_by?: "id" | "full_name" | "contact_phone" | "contact_email" | "gender" | "birth_date" | "created_at" | "last_visit_at" | "visits_count";
                 sort_order?: "asc" | "desc";
                 field_id?: number | null;
                 field_value?: string | null;
@@ -24729,7 +24736,7 @@ export interface operations {
                 name?: string | null;
                 q?: string | null;
                 gender?: ("male" | "female" | "other") | null;
-                sort_by?: "id" | "full_name" | "contact_phone" | "contact_email" | "gender" | "birth_date" | "created_at";
+                sort_by?: "id" | "full_name" | "contact_phone" | "contact_email" | "gender" | "birth_date" | "created_at" | "last_visit_at" | "visits_count";
                 sort_order?: "asc" | "desc";
                 field_id?: number | null;
                 field_value?: string | null;
