@@ -308,6 +308,20 @@ export type TranslationKey =
   | 'validation.code.empty'
   | 'validation.code.string_too_short'
   | 'validation.code.string_too_long'
+  | 'validation.code.iban_invalid'
+  | 'bankQr.title'
+  | 'bankQr.hint'
+  | 'bankQr.iban'
+  | 'bankQr.currencyNote'
+  | 'bankQr.save'
+  | 'bankQr.saved'
+  | 'bankQr.failed'
+  | 'bankQr.payTitle'
+  | 'bankQr.payHint'
+  | 'bankQr.qrAlt'
+  | 'bankQr.account'
+  | 'bankQr.amount'
+  | 'bankQr.variableSymbol'
   | 'validation.code.greater_than_equal'
   | 'validation.code.greater_than'
   | 'validation.code.less_than_equal'
@@ -3800,6 +3814,20 @@ const translations: Record<TranslationKey, Record<Locale, string>> = {
   "validation.code.empty": {"en": "This field can't be empty", "ru": "Поле не может быть пустым", "cs": "Pole nesmí být prázdné", "pl": "Pole nie może być puste", "de": "Das Feld darf nicht leer sein"},
   "validation.code.string_too_short": {"en": "At least {min_length} characters", "ru": "Минимальная длина — {min_length}", "cs": "Minimální délka je {min_length}", "pl": "Minimalna długość: {min_length}", "de": "Mindestens {min_length} Zeichen"},
   "validation.code.string_too_long": {"en": "At most {max_length} characters", "ru": "Максимальная длина — {max_length}", "cs": "Maximální délka je {max_length}", "pl": "Maksymalna długość: {max_length}", "de": "Höchstens {max_length} Zeichen"},
+  "validation.code.iban_invalid": {"en": "This is not a valid IBAN", "ru": "Это не похоже на правильный IBAN", "cs": "Toto není platný IBAN", "pl": "To nie jest poprawny IBAN", "de": "Das ist keine gültige IBAN"},
+  "bankQr.title": {"en": "QR payment by bank transfer", "ru": "QR-оплата переводом", "cs": "QR platba převodem", "pl": "Płatność QR przelewem", "de": "QR-Zahlung per Überweisung"},
+  "bankQr.hint": {"en": "Guests see a QR code with the amount and the visit number (variable symbol) in Manage booking and in the reminder email. Money goes straight to your account; Xtrix does not check whether it came.", "ru": "Гости видят QR-код с суммой и номером визита (вариабильный символ) в «Управлении записью» и в письме-напоминании. Деньги идут прямо на ваш счёт, Xtrix не проверяет, пришли ли они.", "cs": "Hosté uvidí QR kód s částkou a číslem návštěvy (variabilní symbol) ve správě rezervace a v připomínce e-mailem. Peníze jdou přímo na váš účet, Xtrix nekontroluje, zda dorazily.", "pl": "Goście zobaczą kod QR z kwotą i numerem wizyty (symbol zmienny) w zarządzaniu rezerwacją i w e-mailu z przypomnieniem. Pieniądze trafiają prosto na Twoje konto, Xtrix nie sprawdza, czy dotarły.", "de": "Gäste sehen einen QR-Code mit Betrag und Terminnummer (variables Symbol) in der Buchungsverwaltung und in der Erinnerungs-E-Mail. Das Geld geht direkt auf Ihr Konto, Xtrix prüft nicht, ob es angekommen ist."},
+  "bankQr.iban": {"en": "IBAN", "ru": "IBAN", "cs": "IBAN", "pl": "IBAN", "de": "IBAN"},
+  "bankQr.currencyNote": {"en": "The QR code works for visits in CZK and EUR. Leave the field empty to turn it off.", "ru": "QR-код работает для визитов в CZK и EUR. Пустое поле — выключено.", "cs": "QR kód funguje pro návštěvy v CZK a EUR. Prázdné pole ho vypne.", "pl": "Kod QR działa dla wizyt w CZK i EUR. Puste pole go wyłącza.", "de": "Der QR-Code funktioniert für Termine in CZK und EUR. Leeres Feld schaltet ihn aus."},
+  "bankQr.save": {"en": "Save IBAN", "ru": "Сохранить IBAN", "cs": "Uložit IBAN", "pl": "Zapisz IBAN", "de": "IBAN speichern"},
+  "bankQr.saved": {"en": "Saved", "ru": "Сохранено", "cs": "Uloženo", "pl": "Zapisano", "de": "Gespeichert"},
+  "bankQr.failed": {"en": "Could not save the IBAN", "ru": "Не удалось сохранить IBAN", "cs": "IBAN se nepodařilo uložit", "pl": "Nie udało się zapisać IBAN", "de": "IBAN konnte nicht gespeichert werden"},
+  "bankQr.payTitle": {"en": "Pay by bank transfer", "ru": "Оплата переводом", "cs": "Platba převodem", "pl": "Płatność przelewem", "de": "Zahlung per Überweisung"},
+  "bankQr.payHint": {"en": "Scan the code in your bank app, or type the details in.", "ru": "Отсканируйте код в приложении банка или введите реквизиты вручную.", "cs": "Naskenujte kód v aplikaci banky, nebo zadejte údaje ručně.", "pl": "Zeskanuj kod w aplikacji banku lub wpisz dane ręcznie.", "de": "Scannen Sie den Code in Ihrer Banking-App oder geben Sie die Daten ein."},
+  "bankQr.qrAlt": {"en": "QR code for the bank transfer", "ru": "QR-код для перевода", "cs": "QR kód pro platbu převodem", "pl": "Kod QR do przelewu", "de": "QR-Code für die Überweisung"},
+  "bankQr.account": {"en": "Account", "ru": "Счёт", "cs": "Účet", "pl": "Konto", "de": "Konto"},
+  "bankQr.amount": {"en": "Amount", "ru": "Сумма", "cs": "Částka", "pl": "Kwota", "de": "Betrag"},
+  "bankQr.variableSymbol": {"en": "Variable symbol", "ru": "Вариабильный символ", "cs": "Variabilní symbol", "pl": "Symbol zmienny", "de": "Variables Symbol"},
   "validation.code.greater_than_equal": {"en": "Must be at least {ge}", "ru": "Должно быть не меньше {ge}", "cs": "Musí být alespoň {ge}", "pl": "Wartość musi wynosić co najmniej {ge}", "de": "Muss mindestens {ge} betragen"},
   "validation.code.greater_than": {"en": "Must be more than {gt}", "ru": "Должно быть больше {gt}", "cs": "Musí být větší než {gt}", "pl": "Wartość musi być większa niż {gt}", "de": "Muss größer als {gt} sein"},
   "validation.code.less_than_equal": {"en": "Must be at most {le}", "ru": "Должно быть не больше {le}", "cs": "Musí být nejvýše {le}", "pl": "Wartość musi wynosić najwyżej {le}", "de": "Darf höchstens {le} betragen"},
