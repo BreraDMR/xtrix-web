@@ -420,9 +420,12 @@ describe('import wizard', () => {
     renderAt('/app/import?batch=1')
 
     const hint = /visits of clients who are already in Xtrix will not be imported/
-    expect(await screen.findByText(hint)).toBeInTheDocument()
-    await user.selectOptions(screen.getByLabelText('If the phone or email already exists'), 'update')
+    // a file with visits starts at "update": one row is one visit, so "skip" would lose most of the history
+    const policy = await screen.findByLabelText('If the phone or email already exists')
+    await waitFor(() => expect(policy).toHaveValue('update'))
     expect(screen.queryByText(hint)).not.toBeInTheDocument()
+    await user.selectOptions(policy, 'skip')
+    expect(await screen.findByText(hint)).toBeInTheDocument()
   })
 
   it('does not warn about visits when the file has none', async () => {

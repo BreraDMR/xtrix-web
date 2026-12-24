@@ -7,6 +7,7 @@ import { useTranslation } from '../hooks/useTranslation'
 import { useAuthStore } from '../store/authStore'
 import api from '../api/client'
 import { apiErrorMessage, apiErrorStatus } from '../api/errors'
+import { SUPPORT_EMAIL } from '../utils/support'
 import LoadingSpinner from '../components/LoadingSpinner'
 import CheckoutReturn from '../components/CheckoutReturn'
 import TrialBanner from '../components/TrialBanner'
@@ -132,6 +133,7 @@ function LegacySubscription() {
 
   // Paying goes through Stripe Checkout only. Creating a subscription directly is
   // admin-only on the API now (403), so there's no fallback when Stripe is down.
+  const changePlanHint = t('subscription.changePlan').replace('{email}', SUPPORT_EMAIL)
   const handleSubscribe = async (planId: number) => {
     setLoading(true)
     setError('')
@@ -147,6 +149,10 @@ function LegacySubscription() {
     } catch (err) {
       if (apiErrorStatus(err) === 403) {
         setCheckoutForbidden(true)
+        return
+      }
+      if (apiErrorStatus(err) === 409) {
+        setError(changePlanHint)
         return
       }
       setError(
@@ -253,6 +259,10 @@ function LegacySubscription() {
   const isCurrentPlan = (plan: SubscriptionPlan) =>
     subscription?.status === 'active' && !subscription.is_trial && subscription.plan_id === plan.id
 
+  // a second subscription is refused by the API; changing the plan goes through support for now
+  const paysAlready = !!subscription && !subscription.is_trial && subscription.provider === 'stripe'
+    && ['active', 'pending_cancellation', 'past_due'].includes(subscription.status ?? '')
+
   const planById = (id: number) => plans?.find((plan) => plan.id === id)
 
   const formatDate = (dateString?: string | null) => {
@@ -308,7 +318,7 @@ function LegacySubscription() {
               </div>
               {usageData.crm.offer_code && (
                 <div className="text-xs text-[var(--workspace-muted)] mt-1">
-                  Тариф: {usageData.crm.offer_code}
+                  {t('subscription.plan_label')}: {usageData.crm.offer_code}
                 </div>
               )}
             </div>
@@ -333,7 +343,7 @@ function LegacySubscription() {
               </div>
               {usageData.ai.offer_code && (
                 <div className="text-xs text-[var(--workspace-muted)] mt-1">
-                  Продукт: {usageData.ai.offer_code}
+                  {t('subscription.plan_label')}: {usageData.ai.offer_code}
                 </div>
               )}
             </div>
@@ -363,7 +373,9 @@ function LegacySubscription() {
               {(subscription.status === 'active' || subscription.status === 'pending_cancellation') && !subscription.is_trial && (
                 <Button
                   variant="danger"
-                  onClick={() => handleCancel(true)}
+                  onClick={() => {
+                    if (confirm(t('subscription.confirmCancel').replace('{date}', formatDate(subscription.current_period_end)))) void handleCancel(true)
+                  }}
                   disabled={loading || subscription.cancel_at_period_end}
                 >
                   {subscription.cancel_at_period_end
@@ -469,6 +481,7 @@ function LegacySubscription() {
         <h2 className="text-xl font-semibold mb-4">
           {t('subscription.availablePlans')}
         </h2>
+        {paysAlready && <p className="mb-4 text-sm text-[var(--workspace-muted)]">{changePlanHint}</p>}
         {availablePlans.length > 0 ? (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {availablePlans.map((plan) => (
@@ -489,7 +502,7 @@ function LegacySubscription() {
                 </div>
                 <Button
                   onClick={() => handleSubscribe(plan.id)}
-                  disabled={loading || isCurrentPlan(plan)}
+                  disabled={loading || isCurrentPlan(plan) || paysAlready}
                   variant={isCurrentPlan(plan) ? 'secondary' : 'primary'}
                   className="w-full"
                 >

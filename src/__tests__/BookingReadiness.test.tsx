@@ -11,7 +11,7 @@ import { renderWithProviders, resetStores } from '../test/render'
 
 const BASE: PublicBookingSettingsOut = {
   slug: 'studio-nova', is_enabled: true, has_bookable_service: true, has_schedule: true,
-  deposit_type: 'none', deposit_value: 0, deposit_hold_minutes: 30, payments_available: false,
+  deposit_type: 'none', deposit_value: 0, deposit_hold_minutes: 30, payments_available: false, guest_emails_on: true,
 }
 
 function show(settings: Partial<PublicBookingSettingsOut>) {
@@ -45,4 +45,15 @@ it('keeps the old checklist when the api does not report free time yet', () => {
   expect(screen.queryByText(/Guests can book from/)).not.toBeInTheDocument()
   expect(screen.queryByText(/No free time/)).not.toBeInTheDocument()
   expect(screen.getByText('Ready to accept bookings')).toBeInTheDocument()
+})
+
+it('warns that guests get no e-mails, and keeps quiet once they do', () => {
+  const { unmount } = show({ first_free_day: '2030-03-05', guest_emails_on: false })
+  expect(screen.getByText('Guests get no confirmation or reminder by e-mail.')).toBeInTheDocument()
+  expect(screen.getByRole('link', { name: 'Turn messages on' })).toHaveAttribute('href', '/app/notifications')
+  // the link itself still works
+  expect(screen.getByText('Ready to accept bookings')).toBeInTheDocument()
+  unmount()
+  show({ first_free_day: '2030-03-05', guest_emails_on: true })
+  expect(screen.queryByText('Guests get no confirmation or reminder by e-mail.')).not.toBeInTheDocument()
 })

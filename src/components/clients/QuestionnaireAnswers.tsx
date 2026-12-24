@@ -8,7 +8,8 @@ import FormError from '../FormError'
 import LoadingSpinner from '../LoadingSpinner'
 import QuestionnaireLink from './QuestionnaireLink'
 import { useTranslation } from '../../hooks/useTranslation'
-import type { QuestionnaireAnswersOut, QuestionnaireField } from '../../api/types'
+import type { QuestionnaireAnswersOut, QuestionnaireAttachmentOut, QuestionnaireField } from '../../api/types'
+import QuestionnaireFiles from './QuestionnaireFiles'
 import { signatureSource } from '../../utils/signature'
 
 interface QuestionnaireAnswersProps {
@@ -74,6 +75,14 @@ export default function QuestionnaireAnswers({ visitId, serviceId }: Questionnai
       const { data } = await api.get<QuestionnaireAnswersOut | null>(`/visits/${visitId}/questionnaire`)
       return data
     },
+    retry: false,
+  })
+  // the files a guest attached: the client's page shows them only for past visits, and before the visit is when
+  // the master needs them
+  const files = useQuery<QuestionnaireAttachmentOut[]>({
+    queryKey: ['visit-attachments', visitId],
+    queryFn: async () => (await api.get<QuestionnaireAttachmentOut[]>(`/visits/${visitId}/questionnaire/attachments`)).data,
+    enabled: !!data,
     retry: false,
   })
 
@@ -169,6 +178,12 @@ export default function QuestionnaireAnswers({ visitId, serviceId }: Questionnai
           </div>
         ))}
       </dl>
+      {Array.isArray(files.data) && files.data.length > 0 && (
+        <div className="mt-3">
+          <h4 className="mb-2 text-xs font-medium text-gray-500 dark:text-gray-400">{t('clientWorkspace.attachments')}</h4>
+          <QuestionnaireFiles files={files.data} />
+        </div>
+      )}
     </section>
   )
 }

@@ -1,5 +1,5 @@
 import { Suspense, useEffect, useRef, useState, type ComponentType } from 'react'
-import { Outlet, Link, useLocation, useNavigate } from 'react-router-dom'
+import { Navigate, Outlet, Link, useLocation, useNavigate } from 'react-router-dom'
 import { useQueryClient } from '@tanstack/react-query'
 import { useAuthStore } from '../store/authStore'
 import { signOut } from '../api/client'
@@ -289,10 +289,12 @@ export default function Layout() {
             </span>
           </div>}
           {accessQuery.isLoading ? <LoadingSpinner /> : accessQuery.isError ? <QueryError retry={accessQuery.refetch} /> : !access ? null
-            : access.crm_mode === 'blocked' && !isBilling ? <PilotSubscription access={access} />
+            : access.crm_mode === 'blocked' && !isBilling
+              // the pilot takes no payments; everywhere else the way out is the page with the plans
+              ? access.pilot_mode || !access.can_manage_billing ? <PilotSubscription access={access} /> : <Navigate to="/app/subscription" replace />
               : isUnavailable ? <p role="status" className="rounded-xl border border-gray-200 p-6 dark:border-gray-700">{t('pilot.unavailable')}</p>
                 : <>
-                  {!isBilling && <AccessNotice access={access} />}
+                  {(!isBilling || access.crm_mode === 'blocked') && <AccessNotice access={access} />}
                   {/* read-only keeps search, paging and calendar navigation working; the API refuses changes */}
                   {/* the shell stays while a page's code loads */}
                   <Suspense fallback={<RouteFallback />}><Outlet /></Suspense>

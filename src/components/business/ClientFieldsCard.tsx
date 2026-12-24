@@ -15,6 +15,7 @@ import { CLIENT_FIELDS_KEY, FIELD_KINDS, FILE_KIND, LIST_KINDS } from './clientF
 type Field = Schema<'ClientFieldOut'>
 type ClientFieldUpdate = Schema<'ClientFieldUpdate'>
 type Kind = Field['kind']
+type Role = Schema<'SalonRoleOut'>
 
 
 // The salon's own fields in the client card (D1). Owner-level, like message templates; the api checks it too.
@@ -25,6 +26,18 @@ export default function ClientFieldsCard() {
     queryKey: CLIENT_FIELDS_KEY,
     queryFn: async () => (await api.get<Field[]>('/businesses/me/client-fields')).data,
   })
+  // D1.4: the roles a field can be limited to; the same list the roles card reads
+  const roles = useQuery<Schema<'SalonRolesOut'>>({
+    queryKey: ['businesses-me-roles'],
+    queryFn: async () => (await api.get<Schema<'SalonRolesOut'>>('/businesses/me/roles')).data,
+  })
+  const roleList: Role[] = roles.data?.roles ?? []
+  const roleName = (role: Role) => role.builtin ? t(`roles.ready.${role.ref}` as TranslationKey) : role.name
+  const seenBy = (refs?: string[] | null) => {
+    const names = roleList.filter((role) => refs?.includes(role.ref)).map(roleName)
+    return t('business.clientFields.visibleTo').replace('{roles}', names.length ? names.join(', ') : t('business.clientFields.everyone'))
+  }
+  const [newRoles, setNewRoles] = useState<string[]>([])
   const [label, setLabel] = useState('')
   const [kind, setKind] = useState<Kind>('text')
   const [choices, setChoices] = useState('')
@@ -47,7 +60,9 @@ export default function ClientFieldsCard() {
     try {
       await api.post('/businesses/me/client-fields', {
         label: label.trim(), kind, ...(isList ? { options } : {}), required, in_booking: inBooking && !isFile, in_visit: inVisit,
+        ...(newRoles.length ? { visible_roles: newRoles } : {}),
       })
+      setNewRoles([])
       setLabel('')
       setChoices('')
       setRequired(false)
@@ -61,7 +76,7 @@ export default function ClientFieldsCard() {
     }
   }
 
-  const flag = async (field: Field, change: Pick<ClientFieldUpdate, 'in_booking' | 'in_visit'>) => {
+  const flag = async (field: Field, change: Pick<ClientFieldUpdate, 'in_booking' | 'in_visit' | 'visible_roles'>) => {
     setBusy(true)
     setError('')
     try {
@@ -73,6 +88,9 @@ export default function ClientFieldsCard() {
       setBusy(false)
     }
   }
+
+  const toggled = (refs: string[] | null | undefined, ref: string, on: boolean) =>
+    on ? [...(refs ?? []).filter((item) => item !== ref), ref] : (refs ?? []).filter((item) => item !== ref)
 
   const remove = async (field: Field) => {
     if (!window.confirm(t('business.clientFields.confirmRemove').replace('{label}', field.label))) return
@@ -122,6 +140,17 @@ export default function ClientFieldsCard() {
                       onChange={(e) => flag(field, { in_visit: e.target.checked })} />
                     {t('business.clientFields.inVisit')}
                   </label>
+                </div>
+                <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-[var(--workspace-muted)]">
+                  <span>{seenBy(field.visible_roles)}</span>
+                  {roleList.map((role) => (
+                    <label key={role.ref} className="flex items-center gap-1">
+                      <input type="checkbox" disabled={busy} checked={!!field.visible_roles?.includes(role.ref)}
+                        aria-label={t('business.clientFields.roleSees').replace('{role}', roleName(role)).replace('{label}', field.label)}
+                        onChange={(e) => flag(field, { visible_roles: toggled(field.visible_roles, role.ref, e.target.checked) })} />
+                      {roleName(role)}
+                    </label>
+                  ))}
                 </div>
               </div>
               <Button
@@ -180,6 +209,21 @@ export default function ClientFieldsCard() {
           {t('business.clientFields.inVisit')}
         </label>
       </div>
+      {roleList.length > 0 && (
+        <fieldset className="mt-3" aria-label={t('business.clientFields.newFieldRoles')}>
+          <legend className="text-sm font-medium text-[var(--workspace-ink)]">{t('business.clientFields.newFieldRoles')}</legend>
+          <div className="mt-1 flex flex-wrap gap-x-4 gap-y-1 text-sm text-[var(--workspace-ink)]">
+            {roleList.map((role) => (
+              <label key={role.ref} className="flex items-center gap-1">
+                <input type="checkbox" checked={newRoles.includes(role.ref)}
+                  onChange={(e) => setNewRoles(toggled(newRoles, role.ref, e.target.checked))} />
+                {roleName(role)}
+              </label>
+            ))}
+          </div>
+          <p className="mt-1 text-sm text-[var(--workspace-muted)]">{t('business.clientFields.rolesHint')}</p>
+        </fieldset>
+      )}
       <div className="mt-3">
         <Button disabled={busy || !ready} onClick={add}>{t('business.clientFields.add')}</Button>
       </div>

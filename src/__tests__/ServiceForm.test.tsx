@@ -59,7 +59,7 @@ describe('ServiceForm', () => {
     expect(screen.getByRole('option', { name: /Test User/ })).toBeInTheDocument()
     vi.mocked(api.get).mockImplementation(read)
     await userEvent.click(screen.getByRole('button', { name: 'Retry' }))
-    expect(await screen.findByRole('option', { name: 'Specialist 125 ()' })).toBeInTheDocument()
+    expect(await screen.findByRole('option', { name: 'Specialist 125' })).toBeInTheDocument()
   })
 
   it('keeps the current user available when staff loading fails', async () => {
