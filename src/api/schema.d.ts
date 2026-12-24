@@ -14478,6 +14478,12 @@ export interface components {
         };
         /** PublicBookingOut */
         PublicBookingOut: {
+            /**
+             * Confirmation Email
+             * @description A confirmation e-mail to the guest is on its way
+             * @default false
+             */
+            confirmation_email: boolean;
             /** Currency */
             currency: string;
             /**
@@ -14545,6 +14551,12 @@ export interface components {
              * @description First salon-local day in the next 14 days (within the booking horizon) when a guest could book some public service; null when the link would show no free time
              */
             first_free_day?: string | null;
+            /**
+             * Guest Emails On
+             * @description Guests get a confirmation and a reminder by e-mail; off until the salon turns messages on
+             * @default false
+             */
+            guest_emails_on: boolean;
             /** Has Bookable Service */
             has_bookable_service: boolean;
             /** Has Schedule */
@@ -19051,6 +19063,12 @@ export interface components {
         };
         /** WaitlistOfferAcceptOut */
         WaitlistOfferAcceptOut: {
+            /**
+             * Confirmation Email
+             * @description A confirmation e-mail to the guest is on its way
+             * @default false
+             */
+            confirmation_email: boolean;
             /** Currency */
             currency: string;
             /**
