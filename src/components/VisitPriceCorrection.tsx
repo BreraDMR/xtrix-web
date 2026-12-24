@@ -105,7 +105,11 @@ export default function VisitPriceCorrection({ visitId, needed, proposedTotal, s
       }
       const { data } = await api.post<Schema<'VisitPriceCorrectionResultOut'>>(`/visits/${visitId}/price-corrections`, body)
       setQuote(null)
-      await queryClient.invalidateQueries({ queryKey: historyKey })
+      // W82: the payment summary depends on the price
+      await Promise.all([
+        queryClient.invalidateQueries({ queryKey: historyKey }),
+        queryClient.invalidateQueries({ queryKey: ['visit-settlement', visitId] }),
+      ])
       onCorrected(data.quote)
     } catch (err) {
       setError(apiErrorMessage(err, t('visits.priceCorrection.failed')))
