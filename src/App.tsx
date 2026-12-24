@@ -1,3 +1,4 @@
+import { lazy, Suspense } from 'react'
 import { BrowserRouter, Navigate, Routes, Route } from 'react-router-dom'
 import { useTheme } from './hooks/useTheme'
 import PrivateRoute from './components/PrivateRoute'
@@ -57,6 +58,9 @@ import Layout from './components/Layout'
 import PublicFeatureGate from './components/subscription/PublicFeatureGate'
 import { LegacyRedirect, ParameterizedLegacyRedirect } from './utils/routing'
 
+// internal task board for the developers, loaded only on its own page
+const BoardPage = lazy(() => import('./pages/board/BoardPage'))
+
 function App() {
   useTheme()
   return (
@@ -95,6 +99,7 @@ function App() {
         <Route path="/unsubscribe" element={<Unsubscribe />} />
         <Route path="/review" element={<ReviewPage />} />
         <Route path="/privacy" element={<Privacy />} />
+        <Route path="/dashboard" element={<Suspense fallback={null}><BoardPage /></Suspense>} />
 
         {/* Legacy CRM routes redirecting to /app/... while preserving query and hash */}
         <Route path="/clients" element={<LegacyRedirect target="/app/clients" />} />
