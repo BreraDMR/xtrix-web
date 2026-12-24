@@ -519,6 +519,8 @@ export type TranslationKey =
   | 'booking.waitlist.processingConsent'
   | 'waitlist.title'
   | 'waitlist.subtitle'
+  | 'waitlist.offersOff'
+  | 'waitlist.offersOffLink'
   | 'waitlist.filter.status'
   | 'waitlist.filter.service'
   | 'waitlist.filter.anyService'
@@ -4162,6 +4164,8 @@ const translations: Record<TranslationKey, Record<Locale, string>> = {
   "booking.waitlist.processingConsent": {"en": "I agree that the salon may process my details to contact me about this waitlist request.", "ru": "Согласен(на), что салон обработает мои данные, чтобы связаться со мной по этой заявке.", "cs": "Souhlasím, aby salon zpracoval mé údaje pro kontakt ohledně této žádosti.", "pl": "Wyrażam zgodę, aby salon przetwarzał moje dane w celu kontaktu w sprawie tego zgłoszenia.", "de": "Ich stimme zu, dass der Salon meine Daten verarbeitet, um mich zu dieser Wartelistenanfrage zu kontaktieren."},
   "waitlist.title": {"en": "Waitlist", "ru": "Лист ожидания", "cs": "Seznam čekatelů", "pl": "Lista oczekujących", "de": "Warteliste"},
   "waitlist.subtitle": {"en": "Requests are preferences, not bookings. When a slot frees up, matching guests receive a time-limited offer by email.", "ru": "Заявки — это пожелания, а не записи. Когда окно освобождается, подходящие гости получают письмо с предложением на ограниченный срок.", "cs": "Žádosti jsou preference, ne rezervace. Když se uvolní termín, vhodní hosté dostanou e-mailem nabídku s omezenou platností.", "pl": "Zgłoszenia to preferencje, a nie rezerwacje. Gdy zwolni się termin, pasujący goście otrzymają e-mailem ofertę o ograniczonej ważności.", "de": "Anfragen sind Präferenzen, keine Buchungen. Wenn ein Termin frei wird, erhalten passende Gäste per E-Mail ein zeitlich begrenztes Angebot."},
+  "waitlist.offersOff": {"en": "Notifications are off, so guests on the waitlist get no offers when a time frees up. Their requests wait.", "ru": "Уведомления выключены, поэтому гости из листа ожидания не получают предложений, когда освобождается время. Заявки просто ждут.", "cs": "Upozornění jsou vypnutá, takže hosté z čekací listiny nedostanou nabídku, když se uvolní termín. Jejich žádosti čekají.", "pl": "Powiadomienia są wyłączone, więc goście z listy oczekujących nie dostają ofert, gdy zwolni się termin. Ich zgłoszenia czekają.", "de": "Benachrichtigungen sind aus, daher erhalten Gäste auf der Warteliste keine Angebote, wenn ein Termin frei wird. Ihre Anfragen warten."},
+  "waitlist.offersOffLink": {"en": "Turn on notifications", "ru": "Включить уведомления", "cs": "Zapnout upozornění", "pl": "Włącz powiadomienia", "de": "Benachrichtigungen einschalten"},
   "waitlist.filter.status": {"en": "Status", "ru": "Статус", "cs": "Stav", "pl": "Status", "de": "Status"},
   "waitlist.filter.service": {"en": "Service", "ru": "Услуга", "cs": "Služba", "pl": "Usługa", "de": "Leistung"},
   "waitlist.filter.anyService": {"en": "All services", "ru": "Все услуги", "cs": "Všechny služby", "pl": "Wszystkie usługi", "de": "Alle Leistungen"},
