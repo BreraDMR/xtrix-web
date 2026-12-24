@@ -3345,6 +3345,7 @@ export type TranslationKey =
   | 'importWizard.downloading'
   | 'importWizard.reportError'
   | 'importWizard.createsService'
+  | 'importWizard.visitExists'
   | 'importWizard.timezoneHint'
   | 'importWizard.currencyHint'
   | 'importWizard.status.uploaded'
@@ -8449,6 +8450,7 @@ const translations: Record<TranslationKey, Record<Locale, string>> = {
   'importWizard.downloadReport': { en: 'Download CSV report', ru: 'Скачать CSV-отчёт', cs: 'Stáhnout CSV report', pl: 'Pobierz raport CSV', de: 'CSV-Bericht herunterladen' },
   'importWizard.downloading': { en: 'Downloading...', ru: 'Скачиваем...', cs: 'Stahuji...', pl: 'Pobieranie...', de: 'Wird heruntergeladen...' },
   'importWizard.reportError': { en: 'Could not download the report.', ru: 'Не удалось скачать отчёт.', cs: 'Report se nepodařilo stáhnout.', pl: 'Nie udało się pobrać raportu.', de: 'Der Bericht konnte nicht heruntergeladen werden.' },
+  'importWizard.visitExists': { en: 'visit already in Xtrix, not added again', ru: 'визит уже есть в Xtrix, повторно не добавится', cs: 'návštěva už v Xtrixu je, znovu se nepřidá', pl: 'wizyta jest już w Xtrix, nie zostanie dodana ponownie', de: 'Termin ist schon in Xtrix, wird nicht erneut angelegt' },
   'importWizard.createsService': { en: 'new service will be created', ru: 'будет создана новая услуга', cs: 'bude vytvořena nová služba', pl: 'zostanie utworzona nowa usługa', de: 'neue Leistung wird angelegt' },
   'importWizard.timezoneHint': { en: 'Dates use {timezone}', ru: 'Даты читаются в {timezone}', cs: 'Datumy se čtou v {timezone}', pl: 'Daty są odczytywane w strefie {timezone}', de: 'Datumsangaben werden in {timezone} gelesen' },
   'importWizard.currencyHint': { en: 'Prices are saved in {currency}', ru: 'Цены сохраняются в {currency}', cs: 'Ceny se ukládají v {currency}', pl: 'Ceny są zapisywane w walucie {currency}', de: 'Preise werden in {currency} gespeichert' },

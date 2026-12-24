@@ -975,6 +975,7 @@ function rowDetails(row: ImportRow, batch: ImportBatch, t: (key: TranslationKey)
       : ''
     parts.push(`${when} · ${service}${price}${length}`)
     if (row.visit.creates_service) parts.push(t('importWizard.createsService'))
+    if (row.visit.exists) parts.push(t('importWizard.visitExists'))
   }
   return parts.join(' · ') || '—'
 }
