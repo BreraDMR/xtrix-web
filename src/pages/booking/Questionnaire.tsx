@@ -256,6 +256,9 @@ function QuestionnaireSession({ token }: { token: string | null }) {
   const [answers, setAnswers] = useState<AnswerMap>(() => readDraft(token))
   const [errors, setErrors] = useState<Record<string, string>>({})
   const [submitError, setSubmitError] = useState('')
+  // never kept in the draft: consent is given at sending time, for this link only
+  const [consent, setConsent] = useState(false)
+  const [consentMissing, setConsentMissing] = useState(false)
   const [submitting, setSubmitting] = useState(false)
   const [justSubmitted, setJustSubmitted] = useState<QuestionnaireSubmittedOut | null>(null)
   const submitLock = useRef(false)
@@ -301,6 +304,11 @@ function QuestionnaireSession({ token }: { token: string | null }) {
     setSubmitError('')
     const nextErrors = validateAnswers(form.fields, answers)
     setErrors(nextErrors)
+    setConsentMissing(!consent)
+    if (Object.keys(nextErrors).length === 0 && !consent) {
+      setSubmitError(t('questionnairePage.error.consentRequired'))
+      return
+    }
     if (Object.keys(nextErrors).length > 0) {
       setSubmitError(
         nextErrors.answers
@@ -313,7 +321,7 @@ function QuestionnaireSession({ token }: { token: string | null }) {
     submitLock.current = true
     setSubmitting(true)
     try {
-      const payload: QuestionnaireAnswersIn = { answers: buildAnswers(form.fields, answers) }
+      const payload: QuestionnaireAnswersIn = { answers: buildAnswers(form.fields, answers), health_consent: true }
       const { data } = await api.post<QuestionnaireSubmittedOut>('/public/questionnaires/answers', payload, {
         headers: { 'X-Questionnaire-Token': token },
       })
@@ -565,6 +573,28 @@ function QuestionnaireSession({ token }: { token: string | null }) {
               </div>
             )
           })}
+
+          {/* W34: explicit consent for health data (GDPR art. 9(2)(a)); the wording matches
+              form.consent_version - a new wording needs a new version in the api too */}
+          <div className="rounded-xl border border-[var(--workspace-line)] p-4">
+            <label className="flex items-start gap-2 text-sm">
+              <input
+                type="checkbox"
+                checked={consent}
+                aria-invalid={consentMissing || undefined}
+                onChange={(event) => {
+                  setConsent(event.target.checked)
+                  if (event.target.checked) setConsentMissing(false)
+                }}
+                className="mt-0.5"
+              />
+              <span>
+                {t('questionnairePage.healthConsent')}
+                <span className="ml-1 text-[var(--tint-red-ink)]">*</span>
+              </span>
+            </label>
+            {consentMissing && <FormError message={t('questionnairePage.error.consentRequired')} />}
+          </div>
 
           {submitError && (
             <div role="alert">

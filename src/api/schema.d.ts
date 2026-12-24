@@ -14529,6 +14529,12 @@ export interface components {
             answers: {
                 [key: string]: unknown;
             };
+            /**
+             * Health Consent
+             * @description The guest ticked the explicit consent to process these answers, health data included, for the service (W34); required to submit
+             * @default false
+             */
+            health_consent: boolean;
         };
         /** QuestionnaireAnswersOut */
         QuestionnaireAnswersOut: {
@@ -14618,6 +14624,11 @@ export interface components {
         };
         /** QuestionnaireFormOut */
         QuestionnaireFormOut: {
+            /**
+             * Consent Version
+             * @description Version of the consent wording to show (W34)
+             */
+            consent_version: string;
             /** Description */
             description?: string | null;
             /**

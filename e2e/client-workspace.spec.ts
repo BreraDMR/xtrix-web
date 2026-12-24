@@ -60,7 +60,7 @@ async function seedWorkspace(request: APIRequestContext): Promise<WorkspaceFixtu
   )
   const submitted = await request.post(`${apiUrl}/public/questionnaires/answers`, {
     headers: { 'X-Questionnaire-Token': issued.token },
-    data: { answers: { allergies: 'None' } },
+    data: { answers: { allergies: 'None' }, health_consent: true },
   })
   expect(submitted.ok(), await submitted.text()).toBeTruthy()
   // the guest attaches a scan: reserved first, then the file goes to the API itself

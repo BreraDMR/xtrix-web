@@ -15,7 +15,8 @@ it('replaces the old questionnaire token when another visit link is opened in th
  await act(async()=>{window.location.hash='token=token-B';await new Promise(resolve=>setTimeout(resolve,10));});
  expect(screen.queryByText('Questionnaire A')).not.toBeInTheDocument();await screen.findByText('Questionnaire B');
  await userEvent.type(screen.getByRole('textbox'),'B intended answer');
+ await userEvent.click(screen.getByRole('checkbox',{name:/including health data/i}));
  await userEvent.click(screen.getByRole('button',{name:'Send answers'}));
  await waitFor(()=>expect(api.post).toHaveBeenCalled());
- expect(api.post).toHaveBeenCalledWith('/public/questionnaires/answers',{answers:{preference:'B intended answer'}},{headers:{'X-Questionnaire-Token':'token-B'}});
+ expect(api.post).toHaveBeenCalledWith('/public/questionnaires/answers',{answers:{preference:'B intended answer'},health_consent:true},{headers:{'X-Questionnaire-Token':'token-B'}});
 });

@@ -51,9 +51,10 @@ describe('questionnaire signature', () => {
     fireEvent.pointerDown(pad, { clientX: 10, clientY: 10, pointerId: 1 })
     fireEvent.pointerMove(pad, { clientX: 60, clientY: 40, pointerId: 1 })
     fireEvent.pointerUp(pad, { clientX: 60, clientY: 40, pointerId: 1 })
+    await userEvent.click(screen.getByRole('checkbox', { name: /including health data/i }))
     await userEvent.click(screen.getByRole('button', { name: 'Send answers' }))
     await waitFor(() => expect(api.post).toHaveBeenCalledWith(
-      '/public/questionnaires/answers', { answers: { sign: PNG } }, { headers: { 'X-Questionnaire-Token': 'guest-token' } },
+      '/public/questionnaires/answers', { answers: { sign: PNG }, health_consent: true }, { headers: { 'X-Questionnaire-Token': 'guest-token' } },
     ))
   })
 
