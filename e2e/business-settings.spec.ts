@@ -67,7 +67,10 @@ test('language picked on the login page applies right away', async ({ page }) =>
 test('currency picked in settings is used for amounts', async ({ page, request }) => {
   const owner = await newOwner(request)
   await openAs(page, owner, '/settings')
+  // wait for the save: leaving the page right away can drop the request
+  const saved = page.waitForResponse((r) => r.request().method() === 'PUT' && r.ok())
   await page.getByRole('button', { name: /CZK/ }).click()
+  await saved
   await page.goto('/finance')
   await expect(page.getByText(/Kč/).first()).toBeVisible()
 })
