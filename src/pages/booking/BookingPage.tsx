@@ -250,7 +250,8 @@ export default function BookingPage() {
     if (business) reportStep('opened')
     // eslint-disable-next-line react-hooks/exhaustive-deps -- once, when the salon page is there
   }, [business])
-  const presetServiceId = Number(searchParams.get('service'))
+  // ?service=7 from a service link, ?service=5,6 from "Book again" in the visitor cabinet (W89)
+  const presetServiceKey = searchParams.get('service') ?? ''
   const presetApplied = useRef(false)
   const servicesQuery = useQuery<PublicServiceOut[]>({
     queryKey: ['public-booking', slug, 'services'],
@@ -263,15 +264,17 @@ export default function BookingPage() {
   })
 
   useEffect(() => {
-    if (presetApplied.current || !Number.isInteger(presetServiceId) || presetServiceId <= 0) return
-    const match = servicesQuery.data?.find((service) => service.id === presetServiceId)
-    if (!match) return
+    if (presetApplied.current || !servicesQuery.data) return
+    const ids = [...new Set(presetServiceKey.split(',').map(Number).filter((id) => Number.isInteger(id) && id > 0))]
+    // services the salon no longer offers online are skipped, the rest keep the link's order
+    const matches = ids.flatMap((id) => servicesQuery.data?.filter((service) => service.id === id) ?? [])
+    if (!matches.length) return
     presetApplied.current = true
-    setSelectedServices([match])
+    setSelectedServices(matches)
     reportStep('service')
     setStep('staff')
     // eslint-disable-next-line react-hooks/exhaustive-deps -- reportStep only adds to a ref
-  }, [presetServiceId, servicesQuery.data])
+  }, [presetServiceKey, servicesQuery.data])
 
   const selectedServiceIds = selectedServices.map((service) => service.id)
   const isChain = selectedServices.length > 1

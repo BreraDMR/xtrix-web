@@ -18568,6 +18568,8 @@ export interface components {
         VisitorHistoryBusiness: {
             /** Address */
             address: string | null;
+            /** Booking Slug */
+            booking_slug?: string | null;
             /**
              * Cancel Window Hours
              * @default 24
@@ -18645,6 +18647,8 @@ export interface components {
             /** Items */
             items: components["schemas"]["VisitorHistoryItem"][];
             price: components["schemas"]["VisitorHistoryMoney"] | null;
+            /** Rebook Service Ids */
+            rebook_service_ids?: number[] | null;
             /** Service Name */
             service_name: string | null;
             /** Staff Name */

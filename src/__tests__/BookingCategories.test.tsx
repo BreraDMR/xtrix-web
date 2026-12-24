@@ -91,6 +91,21 @@ describe('booking services by category', () => {
   })
 })
 
+describe('preset services from the link', () => {
+  // W89: "Book again" from the visitor cabinet passes all services of the old visit
+  it('selects several services in the given order and goes to the masters', async () => {
+    renderPage('/booking/demo?service=2,1')
+    expect(await screen.findByText('Gel polish + Ladies cut')).toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: /Kids cut/ })).not.toBeInTheDocument()
+  })
+
+  it('skips services the salon no longer offers online', async () => {
+    renderPage('/booking/demo?service=99,1')
+    expect(await screen.findByText('Ladies cut')).toBeInTheDocument()
+    expect(await screen.findByRole('button', { name: 'Any available master' })).toBeInTheDocument()
+  })
+})
+
 describe('any master', () => {
   it('lets the server pick the master for one service', async () => {
     vi.mocked(api.post).mockResolvedValue({ data: {
