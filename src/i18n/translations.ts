@@ -603,6 +603,9 @@ export type TranslationKey =
   | 'waitlistOffer.status.conflict'
   | 'waitlistOffer.status.cancelled'
   | 'booking.successTitle'
+  | 'booking.successTextEmail'
+  | 'business.publicBooking.emailsOff'
+  | 'business.publicBooking.emailsOffLink'
   | 'booking.successText'
   | 'booking.bookingNumber'
   | 'booking.newBooking'
@@ -4378,6 +4381,9 @@ const translations: Record<TranslationKey, Record<Locale, string>> = {
   "waitlistOffer.status.conflict": {"en": "Time is already taken", "ru": "Время уже занято", "cs": "Čas je již obsazen", "pl": "Termin jest już zajęty", "de": "Termin ist bereits vergeben"},
   "waitlistOffer.status.cancelled": {"en": "Offer cancelled", "ru": "Предложение отменено", "cs": "Nabídka zrušena", "pl": "Oferta anulowana", "de": "Angebot storniert"},
   "booking.successTitle": {"en": "You are booked", "ru": "Вы записаны", "cs": "Rezervace potvrzena", "pl": "Rezerwacja potwierdzona", "de": "Buchung bestätigt"},
+  'booking.successTextEmail': { en: 'A confirmation is on its way to your e-mail, with a link to confirm, move or cancel the visit.', ru: 'Подтверждение уже идёт на вашу почту: по ссылке в письме визит можно подтвердить, перенести или отменить.', cs: 'Potvrzení už vám jde na e-mail. Přes odkaz v něm můžete návštěvu potvrdit, přesunout nebo zrušit.', pl: 'Potwierdzenie jest już w drodze na Twój e-mail. Link w nim pozwala potwierdzić, przenieść lub odwołać wizytę.', de: 'Eine Bestätigung ist unterwegs an Ihre E-Mail. Über den Link darin können Sie den Termin bestätigen, verschieben oder absagen.' },
+  'business.publicBooking.emailsOff': { en: 'Guests get no confirmation or reminder by e-mail.', ru: 'Гости не получают на почту ни подтверждения, ни напоминания.', cs: 'Hosté nedostávají e-mailem potvrzení ani připomínku.', pl: 'Goście nie dostają e-mailem ani potwierdzenia, ani przypomnienia.', de: 'Gäste erhalten weder Bestätigung noch Erinnerung per E-Mail.' },
+  'business.publicBooking.emailsOffLink': { en: 'Turn messages on', ru: 'Включить уведомления', cs: 'Zapnout oznámení', pl: 'Włącz powiadomienia', de: 'Nachrichten einschalten' },
   "booking.successText": {"en": "The salon will contact you using the details you left. No email confirmation is sent automatically.", "ru": "Салон свяжется с вами по оставленным контактам. Письмо-подтверждение автоматически не отправляется.", "cs": "Salon vás bude kontaktovat na uvedené údaje. Potvrzovací e-mail se automaticky neposílá.", "pl": "Salon skontaktuje się, korzystając z podanych danych. E-mail z potwierdzeniem nie jest wysyłany automatycznie.", "de": "Der Salon kontaktiert Sie über die angegebenen Daten. Eine Bestätigungs-E-Mail wird nicht automatisch versendet."},
   "booking.bookingNumber": {"en": "Booking number", "ru": "Номер записи", "cs": "Číslo rezervace", "pl": "Numer rezerwacji", "de": "Buchungsnummer"},
   "booking.newBooking": {"en": "Book another time", "ru": "Записаться ещё раз", "cs": "Rezervovat další termín", "pl": "Zarezerwuj kolejny termin", "de": "Weiteren Termin buchen"},

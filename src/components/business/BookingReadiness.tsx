@@ -93,6 +93,18 @@ export default function BookingReadiness({ settings }: { settings: PublicBooking
           </span>
         </li>
       )}
+      {/* doesn't make the link unready, but a guest who hears nothing after booking calls or never comes */}
+      {settings.guest_emails_on === false && (
+        <li className="flex items-start gap-2">
+          <LuCircleAlert className="h-5 w-5 shrink-0 text-[var(--tint-amber-ink)]" aria-hidden="true" />
+          <span className="min-w-0">
+            <span className="text-[var(--tint-amber-ink)]">{t('business.publicBooking.emailsOff')}</span>{' '}
+            <Link to="/app/notifications" className="text-[var(--workspace-accent)] hover:underline">
+              {t('business.publicBooking.emailsOffLink')}
+            </Link>
+          </span>
+        </li>
+      )}
     </ul>
 
     <p
