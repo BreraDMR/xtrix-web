@@ -721,6 +721,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/board/tasks/{task_id}/history": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Board Task History */
+        get: operations["board_task_history_board_tasks__task_id__history_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/businesses/": {
         parameters: {
             query?: never;
@@ -7043,7 +7060,7 @@ export interface components {
              * Author
              * @enum {string}
              */
-            author: "damir" | "alex";
+            author: "damir" | "alex" | "dezhurny";
             /** Body */
             body: string;
             /**
@@ -7064,6 +7081,35 @@ export interface components {
             /** Comments */
             comments: components["schemas"]["BoardComment"][];
         };
+        /** BoardEvent */
+        BoardEvent: {
+            /**
+             * Author
+             * @enum {string}
+             */
+            author: "damir" | "alex" | "dezhurny";
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /**
+             * Field
+             * @enum {string}
+             */
+            field: "created" | "title" | "details" | "assignee" | "date" | "topic" | "priority" | "status";
+            /** Id */
+            id: number;
+            /** New */
+            new: string | null;
+            /** Old */
+            old: string | null;
+        };
+        /** BoardHistory */
+        BoardHistory: {
+            /** Events */
+            events: components["schemas"]["BoardEvent"][];
+        };
         /** BoardLogin */
         BoardLogin: {
             /** Password */
@@ -7079,7 +7125,7 @@ export interface components {
              * Username
              * @enum {string}
              */
-            username: "damir" | "alex";
+            username: "damir" | "alex" | "dezhurny";
         };
         /** BoardTask */
         BoardTask: {
@@ -7090,6 +7136,8 @@ export interface components {
              * @default 0
              */
             comments_count: number;
+            /** Created By */
+            created_by: ("damir" | "alex" | "dezhurny") | null;
             /** Date */
             date: string | null;
             /** Details */
@@ -7101,17 +7149,19 @@ export interface components {
             /** Position */
             position: number;
             /**
+             * Priority
+             * @enum {string}
+             */
+            priority: "rush" | "high" | "medium" | "low";
+            /**
              * Status
              * @enum {string}
              */
             status: "todo" | "in_progress" | "in_testing" | "ready_to_release" | "release" | "done";
             /** Title */
             title: string;
-            /**
-             * Topic
-             * @enum {string}
-             */
-            topic: "backend" | "web" | "app" | "comms" | "ai" | "money" | "legal" | "infra" | "business";
+            /** Topic */
+            topic: ("backend" | "web" | "app" | "comms" | "ai" | "money" | "legal" | "infra" | "business") | null;
         };
         /** BoardTaskCreate */
         BoardTaskCreate: {
@@ -7125,6 +7175,12 @@ export interface components {
              */
             details: string;
             /**
+             * Priority
+             * @default medium
+             * @enum {string}
+             */
+            priority: "rush" | "high" | "medium" | "low";
+            /**
              * Status
              * @default todo
              * @enum {string}
@@ -7132,11 +7188,8 @@ export interface components {
             status: "todo" | "in_progress" | "in_testing" | "ready_to_release" | "release" | "done";
             /** Title */
             title: string;
-            /**
-             * Topic
-             * @enum {string}
-             */
-            topic: "backend" | "web" | "app" | "comms" | "ai" | "money" | "legal" | "infra" | "business";
+            /** Topic */
+            topic?: ("backend" | "web" | "app" | "comms" | "ai" | "money" | "legal" | "infra" | "business") | null;
         };
         /** BoardTaskList */
         BoardTaskList: {
@@ -7153,6 +7206,8 @@ export interface components {
             details?: string | null;
             /** Position */
             position?: number | null;
+            /** Priority */
+            priority?: ("rush" | "high" | "medium" | "low") | null;
             /** Status */
             status?: ("todo" | "in_progress" | "in_testing" | "ready_to_release" | "release" | "done") | null;
             /** Title */
@@ -18701,6 +18756,37 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["BoardComment"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    board_task_history_board_tasks__task_id__history_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                task_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BoardHistory"];
                 };
             };
             /** @description Validation Error */
