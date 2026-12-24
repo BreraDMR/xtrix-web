@@ -10,7 +10,7 @@ import Button from '../../ui/Button'
 import Card from '../../ui/Card'
 import Input from '../../ui/Input'
 import Select from '../../ui/Select'
-import { CLIENT_FIELDS_KEY, FIELD_KINDS, LIST_KINDS } from './clientFields'
+import { CLIENT_FIELDS_KEY, FIELD_KINDS, FILE_KIND, LIST_KINDS } from './clientFields'
 
 type Field = Schema<'ClientFieldOut'>
 type ClientFieldUpdate = Schema<'ClientFieldUpdate'>
@@ -35,6 +35,7 @@ export default function ClientFieldsCard() {
   const [error, setError] = useState('')
 
   const isList = LIST_KINDS.includes(kind)
+  const isFile = kind === FILE_KIND
   const options = choices.split('\n').map((line) => line.trim()).filter(Boolean)
   const ready = label.trim().length > 0 && (!isList || options.length > 0)
 
@@ -45,7 +46,7 @@ export default function ClientFieldsCard() {
     setError('')
     try {
       await api.post('/businesses/me/client-fields', {
-        label: label.trim(), kind, ...(isList ? { options } : {}), required, in_booking: inBooking, in_visit: inVisit,
+        label: label.trim(), kind, ...(isList ? { options } : {}), required, in_booking: inBooking && !isFile, in_visit: inVisit,
       })
       setLabel('')
       setChoices('')
@@ -110,7 +111,7 @@ export default function ClientFieldsCard() {
                 </span>
                 <div className="mt-1 flex flex-wrap gap-x-4 gap-y-1 text-sm text-[var(--workspace-muted)]">
                   <label className="flex items-center gap-1">
-                    <input type="checkbox" disabled={busy} checked={field.in_booking}
+                    <input type="checkbox" disabled={busy || field.kind === FILE_KIND} checked={field.in_booking}
                       aria-label={t('business.clientFields.inBookingOf').replace('{label}', field.label)}
                       onChange={(e) => flag(field, { in_booking: e.target.checked })} />
                     {t('business.clientFields.inBooking')}
@@ -167,9 +168,13 @@ export default function ClientFieldsCard() {
           {t('business.clientFields.required')}
         </label>
         <label className="flex items-center gap-2 text-sm text-[var(--workspace-ink)]">
-          <input type="checkbox" checked={inBooking} onChange={(e) => setInBooking(e.target.checked)} />
+          <input type="checkbox" disabled={isFile} checked={inBooking && !isFile}
+            onChange={(e) => setInBooking(e.target.checked)} />
           {t('business.clientFields.inBooking')}
         </label>
+        {isFile && (
+          <p className="text-sm text-[var(--workspace-muted)] sm:col-span-2">{t('business.clientFields.fileNoBooking')}</p>
+        )}
         <label className="flex items-center gap-2 text-sm text-[var(--workspace-ink)]">
           <input type="checkbox" checked={inVisit} onChange={(e) => setInVisit(e.target.checked)} />
           {t('business.clientFields.inVisit')}

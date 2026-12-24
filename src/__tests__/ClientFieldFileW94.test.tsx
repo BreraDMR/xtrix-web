@@ -41,7 +41,7 @@ it('offers the file type and never asks it in online booking', async () => {
   expect(screen.getByLabelText('Ask Signed consent in online booking')).toBeDisabled()
   await userEvent.type(screen.getByLabelText('Field name'), 'Scan')
   await userEvent.selectOptions(screen.getByLabelText('Type'), 'file')
-  expect(screen.getByLabelText('Ask in online booking')).toBeDisabled()
+  expect(screen.getAllByLabelText('Ask in online booking').at(-1)).toBeDisabled()
   expect(screen.getByText('A file is not asked in online booking')).toBeInTheDocument()
   await userEvent.click(screen.getByRole('button', { name: 'Add field' }))
   await waitFor(() => expect(api.post).toHaveBeenCalledWith('/businesses/me/client-fields', {
