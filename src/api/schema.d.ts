@@ -1055,6 +1055,24 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/businesses/me/channel-chain": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The salon's channel chain (C4) */
+        get: operations["get_channel_chain_businesses_me_channel_chain_get"];
+        /** Set the salon's channel chain (C4) */
+        put: operations["put_channel_chain_businesses_me_channel_chain_put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/businesses/me/client-duplicates": {
         parameters: {
             query?: never;
@@ -8668,6 +8686,24 @@ export interface components {
             needs_template: boolean;
             /** Reply Window Hours */
             reply_window_hours: number | null;
+        };
+        /** ChannelChainIn */
+        ChannelChainIn: {
+            /** Channels */
+            channels?: ("whatsapp" | "sms")[];
+            /** Enabled */
+            enabled: boolean;
+        };
+        /** ChannelChainOut */
+        ChannelChainOut: {
+            /** Available */
+            available: string[];
+            /** Channels */
+            channels: string[];
+            /** Delivery Enabled */
+            delivery_enabled: boolean;
+            /** Enabled */
+            enabled: boolean;
         };
         /** ChannelProviderOut */
         ChannelProviderOut: {
@@ -21375,6 +21411,72 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["CampaignStatsOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_channel_chain_businesses_me_channel_chain_get: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ChannelChainOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    put_channel_chain_businesses_me_channel_chain_put: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ChannelChainIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ChannelChainOut"];
                 };
             };
             /** @description Validation Error */
