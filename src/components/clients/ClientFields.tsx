@@ -4,7 +4,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import api from '../../api/client'
 import { apiErrorMessage, apiErrorStatus } from '../../api/errors'
 import type { Schema } from '../../api/types'
-import { useWorkspaceAccessContext } from '../../hooks/useWorkspaceAccess'
+import { useClientEditing } from '../../hooks/useClientEditing'
 import { useTranslation } from '../../hooks/useTranslation'
 import Button from '../../ui/Button'
 import { CLIENT_FIELDS_KEY } from '../business/clientFields'
@@ -28,8 +28,7 @@ export default function ClientFields({ clientId, where = 'card', className = '' 
 function ClientFieldsEditor({ clientId, where, className }: Required<Props>) {
   const { t } = useTranslation()
   const queryClient = useQueryClient()
-  const access = useWorkspaceAccessContext()
-  const canEdit = access == null || access.crm_mode === 'full'
+  const canEdit = useClientEditing()
   const valuesKey = ['client-field-values', clientId]
   const fields = useQuery<Field[]>({
     queryKey: CLIENT_FIELDS_KEY,

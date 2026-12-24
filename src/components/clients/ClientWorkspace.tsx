@@ -6,7 +6,7 @@ import api from '../../api/client'
 import { apiErrorStatus, apiErrorMessage } from '../../api/errors'
 import { useTranslation } from '../../hooks/useTranslation'
 import { useLabels } from '../../i18n/labels'
-import { useWorkspaceAccessContext } from '../../hooks/useWorkspaceAccess'
+import { useClientEditing } from '../../hooks/useClientEditing'
 import { useMyBusiness } from '../../hooks/useMyBusiness'
 import { formatCurrency, type Currency } from '../../utils/currency'
 import { isoToZonedWallTime, showDay, showZonedDateTime } from '../../utils/dates'
@@ -203,8 +203,7 @@ export default function ClientWorkspace({ embeddedClientId, onClose }: {
   const embedded = embeddedClientId !== undefined
   const ClientHeading = embedded ? 'h3' : 'h1'
   const queryClient = useQueryClient()
-  const access = useWorkspaceAccessContext()
-  const canEdit = !access || access.crm_mode === 'full'
+  const canEdit = useClientEditing()
   const { data: business } = useMyBusiness()
   const timeZone = business?.timezone || undefined
   const [showForm, setShowForm] = useState(false)
@@ -430,7 +429,7 @@ export default function ClientWorkspace({ embeddedClientId, onClose }: {
 
             {overview.data.attendance && (
               <Card className="p-5">
-                <ClientAttendance clientId={clientId} attendance={overview.data.attendance} canEdit={canEdit} />
+                <ClientAttendance clientId={clientId} attendance={overview.data.attendance} />
               </Card>
             )}
 
