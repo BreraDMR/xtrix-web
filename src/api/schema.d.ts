@@ -35310,6 +35310,8 @@ export interface operations {
                 include_archived?: boolean;
                 /** @description Only completed visits that are not fully paid (R2); needs the right to see money */
                 unpaid?: boolean;
+                /** @description Only planned visits the client has (true) or has not (false) confirmed by link or button - who to call (W40) */
+                confirmed?: boolean | null;
             };
             header?: {
                 "Accept-Language"?: string | null;

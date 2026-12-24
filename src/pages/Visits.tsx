@@ -32,6 +32,13 @@ import { visitStatusTone, visitStatusMark } from '../utils/statusPill'
 
 type Visit = VisitOut
 
+// filter choices in the status list that are not visit statuses
+const PSEUDO_STATUS: Partial<Record<string, { unpaid?: true; confirmed?: boolean }>> = {
+  unpaid: { unpaid: true },
+  unconfirmed: { confirmed: false },
+  confirmed: { confirmed: true },
+}
+
 export default function Visits() {
   const { t } = useTranslation()
   const locale = useLocaleStore((state) => state.locale)
@@ -65,11 +72,13 @@ export default function Visits() {
   const user = useAuthStore(state => state.user)
   // the unpaid filter shows money owed - the owner's view, as the finance page
   const seesMoney = user?.role === 'business_owner' || user?.role === 'admin'
+  const pseudoStatus = statusFilter ? PSEUDO_STATUS[statusFilter] : undefined
   const filters = {
     q: searchQuery || undefined,
-    // "unpaid" is not a status: completed visits that are not fully paid (R2)
-    status: statusFilter && statusFilter !== 'unpaid' ? statusFilter : undefined,
-    ...(statusFilter === 'unpaid' ? { unpaid: true } : {}),
+    // "unpaid" is not a status: completed visits that are not fully paid (R2);
+    // "unconfirmed" / "confirmed" are planned visits with or without the client's own yes - whom to call (W40)
+    status: statusFilter && !pseudoStatus ? statusFilter : undefined,
+    ...pseudoStatus,
     date_from: dateFrom ? dayFrom(dateFrom) : undefined,
     date_to: dateTo ? dayTo(dateTo) : undefined,
     sort_by: sortConfig.key ?? 'id',
@@ -185,6 +194,8 @@ export default function Visits() {
                 onChange={event => { setStatusFilter(event.target.value || null); setCurrentPage(1) }}>
                 <option value="">{t('visits.allStatuses')}</option>
                 <option value="planned">{t('visits.planned')}</option>
+                <option value="unconfirmed">{t('visits.unconfirmed')}</option>
+                <option value="confirmed">{t('visits.confirmedByClient')}</option>
                 <option value="in_progress">{t('visits.inProgress')}</option>
                 <option value="completed">{t('visits.completed')}</option>
                 <option value="cancelled">{t('visits.cancelled')}</option>

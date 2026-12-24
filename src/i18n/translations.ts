@@ -1236,6 +1236,10 @@ export type TranslationKey =
   | 'calendar.confirmation'
   | 'calendar.clientConfirmed'
   | 'calendar.clientNotConfirmed'
+  | 'calendar.callTask'
+  | 'calendar.callTaskTitle'
+  | 'calendar.callTaskAdded'
+  | 'calendar.callTaskError'
   | 'calendar.detailsServices'
   | 'calendar.editVisit'
   | 'calendar.moveFromTo'
@@ -3542,6 +3546,8 @@ export type TranslationKey =
   | 'landing.nav.clientCabinet'
   | 'visits.noShow'
   | 'visits.unpaid'
+  | 'visits.unconfirmed'
+  | 'visits.confirmedByClient'
   | 'visits.lateCancel'
   | 'calendar.attendanceTitle'
   | 'calendar.markNoShow'
@@ -4936,6 +4942,10 @@ const translations: Record<TranslationKey, Record<Locale, string>> = {
   'calendar.confirmation': { en: 'Confirmation', ru: 'Подтверждение', cs: 'Potvrzení', pl: 'Potwierdzenie', de: 'Bestätigung' },
   'calendar.clientConfirmed': { en: 'Confirmed by the client', ru: 'Клиент подтвердил', cs: 'Klient potvrdil', pl: 'Klient potwierdził', de: 'Vom Kunden bestätigt' },
   'calendar.clientNotConfirmed': { en: 'Not confirmed by the client yet', ru: 'Клиент ещё не подтвердил', cs: 'Klient zatím nepotvrdil', pl: 'Klient jeszcze nie potwierdził', de: 'Vom Kunden noch nicht bestätigt' },
+  'calendar.callTask': { en: 'Task: call', ru: 'Задача: позвонить', cs: 'Úkol: zavolat', pl: 'Zadanie: zadzwonić', de: 'Aufgabe: anrufen' },
+  'calendar.callTaskTitle': { en: 'Call: {name}', ru: 'Позвонить: {name}', cs: 'Zavolat: {name}', pl: 'Zadzwonić: {name}', de: 'Anrufen: {name}' },
+  'calendar.callTaskAdded': { en: 'Task added to Tasks', ru: 'Задача добавлена в «Задачи»', cs: 'Úkol přidán do Úkolů', pl: 'Zadanie dodane do Zadań', de: 'Aufgabe zu Aufgaben hinzugefügt' },
+  'calendar.callTaskError': { en: 'Could not add the task', ru: 'Не удалось добавить задачу', cs: 'Úkol se nepodařilo přidat', pl: 'Nie udało się dodać zadania', de: 'Aufgabe konnte nicht hinzugefügt werden' },
   'calendar.detailsServices': { en: 'Services', ru: 'Услуги', cs: 'Služby', pl: 'Usługi', de: 'Leistungen' },
   'calendar.editVisit': { en: 'Edit visit', ru: 'Изменить визит', cs: 'Upravit návštěvu', pl: 'Edytuj wizytę', de: 'Termin bearbeiten' },
   'calendar.moveFromTo': { en: 'Move: {from} → {to}', ru: 'Перенос: {from} → {to}', cs: 'Přesun: {from} → {to}', pl: 'Przeniesienie: {from} → {to}', de: 'Verschieben: {from} → {to}' },
@@ -8868,6 +8878,8 @@ const translations: Record<TranslationKey, Record<Locale, string>> = {
   'landing.nav.clientCabinet': {"en":"Client account","ru":"Кабинет клиента","cs":"Účet klienta", "pl": "Konto klienta", "de": "Kundenkonto"},
   'visits.noShow': {"en": "No-show", "ru": "Неявка", "cs": "Nedostavení", "pl": "Nieobecność", "de": "Nichterscheinen"},
   'visits.unpaid': { en: 'Not fully paid', ru: 'Оплачен не полностью', cs: 'Nezaplaceno celé', pl: 'Nie w pełni opłacone', de: 'Nicht vollständig bezahlt' },
+  'visits.unconfirmed': { en: 'Planned, not confirmed by the client', ru: 'Запланирован, клиент не подтвердил', cs: 'Naplánováno, klient nepotvrdil', pl: 'Zaplanowana, klient nie potwierdził', de: 'Geplant, vom Kunden nicht bestätigt' },
+  'visits.confirmedByClient': { en: 'Planned, confirmed by the client', ru: 'Запланирован, клиент подтвердил', cs: 'Naplánováno, klient potvrdil', pl: 'Zaplanowana, klient potwierdził', de: 'Geplant, vom Kunden bestätigt' },
   'visits.lateCancel': {"en": "Late cancellation", "ru": "Поздняя отмена", "cs": "Pozdní zrušení", "pl": "Późne anulowanie", "de": "Späte Stornierung"},
   'calendar.attendanceTitle': {"en": "Attendance", "ru": "Явка", "cs": "Docházka", "pl": "Obecność", "de": "Anwesenheit"},
   'calendar.markNoShow': {"en": "Client didn't come", "ru": "Клиент не пришёл", "cs": "Klient nepřišel", "pl": "Klient nie przyszedł", "de": "Kunde nicht erschienen"},
