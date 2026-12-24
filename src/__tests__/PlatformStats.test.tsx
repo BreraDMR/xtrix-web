@@ -1,13 +1,15 @@
 import { beforeEach, expect, it, vi } from 'vitest'
 import { screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
+import { MemoryRouter } from 'react-router-dom'
 
 import api from '../api/client'
 import type { Schema } from '../api/types'
+import PlatformShell from '../components/platform/PlatformShell'
 import PlatformStats from '../pages/PlatformStats'
 import { renderWithProviders, resetStores, signIn } from '../test/render'
 
-vi.mock('../api/client', () => ({ default: { get: vi.fn() } }))
+vi.mock('../api/client', () => ({ default: { get: vi.fn() }, signOut: vi.fn() }))
 
 const row = (over: Partial<Schema<'PlatformSalonStats'>>): Schema<'PlatformSalonStats'> => ({
   business_id: 1, name: 'Linie', is_demo: false, created_at: '2026-11-22T10:00:00Z', owner_email: 'owner@example.com',
@@ -54,4 +56,10 @@ it('tells others the page is for platform admins only', async () => {
   renderWithProviders(<PlatformStats />)
   expect(await screen.findByText('Only platform admins can see this page.')).toBeInTheDocument()
   expect(api.get).not.toHaveBeenCalled()
+})
+
+it('gives a platform admin the statistics and no salon workspace', async () => {
+  renderWithProviders(<MemoryRouter initialEntries={['/app/clients']}><PlatformShell /></MemoryRouter>, { router: false })
+  expect(await screen.findByRole('heading', { name: 'Platform statistics' })).toBeInTheDocument()
+  expect(screen.queryByRole('link')).not.toBeInTheDocument()
 })
