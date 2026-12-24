@@ -916,6 +916,24 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/businesses/me/auto-export": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The salon's scheduled data export */
+        get: operations["get_auto_export_businesses_me_auto_export_get"];
+        /** Switch the scheduled data export, pick the interval and channel */
+        put: operations["put_auto_export_businesses_me_auto_export_put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/businesses/me/campaigns": {
         parameters: {
             query?: never;
@@ -7616,6 +7634,44 @@ export interface components {
             user_id?: number | null;
             /** User Name */
             user_name?: string | null;
+        };
+        /** AutoExportIn */
+        AutoExportIn: {
+            /**
+             * Channel
+             * @description telegram - the Xtrix bot when the owner linked a chat, otherwise e-mail
+             * @default email
+             * @enum {string}
+             */
+            channel: "email" | "telegram";
+            /** Enabled */
+            enabled: boolean;
+            /**
+             * Interval Minutes
+             * @description 1440, 720, 360 - free; 240 and 15 - paid, refused for now
+             * @default 1440
+             * @enum {integer}
+             */
+            interval_minutes: 1440 | 720 | 360 | 240 | 15;
+        };
+        /** AutoExportOut */
+        AutoExportOut: {
+            /**
+             * Channel
+             * @enum {string}
+             */
+            channel: "email" | "telegram";
+            /**
+             * Delivery Enabled
+             * @description Platform switch: false - nothing is sent yet, whatever the salon chose
+             */
+            delivery_enabled: boolean;
+            /** Enabled */
+            enabled: boolean;
+            /** Interval Minutes */
+            interval_minutes: number;
+            /** Last Sent At */
+            last_sent_at?: string | null;
         };
         /** BankTransferIn */
         BankTransferIn: {
@@ -20894,6 +20950,72 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_auto_export_businesses_me_auto_export_get: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AutoExportOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    put_auto_export_businesses_me_auto_export_put: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AutoExportIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AutoExportOut"];
+                };
             };
             /** @description Validation Error */
             422: {
