@@ -18754,7 +18754,7 @@ export interface components {
              */
             created_at: string;
             /** Email */
-            email: string;
+            email?: string | null;
             /** Full Name */
             full_name: string;
             /** Id */

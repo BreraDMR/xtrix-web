@@ -114,7 +114,9 @@ export default function Layout() {
   // W60: a role (not the old checkboxes) whose "settings" section is open shows the questionnaire templates to staff
   const managesQuestionnaires = managesBusiness || (user?.role === 'specialist' && !user.employer_id)
     || (isStaff && !!myPermissions?.role && (myPermissions.sections.settings ?? 'none') !== 'none')
+  // W61: a role (not the old checkboxes) whose "visits" section is open shows the waitlist to staff
   const managesWaitlist = managesBusiness || (user?.role === 'specialist' && !user.employer_id)
+    || (isStaff && !!myPermissions?.role && (myPermissions.sections.visits ?? 'none') !== 'none')
   const canReadAudit = managesBusiness || (user?.role === 'specialist' && !user.employer_id)
   const canImport = canImportData(user)
   // W50: a role (not the old checkboxes) may open campaigns and the notifications screen to staff
