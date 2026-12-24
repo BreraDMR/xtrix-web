@@ -1,4 +1,4 @@
-import { useState, useId } from 'react'
+import { useState, useId, useRef } from 'react'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { useTranslation } from '../hooks/useTranslation'
 import api from '../api/client'
@@ -39,6 +39,7 @@ export default function SalaryPaymentModal({
   const [notes, setNotes] = useState<string>('')
   const [error, setError] = useState('')
 
+  const sending = useRef(false)
   const createMutation = useMutation({
     mutationFn: async (data: {
       amount: number
@@ -75,6 +76,8 @@ export default function SalaryPaymentModal({
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault()
+    // two clicks in one tick arrive before the button is disabled, and each would pay
+    if (sending.current) return
     const numAmount = parseFloat(amount)
     setError('')
     if (isNaN(numAmount) || numAmount <= 0) {
@@ -87,13 +90,14 @@ export default function SalaryPaymentModal({
       return
     }
 
+    sending.current = true
     createMutation.mutate({
       amount: numAmount,
       payment_date: dayNoon(paymentDate),
       payment_method: paymentMethod,
       status,
       notes: notes.trim() || undefined,
-    })
+    }, { onSettled: () => { sending.current = false } })
   }
 
   if (!isOpen) return null

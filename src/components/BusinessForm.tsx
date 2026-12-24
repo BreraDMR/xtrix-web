@@ -56,7 +56,8 @@ export default function BusinessForm({ businessId, onSuccess, onCancel }: Busine
   const [formData, setFormData] = useState<BusinessData>({
     name: '',
     business_type: 'salon',
-    currency: 'EUR',
+    // a salon opened in Prague prices in crowns; anyone can pick another currency right here
+    currency: Intl.DateTimeFormat().resolvedOptions().timeZone === 'Europe/Prague' ? 'CZK' : 'EUR',
     timezone: Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC',
     assistant_name: '',
     assistant_gender: DEFAULT_ASSISTANT_GENDER,
