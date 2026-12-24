@@ -9126,11 +9126,8 @@ export interface components {
             position: number;
             /** Required */
             required: boolean;
-            /**
-             * Visible Roles
-             * @default []
-             */
-            visible_roles: string[];
+            /** Visible Roles */
+            visible_roles?: string[] | null;
         };
         /**
          * ClientFieldUpdate
