@@ -8,7 +8,7 @@ import FormError from '../../components/FormError'
 import Input from '../../ui/Input'
 import VisitorGoogle from '../../components/visitor/VisitorGoogle'
 import { Notice } from '../../components/visitor/VisitorUi'
-import { afterSignIn, forgetFragmentToken, fragmentTokenReader, safeNext } from '../../components/visitor/links'
+import { afterSignIn, forgetFragmentToken, fragmentTokenReader, safeNext, takeAccountDeleted } from '../../components/visitor/links'
 import { useLinkToken } from '../../hooks/useLinkToken'
 import { useTranslation } from '../../hooks/useTranslation'
 import { useVisitorSession } from '../../store/visitorSession'
@@ -44,6 +44,8 @@ export function VisitorLogin() {
   const [params] = useSearchParams()
   const next = params.get('next')
   const reauth = params.get('reauth') === '1'
+  // W47: just deleted the account from the profile
+  const [deleted] = useState(takeAccountDeleted)
   const session = useVisitorSession(state => state.session)
   const startSession = useStartSession()
   const [email, setEmail] = useState('')
@@ -79,6 +81,7 @@ export function VisitorLogin() {
 
   return <AuthShell title={t(reauth ? 'visitor.login.reauthTitle' : 'visitor.login.title')} description={t(reauth ? 'visitor.login.reauthText' : 'visitor.login.subtitle')}>
     <form onSubmit={submit} className="space-y-4" noValidate>
+      {deleted && !error && <Notice tone="success">{t('visitor.delete.done')}</Notice>}
       {error && <Notice tone="error">{error}</Notice>}
       <Field label={t('field.email')}><Input type="email" autoComplete="email" required value={email} onChange={event => setEmail(event.target.value)} /></Field>
       <Field label={t('field.password')}><Input type="password" autoComplete="current-password" required value={password} onChange={event => setPassword(event.target.value)} /></Field>
