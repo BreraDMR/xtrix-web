@@ -11221,6 +11221,13 @@ export interface components {
              * Format: date-time
              */
             date_start: string;
+            /** Duration Minutes */
+            duration_minutes?: number | null;
+            /**
+             * Items
+             * @default []
+             */
+            items: components["schemas"]["ImportRowVisitItem"][];
             /** Payment Method */
             payment_method?: string | null;
             /** Price */
@@ -11235,6 +11242,25 @@ export interface components {
             specialist_name?: string | null;
             /** Status */
             status: string;
+        };
+        /**
+         * ImportRowVisitItem
+         * @description One service of a visit that the file lists as several (Altegio joins them with ##).
+         */
+        ImportRowVisitItem: {
+            /**
+             * Creates Service
+             * @default false
+             */
+            creates_service: boolean;
+            /** Duration Minutes */
+            duration_minutes?: number | null;
+            /** Price */
+            price?: number | null;
+            /** Service Id */
+            service_id?: number | null;
+            /** Service Name */
+            service_name?: string | null;
         };
         /**
          * ImportSummary

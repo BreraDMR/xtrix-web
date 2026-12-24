@@ -265,6 +265,57 @@ describe('import wizard', () => {
       { mapping: { full_name: 'Name', 'field:4': 'Skin' } }))
   })
 
+  it('maps a duration column and shows a several-service visit with its length', async () => {
+    const previewed = batch({
+      status: 'previewed',
+      headers: ['Client name', 'Date', 'Service name', 'Duration'],
+      mapping: { full_name: 'Client name', visit_date: 'Date', visit_service: 'Service name', visit_duration: 'Duration' },
+      mapping_version: 1,
+      preview_version: 1,
+      valid_count: 1,
+      error_count: 2,
+    })
+    vi.mocked(api.get).mockImplementation(((url: string) => {
+      if (url === '/businesses/me/imports/1') return Promise.resolve({ data: previewed })
+      if (url === '/businesses/me/imports/1/rows') {
+        return Promise.resolve({
+          data: rowsPage([
+            row({
+              client: { full_name: 'Iva Velká', phone: null, email: null },
+              visit: {
+                date_start: '2026-01-05T08:00:00Z', service_id: null, service_name: 'Manikúra + Lakování',
+                specialist_id: 7, price: 1100, status: 'no_show', creates_service: true, duration_minutes: 90,
+                items: [
+                  { service_name: 'Manikúra', price: 800, duration_minutes: 45, creates_service: true },
+                  { service_name: 'Lakování', price: 300, duration_minutes: 45, creates_service: true },
+                ],
+              },
+            }),
+            row({ row_number: 3, status: 'error', error_code: 'invalid_duration', client: null }),
+            row({ row_number: 4, status: 'error', error_code: 'too_many_services', client: null }),
+          ]),
+        })
+      }
+      return Promise.reject(apiError(404, 'no mock'))
+    }) as typeof api.get)
+
+    renderAt('/app/import?batch=1')
+
+    expect(await screen.findByText(/Manikúra \+ Lakování · 1100 EUR · 90 min/)).toBeInTheDocument()
+    expect(screen.getByText('Invalid duration')).toBeInTheDocument()
+    expect(screen.getByText('Too many services in one visit (at most 20)')).toBeInTheDocument()
+  })
+
+  it('offers the duration among the visit columns', async () => {
+    vi.mocked(api.get).mockResolvedValue({
+      data: batch({ headers: ['Name', 'Duration'], suggested_mapping: { full_name: 'Name', visit_duration: 'Duration' } }),
+    } as never)
+
+    renderAt('/app/import?batch=1')
+
+    expect(await screen.findByLabelText('Duration')).toHaveValue('Duration')
+  })
+
   it('keeps staff out of the import page', () => {
     signIn({ id: 8, role: 'employee', full_name: 'Eva Employee', employer_id: 1 })
     renderAt('/app/import')
