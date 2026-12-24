@@ -238,6 +238,18 @@ export type TranslationKey =
   | 'unit.kg'
   | 'unit.m'
   | 'unit.pack'
+  | 'expenseCategories.title'
+  | 'expenseCategories.add'
+  | 'expenseCategories.name'
+  | 'expenseCategories.type'
+  | 'expenseCategories.color'
+  | 'expenseCategories.fixed'
+  | 'expenseCategories.variable'
+  | 'expenseCategories.hide'
+  | 'expenseCategories.show'
+  | 'expenseCategories.hidden'
+  | 'expenseCategories.system'
+  | 'expenseCategories.failed'
   | 'expenseCategory.rent'
   | 'expenseCategory.salaries'
   | 'expenseCategory.stock_purchase'
@@ -3993,6 +4005,18 @@ const translations: Record<TranslationKey, Record<Locale, string>> = {
   "unit.kg": {"en": "kg", "ru": "кг", "cs": "kg", "pl": "kg", "de": "kg"},
   "unit.m": {"en": "m", "ru": "м", "cs": "m", "pl": "m", "de": "m"},
   "unit.pack": {"en": "pack", "ru": "уп.", "cs": "bal.", "pl": "opak.", "de": "Pckg."},
+  "expenseCategories.title": {"en": "Expense categories", "ru": "Категории расходов", "cs": "Kategorie výdajů", "pl": "Kategorie wydatków", "de": "Ausgabenkategorien"},
+  "expenseCategories.add": {"en": "New category", "ru": "Новая категория", "cs": "Nová kategorie", "pl": "Nowa kategoria", "de": "Neue Kategorie"},
+  "expenseCategories.name": {"en": "Name", "ru": "Название", "cs": "Název", "pl": "Nazwa", "de": "Name"},
+  "expenseCategories.type": {"en": "Type", "ru": "Тип", "cs": "Typ", "pl": "Typ", "de": "Art"},
+  "expenseCategories.color": {"en": "Colour", "ru": "Цвет", "cs": "Barva", "pl": "Kolor", "de": "Farbe"},
+  "expenseCategories.fixed": {"en": "fixed", "ru": "постоянный", "cs": "stálý", "pl": "stały", "de": "fix"},
+  "expenseCategories.variable": {"en": "variable", "ru": "переменный", "cs": "proměnný", "pl": "zmienny", "de": "variabel"},
+  "expenseCategories.hide": {"en": "Hide", "ru": "Скрыть", "cs": "Skrýt", "pl": "Ukryj", "de": "Ausblenden"},
+  "expenseCategories.show": {"en": "Show again", "ru": "Вернуть", "cs": "Znovu zobrazit", "pl": "Przywróć", "de": "Wieder anzeigen"},
+  "expenseCategories.hidden": {"en": "Hidden — not offered for new expenses, past expenses keep them", "ru": "Скрытые — не предлагаются для новых расходов, у прошлых остаются", "cs": "Skryté — nenabízejí se u nových výdajů, staré výdaje si je ponechají", "pl": "Ukryte — niedostępne dla nowych wydatków, dawne wydatki je zachowują", "de": "Ausgeblendet — nicht für neue Ausgaben angeboten, frühere Ausgaben behalten sie"},
+  "expenseCategories.system": {"en": "Built in", "ru": "Встроенные", "cs": "Vestavěné", "pl": "Wbudowane", "de": "Integriert"},
+  "expenseCategories.failed": {"en": "Could not save the category.", "ru": "Не удалось сохранить категорию.", "cs": "Kategorii se nepodařilo uložit.", "pl": "Nie udało się zapisać kategorii.", "de": "Die Kategorie konnte nicht gespeichert werden."},
   "expenseCategory.rent": {"en": "Rent", "ru": "Аренда", "cs": "Nájem", "pl": "Czynsz", "de": "Miete"},
   "expenseCategory.salaries": {"en": "Salaries", "ru": "Зарплаты", "cs": "Mzdy", "pl": "Wynagrodzenia", "de": "Gehälter"},
   "expenseCategory.stock_purchase": {"en": "Stock purchase", "ru": "Закупка товаров", "cs": "Nákup zboží", "pl": "Zakup towaru", "de": "Warenkauf"},

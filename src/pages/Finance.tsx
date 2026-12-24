@@ -15,6 +15,7 @@ import { formatCurrency, formatMoney } from '../utils/currency'
 import ExportButton from '../components/ExportButton'
 import ServicePayments from '../components/payments/ServicePayments'
 import MoneyAccountsCard from '../components/finance/MoneyAccountsCard'
+import ExpenseCategoriesCard from '../components/finance/ExpenseCategoriesCard'
 import { dayEnd, dayNoon, dayStart, today } from '../utils/dates'
 import { useLabels } from '../i18n/labels'
 import type { Schema } from '../api/types'
@@ -296,6 +297,7 @@ export default function Finance() {
       </div>
 
       {(user?.role === 'business_owner' || roleMoney !== 'none') && <MoneyAccountsCard canManage={user?.role === 'business_owner' || roleMoney === 'edit'} />}
+      {user?.role === 'business_owner' && <ExpenseCategoriesCard />}
 
       <Card className="overflow-hidden" role="region" aria-labelledby={`${pageId}-expenses`}>
         <div className="flex flex-wrap items-center gap-3 border-b border-[var(--workspace-line)] p-4 sm:p-5">
