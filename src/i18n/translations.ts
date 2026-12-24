@@ -55,6 +55,11 @@ export type TranslationKey =
   | 'business.clientFields.failed'
   | 'business.clientFields.inBooking'
   | 'business.clientFields.inVisit'
+  | 'business.clientFields.visibleTo'
+  | 'business.clientFields.everyone'
+  | 'business.clientFields.roleSees'
+  | 'business.clientFields.newFieldRoles'
+  | 'business.clientFields.rolesHint'
   | 'business.clientFields.inBookingOf'
   | 'business.clientFields.inVisitOf'
   | 'booking.fieldRequired'
@@ -9427,6 +9432,11 @@ const translations: Record<TranslationKey, Record<Locale, string>> = {
   "business.clientFields.failed": {"en": "Could not save the field", "ru": "Не удалось сохранить поле", "cs": "Pole se nepodařilo uložit", "pl": "Nie udało się zapisać pola", "de": "Das Feld konnte nicht gespeichert werden"},
   "business.clientFields.inBooking": {"en": "Ask in online booking", "ru": "Спрашивать в онлайн-записи", "cs": "Ptát se v online rezervaci", "pl": "Pytaj w rezerwacji online", "de": "Bei der Online-Buchung abfragen"},
   "business.clientFields.inVisit": {"en": "Show in the visit", "ru": "Показывать в записи", "cs": "Zobrazit u návštěvy", "pl": "Pokazuj przy wizycie", "de": "Beim Termin anzeigen"},
+  "business.clientFields.visibleTo": {"en": "Visible to: {roles}", "ru": "Видят: {roles}", "cs": "Vidí: {roles}", "pl": "Widzą: {roles}", "de": "Sichtbar für: {roles}"},
+  "business.clientFields.everyone": {"en": "everyone", "ru": "все", "cs": "všichni", "pl": "wszyscy", "de": "alle"},
+  "business.clientFields.roleSees": {"en": "{role} sees {label}", "ru": "{role} видит «{label}»", "cs": "{role} vidí {label}", "pl": "{role} widzi {label}", "de": "{role} sieht {label}"},
+  "business.clientFields.newFieldRoles": {"en": "Who sees the new field", "ru": "Кто видит новое поле", "cs": "Kdo vidí nové pole", "pl": "Kto widzi nowe pole", "de": "Wer das neue Feld sieht"},
+  "business.clientFields.rolesHint": {"en": "No role ticked: everyone in the salon sees the field. The owner always sees it.", "ru": "Роли не отмечены — поле видят все в салоне. Владелец видит всегда.", "cs": "Bez zaškrtnuté role pole vidí všichni v salonu. Majitel ho vidí vždy.", "pl": "Bez zaznaczonej roli pole widzą wszyscy w salonie. Właściciel widzi je zawsze.", "de": "Ohne angehakte Rolle sehen alle im Salon das Feld. Der Inhaber sieht es immer."},
   "business.clientFields.inBookingOf": {"en": "Ask {label} in online booking", "ru": "Спрашивать «{label}» в онлайн-записи", "cs": "Ptát se na „{label}“ v online rezervaci", "pl": "Pytaj o „{label}” w rezerwacji online", "de": "„{label}“ bei der Online-Buchung abfragen"},
   "business.clientFields.inVisitOf": {"en": "Show {label} in the visit", "ru": "Показывать «{label}» в записи", "cs": "Zobrazit „{label}“ u návštěvy", "pl": "Pokazuj „{label}” przy wizycie", "de": "„{label}“ beim Termin anzeigen"},
   "booking.fieldRequired": {"en": "Fill in this field", "ru": "Заполните это поле", "cs": "Vyplňte toto pole", "pl": "Wypełnij to pole", "de": "Bitte füllen Sie dieses Feld aus"},

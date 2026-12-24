@@ -9100,6 +9100,8 @@ export interface components {
              * @default false
              */
             required: boolean;
+            /** Visible Roles */
+            visible_roles?: string[];
         };
         /** ClientFieldOut */
         ClientFieldOut: {
@@ -9124,6 +9126,8 @@ export interface components {
             position: number;
             /** Required */
             required: boolean;
+            /** Visible Roles */
+            visible_roles?: string[] | null;
         };
         /**
          * ClientFieldUpdate
@@ -9144,6 +9148,8 @@ export interface components {
             position?: number | null;
             /** Required */
             required?: boolean | null;
+            /** Visible Roles */
+            visible_roles?: string[] | null;
         };
         /** ClientFieldValueOut */
         ClientFieldValueOut: {
