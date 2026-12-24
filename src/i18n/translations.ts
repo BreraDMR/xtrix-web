@@ -2631,6 +2631,7 @@ export type TranslationKey =
   | 'features.visit_series'
   | 'features.resources'
   | 'features.group_classes'
+  | 'features.questionnaire_reminder'
   | 'business.tabs.label'
   | 'business.tabs.profile'
   | 'business.tabs.features'
@@ -6895,6 +6896,7 @@ const translations: Record<TranslationKey, Record<Locale, string>> = {
   'features.visit_series': { en: 'Recurring visits', ru: 'Повторяющиеся записи', cs: 'Opakované návštěvy', pl: 'Wizyty cykliczne', de: 'Wiederkehrende Termine' },
   'features.resources': { en: 'Rooms and equipment', ru: 'Кабинеты и оборудование', cs: 'Místnosti a vybavení', pl: 'Gabinety i sprzęt', de: 'Räume und Ausstattung' },
   'features.group_classes': { en: 'Group classes', ru: 'Групповые занятия', cs: 'Skupinové lekce', pl: 'Zajęcia grupowe', de: 'Gruppenkurse' },
+  'features.questionnaire_reminder': { en: 'Questionnaire link in reminders', ru: 'Ссылка на анкету в напоминании', cs: 'Odkaz na dotazník v připomínce', pl: 'Link do kwestionariusza w przypomnieniu', de: 'Fragebogen-Link in der Erinnerung' },
   'business.tabs.label': { en: 'Business sections', ru: 'Разделы салона', cs: 'Sekce salonu', pl: 'Sekcje salonu', de: 'Salonbereiche' },
   'business.tabs.profile': { en: 'Profile', ru: 'Профиль', cs: 'Profil', pl: 'Profil', de: 'Profil' },
   'business.tabs.features': { en: 'Features', ru: 'Функции', cs: 'Funkce', pl: 'Funkcje', de: 'Funktionen' },
