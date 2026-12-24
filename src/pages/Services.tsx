@@ -29,6 +29,7 @@ import { useMyPermissions } from '../hooks/useMyPermissions'
 import { useFeatureOn } from '../hooks/useFeatures'
 import ClientFieldsCard from '../components/business/ClientFieldsCard'
 import ResourcesCard from '../components/business/ResourcesCard'
+import FeatureSwitches from '../components/business/FeatureSwitches'
 
 type Service = ServiceOut
 
@@ -37,8 +38,8 @@ export default function Services() {
   const currency = useBusinessCurrency()
   const access = useWorkspaceAccessContext()
   const canEdit = !access || access.crm_mode === 'full'
-  // the salon's client fields and resources: owners keep them on the business page, staff here through a role
-  // with "settings: edit" (W65) - the old checkboxes don't open them
+  // the salon's client fields, resources and feature switches: owners keep them on the business page, staff here
+  // through a role with "settings: edit" (W65, W66) - the old checkboxes don't open them
   const { user } = useAuthStore()
   const isStaff = user?.role === 'employee' || (user?.role === 'specialist' && !!user.employer_id)
   const myPermissions = useMyPermissions(user?.id, isStaff).data
@@ -227,9 +228,10 @@ export default function Services() {
           : <p className="border-t border-[var(--workspace-line)] px-5 py-3 text-xs text-[var(--workspace-muted)]">{t('pagination.range').replace('{start}', String(totalItems ? 1 : 0)).replace('{end}', String(totalItems)).replace('{total}', String(totalItems))}</p>)}
       </Card>
 
-      {keepsSettings && canEdit && (fieldsOn || resourcesOn) && <div className="mt-6 space-y-6">
+      {keepsSettings && canEdit && <div className="mt-6 space-y-6">
         {fieldsOn && <ClientFieldsCard />}
         {resourcesOn && <ResourcesCard />}
+        <FeatureSwitches staffCanSwitch />
       </div>}
 
       {showForm && canEdit && <SidePanel fallbackFocusId="service-directory-search" title={t(editingId ? 'services.editService' : 'services.addService')} onClose={() => { setShowForm(false); setEditingId(undefined) }}>
