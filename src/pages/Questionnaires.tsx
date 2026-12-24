@@ -91,6 +91,8 @@ export default function Questionnaires() {
             services={services.data ?? []}
             onChanged={() => {
               void queryClient.invalidateQueries({ queryKey: ['questionnaires'] })
+              // publishing or rebinding changes which visits offer a link
+              void queryClient.invalidateQueries({ queryKey: ['questionnaire-availability'] })
             }}
             onClose={() => setEditor(null)}
           />

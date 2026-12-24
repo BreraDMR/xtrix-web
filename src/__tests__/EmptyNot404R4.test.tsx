@@ -13,8 +13,7 @@ afterEach(() => vi.clearAllMocks())
 it('offers the questionnaire link when the answers come back empty', async () => {
   resetStores()
   vi.mocked(api.get).mockImplementation(async (url: string) => {
-    if (url === '/businesses/me/questionnaires/') return { data: [{ id: 1, name: 'Intake', description: null, fields: [],
-      service_id: 5, published_version: 2, updated_at: '2030-01-01T10:00:00Z' }] }
+    if (url === '/visits/7/questionnaire-availability') return { data: { available: true, version: 2 } }
     if (url === '/visits/7/questionnaire') return { data: null }
     throw new Error(`unexpected ${url}`)
   })
