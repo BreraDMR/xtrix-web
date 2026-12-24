@@ -455,12 +455,19 @@ function BatchPanel({ batchId, onClose }: { batchId: number; onClose: () => void
 
 type ClientField = Schema<'ClientFieldOut'>
 
+function hasVisits(mapping: Record<string, string>): boolean {
+  return Object.entries(mapping).some(([target, column]) => target.startsWith('visit_') && !!column)
+}
+
 function MappingPanel({ batch, onBatch }: { batch: ImportBatch; onBatch: (batch: ImportBatch) => void }) {
   const { t } = useTranslation()
   const [mapping, setMapping] = useState<Record<string, string>>(
     () => batch.mapping ?? batch.suggested_mapping ?? {},
   )
-  const [policy, setPolicy] = useState<DuplicatePolicy>(batch.duplicate_policy)
+  // null until the owner picks one: a row of a file with visits is a visit, and "skip" would lose the history of
+  // everybody already known, so such a file starts at "update"
+  const [chosenPolicy, setPolicy] = useState<DuplicatePolicy | null>(null)
+  const policy = chosenPolicy ?? (batch.preview_version === 0 && hasVisits(mapping) ? 'update' : batch.duplicate_policy)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
   // the salon's own client fields (D1.3) are extra targets "field:<id>"
@@ -473,7 +480,7 @@ function MappingPanel({ batch, onBatch }: { batch: ImportBatch; onBatch: (batch:
 
   useEffect(() => {
     setMapping(batch.mapping ?? batch.suggested_mapping ?? {})
-    setPolicy(batch.duplicate_policy)
+    setPolicy(null)
   }, [batch.id, batch.mapping, batch.suggested_mapping, batch.duplicate_policy])
 
   const setTarget = (target: string, column: string) => {
@@ -959,8 +966,7 @@ function ResultPanel({ batch, onClose }: { batch: ImportBatch; onClose: () => vo
 // "Skip the row" skips the visit too: a history file loaded after the clients would lose their visits
 function SkipHistoryHint({ policy, mapping }: { policy: DuplicatePolicy; mapping: Record<string, string> }) {
   const { t } = useTranslation()
-  const hasVisits = Object.entries(mapping).some(([target, column]) => target.startsWith('visit_') && column)
-  if (policy !== 'skip' || !hasVisits) return null
+  if (policy !== 'skip' || !hasVisits(mapping)) return null
   return (
     <p className="mt-3 rounded-md bg-[var(--tint-amber)] p-3 text-sm text-[var(--tint-amber-ink)]">
       {t('importWizard.skipLosesVisits')}
