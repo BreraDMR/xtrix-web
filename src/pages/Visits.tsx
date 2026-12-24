@@ -56,6 +56,14 @@ export default function Visits() {
   const dayTo = (day: string) => new Date(Date.parse(zonedWallTimeToIso(addCalendarDays(day, 1), '00:00', timeZone)) - 1).toISOString()
   
   const { visitStatus: getStatusTranslation } = useLabels()
+  const paymentLabel = (method: string | null | undefined) => {
+    if (!method) return '-'
+    const label: Record<string, string> = {
+      card: t('finance.payment_card'), cash: t('finance.payment_cash'),
+      transfer: t('finance.payment_transfer'), other: t('visits.paymentOther'),
+    }
+    return label[method] ?? method
+  }
 
   const [showForm, setShowForm] = useState(false)
   const [editingId, setEditingId] = useState<number | undefined>()
@@ -161,11 +169,17 @@ export default function Visits() {
               totalItems={totalItems}
               loadData={loadExport}
               columns={[
-                { key: 'date_start', label: t('visits.date'), format: (val) => showDate(val) },
+                // a spreadsheet has no salon zone: start and end carry the date and the time in it (W41)
+                { key: 'date_start', label: t('visits.startDateTime'), format: (val) => `${showDate(val)} ${showTime(val)}` },
+                { key: 'date_end', label: t('visits.endDateTime'), format: (val) => val ? `${showDate(val)} ${showTime(val)}` : '-' },
+                { key: 'specialist_name', label: t('visits.specialist'), format: (val, row) => val || (row ? `#${row.specialist_id}` : '-') },
                 { key: 'service_name', label: t('visits.service') },
                 { key: 'client_name', label: t('visits.client') },
                 { key: 'status', label: t('visits.status'), format: (val) => getStatusTranslation(val) },
                 { key: 'price', label: t('visits.price'), format: (val) => val == null ? '-' : formatCurrency(val, currency) },
+                // hidden by the API, as the price, for those who don't see money
+                { key: 'payment_method', label: t('finance.payment_method'), format: (val) => paymentLabel(val) },
+                { key: 'note', label: t('visits.notes'), format: (val) => val || '' },
               ]}
               filename={`visits-${today()}`}
               title={t('export.visitsReport')}

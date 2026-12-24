@@ -76,3 +76,29 @@ it('rejects a failed later export page without returning a plausible partial dir
   await expect(capture.current!.loadData()).rejects.toThrow('Second export page unavailable')
   expect(screen.getByRole('cell', { name: 'Guest 001' })).toBeInTheDocument()
 })
+
+// W41: the export reads on its own in a spreadsheet - start and end with the time in the salon's zone,
+// the master, how it was paid and the note, not just the day.
+it('exports the time, master, payment and note of each visit', async () => {
+  serve()
+  renderWithProviders(<Visits />)
+  await screen.findByRole('cell', { name: 'Guest 001' })
+  const columns = capture.current!.columns
+  const row: VisitOut = { ...rows[1], date_end: '2026-10-18T11:30:00Z', specialist_name: 'Petra Master',
+    payment_method: 'card', note: 'Bring the dye' }
+  const text = (key: string) => {
+    const column = columns.find(item => item.key === key)
+    expect(column, key).toBeDefined()
+    const format = column!.format as ((value: unknown, row?: VisitOut) => string) | undefined
+    const value = row[key as keyof VisitOut]
+    return format ? format(value, row) : value
+  }
+  const start = text('date_start') as string
+  expect(start).toContain(new Intl.DateTimeFormat('en', { timeStyle: 'short' }).format(new Date('2026-10-18T10:00:00Z')))
+  expect(text('date_end')).toContain(new Intl.DateTimeFormat('en', { timeStyle: 'short' }).format(new Date('2026-10-18T11:30:00Z')))
+  expect(text('specialist_name')).toBe('Petra Master')
+  expect(text('payment_method')).toBe('Card')
+  expect(text('note')).toBe('Bring the dye')
+  const empty = columns.find(item => item.key === 'payment_method')!.format as (value: unknown) => string
+  expect(empty(null)).toBe('-')
+})

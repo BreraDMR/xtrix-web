@@ -17905,6 +17905,11 @@ export interface components {
             /** Specialist Id */
             specialist_id: number;
             /**
+             * Specialist Name
+             * @description The visit's master (W41)
+             */
+            specialist_name?: string | null;
+            /**
              * Status
              * @description planned|completed|cancelled|in_progress|no_show
              * @default planned
