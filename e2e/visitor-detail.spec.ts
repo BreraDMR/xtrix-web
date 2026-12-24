@@ -56,7 +56,7 @@ for (const locale of ['en', 'ru', 'cs'] as const) {
           }
           expect(response.status()).toBe(200)
           const visit = await response.json() as Schema<'VisitorHistoryVisit'>
-          expect(Object.keys(visit).sort()).toEqual(['id', 'business_id', 'start', 'end', 'status', 'confirmed_at', 'service_name', 'staff_name', 'price', 'items', 'business'].sort())
+          expect(Object.keys(visit).sort()).toEqual(['id', 'business_id', 'start', 'end', 'status', 'confirmed_at', 'service_name', 'staff_name', 'price', 'items', 'business', 'rebook_service_ids'].sort())
           await expect(page.getByRole('heading', { level: 1, name: entry.salon })).toBeVisible()
           await expect(page.getByRole('heading', { level: 2 })).toHaveText(formatClock(visit.start, visit.business.timezone, locale) + '–' + formatClock(visit.end, visit.business.timezone, locale))
           const main = page.locator('main')
