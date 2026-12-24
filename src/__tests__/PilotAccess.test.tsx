@@ -48,6 +48,15 @@ it('does not mount private data after viewing ends and still exposes billing', a
   expect(screen.getByText(/online payment is not connected/i)).toBeInTheDocument()
   expect(api.post).not.toHaveBeenCalled()
 })
+it('takes the owner of a blocked salon to the plans when payments work', async () => {
+  // the pilot's "online payment is not connected" was shown to everybody whose trial had ended
+  vi.mocked(api.get).mockImplementation(routes({ '/subscriptions/access': { ...access, crm_mode: 'blocked', can_export: false, pilot_mode: false } }))
+  mount()
+  expect(await screen.findByRole('heading', { name: 'Billing page' })).toBeInTheDocument()
+  expect(screen.getByText(/access to workspace data is paused/i)).toBeInTheDocument()
+  expect(screen.queryByText(/online payment is not connected/i)).not.toBeInTheDocument()
+  expect(page).not.toHaveBeenCalled()
+})
 it('allows billing even when data access is blocked', async () => {
   setupAccess('blocked')
   mount('/app/subscription')
