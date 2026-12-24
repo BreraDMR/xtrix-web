@@ -111,7 +111,9 @@ export default function Layout() {
   const managesBusiness = user?.role === 'admin' || user?.role === 'business_owner'
   const isStaff = user?.role === 'employee' || (user?.role === 'specialist' && !!user.employer_id)
   const myPermissions = useMyPermissions(user?.id, isStaff).data
+  // W60: a role (not the old checkboxes) whose "settings" section is open shows the questionnaire templates to staff
   const managesQuestionnaires = managesBusiness || (user?.role === 'specialist' && !user.employer_id)
+    || (isStaff && !!myPermissions?.role && (myPermissions.sections.settings ?? 'none') !== 'none')
   const managesWaitlist = managesBusiness || (user?.role === 'specialist' && !user.employer_id)
   const canReadAudit = managesBusiness || (user?.role === 'specialist' && !user.employer_id)
   const canImport = canImportData(user)
