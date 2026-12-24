@@ -10,6 +10,7 @@ import { useLocaleStore } from '../store/localeStore'
 import { useUpdateOnboarding } from '../hooks/useOnboarding'
 import { apiErrorMessage } from '../api/errors'
 import { useCalendarFeed } from '../hooks/useCalendarFeed'
+import { useGoogleCalendar } from '../hooks/useGoogleCalendar'
 import { usePayrollSettings } from '../hooks/usePayrollSettings'
 import { useBusinessCurrency } from '../hooks/useBusinessCurrency'
 import { MY_BUSINESS_KEY, useMyBusiness } from '../hooks/useMyBusiness'
@@ -23,6 +24,7 @@ import TelegramCard from '../components/settings/TelegramCard'
 import AuthenticatorCard from '../components/settings/AuthenticatorCard'
 import LegacyVisitCurrencyCard from '../components/settings/LegacyVisitCurrencyCard'
 import CalendarFeedCard from '../components/settings/CalendarFeedCard'
+import GoogleCalendarCard from '../components/settings/GoogleCalendarCard'
 import PayrollSettingsCard from '../components/settings/PayrollSettingsCard'
 import MorningDigestCard from '../components/settings/MorningDigestCard'
 import AutoExportCard from '../components/settings/AutoExportCard'
@@ -92,6 +94,7 @@ export default function Settings() {
   const showPayroll = !!business && user?.role === 'business_owner'
   const { data: payrollSettings } = usePayrollSettings(showPayroll)
   const { data: calendarFeed } = useCalendarFeed()
+  const { data: googleCalendar } = useGoogleCalendar()
 
   const navigate = useNavigate()
   const updateOnboarding = useUpdateOnboarding()
@@ -194,6 +197,7 @@ export default function Settings() {
             { id: 'export', label: 'settings.export_format', visible: !!preferences },
             { id: 'password', label: 'settings.password.title', visible: true },
             { id: 'calendar', label: 'settings.calendar.title', visible: !!calendarFeed },
+            { id: 'google-calendar', label: 'settings.googleCalendar.title', visible: !!googleCalendar?.available },
             { id: 'onboarding', label: 'onboarding.settings.title', visible: true },
           ].filter(section => section.visible).map(section => <a key={section.id} href={`#settings-${section.id}`}
             className="rounded-md px-3 py-2 text-xs leading-relaxed text-[var(--workspace-muted)] hover:bg-[var(--workspace-accent-soft)] hover:text-[var(--workspace-accent)]">
@@ -489,6 +493,7 @@ export default function Settings() {
         <TelegramCard />
         <AuthenticatorCard />
         <CalendarFeedCard />
+        <GoogleCalendarCard />
 
         <Card id="settings-onboarding" className="scroll-mt-6 p-5 sm:p-6 target:border-[var(--workspace-accent)]">
           <h2 className="text-[15px] font-semibold tracking-tight text-[var(--workspace-ink)] mb-3">{t('onboarding.settings.title')}</h2>
