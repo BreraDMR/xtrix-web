@@ -69,6 +69,15 @@ export type TranslationKey =
   | 'clientFields.save'
   | 'clientFields.saved'
   | 'clientFields.error'
+  | 'business.clientFields.kind.file'
+  | 'business.clientFields.fileNoBooking'
+  | 'clientFields.fileUpload'
+  | 'clientFields.fileReplace'
+  | 'clientFields.fileDownload'
+  | 'clientFields.fileRemove'
+  | 'clientFields.fileNone'
+  | 'clientFields.fileHint'
+  | 'clientFields.fileTooLarge'
   | 'today.title'
   | 'today.empty'
   | 'today.noService'
@@ -9411,6 +9420,15 @@ const translations: Record<TranslationKey, Record<Locale, string>> = {
   "business.clientFields.kind.date": {"en": "Date", "ru": "Дата", "cs": "Datum", "pl": "Data", "de": "Datum"},
   "business.clientFields.kind.datetime": {"en": "Date and time", "ru": "Дата и время", "cs": "Datum a čas", "pl": "Data i godzina", "de": "Datum und Uhrzeit"},
   "business.clientFields.kind.checkbox": {"en": "Yes or no", "ru": "Да или нет", "cs": "Ano nebo ne", "pl": "Tak lub nie", "de": "Ja oder nein"},
+  "business.clientFields.kind.file": {"en": "File", "ru": "Файл", "cs": "Soubor", "pl": "Plik", "de": "Datei"},
+  "business.clientFields.fileNoBooking": {"en": "A file is not asked in online booking", "ru": "Файл в онлайн-записи не спрашивается", "cs": "Soubor se v online rezervaci nevyplňuje", "pl": "Pliku nie ma w rezerwacji online", "de": "Eine Datei wird bei der Online-Buchung nicht abgefragt"},
+  "clientFields.fileUpload": {"en": "Upload file", "ru": "Загрузить файл", "cs": "Nahrát soubor", "pl": "Prześlij plik", "de": "Datei hochladen"},
+  "clientFields.fileReplace": {"en": "Replace", "ru": "Заменить", "cs": "Nahradit", "pl": "Zastąp", "de": "Ersetzen"},
+  "clientFields.fileDownload": {"en": "Download", "ru": "Скачать", "cs": "Stáhnout", "pl": "Pobierz", "de": "Herunterladen"},
+  "clientFields.fileRemove": {"en": "Remove file", "ru": "Убрать файл", "cs": "Odebrat soubor", "pl": "Usuń plik", "de": "Datei entfernen"},
+  "clientFields.fileNone": {"en": "No file", "ru": "Файла нет", "cs": "Bez souboru", "pl": "Brak pliku", "de": "Keine Datei"},
+  "clientFields.fileHint": {"en": "JPEG, PNG, WebP or PDF, up to 10 MB", "ru": "JPEG, PNG, WebP или PDF, до 10 МБ", "cs": "JPEG, PNG, WebP nebo PDF, do 10 MB", "pl": "JPEG, PNG, WebP lub PDF, do 10 MB", "de": "JPEG, PNG, WebP oder PDF, bis 10 MB"},
+  "clientFields.fileTooLarge": {"en": "The file is larger than 10 MB", "ru": "Файл больше 10 МБ", "cs": "Soubor je větší než 10 MB", "pl": "Plik jest większy niż 10 MB", "de": "Die Datei ist größer als 10 MB"},
   "clientFields.title": {"en": "Salon fields", "ru": "Поля салона", "cs": "Pole salonu", "pl": "Pola salonu", "de": "Salonfelder"},
   "clientFields.save": {"en": "Save fields", "ru": "Сохранить поля", "cs": "Uložit pole", "pl": "Zapisz pola", "de": "Felder speichern"},
   "clientFields.saved": {"en": "Saved", "ru": "Сохранено", "cs": "Uloženo", "pl": "Zapisano", "de": "Gespeichert"},
