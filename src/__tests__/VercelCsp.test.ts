@@ -76,3 +76,32 @@ describe('framing per path', () => {
     expect(one(widget, 'X-Content-Type-Options')).toBe('nosniff')
   })
 })
+
+// I5: the salon's own GA4 / Meta Pixel may load on the public booking pages only, never in the CRM
+describe('trackers per path', () => {
+  type Header = { key: string; value: string }
+  const cspAt = (host: string, path: string) => {
+    const found: Header[] = vercel.headers
+      .filter(rule => new RegExp(`^${rule.source}$`).test(path)
+        && (rule.has ?? []).every(c => c.type !== 'host' || c.value === host)
+        && !(rule.missing ?? []).some(c => c.type === 'host' && c.value === host))
+      .flatMap(rule => rule.headers).filter(h => h.key === 'Content-Security-Policy')
+    expect(found, `one CSP for ${host}${path}`).toHaveLength(1)
+    return found[0].value
+  }
+  const HOSTS = [...PROD_HOSTS, 'xtrix-web-staging.vercel.app']
+
+  it.each(HOSTS)('booking and widget pages may load them (%s)', (host) => {
+    for (const path of ['/booking/anna', '/embed/booking/anna']) {
+      expect(cspAt(host, path)).toContain('https://www.googletagmanager.com')
+      expect(cspAt(host, path)).toContain('https://connect.facebook.net')
+    }
+  })
+
+  it.each(HOSTS)('the CRM and the rest stay closed (%s)', (host) => {
+    for (const path of ['/', '/app/clients', '/login', '/questionnaire']) {
+      expect(cspAt(host, path)).not.toContain('googletagmanager')
+      expect(cspAt(host, path)).not.toContain('facebook')
+    }
+  })
+})
