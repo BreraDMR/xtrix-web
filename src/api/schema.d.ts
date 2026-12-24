@@ -14385,6 +14385,11 @@ export interface components {
              * @default 0
              */
             deposit_value: number;
+            /**
+             * First Free Day
+             * @description First salon-local day in the next 14 days (within the booking horizon) when a guest could book some public service; null when the link would show no free time
+             */
+            first_free_day?: string | null;
             /** Has Bookable Service */
             has_bookable_service: boolean;
             /** Has Schedule */
