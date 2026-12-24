@@ -28,7 +28,7 @@ import SidePanel from '../ui/SidePanel'
 import { useLabels } from '../i18n/labels'
 import {
   LuBell, LuBriefcase, LuInbox, LuCircleCheck, LuListTodo, LuCalendar, LuChartLine, LuChevronLeft, LuChevronRight, LuCircleDollarSign, LuCircleUser, LuClipboardList, LuClock, LuDoorOpen, LuHandshake, LuHeart, LuIdCard, LuLayoutGrid, LuLogOut, LuMegaphone, LuMenu, LuPlus, LuReceiptText, LuSettings, LuShieldCheck, LuShoppingCart, LuUpload, LuUserPen, LuUserPlus, LuWallet, LuX,
-  LuCircleHelp,
+  LuCircleHelp, LuStar,
 } from 'react-icons/lu'
 
 const icons: Record<string, ComponentType<{ className?: string }>> = {
@@ -40,7 +40,7 @@ const icons: Record<string, ComponentType<{ className?: string }>> = {
   '/app/my-salary': LuWallet, '/app/settings': LuSettings,
   '/app/notifications': LuBell, '/app/waitlist': LuUserPlus, '/app/inbox': LuInbox,
   '/app/campaigns': LuMegaphone, '/app/audit': LuShieldCheck, '/app/platform': LuChartLine,
-  '/app/import': LuUpload, '/app/profile': LuIdCard, '/app/tasks': LuListTodo,
+  '/app/import': LuUpload, '/app/profile': LuIdCard, '/app/tasks': LuListTodo, '/app/reviews': LuStar,
 }
 
 
@@ -118,6 +118,8 @@ export default function Layout() {
   const managesWaitlist = managesBusiness || (user?.role === 'specialist' && !user.employer_id)
     || (isStaff && !!myPermissions?.role && (myPermissions.sections.visits ?? 'none') !== 'none')
   const canReadAudit = managesBusiness || (user?.role === 'specialist' && !user.employer_id)
+  // W62: a role (not the old checkboxes) whose "reports" section is open shows staff the visit ratings
+  const readsReviews = isStaff && !!myPermissions?.role && (myPermissions.sections.reports ?? 'none') !== 'none'
   const canImport = canImportData(user)
   // W50: a role (not the old checkboxes) may open campaigns and the notifications screen to staff
   const roleOpens = (section: 'campaigns' | 'settings' | 'payroll') =>
@@ -163,6 +165,7 @@ export default function Layout() {
       { path: '/app/finance', label: t('nav.finance') },
       { path: '/app/analytics', label: t('nav.analytics') },
     ] : []),
+    ...(readsReviews && isOn('reviews') ? [{ path: '/app/reviews', label: t('reviews.title') }] : []),
     ...(canReadAudit ? [{ path: '/app/audit', label: t('nav.audit') }] : []),
     ...(user?.role === 'admin' ? [{ path: '/app/platform', label: t('nav.platform') }] : []),
   ]

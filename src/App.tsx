@@ -40,6 +40,7 @@ const Settings = lazy(() => import('./pages/Settings'))
 const NotificationSettings = lazy(() => import('./pages/NotificationSettings'))
 const Inbox = lazy(() => import('./pages/Inbox'))
 const Waitlist = lazy(() => import('./pages/Waitlist'))
+const Reviews = lazy(() => import('./pages/Reviews'))
 const Campaigns = lazy(() => import('./pages/Campaigns'))
 const AuditLog = lazy(() => import('./pages/AuditLog'))
 const PlatformStats = lazy(() => import('./pages/PlatformStats'))
@@ -168,6 +169,7 @@ function App() {
           <Route path="notifications" element={<NotificationSettings />} />
           <Route path="inbox" element={<Inbox />} />
           <Route path="waitlist" element={<Waitlist />} />
+          <Route path="reviews" element={<Reviews />} />
           <Route path="campaigns" element={<Campaigns />} />
           <Route path="audit" element={<AuditLog />} />
           <Route path="platform" element={<PlatformStats />} />
