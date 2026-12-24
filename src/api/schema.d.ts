@@ -651,6 +651,76 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/board/login": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Board Login */
+        post: operations["board_login_board_login_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/board/tasks": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Board Tasks */
+        get: operations["board_tasks_board_tasks_get"];
+        put?: never;
+        /** Board Add Task */
+        post: operations["board_add_task_board_tasks_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/board/tasks/{task_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** Board Update Task */
+        patch: operations["board_update_task_board_tasks__task_id__patch"];
+        trace?: never;
+    };
+    "/board/tasks/{task_id}/comments": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Board Task Comments */
+        get: operations["board_task_comments_board_tasks__task_id__comments_get"];
+        put?: never;
+        /** Board Add Comment */
+        post: operations["board_add_comment_board_tasks__task_id__comments_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/businesses/": {
         parameters: {
             query?: never;
@@ -6966,6 +7036,129 @@ export interface components {
             reason?: string | null;
             /** Start */
             start?: string | null;
+        };
+        /** BoardComment */
+        BoardComment: {
+            /**
+             * Author
+             * @enum {string}
+             */
+            author: "damir" | "alex";
+            /** Body */
+            body: string;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Id */
+            id: number;
+        };
+        /** BoardCommentCreate */
+        BoardCommentCreate: {
+            /** Body */
+            body: string;
+        };
+        /** BoardCommentList */
+        BoardCommentList: {
+            /** Comments */
+            comments: components["schemas"]["BoardComment"][];
+        };
+        /** BoardLogin */
+        BoardLogin: {
+            /** Password */
+            password: string;
+            /** Username */
+            username: string;
+        };
+        /** BoardSession */
+        BoardSession: {
+            /** Access Token */
+            access_token: string;
+            /**
+             * Username
+             * @enum {string}
+             */
+            username: "damir" | "alex";
+        };
+        /** BoardTask */
+        BoardTask: {
+            /** Assignee */
+            assignee: ("damir" | "alex") | null;
+            /**
+             * Comments Count
+             * @default 0
+             */
+            comments_count: number;
+            /** Date */
+            date: string | null;
+            /** Details */
+            details: string;
+            /** Id */
+            id: number;
+            /** Number */
+            number: number;
+            /** Position */
+            position: number;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "todo" | "in_progress" | "in_testing" | "ready_to_release" | "release" | "done";
+            /** Title */
+            title: string;
+            /**
+             * Topic
+             * @enum {string}
+             */
+            topic: "backend" | "web" | "app" | "comms" | "ai" | "money" | "legal" | "infra" | "business";
+        };
+        /** BoardTaskCreate */
+        BoardTaskCreate: {
+            /** Assignee */
+            assignee?: ("damir" | "alex") | null;
+            /** Date */
+            date?: string | null;
+            /**
+             * Details
+             * @default
+             */
+            details: string;
+            /**
+             * Status
+             * @default todo
+             * @enum {string}
+             */
+            status: "todo" | "in_progress" | "in_testing" | "ready_to_release" | "release" | "done";
+            /** Title */
+            title: string;
+            /**
+             * Topic
+             * @enum {string}
+             */
+            topic: "backend" | "web" | "app" | "comms" | "ai" | "money" | "legal" | "infra" | "business";
+        };
+        /** BoardTaskList */
+        BoardTaskList: {
+            /** Tasks */
+            tasks: components["schemas"]["BoardTask"][];
+        };
+        /** BoardTaskUpdate */
+        BoardTaskUpdate: {
+            /** Assignee */
+            assignee?: ("damir" | "alex") | null;
+            /** Date */
+            date?: string | null;
+            /** Details */
+            details?: string | null;
+            /** Position */
+            position?: number | null;
+            /** Status */
+            status?: ("todo" | "in_progress" | "in_testing" | "ready_to_release" | "release" | "done") | null;
+            /** Title */
+            title?: string | null;
+            /** Topic */
+            topic?: ("backend" | "web" | "app" | "comms" | "ai" | "money" | "legal" | "infra" | "business") | null;
         };
         /** Body_import_statement_businesses_me_accounts__account_id__import_post */
         Body_import_statement_businesses_me_accounts__account_id__import_post: {
@@ -18321,6 +18514,193 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["PasswordResetRequestOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    board_login_board_login_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["BoardLogin"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BoardSession"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    board_tasks_board_tasks_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BoardTaskList"];
+                };
+            };
+        };
+    };
+    board_add_task_board_tasks_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["BoardTaskCreate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BoardTask"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    board_update_task_board_tasks__task_id__patch: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                task_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["BoardTaskUpdate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BoardTask"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    board_task_comments_board_tasks__task_id__comments_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                task_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BoardCommentList"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    board_add_comment_board_tasks__task_id__comments_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                task_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["BoardCommentCreate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BoardComment"];
                 };
             };
             /** @description Validation Error */
