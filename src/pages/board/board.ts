@@ -4,7 +4,10 @@ import { API_BASE_URL } from '../../api/baseUrl'
 export type BoardTask = components['schemas']['BoardTask']
 export type BoardComment = components['schemas']['BoardComment']
 export type Status = BoardTask['status']
-export type Topic = BoardTask['topic']
+export type BoardEvent = components['schemas']['BoardEvent']
+export type Topic = NonNullable<BoardTask['topic']>
+export type Priority = BoardTask['priority']
+export type Author = BoardComment['author']
 export type Who = NonNullable<BoardTask['assignee']>
 
 export const COLUMNS: { id: Status; title: string }[] = [
@@ -34,19 +37,41 @@ export const PEOPLE: { id: Who; name: string }[] = [
   { id: 'alex', name: 'Алекс' },
 ]
 
+// the duty agent signs moves and comments but is never an assignee
+export const AUTHORS: { id: Author; name: string }[] = [...PEOPLE, { id: 'dezhurny', name: 'Дежурный' }]
+
+export const PRIORITIES: { id: Priority; label: string; mark: string; color: string }[] = [
+  { id: 'rush', label: 'Раш', mark: '⏫', color: 'var(--tint-red-ink)' },
+  { id: 'high', label: 'Высокий', mark: '↑', color: 'var(--tint-amber-ink)' },
+  { id: 'medium', label: 'Средний', mark: '=', color: 'var(--workspace-muted)' },
+  { id: 'low', label: 'Низкий', mark: '↓', color: 'var(--tint-blue-ink)' },
+]
+
 export const DONE_PAGE = 50
 
-export type Filters = { mine: boolean; me: Who; topic: Topic | ''; query: string }
+export type Order = 'priority' | 'manual'
+export type Filters = { who: Who | ''; topic: Topic | 'none' | ''; query: string }
 
 export function sortedColumn(tasks: BoardTask[], status: Status): BoardTask[] {
   return tasks.filter(t => t.status === status).sort((a, b) => a.position - b.position || a.id - b.id)
 }
 
-export function filterTasks(tasks: BoardTask[], { mine, me, topic, query }: Filters): BoardTask[] {
+// cards of one band keep the order people dragged them into; rush is above everything in both orders
+function band(task: BoardTask, order: Order): number {
+  if (task.status === 'done') return 0
+  const rank = PRIORITIES.findIndex(p => p.id === task.priority)
+  return order === 'priority' ? rank : Math.min(rank, 1)
+}
+
+export function shownColumn(tasks: BoardTask[], status: Status, order: Order): BoardTask[] {
+  return sortedColumn(tasks, status).sort((a, b) => band(a, order) - band(b, order))
+}
+
+export function filterTasks(tasks: BoardTask[], { who, topic, query }: Filters): BoardTask[] {
   const words = query.trim().toLowerCase()
   return tasks.filter(t => {
-    if (mine && t.assignee !== me) return false
-    if (topic && t.topic !== topic) return false
+    if (who && t.assignee !== who) return false
+    if (topic && (t.topic ?? 'none') !== topic) return false
     if (!words) return true
     const number = words.replace(/^xt-?/, '')
     if (/^\d+$/.test(number) && String(t.number) === number) return true
@@ -54,11 +79,15 @@ export function filterTasks(tasks: BoardTask[], { mine, me, topic, query }: Filt
   })
 }
 
-// index in the whole column (without the dragged card) for a drop at `visibleIndex` among the visible ones
-export function dropIndex(fullIds: number[], visibleIds: number[], visibleIndex: number): number {
-  if (visibleIndex < visibleIds.length) return fullIds.indexOf(visibleIds[visibleIndex])
-  if (!visibleIds.length) return fullIds.length
-  return fullIds.indexOf(visibleIds[visibleIds.length - 1]) + 1
+// Index in the whole column for a drop at `index` among the shown cards, both without the dragged card.
+// Only neighbours of the same band count: the others stand where they do because of their priority.
+export function dropIndex(full: BoardTask[], shown: BoardTask[], index: number, card: BoardTask, order: Order): number {
+  const place = band({ ...card, status: full[0]?.status ?? card.status }, order)
+  const near = (t: BoardTask) => band(t, order) === place
+  const after = shown.slice(index).find(near)
+  if (after) return full.indexOf(after)
+  const before = shown.slice(0, index).filter(near).pop()
+  return before ? full.indexOf(before) + 1 : full.length
 }
 
 export function moveTask(tasks: BoardTask[], id: number, status: Status, index: number): BoardTask[] {

@@ -102,7 +102,7 @@ describe('BoardPage', () => {
     expect(JSON.parse(String(fetched.mock.calls[0][1]?.body))).toEqual({ username: 'alex', password: 'secret' })
   })
 
-  it('shows one person's cards when asked and remembers it', async () => {
+  it('shows the cards of one person when asked and remembers it', async () => {
     localStorage.setItem('xtrix-board', JSON.stringify({ token: 't', username: 'damir' }))
     const tasks = [
       task(1, 'todo', 0, { title: 'Mine' }),
