@@ -1,5 +1,5 @@
 import { useTranslation } from '../../hooks/useTranslation'
-import { apiErrorStatus, apiErrorMessage } from '../../api/errors'
+import { apiErrorCode, apiErrorStatus, apiErrorMessage } from '../../api/errors'
 import { formatCurrency, type Currency } from '../../utils/currency'
 import { INTL_LOCALE } from './intl'
 import type { ContactDetails } from './types'
@@ -47,7 +47,10 @@ export default function BookingSummary({
     timeStyle: 'short',
     timeZone: timezone,
   }).format(new Date(slot.start))
-  const conflict = error ? apiErrorStatus(error) === 409 : false
+  // only a taken time sends the guest back to the slots; "still saving" and a reused key say so in the text
+  // (an api from before W74 sends no code: every 409 was a taken time there)
+  const code = error ? apiErrorCode(error) : undefined
+  const conflict = error ? apiErrorStatus(error) === 409 && (code === undefined || code === 'slot_unavailable') : false
   const message = error ? apiErrorMessage(error, t('common.loadError')) : null
   const totalMinutes = chainTotal ?? services.reduce((sum, service) => sum + service.duration_minutes, 0)
   const priceKnown = services.every((service) => service.price !== null && service.price !== undefined)
