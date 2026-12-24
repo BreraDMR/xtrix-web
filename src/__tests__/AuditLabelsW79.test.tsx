@@ -15,7 +15,7 @@ const API_EVENT_CATALOG = [
   'visit.repriced', 'visit.price_corrected', 'visit.settlement_entry_recorded', 'visit.tip_changed',
   'visit.created', 'visit.updated', 'visit.moved', 'visit.cancelled', 'visit.deleted', 'visit.restored',
   'visit.no_show', 'visit.no_show_reverted', 'client.no_show_rule_applied', 'client.online_booking_blocked',
-  'client.online_booking_unblocked', 'payment.paid', 'payment.failed', 'payment.refunded',
+  'client.online_booking_unblocked', 'client.deposit_required', 'client.deposit_unrequired', 'payment.paid', 'payment.failed', 'payment.refunded',
   'questionnaire.submitted', 'client.updated', 'client.erased', 'business.legacy_visit_currency_confirmed',
   'business.owner_added', 'business.owner_removed', 'business.super_owner_changed',
 ]

@@ -17,7 +17,7 @@ vi.mock('../hooks/useFeatures', async (original) => ({
 
 const note: ClientNoteOut = { id: 7, client_id: 5, business_id: 1, author_id: 1,
   author_name: 'Team Member', body: 'Saved team note', created_at: '2026-10-22T10:00:00Z', updated_at: '2026-10-22T10:00:00Z' }
-const profile: ClientProfileOut = { client_id: 5, tags: ['VIP'], preferences: 'Likes tea', online_booking_blocked: false }
+const profile: ClientProfileOut = { client_id: 5, tags: ['VIP'], preferences: 'Likes tea', online_booking_blocked: false, deposit_required: false }
 
 // what /businesses/me/roles/mine says about the clients section; null = the call fails
 let clients: 'view' | 'edit' | null
