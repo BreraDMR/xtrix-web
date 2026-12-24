@@ -2,12 +2,12 @@ import { describe, it, expect, beforeEach, vi } from 'vitest'
 import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import BoardPage from '../pages/board/BoardPage'
-import { dropIndex, filterTasks, moveTask, type BoardTask } from '../pages/board/board'
+import { dropIndex, filterTasks, moveTask, shownColumn, type BoardTask } from '../pages/board/board'
 
 function task(id: number, status: BoardTask['status'], position: number, extra: Partial<BoardTask> = {}): BoardTask {
   return {
     id, number: id, title: `Task ${id}`, details: '', assignee: 'damir', date: null, status, topic: 'backend',
-    position, comments_count: 0, ...extra,
+    priority: 'medium', created_by: null, position, comments_count: 0, ...extra,
   }
 }
 
@@ -28,24 +28,55 @@ describe('board logic', () => {
     expect(titles(moveTask(tasks, 3, 'todo', 0), 'todo')).toEqual(['Task 3', 'Task 1', 'Task 2'])
   })
 
-  it('maps a drop in a filtered column onto the whole column', () => {
-    // whole column a b c d, only b and d are visible; dropping x before d lands right before d
-    expect(dropIndex([1, 2, 3, 4], [2, 4], 1)).toBe(3)
-    expect(dropIndex([1, 2, 3, 4], [2, 4], 0)).toBe(1)
-    expect(dropIndex([1, 2, 3, 4], [2, 4], 2)).toBe(4)
-    expect(dropIndex([], [], 0)).toBe(0)
+  it('keeps rush on top in both orders and sorts the rest by priority or by hand', () => {
+    const tasks = [
+      task(1, 'todo', 0, { priority: 'low' }), task(2, 'todo', 1), task(3, 'todo', 2, { priority: 'high' }),
+      task(4, 'todo', 3, { priority: 'rush' }),
+    ]
+    expect(shownColumn(tasks, 'todo', 'priority').map(t => t.id)).toEqual([4, 3, 2, 1])
+    expect(shownColumn(tasks, 'todo', 'manual').map(t => t.id)).toEqual([4, 1, 2, 3])
   })
 
-  it('filters by mine, topic and text including the XT number', () => {
+  it('leaves finished work in the order it was finished', () => {
+    const tasks = [task(1, 'done', 0, { priority: 'low' }), task(2, 'done', 1, { priority: 'rush' })]
+    expect(shownColumn(tasks, 'done', 'priority').map(t => t.id)).toEqual([1, 2])
+  })
+
+  it('maps a drop in a filtered column onto the whole column', () => {
+    // whole column a b c d, only b and d are visible; dropping x before d lands right before d
+    const full = [1, 2, 3, 4].map((id, i) => task(id, 'todo', i))
+    const card = task(9, 'done', 0)
+    const seen = [full[1], full[3]]
+    expect(dropIndex(full, seen, 1, card, 'manual')).toBe(3)
+    expect(dropIndex(full, seen, 0, card, 'manual')).toBe(1)
+    expect(dropIndex(full, seen, 2, card, 'manual')).toBe(4)
+    expect(dropIndex([], [], 0, card, 'manual')).toBe(0)
+  })
+
+  it('places a card among its own priority when the column is sorted by it', () => {
+    // by hand: low, medium a, medium b; shown: medium a, medium b, low
+    const low = task(1, 'todo', 0, { priority: 'low' })
+    const a = task(2, 'todo', 1)
+    const b = task(3, 'todo', 2)
+    const card = task(9, 'done', 0)
+    expect(dropIndex([low, a, b], [a, b, low], 1, card, 'priority')).toBe(2)
+    expect(dropIndex([low, a, b], [a, b, low], 2, card, 'priority')).toBe(3)
+    // dropped below everything it still goes after the last medium, not after low
+    expect(dropIndex([low, a, b], [a, b, low], 3, card, 'priority')).toBe(3)
+  })
+
+  it('filters by owner, topic and text including the XT number', () => {
     const tasks = [
       task(1, 'todo', 0, { assignee: 'alex', topic: 'web', title: 'Header' }),
       task(2, 'todo', 1, { title: 'Payroll', details: 'Bonus rules', topic: 'money' }),
       task(123, 'done', 0, { title: 'Old one' }),
+      task(5, 'todo', 2, { topic: null, title: 'Bare', assignee: 'alex' }),
     ]
-    expect(filterTasks(tasks, { mine: true, me: 'damir', topic: '', query: '' }).map(t => t.id)).toEqual([2, 123])
-    expect(filterTasks(tasks, { mine: false, me: 'damir', topic: 'web', query: '' }).map(t => t.id)).toEqual([1])
-    expect(filterTasks(tasks, { mine: false, me: 'damir', topic: '', query: 'bonus' }).map(t => t.id)).toEqual([2])
-    expect(filterTasks(tasks, { mine: false, me: 'damir', topic: '', query: 'xt-123' }).map(t => t.id)).toEqual([123])
+    expect(filterTasks(tasks, { who: 'damir', topic: '', query: '' }).map(t => t.id)).toEqual([2, 123])
+    expect(filterTasks(tasks, { who: '', topic: 'web', query: '' }).map(t => t.id)).toEqual([1])
+    expect(filterTasks(tasks, { who: '', topic: '', query: 'bonus' }).map(t => t.id)).toEqual([2])
+    expect(filterTasks(tasks, { who: '', topic: '', query: 'xt-123' }).map(t => t.id)).toEqual([123])
+    expect(filterTasks(tasks, { who: '', topic: 'none', query: '' }).map(t => t.id)).toEqual([5])
   })
 })
 
@@ -60,7 +91,18 @@ describe('BoardPage', () => {
     expect(screen.getByRole('button', { name: 'Войти' })).toBeInTheDocument()
   })
 
-  it('shows only my cards when asked and remembers it', async () => {
+  it('takes a typed login, there is no list of people to pick from', async () => {
+    const fetched = vi.spyOn(globalThis, 'fetch').mockResolvedValue(new Response('{}', { status: 401 }))
+    render(<BoardPage />)
+    expect(screen.queryByRole('combobox')).not.toBeInTheDocument()
+    await userEvent.type(screen.getByLabelText('Логин'), ' Alex ')
+    await userEvent.type(screen.getByLabelText('Пароль'), 'secret')
+    await userEvent.click(screen.getByRole('button', { name: 'Войти' }))
+    expect(await screen.findByRole('alert')).toHaveTextContent('Неверный логин или пароль')
+    expect(JSON.parse(String(fetched.mock.calls[0][1]?.body))).toEqual({ username: 'alex', password: 'secret' })
+  })
+
+  it('shows one person's cards when asked and remembers it', async () => {
     localStorage.setItem('xtrix-board', JSON.stringify({ token: 't', username: 'damir' }))
     const tasks = [
       task(1, 'todo', 0, { title: 'Mine' }),
@@ -71,10 +113,10 @@ describe('BoardPage', () => {
     const todo = await screen.findByRole('region', { name: /To Do/ })
     expect(await within(todo).findByText('Alex card')).toBeInTheDocument()
     expect(within(todo).getByText('XT-1')).toBeInTheDocument()
-    await userEvent.click(screen.getByRole('button', { name: 'Только мои' }))
+    await userEvent.click(screen.getByRole('button', { name: 'Дамир' }))
     expect(within(todo).queryByText('Alex card')).not.toBeInTheDocument()
     expect(within(todo).getByText('Mine')).toBeInTheDocument()
-    expect(JSON.parse(localStorage.getItem('xtrix-board-filters') || '{}').mine).toBe(true)
+    expect(JSON.parse(localStorage.getItem('xtrix-board-filters') || '{}').who).toBe('damir')
   })
 
   it('shows the last 50 done cards and more on request', async () => {
@@ -87,5 +129,21 @@ describe('BoardPage', () => {
     expect(within(done).queryByText('Task 51')).not.toBeInTheDocument()
     await userEvent.click(within(done).getByRole('button', { name: /Показать ещё/ }))
     expect(within(done).getByText('Task 60')).toBeInTheDocument()
+  })
+
+  it('shows the history of a card', async () => {
+    localStorage.setItem('xtrix-board', JSON.stringify({ token: 't', username: 'damir' }))
+    const events = [
+      { id: 1, author: 'damir', created_at: '2026-12-24T20:00:00Z', field: 'created', old: null, new: null },
+      { id: 2, author: 'dezhurny', created_at: '2026-12-24T21:00:00Z', field: 'status', old: 'todo', new: 'in_testing' },
+    ]
+    vi.spyOn(globalThis, 'fetch').mockImplementation(async url => new Response(JSON.stringify(
+      String(url).endsWith('/history') ? { events } : String(url).endsWith('/comments') ? { comments: [] }
+        : { tasks: [task(1, 'todo', 0, { title: 'Logged' })] }), { status: 200 }))
+    render(<BoardPage />)
+    await userEvent.click(await screen.findByText('Logged'))
+    const history = await screen.findByRole('region', { name: 'История' })
+    expect(await within(history).findByText(/колонка: To Do → In Testing/)).toBeInTheDocument()
+    expect(within(history).getByText(/Дежурный/)).toBeInTheDocument()
   })
 })
