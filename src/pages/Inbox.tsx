@@ -90,6 +90,7 @@ export default function Inbox() {
     try {
       const { data } = await request()
       if (data.error === 'instagram_window_closed') setError(t('inbox.instagramWindowClosed'))
+      else if (data.error === 'tg_business_window_closed') setError(t('inbox.tgBusinessWindowClosed'))
       else if (data.status !== 'sent') setError(`${t('inbox.notSent')} ${data.error ?? data.status}`)
       setText('')
       setEditing(null)

@@ -98,6 +98,22 @@ export default function ChannelAccountsCard() {
     }
   }
 
+  // C11: the owner's own Telegram account connected to the salon's bot
+  const business = async (account: Account, accept: boolean) => {
+    setBusy(true)
+    setError('')
+    setNotice('')
+    try {
+      if (accept) await api.post(`/channels/accounts/${account.id}/telegram-business/accept`)
+      else await api.delete(`/channels/accounts/${account.id}/telegram-business`)
+      await refresh()
+    } catch (err) {
+      setError(apiErrorMessage(err, t('channels.business.failed')))
+    } finally {
+      setBusy(false)
+    }
+  }
+
   const remove = async (account: Account) => {
     setBusy(true)
     setError('')
@@ -148,6 +164,10 @@ export default function ChannelAccountsCard() {
                     <Input id={`channel-verify-${account.id}`} readOnly value={account.webhook_verify_token}
                       onFocus={(event) => event.currentTarget.select()} />
                   </div>
+                )}
+                {account.channel === 'telegram' && (
+                  <TelegramBusiness account={account} busy={busy} onAccept={() => business(account, true)}
+                    onForget={() => business(account, false)} />
                 )}
                 {account.channel === 'whatsapp' && account.provider === 'twilio' && (
                   <WhatsAppTemplatesForm account={account} onSaved={refresh} />
@@ -214,5 +234,34 @@ export default function ChannelAccountsCard() {
       {notice && <p role="status" className="mt-3 text-sm text-[var(--workspace-muted)]">{notice}</p>}
       {error && <p role="alert" className="mt-3 text-sm text-[var(--tint-red-ink)]">{error}</p>}
     </Card>
+  )
+}
+
+function TelegramBusiness({ account, busy, onAccept, onForget }: {
+  account: Account, busy: boolean, onAccept: () => void, onForget: () => void
+}) {
+  const { t } = useTranslation()
+  const business = account.telegram_business
+  if (!business) {
+    return <p className="mt-2 text-xs text-[var(--workspace-muted)]">{t('channels.business.howTo')}</p>
+  }
+  const who = business.username ? `${business.name} (@${business.username})` : business.name
+  return (
+    <div className="mt-2 grid gap-2 rounded-md bg-[var(--workspace-accent-soft)] p-2 text-sm">
+      <p className="text-[var(--workspace-ink)]">
+        {t(business.status === 'pending' ? 'channels.business.pending' : 'channels.business.active').replace('{who}', who)}
+      </p>
+      {business.status === 'active' && !business.can_reply && (
+        <p className="text-xs text-[var(--tint-red-ink)]">{t('channels.business.cannotReply')}</p>
+      )}
+      <div className="flex gap-2">
+        {business.status === 'pending' && (
+          <Button variant="secondary" disabled={busy} onClick={onAccept}>{t('channels.business.accept')}</Button>
+        )}
+        <Button variant="quiet" disabled={busy} onClick={onForget}>
+          {t(business.status === 'pending' ? 'channels.business.reject' : 'channels.business.disconnect')}
+        </Button>
+      </div>
+    </div>
   )
 }
