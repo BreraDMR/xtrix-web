@@ -10,6 +10,8 @@ import QueryError from '../components/QueryError'
 import TablePagination from '../components/TablePagination'
 import { INTL_LOCALE } from '../components/booking/intl'
 import { useMyBusiness } from '../hooks/useMyBusiness'
+import { useMyPermissions } from '../hooks/useMyPermissions'
+import { useAuthStore } from '../store/authStore'
 import { useTranslation } from '../hooks/useTranslation'
 import type { TranslationKey } from '../i18n/translations'
 import Button from '../ui/Button'
@@ -131,6 +133,11 @@ export default function Campaigns() {
   const { t, locale } = useTranslation()
   const queryClient = useQueryClient()
   const { data: business } = useMyBusiness()
+  // W50: staff whose role has campaigns at "view" read campaigns, previews and stats, but change nothing
+  const { user } = useAuthStore()
+  const isStaff = user?.role === 'employee' || (user?.role === 'specialist' && !!user.employer_id)
+  const permissions = useMyPermissions(user?.id, isStaff).data
+  const readOnly = isStaff && permissions?.sections.campaigns !== 'edit'
   const builtinSegments = useBuiltinSegments()
   const savedSegments = useSavedSegments()
   // a campaign to a segment carries the list's filters; say them in words
@@ -406,7 +413,7 @@ export default function Campaigns() {
             {t('campaigns.description')}
           </p>
         </div>
-        <Button onClick={openCreate}>{t('campaigns.new')}</Button>
+        {!readOnly && <Button onClick={openCreate}>{t('campaigns.new')}</Button>}
       </header>
 
       {campaigns.length === 0 && page === 1 ? (
@@ -500,7 +507,7 @@ export default function Campaigns() {
                       {t('campaigns.subject')}: {campaign.subject}
                     </p>
                   </div>
-                  {(campaign.status === 'draft' || campaign.status === 'confirmed') && (
+                  {!readOnly && (campaign.status === 'draft' || campaign.status === 'confirmed') && (
                     <Button variant="secondary" onClick={() => openEdit(campaign)}>
                       {t('campaigns.edit')}
                     </Button>
@@ -622,7 +629,7 @@ export default function Campaigns() {
                       </p>
                     )}
 
-                    <div className="flex flex-col gap-2 border-t border-slate-200 pt-3 sm:flex-row sm:flex-wrap dark:border-gray-700">
+                    {!readOnly && <div className="flex flex-col gap-2 border-t border-slate-200 pt-3 sm:flex-row sm:flex-wrap dark:border-gray-700">
                       {campaign.status === 'draft' && (
                         <Button
                           onClick={() => {
@@ -656,7 +663,7 @@ export default function Campaigns() {
                           {t('campaigns.cancel')}
                         </Button>
                       )}
-                    </div>
+                    </div>}
                   </div>
                 )}
               </Card>
