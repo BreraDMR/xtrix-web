@@ -32,7 +32,9 @@ import Inbox from './pages/Inbox'
 import Waitlist from './pages/Waitlist'
 import Campaigns from './pages/Campaigns'
 import AuditLog from './pages/AuditLog'
+import { useAuthStore } from './store/authStore'
 import PlatformStats from './pages/PlatformStats'
+import PlatformShell from './components/platform/PlatformShell'
 import ImportWizard from './components/import/ImportWizard'
 import Privacy from './pages/Privacy'
 import Unsubscribe from './pages/Unsubscribe'
@@ -60,6 +62,12 @@ import { LegacyRedirect, ParameterizedLegacyRedirect } from './utils/routing'
 
 // internal task board for the developers, loaded only on its own page
 const BoardPage = lazy(() => import('./pages/board/BoardPage'))
+
+// a platform admin has no salon: the project statistics are their whole workspace, whatever the address
+function Workspace() {
+  const isAdmin = useAuthStore((state) => state.user?.role === 'admin')
+  return isAdmin ? <PlatformShell /> : <Layout />
+}
 
 function App() {
   useTheme()
@@ -130,7 +138,7 @@ function App() {
           path="/app"
           element={
             <PrivateRoute>
-              <Layout />
+              <Workspace />
             </PrivateRoute>
           }
         >
