@@ -1376,6 +1376,8 @@ export type TranslationKey =
   | 'salary.paymentMethod.other'
   | 'salary.allMethods'
   | 'salary.transfer'
+  | 'salary.markPaid'
+  | 'salary.deletePaymentConfirm'
   | 'salary.remainingAmount'
   | 'salary.exceedsRemaining'
   | 'salary.paymentNotes'
@@ -5243,6 +5245,8 @@ const translations: Record<TranslationKey, Record<Locale, string>> = {
   'salary.paymentMethod.other': { en: 'Other', ru: 'Другое', cs: 'Jiné', pl: 'Inne', de: 'Sonstige' },
   'salary.allMethods': { en: 'All Methods', ru: 'Все методы', cs: 'Všechny způsoby platby', pl: 'Wszystkie metody płatności', de: 'Alle Zahlungsarten' },
   'salary.transfer': { en: 'Transfer', ru: 'Перевод', cs: 'Převod', pl: 'Przelew', de: 'Überweisung' },
+  "salary.markPaid": {"en": "Mark as paid", "ru": "Отметить выплаченной", "cs": "Označit jako vyplacené", "pl": "Oznacz jako wypłacone", "de": "Als ausgezahlt markieren"},
+  "salary.deletePaymentConfirm": {"en": "Delete this pending payout? The employee's balance goes back up by its amount.", "ru": "Удалить эту ожидающую выплату? Остаток к выплате сотруднику вырастет на её сумму.", "cs": "Smazat tuto čekající výplatu? Zůstatek k výplatě se zvýší o její částku.", "pl": "Usunąć tę oczekującą wypłatę? Kwota do wypłaty wzrośnie o jej wartość.", "de": "Diese ausstehende Auszahlung löschen? Der offene Betrag steigt um ihren Betrag."},
   'salary.remainingAmount': { en: 'Remaining Amount', ru: 'Остаток к выплате', cs: 'Zbývající částka', pl: 'Pozostała kwota', de: 'Restbetrag' },
   'salary.exceedsRemaining': { en: 'Amount exceeds remaining amount', ru: 'Сумма превышает остаток', cs: 'Částka překračuje zbývající částku', pl: 'Kwota przekracza pozostałą kwotę', de: 'Der Betrag übersteigt den Restbetrag' },
   'salary.paymentNotes': { en: 'Payment notes', ru: 'Дополнительная информация о выплате', cs: 'Poznámky k platbě', pl: 'Notatki do płatności', de: 'Notizen zur Zahlung' },
