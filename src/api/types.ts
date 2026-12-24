@@ -18,6 +18,7 @@ export type AttendanceStats = Schema<'AttendanceStats'>
 export type ClientNoteOut = Schema<'ClientNoteOut'>
 export type ClientProfileOut = Schema<'ClientProfileOut'>
 export type QuestionnaireAttachmentOut = Schema<'QuestionnaireAttachmentOut'>
+export type QuestionnaireAttachmentUploadOut = Schema<'QuestionnaireAttachmentUploadOut'>
 export type UserOut = Schema<'UserOut'>
 export type UserMeOut = Schema<'UserMeOut'>
 export type TokenResponse = Schema<'TokenResponse'>

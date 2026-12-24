@@ -2650,6 +2650,15 @@ export type TranslationKey =
   | 'questionnairePage.validUntil'
   | 'questionnairePage.draftHint'
   | 'questionnairePage.healthConsent'
+  | 'questionnaireUploads.title'
+  | 'questionnaireUploads.hint'
+  | 'questionnaireUploads.pick'
+  | 'questionnaireUploads.needConsent'
+  | 'questionnaireUploads.wrongType'
+  | 'questionnaireUploads.tooLarge'
+  | 'questionnaireUploads.tooMany'
+  | 'questionnaireUploads.uploading'
+  | 'questionnaireUploads.failed'
   | 'questionnairePage.error.consentRequired'
   | 'questionnairePage.required'
   | 'questionnairePage.yes'
@@ -6968,6 +6977,69 @@ const translations: Record<TranslationKey, Record<Locale, string>> = {
   },
   'questionnairePage.version': { en: 'Version', ru: 'Версия', cs: 'Verze', pl: 'Wersja', de: 'Version' },
   'questionnairePage.validUntil': { en: 'Valid until', ru: 'Действует до', cs: 'Platný do', pl: 'Ważny do', de: 'Gültig bis' },
+  'questionnaireUploads.title': {
+    en: 'Files (optional)',
+    ru: 'Файлы (необязательно)',
+    cs: 'Soubory (nepovinné)',
+    pl: 'Pliki (opcjonalnie)',
+    de: 'Dateien (optional)',
+  },
+  'questionnaireUploads.hint': {
+    en: 'Photos or documents for the salon: images and PDF, at most 5 files of 10 MB each.',
+    ru: 'Фото или документы для салона: изображения и PDF, не больше 5 файлов по 10 МБ.',
+    cs: 'Fotky nebo dokumenty pro salon: obrázky a PDF, nejvýše 5 souborů po 10 MB.',
+    pl: 'Zdjęcia lub dokumenty dla salonu: obrazy i PDF, najwyżej 5 plików po 10 MB.',
+    de: 'Fotos oder Dokumente für den Salon: Bilder und PDF, höchstens 5 Dateien mit je 10 MB.',
+  },
+  'questionnaireUploads.pick': {
+    en: 'Attach files',
+    ru: 'Приложить файлы',
+    cs: 'Přiložit soubory',
+    pl: 'Dołącz pliki',
+    de: 'Dateien anhängen',
+  },
+  'questionnaireUploads.needConsent': {
+    en: 'Tick the consent above to attach files.',
+    ru: 'Чтобы приложить файлы, отметьте согласие выше.',
+    cs: 'Pro přiložení souborů zaškrtněte souhlas výše.',
+    pl: 'Aby dołączyć pliki, zaznacz zgodę powyżej.',
+    de: 'Bitte stimmen Sie oben zu, um Dateien anzuhängen.',
+  },
+  'questionnaireUploads.wrongType': {
+    en: 'only JPEG, PNG, WebP or PDF files can be attached.',
+    ru: 'можно приложить только JPEG, PNG, WebP или PDF.',
+    cs: 'lze přiložit jen JPEG, PNG, WebP nebo PDF.',
+    pl: 'można dołączyć tylko JPEG, PNG, WebP lub PDF.',
+    de: 'nur JPEG, PNG, WebP oder PDF können angehängt werden.',
+  },
+  'questionnaireUploads.tooLarge': {
+    en: 'a file can be up to 10 MB.',
+    ru: 'файл может быть не больше 10 МБ.',
+    cs: 'soubor může mít nejvýše 10 MB.',
+    pl: 'plik może mieć najwyżej 10 MB.',
+    de: 'eine Datei darf höchstens 10 MB groß sein.',
+  },
+  'questionnaireUploads.tooMany': {
+    en: 'At most 5 files can be attached.',
+    ru: 'Можно приложить не больше 5 файлов.',
+    cs: 'Lze přiložit nejvýše 5 souborů.',
+    pl: 'Można dołączyć najwyżej 5 plików.',
+    de: 'Es können höchstens 5 Dateien angehängt werden.',
+  },
+  'questionnaireUploads.uploading': {
+    en: 'Uploading…',
+    ru: 'Загружаем…',
+    cs: 'Nahráváme…',
+    pl: 'Przesyłanie…',
+    de: 'Wird hochgeladen…',
+  },
+  'questionnaireUploads.failed': {
+    en: 'The file could not be uploaded. Try again.',
+    ru: 'Файл не загрузился. Попробуйте ещё раз.',
+    cs: 'Soubor se nepodařilo nahrát. Zkuste to znovu.',
+    pl: 'Nie udało się przesłać pliku. Spróbuj ponownie.',
+    de: 'Die Datei konnte nicht hochgeladen werden. Bitte erneut versuchen.',
+  },
   'questionnairePage.healthConsent': {
     en: 'I agree that the salon processes the data from this questionnaire, including health data, to provide the service. I can withdraw this consent at any time by contacting the salon.',
     ru: 'Даю согласие салону на обработку данных из этой анкеты, включая данные о здоровье, для оказания услуги. Согласие можно в любой момент отозвать, обратившись в салон.',

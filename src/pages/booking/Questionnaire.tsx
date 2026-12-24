@@ -10,6 +10,7 @@ import SalonPaused from '../../components/public/SalonPaused'
 import LoadingSpinner from '../../components/LoadingSpinner'
 import FormError from '../../components/FormError'
 import SignaturePad from '../../components/questionnaires/SignaturePad'
+import QuestionnaireUploads from '../../components/questionnaires/QuestionnaireUploads'
 import { INTL_LOCALE } from '../../components/booking/intl'
 import { useTranslation } from '../../hooks/useTranslation'
 import type { TranslationKey } from '../../i18n/translations'
@@ -595,6 +596,8 @@ function QuestionnaireSession({ token }: { token: string | null }) {
             </label>
             {consentMissing && <FormError message={t('questionnairePage.error.consentRequired')} />}
           </div>
+
+          <QuestionnaireUploads token={token} enabled={consent} />
 
           {submitError && (
             <div role="alert">
