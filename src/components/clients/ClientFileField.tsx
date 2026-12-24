@@ -73,7 +73,7 @@ export default function ClientFileField({ clientId, field, value, canEdit, onCha
   })
 
   const remove = () => {
-    if (!file || !window.confirm(`${t('clientFields.fileRemove')}: ${file.filename}?`)) return
+    if (!file || !window.confirm(t('clientFields.fileRemoveConfirm').replace('{name}', file.filename))) return
     void run(async () => {
       await api.delete(base)
       onChange(field.id, null)

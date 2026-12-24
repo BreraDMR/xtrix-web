@@ -75,6 +75,7 @@ export type TranslationKey =
   | 'clientFields.fileReplace'
   | 'clientFields.fileDownload'
   | 'clientFields.fileRemove'
+  | 'clientFields.fileRemoveConfirm'
   | 'clientFields.fileNone'
   | 'clientFields.fileHint'
   | 'clientFields.fileTooLarge'
@@ -9430,6 +9431,7 @@ const translations: Record<TranslationKey, Record<Locale, string>> = {
   "clientFields.fileReplace": {"en": "Replace", "ru": "Заменить", "cs": "Nahradit", "pl": "Zastąp", "de": "Ersetzen"},
   "clientFields.fileDownload": {"en": "Download", "ru": "Скачать", "cs": "Stáhnout", "pl": "Pobierz", "de": "Herunterladen"},
   "clientFields.fileRemove": {"en": "Remove file", "ru": "Убрать файл", "cs": "Odebrat soubor", "pl": "Usuń plik", "de": "Datei entfernen"},
+  "clientFields.fileRemoveConfirm": {"en": "Remove the file “{name}”? It cannot be restored.", "ru": "Убрать файл «{name}»? Восстановить его будет нельзя.", "cs": "Odebrat soubor „{name}“? Nepůjde obnovit.", "pl": "Usunąć plik „{name}”? Nie da się go przywrócić.", "de": "Datei „{name}“ entfernen? Sie kann nicht wiederhergestellt werden."},
   "clientFields.fileNone": {"en": "No file", "ru": "Файла нет", "cs": "Bez souboru", "pl": "Brak pliku", "de": "Keine Datei"},
   "clientFields.fileHint": {"en": "JPEG, PNG, WebP or PDF, up to 10 MB", "ru": "JPEG, PNG, WebP или PDF, до 10 МБ", "cs": "JPEG, PNG, WebP nebo PDF, do 10 MB", "pl": "JPEG, PNG, WebP lub PDF, do 10 MB", "de": "JPEG, PNG, WebP oder PDF, bis 10 MB"},
   "clientFields.fileTooLarge": {"en": "The file is larger than 10 MB", "ru": "Файл больше 10 МБ", "cs": "Soubor je větší než 10 MB", "pl": "Plik jest większy niż 10 MB", "de": "Die Datei ist größer als 10 MB"},
