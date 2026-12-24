@@ -25,7 +25,7 @@ export const TOPICS: { id: Topic; label: string; color: string }[] = [
   { id: 'ai', label: 'ИИ', color: 'var(--chart-4)' },
   { id: 'money', label: 'Деньги и оплата', color: 'var(--tint-green-ink)' },
   { id: 'legal', label: 'Юридическое', color: 'var(--tint-red-ink)' },
-  { id: 'infra', label: 'Сервер и релизы', color: 'var(--chart-muted)' },
+  { id: 'infra', label: 'Сервер и релизы', color: 'var(--workspace-muted)' },
   { id: 'business', label: 'Бизнес и регистрации', color: 'var(--tint-pink-ink)' },
 ]
 

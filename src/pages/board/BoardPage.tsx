@@ -164,18 +164,18 @@ function Board({ session, onSignOut }: { session: Session; onSignOut: () => void
     {error && <p role="alert" className="px-4 pt-2 text-sm text-[var(--tint-red-ink)]">{error}</p>}
     {tasks === null && !error && <p className="p-4 text-sm text-[var(--workspace-muted)]">Загрузка…</p>}
     {tasks !== null && <DragDropContext onDragEnd={onDragEnd}>
-      <div className="flex min-h-0 flex-1 snap-x gap-3 overflow-x-auto p-3">
+      <div className="flex min-h-0 flex-1 snap-x gap-3 overflow-x-auto p-3 [scrollbar-color:var(--workspace-control)_transparent] [scrollbar-width:thin]">
         {COLUMNS.map(column => {
           const cards = columnCards(column.id)
           const total = sortedColumn(visible, column.id).length
           return <section key={column.id} aria-label={`${column.title} (${total})`}
-            className="flex w-[17rem] shrink-0 snap-start flex-col rounded-[var(--radius-card,12px)] bg-[var(--workspace-subtle)]">
+            className="flex w-[17rem] shrink-0 snap-start flex-col rounded-[var(--radius-card,12px)] bg-[var(--workspace-fill)]">
             <h2 className="px-3 pb-1 pt-3 text-sm font-semibold">
               {column.title} <span className="font-normal text-[var(--workspace-muted)]">{total}</span>
             </h2>
             <Droppable droppableId={column.id}>
               {provided => <div ref={provided.innerRef} {...provided.droppableProps}
-                className="min-h-16 flex-1 space-y-2 overflow-y-auto px-2 pb-2">
+                className="min-h-16 flex-1 space-y-2 overflow-y-auto px-2 pb-2 [scrollbar-color:var(--workspace-control)_transparent] [scrollbar-width:thin]">
                 {cards.map((card, index) => <Draggable key={card.id} draggableId={String(card.id)} index={index}>
                   {drag => <div ref={drag.innerRef} {...drag.draggableProps} {...drag.dragHandleProps}>
                     <Card task={card} onOpen={() => setEditing(card)} />
