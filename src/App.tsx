@@ -72,6 +72,9 @@ const VisitorRegister = lazy(() => import('./pages/visitor/VisitorAuth').then((m
 const VisitorResetPassword = lazy(() => import('./pages/visitor/VisitorAuth').then((m) => ({ default: m.VisitorResetPassword })))
 const VisitorSignup = lazy(() => import('./pages/visitor/VisitorAuth').then((m) => ({ default: m.VisitorSignup })))
 
+// internal task board for the developers, loaded only on its own page
+const BoardPage = lazy(() => import('./pages/board/BoardPage'))
+
 function App() {
   useTheme()
   return (
@@ -114,6 +117,7 @@ function App() {
         <Route path="/unsubscribe" element={<Unsubscribe />} />
         <Route path="/review" element={<ReviewPage />} />
         <Route path="/privacy" element={<Privacy />} />
+        <Route path="/dashboard" element={<Suspense fallback={null}><BoardPage /></Suspense>} />
 
         {/* Legacy CRM routes redirecting to /app/... while preserving query and hash */}
         <Route path="/clients" element={<LegacyRedirect target="/app/clients" />} />
