@@ -225,6 +225,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/analytics/salons-summary": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Visits, revenue and new clients of every salon of the owner
+         * @description R25 (I2): the owner's (or co-owner's) salons side by side; staff see only their own salon's reports.
+         */
+        get: operations["get_salons_summary_analytics_salons_summary_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/analytics/services-specialists": {
         parameters: {
             query?: never;
@@ -16115,6 +16135,13 @@ export interface components {
             /** Tips Share */
             tips_share?: number | null;
         };
+        /** SalonMoney */
+        SalonMoney: {
+            /** Amount */
+            amount: string;
+            /** Currency */
+            currency: string;
+        };
         /** SalonOwnerAdd */
         SalonOwnerAdd: {
             /** Email */
@@ -16262,6 +16289,55 @@ export interface components {
             roles: components["schemas"]["SalonRoleOut"][];
             /** Sections */
             sections: string[];
+        };
+        /** SalonSummaryNumbers */
+        SalonSummaryNumbers: {
+            /** New Clients */
+            new_clients: number;
+            /** Revenue */
+            revenue: components["schemas"]["SalonMoney"][];
+            visits: components["schemas"]["SalonVisitCounts"];
+        };
+        /** SalonSummaryRow */
+        SalonSummaryRow: {
+            /** Active */
+            active: boolean;
+            /** Id */
+            id: number;
+            /** Name */
+            name: string;
+            /** New Clients */
+            new_clients: number;
+            /** Revenue */
+            revenue: components["schemas"]["SalonMoney"][];
+            visits: components["schemas"]["SalonVisitCounts"];
+        };
+        /** SalonVisitCounts */
+        SalonVisitCounts: {
+            /** Cancelled */
+            cancelled: number;
+            /** Completed */
+            completed: number;
+            /** No Show */
+            no_show: number;
+            /** Total */
+            total: number;
+        };
+        /** SalonsSummaryResponse */
+        SalonsSummaryResponse: {
+            /**
+             * Date From
+             * Format: date
+             */
+            date_from: string;
+            /**
+             * Date To
+             * Format: date
+             */
+            date_to: string;
+            /** Salons */
+            salons: components["schemas"]["SalonSummaryRow"][];
+            totals: components["schemas"]["SalonSummaryNumbers"];
         };
         /** SandboxPaymentOutcomeIn */
         SandboxPaymentOutcomeIn: {
@@ -19835,6 +19911,42 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["RetentionMetricsResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_salons_summary_analytics_salons_summary_get: {
+        parameters: {
+            query?: {
+                /** @description First day, in each salon's time zone; default 29 days ago */
+                date_from?: string | null;
+                /** @description Last day (inclusive), at most 366 days after date_from */
+                date_to?: string | null;
+            };
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SalonsSummaryResponse"];
                 };
             };
             /** @description Validation Error */

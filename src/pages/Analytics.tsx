@@ -12,6 +12,7 @@ import LoadingSpinner from '../components/LoadingSpinner'
 import AttendanceStats from '../components/AttendanceStats'
 import SourcesPlanPanel from '../components/analytics/SourcesPlanPanel'
 import StaffLoadPanel from '../components/analytics/StaffLoadPanel'
+import SalonsSummaryPanel from '../components/analytics/SalonsSummaryPanel'
 import BookingFunnelPanel from '../components/analytics/BookingFunnelPanel'
 import Tabs from '../ui/Tabs'
 import StatusBadge from '../ui/StatusBadge'
@@ -19,7 +20,7 @@ import { useBusinessCurrency } from '../hooks/useBusinessCurrency'
 import { formatCurrency } from '../utils/currency'
 import { dayEnd, dayStart, today } from '../utils/dates'
 
-type TabType = 'retention' | 'cohorts' | 'trends' | 'forecast' | 'services' | 'insights' | 'benchmarks' | 'sources' | 'staffLoad'
+type TabType = 'retention' | 'cohorts' | 'trends' | 'forecast' | 'services' | 'insights' | 'benchmarks' | 'sources' | 'staffLoad' | 'salons'
 
 export default function Analytics() {
   const fid = useId()
@@ -31,6 +32,13 @@ export default function Analytics() {
   const isStaff = user?.role === 'employee' || (user?.role === 'specialist' && !!user.employer_id)
   const permissions = useMyPermissions(user?.id, isStaff).data
   const seesMoney = !isStaff || (!!permissions && !permissions.hide_amounts && (permissions.sections.money ?? 'none') !== 'none')
+  // R25: only an owner of two or more salons gets the summary across them
+  const isOwner = user?.role === 'business_owner'
+  const ownsSeveral = (useQuery({
+    queryKey: ['businesses-mine'],
+    queryFn: async () => (await api.get<{ id: number }[]>('/businesses/mine')).data,
+    enabled: isOwner,
+  }).data?.length ?? 0) > 1
   const [dateFrom, setDateFrom] = useState<string>(() => {
     const now = new Date()
     return today(new Date(now.getFullYear(), now.getMonth() - 3, 1))
@@ -59,6 +67,7 @@ export default function Analytics() {
       { id: 'sources' as const, label: t('sources.tab') },
     ] : []),
     { id: 'staffLoad', label: t('staffLoad.tab') },
+    ...(ownsSeveral ? [{ id: 'salons' as const, label: t('salonsSummary.tab') }] : []),
   ]
   const activeTab: TabType = tabs.some(({ id }) => id === tabChoice) ? tabChoice : 'retention'
 
@@ -156,7 +165,7 @@ export default function Analytics() {
       <Tabs tabs={tabs} value={activeTab} onChange={setActiveTab} label={t('analytics.title')} />
 
       {}
-      {(activeTab === 'retention' || activeTab === 'cohorts' || activeTab === 'services' || activeTab === 'sources' || activeTab === 'staffLoad') && (
+      {(activeTab === 'retention' || activeTab === 'cohorts' || activeTab === 'services' || activeTab === 'sources' || activeTab === 'staffLoad' || activeTab === 'salons') && (
         <div className="ui-card p-4 rounded-lg mb-6">
           <div className="flex flex-wrap gap-4 items-end">
             <div>
@@ -522,6 +531,7 @@ export default function Analytics() {
 
       {}
       {activeTab === 'staffLoad' && <StaffLoadPanel dateFrom={dateFrom} dateTo={dateTo} />}
+      {activeTab === 'salons' && <SalonsSummaryPanel dateFrom={dateFrom} dateTo={dateTo} />}
 
       {activeTab === 'sources' && (
         // the plan is for the month the period ends in
