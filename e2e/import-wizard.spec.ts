@@ -165,6 +165,10 @@ test('an owner imports clients and visits, sees row errors, survives a reload an
   await expect(page.getByLabel('Name', { exact: true })).toHaveValue('Name')
   await expect(page.getByLabel('Phone', { exact: true })).toHaveValue('Phone')
   await expect(page.getByLabel('Visit date', { exact: true })).toHaveValue('Visit date')
+  // a file with visits starts at "update"; this owner chooses to leave known clients alone
+  const policy = page.getByLabel('If the phone or email already exists')
+  await expect(policy).toHaveValue('update')
+  await policy.selectOption('skip')
   await page.getByRole('button', { name: 'Build preview' }).click()
 
   await expect(page.getByRole('heading', { name: 'Check the preview' })).toBeVisible()
