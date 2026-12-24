@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState, type FormEvent } from 'react'
+import { createContext, useCallback, useContext, useEffect, useMemo, useState, type FormEvent } from 'react'
 import { DragDropContext, Draggable, Droppable, type DropResult } from '@hello-pangea/dnd'
 import { LuMessageSquare, LuPlus } from 'react-icons/lu'
 import Button from '../../ui/Button'
@@ -6,15 +6,17 @@ import Input from '../../ui/Input'
 import Select from '../../ui/Select'
 import Modal from '../../ui/Modal'
 import {
-  COLUMNS, DONE_PAGE, PEOPLE, SignedOut, TOPICS, boardFetch, dropIndex, filterTasks, moveTask, sortedColumn,
-  type BoardComment, type BoardTask, type Filters, type Status, type Topic, type Who,
+  AUTHORS, COLUMNS, DONE_PAGE, PEOPLE, PRIORITIES, SignedOut, TOPICS, boardFetch, dropIndex, filterTasks, moveTask,
+  shownColumn, sortedColumn, type Author, type BoardComment, type BoardEvent, type BoardTask, type Filters, type Order,
+  type Priority, type Status, type Topic, type Who,
 } from './board'
 
 // Internal page for the two developers: Russian only, its own login, nothing shared with the CRM session.
 const SESSION_KEY = 'xtrix-board'
 const FILTERS_KEY = 'xtrix-board-filters'
 
-type Session = { token: string; username: Who }
+type Session = { token: string; username: Author }
+type Saved = Pick<Filters, 'who' | 'topic'> & { order: Order }
 
 function read<T>(key: string): T | null {
   try {
@@ -24,8 +26,10 @@ function read<T>(key: string): T | null {
   }
 }
 
+const Photos = createContext<Partial<Record<Who, string>>>({})
+
 const topicOf = (id: Topic) => TOPICS.find(t => t.id === id) ?? TOPICS[0]
-const nameOf = (id: Who | null) => PEOPLE.find(p => p.id === id)?.name ?? 'Никто'
+const nameOf = (id: Author | null) => AUTHORS.find(p => p.id === id)?.name ?? 'Никто'
 
 export default function BoardPage() {
   const [session, setSession] = useState<Session | null>(() => read<Session>(SESSION_KEY))
@@ -41,7 +45,7 @@ export default function BoardPage() {
 }
 
 function BoardLogin({ onSignedIn }: { onSignedIn: (session: Session) => void }) {
-  const [username, setUsername] = useState<Who>('damir')
+  const [username, setUsername] = useState('')
   const [password, setPassword] = useState('')
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
@@ -50,8 +54,8 @@ function BoardLogin({ onSignedIn }: { onSignedIn: (session: Session) => void }) 
     setBusy(true)
     setError('')
     try {
-      const result = await boardFetch<{ access_token: string; username: Who }>('/login', null, {
-        method: 'POST', body: JSON.stringify({ username, password }),
+      const result = await boardFetch<{ access_token: string; username: Author }>('/login', null, {
+        method: 'POST', body: JSON.stringify({ username: username.trim().toLowerCase(), password }),
       })
       onSignedIn({ token: result.access_token, username: result.username })
     } catch (failure) {
@@ -64,10 +68,8 @@ function BoardLogin({ onSignedIn }: { onSignedIn: (session: Session) => void }) 
     <form onSubmit={submit} className="w-full max-w-sm space-y-4 rounded-[var(--radius-sheet)] border border-[var(--workspace-card-border)] bg-[var(--workspace-panel)] p-6">
       <h1 className="text-xl font-semibold">Задачи Xtrix</h1>
       <label className="block space-y-1 text-sm">
-        <span>Кто</span>
-        <Select value={username} onChange={e => setUsername(e.target.value as Who)}>
-          {PEOPLE.map(p => <option key={p.id} value={p.id}>{p.name}</option>)}
-        </Select>
+        <span>Логин</span>
+        <Input autoComplete="username" autoCapitalize="none" value={username} onChange={e => setUsername(e.target.value)} required />
       </label>
       <label className="block space-y-1 text-sm">
         <span>Пароль</span>
@@ -82,12 +84,14 @@ function BoardLogin({ onSignedIn }: { onSignedIn: (session: Session) => void }) 
 function Board({ session, onSignOut }: { session: Session; onSignOut: () => void }) {
   const [tasks, setTasks] = useState<BoardTask[] | null>(null)
   const [error, setError] = useState('')
-  const saved = read<Partial<Filters>>(FILTERS_KEY)
-  const [mine, setMine] = useState(!!saved?.mine)
-  const [topic, setTopic] = useState<Topic | ''>(saved?.topic ?? '')
+  const saved = read<Partial<Saved>>(FILTERS_KEY)
+  const [who, setWho] = useState<Filters['who']>(saved?.who ?? '')
+  const [topic, setTopic] = useState<Filters['topic']>(saved?.topic ?? '')
+  const [order, setOrder] = useState<Order>(saved?.order ?? 'priority')
   const [query, setQuery] = useState('')
   const [doneShown, setDoneShown] = useState(DONE_PAGE)
   const [editing, setEditing] = useState<BoardTask | 'new' | null>(null)
+  const [photos, setPhotos] = useState<Partial<Record<Who, string>>>({})
 
   const call = useCallback(async <T,>(path: string, init?: RequestInit): Promise<T> => {
     try {
@@ -103,14 +107,16 @@ function Board({ session, onSignOut }: { session: Session; onSignOut: () => void
     .catch(() => setError('Не удалось загрузить задачи')), [call])
 
   useEffect(() => { load() }, [load])
-  useEffect(() => { localStorage.setItem(FILTERS_KEY, JSON.stringify({ mine, topic })) }, [mine, topic])
+  // no photos is fine, the circles fall back to a letter
+  useEffect(() => { call<{ photos: Partial<Record<Who, string>> }>('/people').then(r => setPhotos(r.photos ?? {})).catch(() => {}) }, [call])
+  useEffect(() => { localStorage.setItem(FILTERS_KEY, JSON.stringify({ who, topic, order })) }, [who, topic, order])
 
   const visible = useMemo(
-    () => filterTasks(tasks ?? [], { mine, me: session.username, topic, query }),
-    [tasks, mine, session.username, topic, query],
+    () => filterTasks(tasks ?? [], { who, topic, query }),
+    [tasks, who, topic, query],
   )
   const columnCards = (status: Status) => {
-    const cards = sortedColumn(visible, status)
+    const cards = shownColumn(visible, status, order)
     return status === 'done' && !query.trim() ? cards.slice(0, doneShown) : cards
   }
 
@@ -118,11 +124,12 @@ function Board({ session, onSignOut }: { session: Session; onSignOut: () => void
     if (!destination || !tasks) return
     const id = Number(draggableId)
     const status = destination.droppableId as Status
-    const full = sortedColumn(tasks, status).map(t => t.id).filter(x => x !== id)
-    const shown = columnCards(status).map(t => t.id).filter(x => x !== id)
-    const index = dropIndex(full, shown, destination.index)
     const card = tasks.find(t => t.id === id)
-    if (card?.status === status && sortedColumn(tasks, status).findIndex(t => t.id === id) === index) return
+    if (!card) return
+    const full = sortedColumn(tasks, status).filter(t => t.id !== id)
+    const shown = columnCards(status).filter(t => t.id !== id)
+    const index = dropIndex(full, shown, destination.index, card, order)
+    if (card.status === status && sortedColumn(tasks, status).findIndex(t => t.id === id) === index) return
     setTasks(moveTask(tasks, id, status, index))
     call(`/tasks/${id}`, { method: 'PATCH', body: JSON.stringify({ status, position: index }) })
       .catch(() => { setError('Перенос не сохранился'); load() })
@@ -139,7 +146,7 @@ function Board({ session, onSignOut }: { session: Session; onSignOut: () => void
     load()
   }
 
-  return <main className="flex h-dvh flex-col bg-[var(--workspace-bg)] text-[var(--workspace-ink)]">
+  return <Photos.Provider value={photos}><main className="flex h-dvh flex-col bg-[var(--workspace-bg)] text-[var(--workspace-ink)]">
     <header className="flex flex-wrap items-center gap-2 border-b border-[var(--workspace-hairline)] bg-[var(--workspace-panel)] px-4 py-3">
       <h1 className="mr-2 text-lg font-semibold">Задачи</h1>
       <Button onClick={() => setEditing('new')} className="font-semibold">
@@ -147,16 +154,25 @@ function Board({ session, onSignOut }: { session: Session; onSignOut: () => void
       </Button>
       <Input type="search" aria-label="Поиск" placeholder="Поиск или XT-123" value={query}
         onChange={e => setQuery(e.target.value)} className="w-full min-w-0 sm:w-56" />
-      <Select aria-label="Топик" value={topic} onChange={e => setTopic(e.target.value as Topic | '')} className="w-auto">
+      <Select aria-label="Топик" value={topic} onChange={e => setTopic(e.target.value as Filters['topic'])} className="w-auto">
         <option value="">Все топики</option>
+        <option value="none">Без топика</option>
         {TOPICS.map(t => <option key={t.id} value={t.id}>{t.label}</option>)}
       </Select>
-      <div className="flex rounded-full bg-[var(--workspace-fill)] p-0.5" role="group" aria-label="Чьи задачи">
-        {([[true, 'Только мои'], [false, 'Все']] as const).map(([value, label]) =>
-          <button key={label} type="button" aria-pressed={mine === value} onClick={() => setMine(value)}
-            className={`rounded-full px-3 py-1 text-sm ${mine === value ? 'bg-[var(--workspace-panel)] font-semibold shadow-sm' : 'text-[var(--workspace-muted)]'}`}>
-            {label}
-          </button>)}
+      <Select aria-label="Порядок" value={order} onChange={e => setOrder(e.target.value as Order)} className="w-auto">
+        <option value="priority">По приоритету</option>
+        <option value="manual">Свой порядок</option>
+      </Select>
+      <div className="flex items-center gap-1.5" role="group" aria-label="Чьи задачи">
+        {PEOPLE.map(p => <button key={p.id} type="button" aria-label={p.name} title={p.name} aria-pressed={who === p.id}
+          onClick={() => setWho(who === p.id ? '' : p.id)}
+          className={`rounded-full p-0.5 ring-2 ${who === p.id ? 'ring-[var(--workspace-accent)]' : 'ring-transparent'}`}>
+          <Avatar who={p.id} className="h-8 w-8 text-sm" />
+        </button>)}
+        <button type="button" aria-pressed={!who} onClick={() => setWho('')}
+          className={`h-8 rounded-full bg-[var(--workspace-fill)] px-3 text-sm ring-2 ${who ? 'text-[var(--workspace-muted)] ring-transparent' : 'font-semibold ring-[var(--workspace-accent)]'}`}>
+          Все
+        </button>
       </div>
       <span className="ml-auto text-sm text-[var(--workspace-muted)]">{nameOf(session.username)}</span>
       <Button variant="quiet" onClick={onSignOut}>Выйти</Button>
@@ -194,7 +210,22 @@ function Board({ session, onSignOut }: { session: Session; onSignOut: () => void
     </DragDropContext>}
     {editing && <TaskDialog task={editing === 'new' ? null : editing} me={session.username} call={call}
       onSaved={saveTask} onClose={() => setEditing(null)} />}
-  </main>
+  </main></Photos.Provider>
+}
+
+function Avatar({ who, className }: { who: Who; className: string }) {
+  const photo = useContext(Photos)[who]
+  if (photo) return <img src={photo} alt="" className={`rounded-full object-cover ${className}`} />
+  const color = who === 'damir' ? 'var(--chart-1)' : 'var(--chart-3)'
+  return <span aria-hidden className={`grid place-items-center rounded-full font-semibold ${className}`}
+    style={{ backgroundColor: `color-mix(in srgb, ${color} 28%, var(--workspace-panel))` }}>{nameOf(who)[0]}</span>
+}
+
+function PriorityMark({ priority }: { priority: Priority }) {
+  const { label, mark, color } = PRIORITIES.find(p => p.id === priority) ?? PRIORITIES[2]
+  return <span role="img" aria-label={`Приоритет: ${label}`} title={`Приоритет: ${label}`} className="font-semibold" style={{ color }}>
+    {mark}{priority === 'rush' && ` ${label}`}
+  </span>
 }
 
 function TopicLabel({ topic }: { topic: Topic }) {
@@ -211,17 +242,21 @@ function formatDate(value: string | null) {
   return `${day}.${month}.${year}`
 }
 
+const formatTime = (value: string) => new Date(value).toLocaleString('ru-RU', { dateStyle: 'short', timeStyle: 'short' })
+
 function Card({ task, onOpen }: { task: BoardTask; onOpen: () => void }) {
   return <article onClick={onOpen}
     className="cursor-pointer space-y-1.5 rounded-lg border border-[var(--workspace-card-border)] bg-[var(--workspace-panel)] p-2.5 text-sm shadow-[var(--workspace-card-shadow)] hover:border-[var(--workspace-accent-line)]">
     <div className="flex items-center justify-between gap-2 text-xs text-[var(--workspace-muted)]">
-      <span className="font-mono">XT-{task.number}</span>
+      <span className="inline-flex items-center gap-1.5"><span className="font-mono">XT-{task.number}</span><PriorityMark priority={task.priority} /></span>
       <span>{formatDate(task.date)}</span>
     </div>
     <p className="font-medium leading-snug">{task.title}</p>
     <div className="flex flex-wrap items-center gap-1.5 text-xs text-[var(--workspace-muted)]">
-      <TopicLabel topic={task.topic} />
-      <span>{nameOf(task.assignee)}</span>
+      {task.topic && <TopicLabel topic={task.topic} />}
+      <span className="inline-flex items-center gap-1">
+        {task.assignee && <Avatar who={task.assignee} className="h-5 w-5 text-[0.65rem]" />}{nameOf(task.assignee)}
+      </span>
       {task.comments_count > 0 && <span className="ml-auto inline-flex items-center gap-0.5" title="Комментарии">
         <LuMessageSquare className="h-3.5 w-3.5" aria-hidden />{task.comments_count}
       </span>}
@@ -237,12 +272,13 @@ function today() {
 }
 
 function TaskDialog({ task, me, call, onSaved, onClose }: {
-  task: BoardTask | null; me: Who; call: Call; onSaved: (task: BoardTask) => void; onClose: () => void
+  task: BoardTask | null; me: Author; call: Call; onSaved: (task: BoardTask) => void; onClose: () => void
 }) {
   const [title, setTitle] = useState(task?.title ?? '')
   const [details, setDetails] = useState(task?.details ?? '')
-  const [assignee, setAssignee] = useState<Who | ''>(task ? task.assignee ?? '' : me)
-  const [topic, setTopic] = useState<Topic>(task?.topic ?? 'backend')
+  const [assignee, setAssignee] = useState<Who | ''>(task ? task.assignee ?? '' : PEOPLE.find(p => p.id === me)?.id ?? 'damir')
+  const [topic, setTopic] = useState<Topic | ''>(task?.topic ?? '')
+  const [priority, setPriority] = useState<Priority>(task?.priority ?? 'medium')
   const [status, setStatus] = useState<Status>(task?.status ?? 'todo')
   const [date, setDate] = useState(task ? task.date ?? '' : today())
   const [busy, setBusy] = useState(false)
@@ -252,7 +288,7 @@ function TaskDialog({ task, me, call, onSaved, onClose }: {
     event.preventDefault()
     setBusy(true)
     setError('')
-    const body = { title, details, assignee: assignee || null, topic, date: date || null, status }
+    const body = { title, details, assignee: assignee || null, topic: topic || null, priority, date: date || null, status }
     try {
       const saved = await call<BoardTask>(task ? `/tasks/${task.id}` : '/tasks', {
         method: task ? 'PATCH' : 'POST',
@@ -283,8 +319,14 @@ function TaskDialog({ task, me, call, onSaved, onClose }: {
           </Select>
         </label>
         <label className="block space-y-1 text-sm"><span>Топик</span>
-          <Select value={topic} onChange={e => setTopic(e.target.value as Topic)}>
+          <Select value={topic} onChange={e => setTopic(e.target.value as Topic | '')}>
+            <option value="">Без топика</option>
             {TOPICS.map(t => <option key={t.id} value={t.id}>{t.label}</option>)}
+          </Select>
+        </label>
+        <label className="block space-y-1 text-sm"><span>Приоритет</span>
+          <Select value={priority} onChange={e => setPriority(e.target.value as Priority)}>
+            {PRIORITIES.map(p => <option key={p.id} value={p.id}>{p.label}</option>)}
           </Select>
         </label>
         <label className="block space-y-1 text-sm"><span>Колонка</span>
@@ -303,6 +345,7 @@ function TaskDialog({ task, me, call, onSaved, onClose }: {
       </div>
     </form>
     {task && <Comments task={task} call={call} onAdded={() => onSaved({ ...task, comments_count: task.comments_count + 1 })} />}
+    {task && <History task={task} call={call} />}
   </Modal>
 }
 
@@ -342,7 +385,7 @@ function Comments({ task, call, onAdded }: { task: BoardTask; call: Call; onAdde
     <ul className="space-y-2">
       {comments?.map(c => <li key={c.id} className="rounded-lg bg-[var(--workspace-fill)] p-2.5 text-sm">
         <div className="mb-1 text-xs text-[var(--workspace-muted)]">
-          {nameOf(c.author)} · {new Date(c.created_at).toLocaleString('ru-RU', { dateStyle: 'short', timeStyle: 'short' })}
+          {nameOf(c.author)} · {formatTime(c.created_at)}
         </div>
         <p className="whitespace-pre-wrap">{c.body}</p>
       </li>)}
@@ -355,5 +398,43 @@ function Comments({ task, call, onAdded }: { task: BoardTask; call: Call; onAdde
         <Button type="submit" disabled={busy || !text.trim()}>Отправить</Button>
       </div>
     </form>
+  </section>
+}
+
+const FIELDS: Record<BoardEvent['field'], string> = {
+  created: 'карточка создана', title: 'название', details: 'пояснение изменено', assignee: 'исполнитель', date: 'дата',
+  topic: 'топик', priority: 'приоритет', status: 'колонка',
+}
+
+function eventText({ field, old, new: next }: BoardEvent): string {
+  if (field === 'created' || field === 'details') return FIELDS[field]
+  const label = (value: string | null) => {
+    if (!value) return 'нет'
+    if (field === 'status') return COLUMNS.find(c => c.id === value)?.title ?? value
+    if (field === 'priority') return PRIORITIES.find(p => p.id === value)?.label ?? value
+    if (field === 'topic') return TOPICS.find(t => t.id === value)?.label ?? value
+    if (field === 'assignee') return PEOPLE.find(p => p.id === value)?.name ?? value
+    return field === 'date' ? formatDate(value) : value
+  }
+  return `${FIELDS[field]}: ${label(old)} → ${label(next)}`
+}
+
+function History({ task, call }: { task: BoardTask; call: Call }) {
+  const [events, setEvents] = useState<BoardEvent[] | null>(null)
+  const [error, setError] = useState('')
+  useEffect(() => {
+    call<{ events: BoardEvent[] }>(`/tasks/${task.id}/history`)
+      .then(result => setEvents(result.events))
+      .catch(() => setError('История не загрузилась'))
+  }, [call, task.id])
+  return <section aria-label="История" className="space-y-2 border-t border-[var(--workspace-hairline)] p-6">
+    <h3 className="text-sm font-semibold">История</h3>
+    {error && <p role="alert" className="text-sm text-[var(--tint-red-ink)]">{error}</p>}
+    {events?.length === 0 && <p className="text-sm text-[var(--workspace-muted)]">Пока пусто: записи идут с 24.12.2026</p>}
+    <ul className="space-y-1 text-sm">
+      {events?.map(e => <li key={e.id}>
+        <span className="text-[var(--workspace-muted)]">{formatTime(e.created_at)} · {nameOf(e.author)}:</span> {eventText(e)}
+      </li>)}
+    </ul>
   </section>
 }

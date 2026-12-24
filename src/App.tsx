@@ -4,6 +4,8 @@ import { useTheme } from './hooks/useTheme'
 import PrivateRoute from './components/PrivateRoute'
 import Landing from './pages/Landing'
 import Login from './pages/Login'
+import { useAuthStore } from './store/authStore'
+import PlatformShell from './components/platform/PlatformShell'
 import NotFound from './pages/NotFound'
 import { EmbedContext } from './components/public/embed'
 import { RequireVisitor } from './components/visitor/VisitorUi'
@@ -74,6 +76,12 @@ const VisitorSignup = lazy(() => import('./pages/visitor/VisitorAuth').then((m) 
 
 // internal task board for the developers, loaded only on its own page
 const BoardPage = lazy(() => import('./pages/board/BoardPage'))
+
+// a platform admin has no salon: the project statistics are their whole workspace, whatever the address
+function Workspace() {
+  const isAdmin = useAuthStore((state) => state.user?.role === 'admin')
+  return isAdmin ? <PlatformShell /> : <Layout />
+}
 
 function App() {
   useTheme()
@@ -148,7 +156,7 @@ function App() {
           path="/app"
           element={
             <PrivateRoute>
-              <Layout />
+              <Workspace />
             </PrivateRoute>
           }
         >
