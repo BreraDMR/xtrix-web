@@ -2461,6 +2461,25 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/clients/{client_id}/fields/{field_id}/file": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Download the file of a client field */
+        get: operations["download_field_file_clients__client_id__fields__field_id__file_get"];
+        put?: never;
+        /** Upload the file of a client field; replaces the one there */
+        post: operations["upload_field_file_clients__client_id__fields__field_id__file_post"];
+        /** Remove the file of a client field, from the disk too */
+        delete: operations["delete_field_file_clients__client_id__fields__field_id__file_delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/clients/{client_id}/notes": {
         parameters: {
             query?: never;
@@ -7602,6 +7621,11 @@ export interface components {
             /** File */
             file: string;
         };
+        /** Body_upload_field_file_clients__client_id__fields__field_id__file_post */
+        Body_upload_field_file_clients__client_id__fields__field_id__file_post: {
+            /** File */
+            file: string;
+        };
         /** Body_upload_import_businesses_me_imports_post */
         Body_upload_import_businesses_me_imports_post: {
             /** File */
@@ -8562,7 +8586,7 @@ export interface components {
              * Kind
              * @enum {string}
              */
-            kind: "text" | "number" | "select" | "multiselect" | "date" | "datetime" | "checkbox";
+            kind: "text" | "number" | "select" | "multiselect" | "date" | "datetime" | "checkbox" | "file";
             /** Label */
             label: string;
             /** Options */
@@ -8587,7 +8611,7 @@ export interface components {
              * Kind
              * @enum {string}
              */
-            kind: "text" | "number" | "select" | "multiselect" | "date" | "datetime" | "checkbox";
+            kind: "text" | "number" | "select" | "multiselect" | "date" | "datetime" | "checkbox" | "file";
             /** Label */
             label: string;
             /** Options */
@@ -13955,7 +13979,7 @@ export interface components {
              * Kind
              * @enum {string}
              */
-            kind: "text" | "number" | "select" | "multiselect" | "date" | "datetime" | "checkbox";
+            kind: "text" | "number" | "select" | "multiselect" | "date" | "datetime" | "checkbox" | "file";
             /** Label */
             label: string;
             /** Options */
@@ -24398,6 +24422,110 @@ export interface operations {
                 content: {
                     "application/json": components["schemas"]["ClientFieldValueOut"][];
                 };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    download_field_file_clients__client_id__fields__field_id__file_get: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path: {
+                client_id: number;
+                field_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    upload_field_file_clients__client_id__fields__field_id__file_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path: {
+                client_id: number;
+                field_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": components["schemas"]["Body_upload_field_file_clients__client_id__fields__field_id__file_post"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ClientFieldValueOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    delete_field_file_clients__client_id__fields__field_id__file_delete: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path: {
+                client_id: number;
+                field_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
             /** @description Validation Error */
             422: {
