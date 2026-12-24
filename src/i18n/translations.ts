@@ -3545,6 +3545,21 @@ export type TranslationKey =
   | 'visitor.cabinet'
   | 'visitor.nav.visits'
   | 'visitor.nav.profile'
+  | 'visitor.nav.wallet'
+  | 'visitor.wallet.title'
+  | 'visitor.wallet.empty'
+  | 'visitor.wallet.points'
+  | 'visitor.wallet.cashback'
+  | 'visitor.wallet.level'
+  | 'visitor.wallet.moneyLeft'
+  | 'visitor.wallet.visitsLeft'
+  | 'visitor.wallet.validUntil'
+  | 'visitor.wallet.code'
+  | 'visitor.wallet.boughtFor'
+  | 'visitor.wallet.active'
+  | 'visitor.wallet.exhausted'
+  | 'visitor.wallet.expired'
+  | 'visitor.wallet.cancelled'
   | 'visitor.backToLogin'
   | 'visitor.login.title'
   | 'visitor.login.subtitle'
@@ -9022,6 +9037,21 @@ const translations: Record<TranslationKey, Record<Locale, string>> = {
   'visitor.cabinet': {"en":"My account","ru":"Мой кабинет","cs":"Můj účet", "pl": "Moje konto", "de": "Mein Konto"},
   'visitor.nav.visits': {"en":"Visits","ru":"Визиты","cs":"Návštěvy", "pl": "Wizyty", "de": "Termine"},
   'visitor.nav.profile': {"en":"Profile","ru":"Профиль","cs":"Profil", "pl": "Profil", "de": "Profil"},
+  "visitor.nav.wallet": {"en": "Points and certificates", "ru": "Бонусы и сертификаты", "cs": "Body a poukazy", "pl": "Punkty i bony", "de": "Punkte und Gutscheine"},
+  "visitor.wallet.title": {"en": "Points and certificates", "ru": "Бонусы и сертификаты", "cs": "Body a poukazy", "pl": "Punkty i bony", "de": "Punkte und Gutscheine"},
+  "visitor.wallet.empty": {"en": "No points or certificates yet.", "ru": "Пока нет ни бонусов, ни сертификатов.", "cs": "Zatím žádné body ani poukazy.", "pl": "Na razie brak punktów i bonów.", "de": "Noch keine Punkte oder Gutscheine."},
+  "visitor.wallet.points": {"en": "Points: {value}", "ru": "Баллы: {value}", "cs": "Body: {value}", "pl": "Punkty: {value}", "de": "Punkte: {value}"},
+  "visitor.wallet.cashback": {"en": "Cashback: {value}", "ru": "Кешбэк: {value}", "cs": "Cashback: {value}", "pl": "Cashback: {value}", "de": "Cashback: {value}"},
+  "visitor.wallet.level": {"en": "Level: {value}", "ru": "Уровень: {value}", "cs": "Úroveň: {value}", "pl": "Poziom: {value}", "de": "Stufe: {value}"},
+  "visitor.wallet.moneyLeft": {"en": "{left} of {total}", "ru": "{left} из {total}", "cs": "{left} z {total}", "pl": "{left} z {total}", "de": "{left} von {total}"},
+  "visitor.wallet.visitsLeft": {"en": "{left} of {total} visits", "ru": "{left} из {total} визитов", "cs": "{left} z {total} návštěv", "pl": "{left} z {total} wizyt", "de": "{left} von {total} Besuchen"},
+  "visitor.wallet.validUntil": {"en": "Valid until {date}", "ru": "Действует до {date}", "cs": "Platí do {date}", "pl": "Ważny do {date}", "de": "Gültig bis {date}"},
+  "visitor.wallet.code": {"en": "Code ending …{last4}", "ru": "Код на …{last4}", "cs": "Kód končící …{last4}", "pl": "Kod kończący się …{last4}", "de": "Code endet auf …{last4}"},
+  "visitor.wallet.boughtFor": {"en": "Bought as a gift for {name}", "ru": "Куплен в подарок: {name}", "cs": "Zakoupeno jako dárek pro: {name}", "pl": "Kupiony w prezencie dla: {name}", "de": "Als Geschenk gekauft für: {name}"},
+  "visitor.wallet.active": {"en": "Active", "ru": "Действует", "cs": "Platný", "pl": "Aktywny", "de": "Aktiv"},
+  "visitor.wallet.exhausted": {"en": "Used up", "ru": "Использован", "cs": "Vyčerpán", "pl": "Wykorzystany", "de": "Aufgebraucht"},
+  "visitor.wallet.expired": {"en": "Expired", "ru": "Истёк", "cs": "Propadlý", "pl": "Wygasł", "de": "Abgelaufen"},
+  "visitor.wallet.cancelled": {"en": "Cancelled", "ru": "Отменён", "cs": "Zrušen", "pl": "Anulowany", "de": "Storniert"},
   'visitor.backToLogin': {"en":"Back to sign in","ru":"Вернуться ко входу","cs":"Zpět na přihlášení", "pl": "Wróć do logowania", "de": "Zurück zur Anmeldung"},
   'visitor.login.title': {"en":"Sign in to your account","ru":"Вход в личный кабинет","cs":"Přihlášení do účtu", "pl": "Logowanie do konta", "de": "Anmeldung im Konto"},
   'visitor.login.subtitle': {"en":"All your salon visits in one place: upcoming, past and cancelled.","ru":"Все ваши визиты в салоны в одном месте: будущие, прошедшие и отменённые.","cs":"Všechny vaše návštěvy salonů na jednom místě: nadcházející, minulé i zrušené.", "pl": "Wszystkie wizyty w salonach w jednym miejscu: nadchodzące, minione i anulowane.", "de": "Alle Ihre Salontermine an einem Ort: bevorstehende, vergangene und stornierte."},
