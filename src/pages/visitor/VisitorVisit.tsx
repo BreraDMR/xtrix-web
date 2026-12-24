@@ -13,6 +13,7 @@ import StatusBadge from '../../ui/StatusBadge'
 import LoadingSpinner from '../../components/LoadingSpinner'
 import { Isolated, Notice, VisitorShell } from '../../components/visitor/VisitorUi'
 import { Price, VisitStatus } from '../../components/visitor/VisitSummary'
+import VisitReview from '../../components/visitor/VisitReview'
 import { browserTimeZone, formatClock, formatVisitTime, safeTimeZone, upperFirst, visitServices } from '../../components/visitor/format'
 import { useTranslation } from '../../hooks/useTranslation'
 import { isoToZonedWallTime, zonedWallTimeToIso } from '../../utils/dates'
@@ -124,6 +125,10 @@ function VisitDetails({ visit }: { visit: Visit }) {
     <Isolated key={visit.id} fallback={<Notice tone="warning">{t('visitor.action.loadFailed')}</Notice>}>
       <VisitActions visit={visit} />
     </Isolated>
+
+    {visit.status === 'completed' && <Isolated key={`review-${visit.id}`} fallback={null}>
+      <VisitReview visitId={visit.id} />
+    </Isolated>}
   </div>
 }
 
