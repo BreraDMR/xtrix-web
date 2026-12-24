@@ -993,6 +993,15 @@ export type TranslationKey =
   | 'clientWorkspace.noteError'
   | 'clientWorkspace.tags'
   | 'clientConsent.title'
+  | 'clientInvite.title'
+  | 'clientInvite.hint'
+  | 'clientInvite.email'
+  | 'clientInvite.create'
+  | 'clientInvite.link'
+  | 'clientInvite.copy'
+  | 'clientInvite.copied'
+  | 'clientInvite.terms'
+  | 'clientInvite.failed'
   | 'clientConsent.subscribed'
   | 'clientConsent.unsubscribed'
   | 'clientConsent.never'
@@ -4855,6 +4864,15 @@ const translations: Record<TranslationKey, Record<Locale, string>> = {
   'clientWorkspace.noteError': { en: 'Could not save the note', ru: 'Не удалось сохранить заметку', cs: 'Poznámku se nepodařilo uložit', pl: 'Nie udało się zapisać notatki', de: 'Die Notiz konnte nicht gespeichert werden' },
   'clientWorkspace.tags': { en: 'Tags', ru: 'Теги', cs: 'Štítky', pl: 'Tagi', de: 'Tags' },
   'clientConsent.title': {"en": "Marketing consent", "ru": "Согласие на рекламу", "cs": "Marketingový souhlas", "pl": "Zgoda marketingowa", "de": "Marketing-Einwilligung"},
+  "clientInvite.title": {"en": "Client's personal account", "ru": "Личный кабинет клиента", "cs": "Osobní účet klienta", "pl": "Konto osobiste klienta", "de": "Persönliches Kundenkonto"},
+  "clientInvite.hint": {"en": "An invitation link lets the client see their visits with your salon in the Xtrix personal account, cancel or reschedule them.", "ru": "По ссылке-приглашению клиент увидит свои визиты в ваш салон в личном кабинете Xtrix, сможет отменить или перенести их.", "cs": "Přes odkaz s pozvánkou klient uvidí své návštěvy ve vašem salonu v osobním účtu Xtrix a může je zrušit nebo přesunout.", "pl": "Dzięki linkowi z zaproszeniem klient zobaczy swoje wizyty w Twoim salonie na koncie Xtrix i będzie mógł je odwołać lub przełożyć.", "de": "Über den Einladungslink sieht der Kunde seine Termine in Ihrem Salon im persönlichen Xtrix-Konto und kann sie absagen oder verschieben."},
+  "clientInvite.email": {"en": "Client email", "ru": "Почта клиента", "cs": "E-mail klienta", "pl": "E-mail klienta", "de": "E-Mail des Kunden"},
+  "clientInvite.create": {"en": "Create an invitation link", "ru": "Создать ссылку-приглашение", "cs": "Vytvořit odkaz s pozvánkou", "pl": "Utwórz link z zaproszeniem", "de": "Einladungslink erstellen"},
+  "clientInvite.link": {"en": "Invitation link", "ru": "Ссылка-приглашение", "cs": "Odkaz s pozvánkou", "pl": "Link z zaproszeniem", "de": "Einladungslink"},
+  "clientInvite.copy": {"en": "Copy", "ru": "Копировать", "cs": "Kopírovat", "pl": "Kopiuj", "de": "Kopieren"},
+  "clientInvite.copied": {"en": "Copied", "ru": "Скопировано", "cs": "Zkopírováno", "pl": "Skopiowano", "de": "Kopiert"},
+  "clientInvite.terms": {"en": "The link works once, until {time}, and only for signing in with {email}. Xtrix doesn't send it: pass it to the client yourself or open it at the desk.", "ru": "Ссылка одноразовая, действует до {time} и только для входа с почтой {email}. Xtrix её не отправляет: передайте клиенту сами или откройте на стойке.", "cs": "Odkaz funguje jednou, do {time}, a jen pro přihlášení s e-mailem {email}. Xtrix ho neposílá: předejte ho klientovi sami nebo ho otevřete na recepci.", "pl": "Link działa jednorazowo, do {time}, i tylko przy logowaniu adresem {email}. Xtrix go nie wysyła: przekaż go klientowi sam lub otwórz w recepcji.", "de": "Der Link funktioniert einmal, bis {time}, und nur für die Anmeldung mit {email}. Xtrix versendet ihn nicht: Geben Sie ihn dem Kunden selbst oder öffnen Sie ihn am Empfang."},
+  "clientInvite.failed": {"en": "Could not create the invitation.", "ru": "Не удалось создать приглашение.", "cs": "Pozvánku se nepodařilo vytvořit.", "pl": "Nie udało się utworzyć zaproszenia.", "de": "Die Einladung konnte nicht erstellt werden."},
   'clientConsent.subscribed': {"en": "Agreed to marketing emails", "ru": "Согласен(на) на рекламные письма", "cs": "Souhlasí s marketingovými e-maily", "pl": "Zgoda na e-maile marketingowe", "de": "Hat Marketing-E-Mails zugestimmt"},
   'clientConsent.unsubscribed': {"en": "No marketing emails", "ru": "Рекламные письма отключены", "cs": "Bez marketingových e-mailů", "pl": "Bez e-maili marketingowych", "de": "Keine Marketing-E-Mails"},
   'clientConsent.never': {"en": "Never agreed to marketing emails", "ru": "Согласия на рекламу не давал(а)", "cs": "Nikdy nesouhlasil(a) s marketingovými e-maily", "pl": "Nigdy nie wyraził(a) zgody na e-maile marketingowe", "de": "Hat Marketing-E-Mails nie zugestimmt"},
