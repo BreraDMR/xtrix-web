@@ -1635,6 +1635,13 @@ export type TranslationKey =
   | 'settings.authenticator.cancel'
   | 'settings.authenticator.turnOff'
   | 'settings.authenticator.failed'
+  | 'settings.legacyCurrency.title'
+  | 'settings.legacyCurrency.count'
+  | 'settings.legacyCurrency.hint'
+  | 'settings.legacyCurrency.label'
+  | 'settings.legacyCurrency.confirm'
+  | 'settings.legacyCurrency.done'
+  | 'settings.legacyCurrency.failed'
   | 'settings.password.title'
   | 'settings.password.googleOnly'
   | 'settings.password.set'
@@ -5351,6 +5358,13 @@ const translations: Record<TranslationKey, Record<Locale, string>> = {
   "settings.authenticator.cancel": {"en": "Cancel", "ru": "Отмена", "cs": "Zrušit", "pl": "Anuluj", "de": "Abbrechen"},
   "settings.authenticator.turnOff": {"en": "Turn off the authenticator app", "ru": "Выключить приложение-аутентификатор", "cs": "Vypnout ověřovací aplikaci", "pl": "Wyłącz aplikację uwierzytelniającą", "de": "Authenticator-App deaktivieren"},
   "settings.authenticator.failed": {"en": "Could not change two-factor sign-in. Try again.", "ru": "Не удалось изменить двухфакторный вход. Попробуйте ещё раз.", "cs": "Dvoufázové přihlášení se nepodařilo změnit. Zkuste to znovu.", "pl": "Nie udało się zmienić logowania dwuskładnikowego. Spróbuj ponownie.", "de": "Die Zwei-Faktor-Anmeldung konnte nicht geändert werden. Bitte versuchen Sie es erneut."},
+  "settings.legacyCurrency.title": {"en": "Currency of old visits", "ru": "Валюта старых визитов", "cs": "Měna starých návštěv", "pl": "Waluta starych wizyt", "de": "Währung alter Termine"},
+  "settings.legacyCurrency.count": {"en": "{count} old visits have no currency ({from} – {to}).", "ru": "У {count} старых визитов нет валюты ({from} – {to}).", "cs": "{count} starých návštěv nemá měnu ({from} – {to}).", "pl": "{count} starych wizyt nie ma waluty ({from} – {to}).", "de": "{count} alte Termine haben keine Währung ({from} – {to})."},
+  "settings.legacyCurrency.hint": {"en": "They were saved before visits kept their own currency, so reports by currency leave their money out and no exact payment can be recorded on them. Say which currency they were in — only these visits get it, once.", "ru": "Они сохранены до того, как визиты стали хранить свою валюту, поэтому отчёты по валютам не учитывают их суммы и оплату суммой на них не записать. Укажите, в какой валюте они были — валюта проставится только этим визитам, один раз.", "cs": "Byly uloženy dřív, než si návštěvy začaly pamatovat vlastní měnu, proto je přehledy podle měn nezapočítávají a nelze k nim zapsat platbu částkou. Uveďte, v jaké měně byly — dostanou ji jen tyto návštěvy, jednou.", "pl": "Zapisano je, zanim wizyty zaczęły przechowywać własną walutę, dlatego raporty według walut pomijają ich kwoty i nie da się zapisać do nich płatności kwotą. Wskaż, w jakiej walucie były — otrzymają ją tylko te wizyty, jednorazowo.", "de": "Sie wurden gespeichert, bevor Termine ihre eigene Währung speicherten. Daher lassen Berichte nach Währung ihre Beträge aus, und es lässt sich keine Zahlung mit Betrag erfassen. Geben Sie an, in welcher Währung sie waren — nur diese Termine erhalten sie, einmalig."},
+  "settings.legacyCurrency.label": {"en": "Currency of these visits", "ru": "Валюта этих визитов", "cs": "Měna těchto návštěv", "pl": "Waluta tych wizyt", "de": "Währung dieser Termine"},
+  "settings.legacyCurrency.confirm": {"en": "Confirm the currency", "ru": "Подтвердить валюту", "cs": "Potvrdit měnu", "pl": "Potwierdź walutę", "de": "Währung bestätigen"},
+  "settings.legacyCurrency.done": {"en": "{count} visits now have the currency {currency}.", "ru": "Теперь у {count} визитов валюта {currency}.", "cs": "{count} návštěv má nyní měnu {currency}.", "pl": "{count} wizyt ma teraz walutę {currency}.", "de": "{count} Termine haben jetzt die Währung {currency}."},
+  "settings.legacyCurrency.failed": {"en": "Could not save the currency of old visits.", "ru": "Не удалось сохранить валюту старых визитов.", "cs": "Měnu starých návštěv se nepodařilo uložit.", "pl": "Nie udało się zapisać waluty starych wizyt.", "de": "Die Währung alter Termine konnte nicht gespeichert werden."},
   "settings.password.title": {"en": "Password", "ru": "Пароль", "cs": "Heslo", "pl": "Hasło", "de": "Passwort"},
   "settings.password.googleOnly": {"en": "You sign in with Google. Add a password to sign in with your email as well.", "ru": "Вы входите через Google. Добавьте пароль, чтобы входить и по email.", "cs": "Přihlašujete se přes Google. Přidejte heslo, abyste se mohli přihlásit i e-mailem.", "pl": "Logujesz się przez Google. Dodaj hasło, aby móc logować się także e-mailem.", "de": "Sie melden sich über Google an. Legen Sie ein Passwort fest, um sich auch per E-Mail anmelden zu können."},
   "settings.password.set": {"en": "Set password", "ru": "Установить пароль", "cs": "Nastavit heslo", "pl": "Ustaw hasło", "de": "Passwort festlegen"},

@@ -21,6 +21,7 @@ import PasswordCard from '../components/settings/PasswordCard'
 import SessionsCard from '../components/settings/SessionsCard'
 import TelegramCard from '../components/settings/TelegramCard'
 import AuthenticatorCard from '../components/settings/AuthenticatorCard'
+import LegacyVisitCurrencyCard from '../components/settings/LegacyVisitCurrencyCard'
 import CalendarFeedCard from '../components/settings/CalendarFeedCard'
 import PayrollSettingsCard from '../components/settings/PayrollSettingsCard'
 import MorningDigestCard from '../components/settings/MorningDigestCard'
@@ -263,6 +264,9 @@ export default function Settings() {
               <div className="mt-4 text-sm text-[var(--tint-red-ink)]">{t('settings.error_saving')}</div>
             )}
           </Card>
+        )}
+        {business && user?.role === 'business_owner' && (
+          <LegacyVisitCurrencyCard />
         )}
 
         {preferences && (
