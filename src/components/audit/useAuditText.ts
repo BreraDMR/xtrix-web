@@ -28,6 +28,8 @@ export const ACTION_KEYS: Record<string, TranslationKey> = {
   'payment.failed': 'audit.action.paymentFailed',
   'payment.refunded': 'audit.action.paymentRefunded',
   'questionnaire.submitted': 'audit.action.questionnaireSubmitted',
+  'questionnaire.viewed': 'audit.action.questionnaireViewed',
+  'questionnaire.downloaded': 'audit.action.questionnaireDownloaded',
   'client.updated': 'audit.action.clientUpdated',
 }
 
@@ -67,6 +69,9 @@ const FIELD_KEYS: Record<string, TranslationKey> = {
   version: 'audit.field.version',
   fields_count: 'audit.field.fieldsCount',
   answered_count: 'audit.field.answeredCount',
+  visit_id: 'audit.field.visitId',
+  file: 'audit.field.file',
+  attachment_id: 'audit.field.attachmentId',
   photo_url: 'audit.field.photoUrl',
   note: 'audit.field.note',
   currency_snapshot: 'audit.field.currency',
@@ -91,6 +96,10 @@ const VALUE_KEYS: Record<string, Record<string, TranslationKey>> = {
   prior_payment_action: {
     refund_due: 'audit.value.refundDue',
     retained: 'audit.value.retained',
+  },
+  file: {
+    pdf: 'audit.value.filePdf',
+    attachment: 'audit.value.fileAttachment',
   },
 }
 

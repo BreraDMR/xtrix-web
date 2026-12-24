@@ -65,6 +65,8 @@ const ACTION_OPTIONS: { value: string; key: TranslationKey; family: string }[] =
   { value: 'payment.failed', key: 'audit.action.paymentFailed', family: 'payment' },
   { value: 'payment.refunded', key: 'audit.action.paymentRefunded', family: 'payment' },
   { value: 'questionnaire.submitted', key: 'audit.action.questionnaireSubmitted', family: 'questionnaire' },
+  { value: 'questionnaire.viewed', key: 'audit.action.questionnaireViewed', family: 'questionnaire' },
+  { value: 'questionnaire.downloaded', key: 'audit.action.questionnaireDownloaded', family: 'questionnaire' },
 ]
 
 const ENTITY_OPTIONS: { value: string; key: TranslationKey; family: string }[] = [

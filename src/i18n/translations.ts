@@ -3210,6 +3210,13 @@ export type TranslationKey =
   | 'audit.field.version'
   | 'audit.field.fieldsCount'
   | 'audit.field.answeredCount'
+  | 'audit.action.questionnaireViewed'
+  | 'audit.action.questionnaireDownloaded'
+  | 'audit.field.visitId'
+  | 'audit.field.file'
+  | 'audit.field.attachmentId'
+  | 'audit.value.filePdf'
+  | 'audit.value.fileAttachment'
   | 'audit.field.photoUrl'
   | 'audit.field.note'
   | 'audit.action.visitDeleted'
@@ -8178,6 +8185,13 @@ const translations: Record<TranslationKey, Record<Locale, string>> = {
   'audit.field.version': { en: 'Version', ru: 'Версия', cs: 'Verze', pl: 'Wersja', de: 'Version' },
   'audit.field.fieldsCount': { en: 'Field count', ru: 'Количество полей', cs: 'Počet polí', pl: 'Liczba pól', de: 'Anzahl der Felder' },
   'audit.field.answeredCount': { en: 'Answered count', ru: 'Количество ответов', cs: 'Počet odpovědí', pl: 'Liczba odpowiedzi', de: 'Anzahl der Antworten' },
+  "audit.action.questionnaireViewed": {"en": "Questionnaire answers opened", "ru": "Открыты ответы анкеты", "cs": "Otevřeny odpovědi dotazníku", "pl": "Otwarto odpowiedzi ankiety", "de": "Fragebogenantworten geöffnet"},
+  "audit.action.questionnaireDownloaded": {"en": "Questionnaire file downloaded", "ru": "Скачан файл анкеты", "cs": "Stažen soubor dotazníku", "pl": "Pobrano plik ankiety", "de": "Fragebogendatei heruntergeladen"},
+  "audit.field.visitId": {"en": "Visit", "ru": "Визит", "cs": "Návštěva", "pl": "Wizyta", "de": "Termin"},
+  "audit.field.file": {"en": "File", "ru": "Файл", "cs": "Soubor", "pl": "Plik", "de": "Datei"},
+  "audit.field.attachmentId": {"en": "Attachment", "ru": "Вложение", "cs": "Příloha", "pl": "Załącznik", "de": "Anhang"},
+  "audit.value.filePdf": {"en": "PDF of the answers", "ru": "PDF с ответами", "cs": "PDF s odpověďmi", "pl": "PDF z odpowiedziami", "de": "PDF mit den Antworten"},
+  "audit.value.fileAttachment": {"en": "Attached file", "ru": "Приложенный файл", "cs": "Přiložený soubor", "pl": "Załączony plik", "de": "Angehängte Datei"},
   'audit.field.photoUrl': { en: 'Photo', ru: 'Фотография', cs: 'Fotografie', pl: 'Zdjęcie', de: 'Foto' },
   'audit.field.note': { en: 'Note', ru: 'Заметка', cs: 'Poznámka', pl: 'Notatka', de: 'Notiz' },
   'audit.action.visitDeleted': { en: 'Visit deleted', ru: 'Визит удалён', cs: 'Návštěva smazána', pl: 'Wizyta usunięta', de: 'Termin gelöscht' },
