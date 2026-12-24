@@ -407,6 +407,35 @@ describe('import wizard', () => {
     expect(screen.getByText(/Fresh Person/).textContent).not.toMatch(/already/)
   })
 
+  it('warns that skipping rows leaves out the visits of clients already in Xtrix', async () => {
+    const user = userEvent.setup()
+    vi.mocked(api.get).mockResolvedValue({
+      data: batch({
+        headers: ['Client name', 'Date'],
+        suggested_mapping: { full_name: 'Client name', visit_date: 'Date' },
+        duplicate_policy: 'skip',
+      }),
+    } as never)
+
+    renderAt('/app/import?batch=1')
+
+    const hint = /visits of clients who are already in Xtrix will not be imported/
+    expect(await screen.findByText(hint)).toBeInTheDocument()
+    await user.selectOptions(screen.getByLabelText('If the phone or email already exists'), 'update')
+    expect(screen.queryByText(hint)).not.toBeInTheDocument()
+  })
+
+  it('does not warn about visits when the file has none', async () => {
+    vi.mocked(api.get).mockResolvedValue({
+      data: batch({ headers: ['Name'], suggested_mapping: { full_name: 'Name' }, duplicate_policy: 'skip' }),
+    } as never)
+
+    renderAt('/app/import?batch=1')
+
+    expect(await screen.findByLabelText('Name')).toHaveValue('Name')
+    expect(screen.queryByText(/will not be imported/)).not.toBeInTheDocument()
+  })
+
   it('keeps staff out of the import page', () => {
     signIn({ id: 8, role: 'employee', full_name: 'Eva Employee', employer_id: 1 })
     renderAt('/app/import')

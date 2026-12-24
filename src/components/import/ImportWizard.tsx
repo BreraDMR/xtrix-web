@@ -594,6 +594,7 @@ function MappingPanel({ batch, onBatch }: { batch: ImportBatch; onBatch: (batch:
           </select>
         </label>
       </div>
+      <SkipHistoryHint policy={policy} mapping={mapping} />
       {error && <p role="alert" className="mt-3 rounded-md bg-[var(--tint-red)] p-3 text-sm text-[var(--tint-red-ink)]">{error}</p>}
       <div className="mt-4">
         <Button onClick={onPreview} disabled={busy}>
@@ -769,6 +770,7 @@ function PreviewPanel({
         </div>
       </div>
 
+      <SkipHistoryHint policy={policy} mapping={batch.mapping ?? {}} />
       {error && <p role="alert" className="mt-3 rounded-md bg-[var(--tint-red)] p-3 text-sm text-[var(--tint-red-ink)]">{error}</p>}
 
       <div className="mt-4 overflow-x-auto rounded-lg border border-slate-200 dark:border-gray-700">
@@ -951,6 +953,18 @@ function ResultPanel({ batch, onClose }: { batch: ImportBatch; onClose: () => vo
         <Button variant="secondary" onClick={onClose}>{t('importWizard.startOver')}</Button>
       </div>
     </Card>
+  )
+}
+
+// "Skip the row" skips the visit too: a history file loaded after the clients would lose their visits
+function SkipHistoryHint({ policy, mapping }: { policy: DuplicatePolicy; mapping: Record<string, string> }) {
+  const { t } = useTranslation()
+  const hasVisits = Object.entries(mapping).some(([target, column]) => target.startsWith('visit_') && column)
+  if (policy !== 'skip' || !hasVisits) return null
+  return (
+    <p className="mt-3 rounded-md bg-[var(--tint-amber)] p-3 text-sm text-[var(--tint-amber-ink)]">
+      {t('importWizard.skipLosesVisits')}
+    </p>
   )
 }
 

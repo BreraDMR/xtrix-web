@@ -3346,6 +3346,7 @@ export type TranslationKey =
   | 'importWizard.reportError'
   | 'importWizard.createsService'
   | 'importWizard.visitExists'
+  | 'importWizard.skipLosesVisits'
   | 'importWizard.timezoneHint'
   | 'importWizard.currencyHint'
   | 'importWizard.status.uploaded'
@@ -8450,6 +8451,7 @@ const translations: Record<TranslationKey, Record<Locale, string>> = {
   'importWizard.downloadReport': { en: 'Download CSV report', ru: 'Скачать CSV-отчёт', cs: 'Stáhnout CSV report', pl: 'Pobierz raport CSV', de: 'CSV-Bericht herunterladen' },
   'importWizard.downloading': { en: 'Downloading...', ru: 'Скачиваем...', cs: 'Stahuji...', pl: 'Pobieranie...', de: 'Wird heruntergeladen...' },
   'importWizard.reportError': { en: 'Could not download the report.', ru: 'Не удалось скачать отчёт.', cs: 'Report se nepodařilo stáhnout.', pl: 'Nie udało się pobrać raportu.', de: 'Der Bericht konnte nicht heruntergeladen werden.' },
+  'importWizard.skipLosesVisits': { en: 'With "Skip the row", visits of clients who are already in Xtrix will not be imported. To add their history, choose "Update the existing client".', ru: 'При «Пропустить строку» визиты клиентов, которые уже есть в Xtrix, не загрузятся. Чтобы добавить их историю, выберите «Обновить существующего клиента».', cs: 'Při „Přeskočit řádek“ se návštěvy klientů, kteří už v Xtrixu jsou, nenahrají. Chcete-li přidat jejich historii, zvolte „Aktualizovat stávajícího klienta“.', pl: 'Przy „Pomiń wiersz” wizyty klientów, którzy są już w Xtrix, nie zostaną zaimportowane. Aby dodać ich historię, wybierz „Zaktualizuj istniejącego klienta”.', de: 'Bei „Zeile überspringen“ werden Termine von Kunden, die schon in Xtrix sind, nicht importiert. Um ihren Verlauf zu übernehmen, wählen Sie „Vorhandenen Kunden aktualisieren“.' },
   'importWizard.visitExists': { en: 'visit already in Xtrix, not added again', ru: 'визит уже есть в Xtrix, повторно не добавится', cs: 'návštěva už v Xtrixu je, znovu se nepřidá', pl: 'wizyta jest już w Xtrix, nie zostanie dodana ponownie', de: 'Termin ist schon in Xtrix, wird nicht erneut angelegt' },
   'importWizard.createsService': { en: 'new service will be created', ru: 'будет создана новая услуга', cs: 'bude vytvořena nová služba', pl: 'zostanie utworzona nowa usługa', de: 'neue Leistung wird angelegt' },
   'importWizard.timezoneHint': { en: 'Dates use {timezone}', ru: 'Даты читаются в {timezone}', cs: 'Datumy se čtou v {timezone}', pl: 'Daty są odczytywane w strefie {timezone}', de: 'Datumsangaben werden in {timezone} gelesen' },
