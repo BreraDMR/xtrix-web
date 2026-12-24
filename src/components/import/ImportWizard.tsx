@@ -678,6 +678,10 @@ function PreviewPanel({
       if (code === 'import_preview_outdated') {
         setError(t('importWizard.outdated'))
         await onOutdated()
+      } else if (code === 'import_currency_changed') {
+        // R27: the preview priced the visits in the old currency; the api says so in the owner's language
+        setError(apiErrorMessage(err, t('importWizard.outdated')))
+        await onOutdated()
       } else {
         setError(apiErrorMessage(err, t('importWizard.confirmError')))
       }
