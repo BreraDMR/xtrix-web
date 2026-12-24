@@ -339,6 +339,7 @@ export type TranslationKey =
   | 'bankQr.account'
   | 'bankQr.amount'
   | 'bankQr.variableSymbol'
+  | 'bankQr.reference'
   | 'validation.code.greater_than_equal'
   | 'validation.code.greater_than'
   | 'validation.code.less_than_equal'
@@ -3862,6 +3863,7 @@ const translations: Record<TranslationKey, Record<Locale, string>> = {
   "bankQr.account": {"en": "Account", "ru": "Счёт", "cs": "Účet", "pl": "Konto", "de": "Konto"},
   "bankQr.amount": {"en": "Amount", "ru": "Сумма", "cs": "Částka", "pl": "Kwota", "de": "Betrag"},
   "bankQr.variableSymbol": {"en": "Variable symbol", "ru": "Вариабильный символ", "cs": "Variabilní symbol", "pl": "Symbol zmienny", "de": "Variables Symbol"},
+  "bankQr.reference": {"en": "Reference", "ru": "Назначение платежа", "cs": "Zpráva pro příjemce", "pl": "Tytuł przelewu", "de": "Verwendungszweck"},
   "validation.code.greater_than_equal": {"en": "Must be at least {ge}", "ru": "Должно быть не меньше {ge}", "cs": "Musí být alespoň {ge}", "pl": "Wartość musi wynosić co najmniej {ge}", "de": "Muss mindestens {ge} betragen"},
   "validation.code.greater_than": {"en": "Must be more than {gt}", "ru": "Должно быть больше {gt}", "cs": "Musí být větší než {gt}", "pl": "Wartość musi być większa niż {gt}", "de": "Muss größer als {gt} sein"},
   "validation.code.less_than_equal": {"en": "Must be at most {le}", "ru": "Должно быть не больше {le}", "cs": "Musí být nejvýše {le}", "pl": "Wartość musi wynosić najwyżej {le}", "de": "Darf höchstens {le} betragen"},

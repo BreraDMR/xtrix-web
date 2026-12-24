@@ -13956,13 +13956,19 @@ export interface components {
             /** Iban */
             iban: string;
             /**
+             * Qr Format
+             * @default spd
+             * @enum {string}
+             */
+            qr_format: "spd" | "epc";
+            /**
              * Qr Png Base64
              * @description the QR code as a PNG; null when the server cannot draw it
              */
             qr_png_base64?: string | null;
             /**
              * Spd
-             * @description SPD 1.0 text the QR code carries
+             * @description The text the QR code carries: SPD 1.0, or EPC for euro accounts outside CZ (W44)
              */
             spd: string;
             /** Variable Symbol */
