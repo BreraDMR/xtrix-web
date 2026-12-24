@@ -6246,6 +6246,58 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/users/me/google-calendar": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Is my Google Calendar connected */
+        get: operations["my_google_calendar_users_me_google_calendar_get"];
+        put?: never;
+        post?: never;
+        /** Disconnect my Google Calendar */
+        delete: operations["disconnect_users_me_google_calendar_delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/users/me/google-calendar/callback": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Finish connecting: the code and state Google sent back to the web page */
+        post: operations["finish_connect_users_me_google_calendar_callback_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/users/me/google-calendar/connect": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Start connecting Google Calendar: the Google consent page to open */
+        post: operations["start_connect_users_me_google_calendar_connect_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/users/me/password": {
         parameters: {
             query?: never;
@@ -9048,6 +9100,8 @@ export interface components {
              * @default false
              */
             required: boolean;
+            /** Visible Roles */
+            visible_roles?: string[];
         };
         /** ClientFieldOut */
         ClientFieldOut: {
@@ -9072,6 +9126,11 @@ export interface components {
             position: number;
             /** Required */
             required: boolean;
+            /**
+             * Visible Roles
+             * @default []
+             */
+            visible_roles: string[];
         };
         /**
          * ClientFieldUpdate
@@ -9092,6 +9151,8 @@ export interface components {
             position?: number | null;
             /** Required */
             required?: boolean | null;
+            /** Visible Roles */
+            visible_roles?: string[] | null;
         };
         /** ClientFieldValueOut */
         ClientFieldValueOut: {
@@ -11300,6 +11361,31 @@ export interface components {
             enabled: boolean;
             /** Ios Client Id */
             ios_client_id: string | null;
+        };
+        /** GoogleCalendarCallbackIn */
+        GoogleCalendarCallbackIn: {
+            /** Code */
+            code: string;
+            /** State */
+            state: string;
+        };
+        /** GoogleCalendarConnectOut */
+        GoogleCalendarConnectOut: {
+            /** Url */
+            url: string;
+        };
+        /** GoogleCalendarStateOut */
+        GoogleCalendarStateOut: {
+            /** Available */
+            available: boolean;
+            /** Connected */
+            connected: boolean;
+            /** Connected At */
+            connected_at?: string | null;
+            /** Last Error */
+            last_error?: string | null;
+            /** Status */
+            status?: string | null;
         };
         /** GoogleConfigOut */
         GoogleConfigOut: {
@@ -34911,6 +34997,134 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["CalendarFeedOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    my_google_calendar_users_me_google_calendar_get: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GoogleCalendarStateOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    disconnect_users_me_google_calendar_delete: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GoogleCalendarStateOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    finish_connect_users_me_google_calendar_callback_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["GoogleCalendarCallbackIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GoogleCalendarStateOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    start_connect_users_me_google_calendar_connect_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GoogleCalendarConnectOut"];
                 };
             };
             /** @description Validation Error */
