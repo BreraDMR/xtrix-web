@@ -3289,6 +3289,10 @@ export type TranslationKey =
   | 'importWizard.target.visitPaymentMethod'
   | 'importWizard.target.visitDuration'
   | 'importWizard.target.clientNote'
+  | 'importWizard.target.lastName'
+  | 'importWizard.target.clientTags'
+  | 'importWizard.error.invalidTag'
+  | 'importWizard.error.tooManyTags'
   | 'importWizard.target.visitNote'
   | 'importWizard.duplicatePolicy'
   | 'importWizard.policy.skip'
@@ -8329,6 +8333,10 @@ const translations: Record<TranslationKey, Record<Locale, string>> = {
   'importWizard.target.visitStatus': { en: 'Visit status', ru: 'Статус визита', cs: 'Stav návštěvy', pl: 'Status wizyty', de: 'Terminstatus' },
   'importWizard.target.visitPaymentMethod': { en: 'Payment method', ru: 'Способ оплаты', cs: 'Způsob platby', pl: 'Metoda płatności', de: 'Zahlungsmethode' },
   'importWizard.target.visitDuration': { en: 'Duration', ru: 'Длительность', cs: 'Délka', pl: 'Czas trwania', de: 'Dauer' },
+  'importWizard.target.lastName': { en: 'Surname', ru: 'Фамилия', cs: 'Příjmení', pl: 'Nazwisko', de: 'Nachname' },
+  'importWizard.target.clientTags': { en: 'Tags', ru: 'Теги', cs: 'Štítky', pl: 'Tagi', de: 'Tags' },
+  'importWizard.error.invalidTag': { en: 'Invalid tag', ru: 'Недопустимый тег', cs: 'Neplatný štítek', pl: 'Nieprawidłowy tag', de: 'Ungültiger Tag' },
+  'importWizard.error.tooManyTags': { en: 'Too many tags (at most 20 per client)', ru: 'Слишком много тегов (не больше 20 у клиента)', cs: 'Příliš mnoho štítků (nejvýše 20 u klienta)', pl: 'Za dużo tagów (najwyżej 20 na klienta)', de: 'Zu viele Tags (höchstens 20 pro Kunde)' },
   'importWizard.target.clientNote': { en: 'Note about the client', ru: 'Заметка о клиенте', cs: 'Poznámka ke klientovi', pl: 'Notatka o kliencie', de: 'Notiz zum Kunden' },
   'importWizard.target.visitNote': { en: 'Visit comment', ru: 'Комментарий визита', cs: 'Poznámka k návštěvě', pl: 'Komentarz do wizyty', de: 'Kommentar zum Termin' },
   'importWizard.duplicatePolicy': {

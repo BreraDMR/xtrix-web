@@ -11188,6 +11188,11 @@ export interface components {
             note?: string | null;
             /** Phone */
             phone?: string | null;
+            /**
+             * Tags
+             * @default []
+             */
+            tags: string[];
         };
         /** ImportRowOut */
         ImportRowOut: {
