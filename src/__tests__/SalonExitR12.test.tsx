@@ -3,6 +3,7 @@ import { screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import SalonExitCard from '../components/settings/SalonExitCard'
 import api from '../api/client'
+import { SUPPORT_EMAIL } from '../utils/support'
 import { renderWithProviders, resetStores, signIn } from '../test/render'
 
 vi.mock('../api/client', () => ({ default: { get: vi.fn(), post: vi.fn(), delete: vi.fn() } }))
@@ -29,16 +30,18 @@ describe('leaving Xtrix (R12)', () => {
     await waitFor(() => expect(api.get).toHaveBeenCalledWith('/businesses/me/export', { responseType: 'blob' }))
   })
 
-  it('deletes only after the salon name is typed, and can be taken back', async () => {
+  it('closes only after the salon name is typed, and can be taken back', async () => {
     renderWithProviders(<SalonExitCard />)
-    await userEvent.click(await screen.findByRole('button', { name: 'Delete the salon…' }))
-    const confirm = screen.getByRole('button', { name: 'Delete in 90 days' })
+    await userEvent.click(await screen.findByRole('button', { name: 'Close the salon…' }))
+    const confirm = screen.getByRole('button', { name: 'Close in 90 days' })
     expect(confirm).toBeDisabled()
+    // nothing is erased by itself (decision 23.12), so the text must not promise it
+    expect(screen.getByText(/moves to the archive/)).toHaveTextContent(SUPPORT_EMAIL)
     await userEvent.type(screen.getByLabelText('Type the salon name to confirm'), 'Rosa Salon')
     expect(confirm).toBeEnabled()
     await userEvent.click(confirm)
     await waitFor(() => expect(api.post).toHaveBeenCalledWith('/businesses/me/deletion', { confirm_name: 'Rosa Salon' }))
-    expect(await screen.findByText(/will be deleted on/)).toBeInTheDocument()
+    expect(await screen.findByText(/will be closed on/)).toBeInTheDocument()
     await userEvent.click(screen.getByRole('button', { name: 'Keep the salon' }))
     await waitFor(() => expect(api.delete).toHaveBeenCalledWith('/businesses/me/deletion'))
   })

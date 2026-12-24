@@ -1308,7 +1308,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** Ask to delete the salon in 90 days */
+        /** Ask to close the salon in 90 days */
         post: operations["request_salon_deletion_businesses_me_deletion_post"];
         /** Keep the salon after all */
         delete: operations["cancel_salon_deletion_businesses_me_deletion_delete"];
