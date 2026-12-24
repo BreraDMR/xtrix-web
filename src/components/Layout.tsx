@@ -137,6 +137,9 @@ export default function Layout() {
     ...(managesQuestionnaires && !access?.pilot_mode && isOn('questionnaires') ? [{ path: '/app/questionnaires', label: t('nav.questionnaires') }] : []),
     // W51: a payroll role sees the staff list to pay them
     ...(!managesBusiness && roleOpens('payroll') ? [{ path: '/app/employees', label: t('nav.employees') }] : []),
+    // W52: a role that opens "stock" shows the products to staff (staff without a role - as before)
+    ...(!managesBusiness && isStaff && !!myPermissions?.role && (myPermissions.sections.stock ?? 'none') !== 'none'
+      ? [{ path: '/app/inventory', label: t('nav.inventory') }] : []),
     ...(managesBusiness ? [
       { path: '/app/employees', label: t('nav.employees') },
       { path: '/app/inventory', label: t('nav.inventory') },

@@ -5,6 +5,7 @@ import { useEffect, useState } from 'react'
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
 import { useTranslation } from '../hooks/useTranslation'
 import { useAuthStore } from '../store/authStore'
+import { useMyPermissions } from '../hooks/useMyPermissions'
 import api from '../api/client'
 import { apiErrorMessage } from '../api/errors'
 import LoadingSpinner from '../components/LoadingSpinner'
@@ -34,7 +35,12 @@ export default function Inventory() {
   const labels = useLabels()
   const { user } = useAuthStore()
   const access = useWorkspaceAccessContext()
-  const canManage = (user?.role === 'admin' || user?.role === 'business_owner') && (!access || access.crm_mode === 'full')
+  const isOwner = user?.role === 'admin' || user?.role === 'business_owner'
+  // W52: staff whose role gives "stock" at edit keep the stock too
+  const isStaff = user?.role === 'employee' || (user?.role === 'specialist' && !!user.employer_id)
+  const permissions = useMyPermissions(user?.id, isStaff).data
+  const stockEdit = isStaff && !!permissions?.role && permissions.sections.stock === 'edit'
+  const canManage = (isOwner || stockEdit) && (!access || access.crm_mode === 'full')
   const queryClient = useQueryClient()
   const currency = useBusinessCurrency()
   const [showAddForm, setShowAddForm] = useState(false)
@@ -294,7 +300,7 @@ export default function Inventory() {
       )}
 
       {/* stock by location (I4); a read-only or blocked subscription keeps just the list */}
-      {Array.isArray(products) && (!access || access.crm_mode === 'full') && <StockCard products={products} canManage={canManage} />}
+      {Array.isArray(products) && (!access || access.crm_mode === 'full') && <StockCard products={products} canManage={canManage} canCredit={isOwner} />}
     </div>
   )
 }
