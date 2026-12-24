@@ -14,6 +14,7 @@ import LoadingSpinner from '../../components/LoadingSpinner'
 import { Isolated, Notice, VisitorShell } from '../../components/visitor/VisitorUi'
 import { Price, VisitStatus } from '../../components/visitor/VisitSummary'
 import VisitReview from '../../components/visitor/VisitReview'
+import VisitQuestionnaire from '../../components/visitor/VisitQuestionnaire'
 import { browserTimeZone, formatClock, formatVisitTime, safeTimeZone, upperFirst, visitServices } from '../../components/visitor/format'
 import { useTranslation } from '../../hooks/useTranslation'
 import { isoToZonedWallTime, zonedWallTimeToIso } from '../../utils/dates'
@@ -121,6 +122,10 @@ function VisitDetails({ visit }: { visit: Visit }) {
       <span className="text-sm text-[var(--workspace-muted)]">{t('visitor.visit.price')}</span>
       <Price price={visit.price} className="font-display text-[22px] font-semibold tracking-[-0.02em]" />
     </section>
+
+    <Isolated key={`questionnaire-${visit.id}`} fallback={null}>
+      <VisitQuestionnaire visitId={visit.id} />
+    </Isolated>
 
     <BookAgain visit={visit} />
 

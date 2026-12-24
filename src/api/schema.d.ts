@@ -7343,6 +7343,40 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/visitor/visits/{visit_id}/questionnaire": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Is there a questionnaire to fill in for this visit (W45) */
+        get: operations["read_visit_questionnaire_visitor_visits__visit_id__questionnaire_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/visitor/visits/{visit_id}/questionnaire-link": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** A one-visit link to the visit's questionnaire (W45) */
+        post: operations["create_visit_questionnaire_link_visitor_visits__visit_id__questionnaire_link_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -19100,6 +19134,23 @@ export interface components {
             end_time?: string | null;
             /** Start Time */
             start_time?: string | null;
+        };
+        /** VisitorQuestionnaireLinkOut */
+        VisitorQuestionnaireLinkOut: {
+            /**
+             * Expires At
+             * Format: date-time
+             */
+            expires_at: string;
+            /** Url */
+            url: string;
+        };
+        /** VisitorQuestionnaireOut */
+        VisitorQuestionnaireOut: {
+            /** Available */
+            available: boolean;
+            /** Submitted */
+            submitted: boolean;
         };
     };
     responses: never;
@@ -37153,6 +37204,74 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["WaitlistEntryOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    read_visit_questionnaire_visitor_visits__visit_id__questionnaire_get: {
+        parameters: {
+            query?: never;
+            header?: {
+                "X-Visitor-Token"?: string | null;
+                "Accept-Language"?: string | null;
+            };
+            path: {
+                visit_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["VisitorQuestionnaireOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    create_visit_questionnaire_link_visitor_visits__visit_id__questionnaire_link_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "X-Visitor-Token"?: string | null;
+                "Accept-Language"?: string | null;
+            };
+            path: {
+                visit_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["VisitorQuestionnaireLinkOut"];
                 };
             };
             /** @description Validation Error */
