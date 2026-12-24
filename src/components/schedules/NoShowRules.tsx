@@ -22,6 +22,9 @@ export default function NoShowRules({ business, canEdit }: { business: BusinessO
   const [months, setMonths] = useState(String(business.noshow_rule_period_months ?? 6))
   const [tag, setTag] = useState(business.noshow_rule_tag ?? 'no-show')
   const [block, setBlock] = useState(Boolean(business.noshow_rule_block_online))
+  // R26: a deposit online for a client who reached the rule, at least this share of the price
+  const [deposit, setDeposit] = useState(Boolean(business.noshow_rule_require_deposit))
+  const [percent, setPercent] = useState(String(business.noshow_rule_deposit_percent ?? 50))
   const [error, setError] = useState<string | null>(null)
   const [saved, setSaved] = useState(false)
   const [saving, setSaving] = useState(false)
@@ -35,9 +38,10 @@ export default function NoShowRules({ business, canEdit }: { business: BusinessO
     const hours = Number(windowHours)
     const count = Number(threshold)
     const period = Number(months)
+    const share = Number(percent)
     const cleanTag = tag.trim().replace(/\s+/g, ' ')
     if (!inRange(hours, 0, 336) || !inRange(count, 1, 50) || !inRange(period, 1, 36)
-      || !cleanTag || cleanTag.length > 40) {
+      || !inRange(share, 1, 100) || !cleanTag || cleanTag.length > 40) {
       setError(t('noShowRule.rangeError'))
       return
     }
@@ -52,6 +56,8 @@ export default function NoShowRules({ business, canEdit }: { business: BusinessO
         noshow_rule_period_months: period,
         noshow_rule_tag: cleanTag,
         noshow_rule_block_online: block,
+        noshow_rule_require_deposit: deposit,
+        noshow_rule_deposit_percent: share,
       })
       setSaved(true)
       queryClient.invalidateQueries({ queryKey: MY_BUSINESS_KEY })
@@ -107,6 +113,24 @@ export default function NoShowRules({ business, canEdit }: { business: BusinessO
               <option value="yes">{t('noShowRule.blockYes')}</option>
             </Select>
           </label>
+          <label className="w-56 text-sm">
+            <span className="mb-1 block">{t('noShowRule.deposit')}</span>
+            <Select value={deposit ? 'yes' : 'no'} disabled={!canEdit}
+              onChange={(event) => edit(setDeposit)(event.target.value === 'yes')}>
+              <option value="no">{t('noShowRule.depositNo')}</option>
+              <option value="yes">{t('noShowRule.depositYes')}</option>
+            </Select>
+          </label>
+          {deposit && (
+            <label className="w-48 text-sm">
+              <span className="mb-1 block">{t('noShowRule.depositPercent')}</span>
+              <Input type="number" min={1} max={100} value={percent} disabled={!canEdit}
+                onChange={(event) => edit(setPercent)(event.target.value)} />
+            </label>
+          )}
+          {deposit && (
+            <p className="w-full text-xs text-[var(--workspace-muted)]">{t('noShowRule.depositHint')}</p>
+          )}
           <p className="w-full text-sm text-[var(--workspace-muted)]">
             {t('noShowRule.summary').replace('{n}', threshold).replace('{m}', months).replace('{tag}', tag.trim())}
           </p>

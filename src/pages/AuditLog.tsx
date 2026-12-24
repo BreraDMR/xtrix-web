@@ -66,6 +66,8 @@ const ACTION_OPTIONS: { value: string; key: TranslationKey; family: string }[] =
   { value: 'client.no_show_rule_applied', key: 'audit.action.clientNoShowRule', family: 'client' },
   { value: 'client.online_booking_blocked', key: 'audit.action.clientBookingBlocked', family: 'client' },
   { value: 'client.online_booking_unblocked', key: 'audit.action.clientBookingUnblocked', family: 'client' },
+  { value: 'client.deposit_required', key: 'audit.action.clientDepositRequired', family: 'client' },
+  { value: 'client.deposit_unrequired', key: 'audit.action.clientDepositUnrequired', family: 'client' },
   { value: 'client.erased', key: 'audit.action.clientErased', family: 'client' },
   { value: 'payment.paid', key: 'audit.action.paymentPaid', family: 'payment' },
   { value: 'payment.failed', key: 'audit.action.paymentFailed', family: 'payment' },

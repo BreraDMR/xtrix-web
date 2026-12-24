@@ -21,6 +21,8 @@ export const ACTION_KEYS: Record<string, TranslationKey> = {
   'client.no_show_rule_applied': 'audit.action.clientNoShowRule',
   'client.online_booking_blocked': 'audit.action.clientBookingBlocked',
   'client.online_booking_unblocked': 'audit.action.clientBookingUnblocked',
+  'client.deposit_required': 'audit.action.clientDepositRequired',
+  'client.deposit_unrequired': 'audit.action.clientDepositUnrequired',
   'visit.repriced': 'audit.action.visitRepriced',
   'visit.price_corrected': 'audit.action.visitPriceCorrected',
   'visit.settlement_entry_recorded': 'audit.action.visitSettlementEntryRecorded',

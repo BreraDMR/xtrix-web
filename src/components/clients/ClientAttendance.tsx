@@ -1,12 +1,12 @@
 import { useState } from 'react'
-import { useQueryClient } from '@tanstack/react-query'
+import { useQuery, useQueryClient } from '@tanstack/react-query'
 import api from '../../api/client'
 import { apiErrorMessage } from '../../api/errors'
 import { useTranslation } from '../../hooks/useTranslation'
 import { useClientEditing } from '../../hooks/useClientEditing'
 import Button from '../../ui/Button'
 import StatusBadge from '../../ui/StatusBadge'
-import type { ClientAttendanceOut } from '../../api/types'
+import type { ClientAttendanceOut, ClientProfileOut } from '../../api/types'
 
 // no-show counters on the client card, plus the switch for this client's online booking
 export default function ClientAttendance({ clientId, attendance }: {
@@ -20,12 +20,18 @@ export default function ClientAttendance({ clientId, attendance }: {
   const [saving, setSaving] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const blocked = attendance.online_booking_blocked
+  // R26: the deposit online lives on the same profile as the tags
+  const profile = useQuery<ClientProfileOut>({
+    queryKey: ['client-profile', clientId],
+    queryFn: async () => (await api.get(`/clients/${clientId}/profile`)).data,
+  }).data
+  const depositRequired = Boolean(profile?.deposit_required)
 
-  const toggle = async () => {
+  const change = async (body: { online_booking_blocked: boolean } | { deposit_required: boolean }) => {
     setSaving(true)
     setError(null)
     try {
-      await api.put(`/clients/${clientId}/profile`, { online_booking_blocked: !blocked })
+      await api.put(`/clients/${clientId}/profile`, body)
       for (const key of [['client-overview', clientId], ['client', clientId], ['client-profile', clientId], ['clients']]) {
         void queryClient.invalidateQueries({ queryKey: key })
       }
@@ -56,8 +62,16 @@ export default function ClientAttendance({ clientId, attendance }: {
         {blocked ? t('clientWorkspace.onlineBlocked') : t('clientWorkspace.onlineAllowed')}
       </p>
       {canEdit && (
-        <Button variant="secondary" onClick={toggle} disabled={saving}>
+        <Button variant="secondary" onClick={() => void change({ online_booking_blocked: !blocked })} disabled={saving}>
           {blocked ? t('clientWorkspace.unblockOnline') : t('clientWorkspace.blockOnline')}
+        </Button>
+      )}
+      {depositRequired && (
+        <p className="text-sm text-[var(--workspace-ink)]">{t('clientWorkspace.depositRequired')}</p>
+      )}
+      {canEdit && profile && (
+        <Button variant="secondary" onClick={() => void change({ deposit_required: !depositRequired })} disabled={saving}>
+          {depositRequired ? t('clientWorkspace.forgiveDeposit') : t('clientWorkspace.requireDeposit')}
         </Button>
       )}
       {error && <p role="alert" className="text-sm text-[var(--tint-red-ink)]">{error}</p>}
