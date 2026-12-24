@@ -433,6 +433,15 @@ export type TranslationKey =
   | 'business.publicBooking.copy'
   | 'business.publicBooking.copied'
   | 'business.publicBooking.copyError'
+  | 'business.publicBooking.changeAddress'
+  | 'business.publicBooking.address'
+  | 'business.publicBooking.addressHint'
+  | 'business.publicBooking.addressWillBe'
+  | 'business.publicBooking.addressWarning'
+  | 'business.publicBooking.addressInvalid'
+  | 'business.publicBooking.addressTaken'
+  | 'business.publicBooking.saveAddress'
+  | 'business.publicBooking.addressSaved'
   | 'business.publicBooking.ready'
   | 'business.publicBooking.notReady'
   | 'business.publicBooking.servicesReady'
@@ -4078,6 +4087,15 @@ const translations: Record<TranslationKey, Record<Locale, string>> = {
   "business.publicBooking.copy": {"en": "Copy link", "ru": "Скопировать ссылку", "cs": "Kopírovat odkaz", "pl": "Kopiuj link", "de": "Link kopieren"},
   "business.publicBooking.copied": {"en": "Copied", "ru": "Скопировано", "cs": "Zkopírováno", "pl": "Skopiowano", "de": "Kopiert"},
   "business.publicBooking.copyError": {"en": "Couldn't copy — select the link and copy it manually", "ru": "Не удалось скопировать — выделите ссылку и скопируйте вручную", "cs": "Kopírování se nepodařilo — odkaz vyberte a zkopírujte ručně", "pl": "Nie udało się skopiować — zaznacz link i skopiuj ręcznie", "de": "Kopieren fehlgeschlagen – markieren Sie den Link und kopieren Sie ihn manuell"},
+  "business.publicBooking.changeAddress": {"en": "Change address", "ru": "Изменить адрес", "cs": "Změnit adresu", "pl": "Zmień adres", "de": "Adresse ändern"},
+  "business.publicBooking.address": {"en": "Link address", "ru": "Адрес ссылки", "cs": "Adresa odkazu", "pl": "Adres linku", "de": "Link-Adresse"},
+  "business.publicBooking.addressHint": {"en": "3–64 Latin letters, digits and hyphens; accents, Cyrillic and spaces are converted.", "ru": "3–64 латинских буквы, цифры и дефисы; диакритика, кириллица и пробелы преобразуются.", "cs": "3–64 písmen latinky, číslic a pomlček; diakritika, azbuka a mezery se převedou.", "pl": "3–64 litery łacińskie, cyfry i myślniki; znaki diakrytyczne, cyrylica i spacje zostaną zamienione.", "de": "3–64 lateinische Buchstaben, Ziffern und Bindestriche; Akzente, Kyrillisch und Leerzeichen werden umgewandelt."},
+  "business.publicBooking.addressWillBe": {"en": "The link will be:", "ru": "Ссылка будет такой:", "cs": "Odkaz bude:", "pl": "Link będzie:", "de": "Der Link lautet dann:"},
+  "business.publicBooking.addressWarning": {"en": "The old link stops working right away: update QR codes, buttons on your website and posts that use it.", "ru": "Старая ссылка сразу перестанет работать: обновите QR-коды, кнопки на сайте и публикации, где она стоит.", "cs": "Starý odkaz okamžitě přestane fungovat: aktualizujte QR kódy, tlačítka na webu a příspěvky, kde je uveden.", "pl": "Stary link od razu przestanie działać: zaktualizuj kody QR, przyciski na stronie i posty, w których się znajduje.", "de": "Der alte Link funktioniert sofort nicht mehr: Aktualisieren Sie QR-Codes, Buttons auf Ihrer Website und Beiträge, die ihn verwenden."},
+  "business.publicBooking.addressInvalid": {"en": "Use 3–64 Latin letters, digits and hyphens", "ru": "Нужно 3–64 латинских буквы, цифры и дефисы", "cs": "Použijte 3–64 písmen latinky, číslic a pomlček", "pl": "Użyj 3–64 liter łacińskich, cyfr i myślników", "de": "Verwenden Sie 3–64 lateinische Buchstaben, Ziffern und Bindestriche"},
+  "business.publicBooking.addressTaken": {"en": "Another salon already uses this address", "ru": "Этот адрес уже занят другим салоном", "cs": "Tuto adresu už používá jiný salon", "pl": "Ten adres jest już używany przez inny salon", "de": "Diese Adresse nutzt bereits ein anderer Salon"},
+  "business.publicBooking.saveAddress": {"en": "Save address", "ru": "Сохранить адрес", "cs": "Uložit adresu", "pl": "Zapisz adres", "de": "Adresse speichern"},
+  "business.publicBooking.addressSaved": {"en": "Address changed", "ru": "Адрес изменён", "cs": "Adresa změněna", "pl": "Adres zmieniony", "de": "Adresse geändert"},
   "business.publicBooking.ready": {"en": "Ready to accept bookings", "ru": "Ссылка готова принимать записи", "cs": "Odkaz může přijímat rezervace", "pl": "Link może przyjmować rezerwacje", "de": "Der Link kann Buchungen annehmen"},
   "business.publicBooking.notReady": {"en": "Not ready for bookings yet", "ru": "Ссылка пока не готова к записи", "cs": "Odkaz zatím není připraven k rezervacím", "pl": "Link nie jest jeszcze gotowy na rezerwacje", "de": "Der Link ist noch nicht bereit für Buchungen"},
   "business.publicBooking.servicesReady": {"en": "There is a bookable service with a master", "ru": "Есть активная услуга с мастером", "cs": "Existuje aktivní služba se specialistou", "pl": "Istnieje aktywna usługa ze specjalistą", "de": "Es gibt eine aktive Leistung mit einem Spezialisten"},
