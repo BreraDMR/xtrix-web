@@ -1755,6 +1755,8 @@ export type TranslationKey =
   | 'settings.sessions.end'
   | 'settings.sessions.ending'
   | 'settings.sessions.endFailed'
+  | 'settings.sessions.endOthers'
+  | 'settings.sessions.endOthersConfirm'
   | 'schedule.tab.leave'
   | 'leave.askTitle'
   | 'leave.kind'
@@ -5609,6 +5611,8 @@ const translations: Record<TranslationKey, Record<Locale, string>> = {
   'settings.sessions.end': { en: 'End session', ru: 'Завершить сеанс', cs: 'Ukončit relaci', pl: 'Zakończ sesję', de: 'Sitzung beenden' },
   'settings.sessions.ending': { en: 'Ending…', ru: 'Завершаем…', cs: 'Ukončuji…', pl: 'Kończenie…', de: 'Wird beendet…' },
   'settings.sessions.endFailed': { en: 'Could not end the session', ru: 'Не удалось завершить сеанс', cs: 'Relaci se nepodařilo ukončit', pl: 'Nie udało się zakończyć sesji', de: 'Sitzung konnte nicht beendet werden' },
+  'settings.sessions.endOthers': { en: 'End all other sessions', ru: 'Завершить все остальные сеансы', cs: 'Ukončit všechny ostatní relace', pl: 'Zakończ wszystkie pozostałe sesje', de: 'Alle anderen Sitzungen beenden' },
+  'settings.sessions.endOthersConfirm': { en: 'End the session on {count} other devices? This device stays signed in.', ru: 'Завершить сеансы на других устройствах ({count})? На этом устройстве вход останется.', cs: 'Ukončit relace na ostatních zařízeních ({count})? Na tomto zařízení zůstanete přihlášeni.', pl: 'Zakończyć sesje na pozostałych urządzeniach ({count})? Na tym urządzeniu pozostaniesz zalogowany.', de: 'Sitzungen auf anderen Geräten ({count}) beenden? Auf diesem Gerät bleiben Sie angemeldet.' },
   'schedule.tab.leave': { en: 'Days off', ru: 'Отпуска', cs: 'Volno', pl: 'Urlopy', de: 'Urlaub' },
   'leave.askTitle': { en: 'Ask for days off', ru: 'Попросить выходные', cs: 'Požádat o volno', pl: 'Poproś o wolne', de: 'Freie Tage beantragen' },
   'leave.kind': { en: 'Kind', ru: 'Вид', cs: 'Druh', pl: 'Rodzaj', de: 'Art' },

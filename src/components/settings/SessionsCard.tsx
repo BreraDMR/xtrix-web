@@ -11,6 +11,7 @@ import Card from '../../ui/Card'
 const SESSIONS_KEY = ['account-sessions'] as const
 
 // R19: where this account is signed in. A new device also gets an email with a link here.
+// W95: with several other devices, one button ends them all; this one stays signed in.
 export default function SessionsCard() {
   const { t, locale } = useTranslation()
   const queryClient = useQueryClient()
@@ -20,6 +21,7 @@ export default function SessionsCard() {
     retry: false,
   })
   const [ending, setEnding] = useState<number | null>(null)
+  const [endingOthers, setEndingOthers] = useState(false)
   const [error, setError] = useState('')
 
   if (!Array.isArray(sessions.data)) return null
@@ -36,6 +38,19 @@ export default function SessionsCard() {
     } finally {
       setEnding(null)
     }
+  }
+
+  const others = sessions.data.filter((session) => !session.current)
+  const endOthers = async () => {
+    if (!window.confirm(t('settings.sessions.endOthersConfirm').replace('{count}', String(others.length)))) return
+    setEndingOthers(true)
+    setError('')
+    // one by one through the same call as the row button; a failure does not stop the rest
+    const results = await Promise.allSettled(others.map((session) => api.delete(`/users/me/sessions/${session.id}`)))
+    const failed = results.find((result): result is PromiseRejectedResult => result.status === 'rejected')
+    if (failed) setError(apiErrorMessage(failed.reason, t('settings.sessions.endFailed')))
+    await queryClient.invalidateQueries({ queryKey: SESSIONS_KEY })
+    setEndingOthers(false)
   }
 
   return (
@@ -61,7 +76,7 @@ export default function SessionsCard() {
               </p>
             </div>
             {!session.current && (
-              <Button variant="secondary" disabled={ending !== null} onClick={() => void end(session.id)}
+              <Button variant="secondary" disabled={ending !== null || endingOthers} onClick={() => void end(session.id)}
                 aria-label={`${t('settings.sessions.end')}: ${session.device || t('settings.sessions.unknownDevice')}`}>
                 {ending === session.id ? t('settings.sessions.ending') : t('settings.sessions.end')}
               </Button>
@@ -69,6 +84,13 @@ export default function SessionsCard() {
           </li>
         ))}
       </ul>
+      {others.length >= 2 && (
+        <div className="mt-3">
+          <Button variant="danger" disabled={ending !== null || endingOthers} onClick={() => void endOthers()}>
+            {endingOthers ? t('settings.sessions.ending') : t('settings.sessions.endOthers')}
+          </Button>
+        </div>
+      )}
       {error && <p role="alert" className="mt-2 text-sm text-[var(--tint-red-ink)]">{error}</p>}
     </Card>
   )
