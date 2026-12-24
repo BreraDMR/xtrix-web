@@ -22,7 +22,8 @@ type Panel = { type: 'new' } | { type: 'transfer' } | { type: 'entry'; account: 
 
 // The salon's money accounts (I3): cash desk, bank, terminal. Completed visits and expenses land on the
 // account of their payment method; transfers and corrections are recorded here, bank statements imported.
-export default function MoneyAccountsCard() {
+// Without `canManage` (a role with "money: view", W53) it only shows the balances and statements.
+export default function MoneyAccountsCard({ canManage = true }: { canManage?: boolean }) {
   const { t } = useTranslation()
   const queryClient = useQueryClient()
   const accounts = useQuery<Account[]>({
@@ -156,8 +157,10 @@ export default function MoneyAccountsCard() {
               <Button variant="secondary" onClick={() => setStatementOf(statementOf === account.id ? null : account.id)}>
                 {t('accounts.statement')}
               </Button>
-              <Button variant="secondary" onClick={() => open({ type: 'entry', account })}>{t('accounts.correction')}</Button>
-              <Button variant="secondary" onClick={() => open({ type: 'import', account })}>{t('accounts.import')}</Button>
+              {canManage && <>
+                <Button variant="secondary" onClick={() => open({ type: 'entry', account })}>{t('accounts.correction')}</Button>
+                <Button variant="secondary" onClick={() => open({ type: 'import', account })}>{t('accounts.import')}</Button>
+              </>}
             </div>
             {panel?.type === 'import' && panel.account.id === account.id && (
               <div className="mt-3 grid gap-2">
@@ -217,10 +220,10 @@ export default function MoneyAccountsCard() {
           </li>
         ))}
       </ul>
-      <div className="mt-4 flex flex-wrap gap-2">
+      {canManage && <div className="mt-4 flex flex-wrap gap-2">
         <Button variant="secondary" onClick={() => open({ type: 'new' })}>{t('accounts.new')}</Button>
         {accounts.data.length > 1 && <Button variant="secondary" onClick={() => open({ type: 'transfer' })}>{t('accounts.transfer')}</Button>}
-      </div>
+      </div>}
       {panel?.type === 'new' && (
         <form onSubmit={create} className="mt-4 grid max-w-md gap-2">
           <label htmlFor="account-name" className="text-sm">{t('accounts.name')}</label>

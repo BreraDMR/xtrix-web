@@ -149,6 +149,9 @@ export default function Layout() {
   ]
   // money and history pages people open now and then, not every day
   const reportItems = [
+    // W53: a role that opens "money" (amounts not hidden) shows the payments page to staff
+    ...(!managesBusiness && isStaff && !!myPermissions?.role && !myPermissions.hide_amounts
+      && (myPermissions.sections.money ?? 'none') !== 'none' ? [{ path: '/app/finance', label: t('nav.finance') }] : []),
     ...(managesBusiness ? [
       { path: '/app/finance', label: t('nav.finance') },
       { path: '/app/analytics', label: t('nav.analytics') },
