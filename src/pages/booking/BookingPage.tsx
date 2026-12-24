@@ -125,7 +125,7 @@ function BookingSuccess({ booking, onNew }: { booking: PublicBookingOut; onNew: 
         {payment ? t('booking.heldTitle') : t('booking.successTitle')}
       </h2>
       <p className="mt-2 text-sm text-[var(--workspace-muted)]">
-        {payment ? t('booking.heldText') : t('booking.successText')}
+        {t(payment ? 'booking.heldText' : booking.confirmation_email ? 'booking.successTextEmail' : 'booking.successText')}
       </p>
 
       <dl className="mt-5 divide-y divide-[var(--workspace-line)] text-sm">

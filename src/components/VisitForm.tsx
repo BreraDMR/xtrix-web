@@ -20,6 +20,7 @@ import { featureIsOn, useFeatures } from '../hooks/useFeatures'
 import { formatCurrency } from '../utils/currency'
 import LoadingSpinner from './LoadingSpinner'
 import QuestionnaireAnswers from './clients/QuestionnaireAnswers'
+import { useMyPermissions } from '../hooks/useMyPermissions'
 import VisitWork from './work/VisitWork'
 import { useTranslation } from '../hooks/useTranslation'
 import Button from '../ui/Button'
@@ -109,6 +110,10 @@ function newGiftRequestKey(): string {
 export default function VisitForm({ visitId, onSuccess, onCancel, initialDateStart, initialDateEnd }: VisitFormProps) {
   const { t } = useTranslation()
   const { user: currentUser } = useAuthStore()
+  // a role that only views visits (I1): the API refuses the save, so don't offer it
+  const isStaff = currentUser?.role === 'employee' || (currentUser?.role === 'specialist' && !!currentUser.employer_id)
+  const myPermissions = useMyPermissions(currentUser?.id, isStaff).data
+  const viewOnly = isStaff && !!myPermissions?.role && myPermissions.sections?.visits !== 'edit'
   const currency = useBusinessCurrency()
   const { data: business } = useMyBusiness()
   const browserZone = Intl.DateTimeFormat().resolvedOptions().timeZone
@@ -919,7 +924,7 @@ export default function VisitForm({ visitId, onSuccess, onCancel, initialDateSta
       <div>
         {/* the label stays a direct child here: helpers and people look for the field next to it */}
         <label htmlFor={fid(showClientSearch ? 'client_search' : 'client_id')} className={labelClass}>{t('visits.client')} *</label>
-        <div className="mb-2 flex gap-1">
+        {!visitId && <div className="mb-2 flex gap-1">
           <Button
             variant={showClientSearch ? 'quiet' : 'secondary'}
             aria-pressed={!showClientSearch}
@@ -936,7 +941,7 @@ export default function VisitForm({ visitId, onSuccess, onCancel, initialDateSta
           >
             {t('visits.clientSearch')}
           </Button>
-        </div>
+        </div>}
         <div className="space-y-2">
           {showClientSearch ? (
             <div className="space-y-2">
@@ -1018,6 +1023,8 @@ export default function VisitForm({ visitId, onSuccess, onCancel, initialDateSta
               {...invalid('client_id')}
               value={formData.client_id}
               onChange={(e) => setFormData((prev) => ({ ...prev, client_id: parseInt(e.target.value) }))}
+              // a booked visit keeps its client: the questionnaire, payments and letters are theirs
+              disabled={!!visitId}
               required
               className="ui-input"
             >
@@ -1598,7 +1605,7 @@ export default function VisitForm({ visitId, onSuccess, onCancel, initialDateSta
         <Button variant="secondary" onClick={onCancel}>
           {t('common.cancel')}
         </Button>
-        <Button
+        {viewOnly ? <p className="self-center text-sm text-[var(--workspace-muted)]">{t('visits.viewOnly')}</p> : <Button
           type="submit"
           disabled={loading || clientsLoading || clientsFailed || servicesLoading || servicesFailed || serviceDetailsLoading || Boolean(seriesNote)}
         >
@@ -1610,7 +1617,7 @@ export default function VisitForm({ visitId, onSuccess, onCancel, initialDateSta
           ) : (
             visitId ? t('visits.updateVisit') : t('visits.createVisit')
           )}
-        </Button>
+        </Button>}
       </div>
     </form>
   )

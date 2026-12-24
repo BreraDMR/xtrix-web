@@ -244,6 +244,9 @@ export type TranslationKey =
   | 'loyalty.businessRequired'
   | 'common.item'
   | 'common.value'
+  | 'subscription.changePlan'
+  | 'subscription.confirmCancel'
+  | 'visits.viewOnly'
   | 'subscription.paidByOwner'
   | 'subscription.ownerPlanInactive'
   | 'unit.pcs'
@@ -608,6 +611,9 @@ export type TranslationKey =
   | 'waitlistOffer.status.conflict'
   | 'waitlistOffer.status.cancelled'
   | 'booking.successTitle'
+  | 'booking.successTextEmail'
+  | 'business.publicBooking.emailsOff'
+  | 'business.publicBooking.emailsOffLink'
   | 'booking.successText'
   | 'booking.bookingNumber'
   | 'booking.newBooking'
@@ -4036,6 +4042,9 @@ const translations: Record<TranslationKey, Record<Locale, string>> = {
   "loyalty.businessRequired": {"en": "Create your business first, the loyalty program belongs to it.", "ru": "Сначала создайте бизнес, программа лояльности привязана к нему.", "cs": "Nejprve vytvořte firmu, věrnostní program k ní patří.", "pl": "Najpierw utwórz firmę, program lojalnościowy jest do niej przypisany.", "de": "Legen Sie zuerst Ihr Unternehmen an, das Treueprogramm gehört dazu."},
   "common.item": {"en": "Item", "ru": "Показатель", "cs": "Položka", "pl": "Pozycja", "de": "Posten"},
   "common.value": {"en": "Value", "ru": "Значение", "cs": "Hodnota", "pl": "Wartość", "de": "Wert"},
+  'subscription.confirmCancel': { en: 'Cancel the plan? It stays active until {date} and is not charged again.', ru: 'Отменить подписку? Она действует до {date}, новых списаний не будет.', cs: 'Zrušit předplatné? Platí do {date} a další platba se nestrhne.', pl: 'Anulować subskrypcję? Działa do {date}, kolejnych opłat nie będzie.', de: 'Abonnement kündigen? Es läuft bis {date} und wird nicht erneut berechnet.' },
+  'subscription.changePlan': { en: 'You already have an active plan. To move to another one, write to {email}.', ru: 'У вас уже есть активный тариф. Чтобы перейти на другой, напишите на {email}.', cs: 'Už máte aktivní tarif. Chcete-li přejít na jiný, napište na {email}.', pl: 'Masz już aktywny plan. Aby przejść na inny, napisz na {email}.', de: 'Sie haben bereits einen aktiven Tarif. Für einen Wechsel schreiben Sie an {email}.' },
+  'visits.viewOnly': { en: 'Your role can view visits but not change them.', ru: 'Ваша роль позволяет смотреть визиты, но не менять их.', cs: 'Vaše role umožňuje návštěvy prohlížet, ne měnit.', pl: 'Twoja rola pozwala przeglądać wizyty, ale nie zmieniać.', de: 'Ihre Rolle erlaubt, Termine anzusehen, aber nicht zu ändern.' },
   "subscription.paidByOwner": {"en": "Your plan is paid by the business owner, there is nothing to pay here.", "ru": "Ваш тариф оплачивает владелец бизнеса, здесь ничего платить не нужно.", "cs": "Váš tarif platí majitel firmy, zde nic platit nemusíte.", "pl": "Twój plan opłaca właściciel firmy, nie musisz tu nic płacić.", "de": "Ihr Tarif wird vom Firmeninhaber bezahlt, Sie müssen hier nichts zahlen."},
   "subscription.ownerPlanInactive": {"en": "The business owner's subscription is not active right now. Ask them to renew it.", "ru": "Подписка владельца бизнеса сейчас не активна. Попросите его продлить её.", "cs": "Předplatné majitele firmy teď není aktivní. Požádejte ho o obnovení.", "pl": "Subskrypcja właściciela firmy jest teraz nieaktywna. Poproś go o jej odnowienie.", "de": "Das Abonnement des Firmeninhabers ist derzeit nicht aktiv. Bitten Sie ihn, es zu erneuern."},
   "unit.pcs": {"en": "pcs", "ru": "шт", "cs": "ks", "pl": "szt.", "de": "Stk."},
@@ -4125,7 +4134,7 @@ const translations: Record<TranslationKey, Record<Locale, string>> = {
   "salonApi.failed": {"en": "Could not save", "ru": "Не удалось сохранить", "cs": "Nepodařilo se uložit", "pl": "Nie udało się zapisać", "de": "Konnte nicht gespeichert werden"},
   "validation.code.iban_invalid": {"en": "This is not a valid IBAN", "ru": "Это не похоже на правильный IBAN", "cs": "Toto není platný IBAN", "pl": "To nie jest poprawny IBAN", "de": "Das ist keine gültige IBAN"},
   "bankQr.title": {"en": "QR payment by bank transfer", "ru": "QR-оплата переводом", "cs": "QR platba převodem", "pl": "Płatność QR przelewem", "de": "QR-Zahlung per Überweisung"},
-  "bankQr.hint": {"en": "Guests see a QR code with the amount and the visit number (variable symbol) in Manage booking and in the reminder email. Money goes straight to your account; Xtrix does not check whether it came.", "ru": "Гости видят QR-код с суммой и номером визита (вариабильный символ) в «Управлении записью» и в письме-напоминании. Деньги идут прямо на ваш счёт, Xtrix не проверяет, пришли ли они.", "cs": "Hosté uvidí QR kód s částkou a číslem návštěvy (variabilní symbol) ve správě rezervace a v připomínce e-mailem. Peníze jdou přímo na váš účet, Xtrix nekontroluje, zda dorazily.", "pl": "Goście zobaczą kod QR z kwotą i numerem wizyty (symbol zmienny) w zarządzaniu rezerwacją i w e-mailu z przypomnieniem. Pieniądze trafiają prosto na Twoje konto, Xtrix nie sprawdza, czy dotarły.", "de": "Gäste sehen einen QR-Code mit Betrag und Terminnummer (variables Symbol) in der Buchungsverwaltung und in der Erinnerungs-E-Mail. Das Geld geht direkt auf Ihr Konto, Xtrix prüft nicht, ob es angekommen ist."},
+  "bankQr.hint": {"en": "Guests see a QR code with the amount and the visit number (variable symbol) in Manage booking and in the reminder email. Money goes straight to your account; Xtrix does not check whether it came.", "ru": "Гости видят QR-код с суммой и номером визита (вариабельный символ) в «Управлении записью» и в письме-напоминании. Деньги идут прямо на ваш счёт, Xtrix не проверяет, пришли ли они.", "cs": "Hosté uvidí QR kód s částkou a číslem návštěvy (variabilní symbol) ve správě rezervace a v připomínce e-mailem. Peníze jdou přímo na váš účet, Xtrix nekontroluje, zda dorazily.", "pl": "Goście zobaczą kod QR z kwotą i numerem wizyty (symbol zmienny) w zarządzaniu rezerwacją i w e-mailu z przypomnieniem. Pieniądze trafiają prosto na Twoje konto, Xtrix nie sprawdza, czy dotarły.", "de": "Gäste sehen einen QR-Code mit Betrag und Terminnummer (variables Symbol) in der Buchungsverwaltung und in der Erinnerungs-E-Mail. Das Geld geht direkt auf Ihr Konto, Xtrix prüft nicht, ob es angekommen ist."},
   "bankQr.iban": {"en": "IBAN", "ru": "IBAN", "cs": "IBAN", "pl": "IBAN", "de": "IBAN"},
   "bankQr.currencyNote": {"en": "The QR code works for visits in CZK and EUR. Leave the field empty to turn it off.", "ru": "QR-код работает для визитов в CZK и EUR. Пустое поле — выключено.", "cs": "QR kód funguje pro návštěvy v CZK a EUR. Prázdné pole ho vypne.", "pl": "Kod QR działa dla wizyt w CZK i EUR. Puste pole go wyłącza.", "de": "Der QR-Code funktioniert für Termine in CZK und EUR. Leeres Feld schaltet ihn aus."},
   "bankQr.save": {"en": "Save IBAN", "ru": "Сохранить IBAN", "cs": "Uložit IBAN", "pl": "Zapisz IBAN", "de": "IBAN speichern"},
@@ -4386,6 +4395,9 @@ const translations: Record<TranslationKey, Record<Locale, string>> = {
   "waitlistOffer.status.conflict": {"en": "Time is already taken", "ru": "Время уже занято", "cs": "Čas je již obsazen", "pl": "Termin jest już zajęty", "de": "Termin ist bereits vergeben"},
   "waitlistOffer.status.cancelled": {"en": "Offer cancelled", "ru": "Предложение отменено", "cs": "Nabídka zrušena", "pl": "Oferta anulowana", "de": "Angebot storniert"},
   "booking.successTitle": {"en": "You are booked", "ru": "Вы записаны", "cs": "Rezervace potvrzena", "pl": "Rezerwacja potwierdzona", "de": "Buchung bestätigt"},
+  'booking.successTextEmail': { en: 'A confirmation is on its way to your e-mail, with a link to confirm, move or cancel the visit.', ru: 'Подтверждение уже идёт на вашу почту: по ссылке в письме визит можно подтвердить, перенести или отменить.', cs: 'Potvrzení už vám jde na e-mail. Přes odkaz v něm můžete návštěvu potvrdit, přesunout nebo zrušit.', pl: 'Potwierdzenie jest już w drodze na Twój e-mail. Link w nim pozwala potwierdzić, przenieść lub odwołać wizytę.', de: 'Eine Bestätigung ist unterwegs an Ihre E-Mail. Über den Link darin können Sie den Termin bestätigen, verschieben oder absagen.' },
+  'business.publicBooking.emailsOff': { en: 'Guests get no confirmation or reminder by e-mail.', ru: 'Гости не получают на почту ни подтверждения, ни напоминания.', cs: 'Hosté nedostávají e-mailem potvrzení ani připomínku.', pl: 'Goście nie dostają e-mailem ani potwierdzenia, ani przypomnienia.', de: 'Gäste erhalten weder Bestätigung noch Erinnerung per E-Mail.' },
+  'business.publicBooking.emailsOffLink': { en: 'Turn messages on', ru: 'Включить уведомления', cs: 'Zapnout oznámení', pl: 'Włącz powiadomienia', de: 'Nachrichten einschalten' },
   "booking.successText": {"en": "The salon will contact you using the details you left. No email confirmation is sent automatically.", "ru": "Салон свяжется с вами по оставленным контактам. Письмо-подтверждение автоматически не отправляется.", "cs": "Salon vás bude kontaktovat na uvedené údaje. Potvrzovací e-mail se automaticky neposílá.", "pl": "Salon skontaktuje się, korzystając z podanych danych. E-mail z potwierdzeniem nie jest wysyłany automatycznie.", "de": "Der Salon kontaktiert Sie über die angegebenen Daten. Eine Bestätigungs-E-Mail wird nicht automatisch versendet."},
   "booking.bookingNumber": {"en": "Booking number", "ru": "Номер записи", "cs": "Číslo rezervace", "pl": "Numer rezerwacji", "de": "Buchungsnummer"},
   "booking.newBooking": {"en": "Book another time", "ru": "Записаться ещё раз", "cs": "Rezervovat další termín", "pl": "Zarezerwuj kolejny termin", "de": "Weiteren Termin buchen"},

@@ -392,10 +392,12 @@ function ExpenseForm({
   const { t } = useTranslation()
   const labels = useLabels()
   const { user } = useAuthStore()
+  const salonCurrency = useBusinessCurrency()
 
   const [formData, setFormData] = useState({
     amount: '',
-    currency: 'EUR',
+    // empty until picked: the salon's own currency, which may still be loading when the form opens
+    currency: '',
     description: '',
     expense_date: today(),
     payment_method: 'other',
@@ -452,7 +454,7 @@ function ExpenseForm({
     const expenseData = {
       businessId,
       amount: parseFloat(formData.amount),
-      currency: formData.currency,
+      currency: formData.currency || salonCurrency,
       description: formData.description || undefined,
       expense_date: dayNoon(formData.expense_date),
       payment_method: formData.payment_method,
@@ -488,7 +490,7 @@ function ExpenseForm({
                   {t('finance.currency')}
                 </label>
                 <select id={`${fid}-currency`}
-                  value={formData.currency}
+                  value={formData.currency || salonCurrency}
                   onChange={(e) => setFormData({ ...formData, currency: e.target.value })}
                   className="ui-input"
                 >

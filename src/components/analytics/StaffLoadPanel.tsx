@@ -11,7 +11,7 @@ type Slice = { available_minutes: number; booked_minutes: number }
 const MAX_DAYS = 92
 
 // the api takes at most 92 days: a longer period keeps its end and is cut to the last 92 days
-function window(dateFrom: string, dateTo: string): { from: string; to: string; cut: boolean } {
+function lastDays(dateFrom: string, dateTo: string): { from: string; to: string; cut: boolean } {
   const end = new Date(`${dateTo}T00:00:00Z`)
   const earliest = new Date(end.getTime() - MAX_DAYS * 86_400_000).toISOString().slice(0, 10)
   return dateFrom < earliest ? { from: earliest, to: dateTo, cut: true } : { from: dateFrom, to: dateTo, cut: false }
@@ -23,7 +23,7 @@ const share = (slice: Slice) => slice.available_minutes ? `${Math.round(1000 * s
 /** How much of their working time the masters are booked (R10): schedule minus breaks vs visits and chain items. */
 export default function StaffLoadPanel({ dateFrom, dateTo }: { dateFrom: string; dateTo: string }) {
   const { t, locale } = useTranslation()
-  const period = window(dateFrom, dateTo)
+  const period = lastDays(dateFrom, dateTo)
   const report = useQuery({
     queryKey: ['staff-load', period.from, period.to],
     queryFn: async () => (await api.get<Report>('/analytics/staff-load', { params: { date_from: period.from, date_to: period.to } })).data,
