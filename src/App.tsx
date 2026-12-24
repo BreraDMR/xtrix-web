@@ -5,7 +5,6 @@ import PrivateRoute from './components/PrivateRoute'
 import Landing from './pages/Landing'
 import Login from './pages/Login'
 import { useAuthStore } from './store/authStore'
-import PlatformShell from './components/platform/PlatformShell'
 import NotFound from './pages/NotFound'
 import { EmbedContext } from './components/public/embed'
 import { RequireVisitor } from './components/visitor/VisitorUi'
@@ -46,6 +45,7 @@ const Reviews = lazy(() => import('./pages/Reviews'))
 const Campaigns = lazy(() => import('./pages/Campaigns'))
 const AuditLog = lazy(() => import('./pages/AuditLog'))
 const PlatformStats = lazy(() => import('./pages/PlatformStats'))
+const PlatformShell = lazy(() => import('./components/platform/PlatformShell'))
 const ImportWizard = lazy(() => import('./components/import/ImportWizard'))
 const Privacy = lazy(() => import('./pages/Privacy'))
 const Unsubscribe = lazy(() => import('./pages/Unsubscribe'))
