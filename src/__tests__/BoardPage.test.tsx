@@ -146,4 +146,14 @@ describe('BoardPage', () => {
     expect(await within(history).findByText(/колонка: To Do → In Testing/)).toBeInTheDocument()
     expect(within(history).getByText(/Дежурный/)).toBeInTheDocument()
   })
+
+  it('puts the photos the board sends into the circles', async () => {
+    localStorage.setItem('xtrix-board', JSON.stringify({ token: 't', username: 'damir' }))
+    vi.spyOn(globalThis, 'fetch').mockImplementation(async url => new Response(JSON.stringify(
+      String(url).endsWith('/people') ? { photos: { damir: 'data:image/jpeg;base64,AA==' } } : { tasks: [] }), { status: 200 }))
+    render(<BoardPage />)
+    const damir = screen.getByRole('button', { name: 'Дамир' })
+    await vi.waitFor(() => expect(damir.querySelector('img')).toHaveAttribute('src', 'data:image/jpeg;base64,AA=='))
+    expect(screen.getByRole('button', { name: 'Алекс' })).toHaveTextContent('А')
+  })
 })

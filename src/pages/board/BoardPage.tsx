@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState, type FormEvent } from 'react'
+import { createContext, useCallback, useContext, useEffect, useMemo, useState, type FormEvent } from 'react'
 import { DragDropContext, Draggable, Droppable, type DropResult } from '@hello-pangea/dnd'
 import { LuMessageSquare, LuPlus } from 'react-icons/lu'
 import Button from '../../ui/Button'
@@ -25,6 +25,8 @@ function read<T>(key: string): T | null {
     return null
   }
 }
+
+const Photos = createContext<Partial<Record<Who, string>>>({})
 
 const topicOf = (id: Topic) => TOPICS.find(t => t.id === id) ?? TOPICS[0]
 const nameOf = (id: Author | null) => AUTHORS.find(p => p.id === id)?.name ?? 'Никто'
@@ -89,6 +91,7 @@ function Board({ session, onSignOut }: { session: Session; onSignOut: () => void
   const [query, setQuery] = useState('')
   const [doneShown, setDoneShown] = useState(DONE_PAGE)
   const [editing, setEditing] = useState<BoardTask | 'new' | null>(null)
+  const [photos, setPhotos] = useState<Partial<Record<Who, string>>>({})
 
   const call = useCallback(async <T,>(path: string, init?: RequestInit): Promise<T> => {
     try {
@@ -104,6 +107,8 @@ function Board({ session, onSignOut }: { session: Session; onSignOut: () => void
     .catch(() => setError('Не удалось загрузить задачи')), [call])
 
   useEffect(() => { load() }, [load])
+  // no photos is fine, the circles fall back to a letter
+  useEffect(() => { call<{ photos: Partial<Record<Who, string>> }>('/people').then(r => setPhotos(r.photos ?? {})).catch(() => {}) }, [call])
   useEffect(() => { localStorage.setItem(FILTERS_KEY, JSON.stringify({ who, topic, order })) }, [who, topic, order])
 
   const visible = useMemo(
@@ -141,7 +146,7 @@ function Board({ session, onSignOut }: { session: Session; onSignOut: () => void
     load()
   }
 
-  return <main className="flex h-dvh flex-col bg-[var(--workspace-bg)] text-[var(--workspace-ink)]">
+  return <Photos.Provider value={photos}><main className="flex h-dvh flex-col bg-[var(--workspace-bg)] text-[var(--workspace-ink)]">
     <header className="flex flex-wrap items-center gap-2 border-b border-[var(--workspace-hairline)] bg-[var(--workspace-panel)] px-4 py-3">
       <h1 className="mr-2 text-lg font-semibold">Задачи</h1>
       <Button onClick={() => setEditing('new')} className="font-semibold">
@@ -205,10 +210,12 @@ function Board({ session, onSignOut }: { session: Session; onSignOut: () => void
     </DragDropContext>}
     {editing && <TaskDialog task={editing === 'new' ? null : editing} me={session.username} call={call}
       onSaved={saveTask} onClose={() => setEditing(null)} />}
-  </main>
+  </main></Photos.Provider>
 }
 
 function Avatar({ who, className }: { who: Who; className: string }) {
+  const photo = useContext(Photos)[who]
+  if (photo) return <img src={photo} alt="" className={`rounded-full object-cover ${className}`} />
   const color = who === 'damir' ? 'var(--chart-1)' : 'var(--chart-3)'
   return <span aria-hidden className={`grid place-items-center rounded-full font-semibold ${className}`}
     style={{ backgroundColor: `color-mix(in srgb, ${color} 28%, var(--workspace-panel))` }}>{nameOf(who)[0]}</span>
