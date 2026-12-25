@@ -4307,6 +4307,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/platform/growth": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Platform Growth */
+        get: operations["platform_growth_platform_growth_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/platform/invoices/unpaid": {
         parameters: {
             query?: never;
@@ -14081,6 +14098,43 @@ export interface components {
             text: string;
         };
         /**
+         * PlatformGrowthOut
+         * @description XT-1154: how the platform grows over the last `days` days. Demo salons are left out of the sign-ups.
+         */
+        PlatformGrowthOut: {
+            /** Active Paying */
+            active_paying: number;
+            /** Churn Rate */
+            churn_rate?: number | null;
+            /** Churned */
+            churned: number;
+            /** Conversion Rate */
+            conversion_rate?: number | null;
+            /** Days */
+            days: number;
+            /** New Paying */
+            new_paying: number;
+            /** Revenue */
+            revenue: components["schemas"]["PlatformRevenue"][];
+            /** Signups */
+            signups: components["schemas"]["PlatformSignupDay"][];
+            /** Signups Total */
+            signups_total: number;
+            /** Trials Converted */
+            trials_converted: number;
+            /** Trials Ended */
+            trials_ended: number;
+            /** Trials Started */
+            trials_started: number;
+        };
+        /** PlatformRevenue */
+        PlatformRevenue: {
+            /** Amount */
+            amount: string;
+            /** Currency */
+            currency: string;
+        };
+        /**
          * PlatformSalonStats
          * @description One salon's load over the asked period. Counts only - never client data.
          */
@@ -14117,6 +14171,16 @@ export interface components {
             visits_period: number;
             /** Visits Total */
             visits_total: number;
+        };
+        /** PlatformSignupDay */
+        PlatformSignupDay: {
+            /**
+             * Day
+             * Format: date
+             */
+            day: string;
+            /** Salons */
+            salons: number;
         };
         /** PlatformStatsOut */
         PlatformStatsOut: {
@@ -30760,6 +30824,40 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    platform_growth_platform_growth_get: {
+        parameters: {
+            query?: {
+                /** @description Period: the last N days */
+                days?: number;
+            };
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PlatformGrowthOut"];
+                };
             };
             /** @description Validation Error */
             422: {
