@@ -50,7 +50,7 @@ test('finance period, ledger category, real export and confirmed deletion retain
   const row = ledger.getByRole('row').filter({ hasText: stockNote })
   await expect(ledger.getByRole('row')).toHaveCount(2)
   await expect(row).toContainText('Studio supplies')
-  await expect(row).toContainText('card')
+  await expect(row).toContainText('Card')
   await expect(row).toContainText('2030')
   await expect(row).toContainText('25.00 €')
   await expect(expenses).toContainText('40.00 €')

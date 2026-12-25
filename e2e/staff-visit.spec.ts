@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test'
-import { apiLogin, apiPost, apiUrl, field, newOwner, openAs, unique } from './helpers'
+import { apiLogin, apiPost, apiUrl, field, newOwner, openAs, pickVisitClient, unique } from './helpers'
 
 // A hired master with the default rights books their own client. The form needs the salon's services, and until
 // 24.12 the API gave them only to people who may change the price list - so no master could save a visit.
@@ -16,7 +16,7 @@ test('a hired master books a visit and then moves it to a colleague', async ({ p
 
   await openAs(page, { email, password: petra.generated_password }, '/app/visits')
   await page.getByRole('button', { name: 'New Visit' }).click()
-  await field(page, /^Client/).selectOption({ label: 'Mila Client' })
+  await pickVisitClient(page, 'Mila Client')
   const service = page.getByRole('combobox').filter({ hasText: 'Master Cut' }).first()
   await service.selectOption({ index: 1 })
   await field(page, /^Start Date & Time/).fill('2030-03-04T10:00')

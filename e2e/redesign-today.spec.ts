@@ -126,7 +126,7 @@ test('workday filters by Prague day, opens keyboard panels and refreshes after a
   panel = page.getByRole('dialog', { name: 'Edit visit', exact: true })
   await expect(panel).toBeVisible()
   await waitForFormData(page)
-  await expect(field(panel, /^Client/)).toHaveValue(String(data.earlyClientId))
+  await expect(field(panel, /^Client/)).toHaveValue(NAMES.early)
   await expect(field(panel, /^Start Date & Time/)).toHaveValue(`${DAY}T00:30`)
   await page.keyboard.press('Escape')
   await expect(panel).toBeHidden()

@@ -58,12 +58,7 @@ async function seedWorkspace(request: APIRequestContext): Promise<WorkspaceFixtu
     `/visits/${completed.id}/questionnaire-token`,
     {},
   )
-  const submitted = await request.post(`${apiUrl}/public/questionnaires/answers`, {
-    headers: { 'X-Questionnaire-Token': issued.token },
-    data: { answers: { allergies: 'None' }, health_consent: true },
-  })
-  expect(submitted.ok(), await submitted.text()).toBeTruthy()
-  // the guest attaches a scan: reserved first, then the file goes to the API itself
+  // the guest attaches a scan before sending (XT-1167): reserved first, then the file goes to the API itself
   const reserved = await request.post(`${apiUrl}/public/questionnaires/attachments`, {
     headers: { 'X-Questionnaire-Token': issued.token },
     data: { filename: 'intake.pdf', content_type: 'application/pdf', size_bytes: 64 },
@@ -75,6 +70,11 @@ async function seedWorkspace(request: APIRequestContext): Promise<WorkspaceFixtu
     multipart: { file: { name: 'intake.pdf', mimeType: 'application/pdf', buffer: Buffer.from('%PDF-1.4 intake scan') } },
   })
   expect(uploaded.ok(), await uploaded.text()).toBeTruthy()
+  const submitted = await request.post(`${apiUrl}/public/questionnaires/answers`, {
+    headers: { 'X-Questionnaire-Token': issued.token },
+    data: { answers: { allergies: 'None' }, health_consent: true },
+  })
+  expect(submitted.ok(), await submitted.text()).toBeTruthy()
   return { owner, clientId: client.id, completedVisitId: completed.id }
 }
 
