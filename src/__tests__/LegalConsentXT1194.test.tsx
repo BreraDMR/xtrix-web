@@ -38,6 +38,7 @@ async function fillRegister() {
   await userEvent.type(screen.getByLabelText(/email/i), 'jana@example.com')
   await userEvent.type(screen.getByLabelText(/^password/i), 'Str0ng!pass')
   await userEvent.type(screen.getByLabelText(/confirm password/i), 'Str0ng!pass')
+  await userEvent.selectOptions(screen.getByLabelText(/role/i), 'business_owner')
 }
 const submit = () => userEvent.click(document.querySelector('form button[type="submit"]')!)
 
