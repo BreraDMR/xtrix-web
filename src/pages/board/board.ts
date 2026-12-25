@@ -105,6 +105,57 @@ export function moveTask(tasks: BoardTask[], id: number, status: Status, index: 
   })
 }
 
+const isOpen = (task: BoardTask | undefined): task is BoardTask => !!task && task.status !== 'done'
+
+// unfinished cards this one waits for
+export function waitsFor(tasks: BoardTask[], task: BoardTask): BoardTask[] {
+  if (task.status === 'done') return []
+  return task.waits_for.map(n => tasks.find(t => t.number === n)).filter(isOpen)
+}
+
+// unfinished cards that wait for this one
+export function heldBy(tasks: BoardTask[], task: BoardTask): BoardTask[] {
+  if (task.status === 'done') return []
+  return tasks.filter(t => isOpen(t) && t.waits_for.includes(task.number))
+}
+
+// my cards somebody else is waiting for
+export function waitingForMe(tasks: BoardTask[], me: Author): { mine: BoardTask; others: BoardTask[] }[] {
+  const who = me === 'dezhurny' ? 'damir' : me
+  return tasks.filter(t => t.assignee === who)
+    .map(mine => ({ mine, others: heldBy(tasks, mine).filter(t => t.assignee !== who) }))
+    .filter(row => row.others.length > 0)
+}
+
+// "1008, XT-1009" -> numbers, or the words to show under the field
+export function readNumbers(text: string, tasks: BoardTask[], self: BoardTask | null): { numbers: number[]; error: string } {
+  const words = text.split(/[\s,;]+/).filter(Boolean)
+  const numbers: number[] = []
+  const fail = (error: string) => ({ numbers: [], error })
+  for (const word of words) {
+    const digits = word.replace(/^(xt|хт)-?/i, '')
+    if (!/^\d+$/.test(digits)) return fail(`Не понимаю «${word}», нужны номера: 1008, 1009`)
+    const number = Number(digits)
+    if (self?.number === number) return fail('Карточка не может ждать саму себя')
+    if (!tasks.some(t => t.number === number)) return fail(`Карточки XT-${number} нет`)
+    if (self && chain(tasks, number).has(self.number)) return fail(`XT-${number} сама ждёт XT-${self.number}, получится круг`)
+    if (!numbers.includes(number)) numbers.push(number)
+  }
+  return { numbers, error: '' }
+}
+
+function chain(tasks: BoardTask[], from: number): Set<number> {
+  const seen = new Set<number>()
+  const queue = [from]
+  while (queue.length) {
+    const number = queue.pop()!
+    if (seen.has(number)) continue
+    seen.add(number)
+    queue.push(...(tasks.find(t => t.number === number)?.waits_for ?? []))
+  }
+  return seen
+}
+
 export class SignedOut extends Error {}
 
 export async function boardFetch<T>(path: string, token: string | null, init: RequestInit = {}): Promise<T> {
