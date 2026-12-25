@@ -2075,6 +2075,7 @@ export type TranslationKey =
   | 'subscription.days_remaining'
   | 'subscription.trial_period'
   | 'subscription.trial_period_active'
+  | 'subscription.trialEnded'
   | 'subscription.period_ends'
   | 'subscription.per_month'
   | 'subscription.per_year'
@@ -6030,6 +6031,7 @@ const translations: Record<TranslationKey, Record<Locale, string>> = {
   'subscription.cancellation_date': { en: 'Cancellation Date', ru: 'Дата отмены', cs: 'Datum zrušení', pl: 'Data anulowania', de: 'Kündigungsdatum' },
   'subscription.days_remaining': { en: '{days} left', ru: 'осталось {days}', cs: 'ještě {days}', pl: 'jeszcze {days}', de: 'noch {days}' },
   'subscription.trial_period': { en: 'Trial Period', ru: 'Пробный период', cs: 'Zkušební období', pl: 'Okres próbny', de: 'Testphase' },
+  'subscription.trialEnded': { en: 'Trial ended', ru: 'Пробный период закончился', cs: 'Zkušební období skončilo', pl: 'Okres próbny zakończony', de: 'Testphase beendet' },
   'subscription.trial_period_active': { en: 'Active', ru: 'Активен', cs: 'Aktivní', pl: 'Aktywny', de: 'Aktiv' },
   'subscription.period_ends': { en: 'Period Ends', ru: 'Период заканчивается', cs: 'Období končí', pl: 'Okres kończy się', de: 'Zeitraum endet' },
   'subscription.per_month': { en: '/ month', ru: ' / месяц', cs: ' / měsíc', pl: ' / miesiąc', de: ' / Monat' },

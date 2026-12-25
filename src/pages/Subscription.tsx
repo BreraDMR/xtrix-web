@@ -264,6 +264,9 @@ function LegacySubscription() {
     && ['active', 'pending_cancellation', 'past_due'].includes(subscription.status ?? '')
 
   // XT-1158: a live card subscription moves to another plan in place; Stripe settles the difference
+  // XT-1171: the row stays "active" after the trial's end; say what it is
+  const endedTrial = (sub: Subscription) => !!sub.is_trial && !!sub.trial_end && new Date(sub.trial_end).getTime() <= Date.now()
+  const trialOver = !!subscription && endedTrial(subscription)
   const canSwitch = paysAlready && subscription?.status === 'active' && !subscription.cancel_at_period_end
 
   const handleSwitch = async (planId: number) => {
@@ -329,7 +332,7 @@ function LegacySubscription() {
                 </StatusBadge>
               </div>
               <div className="text-2xl font-bold text-[var(--workspace-ink)]">
-                {usageData.crm.active_clients}
+                {usageData.crm.visits}
                 <span className="text-sm font-normal text-[var(--workspace-muted)] ml-1">
                   / {usageData.crm.limit ?? '∞'}
                 </span>
@@ -356,7 +359,7 @@ function LegacySubscription() {
               <div className="text-2xl font-bold text-[var(--workspace-ink)]">
                 {usageData.ai.daily_requests_used}
                 <span className="text-sm font-normal text-[var(--workspace-muted)] ml-1">
-                  / {usageData.ai.daily_requests_limit ?? 20}
+                  / {usageData.ai.daily_requests_limit ?? '∞'}
                 </span>
               </div>
               {usageData.ai.offer_code && (
@@ -408,14 +411,15 @@ function LegacySubscription() {
               <span className="text-[var(--workspace-muted)]">{t('subscription.status_label')}:</span>
               <span
                 className={`font-medium ${
-                  subscription.status === 'active' || subscription.status === 'pending_cancellation'
+                  trialOver ? 'text-[var(--tint-red-ink)]'
+                  : subscription.status === 'active' || subscription.status === 'pending_cancellation'
                     ? 'text-[var(--tint-green-ink)]'
                     : subscription.status === 'cancelled' || subscription.status === 'expired'
                     ? 'text-[var(--tint-red-ink)]'
                     : 'text-[var(--tint-amber-ink)]'
                 }`}
               >
-                {labels.subscriptionStatus(subscription.status)}
+                {trialOver ? t('subscription.trialEnded') : labels.subscriptionStatus(subscription.status)}
               </span>
             </div>
             {subscription.cancel_at_period_end && subscription.current_period_end && (
@@ -430,7 +434,7 @@ function LegacySubscription() {
               <>
                 <div className="flex justify-between">
                   <span className="text-[var(--workspace-muted)]">{t('subscription.trial_period')}:</span>
-                  <span className="font-medium text-[var(--tint-amber-ink)]">{t('subscription.trial_period_active')}</span>
+                  <span className="font-medium text-[var(--tint-amber-ink)]">{trialOver ? t('subscription.trialEnded') : t('subscription.trial_period_active')}</span>
                 </div>
                 {subscription.trial_end && (
                   <div className="flex justify-between">
@@ -602,8 +606,8 @@ function LegacySubscription() {
                         {planById(sub.plan_id) ? labels.planName(planById(sub.plan_id)) : `${t('subscription.plan_number')} #${sub.plan_id}`}
                       </td>
                       <td className="px-6 py-4 whitespace-nowrap">
-                        <StatusBadge tone={sub.status === 'active' ? 'success' : sub.status === 'cancelled' || sub.status === 'expired' ? 'danger' : 'neutral'} className="px-2 font-semibold">
-                          {labels.subscriptionStatus(sub.status)}
+                        <StatusBadge tone={endedTrial(sub) ? 'danger' : sub.status === 'active' ? 'success' : sub.status === 'cancelled' || sub.status === 'expired' ? 'danger' : 'neutral'} className="px-2 font-semibold">
+                          {endedTrial(sub) ? t('subscription.trialEnded') : labels.subscriptionStatus(sub.status)}
                         </StatusBadge>
                       </td>
                       <td className="px-6 py-4 whitespace-nowrap text-sm text-[var(--workspace-muted)]">
