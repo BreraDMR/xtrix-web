@@ -2092,6 +2092,8 @@ export type TranslationKey =
   | 'inventory.min_quantity'
   | 'inventory.unit'
   | 'inventory.price'
+  | 'inventory.purchasePrice'
+  | 'inventory.purchasePriceHint'
   | 'inventory.barcode'
   | 'inventory.supplier'
   | 'inventory.location'
@@ -5583,7 +5585,15 @@ const translations: Record<TranslationKey, Record<Locale, string>> = {
   'inventory.quantity': { en: 'Quantity', ru: 'Количество', cs: 'Množství', pl: 'Ilość', de: 'Menge' },
   'inventory.min_quantity': { en: 'Min Quantity', ru: 'Мин. количество', cs: 'Min. množství', pl: 'Min. ilość', de: 'Mindestmenge' },
   'inventory.unit': { en: 'Unit', ru: 'Единица', cs: 'Jednotka', pl: 'Jednostka', de: 'Einheit' },
-  'inventory.price': { en: 'Price', ru: 'Цена', cs: 'Cena', pl: 'Cena', de: 'Preis' },
+  'inventory.price': { en: 'Sale price', ru: 'Цена продажи', cs: 'Prodejní cena', pl: 'Cena sprzedaży', de: 'Verkaufspreis' },
+  'inventory.purchasePrice': { en: 'Purchase price', ru: 'Закупочная цена', cs: 'Nákupní cena', pl: 'Cena zakupu', de: 'Einkaufspreis' },
+  'inventory.purchasePriceHint': {
+    en: 'What the salon pays for a unit. Materials used on visits are counted at this price; without it, at the sale price. A purchase with a unit cost updates it.',
+    ru: 'Сколько салон платит за единицу. Материалы, потраченные на визитах, считаются по этой цене; без неё — по цене продажи. Приход с ценой за единицу обновляет её.',
+    cs: 'Kolik salon platí za jednotku. Materiál spotřebovaný při návštěvách se počítá podle této ceny, bez ní podle prodejní ceny. Příjem s cenou za jednotku ji aktualizuje.',
+    pl: 'Ile salon płaci za jednostkę. Materiały zużyte na wizytach liczone są po tej cenie, bez niej po cenie sprzedaży. Przyjęcie z ceną jednostkową ją aktualizuje.',
+    de: 'Was der Salon für eine Einheit zahlt. Bei Terminen verbrauchtes Material wird zu diesem Preis gerechnet, ohne ihn zum Verkaufspreis. Ein Wareneingang mit Stückpreis aktualisiert ihn.',
+  },
   'inventory.barcode': { en: 'Barcode', ru: 'Штрихкод', cs: 'Čárový kód', pl: 'Kod kreskowy', de: 'Barcode' },
   'inventory.supplier': { en: 'Supplier', ru: 'Поставщик', cs: 'Dodavatel', pl: 'Dostawca', de: 'Lieferant' },
   'inventory.location': { en: 'Location', ru: 'Место хранения', cs: 'Umístění', pl: 'Lokalizacja', de: 'Standort' },

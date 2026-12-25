@@ -148,7 +148,7 @@ describe('Inventory purchase price', () => {
     vi.mocked(api.put).mockResolvedValue({ data: {} })
     renderWithProviders(<Inventory />)
     await userEvent.click(await screen.findByRole('button', { name: 'Edit: Shampoo' }))
-    expect(screen.getByText('Sale price')).toBeInTheDocument()
+    expect(within(screen.getByRole('dialog')).getByText('Sale price')).toBeInTheDocument()
     const purchase = screen.getByRole('spinbutton', { name: 'Purchase price' })
     expect(purchase).toHaveValue(120)
     expect(screen.getByText(/materials used on visits are counted at this price/i)).toBeInTheDocument()
