@@ -18127,6 +18127,11 @@ export interface components {
             is_trial: boolean;
             /** Last Transaction Id */
             last_transaction_id?: number | null;
+            /**
+             * Offer Code
+             * @description Set when bought with an offer code; such a plan is not changed in place (XT-1197)
+             */
+            offer_code?: string | null;
             /** Plan Id */
             plan_id: number;
             /** Provider */
