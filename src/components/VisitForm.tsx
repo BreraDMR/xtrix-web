@@ -101,6 +101,12 @@ function resolveVisitInstant(wall: string, saved: VisitInstant | null, timeZone:
 
 const VISIT_FIELDS = ['client_id', 'service_id', 'specialist_id', 'service_name', 'date_start', 'date_end', 'price', 'status', 'payment_method', 'note']
 
+// XT-1169: one per visit form; a create sent again after a lost answer gets back the visit already made
+function newVisitRequestKey(): string {
+  if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') return `visit-${crypto.randomUUID()}`
+  return `visit-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 12)}`
+}
+
 function newGiftRequestKey(): string {
   if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') {
     return `redeem-${crypto.randomUUID()}`
@@ -143,6 +149,7 @@ export default function VisitForm({ visitId, onSuccess, onCancel, initialDateSta
   const [retryingGift, setRetryingGift] = useState(false)
   const giftRequestKey = useRef('')
   const lastSavedVisitId = useRef<number | null>(null)
+  const visitRequestKey = useRef(newVisitRequestKey())
   const visitSaved = useRef(false)
   const savedVisit = useRef<VisitOut | undefined>(undefined)
   const uid = useId()
@@ -761,7 +768,7 @@ export default function VisitForm({ visitId, onSuccess, onCancel, initialDateSta
         savedVisit.current = data
       } else if (repeat) {
         const { data: series } = await api.post<VisitSeriesOut>('/visits/series', {
-          visit: submitData, every: repeat === 'day' ? 'day' : 'week', interval: repeat === 'week2' ? 2 : 1,
+          visit: { ...submitData, client_request_id: visitRequestKey.current }, every: repeat === 'day' ? 'day' : 'week', interval: repeat === 'week2' ? 2 : 1,
           count: Math.min(52, Math.max(2, Number.parseInt(repeatCount, 10) || 2)),
         })
         savedVisitId = series.created[0]
@@ -775,7 +782,7 @@ export default function VisitForm({ visitId, onSuccess, onCancel, initialDateSta
           return
         }
       } else {
-        const { data } = await api.post<VisitOut>('/visits/', submitData)
+        const { data } = await api.post<VisitOut>('/visits/', { ...submitData, client_request_id: visitRequestKey.current })
         savedVisitId = data.id
         savedVisit.current = data
       }

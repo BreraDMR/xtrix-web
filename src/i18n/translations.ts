@@ -333,6 +333,7 @@ export type TranslationKey =
   | 'errors.loginThrottledLater'
   | 'errors.notFound'
   | 'errors.methodNotAllowed'
+  | 'errors.noConnection'
   | 'errors.subscriptionRequired'
   | 'errors.visitLimit'
   | 'time.seconds'
@@ -4176,6 +4177,7 @@ const translations: Record<TranslationKey, Record<Locale, string>> = {
   "errors.loginThrottled": {"en": "Too many failed sign-in attempts. Try again in {wait}.", "ru": "Слишком много неудачных попыток входа. Повторите через {wait}.", "cs": "Příliš mnoho neúspěšných pokusů o přihlášení. Zkuste to znovu za {wait}.", "pl": "Zbyt wiele nieudanych prób logowania. Spróbuj ponownie za {wait}.", "de": "Zu viele fehlgeschlagene Anmeldeversuche. Versuchen Sie es in {wait} erneut."},
   "errors.loginThrottledLater": {"en": "Too many failed sign-in attempts. Try again a bit later.", "ru": "Слишком много неудачных попыток входа. Повторите чуть позже.", "cs": "Příliš mnoho neúspěšných pokusů o přihlášení. Zkuste to o něco později.", "pl": "Zbyt wiele nieudanych prób logowania. Spróbuj ponownie nieco później.", "de": "Zu viele fehlgeschlagene Anmeldeversuche. Versuchen Sie es etwas später erneut."},
   "errors.notFound": {"en": "Not found.", "ru": "Не найдено.", "cs": "Nenalezeno.", "pl": "Nie znaleziono.", "de": "Nicht gefunden."},
+  "errors.noConnection": {"en": "No connection to the server. Check the internet and try again.", "ru": "Нет связи с сервером. Проверьте интернет и попробуйте ещё раз.", "cs": "Není spojení se serverem. Zkontrolujte internet a zkuste to znovu.", "pl": "Brak połączenia z serwerem. Sprawdź internet i spróbuj ponownie.", "de": "Keine Verbindung zum Server. Prüfen Sie das Internet und versuchen Sie es erneut."},
   "errors.methodNotAllowed": {"en": "This action is not supported.", "ru": "Это действие не поддерживается.", "cs": "Tato akce není podporována.", "pl": "Ta akcja nie jest obsługiwana.", "de": "Diese Aktion wird nicht unterstützt."},
   "errors.subscriptionRequired": {"en": "This action is unavailable until a subscription is activated. Your data is kept.", "ru": "Это действие недоступно до подключения подписки. Ваши данные сохранены.", "cs": "Tato akce není dostupná do aktivace předplatného. Vaše data zůstávají uložena.", "pl": "Ta akcja jest niedostępna do czasu aktywacji subskrypcji. Twoje dane są zachowane.", "de": "Diese Aktion ist bis zur Aktivierung eines Abonnements nicht verfügbar. Ihre Daten bleiben erhalten."},
   "errors.visitLimit": {"en": "The monthly limit of {limit} visits has been reached. Cancelled visits do not count.", "ru": "Достигнут месячный лимит: {limit} визитов. Отменённые визиты не учитываются.", "cs": "Byl dosažen měsíční limit {limit} návštěv. Zrušené návštěvy se nepočítají.", "pl": "Osiągnięto miesięczny limit {limit} wizyt. Anulowane wizyty nie są wliczane.", "de": "Das monatliche Limit von {limit} Terminen wurde erreicht. Stornierte Termine werden nicht mitgezählt."},
