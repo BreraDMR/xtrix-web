@@ -8,7 +8,8 @@ import Select from '../ui/Select'
 import LoadingSpinner from '../components/LoadingSpinner'
 import AdjustmentTemplatesCard from '../components/AdjustmentTemplatesCard'
 import { fetchAllServices } from '../api/services'
-import { apiErrorMessage } from '../api/errors'
+import { apiErrorMessage, apiErrorStatus } from '../api/errors'
+import NoAccess from '../components/NoAccess'
 import { useTranslation } from '../hooks/useTranslation'
 import { useArchive, usePayrollRules, usePayrollSchemes, useSaveRule, useSaveScheme } from '../hooks/usePayrollRules'
 import type { PayrollRuleIn, PayrollRuleOut, PayrollSchemeIn, PayrollSchemeOut } from '../api/types'
@@ -70,7 +71,7 @@ function schemeBody(form: SchemeForm): PayrollSchemeIn {
 
 export default function PayrollRules() {
   const { t } = useTranslation()
-  const { data: rules, isLoading } = usePayrollRules()
+  const { data: rules, isLoading, error: rulesError } = usePayrollRules()
   const { data: schemes } = usePayrollSchemes()
   const { data: services = [] } = useQuery({ queryKey: ['services-all'], queryFn: ({ signal }) => fetchAllServices(signal) })
   const saveRule = useSaveRule()
@@ -81,6 +82,13 @@ export default function PayrollRules() {
   const [scheme, setScheme] = useState<{ id?: number; form: SchemeForm } | null>(null)
 
   if (isLoading) return <div className="flex justify-center p-10"><LoadingSpinner size="lg" /></div>
+  // XT-1160: closed to this person - no empty lists with buttons that would fail
+  if (apiErrorStatus(rulesError) === 403) return (
+    <div className="space-y-6 p-4 sm:p-6">
+      <h1 className="page-title">{t('payroll.title')}</h1>
+      <NoAccess />
+    </div>
+  )
   const ruleName = (id: number) => rules?.find((r) => r.id === id)?.name ?? `#${id}`
   const setRuleForm = (patch: Partial<RuleForm>) => rule && setRule({ ...rule, form: { ...rule.form, ...patch } })
   const setOverride = (index: number, patch: Partial<OverrideRow>) => rule && setRuleForm({

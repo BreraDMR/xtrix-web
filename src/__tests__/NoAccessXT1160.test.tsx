@@ -25,7 +25,7 @@ function mockApi(extra: Record<string, unknown> = {}) {
       '/businesses/me': { id: 1, name: 'Alpha', currency: 'EUR', timezone: 'Europe/Prague' },
       '/businesses/me/roles/mine': { role: 'master', sections: { visits: 'view' }, hide_contacts: false, hide_amounts: false },
       '/services': { items: [], total: 0 }, '/services/': { items: [], total: 0 },
-      '/visits/': [], '/visits': [],
+      '/visits/': { items: [], total: 0, page: 1, per_page: 100, pages: 0 }, '/onboarding/me': null,
       ...extra,
     }
     if (url in data) return Promise.resolve({ data: data[url] })
