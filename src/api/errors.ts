@@ -266,6 +266,8 @@ export function apiErrorMessage(err: unknown, fallback: string): string {
     return tr(login ? 'errors.loginThrottled' : 'errors.tooManyRequests', { wait: waitText(wait) })
   }
   if (status === 405) return tr('errors.methodNotAllowed')
+  // XT-1169: no answer at all is not "could not load" or "could not save" - say what it is
+  if (apiIsNetworkError(err)) return tr('errors.noConnection')
   const access = accessMessage(err)
   if (access) return access
   if (typeof body?.error === 'string') return cleanMessage(body.error)
