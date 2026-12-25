@@ -54,15 +54,17 @@ export default function WeekOverview({ timeZone }: { timeZone: string }) {
 
   const { occupancy, topServices } = useMemo(() => {
     const counts = new Map<string, number>()
-    const services = new Map<string, { count: number; revenue: number }>()
+    // revenue null = no amount this person may see (hidden amounts come as a null price, not as zero)
+    const services = new Map<string, { count: number; revenue: number | null }>()
     for (const visit of visits.data ?? []) {
       if (visit.status === 'cancelled') continue
       const key = zonedDayKey(new Date(visit.date_start), timeZone)
       counts.set(key, (counts.get(key) ?? 0) + 1)
       const name = visit.service_name || '—'
-      const entry = services.get(name) ?? { count: 0, revenue: 0 }
+      const entry = services.get(name) ?? { count: 0, revenue: null }
       entry.count += 1
-      entry.revenue += Number(visit.price) || 0
+      // XT-1162: a no-show earns nothing; a hidden price is left out rather than counted as 0
+      if (visit.price != null) entry.revenue = (entry.revenue ?? 0) + (visit.status === 'no_show' ? 0 : Number(visit.price) || 0)
       services.set(name, entry)
     }
     const max = Math.max(1, ...counts.values())
@@ -133,7 +135,7 @@ export default function WeekOverview({ timeZone }: { timeZone: string }) {
                   <p className="truncate text-[14px] font-medium tracking-[-0.01em]">{service.name}</p>
                   <p className="text-xs text-[var(--workspace-muted)] tabular-nums">{service.count} {t('dashboard.visitsCount')}</p>
                 </div>
-                <span className="text-[13.5px] font-medium tabular-nums">{formatCurrency(service.revenue, currency)}</span>
+                {service.revenue != null && <span className="text-[13.5px] font-medium tabular-nums">{formatCurrency(service.revenue, currency)}</span>}
               </li>)}
             </ol>}
       </Card>
