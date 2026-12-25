@@ -9,6 +9,8 @@ import type { Schema } from '../api/types'
 // the contract says "list of dicts" for cohort_table; the rows are CohortData on the API side
 type CohortRow = { cohort_month: string; total_clients: number } & Partial<Record<`month_${number}`, number | null>>
 import LoadingSpinner from '../components/LoadingSpinner'
+import NoAccess from '../components/NoAccess'
+import { apiErrorStatus } from '../api/errors'
 import AttendanceStats from '../components/AttendanceStats'
 import SourcesPlanPanel from '../components/analytics/SourcesPlanPanel'
 import StaffLoadPanel from '../components/analytics/StaffLoadPanel'
@@ -71,7 +73,7 @@ export default function Analytics() {
   ]
   const activeTab: TabType = tabs.some(({ id }) => id === tabChoice) ? tabChoice : 'retention'
 
-  const { data: retentionData, isLoading: isLoadingRetention } = useQuery({
+  const { data: retentionData, isLoading: isLoadingRetention, error: retentionError } = useQuery({
     queryKey: ['retention-metrics', dateFrom, dateTo],
     queryFn: async () => {
       const params = new URLSearchParams()
@@ -81,6 +83,7 @@ export default function Analytics() {
       return data
     },
     enabled: activeTab === 'retention',
+    retry: (count, error) => apiErrorStatus(error) !== 403 && count < 3,
   })
 
   const { data: cohortsData, isLoading: isLoadingCohorts } = useQuery({
@@ -152,6 +155,14 @@ export default function Analytics() {
     },
     enabled: activeTab === 'benchmarks',
   })
+
+  // XT-1160: a role without the reports gets a 403 here - say so instead of "no data"
+  if (apiErrorStatus(retentionError) === 403) return (
+    <div>
+      <h1 className="page-title">{t('analytics.title')}</h1>
+      <div className="mt-6"><NoAccess /></div>
+    </div>
+  )
 
   return (
     <div>

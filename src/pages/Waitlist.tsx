@@ -230,13 +230,13 @@ export default function Waitlist() {
         </div>
       )}
 
-      {servicesQuery.isError && <QueryError retry={servicesQuery.refetch} />}
+      {servicesQuery.isError && <QueryError retry={servicesQuery.refetch} error={servicesQuery.error} />}
       {listQuery.isLoading ? (
         <div className="flex h-48 items-center justify-center">
           <LoadingSpinner size="lg" />
         </div>
       ) : listQuery.isError ? (
-        <QueryError retry={listQuery.refetch} />
+        <QueryError retry={listQuery.refetch} error={listQuery.error} />
       ) : items.length === 0 ? (
         <div className="ui-card rounded-xl p-8 text-center text-sm text-slate-500 dark:text-gray-400">
           {t('waitlist.empty')}

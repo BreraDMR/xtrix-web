@@ -753,6 +753,7 @@ export type TranslationKey =
   | 'inventory.createError'
 
   | 'common.loadError'
+  | 'common.noAccess'
   | 'common.retry'
   | 'common.offline'
 
@@ -6136,6 +6137,7 @@ const translations: Record<TranslationKey, Record<Locale, string>> = {
   'common.required_field': { en: 'is a required field', ru: 'обязательное поле', cs: 'je povinné pole', pl: 'jest polem wymaganym', de: 'ist ein Pflichtfeld' },
   'common.error_saving': { en: 'Error saving', ru: 'Ошибка при сохранении', cs: 'Chyba při ukládání', pl: 'Błąd zapisu', de: 'Fehler beim Speichern' },
   'common.loadError': { en: 'Unable to load data', ru: 'Не удалось загрузить данные', cs: 'Data se nepodařilo načíst', pl: 'Nie udało się wczytać danych', de: 'Daten konnten nicht geladen werden' },
+  'common.noAccess': { en: "You don't have access to this section. Ask the salon owner if you need it.", ru: 'У вас нет доступа к этому разделу. Если он нужен, попросите владельца салона.', cs: 'K této sekci nemáte přístup. Pokud ho potřebujete, požádejte majitele salonu.', pl: 'Nie masz dostępu do tej sekcji. Jeśli go potrzebujesz, poproś właściciela salonu.', de: 'Sie haben keinen Zugriff auf diesen Bereich. Wenn Sie ihn brauchen, fragen Sie die Salonleitung.' },
   'common.retry': { en: 'Retry', ru: 'Повторить', cs: 'Zkusit znovu', pl: 'Spróbuj ponownie', de: 'Erneut versuchen' },
   'common.offline': { en: 'No internet connection', ru: 'Нет подключения к сети', cs: 'Bez připojení k internetu', pl: 'Brak połączenia z internetem', de: 'Keine Internetverbindung' },
 

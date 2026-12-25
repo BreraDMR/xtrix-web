@@ -186,7 +186,7 @@ export default function Inbox() {
     }
   }
 
-  if (list.isError) return <QueryError retry={() => list.refetch()} />
+  if (list.isError) return <QueryError retry={() => list.refetch()} error={list.error} />
 
   return (
     <div className="space-y-6">

@@ -9,6 +9,7 @@ import api from '../api/client'
 import { apiErrorMessage, apiErrorStatus } from '../api/errors'
 import BusinessForm from '../components/BusinessForm'
 import LoadingSpinner from '../components/LoadingSpinner'
+import NoAccess from '../components/NoAccess'
 import { useAuthStore } from '../store/authStore'
 import { useLabels } from '../i18n/labels'
 import { useBusinessCurrency } from '../hooks/useBusinessCurrency'
@@ -84,6 +85,15 @@ export default function Business() {
     return (
       <div className="flex justify-center items-center h-64">
         <LoadingSpinner size="lg" />
+      </div>
+    )
+  }
+  // XT-1160: the salon profile is the owner's (and the platform admin's); staff are not offered to create one
+  if (user?.role !== 'admin' && user?.role !== 'business_owner') {
+    return (
+      <div>
+        <h1 className="page-title mb-6">{t('business.title')}</h1>
+        <NoAccess />
       </div>
     )
   }
