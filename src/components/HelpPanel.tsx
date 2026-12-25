@@ -3,6 +3,7 @@ import { useLocation } from 'react-router-dom'
 import { useTranslation } from '../hooks/useTranslation'
 import SidePanel from '../ui/SidePanel'
 import Input from '../ui/Input'
+import HelpWriteToUs from './HelpWriteToUs'
 import { HELP_TOPICS, normalizeForSearch, topicFor } from '../help/topics'
 
 // Help inside the CRM (W6): the answer for the screen it was opened from first, the rest folded, one search over all.
@@ -47,6 +48,7 @@ export default function HelpPanel({ onClose }: { onClose: () => void }) {
             ))}
           </ul>
         )}
+        <HelpWriteToUs screen={pathname} />
       </div>
     </SidePanel>
   )

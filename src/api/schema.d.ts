@@ -6150,6 +6150,40 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/support/config": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Whether «Write to us» is available */
+        get: operations["support_config_support_config_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/support/messages": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Send a message from the help panel to support */
+        post: operations["send_support_message_support_messages_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/tasks/": {
         parameters: {
             query?: never;
@@ -18212,6 +18246,41 @@ export interface components {
         SuggestionSendIn: {
             /** Text */
             text?: string | null;
+        };
+        /** SupportConfigOut */
+        SupportConfigOut: {
+            /**
+             * Enabled
+             * @description Whether the help panel offers «Write to us»
+             */
+            enabled: boolean;
+        };
+        /** SupportMessageIn */
+        SupportMessageIn: {
+            /** App Version */
+            app_version?: string | null;
+            /**
+             * Contact
+             * @description How to answer, if not the account e-mail
+             */
+            contact?: string | null;
+            /** Language */
+            language?: string | null;
+            /** Message */
+            message: string;
+            /**
+             * Screen
+             * @description The CRM path the panel was opened on
+             */
+            screen?: string | null;
+        };
+        /** SupportMessageOut */
+        SupportMessageOut: {
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "sent" | "captured";
         };
         /** TelegramBusinessOut */
         TelegramBusinessOut: {
@@ -35414,6 +35483,72 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["TransactionOut"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    support_config_support_config_get: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SupportConfigOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    send_support_message_support_messages_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SupportMessageIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SupportMessageOut"];
                 };
             };
             /** @description Validation Error */
