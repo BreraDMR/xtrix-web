@@ -40,7 +40,10 @@ interface ClientData {
   location_lon?: number
   owner_id?: number
   language: ClientLanguage
+  preferred_channel?: PreferredChannel | null
 }
+
+type PreferredChannel = 'whatsapp' | 'sms'
 
 const CLIENT_FIELDS = ['full_name', 'birth_date', 'gender', 'language']
 
@@ -65,6 +68,8 @@ export default function ClientForm({ clientId, onSuccess, onCancel, onOpenExisti
   })
   // a new client with a foreign number gets its language until the staff pick one (same rule as the API)
   const [languagePicked, setLanguagePicked] = useState(false)
+  // C4: sent only when changed, so an edit never resets what the card had
+  const [loadedChannel, setLoadedChannel] = useState<PreferredChannel | null>(null)
   const { data: business } = useMyBusiness(!clientId)
   const phones = contacts.filter((row) => row.kind === 'phone' && row.value.trim())
   const primaryPhone = (phones.find((row) => row.is_primary) ?? phones[0])?.value.trim()
@@ -85,6 +90,7 @@ export default function ClientForm({ clientId, onSuccess, onCancel, onOpenExisti
         ...data,
         birth_date: data.birth_date?.split('T')[0] || '',
       })
+      setLoadedChannel(data.preferred_channel ?? null)
       setContacts(contactsFromClient(data))
     } catch (error) {
       console.error('Failed to load client:', error)
@@ -141,6 +147,8 @@ export default function ClientForm({ clientId, onSuccess, onCancel, onOpenExisti
         allow_shared_contact: allowShared || undefined,
       })
 
+      const channel = formData.preferred_channel ?? null
+      if (channel !== loadedChannel) Object.assign(clientData, { preferred_channel: channel })
       if (clientId) {
         await api.put(`/clients/${clientId}`, clientData)
       } else {
@@ -281,6 +289,18 @@ export default function ClientForm({ clientId, onSuccess, onCancel, onOpenExisti
           {CLIENT_LANGUAGES.map((lang) => (
             <option key={lang.code} value={lang.code}>{lang.label}</option>
           ))}
+        </select>
+      </FormField>
+
+      <FormField label={t('clientForm.preferredChannel')} hint={t('clientForm.preferredChannelHint')}>
+        <select
+          value={formData.preferred_channel ?? ''}
+          onChange={(e) => setFormData({ ...formData, preferred_channel: (e.target.value || null) as PreferredChannel | null })}
+          className="w-full px-3 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-purple-500 border-gray-300 dark:border-gray-600"
+        >
+          <option value="">{t('clientForm.preferredChannelSalon')}</option>
+          <option value="whatsapp">{t('channels.channel.whatsapp')}</option>
+          <option value="sms">{t('channels.channel.sms')}</option>
         </select>
       </FormField>
 

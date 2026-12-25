@@ -9346,6 +9346,11 @@ export interface components {
             location_lon?: number | null;
             /** Owner Id */
             owner_id?: number | null;
+            /**
+             * Preferred Channel
+             * @description Channel tried first for visit messages when the salon's chain offers it
+             */
+            preferred_channel?: ("whatsapp" | "sms") | null;
         };
         /** ClientEraseIn */
         ClientEraseIn: {
@@ -9545,6 +9550,11 @@ export interface components {
             /** Owner Id */
             owner_id?: number | null;
             /**
+             * Preferred Channel
+             * @description Channel tried first for visit messages when the salon's chain offers it
+             */
+            preferred_channel?: ("whatsapp" | "sms") | null;
+            /**
              * Visits Count
              * @default 0
              */
@@ -9701,6 +9711,11 @@ export interface components {
             location_lon?: number | null;
             /** Owner Id */
             owner_id?: number | null;
+            /**
+             * Preferred Channel
+             * @description Channel tried first for visit messages when the salon's chain offers it
+             */
+            preferred_channel?: ("whatsapp" | "sms") | null;
         };
         /** ClientOverviewOut */
         ClientOverviewOut: {
@@ -10240,6 +10255,8 @@ export interface components {
             location_lat?: number | null;
             /** Location Lon */
             location_lon?: number | null;
+            /** Preferred Channel */
+            preferred_channel?: ("whatsapp" | "sms") | null;
         };
         /** ClientWorkOut */
         ClientWorkOut: {

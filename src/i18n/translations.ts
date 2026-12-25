@@ -906,6 +906,9 @@ export type TranslationKey =
   | 'clientForm.chronicDiseases'
   | 'clientForm.messageLanguage'
   | 'clientForm.messageLanguageHint'
+  | 'clientForm.preferredChannel'
+  | 'clientForm.preferredChannelSalon'
+  | 'clientForm.preferredChannelHint'
   | 'clientForm.languageFromPhone'
   | 'clientForm.healthcareRequired'
   | 'clientForm.healthcareRequiredDescription'
@@ -4774,6 +4777,9 @@ const translations: Record<TranslationKey, Record<Locale, string>> = {
   'clientForm.chronicDiseases': { en: 'Chronic Diseases', ru: 'Хронические заболевания', cs: 'Chronická onemocnění', pl: 'Choroby przewlekłe', de: 'Chronische Erkrankungen' },
   'clientForm.messageLanguage': { en: 'Language of messages to the client', ru: 'Язык сообщений клиенту', cs: 'Jazyk zpráv klientovi', pl: 'Język wiadomości do klienta', de: 'Sprache der Nachrichten an den Kunden' },
   'clientForm.messageLanguageHint': { en: 'Reminders and greetings go out in this language. It doesn\'t depend on your interface language.', ru: 'На этом языке клиенту уходят напоминания и поздравления. От языка интерфейса не зависит.', cs: 'V tomto jazyce chodí klientovi připomínky a přání. Na jazyku rozhraní nezávisí.', pl: 'W tym języku klient otrzymuje przypomnienia i życzenia. Nie zależy on od języka interfejsu.', de: 'In dieser Sprache erhält der Kunde Erinnerungen und Glückwünsche. Sie ist unabhängig von der Sprache der Benutzeroberfläche.' },
+  "clientForm.preferredChannel": {"en": "Preferred channel for visit messages", "ru": "Предпочитаемый канал для сообщений о визитах", "cs": "Preferovaný kanál pro zprávy o návštěvách", "pl": "Preferowany kanał wiadomości o wizytach", "de": "Bevorzugter Kanal für Terminnachrichten"},
+  "clientForm.preferredChannelSalon": {"en": "As the salon sends", "ru": "Как шлёт салон", "cs": "Jak posílá salon", "pl": "Jak wysyła salon", "de": "Wie der Salon sendet"},
+  "clientForm.preferredChannelHint": {"en": "Goes first when the salon's channel chain offers it; otherwise the salon's order.", "ru": "Идёт первым, если он есть в цепочке каналов салона; иначе — порядок салона.", "cs": "Jde první, pokud ho nabízí řetězec kanálů salonu; jinak pořadí salonu.", "pl": "Idzie pierwszy, jeśli oferuje go łańcuch kanałów salonu; inaczej kolejność salonu.", "de": "Kommt zuerst, wenn die Kanalkette des Salons ihn anbietet; sonst die Reihenfolge des Salons."},
   'clientForm.languageFromPhone': { en: 'Picked by the country of the phone number. Reminders and greetings go out in this language.', ru: 'Выбран по стране номера телефона. На этом языке клиенту уходят напоминания и поздравления.', cs: 'Vybráno podle země telefonního čísla. V tomto jazyce chodí klientovi připomínky a přání.', pl: 'Wybrany według kraju numeru telefonu. W tym języku klient otrzymuje przypomnienia i życzenia.', de: 'Nach dem Land der Telefonnummer gewählt. In dieser Sprache erhält der Kunde Erinnerungen und Glückwünsche.' },
   'clientForm.healthcareRequired': { en: 'Required for Healthcare Specialists', ru: 'Обязательно для медицинских специалистов', cs: 'Povinné pro zdravotnické specialisty', pl: 'Wymagane dla specjalistów medycznych', de: 'Erforderlich für Gesundheitsspezialisten' },
   'clientForm.healthcareRequiredDescription': { en: 'For healthcare specialists, allergies and chronic diseases are required fields.', ru: 'Для медицинских специалистов поля аллергии и хронических заболеваний являются обязательными.', cs: 'Pro zdravotnické specialisty jsou pole alergie a chronická onemocnění povinná.', pl: 'Dla specjalistów medycznych pola alergie i choroby przewlekłe są obowiązkowe.', de: 'Für Gesundheitsspezialisten sind die Felder Allergien und chronische Erkrankungen Pflichtfelder.' },
