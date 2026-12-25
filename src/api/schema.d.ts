@@ -7114,7 +7114,7 @@ export interface components {
              * Field
              * @enum {string}
              */
-            field: "created" | "title" | "details" | "assignee" | "date" | "topic" | "priority" | "status";
+            field: "created" | "title" | "details" | "assignee" | "date" | "topic" | "priority" | "status" | "waits_for";
             /** Id */
             id: number;
             /** New */
@@ -7186,6 +7186,11 @@ export interface components {
             title: string;
             /** Topic */
             topic: ("backend" | "web" | "app" | "comms" | "ai" | "money" | "legal" | "infra" | "business") | null;
+            /**
+             * Waits For
+             * @default []
+             */
+            waits_for: number[];
         };
         /** BoardTaskCreate */
         BoardTaskCreate: {
@@ -7214,6 +7219,8 @@ export interface components {
             title: string;
             /** Topic */
             topic?: ("backend" | "web" | "app" | "comms" | "ai" | "money" | "legal" | "infra" | "business") | null;
+            /** Waits For */
+            waits_for?: number[];
         };
         /** BoardTaskList */
         BoardTaskList: {
@@ -7238,6 +7245,8 @@ export interface components {
             title?: string | null;
             /** Topic */
             topic?: ("backend" | "web" | "app" | "comms" | "ai" | "money" | "legal" | "infra" | "business") | null;
+            /** Waits For */
+            waits_for?: number[] | null;
         };
         /** Body_import_statement_businesses_me_accounts__account_id__import_post */
         Body_import_statement_businesses_me_accounts__account_id__import_post: {

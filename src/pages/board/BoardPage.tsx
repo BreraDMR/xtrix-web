@@ -6,8 +6,8 @@ import Input from '../../ui/Input'
 import Select from '../../ui/Select'
 import Modal from '../../ui/Modal'
 import {
-  AUTHORS, COLUMNS, DONE_PAGE, PEOPLE, PRIORITIES, SignedOut, TOPICS, boardFetch, dropIndex, filterTasks, moveTask,
-  shownColumn, sortedColumn, type Author, type BoardComment, type BoardEvent, type BoardTask, type Filters, type Order,
+  AUTHORS, COLUMNS, DONE_PAGE, PEOPLE, PRIORITIES, SignedOut, TOPICS, boardFetch, dropIndex, filterTasks, heldBy, moveTask,
+  readNumbers, shownColumn, sortedColumn, waitingForMe, waitsFor, type Author, type BoardComment, type BoardEvent, type BoardTask, type Filters, type Order,
   type Priority, type Status, type Topic, type Who,
 } from './board'
 
@@ -179,6 +179,7 @@ function Board({ session, onSignOut }: { session: Session; onSignOut: () => void
     </header>
     {error && <p role="alert" className="px-4 pt-2 text-sm text-[var(--tint-red-ink)]">{error}</p>}
     {tasks === null && !error && <p className="p-4 text-sm text-[var(--workspace-muted)]">Загрузка…</p>}
+    {tasks !== null && <WaitingForMe tasks={tasks} me={session.username} onOpen={setEditing} />}
     {tasks !== null && <DragDropContext onDragEnd={onDragEnd}>
       <div className="flex min-h-0 flex-1 snap-x gap-3 overflow-x-auto p-3 [scrollbar-color:var(--workspace-control)_transparent] [scrollbar-width:thin]">
         {COLUMNS.map(column => {
@@ -194,7 +195,7 @@ function Board({ session, onSignOut }: { session: Session; onSignOut: () => void
                 className="min-h-16 flex-1 space-y-2 overflow-y-auto px-2 pb-2 [scrollbar-color:var(--workspace-control)_transparent] [scrollbar-width:thin]">
                 {cards.map((card, index) => <Draggable key={card.id} draggableId={String(card.id)} index={index}>
                   {drag => <div ref={drag.innerRef} {...drag.draggableProps} {...drag.dragHandleProps}>
-                    <Card task={card} onOpen={() => setEditing(card)} />
+                    <Card task={card} tasks={tasks} onOpen={setEditing} />
                   </div>}
                 </Draggable>)}
                 {provided.placeholder}
@@ -208,7 +209,7 @@ function Board({ session, onSignOut }: { session: Session; onSignOut: () => void
         })}
       </div>
     </DragDropContext>}
-    {editing && <TaskDialog task={editing === 'new' ? null : editing} me={session.username} call={call}
+    {editing && <TaskDialog key={editing === 'new' ? 'new' : editing.id} task={editing === 'new' ? null : editing} tasks={tasks ?? []} me={session.username} call={call}
       onSaved={saveTask} onClose={() => setEditing(null)} />}
   </main></Photos.Provider>
 }
@@ -244,14 +245,48 @@ function formatDate(value: string | null) {
 
 const formatTime = (value: string) => new Date(value).toLocaleString('ru-RU', { dateStyle: 'short', timeStyle: 'short' })
 
-function Card({ task, onOpen }: { task: BoardTask; onOpen: () => void }) {
-  return <article onClick={onOpen}
+const OWNERS: Record<Who, string> = { damir: 'Дамира', alex: 'Алекса' }
+
+function CardLink({ task, onOpen }: { task: BoardTask; onOpen: (task: BoardTask) => void }) {
+  return <button type="button" title={task.title} onClick={event => { event.stopPropagation(); onOpen(task) }}
+    className="font-mono underline decoration-dotted underline-offset-2 hover:text-[var(--workspace-ink)]">XT-{task.number}</button>
+}
+
+function WaitingForMe({ tasks, me, onOpen }: { tasks: BoardTask[]; me: Author; onOpen: (task: BoardTask) => void }) {
+  const rows = waitingForMe(tasks, me)
+  if (!rows.length) return null
+  return <details open className="border-b border-[var(--workspace-hairline)] bg-[var(--workspace-panel)] px-4 py-2 text-sm">
+    <summary className="cursor-pointer font-semibold text-[var(--tint-amber-ink)]">Тебя ждут ({rows.length})</summary>
+    <ul aria-label="Тебя ждут" className="mt-1 max-h-32 space-y-1 overflow-y-auto">
+      {rows.map(({ mine, others }) => <li key={mine.id}>
+        {others.map((other, index) => <span key={other.id}>
+          {index > 0 && ', '}<CardLink task={other} onOpen={onOpen} />{other.assignee && ` ${OWNERS[other.assignee]}`}
+        </span>)}
+        {others.length > 1 ? ' ждут твою ' : ' ждёт твою '}<CardLink task={mine} onOpen={onOpen} /> · {mine.title}
+      </li>)}
+    </ul>
+  </details>
+}
+
+function LinkMarks({ label, cards, color, onOpen }: {
+  label: string; cards: BoardTask[]; color: string; onOpen: (task: BoardTask) => void
+}) {
+  if (!cards.length) return null
+  return <p className="text-xs" style={{ color }}>
+    {label} {cards.map((card, index) => <span key={card.id}>{index > 0 && ', '}<CardLink task={card} onOpen={onOpen} /></span>)}
+  </p>
+}
+
+function Card({ task, tasks, onOpen }: { task: BoardTask; tasks: BoardTask[]; onOpen: (task: BoardTask) => void }) {
+  return <article onClick={() => onOpen(task)}
     className="cursor-pointer space-y-1.5 rounded-lg border border-[var(--workspace-card-border)] bg-[var(--workspace-panel)] p-2.5 text-sm shadow-[var(--workspace-card-shadow)] hover:border-[var(--workspace-accent-line)]">
     <div className="flex items-center justify-between gap-2 text-xs text-[var(--workspace-muted)]">
       <span className="inline-flex items-center gap-1.5"><span className="font-mono">XT-{task.number}</span><PriorityMark priority={task.priority} /></span>
       <span>{formatDate(task.date)}</span>
     </div>
     <p className="font-medium leading-snug">{task.title}</p>
+    <LinkMarks label="ждёт" cards={waitsFor(tasks, task)} color="var(--tint-amber-ink)" onOpen={onOpen} />
+    <LinkMarks label="держит" cards={heldBy(tasks, task)} color="var(--tint-red-ink)" onOpen={onOpen} />
     <div className="flex flex-wrap items-center gap-1.5 text-xs text-[var(--workspace-muted)]">
       {task.topic && <TopicLabel topic={task.topic} />}
       <span className="inline-flex items-center gap-1">
@@ -271,8 +306,8 @@ function today() {
   return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`
 }
 
-function TaskDialog({ task, me, call, onSaved, onClose }: {
-  task: BoardTask | null; me: Author; call: Call; onSaved: (task: BoardTask) => void; onClose: () => void
+function TaskDialog({ task, tasks, me, call, onSaved, onClose }: {
+  task: BoardTask | null; tasks: BoardTask[]; me: Author; call: Call; onSaved: (task: BoardTask) => void; onClose: () => void
 }) {
   const [title, setTitle] = useState(task?.title ?? '')
   const [details, setDetails] = useState(task?.details ?? '')
@@ -281,14 +316,17 @@ function TaskDialog({ task, me, call, onSaved, onClose }: {
   const [priority, setPriority] = useState<Priority>(task?.priority ?? 'medium')
   const [status, setStatus] = useState<Status>(task?.status ?? 'todo')
   const [date, setDate] = useState(task ? task.date ?? '' : today())
+  const [waits, setWaits] = useState((task?.waits_for ?? []).join(', '))
+  const links = readNumbers(waits, tasks, task)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
 
   const submit = async (event: FormEvent) => {
     event.preventDefault()
+    if (links.error) return
     setBusy(true)
     setError('')
-    const body = { title, details, assignee: assignee || null, topic: topic || null, priority, date: date || null, status }
+    const body = { title, details, assignee: assignee || null, topic: topic || null, priority, date: date || null, status, waits_for: links.numbers }
     try {
       const saved = await call<BoardTask>(task ? `/tasks/${task.id}` : '/tasks', {
         method: task ? 'PATCH' : 'POST',
@@ -338,10 +376,20 @@ function TaskDialog({ task, me, call, onSaved, onClose }: {
           <Input type="date" value={date} onChange={e => setDate(e.target.value)} />
         </label>
       </div>
+      <label className="block space-y-1 text-sm"><span>Ждёт таск:</span>
+        <Input value={waits} onChange={e => setWaits(e.target.value)} placeholder="1008, 1009" autoComplete="off"
+          aria-invalid={!!links.error} />
+      </label>
+      {links.error && <p role="alert" className="text-sm text-[var(--tint-red-ink)]">{links.error}</p>}
+      {links.numbers.length > 0 && <ul className="space-y-1 text-sm text-[var(--workspace-muted)]">
+        {tasks.filter(t => links.numbers.includes(t.number)).map(t => <li key={t.id}>
+          XT-{t.number} · {t.title} · {nameOf(t.assignee)}{t.status === 'done' && ' · готово'}
+        </li>)}
+      </ul>}
       {error && <p role="alert" className="text-sm text-[var(--tint-red-ink)]">{error}</p>}
       <div className="flex justify-end gap-2">
         <Button variant="secondary" onClick={onClose} disabled={busy}>Отмена</Button>
-        <Button type="submit" disabled={busy}>Сохранить</Button>
+        <Button type="submit" disabled={busy || !!links.error}>Сохранить</Button>
       </div>
     </form>
     {task && <Comments task={task} call={call} onAdded={() => onSaved({ ...task, comments_count: task.comments_count + 1 })} />}
@@ -403,7 +451,7 @@ function Comments({ task, call, onAdded }: { task: BoardTask; call: Call; onAdde
 
 const FIELDS: Record<BoardEvent['field'], string> = {
   created: 'карточка создана', title: 'название', details: 'пояснение изменено', assignee: 'исполнитель', date: 'дата',
-  topic: 'топик', priority: 'приоритет', status: 'колонка',
+  topic: 'топик', priority: 'приоритет', status: 'колонка', waits_for: 'ждёт',
 }
 
 function eventText({ field, old, new: next }: BoardEvent): string {
