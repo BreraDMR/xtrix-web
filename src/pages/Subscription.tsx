@@ -267,6 +267,8 @@ function LegacySubscription() {
   // XT-1171: the row stays "active" after the trial's end; say what it is
   const endedTrial = (sub: Subscription) => !!sub.is_trial && !!sub.trial_end && new Date(sub.trial_end).getTime() <= Date.now()
   const trialOver = !!subscription && endedTrial(subscription)
+  // no limit from the api: unlimited while a plan runs, nothing at all when none does
+  const noLimit = !subscription || trialOver || ['expired', 'cancelled'].includes(subscription.status ?? '') ? '—' : '∞'
   const canSwitch = paysAlready && subscription?.status === 'active' && !subscription.cancel_at_period_end
 
   const handleSwitch = async (planId: number) => {
@@ -334,7 +336,7 @@ function LegacySubscription() {
               <div className="text-2xl font-bold text-[var(--workspace-ink)]">
                 {usageData.crm.visits}
                 <span className="text-sm font-normal text-[var(--workspace-muted)] ml-1">
-                  / {usageData.crm.limit ?? '∞'}
+                  / {usageData.crm.limit ?? noLimit}
                 </span>
               </div>
               {usageData.crm.offer_code && (
@@ -359,7 +361,7 @@ function LegacySubscription() {
               <div className="text-2xl font-bold text-[var(--workspace-ink)]">
                 {usageData.ai.daily_requests_used}
                 <span className="text-sm font-normal text-[var(--workspace-muted)] ml-1">
-                  / {usageData.ai.daily_requests_limit ?? '∞'}
+                  / {usageData.ai.daily_requests_limit ?? noLimit}
                 </span>
               </div>
               {usageData.ai.offer_code && (

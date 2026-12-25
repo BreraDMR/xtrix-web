@@ -235,11 +235,17 @@ describe('Subscription', () => {
         '/subscriptions/trial/status': { is_trial: true, is_trial_active: false, has_access: false, trial_end: '2026-10-24T10:00:00' },
         '/subscriptions/plans?active_only=true': [plan],
         '/subscriptions/history': [],
+        '/subscriptions/usage': { period: '2026-12', daily_period: '2026-12-25', is_payer: true, can_manage_billing: true,
+          crm: { visits: 0, active_clients: 0, limit: null, offer_code: null, is_within_limit: true },
+          ai: { daily_requests_used: 0, daily_requests_limit: null, offer_code: null, is_within_limit: true } },
       })
     )
     renderWithProviders(<Subscription />)
     const status = (await screen.findByText('Status:')).parentElement as HTMLElement
     expect(within(status).getByText('Trial ended')).toBeInTheDocument()
     expect(screen.queryByText('Active')).not.toBeInTheDocument()
+    // nothing runs: no limit to show, and not "unlimited"
+    expect(screen.queryByText(/∞/)).not.toBeInTheDocument()
+    expect(screen.getAllByText('/ —')).toHaveLength(2)
   })
 })
