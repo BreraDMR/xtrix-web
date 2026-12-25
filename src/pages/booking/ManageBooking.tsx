@@ -3,7 +3,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 
 import api from '../../api/client'
 import { useLinkToken } from '../../hooks/useLinkToken'
-import { apiErrorMessage, apiErrorStatus, isSalonPaused } from '../../api/errors'
+import { apiErrorMessage, apiErrorStatus, isSalonPaused, pausedBooking, pausedSalon } from '../../api/errors'
 import FormError from '../../components/FormError'
 import PublicShell from '../../components/public/PublicShell'
 import SalonPaused from '../../components/public/SalonPaused'
@@ -244,11 +244,45 @@ function ManageBookingSession({ token }: { token: string | null }) {
 
   if (query.isError) {
     if (apiErrorStatus(query.error) === 404) return <Unavailable />
-    if (isSalonPaused(query.error)) return <PublicFrame><SalonPaused /></PublicFrame>
+    if (isSalonPaused(query.error)) {
+      const paused = pausedBooking(query.error)
+      return (
+        <PublicFrame>
+          <SalonPaused salon={pausedSalon(query.error)} text={t('bookingManage.salonPaused')}>
+            {paused && (
+              <dl className="mx-auto mt-6 max-w-md divide-y divide-[var(--workspace-line)] text-left text-sm">
+                <div className="flex justify-between gap-4 py-3">
+                  <dt className="text-[var(--workspace-muted)]">{t('booking.bookingNumber')}</dt>
+                  <dd className="text-right font-semibold">#{paused.booking_id}</dd>
+                </div>
+                <div className="flex justify-between gap-4 py-3">
+                  <dt className="text-[var(--workspace-muted)]">{t('booking.service')}</dt>
+                  <dd className="text-right font-medium">{paused.service_name}</dd>
+                </div>
+                {paused.staff_name && (
+                  <div className="flex justify-between gap-4 py-3">
+                    <dt className="text-[var(--workspace-muted)]">{t('booking.master')}</dt>
+                    <dd className="text-right font-medium">{paused.staff_name}</dd>
+                  </div>
+                )}
+                <div className="flex justify-between gap-4 py-3">
+                  <dt className="text-[var(--workspace-muted)]">{t('booking.dateTime')}</dt>
+                  <dd className="text-right font-medium">{formatDateTime(paused.start, paused.timezone, locale)}</dd>
+                </div>
+              </dl>
+            )}
+          </SalonPaused>
+        </PublicFrame>
+      )
+    }
     return <LoadError error={query.error} retry={query.refetch} />
   }
 
   if (!booking) return <Unavailable />
+
+  // XT-1166: a refused change on a paused salon speaks to the guest, not with the owner's subscription text
+  const actionMessage = (error: unknown, fallback: string) =>
+    isSalonPaused(error) ? t('bookingManage.salonPaused') : apiErrorMessage(error, fallback)
 
   const handleConfirm = async () => {
     if (!beginAction('confirm')) return
@@ -257,7 +291,7 @@ function ManageBookingSession({ token }: { token: string | null }) {
       applyBooking(updated)
       setNotice(t('bookingManage.confirmed'))
     } catch (error) {
-      setActionError(apiErrorMessage(error, t('bookingManage.confirmError')))
+      setActionError(actionMessage(error, t('bookingManage.confirmError')))
     } finally {
       endAction()
     }
@@ -296,7 +330,7 @@ function ManageBookingSession({ token }: { token: string | null }) {
       setNewStart('')
       setNotice(t('bookingManage.rescheduled'))
     } catch (error) {
-      setRescheduleError(apiErrorMessage(error, t('bookingManage.rescheduleError')))
+      setRescheduleError(actionMessage(error, t('bookingManage.rescheduleError')))
     } finally {
       endAction()
     }
@@ -319,7 +353,7 @@ function ManageBookingSession({ token }: { token: string | null }) {
       setShowReschedule(false)
       setNotice(t('bookingManage.cancelled'))
     } catch (error) {
-      setActionError(apiErrorMessage(error, t('bookingManage.cancelError')))
+      setActionError(actionMessage(error, t('bookingManage.cancelError')))
     } finally {
       endAction()
     }
@@ -456,6 +490,8 @@ function ManageBookingSession({ token }: { token: string | null }) {
 
           {started ? (
             <p className="mt-3 text-sm text-[var(--workspace-muted)]">{t('bookingManage.started')}</p>
+          ) : booking.changes_available === false ? (
+            <p className="mt-3 text-sm text-[var(--workspace-muted)]">{t('bookingManage.salonPaused')}</p>
           ) : (
             <>
               {canManage && (
