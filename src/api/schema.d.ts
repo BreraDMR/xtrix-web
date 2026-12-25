@@ -15222,6 +15222,11 @@ export interface components {
             analytics?: components["schemas"]["PublicAnalyticsOut"] | null;
             /** Business Type */
             business_type: string;
+            /**
+             * Cancel Window Hours
+             * @default 24
+             */
+            cancel_window_hours: number;
             /** Currency */
             currency: string;
             /**
