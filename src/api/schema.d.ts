@@ -14442,6 +14442,11 @@ export interface components {
             /** Price Per Unit */
             price_per_unit?: number | null;
             /**
+             * Purchase Price
+             * @description What the salon pays for a unit; the materials cost counts by it
+             */
+            purchase_price?: number | null;
+            /**
              * Quantity
              * @default 0
              */
@@ -14490,6 +14495,11 @@ export interface components {
             name: string;
             /** Price Per Unit */
             price_per_unit?: number | null;
+            /**
+             * Purchase Price
+             * @description What the salon pays for a unit; the materials cost counts by it
+             */
+            purchase_price?: number | null;
             /**
              * Quantity
              * @default 0
@@ -14632,6 +14642,8 @@ export interface components {
             name?: string | null;
             /** Price Per Unit */
             price_per_unit?: number | null;
+            /** Purchase Price */
+            purchase_price?: number | null;
             /** Quantity */
             quantity?: number | null;
             /** Supplier */
