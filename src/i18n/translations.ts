@@ -540,6 +540,8 @@ export type TranslationKey =
   | 'booking.confirm'
   | 'booking.submitting'
   | 'booking.chooseAnotherTime'
+  | 'booking.cancelWindowNote'
+  | 'booking.cancelUntilStartNote'
   | 'booking.waitlist.cta'
   | 'booking.waitlist.noSlotsHint'
   | 'booking.waitlist.title'
@@ -4383,6 +4385,8 @@ const translations: Record<TranslationKey, Record<Locale, string>> = {
   "booking.confirm": {"en": "Confirm booking", "ru": "Подтвердить запись", "cs": "Potvrdit rezervaci", "pl": "Potwierdź rezerwację", "de": "Buchung bestätigen"},
   "booking.submitting": {"en": "Sending...", "ru": "Отправляем...", "cs": "Odesílám...", "pl": "Wysyłanie...", "de": "Wird gesendet ..."},
   "booking.chooseAnotherTime": {"en": "Choose another time", "ru": "Выбрать другое время", "cs": "Vybrat jiný čas", "pl": "Wybierz inną godzinę", "de": "Anderen Termin wählen"},
+  'booking.cancelWindowNote': { en: 'You can cancel or move this booking online until {hours} hours before the visit. Later, contact the salon.', ru: 'Отменить или перенести запись онлайн можно не позже чем за {hours} ч до визита. Позже — только через салон.', cs: 'Rezervaci můžete online zrušit nebo přeložit nejpozději {hours} h před návštěvou. Později jen přes salon.', pl: 'Rezerwację możesz anulować lub przełożyć online najpóźniej {hours} godz. przed wizytą. Później tylko przez salon.', de: 'Sie können diese Buchung online bis {hours} Stunden vor dem Termin stornieren oder verschieben. Danach nur über den Salon.' },
+  'booking.cancelUntilStartNote': { en: 'You can cancel or move this booking online until the visit starts.', ru: 'Отменить или перенести запись онлайн можно до начала визита.', cs: 'Rezervaci můžete online zrušit nebo přeložit až do začátku návštěvy.', pl: 'Rezerwację możesz anulować lub przełożyć online aż do rozpoczęcia wizyty.', de: 'Sie können diese Buchung bis zum Beginn des Termins online stornieren oder verschieben.' },
   "booking.waitlist.cta": {"en": "Join the waitlist", "ru": "Встать в лист ожидания", "cs": "Zařadit se na seznam čekatelů", "pl": "Zapisz się na listę oczekujących", "de": "Auf die Warteliste setzen"},
   "booking.waitlist.noSlotsHint": {"en": "You can leave a request — the salon will email you if a matching time frees up.", "ru": "Можно оставить заявку — салон напишет на email, если подходящее время освободится.", "cs": "Můžete zanechat žádost — salon vám napíše e-mailem, když se uvolní vhodný termín.", "pl": "Możesz zostawić zgłoszenie — salon napisze do Ciebie e-mailem, gdy zwolni się odpowiedni termin.", "de": "Sie können eine Anfrage hinterlassen – der Salon schreibt Ihnen per E-Mail, wenn ein passender Termin frei wird."},
   "booking.waitlist.title": {"en": "Waitlist request", "ru": "Заявка в лист ожидания", "cs": "Žádost do seznamu čekatelů", "pl": "Zgłoszenie na listę oczekujących", "de": "Anfrage für die Warteliste"},

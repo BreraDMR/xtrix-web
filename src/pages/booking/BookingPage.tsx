@@ -685,6 +685,7 @@ export default function BookingPage() {
                 depositType={business.deposit_type ?? 'none'}
                 depositValue={business.deposit_value ?? 0}
                 depositHoldMinutes={business.deposit_hold_minutes ?? 30}
+                cancelWindowHours={business.cancel_window_hours ?? 24}
                 isSubmitting={isSubmitting}
                 error={submitError}
                 onConfirm={() => void handleConfirm()}
