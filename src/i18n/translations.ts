@@ -957,6 +957,10 @@ export type TranslationKey =
   | 'nav.inventory'
   | 'login.title'
   | 'login.subtitle'
+  | 'login.sessionEnded'
+  | 'visits.draftFound'
+  | 'visits.draftRestore'
+  | 'visits.draftDiscard'
   | 'login.email'
   | 'login.password'
   | 'login.signIn'
@@ -4885,6 +4889,22 @@ const translations: Record<TranslationKey, Record<Locale, string>> = {
   'nav.logout': { en: 'Logout', ru: 'Выйти', cs: 'Odhlásit se', pl: 'Wyloguj się', de: 'Abmelden' },
   
   'login.title': { en: 'Sign in to your account', ru: 'Войдите в свой аккаунт', cs: 'Přihlaste se ke svému účtu', pl: 'Zaloguj się na swoje konto', de: 'Melden Sie sich bei Ihrem Konto an' },
+  'login.sessionEnded': {
+    en: 'Your session has ended. Sign in again to continue.',
+    ru: 'Сессия закончилась. Войдите снова, чтобы продолжить.',
+    cs: 'Vaše relace skončila. Pro pokračování se znovu přihlaste.',
+    pl: 'Sesja wygasła. Zaloguj się ponownie, aby kontynuować.',
+    de: 'Ihre Sitzung ist abgelaufen. Melden Sie sich erneut an, um fortzufahren.',
+  },
+  'visits.draftFound': {
+    en: 'A new visit you did not save is kept from {time}.',
+    ru: 'Сохранён несохранённый новый визит от {time}.',
+    cs: 'Je uložena neuložená nová návštěva z {time}.',
+    pl: 'Zachowano niezapisaną nową wizytę z {time}.',
+    de: 'Ein nicht gespeicherter neuer Termin von {time} ist aufbewahrt.',
+  },
+  'visits.draftRestore': { en: 'Restore', ru: 'Восстановить', cs: 'Obnovit', pl: 'Przywróć', de: 'Wiederherstellen' },
+  'visits.draftDiscard': { en: 'Discard', ru: 'Удалить', cs: 'Zahodit', pl: 'Odrzuć', de: 'Verwerfen' },
   'login.subtitle': { en: 'Sign in to your account', ru: 'Войдите в свой аккаунт', cs: 'Přihlaste se ke svému účtu', pl: 'Zaloguj się na swoje konto', de: 'Melden Sie sich bei Ihrem Konto an' },
   'login.email': { en: 'Email', ru: 'Email', cs: 'Email', pl: 'E-mail', de: 'E-Mail' },
   'login.password': { en: 'Password', ru: 'Пароль', cs: 'Heslo', pl: 'Hasło', de: 'Passwort' },
