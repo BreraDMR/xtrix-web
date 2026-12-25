@@ -3402,8 +3402,7 @@ export type TranslationKey =
   | 'audit.entity'
   | 'audit.allEntities'
   | 'audit.actor'
-  | 'audit.actorPlaceholder'
-  | 'audit.actorInvalid'
+  | 'audit.allActors'
   | 'audit.dateFrom'
   | 'audit.dateTo'
   | 'audit.dateRangeInvalid'
@@ -8718,15 +8717,8 @@ const translations: Record<TranslationKey, Record<Locale, string>> = {
   'audit.allActions': { en: 'All actions', ru: 'Все действия', cs: 'Všechny akce', pl: 'Wszystkie akcje', de: 'Alle Aktionen' },
   'audit.entity': { en: 'Record type', ru: 'Тип записи', cs: 'Typ záznamu', pl: 'Typ rekordu', de: 'Datensatztyp' },
   'audit.allEntities': { en: 'All records', ru: 'Все записи', cs: 'Všechny záznamy', pl: 'Wszystkie rekordy', de: 'Alle Datensätze' },
-  'audit.actor': { en: 'Actor (user ID)', ru: 'Автор (ID пользователя)', cs: 'Autor (ID uživatele)', pl: 'Autor (ID użytkownika)', de: 'Urheber (Benutzer-ID)' },
-  'audit.actorPlaceholder': { en: 'User ID', ru: 'ID пользователя', cs: 'ID uživatele', pl: 'ID użytkownika', de: 'Benutzer-ID' },
-  'audit.actorInvalid': {
-    en: 'Enter a numeric user ID.',
-    ru: 'Введите числовой ID пользователя.',
-    cs: 'Zadejte číselné ID uživatele.',
-    pl: 'Wpisz numeryczne ID użytkownika.',
-    de: 'Geben Sie eine numerische Benutzer-ID ein.',
-  },
+  'audit.actor': { en: 'Actor', ru: 'Автор', cs: 'Autor', pl: 'Autor', de: 'Urheber' },
+  'audit.allActors': { en: 'Everyone', ru: 'Все', cs: 'Všichni', pl: 'Wszyscy', de: 'Alle' },
   'audit.dateFrom': { en: 'From date', ru: 'С даты', cs: 'Od data', pl: 'Od daty', de: 'Ab Datum' },
   'audit.dateTo': { en: 'To date', ru: 'По дату', cs: 'Do data', pl: 'Do daty', de: 'Bis Datum' },
   'audit.dateRangeInvalid': {
