@@ -3232,6 +3232,27 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/employees/{employee_id}/salary/{salary_id}/payments/{payment_id}/reverse": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Reverse a completed salary payment (XT-1159)
+         * @description The payment stays in the history as reversed with the reason, its expense is removed and the period
+         *     counts it as unpaid again, so the right payment can be recorded.
+         */
+        post: operations["reverse_salary_payment_employees__employee_id__salary__salary_id__payments__payment_id__reverse_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/employees/{employee_id}/salary/{salary_id}/pdf": {
         parameters: {
             query?: never;
@@ -16529,12 +16550,20 @@ export interface components {
              * @default completed
              * @enum {string}
              */
-            status: "completed" | "pending" | "failed";
+            status: "completed" | "pending" | "failed" | "reversed";
             /**
              * Updated At
              * Format: date-time
              */
             updated_at: string;
+        };
+        /** SalaryPaymentReverse */
+        SalaryPaymentReverse: {
+            /**
+             * Reason
+             * @description Why the completed payment is reversed (XT-1159)
+             */
+            reason: string;
         };
         /** SalaryPaymentUpdate */
         SalaryPaymentUpdate: {
@@ -28099,6 +28128,45 @@ export interface operations {
                 };
                 content: {
                     "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    reverse_salary_payment_employees__employee_id__salary__salary_id__payments__payment_id__reverse_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path: {
+                employee_id: number;
+                salary_id: number;
+                payment_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SalaryPaymentReverse"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SalaryPaymentOut"];
                 };
             };
             /** @description Validation Error */
