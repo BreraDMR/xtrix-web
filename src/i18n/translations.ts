@@ -3332,6 +3332,16 @@ export type TranslationKey =
   | 'platform.demo'
   | 'platform.visitsTotal'
   | 'platform.filesCount'
+  | 'platform.growth.title'
+  | 'platform.growth.signups'
+  | 'platform.growth.trials'
+  | 'platform.growth.conversion'
+  | 'platform.growth.of'
+  | 'platform.growth.paying'
+  | 'platform.growth.churn'
+  | 'platform.growth.revenue'
+  | 'platform.growth.byDay'
+  | 'platform.growth.hint'
   | 'nav.platform'
   | 'audit.title'
   | 'audit.description'
@@ -8554,6 +8564,16 @@ const translations: Record<TranslationKey, Record<Locale, string>> = {
   "platform.demo": {"en": "demo", "ru": "демо", "cs": "demo", "pl": "demo", "de": "Demo"},
   "platform.visitsTotal": {"en": "{n} visits all-time", "ru": "{n} визитов за всё время", "cs": "{n} návštěv celkem", "pl": "{n} wizyt łącznie", "de": "{n} Termine insgesamt"},
   "platform.filesCount": {"en": "{n} files", "ru": "{n} файлов", "cs": "{n} souborů", "pl": "{n} plików", "de": "{n} Dateien"},
+  "platform.growth.title": {"en": "Growth", "ru": "Рост", "cs": "Růst", "pl": "Wzrost", "de": "Wachstum"},
+  "platform.growth.signups": {"en": "New salons", "ru": "Новые салоны", "cs": "Nové salony", "pl": "Nowe salony", "de": "Neue Salons"},
+  "platform.growth.trials": {"en": "Trials started", "ru": "Начали пробный", "cs": "Zahájené zkušební", "pl": "Rozpoczęte okresy próbne", "de": "Gestartete Testphasen"},
+  "platform.growth.conversion": {"en": "Trial → paid", "ru": "Пробный → платный", "cs": "Zkušební → placené", "pl": "Próbny → płatny", "de": "Test → bezahlt"},
+  "platform.growth.of": {"en": "{n} of {total}", "ru": "{n} из {total}", "cs": "{n} z {total}", "pl": "{n} z {total}", "de": "{n} von {total}"},
+  "platform.growth.paying": {"en": "Paying now", "ru": "Платят сейчас", "cs": "Platí nyní", "pl": "Płacą teraz", "de": "Zahlen jetzt"},
+  "platform.growth.churn": {"en": "Churn", "ru": "Отток", "cs": "Odchod", "pl": "Odpływ", "de": "Abwanderung"},
+  "platform.growth.revenue": {"en": "Subscription revenue", "ru": "Выручка подписок", "cs": "Tržby z předplatného", "pl": "Przychód z subskrypcji", "de": "Abo-Umsatz"},
+  "platform.growth.byDay": {"en": "New salons by day", "ru": "Новые салоны по дням", "cs": "Nové salony po dnech", "pl": "Nowe salony według dni", "de": "Neue Salons pro Tag"},
+  "platform.growth.hint": {"en": "New salons leave out demo salons. Trial → paid: of the trials that ended in the period, how many owners pay. Churn: owners whose paid plan ended in the period and who pay no more. Revenue is per currency, never converted.", "ru": "Новые салоны — без демо. «Пробный → платный»: из пробных, закончившихся за период, сколько владельцев платят. Отток: владельцы, чья платная подписка закончилась за период и больше не платят. Выручка — в своей валюте, без пересчёта.", "cs": "Nové salony bez demo salonů. „Zkušební → placené“: kolik majitelů ze zkušebních období ukončených v období platí. Odchod: majitelé, jejichž placené předplatné v období skončilo a už neplatí. Tržby v původní měně, bez přepočtu.", "pl": "Nowe salony bez salonów demo. „Próbny → płatny”: ilu właścicieli z okresów próbnych zakończonych w tym okresie płaci. Odpływ: właściciele, których płatna subskrypcja skończyła się w tym okresie i już nie płacą. Przychód w swojej walucie, bez przeliczania.", "de": "Neue Salons ohne Demo-Salons. „Test → bezahlt“: wie viele Inhaber aus im Zeitraum beendeten Testphasen zahlen. Abwanderung: Inhaber, deren bezahltes Abo im Zeitraum endete und die nicht mehr zahlen. Umsatz pro Währung, ohne Umrechnung."},
   "nav.platform": {"en": "Platform", "ru": "Платформа", "cs": "Platforma", "pl": "Platforma", "de": "Plattform"},
   'audit.title': { en: 'Action log', ru: 'Журнал действий', cs: 'Protokol akcí', pl: 'Dziennik działań', de: 'Aktionsprotokoll' },
   'audit.description': {
