@@ -38,6 +38,7 @@ const Tasks = lazy(() => import('./pages/Tasks'))
 const Analytics = lazy(() => import('./pages/Analytics'))
 const Loyalty = lazy(() => import('./pages/Loyalty'))
 const Settings = lazy(() => import('./pages/Settings'))
+const GoogleCalendarReturn = lazy(() => import('./pages/GoogleCalendarReturn'))
 const NotificationSettings = lazy(() => import('./pages/NotificationSettings'))
 const Inbox = lazy(() => import('./pages/Inbox'))
 const Waitlist = lazy(() => import('./pages/Waitlist'))
@@ -189,6 +190,7 @@ function App() {
           <Route path="platform" element={<PlatformStats />} />
           <Route path="import" element={<ImportWizard />} />
           <Route path="settings" element={<Settings />} />
+          <Route path="settings/google-calendar" element={<GoogleCalendarReturn />} />
         </Route>
 
         {/* 404 handler */}

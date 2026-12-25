@@ -2268,6 +2268,15 @@ export type TranslationKey =
   | 'settings.calendar.off'
   | 'settings.calendar.copy'
   | 'settings.calendar.failed'
+  | 'settings.googleCalendar.title'
+  | 'settings.googleCalendar.hint'
+  | 'settings.googleCalendar.connect'
+  | 'settings.googleCalendar.disconnect'
+  | 'settings.googleCalendar.since'
+  | 'settings.googleCalendar.revoked'
+  | 'settings.googleCalendar.notConnected'
+  | 'settings.googleCalendar.failed'
+  | 'settings.googleCalendar.back'
   | 'visits.repeat'
   | 'visits.repeatNone'
   | 'visits.repeatWeekly'
@@ -6060,6 +6069,15 @@ const translations: Record<TranslationKey, Record<Locale, string>> = {
   'settings.calendar.off': {"en": "Turn off", "ru": "Отключить", "cs": "Vypnout", "pl": "Wyłącz", "de": "Ausschalten"},
   'settings.calendar.copy': {"en": "Add this address to your calendar (shown once)", "ru": "Добавьте этот адрес в календарь (показывается один раз)", "cs": "Přidejte tuto adresu do kalendáře (zobrazí se jen jednou)", "pl": "Dodaj ten adres do kalendarza (pokazany tylko raz)", "de": "Fügen Sie diese Adresse Ihrem Kalender hinzu (nur einmal angezeigt)"},
   'settings.calendar.failed': {"en": "Could not change the calendar link", "ru": "Не удалось изменить ссылку на календарь", "cs": "Odkaz na kalendář se nepodařilo změnit", "pl": "Nie udało się zmienić linku do kalendarza", "de": "Kalenderlink konnte nicht geändert werden"},
+  'settings.googleCalendar.title': {"en": "Google Calendar", "ru": "Google Календарь", "cs": "Google Kalendář", "pl": "Kalendarz Google", "de": "Google Kalender"},
+  'settings.googleCalendar.hint': {"en": "Your visits go into a separate “Xtrix” calendar in your Google account: service and time only, client names never go into it. Xtrix touches no other calendar.", "ru": "Ваши визиты попадают в отдельный календарь «Xtrix» в вашем аккаунте Google: только услуга и время, имена клиентов туда не попадают. Другие календари Xtrix не трогает.", "cs": "Vaše návštěvy se zapisují do samostatného kalendáře „Xtrix“ ve vašem účtu Google: jen služba a čas, jména klientů tam nejdou. Jiných kalendářů se Xtrix nedotkne.", "pl": "Twoje wizyty trafiają do osobnego kalendarza „Xtrix” na Twoim koncie Google: tylko usługa i godzina, imiona klientów tam nie trafiają. Innych kalendarzy Xtrix nie dotyka.", "de": "Ihre Termine landen in einem eigenen Kalender „Xtrix“ in Ihrem Google-Konto: nur Leistung und Uhrzeit, keine Kundennamen. Andere Kalender fasst Xtrix nicht an."},
+  'settings.googleCalendar.connect': {"en": "Connect Google Calendar", "ru": "Подключить Google Календарь", "cs": "Připojit Google Kalendář", "pl": "Połącz Kalendarz Google", "de": "Google Kalender verbinden"},
+  'settings.googleCalendar.disconnect': {"en": "Disconnect", "ru": "Отключить", "cs": "Odpojit", "pl": "Odłącz", "de": "Trennen"},
+  'settings.googleCalendar.since': {"en": "Connected since {date}", "ru": "Подключено с {date}", "cs": "Připojeno od {date}", "pl": "Połączono od {date}", "de": "Verbunden seit {date}"},
+  'settings.googleCalendar.revoked': {"en": "Google took back the access. Connect the calendar again.", "ru": "Google отозвал доступ. Подключите календарь заново.", "cs": "Google odebral přístup. Připojte kalendář znovu.", "pl": "Google cofnął dostęp. Połącz kalendarz ponownie.", "de": "Google hat den Zugriff entzogen. Verbinden Sie den Kalender erneut."},
+  'settings.googleCalendar.notConnected': {"en": "Google Calendar was not connected.", "ru": "Google Календарь не подключён.", "cs": "Google Kalendář nebyl připojen.", "pl": "Kalendarz Google nie został połączony.", "de": "Google Kalender wurde nicht verbunden."},
+  'settings.googleCalendar.failed': {"en": "Could not change the Google Calendar connection", "ru": "Не удалось изменить подключение Google Календаря", "cs": "Připojení Google Kalendáře se nepodařilo změnit", "pl": "Nie udało się zmienić połączenia z Kalendarzem Google", "de": "Die Verbindung mit Google Kalender konnte nicht geändert werden"},
+  'settings.googleCalendar.back': {"en": "Back to settings", "ru": "Назад в настройки", "cs": "Zpět do nastavení", "pl": "Powrót do ustawień", "de": "Zurück zu den Einstellungen"},
   'visits.repeat': {"en": "Repeat", "ru": "Повторять", "cs": "Opakovat", "pl": "Powtarzaj", "de": "Wiederholen"},
   'visits.repeatNone': {"en": "Don't repeat", "ru": "Не повторять", "cs": "Neopakovat", "pl": "Nie powtarzaj", "de": "Nicht wiederholen"},
   'visits.repeatWeekly': {"en": "Every week", "ru": "Каждую неделю", "cs": "Každý týden", "pl": "Co tydzień", "de": "Jede Woche"},
