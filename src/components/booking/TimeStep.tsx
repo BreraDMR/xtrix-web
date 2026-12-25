@@ -9,6 +9,8 @@ type TimeStepProps = {
   days: PublicDaySlotsOut[]
   timezone: string
   selectedStart: string | null
+  // XT-1164: the day to open on (the day of a time that was just taken), when it still has times
+  preferredDay?: string | null
   isLoading: boolean
   isError: boolean
   onRetry: () => unknown
@@ -23,6 +25,7 @@ export default function TimeStep({
   days,
   timezone,
   selectedStart,
+  preferredDay = null,
   isLoading,
   isError,
   onRetry,
@@ -42,9 +45,10 @@ export default function TimeStep({
         ? days.find((day) => day.slots.some((slot) => slot.start === selectedStart))?.date
         : undefined
       if (slotDay) return slotDay
+      if (preferredDay && days.some((day) => day.date === preferredDay && day.slots.length > 0)) return preferredDay
       return days.find((day) => day.slots.length > 0)?.date ?? days[0]?.date ?? null
     })
-  }, [days, selectedStart])
+  }, [days, selectedStart, preferredDay])
 
   const weekdayFormatter = new Intl.DateTimeFormat(intlLocale, { weekday: 'short', timeZone: 'UTC' })
   const dateFormatter = new Intl.DateTimeFormat(intlLocale, { day: 'numeric', month: 'short', timeZone: 'UTC' })
