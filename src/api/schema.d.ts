@@ -5358,6 +5358,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/schedules/work/copy": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Copy a day to other days or the week to other masters */
+        post: operations["copy_work_schedule_schedules_work_copy_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/schedules/work/{ws_id}": {
         parameters: {
             query?: never;
@@ -20026,6 +20043,38 @@ export interface components {
                 [key: string]: components["schemas"]["WhatsAppTemplate"];
             };
         };
+        /**
+         * WorkScheduleCopy
+         * @description XT-1172: one day to other days of the same master, or the whole week to other masters.
+         *     The target days are replaced: their windows become the source's, a source day off empties them.
+         */
+        WorkScheduleCopy: {
+            /** From Specialist Id */
+            from_specialist_id: number;
+            /**
+             * From Weekday
+             * @description The day to copy; the whole week when left out
+             */
+            from_weekday?: number | null;
+            /**
+             * To Specialist Ids
+             * @description The masters to fill; the same master when left out
+             */
+            to_specialist_ids?: number[];
+            /**
+             * To Weekdays
+             * @description With from_weekday: the days to fill
+             */
+            to_weekdays?: number[];
+        };
+        /** WorkScheduleCopyOut */
+        WorkScheduleCopyOut: {
+            /**
+             * Copied
+             * @description Windows written to the targets
+             */
+            copied: number;
+        };
         /** WorkScheduleCreate */
         WorkScheduleCreate: {
             /**
@@ -33438,6 +33487,41 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["WorkScheduleOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    copy_work_schedule_schedules_work_copy_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["WorkScheduleCopy"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WorkScheduleCopyOut"];
                 };
             };
             /** @description Validation Error */

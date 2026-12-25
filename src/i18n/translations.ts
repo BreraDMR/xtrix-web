@@ -2611,6 +2611,17 @@ export type TranslationKey =
   | 'schedule.weekday.sun'
   | 'schedule.dayOff'
   | 'schedule.addWindow'
+  | 'schedule.copyDayOpen'
+  | 'schedule.copyDayTo'
+  | 'schedule.copyWeekdays'
+  | 'schedule.copyAllDays'
+  | 'schedule.copyDayHint'
+  | 'schedule.copy'
+  | 'schedule.copyWeekOpen'
+  | 'schedule.copyWeekTo'
+  | 'schedule.copyWeekHint'
+  | 'schedule.copyWeek'
+  | 'schedule.copied'
   | 'schedule.start'
   | 'schedule.end'
   | 'schedule.reason'
@@ -6751,6 +6762,17 @@ const translations: Record<TranslationKey, Record<Locale, string>> = {
   'schedule.weekday.sat': { en: 'Saturday', ru: 'Суббота', cs: 'Sobota', pl: 'Sobota', de: 'Samstag' },
   'schedule.weekday.sun': { en: 'Sunday', ru: 'Воскресенье', cs: 'Neděle', pl: 'Niedziela', de: 'Sonntag' },
   'schedule.dayOff': { en: 'Day off', ru: 'Выходной', cs: 'Volno', pl: 'Dzień wolny', de: 'Frei' },
+  "schedule.copyDayOpen": {"en": "Copy to…", "ru": "Копировать на…", "cs": "Kopírovat na…", "pl": "Kopiuj na…", "de": "Kopieren nach…"},
+  "schedule.copyDayTo": {"en": "Copy {day} to", "ru": "Копировать {day} на", "cs": "Kopírovat {day} na", "pl": "Kopiuj {day} na", "de": "{day} kopieren nach"},
+  "schedule.copyWeekdays": {"en": "Weekdays", "ru": "Будни", "cs": "Pracovní dny", "pl": "Dni robocze", "de": "Werktage"},
+  "schedule.copyAllDays": {"en": "All days", "ru": "Все дни", "cs": "Všechny dny", "pl": "Wszystkie dni", "de": "Alle Tage"},
+  "schedule.copyDayHint": {"en": "Copying replaces the hours of the chosen days.", "ru": "Копирование заменяет часы выбранных дней.", "cs": "Kopírování nahradí hodiny vybraných dnů.", "pl": "Kopiowanie zastępuje godziny wybranych dni.", "de": "Das Kopieren ersetzt die Zeiten der gewählten Tage."},
+  "schedule.copy": {"en": "Copy", "ru": "Копировать", "cs": "Kopírovat", "pl": "Kopiuj", "de": "Kopieren"},
+  "schedule.copyWeekOpen": {"en": "Copy the week to masters…", "ru": "Копировать неделю мастерам…", "cs": "Kopírovat týden dalším…", "pl": "Kopiuj tydzień innym…", "de": "Woche an andere kopieren…"},
+  "schedule.copyWeekTo": {"en": "Copy this week to", "ru": "Копировать эту неделю", "cs": "Kopírovat tento týden pro", "pl": "Kopiuj ten tydzień dla", "de": "Diese Woche kopieren für"},
+  "schedule.copyWeekHint": {"en": "Replaces the whole week of the chosen masters; days off are copied too.", "ru": "Заменяет всю неделю выбранных мастеров, выходные тоже копируются.", "cs": "Nahradí celý týden vybraných; volné dny se kopírují také.", "pl": "Zastępuje cały tydzień wybranych osób; dni wolne też są kopiowane.", "de": "Ersetzt die ganze Woche der Gewählten; freie Tage werden mitkopiert."},
+  "schedule.copyWeek": {"en": "Copy the week", "ru": "Копировать неделю", "cs": "Kopírovat týden", "pl": "Kopiuj tydzień", "de": "Woche kopieren"},
+  "schedule.copied": {"en": "Hours copied.", "ru": "Часы скопированы.", "cs": "Hodiny zkopírovány.", "pl": "Godziny skopiowane.", "de": "Zeiten kopiert."},
   'schedule.addWindow': { en: 'Add hours', ru: 'Добавить часы', cs: 'Přidat hodiny', pl: 'Dodaj godziny', de: 'Zeiten hinzufügen' },
   'schedule.start': { en: 'Start', ru: 'Начало', cs: 'Začátek', pl: 'Początek', de: 'Beginn' },
   'schedule.end': { en: 'End', ru: 'Конец', cs: 'Konec', pl: 'Koniec', de: 'Ende' },
