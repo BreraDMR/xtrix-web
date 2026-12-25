@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import { useQueryClient } from '@tanstack/react-query'
 import api from '../../api/client'
 import { apiErrorMessage } from '../../api/errors'
-import type { BusinessOut } from '../../api/types'
+import type { BusinessOut, Schema } from '../../api/types'
 import { MY_BUSINESS_KEY, useMyBusiness } from '../../hooks/useMyBusiness'
 import { useTranslation } from '../../hooks/useTranslation'
 import Button from '../../ui/Button'
@@ -13,6 +13,8 @@ import { SUPPORT_EMAIL } from '../../utils/support'
 
 // Owner-only (R12): take everything and leave without asking support; closing waits 90 days and can be undone.
 // The data is then archived; it is erased only at a written request.
+type Subscription = Schema<'SubscriptionOut'>
+
 export default function SalonExitCard() {
   const { t, locale } = useTranslation()
   const queryClient = useQueryClient()
@@ -21,6 +23,8 @@ export default function SalonExitCard() {
   const [typed, setTyped] = useState('')
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
+  const [ending, setEnding] = useState<Subscription | null>(null)
+  const [renewed, setRenewed] = useState(false)
 
   if (!business) return null
   const due = business.deletion_scheduled_for
@@ -61,7 +65,18 @@ export default function SalonExitCard() {
   const keep = () => run(async () => {
     const { data } = await api.delete<BusinessOut>('/businesses/me/deletion')
     save(data)
+    // closing stopped the renewal; keeping the salon does not start charging again by itself (XT-1189)
+    const { data: sub } = await api.get<Subscription | null>('/subscriptions/me').catch(() => ({ data: null }))
+    setEnding(sub?.cancel_at_period_end && sub.current_period_end ? sub : null)
   }, t('salonExit.deleteFailed'))
+
+  const renew = () => run(async () => {
+    if (!ending) return
+    await api.post(`/subscriptions/${ending.id}/reactivate`, {})
+    setEnding(null)
+    setRenewed(true)
+    void queryClient.invalidateQueries({ queryKey: ['subscription'] })
+  }, t('subscription.failed_reactivate'))
 
   return (
     <Card id="settings-leave" className="scroll-mt-6 p-5 sm:p-6 target:border-[var(--workspace-accent)]">
@@ -96,6 +111,13 @@ export default function SalonExitCard() {
           <Button onClick={() => void keep()} disabled={busy}>{t('salonExit.keep')}</Button>
         </div>
       )}
+      {!due && ending?.current_period_end && (
+        <div role="status" className="mt-4 space-y-2 text-sm">
+          <p>{t('salonExit.notRenewing').replace('{date}', new Date(ending.current_period_end).toLocaleDateString(locale))}</p>
+          <Button onClick={() => void renew()} disabled={busy}>{t('salonExit.keepRenewing')}</Button>
+        </div>
+      )}
+      {!due && renewed && <p role="status" className="mt-4 text-sm">{t('salonExit.renewing')}</p>}
       {error && <p role="alert" className="mt-2 text-sm text-[var(--tint-red-ink)]">{error}</p>}
     </Card>
   )
