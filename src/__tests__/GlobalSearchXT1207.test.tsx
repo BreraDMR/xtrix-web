@@ -23,7 +23,7 @@ function Where() {
 function setup(props: Partial<Parameters<typeof GlobalSearch>[0]> = {}) {
   const onNewVisit = vi.fn(), onOpenVisit = vi.fn()
   renderWithProviders(<Routes><Route path="*" element={<>
-    <GlobalSearch clients visits canCreate onNewVisit={onNewVisit} onOpenVisit={onOpenVisit} {...props} /><Where />
+    <GlobalSearch clients visits canCreate canAddClient onNewVisit={onNewVisit} onOpenVisit={onOpenVisit} {...props} /><Where />
   </>} /></Routes>)
   return { onNewVisit, onOpenVisit }
 }
@@ -79,6 +79,14 @@ it('offers the quick actions and closes with Escape', async () => {
   await screen.findByRole('dialog', {}, { timeout: 3000 })
   await userEvent.keyboard('{Escape}')
   await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument())
+})
+
+it('offers "New client" only to those who may add clients', async () => {
+  setup({ canAddClient: false })
+  await userEvent.click(screen.getByRole('button', { name: 'Search' }))
+  const dialog = within(await screen.findByRole('dialog', {}, { timeout: 3000 }))
+  expect(dialog.getByRole('button', { name: 'New Visit' })).toBeInTheDocument()
+  expect(dialog.queryByRole('button', { name: 'New client' })).not.toBeInTheDocument()
 })
 
 it('hides the creating actions in read-only mode', async () => {
