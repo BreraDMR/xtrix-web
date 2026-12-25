@@ -18,10 +18,17 @@ import VisitQuestionnaire from '../../components/visitor/VisitQuestionnaire'
 import { browserTimeZone, formatClock, formatVisitTime, safeTimeZone, upperFirst, visitServices } from '../../components/visitor/format'
 import { useTranslation } from '../../hooks/useTranslation'
 import { isoToZonedWallTime, zonedWallTimeToIso } from '../../utils/dates'
+import RescheduleSlots from '../../components/booking/RescheduleSlots'
+import type { PublicSlotsOut } from '../../api/types'
 
 type Visit = Schema<'VisitorHistoryVisit'>
 type Actions = Schema<'VisitorBookingActions'>
 type Command = 'confirm' | 'cancel' | 'reschedule'
+// the start the form holds now, null while the day or time is incomplete
+const pickedStart = (day: string, time: string, zone: string) => {
+  if (!day || !time) return null
+  try { return zonedWallTimeToIso(day, time, zone) } catch { return null }
+}
 const SLOT_REASONS = new Set(['booking_reschedule_too_soon', 'booking_reschedule_too_far', 'booking_reschedule_outside_hours',
   'booking_reschedule_slot_busy', 'public_slot_unavailable'])
 
@@ -253,6 +260,14 @@ function VisitActions({ visit }: { visit: Visit }) {
       <form onSubmit={reschedule} className="space-y-5 p-6">
         <p className="text-sm leading-relaxed text-[var(--workspace-muted)]">{t('visitor.action.rescheduleText').replace('{zone}', zone)}</p>
         {slotTaken && message && <Notice tone="error">{message.text}</Notice>}
+        <RescheduleSlots queryKey={visitorKey('visit', visit.id)}
+          load={async (dateFrom, dateTo, signal) => (await visitorApi.get<PublicSlotsOut>(
+            `/visitor/visits/${visit.id}/reschedule-slots`, { params: { date_from: dateFrom, date_to: dateTo }, signal })).data}
+          selected={pickedStart(day, time, zone)}
+          onPick={(start) => {
+            const wall = isoToZonedWallTime(start, zone)
+            setDay(wall.day); setTime(wall.time); setSlotTaken(false); setMessage(null)
+          }} />
         <div className="grid grid-cols-2 gap-3">
           <label className="block"><span className="mb-1.5 block text-xs font-medium text-[var(--workspace-muted)]">{t('visitor.action.day')}</span>
             <Input type="date" required value={day} onChange={event => setDay(event.target.value)} /></label>

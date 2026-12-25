@@ -4582,6 +4582,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/public/booking-management/reschedule-slots": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Free starts this booking can move to (XT-1199), by salon-local day, two weeks at most */
+        get: operations["get_reschedule_slots_public_booking_management_reschedule_slots_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/public/booking-management/telegram": {
         parameters: {
             query?: never;
@@ -7154,6 +7171,23 @@ export interface paths {
         put?: never;
         /** Move an explicitly granted visitor booking without changing its stored quote */
         post: operations["reschedule_visit_visitor_visits__visit_id__reschedule_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/visitor/visits/{visit_id}/reschedule-slots": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Free starts this visit can move to (XT-1199), by salon-local day, two weeks at most */
+        get: operations["read_reschedule_slots_visitor_visits__visit_id__reschedule_slots_get"];
+        put?: never;
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -31639,6 +31673,41 @@ export interface operations {
             };
         };
     };
+    get_reschedule_slots_public_booking_management_reschedule_slots_get: {
+        parameters: {
+            query: {
+                date_from: string;
+                date_to?: string | null;
+            };
+            header?: {
+                "X-Booking-Token"?: string | null;
+                "Accept-Language"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PublicSlotsOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     telegram_link_for_booking_public_booking_management_telegram_post: {
         parameters: {
             query?: never;
@@ -37444,6 +37513,43 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    read_reschedule_slots_visitor_visits__visit_id__reschedule_slots_get: {
+        parameters: {
+            query: {
+                date_from: string;
+                date_to?: string | null;
+            };
+            header?: {
+                "X-Visitor-Token"?: string | null;
+                "Accept-Language"?: string | null;
+            };
+            path: {
+                visit_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PublicSlotsOut"];
+                };
             };
             /** @description Validation Error */
             422: {
