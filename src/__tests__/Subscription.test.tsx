@@ -185,4 +185,25 @@ describe('Subscription', () => {
     expect(await screen.findByText(/paid by the business owner/i)).toBeInTheDocument()
     expect(screen.queryByRole('button', { name: /subscribe/i })).not.toBeInTheDocument()
   })
+
+  it('moves a card subscription to another plan inside Stripe (XT-1158)', async () => {
+    const bigger = { ...plan, id: 2, code: 'solo_year', name: 'Solo year', price: 200, period_days: 365 }
+    vi.mocked(api.get).mockImplementation(routes({
+      '/subscriptions/me': { id: 9, user_id: 7, plan_id: 1, status: 'active', is_trial: false, provider: 'stripe',
+        cancel_at_period_end: false, created_at: '2026-12-01T10:00:00', current_period_end: '2027-01-01T10:00:00' },
+      '/subscriptions/trial/status': { is_trial: false, has_access: true },
+      '/subscriptions/plans?active_only=true': [plan, bigger],
+      '/subscriptions/history': [],
+    }))
+    vi.mocked(api.post).mockResolvedValue({ data: { id: 9, plan_id: 2, status: 'active' } })
+    vi.spyOn(window, 'confirm').mockReturnValue(true)
+    renderWithProviders(<Subscription />)
+
+    const move = await screen.findByRole('button', { name: /switch to this plan/i })
+    expect(screen.queryByText(/write to/i)).not.toBeInTheDocument()
+    await userEvent.click(move)
+    expect(window.confirm).toHaveBeenCalledWith(expect.stringMatching(/next invoice/i))
+    await waitFor(() => expect(api.post).toHaveBeenCalledWith('/subscriptions/9/change-plan', { plan_id: 2 }))
+    expect(api.post).not.toHaveBeenCalledWith('/subscriptions/checkout/create-session', null, expect.anything())
+  })
 })
