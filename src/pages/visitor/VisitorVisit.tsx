@@ -22,6 +22,8 @@ import { isoToZonedWallTime, zonedWallTimeToIso } from '../../utils/dates'
 type Visit = Schema<'VisitorHistoryVisit'>
 type Actions = Schema<'VisitorBookingActions'>
 type Command = 'confirm' | 'cancel' | 'reschedule'
+const SLOT_REASONS = new Set(['booking_reschedule_too_soon', 'booking_reschedule_too_far', 'booking_reschedule_outside_hours',
+  'booking_reschedule_slot_busy', 'public_slot_unavailable'])
 
 // Hints for buttons the salon doesn't allow right now, by the last part of the reason code.
 const REASON_HINTS: [RegExp, TranslationKey][] = [
@@ -198,6 +200,8 @@ function VisitActions({ visit }: { visit: Visit }) {
       const text = apiErrorMessage(failure, t('visitor.action.failed'))
       if (status === 404) { setAsking(null); setMessage({ tone: 'warning', text: t('visitor.visit.gone') }); void client.invalidateQueries({ queryKey: visitorKey('visits') }) }
       else if (status === 409 && code === 'booking_reschedule_unavailable') { setSlotTaken(true); setMessage({ tone: 'error', text: t('visitor.action.slotTaken') }) }
+      // XT-1164: the chosen time doesn't work - keep the form open and say why (too soon, too far, closed, booked)
+      else if (status === 409 && code && SLOT_REASONS.has(code)) { setSlotTaken(true); setMessage({ tone: 'error', text }) }
       else if (status === 409 && code === 'booking_cancel_unavailable') { setAsking(null); setMessage({ tone: 'warning', text }) }
       else if (status === 409) { setAsking(null); setMessage({ tone: 'error', text }); void actions.refetch() }
       else setMessage({ tone: 'error', text })

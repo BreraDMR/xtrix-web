@@ -219,6 +219,8 @@ export default function BookingPage() {
   const [chainStaff, setChainStaff] = useState<(number | null)[]>([])
   const [chainParallel, setChainParallel] = useState<boolean[]>([])
   const [selectedSlot, setSelectedSlot] = useState<PublicSlotOut | null>(null)
+  // XT-1164: "choose another time" goes back to the day of the time that was just taken
+  const [preferredDay, setPreferredDay] = useState<string | null>(null)
   const [details, setDetails] = useState<ContactDetails>(EMPTY_DETAILS)
   const [answers, setAnswers] = useState<Record<string, unknown>>({})
   const [requestId, setRequestId] = useState<string | null>(null)
@@ -399,6 +401,9 @@ export default function BookingPage() {
   }
 
   const handleChooseAnotherTime = () => {
+    const taken = selectedSlot?.start
+    setPreferredDay(slotsQuery.data?.days.find((day) => day.slots.some((slot) => slot.start === taken))?.date ?? null)
+    void slotsQuery.refetch()
     setSelectedSlot(null)
     setRequestId(null)
     setSubmitError(null)
@@ -636,6 +641,7 @@ export default function BookingPage() {
               days={slotsQuery.data?.days ?? []}
               timezone={slotsQuery.data?.timezone ?? business.timezone}
               selectedStart={selectedSlot?.start ?? null}
+              preferredDay={preferredDay}
               isLoading={slotsQuery.isLoading}
               isError={slotsQuery.isError}
               onRetry={slotsQuery.refetch}
