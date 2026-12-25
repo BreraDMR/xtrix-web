@@ -131,3 +131,39 @@ describe('Inventory workspace access and stock', () => {
     expect(screen.queryByRole('spinbutton', { name: 'Quantity' })).not.toBeInTheDocument()
   })
 })
+
+// XT-1200: the purchase price is what the materials cost counts by; the price is the sale price
+describe('Inventory purchase price', () => {
+  beforeEach(() => {
+    vi.clearAllMocks()
+    resetStores()
+    signIn({ id: 1, role: 'business_owner', business_id: 1 })
+    vi.mocked(api.get).mockImplementation(routes({
+      '/products/?': [{ id: 3, name: 'Shampoo', unit: 'pcs', quantity: 10, min_quantity: 1, price_per_unit: 250, purchase_price: 120, currency: 'CZK' }],
+      '/businesses/me': { id: 1, currency: 'CZK' },
+    }))
+  })
+
+  it('saves the purchase price apart from the sale price and says what it is for', async () => {
+    vi.mocked(api.put).mockResolvedValue({ data: {} })
+    renderWithProviders(<Inventory />)
+    await userEvent.click(await screen.findByRole('button', { name: 'Edit: Shampoo' }))
+    expect(within(screen.getByRole('dialog')).getByText('Sale price')).toBeInTheDocument()
+    const purchase = screen.getByRole('spinbutton', { name: 'Purchase price' })
+    expect(purchase).toHaveValue(120)
+    expect(screen.getByText(/materials used on visits are counted at this price/i)).toBeInTheDocument()
+    await userEvent.clear(purchase)
+    await userEvent.type(purchase, '130.5')
+    await userEvent.click(screen.getByRole('button', { name: 'Save' }))
+    await waitFor(() => expect(api.put).toHaveBeenCalledWith('/products/3', expect.objectContaining({ purchase_price: 130.5, price_per_unit: 250 })))
+  })
+
+  it('lets the purchase price be cleared', async () => {
+    vi.mocked(api.put).mockResolvedValue({ data: {} })
+    renderWithProviders(<Inventory />)
+    await userEvent.click(await screen.findByRole('button', { name: 'Edit: Shampoo' }))
+    await userEvent.clear(screen.getByRole('spinbutton', { name: 'Purchase price' }))
+    await userEvent.click(screen.getByRole('button', { name: 'Save' }))
+    await waitFor(() => expect(api.put).toHaveBeenCalledWith('/products/3', expect.objectContaining({ purchase_price: null })))
+  })
+})

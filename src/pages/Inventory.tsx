@@ -163,6 +163,7 @@ export default function Inventory() {
                 { key: 'quantity', label: t('inventory.quantity'), format: (val, row) => `${val} ${labels.unit(row?.unit)}` },
                 { key: 'min_quantity', label: t('inventory.min_quantity'), format: (val, row) => `${val} ${labels.unit(row?.unit)}` },
                 { key: 'price_per_unit', label: t('inventory.price'), format: (val, row) => val != null ? formatCurrency(val, priceCurrency(row, currency)) : '-' },
+                { key: 'purchase_price', label: t('inventory.purchasePrice'), format: (val, row) => val != null ? formatCurrency(val, priceCurrency(row, currency)) : '-' },
                 { key: 'barcode', label: t('inventory.barcode') },
                 { key: 'supplier', label: t('inventory.supplier') },
                 { key: 'is_active', label: t('services.status'), format: val => val ? t('services.active') : t('services.inactive') },
@@ -330,6 +331,8 @@ function ProductForm({
     quantity: product?.quantity || 0,
     min_quantity: product?.min_quantity || 0,
     price_per_unit: product?.price_per_unit || undefined,
+    // XT-1200: null clears it; the materials cost then counts at the sale price
+    purchase_price: product?.purchase_price ?? null,
     // left out on a new product: the API gives it the salon's currency
     currency: product?.currency || undefined,
     category: product?.category || '',
@@ -464,6 +467,22 @@ function ProductForm({
                 {CURRENCIES.map((code) => <option key={code} value={code}>{code}</option>)}
               </select>
             </div>
+          </div>
+          <div>
+            <label htmlFor="product-purchase-price" className="block text-sm font-medium text-gray-700 mb-1 dark:text-gray-300">
+              {t('inventory.purchasePrice')}
+            </label>
+            <input
+              id="product-purchase-price"
+              type="number"
+              step="0.01"
+              min="0"
+              aria-describedby="product-purchase-price-hint"
+              value={formData.purchase_price ?? ''}
+              onChange={(e) => setFormData({ ...formData, purchase_price: e.target.value === '' ? null : Number(e.target.value) })}
+              className="w-full px-4 py-2 border border-gray-300 rounded-lg dark:border-gray-600"
+            />
+            <p id="product-purchase-price-hint" className="mt-1 text-xs text-[var(--workspace-muted)]">{t('inventory.purchasePriceHint')}</p>
           </div>
           <div className="grid grid-cols-2 gap-4">
             <div>
