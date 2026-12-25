@@ -139,7 +139,8 @@ export default function Schedule() {
         <div className="flex h-40 items-center justify-center"><LoadingSpinner size="lg" /></div>
       )}
       {!businessLoading && activeId !== undefined && tab === 'weekly' && (
-        <WeeklyEditor key={`weekly-${activeId}`} specialistId={activeId} readOnly={readOnly} />
+        <WeeklyEditor key={`weekly-${activeId}`} specialistId={activeId} readOnly={readOnly}
+          others={managesBusiness || settingsLevel === 'edit' ? specialists.filter((item) => item.id !== activeId) : []} />
       )}
       {!businessLoading && activeId !== undefined && tab === 'exceptions' && (
         <DateExceptions key={`exceptions-${activeId}`} specialistId={activeId} timeZone={timeZone} readOnly={readOnly} />
