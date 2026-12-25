@@ -186,6 +186,12 @@ export default function Clients() {
   useEffect(() => {
     if (!canEdit) { setShowForm(false); setShowImportModal(false) }
   }, [canEdit])
+  // XT-1207: "New client" from the header search lands here as ?new=1 and opens the form once rights are known
+  const [wantsNew, setWantsNew] = useState(() => searchParams.get('new') === '1')
+  useEffect(() => { if (searchParams.get('new') === '1') setWantsNew(true) }, [searchParams])
+  useEffect(() => {
+    if (wantsNew && canEdit) { setShowForm(true); setWantsNew(false) }
+  }, [wantsNew, canEdit])
   const canExport = access === undefined || !!access?.can_export
 
   const identity = useAuthStore(state => state.sessionRevision)

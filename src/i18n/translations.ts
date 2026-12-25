@@ -2,6 +2,17 @@ import type { Locale } from '../store/localeStore'
 
 export type TranslationKey =
   | 'help.title'
+  | 'search.open'
+  | 'search.placeholder'
+  | 'search.placeholderClients'
+  | 'search.placeholderVisits'
+  | 'search.minLength'
+  | 'search.empty'
+  | 'search.failed'
+  | 'search.clients'
+  | 'search.visits'
+  | 'search.actions'
+  | 'search.newClient'
   | 'help.search'
   | 'help.onThisPage'
   | 'help.nothingFound'
@@ -4051,6 +4062,17 @@ export type TranslationKey =
   | 'channelChain.notYet'
 
 const translations: Record<TranslationKey, Record<Locale, string>> = {
+  'search.open': { en: 'Search', ru: 'Поиск', cs: 'Hledat', pl: 'Szukaj', de: 'Suchen' },
+  'search.placeholder': { en: 'Clients and visits: name, phone, email…', ru: 'Клиенты и визиты: имя, телефон, email…', cs: 'Klienti a návštěvy: jméno, telefon, e-mail…', pl: 'Klienci i wizyty: imię, telefon, e-mail…', de: 'Kunden und Termine: Name, Telefon, E-Mail…' },
+  'search.placeholderClients': { en: 'Clients: name, phone, email…', ru: 'Клиенты: имя, телефон, email…', cs: 'Klienti: jméno, telefon, e-mail…', pl: 'Klienci: imię, telefon, e-mail…', de: 'Kunden: Name, Telefon, E-Mail…' },
+  'search.placeholderVisits': { en: 'Visits: client or service…', ru: 'Визиты: клиент или услуга…', cs: 'Návštěvy: klient nebo služba…', pl: 'Wizyty: klient lub usługa…', de: 'Termine: Kunde oder Leistung…' },
+  'search.minLength': { en: 'Type at least two letters.', ru: 'Введите хотя бы две буквы.', cs: 'Zadejte aspoň dvě písmena.', pl: 'Wpisz co najmniej dwie litery.', de: 'Geben Sie mindestens zwei Buchstaben ein.' },
+  'search.empty': { en: 'Nothing found.', ru: 'Ничего не найдено.', cs: 'Nic nenalezeno.', pl: 'Nic nie znaleziono.', de: 'Nichts gefunden.' },
+  'search.failed': { en: 'The search failed. Try again.', ru: 'Поиск не удался. Попробуйте ещё раз.', cs: 'Hledání selhalo. Zkuste to znovu.', pl: 'Wyszukiwanie nie powiodło się. Spróbuj ponownie.', de: 'Die Suche ist fehlgeschlagen. Bitte erneut versuchen.' },
+  'search.clients': { en: 'Clients', ru: 'Клиенты', cs: 'Klienti', pl: 'Klienci', de: 'Kunden' },
+  'search.visits': { en: 'Visits', ru: 'Визиты', cs: 'Návštěvy', pl: 'Wizyty', de: 'Termine' },
+  'search.actions': { en: 'Quick actions', ru: 'Быстрые действия', cs: 'Rychlé akce', pl: 'Szybkie akcje', de: 'Schnellaktionen' },
+  'search.newClient': { en: 'New client', ru: 'Новый клиент', cs: 'Nový klient', pl: 'Nowy klient', de: 'Neuer Kunde' },
   'help.title': { en: "Help", ru: "Справка", cs: "Nápověda", pl: "Pomoc", de: "Hilfe" },
   'help.search': { en: "Search help", ru: "Поиск по справке", cs: "Hledat v nápovědě", pl: "Szukaj w pomocy", de: "Hilfe durchsuchen" },
   'help.onThisPage': { en: "On this page", ru: "На этой странице", cs: "Na této stránce", pl: "Na tej stronie", de: "Auf dieser Seite" },
