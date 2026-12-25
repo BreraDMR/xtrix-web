@@ -33,6 +33,7 @@ import { INTL_LOCALE } from '../components/booking/intl'
 import { allPages } from '../api/allPages'
 import { canImportData } from '../utils/importAccess'
 import { useAuthStore } from '../store/authStore'
+import { useClientEditing } from '../hooks/useClientEditing'
 import { useMyPermissions } from '../hooks/useMyPermissions'
 import ClientFieldFilter from '../components/clients/ClientFieldFilter'
 import ClientTagBulk from '../components/clients/ClientTagBulk'
@@ -113,7 +114,14 @@ export default function Clients() {
   const fieldsOn = useFeatureOn('client_fields')
   const { t } = useTranslation()
   const access = useWorkspaceAccessContext()
-  const canEdit = !access || access.crm_mode === 'full'
+  const user = useAuthStore(state => state.user)
+  // W63: a staff role (not the old checkboxes) with "clients: edit" merges duplicates too
+  const isStaff = user?.role === 'employee' || (user?.role === 'specialist' && !!user?.employer_id)
+  const myPermissions = useMyPermissions(user?.id, isStaff).data
+  const keepsClients = isStaff && !!myPermissions?.role && myPermissions.sections.clients === 'edit'
+  // XT-1161: staff add and change clients only when their role (or the old checkbox) says "clients: edit",
+  // as on the client card - the api refused the rest only after the whole form was filled in
+  const canEdit = useClientEditing()
   const [searchParams, setSearchParams] = useSearchParams()
   const perPageOptions = [10, 20, 50, 100]
 
@@ -181,7 +189,6 @@ export default function Clients() {
   const canExport = access === undefined || !!access?.can_export
 
   const identity = useAuthStore(state => state.sessionRevision)
-  const user = useAuthStore(state => state.user)
   const filters = {
     q: searchQuery || undefined,
     gender: genderFilter || undefined,
@@ -251,10 +258,6 @@ export default function Clients() {
     queryClient.invalidateQueries({ queryKey: ['clients-statistics'] })
   }
 
-  // W63: a staff role (not the old checkboxes) with "clients: edit" merges duplicates too
-  const isStaff = user?.role === 'employee' || (user?.role === 'specialist' && !!user?.employer_id)
-  const myPermissions = useMyPermissions(user?.id, isStaff).data
-  const keepsClients = isStaff && !!myPermissions?.role && myPermissions.sections.clients === 'edit'
   const mergesDuplicates = (user?.role === 'business_owner' && !user?.employer_id) || keepsClients
   const moreActions: ActionMenuItem[] = [
     ...(canEdit ? [{ key: 'import', label: t('import.title'), icon: LuUpload, onSelect: () => setShowImportModal(true) }] : []),
