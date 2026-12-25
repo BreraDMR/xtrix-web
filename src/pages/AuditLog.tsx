@@ -6,6 +6,7 @@ import { apiErrorStatus } from '../api/errors'
 import LoadingSpinner from '../components/LoadingSpinner'
 import QueryError from '../components/QueryError'
 import TablePagination from '../components/TablePagination'
+import { useAuditPeople } from '../components/audit/useAuditPeople'
 import { useAuditText } from '../components/audit/useAuditText'
 import { useTranslation } from '../hooks/useTranslation'
 import type { TranslationKey } from '../i18n/translations'
@@ -120,7 +121,8 @@ export default function AuditLog() {
     },
   })
 
-  const { formatDateTime, actionLabel, roleLabel, details } = useAuditText()
+  const { names, people } = useAuditPeople(managesBusiness)
+  const { formatDateTime, actionLabel, roleLabel, details } = useAuditText(names)
 
   const entityLabel = (entity: string) => {
     const key = ENTITY_KEYS[entity]
@@ -130,16 +132,11 @@ export default function AuditLog() {
   const onApply = (event: FormEvent) => {
     event.preventDefault()
     setFormError(null)
-    const actor = draft.actor.trim()
-    if (actor && (!/^\d+$/.test(actor) || Number(actor) < 1)) {
-      setFormError(t('audit.actorInvalid'))
-      return
-    }
     if (draft.dateFrom && draft.dateTo && draft.dateFrom > draft.dateTo) {
       setFormError(t('audit.dateRangeInvalid'))
       return
     }
-    setApplied({ ...draft, actor })
+    setApplied({ ...draft })
     setPage(1)
   }
 
@@ -260,14 +257,14 @@ export default function AuditLog() {
             </label>
             <label className="space-y-1">
               <span className={labelClass}>{t('audit.actor')}</span>
-              <input
-                type="text"
-                inputMode="numeric"
+              <select
                 value={draft.actor}
                 onChange={(event) => setDraft({ ...draft, actor: event.target.value })}
-                placeholder={t('audit.actorPlaceholder')}
                 className={inputClass}
-              />
+              >
+                <option value="">{t('audit.allActors')}</option>
+                {people.map((person) => <option key={person.id} value={String(person.id)}>{person.name}</option>)}
+              </select>
             </label>
             <label className="space-y-1">
               <span className={labelClass}>{t('audit.dateFrom')}</span>

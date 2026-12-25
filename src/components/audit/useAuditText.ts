@@ -3,6 +3,7 @@ import { useMyBusiness } from '../../hooks/useMyBusiness'
 import { useTranslation } from '../../hooks/useTranslation'
 import { useLabels } from '../../i18n/labels'
 import type { TranslationKey } from '../../i18n/translations'
+import type { AuditNames } from './useAuditPeople'
 
 // Labels for the business journal, shared by the journal page and a visit's history.
 // Actions and fields follow EVENT_CATALOG in api app/api/core/audit_service.py (W79).
@@ -125,7 +126,10 @@ function scalarText(value: unknown): string {
   return String(value)
 }
 
-export function useAuditText() {
+// ids of people and services that hold a name (XT-1196)
+const USER_FIELDS = new Set(['specialist_id', 'owner_user_id', 'previous_owner_user_id'])
+
+export function useAuditText(names?: AuditNames) {
   const { t, locale } = useTranslation()
   const { visitStatus } = useLabels()
   const { data: business } = useMyBusiness()
@@ -161,6 +165,8 @@ export function useAuditText() {
       const date = new Date(value)
       if (!Number.isNaN(date.getTime())) return formatDateTime(value)
     }
+    if (typeof value === 'number' && USER_FIELDS.has(key)) return names?.user(value) ?? `#${value}`
+    if (typeof value === 'number' && key === 'service_id') return names?.service(value) ?? `#${value}`
     if (key.endsWith('_id') && typeof value === 'number') return `#${value}`
     return scalarText(value)
   }

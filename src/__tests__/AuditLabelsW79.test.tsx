@@ -61,7 +61,7 @@ it('names tips, client erasure and co-owner changes and their fields', async () 
   expect(within(table).getByText('Main owner changed')).toBeInTheDocument()
   expect(within(table).getByText(/Tip: 5.00/)).toBeInTheDocument()
   expect(within(table).getByText(/Anonymised: ✓ · Files removed: 2/)).toBeInTheDocument()
-  expect(within(table).getByText(/Owner: #12 · Previous owner: #7/)).toBeInTheDocument()
+  expect(within(table).getByText(/Owner: #12 · Previous owner: Olga Owner/)).toBeInTheDocument()
   expect(within(table).getByText(/Changed: Contacts, Name/)).toBeInTheDocument()
   const text = table.textContent ?? ''
   for (const raw of ['tip_', 'visit.', 'client.', 'business.', 'owner_', 'anonymised', 'contacts']) {
