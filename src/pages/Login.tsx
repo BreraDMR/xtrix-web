@@ -69,6 +69,12 @@ export default function Login() {
 
   return (
     <AuthShell title={t('login.subtitle')}>
+        {new URLSearchParams(location.search).get('expired') === '1' && (
+          // XT-1170: sent here because the session ran out on an open page
+          <p role="status" className="p-3 text-sm text-[var(--tint-amber-ink)] bg-[var(--tint-amber)] rounded-lg">
+            {t('login.sessionEnded')}
+          </p>
+        )}
         {location.state?.accountCreated === true && (
           <p role="status" className="p-3 text-sm text-[var(--tint-green-ink)] bg-[var(--tint-green)] rounded-lg">
             {t('register.accountCreatedSignIn')}

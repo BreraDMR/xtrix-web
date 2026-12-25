@@ -27,6 +27,7 @@ import { useTranslation } from '../hooks/useTranslation'
 import Button from '../ui/Button'
 import { LuChevronDown } from 'react-icons/lu'
 import { useFeatureOn } from '../hooks/useFeatures'
+import { clearVisitDraft, loadVisitDraft, saveVisitDraft, type VisitDraft } from './visitDraft'
 
 interface VisitFormProps {
   visitId?: number
@@ -215,6 +216,40 @@ export default function VisitForm({ visitId, onSuccess, onCancel, initialDateSta
 
   // once the person touches the form again, the old mark goes; the message on top stays till the next try
   useEffect(() => { setInvalidField(null) }, [formData, newClientName])
+
+  // XT-1170: a new visit being typed is kept in the tab; a session that runs out does not lose it
+  const [draft, setDraft] = useState<VisitDraft<VisitData, SelectedClient, VisitItemDraft> | null>(
+    () => visitId ? null : loadVisitDraft<VisitData, SelectedClient, VisitItemDraft>(currentUser?.id))
+  useEffect(() => {
+    // the draft on offer stays as it is until it is restored or discarded
+    if (visitId || draft || visitSaved.current || !currentUser?.id) return
+    const entered = formData.client_id || newClientName || clientText.trim() || formData.note?.trim()
+      || formData.service_id || items.length
+    if (!entered) return
+    saveVisitDraft({
+      userId: currentUser.id, savedAt: Date.now(), formData, clientText, newClientName, newClientPhone, itemsMode, items,
+      // the medical summary of a client is not kept outside the form
+      client: selectedClient ? { id: selectedClient.id, full_name: selectedClient.full_name,
+        contact_phone: selectedClient.contact_phone, contact_email: selectedClient.contact_email } : null,
+    })
+  }, [visitId, draft, currentUser?.id, formData, selectedClient, clientText, newClientName, newClientPhone, itemsMode, items])
+  const restoreDraft = () => {
+    if (!draft) return
+    setFormData(draft.formData)
+    setSelectedClient(draft.client)
+    setClientText(draft.clientText)
+    setNewClientName(draft.newClientName)
+    setNewClientPhone(draft.newClientPhone)
+    setItemsMode(draft.itemsMode)
+    setItems(draft.items)
+    setDraft(null)
+    // the specialists of the service come with its details
+    if (draft.formData.service_id && !draft.itemsMode) void handleServiceChange(String(draft.formData.service_id))
+  }
+  const discardDraft = () => {
+    clearVisitDraft()
+    setDraft(null)
+  }
 
   const [pointsToUse, setPointsToUse] = useState<number>(0)
   const [cashbackToUse, setCashbackToUse] = useState<number>(0)
@@ -776,6 +811,7 @@ export default function VisitForm({ visitId, onSuccess, onCancel, initialDateSta
         if (series.skipped.length) {
           // the booked ones stay; say which times were taken before closing
           visitSaved.current = true
+          clearVisitDraft()
           setSeriesNote(t('visits.seriesSkipped')
             .replace('{booked}', String(series.created.length))
             .replace('{dates}', series.skipped.map(item => { const { day, time } = isoToZonedWallTime(item.date_start, timeZone); return `${day.split('-').reverse().join('.')} ${time}` }).join(', ')))
@@ -789,6 +825,7 @@ export default function VisitForm({ visitId, onSuccess, onCancel, initialDateSta
       
       if (savedVisitId == null) throw new Error('Visit was saved without an id')
       visitSaved.current = true
+      clearVisitDraft()
       lastSavedVisitId.current = savedVisitId
       if (giftCertificate) {
         try {
@@ -901,6 +938,15 @@ export default function VisitForm({ visitId, onSuccess, onCancel, initialDateSta
   return (
     <form onSubmit={handleSubmit} className="space-y-4">
       {formError && !invalidField && <div role="alert"><FormError message={formError} /></div>}
+      {draft && (
+        <div role="status" className="rounded-lg bg-[var(--tint-blue)] p-3 text-sm text-[var(--tint-blue-ink)]">
+          <p>{t('visits.draftFound').replace('{time}', new Date(draft.savedAt).toLocaleString([], { dateStyle: 'short', timeStyle: 'short' }))}</p>
+          <div className="mt-2 flex flex-wrap gap-2">
+            <Button onClick={restoreDraft}>{t('visits.draftRestore')}</Button>
+            <Button variant="secondary" onClick={discardDraft}>{t('visits.draftDiscard')}</Button>
+          </div>
+        </div>
+      )}
       {clientsFailed && <QueryError retry={loadClients} />}
       {servicesFailed && <QueryError retry={loadServices} />}
       <div>
@@ -1533,7 +1579,7 @@ export default function VisitForm({ visitId, onSuccess, onCancel, initialDateSta
       {visitId && <VisitHistory visitId={visitId} />}
 
       <div className="flex justify-end gap-3 border-t border-[var(--workspace-line)] pt-4">
-        <Button variant="secondary" onClick={onCancel}>
+        <Button variant="secondary" onClick={() => { clearVisitDraft(); onCancel() }}>
           {t('common.cancel')}
         </Button>
         {viewOnly ? <p className="self-center text-sm text-[var(--workspace-muted)]">{t('visits.viewOnly')}</p> : <Button
