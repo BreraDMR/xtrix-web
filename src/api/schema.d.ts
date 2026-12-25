@@ -19038,6 +19038,11 @@ export interface components {
              */
             status: string | null;
             /**
+             * Tip Amount
+             * @description The tip of the visit (XT-1173); hidden like the price
+             */
+            tip_amount?: number | null;
+            /**
              * Used Products
              * @description Products used
              */
