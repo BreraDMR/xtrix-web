@@ -15069,6 +15069,11 @@ export interface components {
              * @default 24
              */
             cancel_window_hours: number;
+            /**
+             * Changes Available
+             * @default true
+             */
+            changes_available: boolean;
             /** Confirmed At */
             confirmed_at?: string | null;
             /** Currency */
