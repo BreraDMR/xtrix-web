@@ -12544,6 +12544,15 @@ export interface components {
             /** Unknown Visits */
             unknown_visits: number;
         };
+        /** LegalUrlsOut */
+        LegalUrlsOut: {
+            /** Dpa */
+            dpa?: string | null;
+            /** Terms */
+            terms?: string | null;
+            /** Visitor Terms */
+            visitor_terms?: string | null;
+        };
         /** LegalVersionsOut */
         LegalVersionsOut: {
             /**
@@ -12556,6 +12565,8 @@ export interface components {
              * @description Terms of use for salons and specialists; null = not published
              */
             terms?: string | null;
+            /** @description The page of each published text, for the sign-up checkbox (XT-1195) */
+            urls?: components["schemas"]["LegalUrlsOut"];
             /**
              * Visitor Terms
              * @description Terms of the visitor account

@@ -12,6 +12,7 @@ import { afterSignIn, forgetFragmentToken, fragmentTokenReader, safeNext, takeAc
 import { useLinkToken } from '../../hooks/useLinkToken'
 import { useTranslation } from '../../hooks/useTranslation'
 import { useVisitorSession } from '../../store/visitorSession'
+import LegalConsent, { acceptedFor, useLegalVersions, VISITOR_DOCUMENTS } from '../../components/auth/LegalConsent'
 
 const linkClass = 'font-medium text-[var(--workspace-accent)] hover:underline'
 const labelClass = 'mb-1.5 block text-xs font-medium text-[var(--workspace-muted)]'
@@ -180,16 +181,22 @@ function PasswordLink({ kind }: { kind: 'register' | 'reset' }) {
   const [done, setDone] = useState(false)
   const [busy, setBusy] = useState(false)
   const requestPath = kind === 'register' ? '/visitor/signup' : '/visitor/forgot-password'
+  // XT-1194: the published visitor account terms, accepted with a checkbox when the account is created
+  const legal = useLegalVersions(visitorApi, kind === 'register')
+  const legalVersions = kind === 'register' ? acceptedFor(legal.data, VISITOR_DOCUMENTS) : null
+  const [legalAgreed, setLegalAgreed] = useState(false)
 
   const submit = async (event: FormEvent) => {
     event.preventDefault()
     if (busy || !token) return
     setError(''); setFieldError('')
     if (password !== confirmation) { setFieldError(t('register.passwordMismatch')); return }
+    if (legalVersions && !legalAgreed) { setError(t('legal.required')); return }
     setBusy(true)
     try {
       if (kind === 'register') {
-        const { data } = await visitorApi.post<Schema<'VisitorLoginOut'>>('/visitor/auth/register/complete', { token, new_password: password })
+        const { data } = await visitorApi.post<Schema<'VisitorLoginOut'>>('/visitor/auth/register/complete', {
+          token, new_password: password, ...(legalVersions ? { accepted_legal_versions: legalVersions } : {}) })
         forgetFragmentToken(storageKey)
         startSession(data)
         navigate(afterSignIn(null), { replace: true })
@@ -238,6 +245,7 @@ function PasswordLink({ kind }: { kind: 'register' | 'reset' }) {
       <Field label={t('visitor.password.repeat')}>
         <Input type="password" autoComplete="new-password" required value={confirmation} onChange={event => setConfirmation(event.target.value)} />
       </Field>
+      {kind === 'register' && <LegalConsent versions={legal.data} documents={VISITOR_DOCUMENTS} checked={legalAgreed} onChange={setLegalAgreed} />}
       <button type="submit" disabled={busy || !password || !confirmation} className="ui-button ui-button-primary w-full">
         {t(busy ? 'common.loading' : kind === 'register' ? 'visitor.register.submit' : 'visitor.reset.submit')}
       </button>

@@ -63,7 +63,7 @@ it('reads the registration token from the fragment, clears the URL and signs in'
   await userEvent.type(screen.getByLabelText('Repeat the password'), 'Str0ng-pass')
   await userEvent.click(screen.getByRole('button', { name: 'Create the account' }))
   await waitFor(() => expect(screen.getByTestId('location')).toHaveTextContent('/visitor/visits'))
-  expect(JSON.parse(String(calls[0].data))).toEqual({ token: 'reg-123', new_password: 'Str0ng-pass' })
+  expect(JSON.parse(String(calls.find(call => call.url?.endsWith('register/complete'))?.data))).toEqual({ token: 'reg-123', new_password: 'Str0ng-pass' })
   expect(useVisitorSession.getState().session?.token).toBe('fresh-visitor')
 })
 

@@ -77,6 +77,14 @@ export function apiErrorCode(err: unknown): string | undefined {
   return typeof code === 'string' ? code : undefined
 }
 
+// XT-1194: the legal versions a 422 legal_acceptance_required asks to accept, null for any other error
+export function apiLegalVersions(err: unknown): Record<string, string> | null {
+  const detail = errorObject(err)?.detail as { code?: unknown; versions?: unknown } | undefined
+  if (apiErrorStatus(err) !== 422 || detail?.code !== 'legal_acceptance_required' || !detail.versions || typeof detail.versions !== 'object') return null
+  const versions = Object.fromEntries(Object.entries(detail.versions as Record<string, unknown>).filter((entry): entry is [string, string] => typeof entry[1] === 'string' && entry[1] !== ''))
+  return Object.keys(versions).length ? versions : null
+}
+
 // no answer at all: offline, DNS, CORS, the server is down
 export function apiIsNetworkError(err: unknown): boolean {
   return axios.isAxiosError(err) && !err.response

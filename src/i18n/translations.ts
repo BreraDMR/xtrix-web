@@ -2,6 +2,14 @@ import type { Locale } from '../store/localeStore'
 
 export type TranslationKey =
   | 'help.title'
+  | 'legal.acceptCrm'
+  | 'legal.acceptVisitor'
+  | 'legal.terms'
+  | 'legal.dpa'
+  | 'legal.readVisitor'
+  | 'legal.required'
+  | 'legal.googleRequired'
+  | 'legal.continue'
   | 'search.open'
   | 'search.placeholder'
   | 'search.placeholderClients'
@@ -4073,6 +4081,14 @@ const translations: Record<TranslationKey, Record<Locale, string>> = {
   'search.visits': { en: 'Visits', ru: 'Визиты', cs: 'Návštěvy', pl: 'Wizyty', de: 'Termine' },
   'search.actions': { en: 'Quick actions', ru: 'Быстрые действия', cs: 'Rychlé akce', pl: 'Szybkie akcje', de: 'Schnellaktionen' },
   'search.newClient': { en: 'New client', ru: 'Новый клиент', cs: 'Nový klient', pl: 'Nowy klient', de: 'Neuer Kunde' },
+  'legal.acceptCrm': { en: 'I agree to the terms of use and the data processing agreement', ru: 'Я принимаю условия использования и договор обработки данных', cs: 'Souhlasím s obchodními podmínkami a zpracovatelskou smlouvou', pl: 'Akceptuję regulamin i umowę powierzenia przetwarzania danych', de: 'Ich stimme den Nutzungsbedingungen und dem Auftragsverarbeitungsvertrag zu' },
+  'legal.acceptVisitor': { en: 'I agree to the terms of the visitor account', ru: 'Я принимаю условия кабинета посетителя', cs: 'Souhlasím s podmínkami účtu návštěvníka', pl: 'Akceptuję warunki konta odwiedzającego', de: 'Ich stimme den Bedingungen des Besucherkontos zu' },
+  'legal.terms': { en: 'Terms of use', ru: 'Условия использования', cs: 'Obchodní podmínky', pl: 'Regulamin', de: 'Nutzungsbedingungen' },
+  'legal.dpa': { en: 'Data processing agreement', ru: 'Договор обработки данных', cs: 'Zpracovatelská smlouva', pl: 'Umowa powierzenia przetwarzania danych', de: 'Auftragsverarbeitungsvertrag' },
+  'legal.readVisitor': { en: 'Read the terms', ru: 'Прочитать условия', cs: 'Přečíst podmínky', pl: 'Przeczytaj warunki', de: 'Bedingungen lesen' },
+  'legal.required': { en: 'Accept the terms to continue.', ru: 'Чтобы продолжить, примите условия.', cs: 'Pro pokračování přijměte podmínky.', pl: 'Aby kontynuować, zaakceptuj warunki.', de: 'Stimmen Sie den Bedingungen zu, um fortzufahren.' },
+  'legal.googleRequired': { en: 'To create an account, accept the terms first.', ru: 'Чтобы создать аккаунт, сначала примите условия.', cs: 'Pro vytvoření účtu nejdřív přijměte podmínky.', pl: 'Aby utworzyć konto, najpierw zaakceptuj warunki.', de: 'Um ein Konto zu erstellen, stimmen Sie zuerst den Bedingungen zu.' },
+  'legal.continue': { en: 'Continue', ru: 'Продолжить', cs: 'Pokračovat', pl: 'Kontynuuj', de: 'Weiter' },
   'help.title': { en: "Help", ru: "Справка", cs: "Nápověda", pl: "Pomoc", de: "Hilfe" },
   'help.search': { en: "Search help", ru: "Поиск по справке", cs: "Hledat v nápovědě", pl: "Szukaj w pomocy", de: "Hilfe durchsuchen" },
   'help.onThisPage': { en: "On this page", ru: "На этой странице", cs: "Na této stránce", pl: "Na tej stronie", de: "Auf dieser Seite" },
