@@ -1,6 +1,5 @@
-import { useState } from 'react'
+import { useState, useId, useRef } from 'react'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
-import { LuX } from 'react-icons/lu'
 import { useTranslation } from '../hooks/useTranslation'
 import api from '../api/client'
 import FormError from './FormError'
@@ -10,6 +9,7 @@ import { useBusinessCurrency } from '../hooks/useBusinessCurrency'
 import { dayNoon, today } from '../utils/dates'
 import type { SalaryPaymentCreate } from '../api/types'
 import Button from '../ui/Button'
+import Modal from '../ui/Modal'
 
 interface SalaryPaymentModalProps {
   isOpen: boolean
@@ -26,6 +26,7 @@ export default function SalaryPaymentModal({
   salaryId,
   remainingAmount,
 }: SalaryPaymentModalProps) {
+  const fid = useId()
   const { t } = useTranslation()
   const currency = useBusinessCurrency()
   const queryClient = useQueryClient()
@@ -38,6 +39,7 @@ export default function SalaryPaymentModal({
   const [notes, setNotes] = useState<string>('')
   const [error, setError] = useState('')
 
+  const sending = useRef(false)
   const createMutation = useMutation({
     mutationFn: async (data: {
       amount: number
@@ -74,6 +76,8 @@ export default function SalaryPaymentModal({
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault()
+    // two clicks in one tick arrive before the button is disabled, and each would pay
+    if (sending.current) return
     const numAmount = parseFloat(amount)
     setError('')
     if (isNaN(numAmount) || numAmount <= 0) {
@@ -86,34 +90,20 @@ export default function SalaryPaymentModal({
       return
     }
 
+    sending.current = true
     createMutation.mutate({
       amount: numAmount,
       payment_date: dayNoon(paymentDate),
       payment_method: paymentMethod,
       status,
       notes: notes.trim() || undefined,
-    })
+    }, { onSettled: () => { sending.current = false } })
   }
 
   if (!isOpen) return null
 
   return (
-    <div className="fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4">
-      <div className="ui-card rounded-lg shadow-xl max-w-md w-full">
-        <div className="flex items-center justify-between p-6 border-b border-gray-200 dark:border-gray-700">
-          <h2 className="text-xl font-semibold text-gray-900 dark:text-gray-100">
-            {t('salary.recordPayment')}
-          </h2>
-          <button
-            aria-label={t('common.close')}
-            onClick={handleClose}
-            className="text-gray-400 hover:text-gray-600 transition-colors dark:hover:text-gray-400"
-            disabled={createMutation.isPending}
-          >
-            <LuX className="w-6 h-6" />
-          </button>
-        </div>
-
+    <Modal title={t('salary.recordPayment')} onClose={handleClose} busy={createMutation.isPending}>
         <form onSubmit={handleSubmit} className="p-6 space-y-4">
           {error && <div role="alert"><FormError message={error} /></div>}
           <div className="bg-[var(--workspace-accent-soft)] border border-[var(--workspace-accent-line)] rounded-lg p-3">
@@ -124,10 +114,10 @@ export default function SalaryPaymentModal({
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1 dark:text-gray-300">
+            <label htmlFor={`${fid}-amount`} className="block text-sm font-medium text-gray-700 mb-1 dark:text-gray-300">
               {t('salary.amount')}
             </label>
-            <input
+            <input id={`${fid}-amount`}
               type="number"
               step="0.01"
               min="0"
@@ -141,10 +131,10 @@ export default function SalaryPaymentModal({
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1 dark:text-gray-300">
+            <label htmlFor={`${fid}-paymentDate`} className="block text-sm font-medium text-gray-700 mb-1 dark:text-gray-300">
               {t('salary.paymentDate')}
             </label>
-            <input
+            <input id={`${fid}-paymentDate`}
               type="date"
               value={paymentDate}
               onChange={(e) => setPaymentDate(e.target.value)}
@@ -154,10 +144,10 @@ export default function SalaryPaymentModal({
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1 dark:text-gray-300">
+            <label htmlFor={`${fid}-paymentMethod`} className="block text-sm font-medium text-gray-700 mb-1 dark:text-gray-300">
               {t('salary.paymentMethod')}
             </label>
-            <select
+            <select id={`${fid}-paymentMethod`}
               value={paymentMethod}
               onChange={(e) => setPaymentMethod(e.target.value as SalaryPaymentCreate['payment_method'])}
               className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-purple-500 dark:border-gray-600"
@@ -171,10 +161,10 @@ export default function SalaryPaymentModal({
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1 dark:text-gray-300">
+            <label htmlFor={`${fid}-status`} className="block text-sm font-medium text-gray-700 mb-1 dark:text-gray-300">
               {t('salary.status')}
             </label>
-            <select
+            <select id={`${fid}-status`}
               value={status}
               onChange={(e) => setStatus(e.target.value as SalaryPaymentCreate['status'])}
               className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-purple-500 dark:border-gray-600"
@@ -187,10 +177,10 @@ export default function SalaryPaymentModal({
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1 dark:text-gray-300">
+            <label htmlFor={`${fid}-notes`} className="block text-sm font-medium text-gray-700 mb-1 dark:text-gray-300">
               {t('salary.notes')}
             </label>
-            <textarea
+            <textarea id={`${fid}-notes`}
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
               className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-purple-500 dark:border-gray-600"
@@ -219,7 +209,6 @@ export default function SalaryPaymentModal({
             </Button>
           </div>
         </form>
-      </div>
-    </div>
+    </Modal>
   )
 }

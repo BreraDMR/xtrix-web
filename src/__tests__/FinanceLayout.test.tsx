@@ -81,11 +81,11 @@ it('keeps every payment-method export row, its total and chart selector', async 
   await waitFor(() => expect(exportData).toHaveBeenCalledOnce())
   expect(vi.mocked(exportData).mock.calls[0][0]).toMatchObject({
     data: [
-      { 'Payment Method': 'Card', Total: '70.00 €', Count: 2, Percentage: '70%' },
-      { 'Payment Method': 'Cash', Total: '30.00 €', Count: 1, Percentage: '30%' },
-      { 'Payment Method': 'Bank Transfer', Total: '0.00 €', Count: 0, Percentage: '0%' },
-      { 'Payment Method': 'Other', Total: '0.00 €', Count: 0, Percentage: '0%' },
-      { 'Payment Method': 'Total', Total: '100.00 €', Count: 3, Percentage: '100%' },
+      { method: 'Card', total: '70.00 €', count: 2, share: '70%' },
+      { method: 'Cash', total: '30.00 €', count: 1, share: '30%' },
+      { method: 'Bank Transfer', total: '0.00 €', count: 0, share: '0%' },
+      { method: 'Other', total: '0.00 €', count: 0, share: '0%' },
+      { method: 'Total', total: '100.00 €', count: 3, share: '100%' },
     ], includeCharts: true, chartSelectors: ['#payment-chart'],
   })
 })

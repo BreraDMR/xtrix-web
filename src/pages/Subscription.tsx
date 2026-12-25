@@ -7,6 +7,7 @@ import { useTranslation } from '../hooks/useTranslation'
 import { useAuthStore } from '../store/authStore'
 import api from '../api/client'
 import { apiErrorMessage, apiErrorStatus } from '../api/errors'
+import { SUPPORT_EMAIL } from '../utils/support'
 import LoadingSpinner from '../components/LoadingSpinner'
 import CheckoutReturn from '../components/CheckoutReturn'
 import TrialBanner from '../components/TrialBanner'
@@ -17,6 +18,7 @@ import Button from '../ui/Button'
 import StatusBadge from '../ui/StatusBadge'
 import InvoicesCard from '../components/subscription/InvoicesCard'
 import BankTransferButton from '../components/subscription/BankTransferButton'
+import CardPortalButton from '../components/subscription/CardPortalButton'
 import InvoiceDetailsCard from '../components/subscription/InvoiceDetailsCard'
 
 type Subscription = Schema<'SubscriptionOut'>
@@ -131,6 +133,7 @@ function LegacySubscription() {
 
   // Paying goes through Stripe Checkout only. Creating a subscription directly is
   // admin-only on the API now (403), so there's no fallback when Stripe is down.
+  const changePlanHint = t('subscription.changePlan').replace('{email}', SUPPORT_EMAIL)
   const handleSubscribe = async (planId: number) => {
     setLoading(true)
     setError('')
@@ -146,6 +149,10 @@ function LegacySubscription() {
     } catch (err) {
       if (apiErrorStatus(err) === 403) {
         setCheckoutForbidden(true)
+        return
+      }
+      if (apiErrorStatus(err) === 409) {
+        setError(changePlanHint)
         return
       }
       setError(
@@ -252,7 +259,38 @@ function LegacySubscription() {
   const isCurrentPlan = (plan: SubscriptionPlan) =>
     subscription?.status === 'active' && !subscription.is_trial && subscription.plan_id === plan.id
 
+  // a second subscription is refused by the API; changing the plan goes through support for now
+  const paysAlready = !!subscription && !subscription.is_trial && subscription.provider === 'stripe'
+    && ['active', 'pending_cancellation', 'past_due'].includes(subscription.status ?? '')
+
+  // XT-1158: a live card subscription moves to another plan in place; Stripe settles the difference
+  // XT-1171: the row stays "active" after the trial's end; say what it is
+  const endedTrial = (sub: Subscription) => !!sub.is_trial && !!sub.trial_end && new Date(sub.trial_end).getTime() <= Date.now()
+  const trialOver = !!subscription && endedTrial(subscription)
+  // no limit from the api: unlimited while a plan runs, nothing at all when none does
+  const noLimit = !subscription || trialOver || ['expired', 'cancelled'].includes(subscription.status ?? '') ? '—' : '∞'
+  const canSwitch = paysAlready && subscription?.status === 'active' && !subscription.cancel_at_period_end && !subscription.offer_code
+  // XT-1197: Stripe would move the billing date and charge at once between monthly and yearly, so that stays with support
+  const interval = (plan: { period_days: number }) => (plan.period_days >= 365 ? 'year' : 'month')
+
+  const handleSwitch = async (planId: number) => {
+    if (!subscription || !window.confirm(t('subscription.switchConfirm'))) return
+    setLoading(true)
+    setError('')
+    try {
+      await api.post(`/subscriptions/${subscription.id}/change-plan`, { plan_id: planId })
+      await queryClient.invalidateQueries({ queryKey: ['subscription'] })
+      queryClient.invalidateQueries({ queryKey: ['subscription-usage'] })
+    } catch (err) {
+      setError(apiErrorMessage(err, t('subscription.switchFailed')))
+    } finally {
+      setLoading(false)
+    }
+  }
+
   const planById = (id: number) => plans?.find((plan) => plan.id === id)
+  const currentPaidPlan = subscription ? planById(subscription.plan_id) : undefined
+  const intervalLocked = (plan: { period_days: number }) => canSwitch && !!currentPaidPlan && interval(plan) !== interval(currentPaidPlan)
 
   const formatDate = (dateString?: string | null) => {
     if (!dateString) return '-'
@@ -300,14 +338,14 @@ function LegacySubscription() {
                 </StatusBadge>
               </div>
               <div className="text-2xl font-bold text-[var(--workspace-ink)]">
-                {usageData.crm.active_clients}
+                {usageData.crm.visits}
                 <span className="text-sm font-normal text-[var(--workspace-muted)] ml-1">
-                  / {usageData.crm.limit ?? '∞'}
+                  / {usageData.crm.limit ?? noLimit}
                 </span>
               </div>
               {usageData.crm.offer_code && (
                 <div className="text-xs text-[var(--workspace-muted)] mt-1">
-                  Тариф: {usageData.crm.offer_code}
+                  {t('subscription.plan_label')}: {usageData.crm.offer_code}
                 </div>
               )}
             </div>
@@ -327,12 +365,12 @@ function LegacySubscription() {
               <div className="text-2xl font-bold text-[var(--workspace-ink)]">
                 {usageData.ai.daily_requests_used}
                 <span className="text-sm font-normal text-[var(--workspace-muted)] ml-1">
-                  / {usageData.ai.daily_requests_limit ?? 20}
+                  / {usageData.ai.daily_requests_limit ?? noLimit}
                 </span>
               </div>
               {usageData.ai.offer_code && (
                 <div className="text-xs text-[var(--workspace-muted)] mt-1">
-                  Продукт: {usageData.ai.offer_code}
+                  {t('subscription.plan_label')}: {usageData.ai.offer_code}
                 </div>
               )}
             </div>
@@ -348,7 +386,8 @@ function LegacySubscription() {
             <h2 className="text-xl font-semibold">
               {t('subscription.currentSubscription')}
             </h2>
-            <div className="flex gap-2">
+            <div className="flex flex-wrap items-start justify-end gap-2">
+              {subscription.provider === 'stripe' && !subscription.is_trial && <CardPortalButton />}
               {subscription.status === 'pending_cancellation' && (
                 <Button
                   variant="primary"
@@ -361,7 +400,9 @@ function LegacySubscription() {
               {(subscription.status === 'active' || subscription.status === 'pending_cancellation') && !subscription.is_trial && (
                 <Button
                   variant="danger"
-                  onClick={() => handleCancel(true)}
+                  onClick={() => {
+                    if (confirm(t('subscription.confirmCancel').replace('{date}', formatDate(subscription.current_period_end)))) void handleCancel(true)
+                  }}
                   disabled={loading || subscription.cancel_at_period_end}
                 >
                   {subscription.cancel_at_period_end
@@ -376,14 +417,15 @@ function LegacySubscription() {
               <span className="text-[var(--workspace-muted)]">{t('subscription.status_label')}:</span>
               <span
                 className={`font-medium ${
-                  subscription.status === 'active' || subscription.status === 'pending_cancellation'
+                  trialOver ? 'text-[var(--tint-red-ink)]'
+                  : subscription.status === 'active' || subscription.status === 'pending_cancellation'
                     ? 'text-[var(--tint-green-ink)]'
                     : subscription.status === 'cancelled' || subscription.status === 'expired'
                     ? 'text-[var(--tint-red-ink)]'
                     : 'text-[var(--tint-amber-ink)]'
                 }`}
               >
-                {labels.subscriptionStatus(subscription.status)}
+                {trialOver ? t('subscription.trialEnded') : labels.subscriptionStatus(subscription.status)}
               </span>
             </div>
             {subscription.cancel_at_period_end && subscription.current_period_end && (
@@ -398,7 +440,7 @@ function LegacySubscription() {
               <>
                 <div className="flex justify-between">
                   <span className="text-[var(--workspace-muted)]">{t('subscription.trial_period')}:</span>
-                  <span className="font-medium text-[var(--tint-amber-ink)]">{t('subscription.trial_period_active')}</span>
+                  <span className="font-medium text-[var(--tint-amber-ink)]">{trialOver ? t('subscription.trialEnded') : t('subscription.trial_period_active')}</span>
                 </div>
                 {subscription.trial_end && (
                   <div className="flex justify-between">
@@ -428,7 +470,7 @@ function LegacySubscription() {
                 {transactions.map((transaction) => (
                   <div key={transaction.id} className="flex justify-between items-center p-2 bg-[var(--workspace-fill)] rounded">
                     <div>
-                      <div className="font-medium">{transaction.payment_method}</div>
+                      <div className="font-medium">{labels.paymentMethod(transaction.payment_method)}</div>
                       <div className="text-sm text-[var(--workspace-muted)]">
                         {transaction.transaction_date
                           ? formatDate(transaction.transaction_date)
@@ -467,6 +509,7 @@ function LegacySubscription() {
         <h2 className="text-xl font-semibold mb-4">
           {t('subscription.availablePlans')}
         </h2>
+        {paysAlready && !canSwitch && <p className="mb-4 text-sm text-[var(--workspace-muted)]">{changePlanHint}</p>}
         {availablePlans.length > 0 ? (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {availablePlans.map((plan) => (
@@ -486,13 +529,18 @@ function LegacySubscription() {
                   <p>{t('subscription.period_days')}: {formatDays(plan.period_days, locale)}</p>
                 </div>
                 <Button
-                  onClick={() => handleSubscribe(plan.id)}
-                  disabled={loading || isCurrentPlan(plan)}
+                  onClick={() => (canSwitch ? handleSwitch(plan.id) : handleSubscribe(plan.id))}
+                  disabled={loading || isCurrentPlan(plan) || (paysAlready && !canSwitch) || (!isCurrentPlan(plan) && intervalLocked(plan))}
                   variant={isCurrentPlan(plan) ? 'secondary' : 'primary'}
                   className="w-full"
                 >
-                  {isCurrentPlan(plan) ? t('subscription.currentPlan') : t('subscription.subscribe')}
+                  {isCurrentPlan(plan) ? t('subscription.currentPlan')
+                    : intervalLocked(plan) ? t('subscription.switchViaSupport')
+                    : canSwitch ? t('subscription.switchPlan') : t('subscription.subscribe')}
                 </Button>
+                {!isCurrentPlan(plan) && intervalLocked(plan) && (
+                  <p className="mt-2 text-sm text-[var(--workspace-muted)]">{t('subscription.switchInterval').replace('{email}', SUPPORT_EMAIL)}</p>
+                )}
                 {user?.role === 'business_owner' && !isCurrentPlan(plan) && (
                   <BankTransferButton planId={plan.id} disabled={loading} />
                 )}
@@ -568,8 +616,8 @@ function LegacySubscription() {
                         {planById(sub.plan_id) ? labels.planName(planById(sub.plan_id)) : `${t('subscription.plan_number')} #${sub.plan_id}`}
                       </td>
                       <td className="px-6 py-4 whitespace-nowrap">
-                        <StatusBadge tone={sub.status === 'active' ? 'success' : sub.status === 'cancelled' || sub.status === 'expired' ? 'danger' : 'neutral'} className="px-2 font-semibold">
-                          {labels.subscriptionStatus(sub.status)}
+                        <StatusBadge tone={endedTrial(sub) ? 'danger' : sub.status === 'active' ? 'success' : sub.status === 'cancelled' || sub.status === 'expired' ? 'danger' : 'neutral'} className="px-2 font-semibold">
+                          {endedTrial(sub) ? t('subscription.trialEnded') : labels.subscriptionStatus(sub.status)}
                         </StatusBadge>
                       </td>
                       <td className="px-6 py-4 whitespace-nowrap text-sm text-[var(--workspace-muted)]">

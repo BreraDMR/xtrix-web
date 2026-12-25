@@ -2,12 +2,14 @@ import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import { useNavigate } from 'react-router-dom'
 import api from '../../api/client'
-import { apiErrorCode, apiErrorMessage, apiErrorStatus } from '../../api/errors'
+import { apiErrorCode, apiErrorMessage, apiErrorStatus, apiLegalVersions } from '../../api/errors'
 import type { Schema } from '../../api/types'
 import { useTranslation } from '../../hooks/useTranslation'
 import { useAuthStore } from '../../store/authStore'
 import { loadGoogleIdentity } from '../../utils/googleIdentity'
 import LoadingSpinner from '../LoadingSpinner'
+import LegalConsent from './LegalConsent'
+import { CRM_DOCUMENTS, useLegalVersions } from '../../hooks/useLegalVersions'
 import Button from '../../ui/Button'
 
 export default function GoogleSignIn({ role = 'business_owner', returnTo = '/app', registration = false }: { role?: 'business_owner' | 'specialist'; returnTo?: string; registration?: boolean }) {
@@ -24,6 +26,10 @@ export default function GoogleSignIn({ role = 'business_owner', returnTo = '/app
   const [consent, setConsent] = useState(false)
   const [needsCode, setNeedsCode] = useState(false)
   const [code, setCode] = useState('')
+  // XT-1194: a Google sign-up the api refused for the unaccepted legal texts (422) - the versions it asked for
+  const [terms, setTerms] = useState<Record<string, string> | null>(null)
+  const [termsAgreed, setTermsAgreed] = useState(false)
+  const legalLinks = useLegalVersions(api, terms !== null)
   const mounted = useRef(true)
   const inFlight = useRef(false)
   useEffect(() => { mounted.current = true; return () => { mounted.current = false } }, [])
@@ -41,6 +47,7 @@ export default function GoogleSignIn({ role = 'business_owner', returnTo = '/app
         credential, nonce, role,
         ...(linking ? { link_existing: true, password } : {}),
         ...(code ? { totp_token: code } : {}),
+        ...(terms && termsAgreed ? { accepted_legal_versions: terms } : {}),
       })
       // only a newer session cancels us. The page may swap this button for a spinner while
       // the session reset refetches, and the sign-in still has to finish
@@ -57,12 +64,16 @@ export default function GoogleSignIn({ role = 'business_owner', returnTo = '/app
       const token = useAuthStore.getState().token
       if (token !== issuedToken) return
       useAuthStore.getState().setAuth(token, user)
-      setPassword(''); setCode(''); setLink(null)
+      setPassword(''); setCode(''); setLink(null); setTerms(null); setTermsAgreed(false)
       navigate(returnTo, { replace: true })
     } catch (failure) {
       if (useAuthStore.getState().sessionRevision !== revision) return
       const failureCode = apiErrorCode(failure) ?? apiErrorMessage(failure, '')
-      if (apiErrorStatus(failure) === 409 && failureCode !== 'google_identity_already_linked') {
+      const asked = apiLegalVersions(failure)
+      if (asked) {
+        setLink({ credential, nonce, linking }); setTerms(asked); setTermsAgreed(false)
+        setError(t('legal.googleRequired'))
+      } else if (apiErrorStatus(failure) === 409 && failureCode !== 'google_identity_already_linked') {
         setLink({ credential, nonce, linking: true }); setConsent(false)
         setError(t('google.linkRequired'))
       } else {
@@ -103,7 +114,7 @@ export default function GoogleSignIn({ role = 'business_owner', returnTo = '/app
   if (!config.data?.enabled || !config.data.client_id) return registration ? <p role="status" className="text-sm text-gray-600 dark:text-gray-300">{t('pilot.signupClosed')}</p> : null
   const submitLink = (event: FormEvent) => {
     event.preventDefault()
-    if (!link || (link.linking && (!consent || !password)) || (needsCode && code.length !== 6) || busy) return
+    if (!link || (link.linking && (!consent || !password)) || (needsCode && code.length !== 6) || (terms && !termsAgreed) || busy) return
     void authenticate.current(link.credential, link.nonce, link.linking)
   }
   return <section aria-label={t('google.title')} className="space-y-4">
@@ -111,12 +122,13 @@ export default function GoogleSignIn({ role = 'business_owner', returnTo = '/app
     {busy && <LoadingSpinner size="sm" />}
     {error && <p role="alert" className="rounded-lg bg-[var(--tint-red)] p-3 text-sm text-[var(--tint-red-ink)]">{error}</p>}
     {link ? <form onSubmit={submitLink} className="space-y-3 rounded-xl border border-gray-200 p-4 dark:border-gray-700">
-      <p className="text-sm text-gray-600 dark:text-gray-300">{t(link.linking ? 'google.linkRequired' : 'login.twoFactorPrompt')}</p>
+      {(link.linking || needsCode) && <p className="text-sm text-gray-600 dark:text-gray-300">{t(link.linking ? 'google.linkRequired' : 'login.twoFactorPrompt')}</p>}
       {link.linking && <label className="block text-sm font-medium">{t('google.password')}<input type="password" value={password} onChange={event => setPassword(event.target.value)} autoComplete="current-password" required className="mt-2 block w-full rounded-lg border border-gray-300 bg-white p-3 dark:border-gray-600 dark:bg-gray-800" /></label>}
       {needsCode && <label className="block text-sm font-medium">{t('login.twoFactorCode')}<input value={code} onChange={event => setCode(event.target.value.replace(/\D/g, ''))} inputMode="numeric" autoComplete="one-time-code" maxLength={6} pattern="[0-9]{6}" required className="mt-2 block w-full rounded-lg border border-gray-300 bg-white p-3 dark:border-gray-600 dark:bg-gray-800" /></label>}
       {link.linking && <label className="flex items-start gap-2 text-sm"><input type="checkbox" checked={consent} onChange={event => setConsent(event.target.checked)} required className="mt-1" />{t('google.linkConsent')}</label>}
-      <Button type="submit" disabled={busy || (link.linking && (!consent || !password)) || (needsCode && code.length !== 6)} className="w-full">{t(link.linking ? 'google.link' : 'login.signIn')}</Button>
-      <button type="button" onClick={() => { setLink(null); setPassword(''); setCode(''); setNeedsCode(false); setConsent(false); setError(''); setAttempt(value => value + 1) }} className="text-sm underline">{t('common.cancel')}</button>
+      {terms && <LegalConsent versions={{ ...legalLinks.data, ...terms }} documents={CRM_DOCUMENTS} checked={termsAgreed} onChange={setTermsAgreed} />}
+      <Button type="submit" disabled={busy || (link.linking && (!consent || !password)) || (needsCode && code.length !== 6) || (!!terms && !termsAgreed)} className="w-full">{t(link.linking ? 'google.link' : needsCode ? 'login.signIn' : 'legal.continue')}</Button>
+      <button type="button" onClick={() => { setLink(null); setPassword(''); setCode(''); setNeedsCode(false); setConsent(false); setTerms(null); setTermsAgreed(false); setError(''); setAttempt(value => value + 1) }} className="text-sm underline">{t('common.cancel')}</button>
     </form> : error && <button type="button" onClick={() => { setError(''); setAttempt(value => value + 1) }} className="text-sm underline">{t('common.retry')}</button>}
   </section>
 }

@@ -19,6 +19,8 @@ import type {
 } from '../api/types'
 import Button from '../ui/Button'
 import { useFeatureOn } from '../hooks/useFeatures'
+import { useMyPermissions } from '../hooks/useMyPermissions'
+import { useAuthStore } from '../store/authStore'
 
 const SETTINGS_KEY = ['notification-settings']
 
@@ -41,14 +43,66 @@ const DEFAULT_SWITCHES: Switches = {
   review_requests_enabled: false,
 }
 
+type Level = 'none' | 'view' | 'edit'
+const level = (value: string | undefined): Level => (value === 'view' || value === 'edit' ? value : 'none')
+
 export default function NotificationSettings() {
   const reviewsOn = useFeatureOn('reviews')
+  const { t } = useTranslation()
+  const { user } = useAuthStore()
+  // W50: staff see what their role opens - settings follow "settings", texts and the log follow "campaigns"
+  const isStaff = user?.role === 'employee' || (user?.role === 'specialist' && !!user.employer_id)
+  const permissions = useMyPermissions(user?.id, isStaff)
+  const byRole = (section: string): Level => (permissions.data?.role ? level(permissions.data.sections[section]) : 'none')
+  const settingsLevel: Level = isStaff ? byRole('settings') : 'edit'
+  const campaignsLevel: Level = isStaff ? byRole('campaigns') : 'edit'
+
+  if (isStaff && permissions.isLoading) {
+    return (
+      <div className="flex h-64 items-center justify-center">
+        <LoadingSpinner size="lg" />
+      </div>
+    )
+  }
+  if (settingsLevel === 'none' && campaignsLevel === 'none') {
+    return (
+      <div className="rounded-lg border border-[color-mix(in_srgb,var(--tint-amber-ink)_30%,transparent)] bg-[var(--tint-amber)] p-6 text-[var(--tint-amber-ink)]">
+        {t('notifications.noAccess')}
+      </div>
+    )
+  }
+
+  return (
+    <div className="max-w-3xl space-y-6">
+      <div>
+        <h1 className="page-title">{t('notifications.title')}</h1>
+        <p className="page-subtitle">
+          {t('notifications.description')}
+        </p>
+      </div>
+
+      {settingsLevel !== 'none' && <SettingsCards readOnly={settingsLevel === 'view'} />}
+
+      {campaignsLevel !== 'none' && <MessageTemplatesCard readOnly={campaignsLevel === 'view'} />}
+
+      {/* reviews stay the owner's */}
+      {!isStaff && reviewsOn && <ReviewsCard />}
+
+      {campaignsLevel !== 'none' && <DeliveryLog readOnly={campaignsLevel === 'view'} />}
+    </div>
+  )
+}
+
+function SettingsCards({ readOnly }: { readOnly: boolean }) {
   const { t } = useTranslation()
   const queryClient = useQueryClient()
   const { data: business } = useMyBusiness()
   const [enabled, setEnabled] = useState(false)
   const [channel, setChannel] = useState('email')
   const [reminderTime, setReminderTime] = useState('10:00')
+  // R18: "24, 2" - a reminder 24 h and 2 h before; empty - the one the day before at reminderTime
+  const [offsets, setOffsets] = useState('')
+  const [savedOffsets, setSavedOffsets] = useState<number[] | null>(null)
   const [switches, setSwitches] = useState<Switches>(DEFAULT_SWITCHES)
   const [googleReviewUrl, setGoogleReviewUrl] = useState('')
 
@@ -66,6 +120,8 @@ export default function NotificationSettings() {
     if (!data) return
     setChannel(data.channel)
     setReminderTime(data.reminder_time)
+    setOffsets((data.reminder_hours_before ?? []).join(', '))
+    setSavedOffsets(data.reminder_hours_before ?? null)
     setEnabled(data.is_enabled)
     setSwitches({
       crm_visit_messages_enabled: data.crm_visit_messages_enabled,
@@ -128,22 +184,20 @@ export default function NotificationSettings() {
   const channelLabel = (value: string) =>
     value === 'email' ? 'Email' : value.charAt(0).toUpperCase() + value.slice(1)
 
+  const parsedOffsets = parseOffsets(offsets)
+  const offsetsChanged = parsedOffsets !== undefined
+    && JSON.stringify(parsedOffsets) !== JSON.stringify(savedOffsets)
+
   const submit = (event: FormEvent) => {
     event.preventDefault()
-    if (!reminderTime) return
+    if (!reminderTime || parsedOffsets === undefined) return
     save.mutate({ channel, reminder_time: reminderTime, is_enabled: enabled, ...switches,
-      google_review_url: googleReviewUrl.trim() })
+      google_review_url: googleReviewUrl.trim(),
+      ...(offsetsChanged ? { reminder_hours_before: parsedOffsets } : {}) })
   }
 
   return (
-    <div className="max-w-3xl space-y-6">
-      <div>
-        <h1 className="page-title">{t('notifications.title')}</h1>
-        <p className="page-subtitle">
-          {t('notifications.description')}
-        </p>
-      </div>
-
+    <>
       <section
         aria-labelledby="notification-provider-title"
         className="ui-card rounded-lg p-6"
@@ -180,149 +234,175 @@ export default function NotificationSettings() {
           </div>
         </div>
 
-        <form className="mt-5 space-y-5" onSubmit={submit}>
-          <div>
-            <label htmlFor="notification-channel" className="mb-1 block text-sm font-medium">
-              {t('notifications.channel')}
-            </label>
-            <Select
-              id="notification-channel"
-              value={channel}
-              disabled={available.length === 0}
-              onChange={(event) => {
-                save.reset()
-                setChannel(event.target.value)
-              }}
-            >
-              {channels.map((value) => (
-                <option key={value} value={value}>
-                  {channelLabel(value)}
-                  {available.includes(value)
-                    ? ''
-                    : ` (${t('notifications.channelNotConnected')})`}
-                </option>
-              ))}
-            </Select>
-            <p className="mt-1 text-xs text-gray-500 dark:text-gray-400">
-              {t('notifications.channelHint')}
-            </p>
-          </div>
-
-          <div className="flex flex-wrap items-start justify-between gap-3 rounded-md border border-gray-200 p-4 dark:border-gray-700">
-            <div className="min-w-0">
-              <p className="text-sm font-medium">{t('notifications.enabled')}</p>
+        <form className="mt-5" onSubmit={submit}>
+          {/* a role that only lets them look: everything visible, nothing to change */}
+          <fieldset disabled={readOnly} className="space-y-5">
+            <div>
+              <label htmlFor="notification-channel" className="mb-1 block text-sm font-medium">
+                {t('notifications.channel')}
+              </label>
+              <Select
+                id="notification-channel"
+                value={channel}
+                disabled={available.length === 0}
+                onChange={(event) => {
+                  save.reset()
+                  setChannel(event.target.value)
+                }}
+              >
+                {channels.map((value) => (
+                  <option key={value} value={value}>
+                    {channelLabel(value)}
+                    {available.includes(value)
+                      ? ''
+                      : ` (${t('notifications.channelNotConnected')})`}
+                  </option>
+                ))}
+              </Select>
               <p className="mt-1 text-xs text-gray-500 dark:text-gray-400">
-                {t('notifications.enabledHint')}
+                {t('notifications.channelHint')}
               </p>
-              {!providerReady && !enabled && (
-                <p className="mt-1 text-xs text-[var(--tint-amber-ink)]">
-                  {t('notifications.providerNotReadyHint')}
-                </p>
-              )}
             </div>
-            <Button
-              role="switch"
-              aria-checked={enabled}
-              aria-label={t('notifications.enabled')}
-              disabled={!canEnable || save.isPending}
-              onClick={() => {
-                save.reset()
-                setEnabled((value) => !value)
-              }}
-              variant={enabled ? 'danger' : 'primary'}
-              className="shrink-0"
-            >
-              {enabled ? t('notifications.disable') : t('notifications.enable')}
-            </Button>
-          </div>
 
-          <fieldset className="space-y-4 rounded-md border border-gray-200 p-4 dark:border-gray-700">
-            <legend className="px-1 text-sm font-medium">{t('notifications.typesTitle')}</legend>
-            {MESSAGE_TYPES.map(({ key, label, hint }) => (
-              <div key={key} className="flex flex-wrap items-start justify-between gap-3">
-                <div className="min-w-0 flex-1">
-                  <label htmlFor={`notification-${key}`} className="block text-sm font-medium">
-                    {t(label)}
-                  </label>
-                  <p className="mt-1 text-xs text-gray-500 dark:text-gray-400">{t(hint)}</p>
+            <div className="flex flex-wrap items-start justify-between gap-3 rounded-md border border-gray-200 p-4 dark:border-gray-700">
+              <div className="min-w-0">
+                <p className="text-sm font-medium">{t('notifications.enabled')}</p>
+                <p className="mt-1 text-xs text-gray-500 dark:text-gray-400">
+                  {t('notifications.enabledHint')}
+                </p>
+                {!providerReady && !enabled && (
+                  <p className="mt-1 text-xs text-[var(--tint-amber-ink)]">
+                    {t('notifications.providerNotReadyHint')}
+                  </p>
+                )}
+              </div>
+              <Button
+                role="switch"
+                aria-checked={enabled}
+                aria-label={t('notifications.enabled')}
+                disabled={!canEnable || save.isPending}
+                onClick={() => {
+                  save.reset()
+                  setEnabled((value) => !value)
+                }}
+                variant={enabled ? 'danger' : 'primary'}
+                className="shrink-0"
+              >
+                {enabled ? t('notifications.disable') : t('notifications.enable')}
+              </Button>
+            </div>
+
+            <fieldset className="space-y-4 rounded-md border border-gray-200 p-4 dark:border-gray-700">
+              <legend className="px-1 text-sm font-medium">{t('notifications.typesTitle')}</legend>
+              {MESSAGE_TYPES.map(({ key, label, hint }) => (
+                <div key={key} className="flex flex-wrap items-start justify-between gap-3">
+                  <div className="min-w-[12rem] flex-1">
+                    <label htmlFor={`notification-${key}`} className="block text-sm font-medium">
+                      {t(label)}
+                    </label>
+                    <p className="mt-1 text-xs text-gray-500 dark:text-gray-400">{t(hint)}</p>
+                  </div>
+                  <Select
+                    id={`notification-${key}`}
+                    value={switches[key] ? 'on' : 'off'}
+                    disabled={save.isPending}
+                    onChange={(event) => {
+                      save.reset()
+                      setSwitches((value) => ({ ...value, [key]: event.target.value === 'on' }))
+                    }}
+                    className="w-40 shrink-0"
+                  >
+                    <option value="on">{t('notifications.typeOn')}</option>
+                    <option value="off">{t('notifications.typeOff')}</option>
+                  </Select>
                 </div>
-                <Select
-                  id={`notification-${key}`}
-                  value={switches[key] ? 'on' : 'off'}
+              ))}
+              <div>
+                <label htmlFor="notification-google-review-url" className="block text-sm font-medium">
+                  {t('notifications.googleReviewUrl')}
+                </label>
+                <Input
+                  id="notification-google-review-url"
+                  type="url"
+                  inputMode="url"
+                  maxLength={500}
+                  placeholder="https://g.page/r/…/review"
+                  value={googleReviewUrl}
                   disabled={save.isPending}
                   onChange={(event) => {
                     save.reset()
-                    setSwitches((value) => ({ ...value, [key]: event.target.value === 'on' }))
+                    setGoogleReviewUrl(event.target.value)
                   }}
-                  className="w-40 shrink-0"
-                >
-                  <option value="on">{t('notifications.typeOn')}</option>
-                  <option value="off">{t('notifications.typeOff')}</option>
-                </Select>
+                />
+                <p className="mt-1 text-xs text-gray-500 dark:text-gray-400">{t('notifications.googleReviewUrlHint')}</p>
               </div>
-            ))}
+            </fieldset>
+
             <div>
-              <label htmlFor="notification-google-review-url" className="block text-sm font-medium">
-                {t('notifications.googleReviewUrl')}
+              <label htmlFor="notification-reminder-time" className="mb-1 block text-sm font-medium">
+                {t('notifications.reminderTime')}
               </label>
               <Input
-                id="notification-google-review-url"
-                type="url"
-                inputMode="url"
-                maxLength={500}
-                placeholder="https://g.page/r/…/review"
-                value={googleReviewUrl}
-                disabled={save.isPending}
+                id="notification-reminder-time"
+                type="time"
+                value={reminderTime}
+                required
                 onChange={(event) => {
                   save.reset()
-                  setGoogleReviewUrl(event.target.value)
+                  setReminderTime(event.target.value)
                 }}
+                className="max-w-xs"
               />
-              <p className="mt-1 text-xs text-gray-500 dark:text-gray-400">{t('notifications.googleReviewUrlHint')}</p>
+              <p className="mt-1 text-xs text-gray-500 dark:text-gray-400">
+                {t('notifications.reminderTimeHint')}{' '}
+                {business?.timezone ? `${t('notifications.timezone')}: ${business.timezone}` : ''}
+              </p>
             </div>
+
+            <div>
+              <label htmlFor="notification-reminder-offsets" className="mb-1 block text-sm font-medium">
+                {t('notifications.reminderOffsets')}
+              </label>
+              <Input
+                id="notification-reminder-offsets"
+                inputMode="numeric"
+                placeholder="24, 2"
+                value={offsets}
+                aria-invalid={parsedOffsets === undefined}
+                aria-describedby="notification-reminder-offsets-hint"
+                onChange={(event) => {
+                  save.reset()
+                  setOffsets(event.target.value)
+                }}
+                className="max-w-xs"
+              />
+              <p id="notification-reminder-offsets-hint"
+                className={`mt-1 text-xs ${parsedOffsets === undefined ? 'text-[var(--tint-red-ink)]' : 'text-gray-500 dark:text-gray-400'}`}>
+                {parsedOffsets === undefined ? t('notifications.reminderOffsetsInvalid') : t('notifications.reminderOffsetsHint')}
+              </p>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-3">
+              <Button
+                type="submit"
+                disabled={save.isPending || !reminderTime || parsedOffsets === undefined || (enabled && !providerReady)}
+              >
+                {save.isPending ? t('common.saving') : t('common.save')}
+              </Button>
+              <span role="status" aria-live="polite" className="text-sm text-[var(--tint-green-ink)]">
+                {save.isSuccess ? t('notifications.saved') : ''}
+              </span>
+            </div>
+            {save.isError && (
+              <p role="alert" className="text-sm text-[var(--tint-red-ink)]">
+                {apiErrorMessage(save.error, t('notifications.saveError'))}
+              </p>
+            )}
           </fieldset>
-
-          <div>
-            <label htmlFor="notification-reminder-time" className="mb-1 block text-sm font-medium">
-              {t('notifications.reminderTime')}
-            </label>
-            <Input
-              id="notification-reminder-time"
-              type="time"
-              value={reminderTime}
-              required
-              onChange={(event) => {
-                save.reset()
-                setReminderTime(event.target.value)
-              }}
-              className="max-w-xs"
-            />
-            <p className="mt-1 text-xs text-gray-500 dark:text-gray-400">
-              {t('notifications.reminderTimeHint')}{' '}
-              {business?.timezone ? `${t('notifications.timezone')}: ${business.timezone}` : ''}
-            </p>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-3">
-            <Button
-              type="submit"
-              disabled={save.isPending || !reminderTime || (enabled && !providerReady)}
-            >
-              {save.isPending ? t('common.saving') : t('common.save')}
-            </Button>
-            <span role="status" aria-live="polite" className="text-sm text-[var(--tint-green-ink)]">
-              {save.isSuccess ? t('notifications.saved') : ''}
-            </span>
-          </div>
-          {save.isError && (
-            <p role="alert" className="text-sm text-[var(--tint-red-ink)]">
-              {apiErrorMessage(save.error, t('notifications.saveError'))}
-            </p>
-          )}
         </form>
       </section>
 
-      <section
+      {!readOnly && <section
         aria-labelledby="notification-test-title"
         className="ui-card rounded-lg p-6"
       >
@@ -377,13 +457,18 @@ export default function NotificationSettings() {
             </pre>
           </div>
         )}
-      </section>
-
-      <MessageTemplatesCard />
-
-      {reviewsOn && <ReviewsCard />}
-
-      <DeliveryLog />
-    </div>
+      </section>}
+    </>
   )
+}
+
+
+/** "24, 2" -> [24, 2] (largest first); "" -> null; anything the api would refuse -> undefined. */
+function parseOffsets(text: string): number[] | null | undefined {
+  const parts = text.split(/[\s,;]+/).filter(Boolean)
+  if (parts.length === 0) return null
+  if (parts.length > 3 || parts.some(part => !/^\d+$/.test(part))) return undefined
+  const hours = parts.map(Number)
+  if (hours.some(h => h < 1 || h > 168) || new Set(hours).size !== hours.length) return undefined
+  return hours.sort((a, b) => b - a)
 }

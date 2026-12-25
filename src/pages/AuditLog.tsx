@@ -6,16 +6,15 @@ import { apiErrorStatus } from '../api/errors'
 import LoadingSpinner from '../components/LoadingSpinner'
 import QueryError from '../components/QueryError'
 import TablePagination from '../components/TablePagination'
-import { INTL_LOCALE } from '../components/booking/intl'
-import { useMyBusiness } from '../hooks/useMyBusiness'
+import { useAuditPeople } from '../components/audit/useAuditPeople'
+import { useAuditText } from '../components/audit/useAuditText'
 import { useTranslation } from '../hooks/useTranslation'
-import { useLabels } from '../i18n/labels'
 import type { TranslationKey } from '../i18n/translations'
 import { useAuthStore } from '../store/authStore'
 import Button from '../ui/Button'
 import Card from '../ui/Card'
 import StatusBadge from '../ui/StatusBadge'
-import type { BusinessAuditEventOut, BusinessAuditEventPage } from '../api/types'
+import type { BusinessAuditEventPage } from '../api/types'
 
 type AuditFilters = {
   action: string
@@ -33,98 +32,12 @@ const EMPTY_FILTERS: AuditFilters = {
   dateTo: '',
 }
 
-const ACTION_KEYS: Record<string, TranslationKey> = {
-  'visit.created': 'audit.action.visitCreated',
-  'visit.updated': 'audit.action.visitUpdated',
-  'visit.moved': 'audit.action.visitMoved',
-  'visit.cancelled': 'audit.action.visitCancelled',
-  'visit.deleted': 'audit.action.visitDeleted',
-  'visit.restored': 'audit.action.visitRestored',
-  'visit.no_show': 'audit.action.visitNoShow',
-  'visit.no_show_reverted': 'audit.action.visitNoShowReverted',
-  'client.no_show_rule_applied': 'audit.action.clientNoShowRule',
-  'client.online_booking_blocked': 'audit.action.clientBookingBlocked',
-  'client.online_booking_unblocked': 'audit.action.clientBookingUnblocked',
-  'visit.repriced': 'audit.action.visitRepriced',
-  'visit.price_corrected': 'audit.action.visitPriceCorrected',
-  'visit.settlement_entry_recorded': 'audit.action.visitSettlementEntryRecorded',
-  'business.legacy_visit_currency_confirmed': 'audit.action.legacyVisitCurrencyConfirmed',
-  'payment.paid': 'audit.action.paymentPaid',
-  'payment.failed': 'audit.action.paymentFailed',
-  'payment.refunded': 'audit.action.paymentRefunded',
-  'questionnaire.submitted': 'audit.action.questionnaireSubmitted',
-  'client.updated': 'audit.action.clientUpdated',
-}
-
 const ENTITY_KEYS: Record<string, TranslationKey> = {
   visit: 'audit.entity.visit',
   payment: 'audit.entity.payment',
   questionnaire: 'audit.entity.questionnaire',
   client: 'audit.entity.client',
   business: 'audit.entity.business',
-}
-
-const ROLE_KEYS: Record<string, TranslationKey> = {
-  admin: 'audit.role.admin',
-  business_owner: 'audit.role.businessOwner',
-  specialist: 'audit.role.specialist',
-  employee: 'audit.role.employee',
-  system: 'audit.role.system',
-  guest: 'audit.role.guest',
-}
-
-const FIELD_KEYS: Record<string, TranslationKey> = {
-  status: 'audit.field.status',
-  date_start: 'audit.field.dateStart',
-  date_end: 'audit.field.dateEnd',
-  service_id: 'audit.field.serviceId',
-  service_name: 'audit.field.serviceName',
-  specialist_id: 'audit.field.specialistId',
-  price: 'audit.field.price',
-  payment_method: 'audit.field.paymentMethod',
-  items: 'audit.field.items',
-  items_count: 'audit.field.itemsCount',
-  full_name: 'audit.field.fullName',
-  birth_date: 'audit.field.birthDate',
-  gender: 'audit.field.gender',
-  contact_phone: 'audit.field.contactPhone',
-  contact_email: 'audit.field.contactEmail',
-  location_lat: 'audit.field.locationLat',
-  location_lon: 'audit.field.locationLon',
-  language: 'audit.field.language',
-  amount: 'audit.field.amount',
-  currency: 'audit.field.currency',
-  provider: 'audit.field.provider',
-  provider_event_id: 'audit.field.providerEventId',
-  refund_id: 'audit.field.refundId',
-  version: 'audit.field.version',
-  fields_count: 'audit.field.fieldsCount',
-  answered_count: 'audit.field.answeredCount',
-  photo_url: 'audit.field.photoUrl',
-  note: 'audit.field.note',
-  currency_snapshot: 'audit.field.currency',
-  correction_id: 'audit.field.correctionId',
-  prior_payment_action: 'audit.field.priorPaymentAction',
-  entry_id: 'audit.field.entryId',
-  kind: 'audit.field.entryKind',
-  updated_visits: 'audit.field.updatedVisits',
-  late_cancel: 'audit.field.lateCancel',
-  no_show_count: 'audit.field.noShowCount',
-  tag_added: 'audit.field.tagAdded',
-  online_booking_blocked: 'audit.field.onlineBookingBlocked',
-}
-
-// Enum values the API stores as codes; anything new still falls back to the raw code.
-const VALUE_KEYS: Record<string, Record<string, TranslationKey>> = {
-  kind: {
-    charge: 'audit.value.charge',
-    manual_receipt: 'audit.value.manualReceipt',
-    manual_refund: 'audit.value.manualRefund',
-  },
-  prior_payment_action: {
-    refund_due: 'audit.value.refundDue',
-    retained: 'audit.value.retained',
-  },
 }
 
 const ACTION_OPTIONS: { value: string; key: TranslationKey; family: string }[] = [
@@ -140,19 +53,29 @@ const ACTION_OPTIONS: { value: string; key: TranslationKey; family: string }[] =
   { value: 'visit.repriced', key: 'audit.action.visitRepriced', family: 'payment' },
   { value: 'visit.price_corrected', key: 'audit.action.visitPriceCorrected', family: 'payment' },
   { value: 'visit.settlement_entry_recorded', key: 'audit.action.visitSettlementEntryRecorded', family: 'payment' },
+  { value: 'visit.tip_changed', key: 'audit.action.visitTipChanged', family: 'payment' },
   {
     value: 'business.legacy_visit_currency_confirmed',
     key: 'audit.action.legacyVisitCurrencyConfirmed',
     family: 'business',
   },
+  { value: 'business.auto_export_sent', key: 'audit.action.autoExportSent', family: 'business' },
+  { value: 'business.owner_added', key: 'audit.action.ownerAdded', family: 'business' },
+  { value: 'business.owner_removed', key: 'audit.action.ownerRemoved', family: 'business' },
+  { value: 'business.super_owner_changed', key: 'audit.action.superOwnerChanged', family: 'business' },
   { value: 'client.updated', key: 'audit.action.clientUpdated', family: 'client' },
   { value: 'client.no_show_rule_applied', key: 'audit.action.clientNoShowRule', family: 'client' },
   { value: 'client.online_booking_blocked', key: 'audit.action.clientBookingBlocked', family: 'client' },
   { value: 'client.online_booking_unblocked', key: 'audit.action.clientBookingUnblocked', family: 'client' },
+  { value: 'client.deposit_required', key: 'audit.action.clientDepositRequired', family: 'client' },
+  { value: 'client.deposit_unrequired', key: 'audit.action.clientDepositUnrequired', family: 'client' },
+  { value: 'client.erased', key: 'audit.action.clientErased', family: 'client' },
   { value: 'payment.paid', key: 'audit.action.paymentPaid', family: 'payment' },
   { value: 'payment.failed', key: 'audit.action.paymentFailed', family: 'payment' },
   { value: 'payment.refunded', key: 'audit.action.paymentRefunded', family: 'payment' },
   { value: 'questionnaire.submitted', key: 'audit.action.questionnaireSubmitted', family: 'questionnaire' },
+  { value: 'questionnaire.viewed', key: 'audit.action.questionnaireViewed', family: 'questionnaire' },
+  { value: 'questionnaire.downloaded', key: 'audit.action.questionnaireDownloaded', family: 'questionnaire' },
 ]
 
 const ENTITY_OPTIONS: { value: string; key: TranslationKey; family: string }[] = [
@@ -163,18 +86,9 @@ const ENTITY_OPTIONS: { value: string; key: TranslationKey; family: string }[] =
   { value: 'business', key: 'audit.entity.business', family: 'business' },
 ]
 
-function scalarText(value: unknown): string {
-  if (value === null || value === undefined || value === '') return '—'
-  if (typeof value === 'boolean') return value ? '✓' : '—'
-  if (typeof value === 'object') return JSON.stringify(value)
-  return String(value)
-}
-
 export default function AuditLog() {
-  const { t, locale } = useTranslation()
-  const { visitStatus } = useLabels()
+  const { t } = useTranslation()
   const { user } = useAuthStore()
-  const { data: business } = useMyBusiness()
   const [page, setPage] = useState(1)
   const [perPage, setPerPage] = useState(20)
   const [draft, setDraft] = useState<AuditFilters>(EMPTY_FILTERS)
@@ -207,92 +121,22 @@ export default function AuditLog() {
     },
   })
 
-  const formatDateTime = (value: string) =>
-    new Intl.DateTimeFormat(INTL_LOCALE[locale], {
-      dateStyle: 'medium',
-      timeStyle: 'short',
-      timeZone: business?.timezone || undefined,
-    }).format(new Date(value))
-
-  const actionLabel = (action: string) => {
-    const key = ACTION_KEYS[action]
-    return key ? t(key) : action
-  }
+  const { names, people } = useAuditPeople(managesBusiness)
+  const { formatDateTime, actionLabel, roleLabel, details } = useAuditText(names)
 
   const entityLabel = (entity: string) => {
     const key = ENTITY_KEYS[entity]
     return key ? t(key) : entity
   }
 
-  const roleLabel = (role: string | null | undefined) => {
-    if (!role) return ''
-    const key = ROLE_KEYS[role]
-    return key ? t(key) : role
-  }
-
-  const fieldLabel = (field: string) => {
-    const key = FIELD_KEYS[field]
-    return key ? t(key) : field
-  }
-
-  const valueText = (key: string, value: unknown): string => {
-    if (key === 'status' && typeof value === 'string') return visitStatus(value)
-    const valueKey = typeof value === 'string' ? VALUE_KEYS[key]?.[value] : undefined
-    if (valueKey) return t(valueKey)
-    if ((key === 'date_start' || key === 'date_end') && typeof value === 'string') {
-      const date = new Date(value)
-      if (!Number.isNaN(date.getTime())) return formatDateTime(value)
-    }
-    if (key.endsWith('_id') && typeof value === 'number') return `#${value}`
-    return scalarText(value)
-  }
-
-  const diffText = (key: string, value: unknown): string => {
-    if (value && typeof value === 'object' && !Array.isArray(value)) {
-      const diff = value as { old?: unknown; new?: unknown }
-      if ('old' in diff || 'new' in diff) {
-        return `${valueText(key, diff.old)} → ${valueText(key, diff.new)}`
-      }
-    }
-    return valueText(key, value)
-  }
-
-  const details = (event: BusinessAuditEventOut): string => {
-    const changes = event.changes
-    if (!changes) return t('audit.noDetails')
-    const parts: string[] = []
-    const fields = changes.fields
-    if (Array.isArray(fields) && fields.length > 0) {
-      const label = event.action.endsWith('.created') ? 'audit.createdFields' : 'audit.fieldsChanged'
-      parts.push(
-        t(label).replace(
-          '{fields}',
-          fields.filter((field): field is string => typeof field === 'string').map(fieldLabel).join(', '),
-        ),
-      )
-    }
-    for (const [key, value] of Object.entries(changes)) {
-      if (key === 'fields' || key === 'items' || key === 'note' || key === 'photo_url') continue
-      // Empty optional values on creation only add noise; a diff with old/new still shows "—".
-      if (value === null || value === undefined || value === '') continue
-      parts.push(`${fieldLabel(key)}: ${diffText(key, value)}`)
-    }
-    return parts.length > 0 ? parts.join(' · ') : t('audit.noDetails')
-  }
-
   const onApply = (event: FormEvent) => {
     event.preventDefault()
     setFormError(null)
-    const actor = draft.actor.trim()
-    if (actor && (!/^\d+$/.test(actor) || Number(actor) < 1)) {
-      setFormError(t('audit.actorInvalid'))
-      return
-    }
     if (draft.dateFrom && draft.dateTo && draft.dateFrom > draft.dateTo) {
       setFormError(t('audit.dateRangeInvalid'))
       return
     }
-    setApplied({ ...draft, actor })
+    setApplied({ ...draft })
     setPage(1)
   }
 
@@ -413,14 +257,14 @@ export default function AuditLog() {
             </label>
             <label className="space-y-1">
               <span className={labelClass}>{t('audit.actor')}</span>
-              <input
-                type="text"
-                inputMode="numeric"
+              <select
                 value={draft.actor}
                 onChange={(event) => setDraft({ ...draft, actor: event.target.value })}
-                placeholder={t('audit.actorPlaceholder')}
                 className={inputClass}
-              />
+              >
+                <option value="">{t('audit.allActors')}</option>
+                {people.map((person) => <option key={person.id} value={String(person.id)}>{person.name}</option>)}
+              </select>
             </label>
             <label className="space-y-1">
               <span className={labelClass}>{t('audit.dateFrom')}</span>

@@ -1,6 +1,6 @@
 import { expect, test, type APIRequestContext, type Locator, type Page } from '@playwright/test'
 import { mkdir } from 'node:fs/promises'
-import { apiPost, apiUrl, field, newOwner, openAs, unique, waitForFormData, type Session } from './helpers'
+import { apiPost, apiUrl, field, newOwner, openAs, unique, waitForFormData, type Session, pickVisitClient } from './helpers'
 
 // Prague is UTC+2 on this synthetic day. A UTC calendar-day filter would drop Early
 // and include Tomorrow, so checking both edges exercises the real business range.
@@ -126,7 +126,7 @@ test('workday filters by Prague day, opens keyboard panels and refreshes after a
   panel = page.getByRole('dialog', { name: 'Edit visit', exact: true })
   await expect(panel).toBeVisible()
   await waitForFormData(page)
-  await expect(field(panel, /^Client/)).toHaveValue(String(data.earlyClientId))
+  await expect(field(panel, /^Client/)).toHaveValue(NAMES.early)
   await expect(field(panel, /^Start Date & Time/)).toHaveValue(`${DAY}T00:30`)
   await page.keyboard.press('Escape')
   await expect(panel).toBeHidden()
@@ -136,7 +136,7 @@ test('workday filters by Prague day, opens keyboard panels and refreshes after a
   panel = page.getByRole('dialog', { name: 'New Visit', exact: true })
   await expect(panel).toBeVisible()
   await waitForFormData(page)
-  await field(panel, /^Client/).selectOption(String(data.newClientId))
+  await pickVisitClient(panel, NAMES.created)
   await field(panel, /^Service$/).selectOption(String(data.serviceId))
   // Selecting the service is asynchronous; once its details are in, the own-name field folds
   // under More options (DES-08) and already carries the service name.

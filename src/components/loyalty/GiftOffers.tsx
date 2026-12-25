@@ -296,7 +296,13 @@ function CertificateDetail({
   )
 }
 
-export default function GiftOffers({ canReverse = false }: { canReverse?: boolean }) {
+/** W58: `canEdit` - add and change offers (a role with "settings: view" only sees them); `showCertificates` - the
+ * sold certificates, which are money */
+export default function GiftOffers({ canReverse = false, canEdit = true, showCertificates = true }: {
+  canReverse?: boolean
+  canEdit?: boolean
+  showCertificates?: boolean
+}) {
   const { t } = useTranslation()
   const currency = useBusinessCurrency()
   const queryClient = useQueryClient()
@@ -332,6 +338,7 @@ export default function GiftOffers({ canReverse = false }: { canReverse?: boolea
   const certificatesQuery = useQuery<GiftCertificateOut[]>({
     queryKey: ['gift-certificates', statusFilter],
     queryFn: ({ signal }) => fetchCertificates(statusFilter, signal),
+    enabled: showCertificates,
   })
 
   const saveOffer = useMutation({
@@ -408,12 +415,14 @@ export default function GiftOffers({ canReverse = false }: { canReverse?: boolea
             <h2 className="text-xl font-bold text-gray-900 dark:text-gray-100">{t('gift.offersTitle')}</h2>
             <p className="mt-1 text-sm text-gray-600 dark:text-gray-400">{t('gift.offersSubtitle')}</p>
           </div>
-          <Button
-            type="button"
-            onClick={openCreate}
-          >
-            {t('gift.addOffer')}
-          </Button>
+          {canEdit && (
+            <Button
+              type="button"
+              onClick={openCreate}
+            >
+              {t('gift.addOffer')}
+            </Button>
+          )}
         </div>
 
         <div className="mt-4 rounded-lg border border-gray-200 p-4 dark:border-gray-700">
@@ -492,7 +501,7 @@ export default function GiftOffers({ canReverse = false }: { canReverse?: boolea
                     <dt className="text-gray-500 dark:text-gray-400">{t('gift.validityDays')}</dt>
                     <dd className="text-right font-medium">{offer.validity_days}</dd>
                   </dl>
-                  <div className="mt-3 flex flex-wrap gap-2">
+                  {canEdit && <div className="mt-3 flex flex-wrap gap-2">
                     <button
                       type="button"
                       onClick={() => openEdit(offer)}
@@ -508,7 +517,7 @@ export default function GiftOffers({ canReverse = false }: { canReverse?: boolea
                     >
                       {offer.is_active ? t('gift.inactive') : t('gift.active')}
                     </button>
-                  </div>
+                  </div>}
                 </li>
               ))}
             </ul>
@@ -516,6 +525,7 @@ export default function GiftOffers({ canReverse = false }: { canReverse?: boolea
         </div>
       </section>
 
+      {showCertificates && (
       <section className="ui-card rounded-lg p-6">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
@@ -607,6 +617,7 @@ export default function GiftOffers({ canReverse = false }: { canReverse?: boolea
           </div>
         )}
       </section>
+      )}
 
       {draft && (
         <Modal

@@ -23,11 +23,19 @@ const page = (items: Schema<'PlatformSalonStats'>[]): Schema<'PlatformStatsOut'>
     ai_failed: 1, files: 4, file_bytes: 3 * 1024 * 1024, errors: 3 },
 })
 
+// the growth card asks for its own numbers (XT-1154)
+const growth: Schema<'PlatformGrowthOut'> = {
+  days: 30, signups: [], signups_total: 0, trials_started: 0, trials_ended: 0, trials_converted: 0, conversion_rate: null,
+  new_paying: 0, active_paying: 0, churned: 0, churn_rate: null, revenue: [],
+}
+
 beforeEach(() => {
   vi.clearAllMocks(); resetStores(); signIn({ id: 1, role: 'admin' })
   const stats = page([row({}), row({ business_id: 2, name: 'Demo salon', is_demo: true, errors: 0 })])
   // the page also asks for transfer invoices waiting for the money; none here
-  vi.mocked(api.get).mockImplementation(async (url) => ({ data: url === '/platform/invoices/unpaid' ? [] : stats }))
+  vi.mocked(api.get).mockImplementation(async (url) => ({
+    data: url === '/platform/invoices/unpaid' ? [] : url === '/platform/growth' ? growth : stats,
+  }))
 })
 
 it('lists every salon with its load for the period', async () => {

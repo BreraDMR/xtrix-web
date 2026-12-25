@@ -23,6 +23,7 @@ import type { TranslationKey } from '../../i18n/translations'
 import Button from '../../ui/Button'
 import Card from '../../ui/Card'
 import { CLIENT_FIELDS_KEY } from '../business/clientFields'
+import CatalogImport from './CatalogImport'
 
 const MAX_FILE_BYTES = 10 * 1024 * 1024
 const ROWS_PER_PAGE = 50
@@ -37,6 +38,7 @@ const TARGETS: {
   visit?: boolean
 }[] = [
   { key: 'full_name', label: 'importWizard.target.fullName', required: true },
+  { key: 'last_name', label: 'importWizard.target.lastName' },
   { key: 'phone', label: 'importWizard.target.phone' },
   { key: 'email', label: 'importWizard.target.email' },
   // extra numbers of the same client, all optional
@@ -47,12 +49,16 @@ const TARGETS: {
   { key: 'birth_date', label: 'importWizard.target.birthDate' },
   { key: 'gender', label: 'importWizard.target.gender' },
   { key: 'language', label: 'importWizard.target.language' },
+  { key: 'client_note', label: 'importWizard.target.clientNote' },
+  { key: 'client_tags', label: 'importWizard.target.clientTags' },
   { key: 'visit_date', label: 'importWizard.target.visitDate', visit: true },
   { key: 'visit_service', label: 'importWizard.target.visitService', visit: true },
   { key: 'visit_specialist', label: 'importWizard.target.visitSpecialist', visit: true },
   { key: 'visit_price', label: 'importWizard.target.visitPrice', visit: true },
   { key: 'visit_status', label: 'importWizard.target.visitStatus', visit: true },
   { key: 'visit_payment_method', label: 'importWizard.target.visitPaymentMethod', visit: true },
+  { key: 'visit_duration', label: 'importWizard.target.visitDuration', visit: true },
+  { key: 'visit_note', label: 'importWizard.target.visitNote', visit: true },
 ]
 
 const STATUS_KEYS: Record<string, TranslationKey> = {
@@ -88,6 +94,10 @@ const ERROR_KEYS: Record<string, TranslationKey> = {
   invalid_date: 'importWizard.error.invalidDate',
   invalid_choice: 'importWizard.error.invalidChoice',
   invalid_price: 'importWizard.error.invalidPrice',
+  invalid_duration: 'importWizard.error.invalidDuration',
+  too_many_services: 'importWizard.error.tooManyServices',
+  invalid_tag: 'importWizard.error.invalidTag',
+  too_many_tags: 'importWizard.error.tooManyTags',
   ambiguous_match: 'importWizard.error.ambiguousMatch',
   contact_conflict: 'importWizard.error.contactConflict',
   unknown_specialist: 'importWizard.error.unknownSpecialist',
@@ -305,6 +315,9 @@ export default function ImportWizard() {
           </Card>
         </>
       )}
+
+      {/* services, products, staff and balances (R8) - a simpler path than the client wizard */}
+      {!batchId && <CatalogImport />}
     </div>
   )
 }
@@ -442,12 +455,19 @@ function BatchPanel({ batchId, onClose }: { batchId: number; onClose: () => void
 
 type ClientField = Schema<'ClientFieldOut'>
 
+function hasVisits(mapping: Record<string, string>): boolean {
+  return Object.entries(mapping).some(([target, column]) => target.startsWith('visit_') && !!column)
+}
+
 function MappingPanel({ batch, onBatch }: { batch: ImportBatch; onBatch: (batch: ImportBatch) => void }) {
   const { t } = useTranslation()
   const [mapping, setMapping] = useState<Record<string, string>>(
     () => batch.mapping ?? batch.suggested_mapping ?? {},
   )
-  const [policy, setPolicy] = useState<DuplicatePolicy>(batch.duplicate_policy)
+  // null until the owner picks one: a row of a file with visits is a visit, and "skip" would lose the history of
+  // everybody already known, so such a file starts at "update"
+  const [chosenPolicy, setPolicy] = useState<DuplicatePolicy | null>(null)
+  const policy = chosenPolicy ?? (batch.preview_version === 0 && hasVisits(mapping) ? 'update' : batch.duplicate_policy)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
   // the salon's own client fields (D1.3) are extra targets "field:<id>"
@@ -460,7 +480,7 @@ function MappingPanel({ batch, onBatch }: { batch: ImportBatch; onBatch: (batch:
 
   useEffect(() => {
     setMapping(batch.mapping ?? batch.suggested_mapping ?? {})
-    setPolicy(batch.duplicate_policy)
+    setPolicy(null)
   }, [batch.id, batch.mapping, batch.suggested_mapping, batch.duplicate_policy])
 
   const setTarget = (target: string, column: string) => {
@@ -581,6 +601,7 @@ function MappingPanel({ batch, onBatch }: { batch: ImportBatch; onBatch: (batch:
           </select>
         </label>
       </div>
+      <SkipHistoryHint policy={policy} mapping={mapping} />
       {error && <p role="alert" className="mt-3 rounded-md bg-[var(--tint-red)] p-3 text-sm text-[var(--tint-red-ink)]">{error}</p>}
       <div className="mt-4">
         <Button onClick={onPreview} disabled={busy}>
@@ -663,6 +684,10 @@ function PreviewPanel({
       const code = apiErrorCode(err)
       if (code === 'import_preview_outdated') {
         setError(t('importWizard.outdated'))
+        await onOutdated()
+      } else if (code === 'import_currency_changed') {
+        // R27: the preview priced the visits in the old currency; the api says so in the owner's language
+        setError(apiErrorMessage(err, t('importWizard.outdated')))
         await onOutdated()
       } else {
         setError(apiErrorMessage(err, t('importWizard.confirmError')))
@@ -756,6 +781,7 @@ function PreviewPanel({
         </div>
       </div>
 
+      <SkipHistoryHint policy={policy} mapping={batch.mapping ?? {}} />
       {error && <p role="alert" className="mt-3 rounded-md bg-[var(--tint-red)] p-3 text-sm text-[var(--tint-red-ink)]">{error}</p>}
 
       <div className="mt-4 overflow-x-auto rounded-lg border border-slate-200 dark:border-gray-700">
@@ -941,11 +967,23 @@ function ResultPanel({ batch, onClose }: { batch: ImportBatch; onClose: () => vo
   )
 }
 
+// "Skip the row" skips the visit too: a history file loaded after the clients would lose their visits
+function SkipHistoryHint({ policy, mapping }: { policy: DuplicatePolicy; mapping: Record<string, string> }) {
+  const { t } = useTranslation()
+  if (policy !== 'skip' || !hasVisits(mapping)) return null
+  return (
+    <p className="mt-3 rounded-md bg-[var(--tint-amber)] p-3 text-sm text-[var(--tint-amber-ink)]">
+      {t('importWizard.skipLosesVisits')}
+    </p>
+  )
+}
+
 function rowDetails(row: ImportRow, batch: ImportBatch, t: (key: TranslationKey) => string): string {
   const parts: string[] = []
   if (row.client?.full_name) parts.push(row.client.full_name)
   if (row.client?.phone) parts.push(row.client.phone)
   if (row.client?.email) parts.push(row.client.email)
+  if (row.client?.tags?.length) parts.push(row.client.tags.join(', '))
   if (row.visit) {
     const when = new Intl.DateTimeFormat(undefined, {
       dateStyle: 'medium',
@@ -956,8 +994,12 @@ function rowDetails(row: ImportRow, batch: ImportBatch, t: (key: TranslationKey)
     const price = row.visit.price !== null && row.visit.price !== undefined
       ? ` · ${row.visit.price} ${batch.currency}`
       : ''
-    parts.push(`${when} · ${service}${price}`)
+    const length = row.visit.duration_minutes
+      ? ` · ${t('importWizard.minutes').replace('{minutes}', String(row.visit.duration_minutes))}`
+      : ''
+    parts.push(`${when} · ${service}${price}${length}`)
     if (row.visit.creates_service) parts.push(t('importWizard.createsService'))
+    if (row.visit.exists) parts.push(t('importWizard.visitExists'))
   }
   return parts.join(' · ') || '—'
 }

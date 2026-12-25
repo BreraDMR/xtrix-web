@@ -4,6 +4,7 @@ import userEvent from '@testing-library/user-event'
 import VisitForm from '../components/VisitForm'
 import api from '../api/client'
 import { renderWithProviders, resetStores, routes, signIn } from '../test/render'
+import { pickVisitClient, visitClientField, visitClientsLoaded } from '../test/visitClient'
 
 vi.mock('../api/client', () => ({ default: { get: vi.fn(), post: vi.fn(), put: vi.fn() } }))
 
@@ -19,8 +20,7 @@ const table = {
 }
 
 async function pickClient() {
-  const option = await screen.findByRole('option', { name: 'Jana Nováková' })
-  await userEvent.selectOptions(option.closest('select')!, option)
+  await pickVisitClient('Jana Nováková')
 }
 
 describe('VisitForm layout', () => {
@@ -33,17 +33,17 @@ describe('VisitForm layout', () => {
 
   it('ties every frequent field to its label', async () => {
     renderWithProviders(<VisitForm onSuccess={() => {}} onCancel={() => {}} />)
-    await screen.findByRole('option', { name: 'Jana Nováková' })
-    expect(screen.getByLabelText(/^Client/)).toBeInstanceOf(HTMLSelectElement)
+    await visitClientsLoaded()
+    expect(screen.getByLabelText(/^Client/)).toBe(visitClientField())
     expect(screen.getByLabelText(/^Service$/)).toBeInstanceOf(HTMLSelectElement)
     expect(screen.getByLabelText(/^Start Date & Time/)).toHaveAttribute('type', 'datetime-local')
     expect(screen.getByLabelText(/^End Date & Time/)).toHaveAttribute('type', 'datetime-local')
     expect(screen.getByLabelText(/^Price/)).toHaveAttribute('type', 'number')
     expect(screen.getByLabelText(/^Status/)).toBeInstanceOf(HTMLSelectElement)
     expect(screen.getByLabelText('Notes')).toBeInstanceOf(HTMLTextAreaElement)
-    // the client source switch says which one is on
-    expect(screen.getByRole('button', { name: 'Client List' })).toHaveAttribute('aria-pressed', 'true')
-    expect(screen.getByRole('button', { name: 'Search Client' })).toHaveAttribute('aria-pressed', 'false')
+    // the client field is one combobox that says whether its suggestions are open
+    expect(visitClientField()).toHaveAttribute('aria-autocomplete', 'list')
+    expect(visitClientField()).toHaveAttribute('aria-expanded', 'false')
   })
 
   it('keeps gift certificate and points behind More options until asked', async () => {
@@ -62,7 +62,7 @@ describe('VisitForm layout', () => {
 
   it('shows the custom name up front for a free visit and folds it away once a catalogue service is picked', async () => {
     renderWithProviders(<VisitForm onSuccess={() => {}} onCancel={() => {}} />)
-    await screen.findByRole('option', { name: 'Jana Nováková' })
+    await visitClientsLoaded()
     // no service, no client: nothing rare to offer, the free name is the visit's name
     expect(screen.getByLabelText(/^Service Name/)).toBeInTheDocument()
     expect(screen.queryByRole('button', { name: /More options/ })).not.toBeInTheDocument()
@@ -101,7 +101,7 @@ describe('VisitForm layout', () => {
 
   it('points a missing client at the client field', async () => {
     renderWithProviders(<VisitForm onSuccess={() => {}} onCancel={() => {}} />)
-    await screen.findByRole('option', { name: 'Jana Nováková' })
+    await visitClientsLoaded()
     await userEvent.click(screen.getByRole('button', { name: /create visit/i }))
     expect(await screen.findByRole('alert')).toHaveTextContent('Select client...')
     expect(screen.getByLabelText(/^Client/)).toHaveAttribute('aria-invalid', 'true')

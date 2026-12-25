@@ -1,9 +1,7 @@
 
 
-import jsPDF from 'jspdf'
-import autoTable from 'jspdf-autotable'
-import * as XLSX from 'xlsx'
-import html2canvas from 'html2canvas'
+import type { jsPDF as PdfDoc } from 'jspdf'
+// jspdf, xlsx and html2canvas are large; they load only when someone exports (W12).
 import { cellText, type ExportColumn } from './columns'
 
 export type { ExportColumn }
@@ -31,6 +29,7 @@ export async function exportToPDF<T extends object>(
   options: ExportOptions<T>
 ): Promise<void> {
   const { data, columns, filename, title } = options
+  const [{ default: jsPDF }, { default: autoTable }] = await Promise.all([import('jspdf'), import('jspdf-autotable')])
   const doc = new jsPDF()
 
   if (title) {
@@ -64,13 +63,14 @@ export async function exportToPDF<T extends object>(
 
   if (options.includeCharts && options.chartSelectors) {
     // jspdf-autotable sticks this onto the doc, its typings don't declare it
-    let currentY = (doc as jsPDF & { lastAutoTable: { finalY: number } }).lastAutoTable.finalY + 20
+    let currentY = (doc as PdfDoc & { lastAutoTable: { finalY: number } }).lastAutoTable.finalY + 20
 
     for (const selector of options.chartSelectors) {
       const element = document.querySelector(selector) as HTMLElement
       if (element) {
         try {
-          const canvas = await html2canvas(element, {
+          const { default: html2canvas } = await import('html2canvas')
+    const canvas = await html2canvas(element, {
             backgroundColor: '#ffffff',
             scale: 2,
           })
@@ -96,10 +96,11 @@ export async function exportToPDF<T extends object>(
 }
 
 
-export function exportToExcel<T extends object>(
+export async function exportToExcel<T extends object>(
   options: ExportOptions<T>
-): void {
+): Promise<void> {
   const { data, columns, filename } = options
+  const XLSX = await import('xlsx')
 
   const worksheetData: unknown[][] = []
 
@@ -134,6 +135,7 @@ export async function exportChartToImage(
   }
 
   try {
+    const { default: html2canvas } = await import('html2canvas')
     const canvas = await html2canvas(element, {
       backgroundColor: '#ffffff',
       scale: 2,
@@ -199,7 +201,7 @@ export async function exportData<T extends object>(
       await exportToPDF(options)
       break
     case 'excel':
-      exportToExcel(options)
+      await exportToExcel(options)
       break
     case 'csv': {
       const { exportTableToCSV } = await import('./table')

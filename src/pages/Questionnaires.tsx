@@ -8,7 +8,9 @@ import EmptyState from '../components/EmptyState'
 import LoadingSpinner from '../components/LoadingSpinner'
 import QueryError from '../components/QueryError'
 import TemplateEditor from '../components/questionnaires/TemplateEditor'
+import { useMyPermissions } from '../hooks/useMyPermissions'
 import { useTranslation } from '../hooks/useTranslation'
+import { useAuthStore } from '../store/authStore'
 import type { QuestionnaireTemplateOut, ServiceOut } from '../api/types'
 import Button from '../ui/Button'
 import StatusBadge from '../ui/StatusBadge'
@@ -19,6 +21,11 @@ export default function Questionnaires() {
   const { t } = useTranslation()
   const queryClient = useQueryClient()
   const [editor, setEditor] = useState<EditorState>(null)
+  const { user } = useAuthStore()
+  // W60: staff reach this screen through a role; "settings: view" reads the templates, only "edit" changes them
+  const isStaff = user?.role === 'employee' || (user?.role === 'specialist' && !!user.employer_id)
+  const myPermissions = useMyPermissions(user?.id, isStaff).data
+  const canEdit = !isStaff || myPermissions?.sections.settings === 'edit'
 
   const questionnaires = useQuery<QuestionnaireTemplateOut[]>({
     queryKey: ['questionnaires'],
@@ -63,9 +70,9 @@ export default function Questionnaires() {
 
   return (
     <div>
-      <div className="mb-6 flex items-center justify-between gap-3">
+      <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
         <h1 className="page-title">{t('questionnaires.title')}</h1>
-        {editor === null && (
+        {editor === null && canEdit && (
           <Button
             onClick={() => setEditor('new')}
           >
@@ -84,6 +91,8 @@ export default function Questionnaires() {
             services={services.data ?? []}
             onChanged={() => {
               void queryClient.invalidateQueries({ queryKey: ['questionnaires'] })
+              // publishing or rebinding changes which visits offer a link
+              void queryClient.invalidateQueries({ queryKey: ['questionnaire-availability'] })
             }}
             onClose={() => setEditor(null)}
           />
@@ -94,13 +103,13 @@ export default function Questionnaires() {
             icon={<LuClipboardList className="h-10 w-10" />}
             title={t('questionnaires.emptyTitle')}
             description={t('questionnaires.emptyDescription')}
-            action={
+            action={canEdit ? (
               <Button
                 onClick={() => setEditor('new')}
               >
                 {t('questionnaires.new')}
               </Button>
-            }
+            ) : undefined}
           />
         </div>
       ) : (
@@ -164,9 +173,11 @@ export default function Questionnaires() {
                       {new Date(template.updated_at).toLocaleDateString()}
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500 dark:text-gray-400">
-                      <button onClick={() => setEditor(template)} className="text-[var(--workspace-accent)] hover:text-[var(--workspace-accent-hover)]">
-                        {t('common.edit')}
-                      </button>
+                      {canEdit && (
+                        <button onClick={() => setEditor(template)} className="text-[var(--workspace-accent)] hover:text-[var(--workspace-accent-hover)]">
+                          {t('common.edit')}
+                        </button>
+                      )}
                     </td>
                   </tr>
                 ))}

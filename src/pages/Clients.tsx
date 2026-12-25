@@ -6,7 +6,7 @@ import Card from '../ui/Card'
 import QueryError from '../components/QueryError'
 import ContextHint from '../components/onboarding/ContextHint'
 import { useState, useEffect } from 'react'
-import { useSearchParams } from 'react-router-dom'
+import { Link, useSearchParams } from 'react-router-dom'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import api from '../api/client'
 import ClientForm from '../components/ClientForm'
@@ -19,7 +19,7 @@ import ClientWorkspace from '../components/clients/ClientWorkspace'
 import SidePanel from '../ui/SidePanel'
 import { useWorkspaceAccessContext } from '../hooks/useWorkspaceAccess'
 import ImportClientsModal from '../components/ImportClientsModal'
-import { LuChevronRight, LuDownload, LuUpload, LuUserPlus, LuUsers, LuWallet } from 'react-icons/lu'
+import { LuChevronRight, LuDownload, LuTags, LuUpload, LuUserPlus, LuUsers, LuWallet } from 'react-icons/lu'
 import StatTile from '../ui/StatTile'
 import Avatar from '../ui/Avatar'
 import { useTranslation } from '../hooks/useTranslation'
@@ -28,11 +28,18 @@ import { CURRENCY_SYMBOLS, formatCurrency, type Currency } from '../utils/curren
 import { SortConfig } from '../utils/table'
 import type { ClientListItemOut, ClientListLoyalty, ClientPage, Schema } from '../api/types'
 import { showDay, today } from '../utils/dates'
+import { useLocaleStore } from '../store/localeStore'
+import { INTL_LOCALE } from '../components/booking/intl'
 import { allPages } from '../api/allPages'
+import { canImportData } from '../utils/importAccess'
 import { useAuthStore } from '../store/authStore'
+import { useClientEditing } from '../hooks/useClientEditing'
+import { useMyPermissions } from '../hooks/useMyPermissions'
 import ClientFieldFilter from '../components/clients/ClientFieldFilter'
 import ClientTagBulk from '../components/clients/ClientTagBulk'
+import ClientTaskBulk from '../components/clients/ClientTaskBulk'
 import ClientDuplicates from '../components/clients/ClientDuplicates'
+import ClientTagsCard from '../components/business/ClientTagsCard'
 import ClientTagFilter from '../components/clients/ClientTagFilter'
 import { ClientSegmentPicker, SavedSegments } from '../components/clients/ClientSegments'
 import type { SegmentFilters } from '../components/clients/segmentQueries'
@@ -41,7 +48,7 @@ import { useFeatureOn } from '../hooks/useFeatures'
 type Client = ClientListItemOut
 
 // the columns the directory can sort by; anything else in the URL falls back to the default order
-const SORT_KEYS = ['full_name', 'contact_phone', 'contact_email'] as const
+const SORT_KEYS = ['full_name', 'contact_phone', 'contact_email', 'last_visit_at', 'visits_count'] as const
 type SortKey = typeof SORT_KEYS[number]
 
 function sortFromUrl(params: URLSearchParams): SortConfig<Client> {
@@ -107,7 +114,14 @@ export default function Clients() {
   const fieldsOn = useFeatureOn('client_fields')
   const { t } = useTranslation()
   const access = useWorkspaceAccessContext()
-  const canEdit = !access || access.crm_mode === 'full'
+  const user = useAuthStore(state => state.user)
+  // W63: a staff role (not the old checkboxes) with "clients: edit" merges duplicates too
+  const isStaff = user?.role === 'employee' || (user?.role === 'specialist' && !!user?.employer_id)
+  const myPermissions = useMyPermissions(user?.id, isStaff).data
+  const keepsClients = isStaff && !!myPermissions?.role && myPermissions.sections.clients === 'edit'
+  // XT-1161: staff add and change clients only when their role (or the old checkbox) says "clients: edit",
+  // as on the client card - the api refused the rest only after the whole form was filled in
+  const canEdit = useClientEditing()
   const [searchParams, setSearchParams] = useSearchParams()
   const perPageOptions = [10, 20, 50, 100]
 
@@ -126,6 +140,9 @@ export default function Clients() {
   const [segmentFilter, setSegmentFilter] = useState(() => searchParams.get('segment') ?? '')
   // clients ticked for a bulk tag change (D2); only those still on the page count
   const [selected, setSelected] = useState<number[]>([])
+  // completed visits in this salon (W42); the day as the person's browser sees it
+  const locale = useLocaleStore((state) => state.locale)
+  const visitDay = new Intl.DateTimeFormat(INTL_LOCALE[locale], { dateStyle: 'medium' })
   const [sortConfig, setSortConfig] = useState<SortConfig<Client>>(() => sortFromUrl(searchParams))
   const [currentPage, setCurrentPage] = useState(() => {
     const page = Number(searchParams.get('page'))
@@ -139,6 +156,7 @@ export default function Clients() {
   const [showImportModal, setShowImportModal] = useState(false)
   const [showExport, setShowExport] = useState(false)
   const [showDuplicates, setShowDuplicates] = useState(false)
+  const [showTags, setShowTags] = useState(false)
   const queryClient = useQueryClient()
 
   useEffect(() => {
@@ -168,10 +186,15 @@ export default function Clients() {
   useEffect(() => {
     if (!canEdit) { setShowForm(false); setShowImportModal(false) }
   }, [canEdit])
+  // XT-1207: "New client" from the header search lands here as ?new=1 and opens the form once rights are known
+  const [wantsNew, setWantsNew] = useState(() => searchParams.get('new') === '1')
+  useEffect(() => { if (searchParams.get('new') === '1') setWantsNew(true) }, [searchParams])
+  useEffect(() => {
+    if (wantsNew && canEdit) { setShowForm(true); setWantsNew(false) }
+  }, [wantsNew, canEdit])
   const canExport = access === undefined || !!access?.can_export
 
   const identity = useAuthStore(state => state.sessionRevision)
-  const user = useAuthStore(state => state.user)
   const filters = {
     q: searchQuery || undefined,
     gender: genderFilter || undefined,
@@ -241,12 +264,16 @@ export default function Clients() {
     queryClient.invalidateQueries({ queryKey: ['clients-statistics'] })
   }
 
+  const mergesDuplicates = (user?.role === 'business_owner' && !user?.employer_id) || keepsClients
   const moreActions: ActionMenuItem[] = [
     ...(canEdit ? [{ key: 'import', label: t('import.title'), icon: LuUpload, onSelect: () => setShowImportModal(true) }] : []),
     ...(canExport && totalItems > 0 ? [{ key: 'export', label: t('common.export'), icon: LuDownload, onSelect: () => setShowExport(true) }] : []),
-    // merging rewrites the salon's records: the owner's call (the api checks it too)
-    ...(canEdit && user?.role === 'business_owner' && !user?.employer_id
+    // merging rewrites the salon's records: the owner's call or a role's (the api checks it too)
+    ...(canEdit && mergesDuplicates
       ? [{ key: 'duplicates', label: t('clientDuplicates.title'), icon: LuUsers, onSelect: () => setShowDuplicates(true) }] : []),
+    // W64: the owner keeps the salon tags on the business page; staff whose role edits clients - here
+    ...(canEdit && keepsClients
+      ? [{ key: 'tags', label: t('clientTags.title'), icon: LuTags, onSelect: () => setShowTags(true) }] : []),
   ]
 
   const handleEdit = (id: number) => {
@@ -293,6 +320,10 @@ export default function Clients() {
 
       {showDuplicates && <SidePanel title={t('clientDuplicates.title')} onClose={() => setShowDuplicates(false)} fallbackFocusId="client-directory-search">
         <ClientDuplicates />
+      </SidePanel>}
+
+      {showTags && <SidePanel title={t('clientTags.title')} onClose={() => setShowTags(false)} fallbackFocusId="client-directory-search">
+        <ClientTagsCard inPanel />
       </SidePanel>}
 
       {selectedId !== null && <SidePanel title={t('clientWorkspace.record')} onClose={() => setSelectedId(null)} fallbackFocusId="client-directory-search">
@@ -439,6 +470,8 @@ export default function Clients() {
           </div>
         {canEdit && <ClientTagBulk clientIds={selectedOnPage} onDone={() => setSelected([])}
           filters={savedFilters as Record<string, unknown>} total={totalItems} />}
+        {canEdit && <ClientTaskBulk clientIds={selectedOnPage}
+          filters={savedFilters as Record<string, unknown>} total={totalItems} />}
         <div className="overflow-x-auto">
           <table className="w-full table-fixed divide-y divide-[var(--workspace-line)]">
             <thead className="bg-[var(--workspace-bg)]">
@@ -470,6 +503,20 @@ export default function Clients() {
                   currentSort={sortConfig}
                   onSort={handleSort}
                   className="px-4 sm:px-5 hidden md:table-cell"
+                />
+                <TableSortHeader
+                  columnKey="last_visit_at"
+                  label={t('clients.lastVisit')}
+                  currentSort={sortConfig}
+                  onSort={handleSort}
+                  className="px-4 sm:px-5 hidden md:table-cell md:w-[16%]"
+                />
+                <TableSortHeader
+                  columnKey="visits_count"
+                  label={t('clients.visitsCount')}
+                  currentSort={sortConfig}
+                  onSort={handleSort}
+                  className="px-4 sm:px-5 hidden lg:table-cell lg:w-[10%]"
                 />
                 <th className="px-4 sm:px-5 py-3 text-left text-xs font-medium uppercase text-[var(--workspace-muted)] hidden lg:table-cell lg:w-[12%]">
                   {t('loyalty.points')}
@@ -508,6 +555,12 @@ export default function Clients() {
                   <td className="px-4 sm:px-5 py-2 truncate text-sm text-[var(--workspace-muted)] hidden md:table-cell">
                     {client.contact_email || '-'}
                   </td>
+                  <td data-last-visit className="px-4 sm:px-5 py-2 truncate text-sm tabular-nums text-[var(--workspace-muted)] hidden md:table-cell">
+                    {client.last_visit_at ? visitDay.format(new Date(client.last_visit_at)) : '—'}
+                  </td>
+                  <td data-visits-count className="px-4 sm:px-5 py-2 text-sm tabular-nums text-[var(--workspace-muted)] hidden lg:table-cell">
+                    {client.visits_count ?? 0}
+                  </td>
                   <td className="px-4 sm:px-5 py-2 text-sm text-[var(--workspace-muted)] hidden lg:table-cell">
                     <ClientLoyaltyBalance loyalty={client.loyalty} />
                   </td>
@@ -520,11 +573,21 @@ export default function Clients() {
           {/* states sit outside the table: a colSpan over columns hidden on a phone squeezed the name column */}
           {isError ? <QueryError retry={refetch} />
             : isLoading ? <div className="py-8"><LoadingSpinner /></div>
-              : paginatedData.length === 0 && (
-                <p className="px-4 py-4 text-center text-[var(--workspace-muted)] sm:px-5">
-                  {searchQuery || genderFilter || attendanceFilter || tagFilter || segmentFilter ? t('clients.noClientsMatch') : t('clients.noClientsFound')}
-                </p>
-              )}
+              : paginatedData.length === 0 && (searchQuery || genderFilter || attendanceFilter || tagFilter || segmentFilter || fieldFilter ? (
+                <p className="px-4 py-4 text-center text-[var(--workspace-muted)] sm:px-5">{t('clients.noClientsMatch')}</p>
+              ) : (
+                // an empty salon: say what to do, not just "nothing found"
+                <div className="px-4 py-8 text-center sm:px-5">
+                  <p className="font-semibold">{t('clients.emptyTitle')}</p>
+                  <p className="mx-auto mt-1 max-w-md text-sm text-[var(--workspace-muted)]">{t('clients.emptyBody')}</p>
+                  {canEdit && (
+                    <div className="mt-4 flex flex-wrap justify-center gap-2">
+                      <Button onClick={() => { setEditingId(undefined); setShowForm(true) }}>{t('onboarding.hint.clients.cta')}</Button>
+                      {canImportData(user) && <Link to="/app/import" className="ui-button ui-button-secondary">{t('onboarding.import.cta')}</Link>}
+                    </div>
+                  )}
+                </div>
+              ))}
         </div>
         {totalPages > 1 ? (
           <TablePagination

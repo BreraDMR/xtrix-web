@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useId } from 'react'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import api from '../api/client'
 import { apiErrorMessage } from '../api/errors'
@@ -30,6 +30,7 @@ interface SpecialistProfileData {
 
 
 export default function SpecialistProfile() {
+  const fid = useId()
   const { t, locale } = useTranslation()
   const labels = useLabels()
   const { user } = useAuthStore()
@@ -63,7 +64,7 @@ export default function SpecialistProfile() {
       queryClient.invalidateQueries({ queryKey: ['specialist-profile'] })
       setIsEditing(false)
     } catch (err) {
-      setError(apiErrorMessage(err, 'Failed to update profile'))
+      setError(apiErrorMessage(err, t('specialistProfile.saveError')))
     } finally {
       setLoading(false)
     }
@@ -137,11 +138,11 @@ export default function SpecialistProfile() {
           <h2 className="text-lg font-semibold mb-4">{t('specialistProfile.basicInfo')}</h2>
           <div className="grid grid-cols-2 gap-4">
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1 dark:text-gray-300">
+              <label htmlFor={`${fid}-specialistType`} className="block text-sm font-medium text-gray-700 mb-1 dark:text-gray-300">
                 {t('specialistProfile.specialistType')}
               </label>
               {isEditing ? (
-                <input
+                <input id={`${fid}-specialistType`}
                   type="text"
                   value={formData.specialist_type || ''}
                   disabled
@@ -170,9 +171,10 @@ export default function SpecialistProfile() {
 
         {}
         <div>
-          <h2 className="text-lg font-semibold mb-4">{t('specialistProfile.specialization')}</h2>
+          <h2 id={`${fid}-specialization`} className="text-lg font-semibold mb-4">{t('specialistProfile.specialization')}</h2>
           {isEditing ? (
             <textarea
+              aria-labelledby={`${fid}-specialization`}
               value={formData.specialization || ''}
               onChange={(e) => setFormData({ ...formData, specialization: e.target.value })}
               rows={3}
@@ -189,11 +191,11 @@ export default function SpecialistProfile() {
           <h2 className="text-lg font-semibold mb-4">{t('specialistProfile.experience')}</h2>
           <div className="grid grid-cols-3 gap-4">
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1 dark:text-gray-300">
+              <label htmlFor={`${fid}-experienceYears`} className="block text-sm font-medium text-gray-700 mb-1 dark:text-gray-300">
                 {t('specialistProfile.experienceYears')}
               </label>
               {isEditing ? (
-                <input
+                <input id={`${fid}-experienceYears`}
                   type="number"
                   min="0"
                   max="100"
@@ -213,11 +215,11 @@ export default function SpecialistProfile() {
               )}
             </div>
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1 dark:text-gray-300">
+              <label htmlFor={`${fid}-education`} className="block text-sm font-medium text-gray-700 mb-1 dark:text-gray-300">
                 {t('specialistProfile.education')}
               </label>
               {isEditing ? (
-                <textarea
+                <textarea id={`${fid}-education`}
                   value={formData.education || ''}
                   onChange={(e) => setFormData({ ...formData, education: e.target.value })}
                   rows={2}
@@ -229,11 +231,11 @@ export default function SpecialistProfile() {
               )}
             </div>
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1 dark:text-gray-300">
+              <label htmlFor={`${fid}-certifications`} className="block text-sm font-medium text-gray-700 mb-1 dark:text-gray-300">
                 {t('specialistProfile.certifications')}
               </label>
               {isEditing ? (
-                <textarea
+                <textarea id={`${fid}-certifications`}
                   value={formData.certifications || ''}
                   onChange={(e) => setFormData({ ...formData, certifications: e.target.value })}
                   rows={2}
@@ -252,11 +254,11 @@ export default function SpecialistProfile() {
           <h2 className="text-lg font-semibold mb-4">{t('specialistProfile.businessInfo')}</h2>
           <div className="grid grid-cols-2 gap-4">
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1 dark:text-gray-300">
+              <label htmlFor={`${fid}-businessName`} className="block text-sm font-medium text-gray-700 mb-1 dark:text-gray-300">
                 {t('specialistProfile.businessName')}
               </label>
               {isEditing ? (
-                <input
+                <input id={`${fid}-businessName`}
                   type="text"
                   value={formData.business_name || ''}
                   onChange={(e) => setFormData({ ...formData, business_name: e.target.value })}
@@ -267,11 +269,11 @@ export default function SpecialistProfile() {
               )}
             </div>
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1 dark:text-gray-300">
+              <label htmlFor={`${fid}-businessType`} className="block text-sm font-medium text-gray-700 mb-1 dark:text-gray-300">
                 {t('specialistProfile.businessType')}
               </label>
               {isEditing ? (
-                <select
+                <select id={`${fid}-businessType`}
                   value={formData.business_type || ''}
                   onChange={(e) => setFormData({ ...formData, business_type: e.target.value })}
                   className="w-full px-3 py-2 border rounded-md"
@@ -293,11 +295,11 @@ export default function SpecialistProfile() {
               )}
             </div>
             <div className="col-span-2">
-              <label className="block text-sm font-medium text-gray-700 mb-1 dark:text-gray-300">
+              <label htmlFor={`${fid}-address`} className="block text-sm font-medium text-gray-700 mb-1 dark:text-gray-300">
                 {t('specialistProfile.address')}
               </label>
               {isEditing ? (
-                <textarea
+                <textarea id={`${fid}-address`}
                   value={formData.address || ''}
                   onChange={(e) => setFormData({ ...formData, address: e.target.value })}
                   rows={2}
@@ -315,11 +317,11 @@ export default function SpecialistProfile() {
           <h2 className="text-lg font-semibold mb-4">{t('specialistProfile.additionalInfo')}</h2>
           <div className="grid grid-cols-2 gap-4">
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1 dark:text-gray-300">
+              <label htmlFor={`${fid}-description`} className="block text-sm font-medium text-gray-700 mb-1 dark:text-gray-300">
                 {t('specialistProfile.description')}
               </label>
               {isEditing ? (
-                <textarea
+                <textarea id={`${fid}-description`}
                   value={formData.description || ''}
                   onChange={(e) => setFormData({ ...formData, description: e.target.value })}
                   rows={4}
@@ -331,11 +333,11 @@ export default function SpecialistProfile() {
               )}
             </div>
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1 dark:text-gray-300">
+              <label htmlFor={`${fid}-languages`} className="block text-sm font-medium text-gray-700 mb-1 dark:text-gray-300">
                 {t('specialistProfile.languages')}
               </label>
               {isEditing ? (
-                <input
+                <input id={`${fid}-languages`}
                   type="text"
                   value={formData.languages || ''}
                   onChange={(e) => setFormData({ ...formData, languages: e.target.value })}

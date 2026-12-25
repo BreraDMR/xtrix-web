@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
-import { LuKeyRound, LuLogOut, LuMail, LuShieldCheck } from 'react-icons/lu'
+import { LuKeyRound, LuLogOut, LuMail, LuShieldCheck, LuTrash2 } from 'react-icons/lu'
 import visitorApi, { visitorKey } from '../../api/visitorClient'
 import { apiErrorMessage, apiErrorStatus, apiFormErrors } from '../../api/errors'
 import type { Schema } from '../../api/types'
@@ -13,7 +13,7 @@ import LoadingSpinner from '../../components/LoadingSpinner'
 import VisitorGoogle from '../../components/visitor/VisitorGoogle'
 import { Notice, VisitorShell } from '../../components/visitor/VisitorUi'
 import { formatVisitTime } from '../../components/visitor/format'
-import { takeResume } from '../../components/visitor/links'
+import { rememberAccountDeleted, takeResume } from '../../components/visitor/links'
 import { useReauth } from '../../components/visitor/useReauth'
 import { useVisitorGoogleConfig } from '../../components/visitor/googleConfig'
 import { useTranslation } from '../../hooks/useTranslation'
@@ -57,6 +57,7 @@ export default function VisitorProfile() {
           <SignInMethods account={account} />
         </div>}
     <Sessions />
+    {account && <DeleteAccount />}
   </VisitorShell>
 }
 
@@ -201,6 +202,52 @@ function Sessions() {
         <div className="flex flex-wrap justify-end gap-2">
           <Button variant="secondary" disabled={busy} onClick={() => setAsking(false)}>{t('common.cancel')}</Button>
           <Button variant="danger" disabled={busy} onClick={() => void signOutEverywhere()}>{t(busy ? 'common.loading' : 'visitor.sessions.everywhere')}</Button>
+        </div>
+      </div>
+    </Modal>}
+  </section>
+}
+
+// W47: the visitor deletes the account here (app stores require it in the app too). Only the
+// Xtrix identity goes; salons keep their records. The 5-minute rule sends the visitor to sign in
+// again, and back on the profile the question is asked once more - never deleted without a fresh "yes".
+function DeleteAccount() {
+  const { t } = useTranslation()
+  const navigate = useNavigate()
+  const reauth = useReauth()
+  const end = useVisitorSession(state => state.end)
+  const [asking, setAsking] = useState(() => !!takeResume('account-delete'))
+  const [busy, setBusy] = useState(false)
+  const [error, setError] = useState('')
+  const heading = 'visitor-delete-account'
+
+  const remove = async () => {
+    setBusy(true); setError('')
+    try {
+      await visitorApi.delete('/visitor/me')
+      rememberAccountDeleted()
+      navigate('/visitor/login', { replace: true })
+      end()
+    } catch (failure) {
+      const status = apiErrorStatus(failure)
+      if (status === 403) { reauth({ action: 'account-delete' }, '/visitor/profile'); return }
+      if (status === 401) { navigate('/visitor/login', { replace: true }); return }
+      setError(apiErrorMessage(failure, t('visitor.request.failed')))
+      setBusy(false)
+    }
+  }
+
+  return <section className="ui-card mt-5 p-5 sm:p-7" aria-labelledby={heading}>
+    <h2 id={heading} className="flex items-center gap-3 text-[17px] font-semibold tracking-[-0.02em]"><span className="x-icon" aria-hidden="true"><LuTrash2 /></span>{t('visitor.delete.title')}</h2>
+    <p className="mt-3 text-sm leading-relaxed text-[var(--workspace-muted)]">{t('visitor.delete.text')}</p>
+    <div className="mt-4"><Button variant="danger" onClick={() => { setError(''); setAsking(true) }}>{t('visitor.delete.button')}</Button></div>
+    {asking && <Modal title={t('visitor.delete.confirmTitle')} busy={busy} onClose={() => setAsking(false)}>
+      <div className="space-y-5 p-6">
+        <p className="text-sm leading-relaxed text-[var(--workspace-muted)]">{t('visitor.delete.confirmText')}</p>
+        {error && <Notice tone="error">{error}</Notice>}
+        <div className="flex flex-wrap justify-end gap-2">
+          <Button variant="secondary" disabled={busy} onClick={() => setAsking(false)}>{t('common.cancel')}</Button>
+          <Button variant="danger" disabled={busy} onClick={() => void remove()}>{t(busy ? 'common.loading' : 'visitor.delete.confirm')}</Button>
         </div>
       </div>
     </Modal>}

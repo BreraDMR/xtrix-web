@@ -9,12 +9,14 @@ import QueryError from '../components/QueryError'
 import WeeklyEditor from '../components/schedules/WeeklyEditor'
 import DateExceptions from '../components/schedules/DateExceptions'
 import BookingRules from '../components/schedules/BookingRules'
+import LeaveRequests from '../components/schedules/LeaveRequests'
 import { useAuthStore } from '../store/authStore'
 import { useMyBusiness } from '../hooks/useMyBusiness'
+import { useMyPermissions } from '../hooks/useMyPermissions'
 import { useTranslation } from '../hooks/useTranslation'
 import type { TranslationKey } from '../i18n/translations'
 
-type Tab = 'weekly' | 'exceptions' | 'rules'
+type Tab = 'weekly' | 'exceptions' | 'rules' | 'leave'
 
 interface EmployeeRow {
   employee_user_id: number
@@ -25,6 +27,7 @@ const TABS: { id: Tab; label: TranslationKey }[] = [
   { id: 'weekly', label: 'schedule.tab.weekly' },
   { id: 'exceptions', label: 'schedule.tab.exceptions' },
   { id: 'rules', label: 'schedule.tab.rules' },
+  { id: 'leave', label: 'schedule.tab.leave' },
 ]
 
 export default function Schedule() {
@@ -33,13 +36,18 @@ export default function Schedule() {
   const [tab, setTab] = useState<Tab>('weekly')
   const [selectedId, setSelectedId] = useState<number | null>(null)
 
-  const canManageSchedule = user?.role === 'admin'
-    || user?.role === 'business_owner'
-    || user?.role === 'specialist'
   const managesBusiness = user?.role === 'admin' || user?.role === 'business_owner'
+  // W56: a staff member whose role opens "settings" sees the salon's masters ("view") or keeps them ("edit")
+  const isStaff = user?.role === 'employee' || (user?.role === 'specialist' && !!user.employer_id)
+  const { data: myPermissions } = useMyPermissions(user?.id, isStaff)
+  const settingsLevel = isStaff && myPermissions?.role ? (myPermissions.sections.settings ?? 'none') : 'none'
+  const listsStaff = managesBusiness || settingsLevel !== 'none'
+  const canManageSchedule = managesBusiness || user?.role === 'specialist' || listsStaff
+  // W59: "settings: edit" in a role also keeps the booking and no-show rules (the api lets only those fields through)
   const canEditBusiness = !!user && (
     user.role === 'admin'
     || ((user.role === 'business_owner' || user.role === 'specialist') && !user.employer_id)
+    || settingsLevel === 'edit'
   )
 
   const { data: business, isLoading: businessLoading, isError: businessError, refetch: refetchBusiness } = useMyBusiness(!!user && canManageSchedule)
@@ -50,14 +58,15 @@ export default function Schedule() {
       const { data } = await api.get('/employees/', { params: { is_active: true } })
       return Array.isArray(data) ? data : []
     },
-    enabled: !!user && managesBusiness,
+    enabled: !!user && listsStaff,
   })
 
   const specialists = useMemo(() => {
     if (!user) return []
     const rows = [{ id: user.id, name: user.full_name }]
-    if (managesBusiness) {
+    if (listsStaff) {
       for (const employee of employees ?? []) {
+        if (employee.employee_user_id === user.id) continue
         rows.push({
           id: employee.employee_user_id,
           name: employee.employee_user?.full_name
@@ -67,12 +76,13 @@ export default function Schedule() {
       }
     }
     return rows
-  }, [user, employees, managesBusiness])
+  }, [user, employees, listsStaff])
 
   const activeId = selectedId && specialists.some((item) => item.id === selectedId)
     ? selectedId
     : specialists[0]?.id
   const timeZone = business?.timezone ?? 'UTC'
+  const readOnly = !managesBusiness && activeId !== user?.id && settingsLevel === 'view'
 
   if (!user || !canManageSchedule) {
     return (
@@ -129,10 +139,11 @@ export default function Schedule() {
         <div className="flex h-40 items-center justify-center"><LoadingSpinner size="lg" /></div>
       )}
       {!businessLoading && activeId !== undefined && tab === 'weekly' && (
-        <WeeklyEditor key={`weekly-${activeId}`} specialistId={activeId} />
+        <WeeklyEditor key={`weekly-${activeId}`} specialistId={activeId} readOnly={readOnly}
+          others={managesBusiness || settingsLevel === 'edit' ? specialists.filter((item) => item.id !== activeId) : []} />
       )}
       {!businessLoading && activeId !== undefined && tab === 'exceptions' && (
-        <DateExceptions key={`exceptions-${activeId}`} specialistId={activeId} timeZone={timeZone} />
+        <DateExceptions key={`exceptions-${activeId}`} specialistId={activeId} timeZone={timeZone} readOnly={readOnly} />
       )}
       {!businessLoading && tab === 'rules' && (
         <BookingRules
@@ -141,6 +152,7 @@ export default function Schedule() {
           canEdit={canEditBusiness}
         />
       )}
+      {!businessLoading && tab === 'leave' && <LeaveRequests />}
     </div>
   )
 }

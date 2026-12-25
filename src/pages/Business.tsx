@@ -1,12 +1,15 @@
 import { useTranslation } from '../hooks/useTranslation'
+import BookingEmbedCode from '../components/business/BookingEmbedCode'
+import BookingLinkAddress from '../components/business/BookingLinkAddress'
+import BookingReadiness from '../components/business/BookingReadiness'
 import { useEffect, useState } from 'react'
-import { Link, useSearchParams } from 'react-router-dom'
+import { useSearchParams } from 'react-router-dom'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
-import { LuCircleAlert, LuCircleCheck } from 'react-icons/lu'
 import api from '../api/client'
 import { apiErrorMessage, apiErrorStatus } from '../api/errors'
 import BusinessForm from '../components/BusinessForm'
 import LoadingSpinner from '../components/LoadingSpinner'
+import NoAccess from '../components/NoAccess'
 import { useAuthStore } from '../store/authStore'
 import { useLabels } from '../i18n/labels'
 import { useBusinessCurrency } from '../hooks/useBusinessCurrency'
@@ -17,7 +20,10 @@ import StatusBadge from '../ui/StatusBadge'
 import Tabs from '../ui/Tabs'
 import FeatureSwitches from '../components/business/FeatureSwitches'
 import StripeConnectCard from '../components/business/StripeConnectCard'
+import BankQrCard from '../components/business/BankQrCard'
+import SalonApiCard from '../components/business/SalonApiCard'
 import ChannelAccountsCard from '../components/business/ChannelAccountsCard'
+import ChannelChainCard from '../components/business/ChannelChainCard'
 import SalonsCard from '../components/business/SalonsCard'
 import OwnersCard from '../components/business/OwnersCard'
 import RolesCard from '../components/business/RolesCard'
@@ -79,6 +85,15 @@ export default function Business() {
     return (
       <div className="flex justify-center items-center h-64">
         <LoadingSpinner size="lg" />
+      </div>
+    )
+  }
+  // XT-1160: the salon profile is the owner's (and the platform admin's); staff are not offered to create one
+  if (user?.role !== 'admin' && user?.role !== 'business_owner') {
+    return (
+      <div>
+        <h1 className="page-title mb-6">{t('business.title')}</h1>
+        <NoAccess />
       </div>
     )
   }
@@ -169,9 +184,12 @@ export default function Business() {
               <AssistantInfo business={business} />
             </div>
           </div>
-          <PublicBookingCard />
+          <PublicBookingCard salonName={business?.name ?? ''} />
           {user?.role === 'business_owner' && <StripeConnectCard />}
+          {user?.role === 'business_owner' && <BankQrCard />}
+          {user?.role === 'business_owner' && <SalonApiCard />}
           {user?.role === 'business_owner' && <ChannelAccountsCard />}
+          {user?.role === 'business_owner' && <ChannelChainCard />}
           {user?.role === 'business_owner' && <SalonsCard />}
           {user?.role === 'business_owner' && <OwnersCard />}
           {user?.role === 'business_owner' && <RolesCard />}
@@ -216,7 +234,7 @@ function AssistantInfo({ business }: { business: BusinessOut }) {
   )
 }
 
-function PublicBookingCard() {
+function PublicBookingCard({ salonName }: { salonName: string }) {
   const { t } = useTranslation()
   const currency = useBusinessCurrency()
   const queryClient = useQueryClient()
@@ -289,7 +307,6 @@ function PublicBookingCard() {
         : depositNumber >= 1 && depositNumber <= 100))
   const holdValid = Number.isInteger(holdNumber) && holdNumber >= 5 && holdNumber <= 1440
   const publicUrl = settings ? `${window.location.origin}/booking/${settings.slug}` : ''
-  const ready = Boolean(settings?.has_bookable_service && settings?.has_schedule)
 
   const copyLink = async () => {
     if (!publicUrl) return
@@ -374,6 +391,15 @@ function PublicBookingCard() {
               {t('business.publicBooking.copyError')}
             </p>
           )}
+          <BookingLinkAddress
+            slug={settings.slug}
+            onSaved={(data) => {
+              // the link, the embed code and the gift links all read these settings
+              queryClient.setQueryData<PublicBookingSettingsOut>(['public-booking-settings'], data)
+              setCopied(false)
+              setCopyError(false)
+            }}
+          />
 
           <p className="mt-4"><StatusBadge tone={settings.is_enabled ? 'success' : 'neutral'} className="px-3 py-1">
             {settings.is_enabled ? t('business.publicBooking.enabled') : t('business.publicBooking.disabled')}
@@ -381,72 +407,9 @@ function PublicBookingCard() {
           {!settings.is_enabled && (
             <p className="mt-2 text-sm text-gray-500 dark:text-gray-400">{t('business.publicBooking.disabledHint')}</p>
           )}
+          <BookingEmbedCode slug={settings.slug} salonName={salonName} />
 
-          <ul className="mt-4 space-y-2 text-sm">
-            <li className="flex items-start gap-2">
-              {settings.has_bookable_service ? (
-                <LuCircleCheck className="h-5 w-5 shrink-0 text-[var(--tint-green-ink)]" aria-hidden="true" />
-              ) : (
-                <LuCircleAlert className="h-5 w-5 shrink-0 text-[var(--tint-amber-ink)]" aria-hidden="true" />
-              )}
-              {/* text and link wrap next to the icon instead of dropping below it on a phone */}
-              <span className="min-w-0">
-                <span className={settings.has_bookable_service ? '' : 'text-[var(--tint-amber-ink)]'}>
-                  {t(
-                    settings.has_bookable_service
-                      ? 'business.publicBooking.servicesReady'
-                      : 'business.publicBooking.servicesMissing',
-                  )}
-                </span>
-                {!settings.has_bookable_service && (
-                  <>
-                    {' '}
-                    <Link to="/app/services" className="text-[var(--workspace-accent)] hover:underline">
-                      {t('business.publicBooking.setupServices')}
-                    </Link>
-                  </>
-                )}
-              </span>
-            </li>
-            <li className="flex items-start gap-2">
-              {settings.has_schedule ? (
-                <LuCircleCheck className="h-5 w-5 shrink-0 text-[var(--tint-green-ink)]" aria-hidden="true" />
-              ) : (
-                <LuCircleAlert className="h-5 w-5 shrink-0 text-[var(--tint-amber-ink)]" aria-hidden="true" />
-              )}
-              {/* text and link wrap next to the icon instead of dropping below it on a phone */}
-              <span className="min-w-0">
-                <span className={settings.has_schedule ? '' : 'text-[var(--tint-amber-ink)]'}>
-                  {t(
-                    settings.has_schedule
-                      ? 'business.publicBooking.scheduleReady'
-                      : 'business.publicBooking.scheduleMissing',
-                  )}
-                </span>
-                {!settings.has_schedule && (
-                  <>
-                    {' '}
-                    <Link to="/app/schedules" className="text-[var(--workspace-accent)] hover:underline">
-                      {t('business.publicBooking.setupSchedule')}
-                    </Link>
-                  </>
-                )}
-              </span>
-            </li>
-          </ul>
-
-          <p
-            className={`mt-3 text-sm font-medium ${
-              ready ? 'text-[var(--tint-green-ink)]' : 'text-[var(--tint-amber-ink)]'
-            }`}
-          >
-            {ready ? t('business.publicBooking.ready') : t('business.publicBooking.notReady')}
-          </p>
-          {settings.is_enabled && !ready && (
-            <p className="mt-1 text-sm text-[var(--tint-amber-ink)]">
-              {t('business.publicBooking.enabledNotReady')}
-            </p>
-          )}
+          <BookingReadiness settings={settings} />
 
           <div className="mt-6 border-t border-gray-100 pt-4 dark:border-gray-700">
             <h3 className="text-base font-semibold">{t('business.publicBooking.depositTitle')}</h3>

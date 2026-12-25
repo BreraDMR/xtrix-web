@@ -2,8 +2,9 @@ import { useState, type ReactNode } from 'react'
 import { useMutation, useQuery } from '@tanstack/react-query'
 
 import api from '../../api/client'
-import { apiErrorMessage, apiErrorStatus } from '../../api/errors'
+import { apiErrorMessage, apiErrorStatus, isSalonPaused } from '../../api/errors'
 import PublicShell from '../../components/public/PublicShell'
+import SalonPaused from '../../components/public/SalonPaused'
 import LoadingSpinner from '../../components/LoadingSpinner'
 import DepositStep from '../../components/booking/DepositStep'
 import { INTL_LOCALE } from '../../components/booking/intl'
@@ -145,6 +146,7 @@ function WaitlistOfferSession({ token }: { token: string | null }) {
   }
 
   if (offerQuery.isError) {
+    if (isSalonPaused(offerQuery.error)) return <PublicFrame><SalonPaused /></PublicFrame>
     const status = apiErrorStatus(offerQuery.error)
     return (
       <PublicFrame>

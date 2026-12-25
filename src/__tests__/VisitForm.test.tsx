@@ -4,14 +4,14 @@ import userEvent from '@testing-library/user-event'
 import VisitForm from '../components/VisitForm'
 import api from '../api/client'
 import { apiError, renderWithProviders, resetStores, routes, signIn } from '../test/render'
+import { pickVisitClient, visitClientsLoaded } from '../test/visitClient'
 
 vi.mock('../api/client', () => ({ default: { get: vi.fn(), post: vi.fn(), put: vi.fn() } }))
 
 const jana = { id: 3, full_name: 'Jana Nováková', contact_phone: '+420777000111', language: 'cs', created_at: '2026-10-01T10:00:00' }
 
 async function pickClient() {
-  const option = await screen.findByRole('option', { name: 'Jana Nováková' })
-  await userEvent.selectOptions(option.closest('select')!, option)
+  await pickVisitClient('Jana Nováková')
 }
 
 describe('VisitForm', () => {
@@ -27,8 +27,7 @@ describe('VisitForm', () => {
       full_name: `Guest ${String(index + 1).padStart(3, '0')}` }))
     vi.mocked(api.get).mockImplementation(routes({ '/clients/': clients, '/services/': [] }))
     renderWithProviders(<VisitForm onSuccess={() => {}} onCancel={() => {}} />)
-    const option = await screen.findByRole('option', { name: 'Guest 125' })
-    await userEvent.selectOptions(option.closest('select')!, option)
+    await pickVisitClient('Guest 125')
     await userEvent.click(screen.getByRole('button', { name: /create visit/i }))
     await waitFor(() => expect(api.post).toHaveBeenCalledWith('/visits/', expect.objectContaining({ client_id: 125 })))
   })
@@ -44,6 +43,30 @@ describe('VisitForm', () => {
     await userEvent.selectOptions(option.closest('select')!, option)
     await userEvent.click(screen.getByRole('button', { name: /create visit/i }))
     await waitFor(() => expect(api.post).toHaveBeenCalledWith('/visits/', expect.objectContaining({ service_id: 125 })))
+  })
+
+  it('keeps a service chosen while its details are still loading', async () => {
+    const service = { id: 5, name: 'Haircut', duration_minutes: 45, price: 20, is_active: true, specialist_id: 7 }
+    let releaseDetails: () => void = () => {}
+    const details = new Promise<{ data: typeof service }>((resolve) => { releaseDetails = () => resolve({ data: service }) })
+    const read = routes({ '/clients/': [jana], '/services/': [service] })
+    vi.mocked(api.get).mockImplementation((url, config) => url === '/services/5' ? details as never : read(url, config))
+    vi.mocked(api.post).mockResolvedValue({ data: { id: 9 } })
+    renderWithProviders(<VisitForm onSuccess={() => {}} onCancel={() => {}} />)
+    const option = await screen.findByRole('option', { name: 'Haircut (45 min)' })
+    const select = option.closest('select')!
+    await userEvent.selectOptions(select, option)
+    expect(select).toHaveValue('5')
+    await pickClient()
+    // without the details the specialist is not known yet, so the visit can't go out half-filled
+    expect(screen.getByRole('button', { name: /create visit/i })).toBeDisabled()
+    releaseDetails()
+    await waitFor(() => expect(screen.getByRole('button', { name: /create visit/i })).toBeEnabled())
+    expect(select).toHaveValue('5')
+    await userEvent.click(screen.getByRole('button', { name: /create visit/i }))
+    await waitFor(() => expect(api.post).toHaveBeenCalledWith('/visits/', expect.objectContaining({
+      client_id: 3, service_id: 5, specialist_id: 7, price: 20,
+    })))
   })
 
   it('blocks a visit with incomplete service options and allows retrying the directory', async () => {
@@ -88,12 +111,10 @@ describe('VisitForm', () => {
 
   it('finds a client by name in your own list, no global search', async () => {
     renderWithProviders(<VisitForm onSuccess={() => {}} onCancel={() => {}} />)
-    await screen.findByRole('option', { name: 'Jana Nováková' })
-
-    await userEvent.click(screen.getByRole('button', { name: /search client/i }))
+    await visitClientsLoaded()
     await userEvent.type(screen.getByPlaceholderText(/phone, email or client name/i), 'nová')
 
-    expect(await screen.findByText('Jana Nováková')).toBeInTheDocument()
+    expect(await screen.findByRole('option', { name: /Jana Nováková/ })).toBeInTheDocument()
     expect(vi.mocked(api.get).mock.calls.map((c) => c[0])).not.toContain('/clients/search')
   })
 

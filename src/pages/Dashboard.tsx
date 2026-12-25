@@ -48,6 +48,9 @@ function BusinessOverview() {
   // 403 means this person may not see money (staff without the box ticked, a solo without a
   // business) - that's not an error to retry, the card just isn't theirs
   const moneyHidden = profit.isError && apiErrorStatus(profit.error) === 403
+  // XT-1160: the same for the visit and client statistics - staff whose role doesn't read reports
+  const visitsHidden = visits.isError && apiErrorStatus(visits.error) === 403
+  const clientsHidden = clients.isError && apiErrorStatus(clients.error) === 403
   const { user } = useAuthStore()
   const canOpenFinance = user?.role === 'admin' || user?.role === 'business_owner'
   const total = visits.data?.total_visits ?? 0
@@ -61,6 +64,7 @@ function BusinessOverview() {
       <dd className="text-[15px] font-medium tracking-[-0.01em] tabular-nums">{value}</dd>
     </div>
   )
+  if (moneyHidden && visitsHidden && clientsHidden) return null
   return <section aria-labelledby="business-overview-title" className="mt-12">
     <div className="mb-4 flex items-baseline justify-between">
       <h2 id="business-overview-title" className="text-[20px] font-semibold tracking-[-0.02em]">{t('dashboard.overview')}</h2>
@@ -83,7 +87,7 @@ function BusinessOverview() {
         <div className="min-h-6 flex-1" />
         {canOpenFinance && <Link to="/app/finance" className="ui-button ui-button-secondary w-full">{t('nav.finance')}<LuArrowRight aria-hidden="true" /></Link>}
       </Card>}
-      <Card className="p-7">
+      {!visitsHidden && <Card className="p-7">
         <h3 className="x-stat-label"><span className="x-icon" aria-hidden="true"><LuCalendarCheck /></span>{t('dashboard.visitHistory')}</h3>
         {visits.isPending ? <LoadingSpinner size="sm" /> : visits.isError ? <QueryError retry={visits.refetch} /> :
           <div className="mt-6 flex flex-col items-center gap-7">
@@ -95,8 +99,8 @@ function BusinessOverview() {
               {row(t('dashboard.totalVisits'), visits.data?.total_visits ?? '—')}
             </dl>
           </div>}
-      </Card>
-      <Card className="p-7">
+      </Card>}
+      {!clientsHidden && <Card className="p-7">
         <h3 className="x-stat-label"><span className="x-icon" aria-hidden="true"><LuUsers /></span>{t('nav.clients')}</h3>
         {clients.isPending ? <LoadingSpinner size="sm" /> : clients.isError ? <QueryError retry={clients.refetch} /> : <>
           <p className="mt-5 text-[13.5px] text-[var(--workspace-muted)]">{t('dashboard.totalClients')}</p>
@@ -106,7 +110,7 @@ function BusinessOverview() {
             {row(t('dashboard.averageSpending'), money(clients.data?.average_spending))}
           </dl>
         </>}
-      </Card>
+      </Card>}
     </div>
   </section>
 }

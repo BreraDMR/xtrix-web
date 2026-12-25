@@ -105,17 +105,19 @@ export function moveTask(tasks: BoardTask[], id: number, status: Status, index: 
   })
 }
 
-const isOpen = (task: BoardTask | undefined): task is BoardTask => !!task && task.status !== 'done'
+// a card in Release is already on production, so for links it counts as finished, like Done
+const isFinished = (task: BoardTask) => task.status === 'done' || task.status === 'release'
+const isOpen = (task: BoardTask | undefined): task is BoardTask => !!task && !isFinished(task)
 
 // unfinished cards this one waits for
 export function waitsFor(tasks: BoardTask[], task: BoardTask): BoardTask[] {
-  if (task.status === 'done') return []
+  if (isFinished(task)) return []
   return task.waits_for.map(n => tasks.find(t => t.number === n)).filter(isOpen)
 }
 
 // unfinished cards that wait for this one
 export function heldBy(tasks: BoardTask[], task: BoardTask): BoardTask[] {
-  if (task.status === 'done') return []
+  if (isFinished(task)) return []
   return tasks.filter(t => isOpen(t) && t.waits_for.includes(task.number))
 }
 

@@ -1,5 +1,5 @@
 import { useTranslation } from '../../hooks/useTranslation'
-import { apiErrorStatus, apiErrorMessage } from '../../api/errors'
+import { apiErrorCode, apiErrorStatus, apiErrorMessage } from '../../api/errors'
 import { formatCurrency, type Currency } from '../../utils/currency'
 import { INTL_LOCALE } from './intl'
 import type { ContactDetails } from './types'
@@ -17,6 +17,8 @@ type BookingSummaryProps = {
   depositType: 'none' | 'fixed' | 'percentage'
   depositValue: number
   depositHoldMinutes: number
+  // XT-1165: the salon's online cancel / move window, hours before the visit (0 = until it starts)
+  cancelWindowHours?: number
   isSubmitting: boolean
   error: unknown | null
   onConfirm: () => void
@@ -35,6 +37,7 @@ export default function BookingSummary({
   depositType,
   depositValue,
   depositHoldMinutes,
+  cancelWindowHours = 24,
   isSubmitting,
   error,
   onConfirm,
@@ -47,7 +50,10 @@ export default function BookingSummary({
     timeStyle: 'short',
     timeZone: timezone,
   }).format(new Date(slot.start))
-  const conflict = error ? apiErrorStatus(error) === 409 : false
+  // only a taken time sends the guest back to the slots; "still saving" and a reused key say so in the text
+  // (an api from before W74 sends no code: every 409 was a taken time there)
+  const code = error ? apiErrorCode(error) : undefined
+  const conflict = error ? apiErrorStatus(error) === 409 && (code === undefined || code === 'slot_unavailable') : false
   const message = error ? apiErrorMessage(error, t('common.loadError')) : null
   const totalMinutes = chainTotal ?? services.reduce((sum, service) => sum + service.duration_minutes, 0)
   const priceKnown = services.every((service) => service.price !== null && service.price !== undefined)
@@ -136,6 +142,12 @@ export default function BookingSummary({
           </dd>
         </div>
       </dl>
+
+      <p className="mt-4 text-sm text-[var(--workspace-muted)]">
+        {cancelWindowHours > 0
+          ? t('booking.cancelWindowNote').replace('{hours}', String(cancelWindowHours))
+          : t('booking.cancelUntilStartNote')}
+      </p>
 
       {message && (
         <div role="alert" className="mt-4 rounded-2xl border border-transparent bg-[var(--tint-amber)] p-4 text-sm text-[var(--tint-amber-ink)]">

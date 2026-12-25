@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from 'react'
+import { useState, useEffect, useRef, useId } from 'react'
 import api from '../api/client'
 import FormError from './FormError'
 import { validateEmail, validatePhone } from '../utils/validation'
@@ -51,6 +51,7 @@ const DEFAULT_PERMISSIONS: Permissions = {
 const EMPLOYEE_FIELDS = ['full_name', 'email', 'phone', 'position', 'commission_percentage', 'base_salary']
 
 export default function EmployeeForm({ employeeId, onSuccess, onCancel }: EmployeeFormProps) {
+  const fid = useId()
   const { t } = useTranslation()
   const submitting = useRef(false)
   const [loading, setLoading] = useState(false)
@@ -197,9 +198,10 @@ export default function EmployeeForm({ employeeId, onSuccess, onCancel }: Employ
     return (
       <div className="p-4 bg-[var(--tint-green)] border border-[color-mix(in_srgb,var(--tint-green-ink)_30%,transparent)] rounded-lg">
         <h4 className="font-medium text-[var(--tint-green-ink)] mb-2">{t('employeeForm.created')}</h4>
-        <p className="text-sm text-[var(--tint-green-ink)] mb-2">{t('employeeForm.password')}</p>
+        <p id={`${fid}-password-label`} className="text-sm text-[var(--tint-green-ink)] mb-2">{t('employeeForm.password')}</p>
         <div className="flex gap-2 items-center">
           <input
+            aria-labelledby={`${fid}-password-label`}
             type="text"
             readOnly
             value={generatedPassword}
@@ -306,8 +308,9 @@ export default function EmployeeForm({ employeeId, onSuccess, onCancel }: Employ
           <p className="text-xs text-gray-500 dark:text-gray-400">{t('register.contactRequired')}</p>
 
           <div>
-            <label className="block text-sm font-medium mb-1">{t('register.specialistType')}</label>
+            <label htmlFor="employee_specialist_type" className="block text-sm font-medium mb-1">{t('register.specialistType')}</label>
             <SpecialistTypeSelector
+              id="employee_specialist_type"
               value={newUserData.specialist_type}
               onChange={(value) => setNewUserData({ ...newUserData, specialist_type: value })}
             />
@@ -325,8 +328,8 @@ export default function EmployeeForm({ employeeId, onSuccess, onCancel }: Employ
       )}
 
       <div>
-        <label className="block text-sm font-medium mb-1">{t('employees.position')}</label>
-        <input
+        <label htmlFor={`${fid}-position`} className="block text-sm font-medium mb-1">{t('employees.position')}</label>
+        <input id={`${fid}-position`}
           aria-invalid={fieldErrors.position ? true : undefined}
           type="text"
           value={formData.position || ''}
@@ -339,10 +342,10 @@ export default function EmployeeForm({ employeeId, onSuccess, onCancel }: Employ
 
       <div className="grid grid-cols-2 gap-4">
         <div>
-          <label className="block text-sm font-medium mb-1">
+          <label htmlFor={`${fid}-commission`} className="block text-sm font-medium mb-1">
             {t('employees.commission')} (%)
           </label>
-          <input
+          <input id={`${fid}-commission`}
             aria-invalid={fieldErrors.commission_percentage ? true : undefined}
             type="number"
             min="0"
@@ -361,10 +364,10 @@ export default function EmployeeForm({ employeeId, onSuccess, onCancel }: Employ
           {fieldErrors.commission_percentage && <FormError message={fieldErrors.commission_percentage} />}
         </div>
         <div>
-          <label className="block text-sm font-medium mb-1">
+          <label htmlFor={`${fid}-base_salary`} className="block text-sm font-medium mb-1">
             {t('employees.base_salary')}
           </label>
-          <input
+          <input id={`${fid}-base_salary`}
             aria-invalid={fieldErrors.base_salary ? true : undefined}
             type="number"
             min="0"

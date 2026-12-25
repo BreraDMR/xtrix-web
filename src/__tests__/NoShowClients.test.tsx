@@ -104,6 +104,7 @@ describe('no-show rule settings', () => {
     expect(api.put).toHaveBeenCalledWith('/businesses/9', {
       late_cancel_window_hours: 24, noshow_rule_enabled: true, noshow_rule_threshold: 2,
       noshow_rule_period_months: 6, noshow_rule_tag: 'no-show', noshow_rule_block_online: true,
+      noshow_rule_require_deposit: false, noshow_rule_deposit_percent: 50,
     })
     expect(await screen.findByRole('status')).toHaveTextContent('Saved')
   })

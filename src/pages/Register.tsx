@@ -10,6 +10,8 @@ import FormError from '../components/FormError'
 import LoadingSpinner from '../components/LoadingSpinner'
 import SpecialistTypeSelector from '../components/SpecialistTypeSelector'
 import AuthShell from '../components/auth/AuthShell'
+import LegalConsent from '../components/auth/LegalConsent'
+import { acceptedFor, CRM_DOCUMENTS, useLegalVersions } from '../hooks/useLegalVersions'
 import { useTranslation } from '../hooks/useTranslation'
 import { useOffers } from '../hooks/useOffers'
 import { logger } from '../utils/logger'
@@ -27,6 +29,10 @@ export default function Register() {
   const offers = useOffers()
   const navigate = useNavigate()
   const labels = useLabels()
+  // XT-1194: the published terms and processing agreement, accepted with a checkbox
+  const legal = useLegalVersions()
+  const legalVersions = acceptedFor(legal.data, CRM_DOCUMENTS)
+  const [legalAgreed, setLegalAgreed] = useState(false)
   const [formData, setFormData] = useState({
     full_name: '',
     email: '',
@@ -92,6 +98,10 @@ export default function Register() {
       
       if (formData.role === 'specialist' && formData.specialist_type) {
         userDataPayload.specialist_type = formData.specialist_type
+      }
+      if (legalVersions) {
+        if (!legalAgreed) { setError(t('legal.required')); setLoading(false); return }
+        userDataPayload.accepted_legal_versions = legalVersions
       }
 
       await api.post('/users/', userDataPayload)
@@ -299,6 +309,8 @@ export default function Register() {
               />
             </div>
           )}
+
+          <LegalConsent versions={legal.data} documents={CRM_DOCUMENTS} checked={legalAgreed} onChange={setLegalAgreed} />
 
           {error && (
             <div className="p-3 bg-[var(--tint-red)] border border-[color-mix(in_srgb,var(--tint-red-ink)_30%,transparent)] text-[var(--tint-red-ink)] rounded-lg text-sm animate-slide-in">

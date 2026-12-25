@@ -1,12 +1,12 @@
-import { useState } from 'react'
+import { useState, useId } from 'react'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import type { AdjustmentTemplateOut } from '../api/types'
-import { LuX } from 'react-icons/lu'
 import { useTranslation } from '../hooks/useTranslation'
 import api from '../api/client'
 import FormError from './FormError'
 import { apiErrorMessage } from '../api/errors'
 import Button from '../ui/Button'
+import Modal from '../ui/Modal'
 
 // the API takes any string here, these are the ones the screen offers
 type AdjustmentType = 'bonus' | 'penalty' | 'overtime' | 'allowance' | 'deduction'
@@ -24,6 +24,7 @@ export default function SalaryAdjustmentModal({
   employeeId,
   salaryId,
 }: SalaryAdjustmentModalProps) {
+  const fid = useId()
   const { t } = useTranslation()
   const queryClient = useQueryClient()
   const [type, setType] = useState<AdjustmentType>('bonus')
@@ -96,22 +97,7 @@ export default function SalaryAdjustmentModal({
   ]
 
   return (
-    <div className="fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4">
-      <div className="ui-card rounded-lg shadow-xl max-w-md w-full">
-        <div className="flex items-center justify-between p-6 border-b border-gray-200 dark:border-gray-700">
-          <h2 className="text-xl font-semibold text-gray-900 dark:text-gray-100">
-            {t('salary.addAdjustment')}
-          </h2>
-          <button
-            aria-label={t('common.close')}
-            onClick={handleClose}
-            className="text-gray-400 hover:text-gray-600 transition-colors dark:hover:text-gray-400"
-            disabled={createMutation.isPending}
-          >
-            <LuX className="w-6 h-6" />
-          </button>
-        </div>
-
+    <Modal title={t('salary.addAdjustment')} onClose={handleClose} busy={createMutation.isPending}>
         <form onSubmit={handleSubmit} className="p-6 space-y-4">
           {error && <div role="alert"><FormError message={error} /></div>}
           {templates.length > 0 && (
@@ -137,10 +123,10 @@ export default function SalaryAdjustmentModal({
             </div>
           )}
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1 dark:text-gray-300">
+            <label htmlFor={`${fid}-adjustmentType`} className="block text-sm font-medium text-gray-700 mb-1 dark:text-gray-300">
               {t('salary.adjustmentType')}
             </label>
-            <select
+            <select id={`${fid}-adjustmentType`}
               value={type}
               onChange={(e) => setType(e.target.value as AdjustmentType)}
               className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-purple-500 dark:border-gray-600"
@@ -155,10 +141,10 @@ export default function SalaryAdjustmentModal({
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1 dark:text-gray-300">
+            <label htmlFor={`${fid}-amount`} className="block text-sm font-medium text-gray-700 mb-1 dark:text-gray-300">
               {t('salary.amount')}
             </label>
-            <input
+            <input id={`${fid}-amount`}
               type="number"
               step="0.01"
               min="0"
@@ -176,10 +162,10 @@ export default function SalaryAdjustmentModal({
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1 dark:text-gray-300">
+            <label htmlFor={`${fid}-description`} className="block text-sm font-medium text-gray-700 mb-1 dark:text-gray-300">
               {t('salary.description')}
             </label>
-            <textarea
+            <textarea id={`${fid}-description`}
               value={description}
               onChange={(e) => setDescription(e.target.value)}
               className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-purple-500 dark:border-gray-600"
@@ -208,7 +194,6 @@ export default function SalaryAdjustmentModal({
             </Button>
           </div>
         </form>
-      </div>
-    </div>
+    </Modal>
   )
 }

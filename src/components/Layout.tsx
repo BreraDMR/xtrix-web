@@ -1,5 +1,5 @@
-import { useEffect, useRef, useState, type ComponentType } from 'react'
-import { Outlet, Link, useLocation, useNavigate } from 'react-router-dom'
+import { Suspense, useEffect, useRef, useState, type ComponentType } from 'react'
+import { Navigate, Outlet, Link, useLocation, useNavigate } from 'react-router-dom'
 import { useQueryClient } from '@tanstack/react-query'
 import { useAuthStore } from '../store/authStore'
 import { signOut } from '../api/client'
@@ -7,11 +7,13 @@ import { useTranslation } from '../hooks/useTranslation'
 import { useSyncUiLanguage } from '../hooks/useUiLanguage'
 import { useMyBusiness } from '../hooks/useMyBusiness'
 import { featureIsOn, useFeatures } from '../hooks/useFeatures'
+import { useMyPermissions } from '../hooks/useMyPermissions'
 import { useSidebarPreference } from '../hooks/useSidebarPreference'
 import AssistantLauncher from './assistant/AssistantLauncher'
 import { useWorkspaceAccess, WorkspaceAccessContext } from '../hooks/useWorkspaceAccess'
 import AccessNotice from './subscription/AccessNotice'
 import PilotSubscription from './subscription/PilotSubscription'
+import RouteFallback from './RouteFallback'
 import LoadingSpinner from './LoadingSpinner'
 import QueryError from './QueryError'
 import VisitForm from './VisitForm'
@@ -20,10 +22,14 @@ import { cs, enUS, ru } from 'date-fns/locale'
 import { useLocaleStore } from '../store/localeStore'
 import type { VisitOut } from '../api/types'
 import Button from '../ui/Button'
+import HelpPanel from './HelpPanel'
+import GlobalSearch from './GlobalSearch'
+import { canImportData } from '../utils/importAccess'
 import SidePanel from '../ui/SidePanel'
 import { useLabels } from '../i18n/labels'
 import {
-  LuBell, LuBriefcase, LuInbox, LuCircleCheck, LuCalendar, LuChartLine, LuChevronLeft, LuChevronRight, LuCircleDollarSign, LuCircleUser, LuClipboardList, LuClock, LuDoorOpen, LuHandshake, LuHeart, LuIdCard, LuLayoutGrid, LuLogOut, LuMegaphone, LuMenu, LuPlus, LuReceiptText, LuSettings, LuShieldCheck, LuShoppingCart, LuUpload, LuUserPen, LuUserPlus, LuWallet, LuX,
+  LuBell, LuBriefcase, LuInbox, LuCircleCheck, LuListTodo, LuCalendar, LuChartLine, LuChevronLeft, LuChevronRight, LuCircleDollarSign, LuCircleUser, LuClipboardList, LuClock, LuDoorOpen, LuHandshake, LuHeart, LuIdCard, LuLayoutGrid, LuLogOut, LuMegaphone, LuMenu, LuPlus, LuReceiptText, LuSettings, LuShieldCheck, LuShoppingCart, LuUpload, LuUserPen, LuUserPlus, LuWallet, LuX,
+  LuCircleHelp, LuStar,
 } from 'react-icons/lu'
 
 const icons: Record<string, ComponentType<{ className?: string }>> = {
@@ -35,7 +41,7 @@ const icons: Record<string, ComponentType<{ className?: string }>> = {
   '/app/my-salary': LuWallet, '/app/settings': LuSettings,
   '/app/notifications': LuBell, '/app/waitlist': LuUserPlus, '/app/inbox': LuInbox,
   '/app/campaigns': LuMegaphone, '/app/audit': LuShieldCheck, '/app/platform': LuChartLine,
-  '/app/import': LuUpload, '/app/profile': LuIdCard,
+  '/app/import': LuUpload, '/app/profile': LuIdCard, '/app/tasks': LuListTodo, '/app/reviews': LuStar,
 }
 
 
@@ -52,6 +58,7 @@ export default function Layout() {
   const { role: roleLabel } = useLabels()
   const queryClient = useQueryClient()
   const [isCreatingVisit, setIsCreatingVisit] = useState(false)
+  const [isHelpOpen, setIsHelpOpen] = useState(false)
   // after a visit is made from the header: say which one and offer to open it again
   const [createdVisit, setCreatedVisit] = useState<VisitOut | null>(null)
   const [openedVisit, setOpenedVisit] = useState<number | null>(null)
@@ -103,44 +110,71 @@ export default function Layout() {
   }, [isMobileMenuOpen])
 
   const managesBusiness = user?.role === 'admin' || user?.role === 'business_owner'
-  const managesSchedule = managesBusiness || user?.role === 'specialist'
+  const isStaff = user?.role === 'employee' || (user?.role === 'specialist' && !!user.employer_id)
+  const myPermissions = useMyPermissions(user?.id, isStaff).data
+  // W60: a role (not the old checkboxes) whose "settings" section is open shows the questionnaire templates to staff
   const managesQuestionnaires = managesBusiness || (user?.role === 'specialist' && !user.employer_id)
+    || (isStaff && !!myPermissions?.role && (myPermissions.sections.settings ?? 'none') !== 'none')
+  // W61: a role (not the old checkboxes) whose "visits" section is open shows the waitlist to staff
   const managesWaitlist = managesBusiness || (user?.role === 'specialist' && !user.employer_id)
+    || (isStaff && !!myPermissions?.role && (myPermissions.sections.visits ?? 'none') !== 'none')
   const canReadAudit = managesBusiness || (user?.role === 'specialist' && !user.employer_id)
-  const canImport = canReadAudit
+  // W62: a role (not the old checkboxes) whose "reports" section is open shows staff the visit ratings
+  const readsReviews = isStaff && !!myPermissions?.role && (myPermissions.sections.reports ?? 'none') !== 'none'
+  const canImport = canImportData(user)
+  // W50: a role (not the old checkboxes) may open campaigns and the notifications screen to staff
+  const roleOpens = (section: 'campaigns' | 'settings' | 'payroll') =>
+    isStaff && !!myPermissions?.role && (myPermissions.sections[section] ?? 'none') !== 'none'
+  // W56: staff whose role opens "settings" keep the masters' schedules, also a staff member without a specialist account
+  const managesSchedule = managesBusiness || user?.role === 'specialist' || roleOpens('settings')
   const primaryItems = [
     { path: '/app', label: t('nav.dashboard') },
     { path: '/app/calendar', label: t('nav.calendar') },
     { path: '/app/clients', label: t('nav.clients') },
     { path: '/app/visits', label: t('nav.visits') },
-    // the inbox has the same owner-level access as the notification settings
-    ...(!access?.pilot_mode && (managesBusiness || (user?.role === 'specialist' && !user.employer_id)) ? [{ path: '/app/inbox', label: t('nav.inbox') }] : []),
+    { path: '/app/tasks', label: t('nav.tasks') },
+    // the inbox: owners, solo specialists and staff who may edit clients (C5)
+    ...(!access?.pilot_mode && (managesBusiness || (user?.role === 'specialist' && !user.employer_id)
+      || (isStaff && myPermissions?.sections.clients === 'edit')) ? [{ path: '/app/inbox', label: t('nav.inbox') }] : []),
     ...(managesWaitlist && isOn('waitlist') ? [{ path: '/app/waitlist', label: t('nav.waitlist') }] : []),
   ]
   const manageItems = [
     { path: '/app/services', label: t('nav.services') },
     ...(managesSchedule ? [{ path: '/app/schedules', label: t('nav.schedule') }] : []),
     ...(managesQuestionnaires && !access?.pilot_mode && isOn('questionnaires') ? [{ path: '/app/questionnaires', label: t('nav.questionnaires') }] : []),
+    // W51: a payroll role sees the staff list to pay them
+    ...(!managesBusiness && roleOpens('payroll') ? [{ path: '/app/employees', label: t('nav.employees') }] : []),
+    // W52: a role that opens "stock" shows the products to staff (staff without a role - as before)
+    ...(!managesBusiness && isStaff && !!myPermissions?.role && (myPermissions.sections.stock ?? 'none') !== 'none'
+      ? [{ path: '/app/inventory', label: t('nav.inventory') }] : []),
     ...(managesBusiness ? [
       { path: '/app/employees', label: t('nav.employees') },
       { path: '/app/inventory', label: t('nav.inventory') },
       ...(isOn('loyalty') ? [{ path: '/app/loyalty', label: t('nav.loyalty') }] : []),
     ] : []),
-    ...(managesBusiness && !access?.pilot_mode && isOn('campaigns') ? [{ path: '/app/campaigns', label: t('nav.campaigns') }] : []),
+    ...((managesBusiness || roleOpens('campaigns')) && !access?.pilot_mode && isOn('campaigns') ? [{ path: '/app/campaigns', label: t('nav.campaigns') }] : []),
   ]
   // money and history pages people open now and then, not every day
   const reportItems = [
+    // W53: a role that opens "money" (amounts not hidden) shows the payments page to staff
+    ...(!managesBusiness && isStaff && !!myPermissions?.role && !myPermissions.hide_amounts
+      && (myPermissions.sections.money ?? 'none') !== 'none' ? [{ path: '/app/finance', label: t('nav.finance') }] : []),
+    // W54: a role that opens "reports" shows the analytics to staff (staff without a role - as before)
+    ...(!managesBusiness && isStaff && !!myPermissions?.role && (myPermissions.sections.reports ?? 'none') !== 'none'
+      ? [{ path: '/app/analytics', label: t('nav.analytics') }] : []),
     ...(managesBusiness ? [
       { path: '/app/finance', label: t('nav.finance') },
       { path: '/app/analytics', label: t('nav.analytics') },
     ] : []),
+    ...(readsReviews && isOn('reviews') ? [{ path: '/app/reviews', label: t('reviews.title') }] : []),
     ...(canReadAudit ? [{ path: '/app/audit', label: t('nav.audit') }] : []),
     ...(user?.role === 'admin' ? [{ path: '/app/platform', label: t('nav.platform') }] : []),
   ]
   const systemItems = [
     ...(managesBusiness ? [{ path: '/app/business', label: t('nav.business') }] : []),
     ...(managesBusiness || (user?.role === 'specialist' && !user.employer_id) ? [{ path: '/app/subscription', label: t('nav.subscription') }] : []),
-    ...(!access?.pilot_mode && (managesBusiness || (user?.role === 'specialist' && !user.employer_id)) ? [{ path: '/app/notifications', label: t('nav.notifications') }] : []),
+    ...(!access?.pilot_mode && (managesBusiness || (user?.role === 'specialist' && !user.employer_id)
+      || roleOpens('settings') || roleOpens('campaigns')) ? [{ path: '/app/notifications', label: t('nav.notifications') }] : []),
     ...(canImport ? [{ path: '/app/import', label: t('nav.import') }] : []),
     // only people someone pays have a salary - a solo specialist works for themselves
     ...(user?.role === 'employee' || (user?.role === 'specialist' && user.employer_id) ? [{ path: '/app/my-salary', label: t('nav.my_salary') }] : []),
@@ -170,6 +204,9 @@ export default function Layout() {
   const isBilling = location.pathname === '/app/subscription'
   // the one place a new visit starts from; calendar slots still prefill their own form
   const canCreateVisit = access?.crm_mode === 'full'
+  // XT-1207: a role section that is closed is not searched; without a role the api scopes the lists anyway
+  const sectionOpen = (section: 'clients' | 'visits') =>
+    !isStaff || !myPermissions?.role || (myPermissions.sections[section] ?? 'none') !== 'none'
   const refreshVisits = () => {
     for (const key of ['visits', 'visits-statistics', 'profit-current-month', 'clients-statistics', 'client-visits', 'client-overview']) {
       void queryClient.invalidateQueries({ queryKey: [key] })
@@ -223,15 +260,23 @@ export default function Layout() {
               onClick={() => setIsCompact((compact) => !compact)}>
               {isCompact ? <LuChevronRight className="h-5 w-5" /> : <LuChevronLeft className="h-5 w-5" />}
             </button>
-            <button className="-ml-2.5 inline-grid h-10 w-10 place-items-center rounded-lg text-gray-600 lg:hidden dark:text-gray-300"
+            <button className="-ml-2.5 inline-grid h-10 w-10 shrink-0 place-items-center rounded-lg text-gray-600 lg:hidden dark:text-gray-300"
               aria-label={t('nav.menu')} aria-controls="workspace-navigation" aria-expanded={isMobileMenuOpen}
               onClick={() => setIsMobileMenuOpen((open) => !open)}><LuMenu className="h-5 w-5" /></button>
             <div className="min-w-0 items-center gap-2 text-xs text-gray-500 flex"><span className="max-w-28 truncate sm:max-w-40">{workspaceName}</span>{active && <><LuChevronRight className="hidden h-3 w-3 sm:block" /><span className="hidden truncate text-gray-800 sm:block dark:text-gray-200">{active.label}</span></>}</div>
           </div>
           <div className="flex shrink-0 items-center gap-2 sm:gap-4">
+            {access && access.crm_mode !== 'blocked' && (sectionOpen('clients') || sectionOpen('visits')) &&
+              <GlobalSearch clients={sectionOpen('clients')} visits={sectionOpen('visits')} canCreate={canCreateVisit}
+                canAddClient={sectionOpen('clients') && (!isStaff || !myPermissions?.role || myPermissions.sections.clients === 'edit')}
+                onNewVisit={() => setIsCreatingVisit(true)}
+                onOpenVisit={(id) => canCreateVisit ? setOpenedVisit(id) : navigate('/app/visits')} />}
             {canCreateVisit && <Button aria-label={t('visits.newVisit')} title={t('visits.newVisit')} className="max-sm:!px-2.5"
               onClick={() => setIsCreatingVisit(true)}><LuPlus aria-hidden="true" /><span className="hidden sm:inline">{t('visits.newVisit')}</span></Button>}
             {access && access.crm_mode !== 'blocked' && isOn('assistant') && <AssistantLauncher />}
+            <button type="button" aria-label={t('help.title')} title={t('help.title')} aria-haspopup="dialog"
+              className="grid h-9 w-9 place-items-center rounded-full text-[var(--workspace-muted)] transition-colors hover:bg-[var(--workspace-hover)] hover:text-[var(--workspace-ink)]"
+              onClick={() => setIsHelpOpen(true)}><LuCircleHelp aria-hidden="true" className="h-5 w-5" /></button>
             <div className="flex items-center gap-2" title={user?.full_name}><span aria-hidden="true" className="grid h-8 w-8 place-items-center rounded-full bg-brand-gradient-diag text-[11px] font-semibold text-white">{initials(user?.full_name || 'U')}</span><span className="max-w-40 truncate text-[13px] font-medium max-xl:sr-only">{user?.full_name}</span></div>
             <button className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[13px] text-[var(--workspace-muted)] transition-colors hover:bg-[var(--workspace-hover)] hover:text-[var(--workspace-ink)]" onClick={() => { signOut(); navigate('/login', { replace: true }) }}><LuLogOut aria-hidden="true" className="h-4 w-4" />{t('nav.logout')}</button>
           </div>
@@ -253,15 +298,19 @@ export default function Layout() {
             </span>
           </div>}
           {accessQuery.isLoading ? <LoadingSpinner /> : accessQuery.isError ? <QueryError retry={accessQuery.refetch} /> : !access ? null
-            : access.crm_mode === 'blocked' && !isBilling ? <PilotSubscription access={access} />
+            : access.crm_mode === 'blocked' && !isBilling
+              // the pilot takes no payments; everywhere else the way out is the page with the plans
+              ? access.pilot_mode || !access.can_manage_billing ? <PilotSubscription access={access} /> : <Navigate to="/app/subscription" replace />
               : isUnavailable ? <p role="status" className="rounded-xl border border-gray-200 p-6 dark:border-gray-700">{t('pilot.unavailable')}</p>
                 : <>
-                  {!isBilling && <AccessNotice access={access} />}
+                  {(!isBilling || access.crm_mode === 'blocked') && <AccessNotice access={access} />}
                   {/* read-only keeps search, paging and calendar navigation working; the API refuses changes */}
-                  <Outlet />
+                  {/* the shell stays while a page's code loads */}
+                  <Suspense fallback={<RouteFallback />}><Outlet /></Suspense>
                 </>}
         </main>
       </div>
+      {isHelpOpen && <HelpPanel onClose={() => setIsHelpOpen(false)} />}
       {isCreatingVisit && canCreateVisit && <SidePanel title={t('visits.newVisit')} onClose={() => setIsCreatingVisit(false)}>
         <VisitForm onSuccess={savedVisit} onCancel={() => setIsCreatingVisit(false)} />
       </SidePanel>}

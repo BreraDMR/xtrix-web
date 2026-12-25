@@ -4,6 +4,7 @@ import userEvent from '@testing-library/user-event'
 import VisitForm from '../components/VisitForm'
 import api from '../api/client'
 import { renderWithProviders, resetStores, routes, signIn } from '../test/render'
+import { pickVisitClient } from '../test/visitClient'
 
 vi.mock('../api/client', () => ({ default: { get: vi.fn(), post: vi.fn(), put: vi.fn() } }))
 
@@ -15,8 +16,7 @@ const visit = {
 }
 
 async function pickClient() {
-  const option = await screen.findByRole('option', { name: 'Jana Nováková' })
-  await userEvent.selectOptions(option.closest('select')!, option)
+  await pickVisitClient('Jana Nováková')
 }
 
 describe('recurring visits in the visit form (H1)', () => {

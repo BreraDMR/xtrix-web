@@ -5,9 +5,11 @@ import { allPages } from '../api/allPages'
 import Calendar from '../components/Calendar'
 import SimpleCalendar from '../components/SimpleCalendar'
 import { zonedDayKey } from '../utils/dates'
-import type { CalendarVisit, MovePreview } from '../components/calendar/DayGrid'
+import type { CalendarVisit, MovePreview, ResizeVisitHandler } from '../components/calendar/DayGrid'
 import StaffColumns, { type StaffColumn } from '../components/calendar/StaffColumns'
 import WeekGrid from '../components/calendar/WeekGrid'
+import MonthGrid from '../components/calendar/MonthGrid'
+import { MONTH_GRID_DAYS, addCalendarMonths, monthGridStart } from '../components/calendar/monthRange'
 import VisitDetailsDialog from '../components/calendar/VisitDetailsDialog'
 import VisitForm from '../components/VisitForm'
 import SidePanel from '../ui/SidePanel'
@@ -26,7 +28,7 @@ import { addCalendarDays, calendarDate, dayTimeline, timelineIso, timelineLabel 
 import ContextHint from '../components/onboarding/ContextHint'
 import type { Schema, VisitOut } from '../api/types'
 
-type CalendarView = 'day' | 'week' | 'simple' | 'advanced'
+type CalendarView = 'day' | 'week' | 'month' | 'simple' | 'advanced'
 
 interface EmployeeRow {
   employee_user_id: number
@@ -38,6 +40,8 @@ interface DragPreview {
   dayKey: string
   startMin: number
   endMin: number
+  // a stretched visit (W3): same start, new end
+  resize?: boolean
 }
 
 const visitDurationMinutes = (visit: VisitOut): number => {
@@ -71,13 +75,13 @@ async function fetchActiveEmployees(signal?: AbortSignal): Promise<EmployeeRow[]
 // /schedules/calendar takes up to 100 masters a call
 const SCHEDULES_CHUNK = 100
 
-async function fetchDaySchedules(staffIds: number[], dayKey: string, signal?: AbortSignal) {
+async function fetchSchedules(staffIds: number[], dateFrom: string, dateTo: string, signal?: AbortSignal) {
   const chunks: number[][] = []
   for (let index = 0; index < staffIds.length; index += SCHEDULES_CHUNK) chunks.push(staffIds.slice(index, index + SCHEDULES_CHUNK))
   const byStaff = new Map<number, StaffScheduleData>()
   // a refused or failed chunk leaves its masters without data, so the grid shades nothing it doesn't know
   await Promise.all(chunks.map((chunk) => api.get<Schema<'SpecialistScheduleOut'>[]>('/schedules/calendar', {
-    params: { specialist_id: chunk, date_from: dayKey, date_to: dayKey },
+    params: { specialist_id: chunk, date_from: dateFrom, date_to: dateTo },
     paramsSerializer: { indexes: null },
     signal,
   }).then(({ data }) => {
@@ -119,6 +123,7 @@ export default function CalendarPage() {
   const dayKey = pickedDay ?? today
   const day = useMemo(() => calendarDate(dayKey, timeZone), [dayKey, timeZone])
   const isRangeView = view === 'day' || view === 'week'
+  const isLegacyMonth = view === 'simple' || view === 'advanced'
   const weekKey = addCalendarDays(dayKey, -((new Date(`${dayKey}T12:00:00Z`).getUTCDay() + 6) % 7))
   const weekStart = useMemo(() => calendarDate(weekKey, timeZone), [weekKey, timeZone])
   const range = useMemo(() => {
@@ -132,7 +137,7 @@ export default function CalendarPage() {
   const legacyQuery = useQuery<VisitOut[]>({
     queryKey: ['visits', 'calendar', 'month', sessionRevision, user?.id, user?.business_id, user?.employer_id, monthRange.start, monthRange.end],
     queryFn: ({ signal }) => fetchVisits(monthRange.start, monthRange.end, signal),
-    enabled: !isRangeView,
+    enabled: isLegacyMonth,
   })
   const followMonth = (date: Date) => {
     const next = monthStart(date)
@@ -150,8 +155,33 @@ export default function CalendarPage() {
   const { data: employees, isPending: employeesPending } = useQuery<EmployeeRow[]>({
     queryKey: ['employees', true],
     queryFn: ({ signal }) => fetchActiveEmployees(signal),
-    enabled: view === 'day' && managesStaff,
+    enabled: (view === 'day' || view === 'week' || view === 'month') && managesStaff,
   })
+
+  // the month (W4): visits per salon day in one small answer, not every visit of six weeks
+  const monthKey = dayKey.slice(0, 7)
+  // one master for the week and the month (owner and admin); null = everyone
+  const [staffFilter, setStaffFilter] = useState<number | null>(null)
+  const monthCountsRange = useMemo(() => {
+    const first = monthGridStart(monthKey)
+    return { start: timelineIso(first, 0, timeZone), end: timelineIso(addCalendarDays(first, MONTH_GRID_DAYS), 0, timeZone) }
+  }, [monthKey, timeZone])
+  const monthCounts = useQuery({
+    queryKey: ['visits', 'calendar', 'day-counts', sessionRevision, user?.id, user?.business_id, user?.employer_id,
+      monthCountsRange.start, monthCountsRange.end, staffFilter],
+    queryFn: async ({ signal }) => {
+      const { data } = await api.get<Schema<'VisitDayCountOut'>[]>('/visits/day-counts', {
+        params: { date_from: monthCountsRange.start, date_to: monthCountsRange.end, ...(staffFilter ? { specialist_id: staffFilter } : {}) },
+        signal,
+      })
+      return new Map(data.map((row) => [row.day, row.count]))
+    },
+    enabled: view === 'month',
+  })
+  const openDay = (key: string) => {
+    setPickedDay(key)
+    setView('day')
+  }
 
   const staff = useMemo<StaffColumn[]>(() => {
     if (!user) return []
@@ -202,6 +232,20 @@ export default function CalendarPage() {
     setDragPreview({ visit, dayKey: targetDayKey, startMin, endMin: startMin + duration })
   }
 
+  const handleResizeVisit: ResizeVisitHandler = (visitId, targetDayKey, endMin, problem) => {
+    const visit = (rangeQuery.data ?? []).find((item) => item.id === visitId)
+    if (!visit) return
+    if (problem) {
+      // the grid has already drawn the card back
+      setDragPreview(null)
+      setMoveError(t(problem === 'overlap' ? 'calendar.resizeOverlap' : 'calendar.resizeAfterHours'))
+      return
+    }
+    const startMin = (Date.parse(visit.date_start) - dayTimeline(targetDayKey, timeZone).start) / 60_000
+    setMoveError('')
+    setDragPreview({ visit, dayKey: targetDayKey, startMin, endMin, resize: true })
+  }
+
   const cancelDragPreview = () => {
     if (moveSaving) return
     setDragPreview(null)
@@ -212,7 +256,7 @@ export default function CalendarPage() {
     if (!dragPreview || moveSaving) return
     const startIso = timelineIso(dragPreview.dayKey, dragPreview.startMin, timeZone)
     const payload: { date_start: string; date_end?: string } = { date_start: startIso }
-    if (dragPreview.visit.date_end) {
+    if (dragPreview.resize || dragPreview.visit.date_end) {
       const duration = dragPreview.endMin - dragPreview.startMin
       payload.date_end = new Date(new Date(startIso).getTime() + duration * 60_000).toISOString()
     }
@@ -225,11 +269,12 @@ export default function CalendarPage() {
       setDragPreview(null)
       rangeQuery.refetch()
     } catch (error) {
+      const resize = dragPreview.resize
       setDragPreview(null)
       setMoveError(
         apiErrorStatus(error) === 409
-          ? t('calendar.moveConflict')
-          : apiErrorMessage(error, t('calendar.moveError')),
+          ? t(resize ? 'calendar.resizeOverlap' : 'calendar.moveConflict')
+          : apiErrorMessage(error, t(resize ? 'calendar.resizeError' : 'calendar.moveError')),
       )
     } finally {
       setMoveSaving(false)
@@ -241,30 +286,42 @@ export default function CalendarPage() {
         dayKey: dragPreview.dayKey,
         startMin: dragPreview.startMin,
         endMin: dragPreview.endMin,
-        label: `${t('calendar.moveSubmit')} ${timelineLabel(timelineIso(dragPreview.dayKey, dragPreview.startMin, timeZone), timeZone, dayTimeline(dragPreview.dayKey, timeZone).minutes !== 1440)}–${timelineLabel(timelineIso(dragPreview.dayKey, dragPreview.endMin, timeZone), timeZone, dayTimeline(dragPreview.dayKey, timeZone).minutes !== 1440)}`,
+        label: `${t(dragPreview.resize ? 'calendar.resizeTitle' : 'calendar.moveSubmit')} ${timelineLabel(timelineIso(dragPreview.dayKey, dragPreview.startMin, timeZone), timeZone, dayTimeline(dragPreview.dayKey, timeZone).minutes !== 1440)}–${timelineLabel(timelineIso(dragPreview.dayKey, dragPreview.endMin, timeZone), timeZone, dayTimeline(dragPreview.dayKey, timeZone).minutes !== 1440)}`,
       }
     : undefined
 
   const staffIds = useMemo(() => staff.map((member) => member.id), [staff])
   const scheduleQuery = useQuery({
     queryKey: ['schedules', 'calendar', dayKey, staffIds],
-    queryFn: ({ signal }) => fetchDaySchedules(staffIds, dayKey, signal),
+    queryFn: ({ signal }) => fetchSchedules(staffIds, dayKey, dayKey, signal),
     // wait for the employees, or the owner's own column is asked first and then everyone again
     enabled: view === 'day' && staffIds.length > 0 && (!managesStaff || !employeesPending),
     staleTime: 60_000,
   })
   const schedules = scheduleQuery.data
 
+  // the week shades one master's hours: the one picked, or a master's own week
+  const weekStaff = managesStaff ? staffFilter : user?.id ?? null
+  const weekScheduleQuery = useQuery({
+    queryKey: ['schedules', 'calendar', 'week', weekKey, weekStaff],
+    queryFn: ({ signal }) => fetchSchedules([weekStaff as number], weekKey, addCalendarDays(weekKey, 6), signal),
+    enabled: view === 'week' && weekStaff != null,
+    staleTime: 60_000,
+  })
+  const weekSchedule = weekStaff != null ? weekScheduleQuery.data?.get(weekStaff) : undefined
+
   const description = view === 'day'
     ? t('calendar.dayViewDescription')
     : view === 'week'
       ? t('calendar.weekViewDescription')
-      : view === 'simple'
-        ? t('calendar.simpleViewDescription')
-        : t('calendar.advancedViewDescription')
+      : view === 'month'
+        ? t('calendar.monthCountsDescription')
+        : view === 'simple'
+          ? t('calendar.simpleViewDescription')
+          : t('calendar.advancedViewDescription')
 
   const rangeEmpty = isRangeView && !rangeQuery.isLoading && !rangeQuery.isError && (rangeQuery.data?.length ?? 0) === 0
-  const monthEmpty = !isRangeView && !legacyQuery.isLoading && !legacyQuery.isError && (visits?.length ?? 0) === 0
+  const monthEmpty = isLegacyMonth && !legacyQuery.isLoading && !legacyQuery.isError && (visits?.length ?? 0) === 0
   // an empty day is not an empty salon: the first-visit hint waits until we know there are none at all
   const anyVisit = useQuery({
     queryKey: ['visits', 'calendar', 'any', sessionRevision, user?.id, user?.business_id, user?.employer_id],
@@ -290,6 +347,7 @@ export default function CalendarPage() {
             onChange={event => setView(event.target.value as CalendarView)}>
             <option value="day">{t('calendar.dayView')}</option>
             <option value="week">{t('calendar.weekView')}</option>
+            <option value="month">{t('calendar.monthCounts')}</option>
             <option value="simple">{t('calendar.simpleView')}</option>
             <option value="advanced">{t('calendar.advancedView')}</option>
           </Select>
@@ -313,6 +371,34 @@ export default function CalendarPage() {
           <Button variant="quiet" onClick={goToToday}>
             {t('calendar.today')}
           </Button>
+          {view === 'week' && managesStaff && (
+            <Select aria-label={t('visits.specialist')} className="ml-auto sm:w-56" value={staffFilter ?? ''}
+              onChange={(event) => setStaffFilter(event.target.value ? Number(event.target.value) : null)}>
+              <option value="">{t('calendar.allSpecialists')}</option>
+              {staff.map((member) => <option key={member.id} value={member.id}>{member.name}</option>)}
+            </Select>
+          )}
+        </div>
+      )}
+
+      {view === 'month' && (
+        <div className="mb-4 flex flex-wrap items-center gap-2">
+          <Button variant="secondary" onClick={() => setPickedDay(`${addCalendarMonths(monthKey, -1)}-01`)}>
+            {t('calendar.previous')}
+          </Button>
+          <Button variant="secondary" onClick={() => setPickedDay(`${addCalendarMonths(monthKey, 1)}-01`)}>
+            {t('calendar.next')}
+          </Button>
+          <Button variant="quiet" onClick={goToToday}>
+            {t('calendar.today')}
+          </Button>
+          {managesStaff && (
+            <Select aria-label={t('visits.specialist')} className="ml-auto sm:w-56" value={staffFilter ?? ''}
+              onChange={(event) => setStaffFilter(event.target.value ? Number(event.target.value) : null)}>
+              <option value="">{t('calendar.allSpecialists')}</option>
+              {staff.map((member) => <option key={member.id} value={member.id}>{member.name}</option>)}
+            </Select>
+          )}
         </div>
       )}
 
@@ -343,20 +429,31 @@ export default function CalendarPage() {
               onSelectVisit={setSelectedVisit}
               preview={movePreview}
               onDropVisit={canManage ? handleDropVisit : undefined}
+              onResizeVisit={canManage ? handleResizeVisit : undefined}
             />
           ) : (
             <WeekGrid
               weekStart={weekStart}
               visits={rangeQuery.data ?? []}
+              staffId={managesStaff ? staffFilter : null}
+              schedule={weekSchedule}
               timeZone={timeZone}
               clientNames={clientNames}
               onSelectVisit={setSelectedVisit}
               preview={movePreview}
               onDropVisit={canManage ? handleDropVisit : undefined}
+              onResizeVisit={canManage ? handleResizeVisit : undefined}
             />
           )
         )}
-        {!isRangeView && (legacyQuery.isError ? (
+        {view === 'month' && (monthCounts.isError ? (
+          <QueryError retry={() => monthCounts.refetch()} />
+        ) : monthCounts.isLoading ? (
+          <div className="flex h-64 items-center justify-center"><LoadingSpinner size="lg" /></div>
+        ) : (
+          <MonthGrid monthKey={monthKey} counts={monthCounts.data ?? new Map()} today={today} onPickDay={openDay} />
+        ))}
+        {isLegacyMonth && (legacyQuery.isError ? (
           <QueryError retry={() => refetch()} />
         ) : legacyQuery.isLoading ? (
           <div className="flex h-64 items-center justify-center"><LoadingSpinner size="lg" /></div>
@@ -371,11 +468,11 @@ export default function CalendarPage() {
         <div
           role="region"
           aria-live="polite"
-          aria-label={t('calendar.moveTitle')}
+          aria-label={t(dragPreview.resize ? 'calendar.resizeTitle' : 'calendar.moveTitle')}
           className="fixed inset-x-4 bottom-20 z-40 lg:bottom-4 mx-auto max-w-xl rounded-xl border border-[var(--workspace-line)] bg-[var(--workspace-panel)] p-4 shadow-xl"
         >
           <p className="text-sm font-medium text-[var(--workspace-ink)]">
-            {t('calendar.moveTitle')}: {dragPreviewName}
+            {t(dragPreview.resize ? 'calendar.resizeTitle' : 'calendar.moveTitle')}: {dragPreviewName}
           </p>
           <p className="mt-1 text-xs text-[var(--workspace-muted)]">
             {dragPreview.dayKey} · {timelineLabel(timelineIso(dragPreview.dayKey, dragPreview.startMin, timeZone), timeZone, dayTimeline(dragPreview.dayKey, timeZone).minutes !== 1440)}–{timelineLabel(timelineIso(dragPreview.dayKey, dragPreview.endMin, timeZone), timeZone, dayTimeline(dragPreview.dayKey, timeZone).minutes !== 1440)}
@@ -385,7 +482,7 @@ export default function CalendarPage() {
               {t('common.cancel')}
             </Button>
             <Button onClick={confirmDragMove} disabled={moveSaving}>
-              {moveSaving ? t('calendar.moving') : t('calendar.moveSubmit')}
+              {moveSaving ? t('calendar.moving') : t(dragPreview.resize ? 'common.save' : 'calendar.moveSubmit')}
             </Button>
           </div>
         </div>

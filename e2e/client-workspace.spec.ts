@@ -1,5 +1,5 @@
 import { test, expect, type APIRequestContext, type Page } from '@playwright/test'
-import { apiPost, apiUrl, newOwner, openAs, seedUser, waitForFormData, type Session } from './helpers'
+import { apiLogin, apiPost, apiUrl, newOwner, openAs, seedUser, waitForFormData, type Session } from './helpers'
 
 const DAY_MS = 24 * 60 * 60 * 1000
 
@@ -58,12 +58,7 @@ async function seedWorkspace(request: APIRequestContext): Promise<WorkspaceFixtu
     `/visits/${completed.id}/questionnaire-token`,
     {},
   )
-  const submitted = await request.post(`${apiUrl}/public/questionnaires/answers`, {
-    headers: { 'X-Questionnaire-Token': issued.token },
-    data: { answers: { allergies: 'None' } },
-  })
-  expect(submitted.ok(), await submitted.text()).toBeTruthy()
-  // the guest attaches a scan: reserved first, then the file goes to the API itself
+  // the guest attaches a scan before sending (XT-1167): reserved first, then the file goes to the API itself
   const reserved = await request.post(`${apiUrl}/public/questionnaires/attachments`, {
     headers: { 'X-Questionnaire-Token': issued.token },
     data: { filename: 'intake.pdf', content_type: 'application/pdf', size_bytes: 64 },
@@ -75,6 +70,11 @@ async function seedWorkspace(request: APIRequestContext): Promise<WorkspaceFixtu
     multipart: { file: { name: 'intake.pdf', mimeType: 'application/pdf', buffer: Buffer.from('%PDF-1.4 intake scan') } },
   })
   expect(uploaded.ok(), await uploaded.text()).toBeTruthy()
+  const submitted = await request.post(`${apiUrl}/public/questionnaires/answers`, {
+    headers: { 'X-Questionnaire-Token': issued.token },
+    data: { answers: { allergies: 'None' }, health_consent: true },
+  })
+  expect(submitted.ok(), await submitted.text()).toBeTruthy()
   return { owner, clientId: client.id, completedVisitId: completed.id }
 }
 
@@ -196,7 +196,7 @@ test('owner reads the card, edits notes and tags and keeps the filtered list', a
   await expect(page.getByTitle('More actions')).toBeVisible()
 })
 
-test('limited staff sees history but no money and cannot change notes or tags', async ({ page }) => {
+test('limited staff sees history but no money and cannot change notes or tags', async ({ page, request }) => {
   const employee = seedUser('employee_a_noperm')
   await openAs(page, employee, '/clients?q=Clara')
   await openWorkspaceFromList(page, 'Clara Client')
@@ -211,23 +211,19 @@ test('limited staff sees history but no money and cannot change notes or tags', 
   await expect(history).toContainText('Haircut')
   await expect(history).not.toContainText('30.00 €')
 
-  const notesCard = page.getByRole('heading', { name: 'Notes', exact: true }).locator('..')
-  const noteInput = notesCard.getByLabel('A note only your team can see')
-  await noteInput.fill('Not allowed')
-  await notesCard.getByRole('button', { name: 'Add note' }).click()
-  await expect(notesCard.getByRole('alert')).toContainText(
-    'You do not have permission to change this client',
-  )
-  await expect(noteInput).toHaveValue('Not allowed')
-  await expect(page.locator('li').filter({ hasText: 'Not allowed' })).toHaveCount(0)
+  // without the right to edit clients the card shows notes and tags but offers nothing to change (W72)
+  await expect(page.getByRole('heading', { name: 'Notes', exact: true })).toBeVisible()
+  await expect(page.getByLabel('A note only your team can see')).toHaveCount(0)
+  await expect(page.getByRole('button', { name: 'Add note' })).toHaveCount(0)
+  await expect(page.getByRole('heading', { name: 'Tags', exact: true })).toBeVisible()
+  await expect(page.getByLabel('Add a tag')).toHaveCount(0)
+  await expect(page.getByRole('button', { name: 'Save tags and preferences' })).toHaveCount(0)
 
-  const tagsCard = page.getByRole('heading', { name: 'Tags', exact: true }).locator('..')
-  await tagsCard.getByLabel('Add a tag').fill('blocked')
-  await tagsCard.getByRole('button', { name: 'Add', exact: true }).click()
-  await tagsCard.getByRole('button', { name: 'Save tags and preferences' }).click()
-  await expect(tagsCard.getByRole('alert')).toContainText(
-    'You do not have permission to change this client',
-  )
+  // and the API refuses whatever the page shows
+  const clientId = new URL(page.url()).pathname.split('/').pop()
+  const { headers } = await apiLogin(request, employee.email, employee.password)
+  const refused = await request.post(`${apiUrl}/clients/${clientId}/notes`, { headers, data: { body: 'Not allowed' } })
+  expect(refused.status()).toBe(403)
 })
 
 

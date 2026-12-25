@@ -39,6 +39,20 @@ describe('FeatureSwitches', () => {
     }
   })
 
+  it('offers the questionnaire link in reminders, off by default and under questionnaires (W69)', async () => {
+    vi.mocked(api.get).mockImplementation(routes({ '/businesses/me/features': [
+      { key: 'questionnaires', enabled: true, default: true, requires: [], paid: false },
+      { key: 'questionnaire_reminder', enabled: false, default: false, requires: ['questionnaires'], paid: false }] }))
+    vi.mocked(api.put).mockResolvedValue({ data: { key: 'questionnaire_reminder', enabled: true, default: false,
+      requires: ['questionnaires'], paid: false } })
+    renderWithProviders(<FeatureSwitches />)
+    const box = await screen.findByRole('checkbox', { name: /questionnaire link in reminders/i })
+    expect(box).not.toBeChecked()
+    expect(screen.getByText(/needs: questionnaires/i)).toBeInTheDocument()
+    await userEvent.click(box)
+    await waitFor(() => expect(api.put).toHaveBeenCalledWith('/businesses/me/features/questionnaire_reminder', { enabled: true }))
+  })
+
   it('leaves group classes out of the list until the salon has them on', async () => {
     vi.mocked(api.get).mockImplementation(routes({ '/businesses/me/features': [...features,
       { key: 'group_classes', enabled: false, default: false, requires: [], paid: false }] }))

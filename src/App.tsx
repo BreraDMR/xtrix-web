@@ -4,61 +4,76 @@ import { useTheme } from './hooks/useTheme'
 import PrivateRoute from './components/PrivateRoute'
 import Landing from './pages/Landing'
 import Login from './pages/Login'
-import ForgotPassword from './pages/ForgotPassword'
-import ResetPassword from './pages/ResetPassword'
-import Register from './pages/Register'
-import Dashboard from './pages/Dashboard'
-import Clients from './pages/Clients'
-import ClientWorkspace from './components/clients/ClientWorkspace'
-import Visits from './pages/Visits'
-import CalendarPage from './pages/CalendarPage'
-import Schedule from './pages/Schedule'
-import Services from './pages/Services'
-import Questionnaires from './pages/Questionnaires'
-import SpecialistProfile from './pages/SpecialistProfile'
-import Employees from './pages/Employees'
-import MySalary from './pages/MySalary'
-import EmployeeSalary from './pages/EmployeeSalary'
-import PayrollRules from './pages/PayrollRules'
-import Business from './pages/Business'
-import Subscription from './pages/Subscription'
-import Inventory from './pages/Inventory'
-import Finance from './pages/Finance'
-import Analytics from './pages/Analytics'
-import Loyalty from './pages/Loyalty'
-import Settings from './pages/Settings'
-import NotificationSettings from './pages/NotificationSettings'
-import Inbox from './pages/Inbox'
-import Waitlist from './pages/Waitlist'
-import Campaigns from './pages/Campaigns'
-import AuditLog from './pages/AuditLog'
 import { useAuthStore } from './store/authStore'
-import PlatformStats from './pages/PlatformStats'
-import PlatformShell from './components/platform/PlatformShell'
-import ImportWizard from './components/import/ImportWizard'
-import Privacy from './pages/Privacy'
-import Unsubscribe from './pages/Unsubscribe'
-import ReviewPage from './pages/ReviewPage'
 import NotFound from './pages/NotFound'
-import BookingPage from './pages/booking/BookingPage'
-import ManageBookingPage from './pages/booking/ManageBooking'
-import WaitlistOfferPage from './pages/booking/WaitlistOffer'
-import QuestionnairePage from './pages/booking/Questionnaire'
-import PaymentReturn, { SandboxCheckout } from './pages/booking/PaymentReturn'
-import { GiftPurchase, GiftCheckout, GiftReturn } from './pages/booking/GiftPurchase'
-import PortalLogin from './pages/client/PortalLogin'
-import ClientPortal from './pages/client/Portal'
-import LegacyHistory from './pages/client/LegacyHistory'
-import VisitorVisits from './pages/visitor/VisitorVisits'
-import VisitorVisit from './pages/visitor/VisitorVisit'
-import VisitorClaim from './pages/visitor/VisitorClaim'
-import VisitorProfile from './pages/visitor/VisitorProfile'
-import VisitorEmailChange from './pages/visitor/VisitorEmailChange'
+import { EmbedContext } from './components/public/embed'
 import { RequireVisitor } from './components/visitor/VisitorUi'
-import { VisitorForgotPassword, VisitorLogin, VisitorRegister, VisitorResetPassword, VisitorSignup } from './pages/visitor/VisitorAuth'
 import Layout from './components/Layout'
 import PublicFeatureGate from './components/subscription/PublicFeatureGate'
 import { LegacyRedirect, ParameterizedLegacyRedirect } from './utils/routing'
+import RouteFallback from './components/RouteFallback'
+
+// Pages load when first opened, so the first screen doesn't carry the whole CRM (W12).
+const ForgotPassword = lazy(() => import('./pages/ForgotPassword'))
+const ResetPassword = lazy(() => import('./pages/ResetPassword'))
+const Register = lazy(() => import('./pages/Register'))
+const Dashboard = lazy(() => import('./pages/Dashboard'))
+const Clients = lazy(() => import('./pages/Clients'))
+const ClientWorkspace = lazy(() => import('./components/clients/ClientWorkspace'))
+const Visits = lazy(() => import('./pages/Visits'))
+const CalendarPage = lazy(() => import('./pages/CalendarPage'))
+const Schedule = lazy(() => import('./pages/Schedule'))
+const Services = lazy(() => import('./pages/Services'))
+const Questionnaires = lazy(() => import('./pages/Questionnaires'))
+const SpecialistProfile = lazy(() => import('./pages/SpecialistProfile'))
+const Employees = lazy(() => import('./pages/Employees'))
+const MySalary = lazy(() => import('./pages/MySalary'))
+const EmployeeSalary = lazy(() => import('./pages/EmployeeSalary'))
+const PayrollRules = lazy(() => import('./pages/PayrollRules'))
+const Business = lazy(() => import('./pages/Business'))
+const Subscription = lazy(() => import('./pages/Subscription'))
+const Inventory = lazy(() => import('./pages/Inventory'))
+const Finance = lazy(() => import('./pages/Finance'))
+const Tasks = lazy(() => import('./pages/Tasks'))
+const Analytics = lazy(() => import('./pages/Analytics'))
+const Loyalty = lazy(() => import('./pages/Loyalty'))
+const Settings = lazy(() => import('./pages/Settings'))
+const GoogleCalendarReturn = lazy(() => import('./pages/GoogleCalendarReturn'))
+const NotificationSettings = lazy(() => import('./pages/NotificationSettings'))
+const Inbox = lazy(() => import('./pages/Inbox'))
+const Waitlist = lazy(() => import('./pages/Waitlist'))
+const Reviews = lazy(() => import('./pages/Reviews'))
+const Campaigns = lazy(() => import('./pages/Campaigns'))
+const AuditLog = lazy(() => import('./pages/AuditLog'))
+const PlatformStats = lazy(() => import('./pages/PlatformStats'))
+const PlatformShell = lazy(() => import('./components/platform/PlatformShell'))
+const ImportWizard = lazy(() => import('./components/import/ImportWizard'))
+const Privacy = lazy(() => import('./pages/Privacy'))
+const Unsubscribe = lazy(() => import('./pages/Unsubscribe'))
+const ReviewPage = lazy(() => import('./pages/ReviewPage'))
+const BookingPage = lazy(() => import('./pages/booking/BookingPage'))
+const ManageBookingPage = lazy(() => import('./pages/booking/ManageBooking'))
+const WaitlistOfferPage = lazy(() => import('./pages/booking/WaitlistOffer'))
+const QuestionnairePage = lazy(() => import('./pages/booking/Questionnaire'))
+const PaymentReturn = lazy(() => import('./pages/booking/PaymentReturn'))
+const SandboxCheckout = lazy(() => import('./pages/booking/PaymentReturn').then((m) => ({ default: m.SandboxCheckout })))
+const GiftPurchase = lazy(() => import('./pages/booking/GiftPurchase').then((m) => ({ default: m.GiftPurchase })))
+const GiftCheckout = lazy(() => import('./pages/booking/GiftPurchase').then((m) => ({ default: m.GiftCheckout })))
+const GiftReturn = lazy(() => import('./pages/booking/GiftPurchase').then((m) => ({ default: m.GiftReturn })))
+const PortalLogin = lazy(() => import('./pages/client/PortalLogin'))
+const ClientPortal = lazy(() => import('./pages/client/Portal'))
+const LegacyHistory = lazy(() => import('./pages/client/LegacyHistory'))
+const VisitorVisits = lazy(() => import('./pages/visitor/VisitorVisits'))
+const VisitorVisit = lazy(() => import('./pages/visitor/VisitorVisit'))
+const VisitorClaim = lazy(() => import('./pages/visitor/VisitorClaim'))
+const VisitorProfile = lazy(() => import('./pages/visitor/VisitorProfile'))
+const VisitorWallet = lazy(() => import('./pages/visitor/VisitorWallet'))
+const VisitorEmailChange = lazy(() => import('./pages/visitor/VisitorEmailChange'))
+const VisitorForgotPassword = lazy(() => import('./pages/visitor/VisitorAuth').then((m) => ({ default: m.VisitorForgotPassword })))
+const VisitorLogin = lazy(() => import('./pages/visitor/VisitorAuth').then((m) => ({ default: m.VisitorLogin })))
+const VisitorRegister = lazy(() => import('./pages/visitor/VisitorAuth').then((m) => ({ default: m.VisitorRegister })))
+const VisitorResetPassword = lazy(() => import('./pages/visitor/VisitorAuth').then((m) => ({ default: m.VisitorResetPassword })))
+const VisitorSignup = lazy(() => import('./pages/visitor/VisitorAuth').then((m) => ({ default: m.VisitorSignup })))
 
 // internal task board for the developers, loaded only on its own page
 const BoardPage = lazy(() => import('./pages/board/BoardPage'))
@@ -73,6 +88,7 @@ function App() {
   useTheme()
   return (
     <BrowserRouter>
+      <Suspense fallback={<RouteFallback />}>
       <Routes>
         <Route path="/" element={<Landing />} />
         <Route path="/login" element={<Login />} />
@@ -80,6 +96,8 @@ function App() {
         <Route path="/reset-password" element={<PublicFeatureGate feature="email"><ResetPassword /></PublicFeatureGate>} />
         <Route path="/register" element={<Register />} />
         <Route path="/booking/:slug" element={<BookingPage />} />
+        {/* the only address another site may frame (vercel.json) */}
+        <Route path="/embed/booking/:slug" element={<EmbedContext.Provider value><BookingPage /></EmbedContext.Provider>} />
         <Route path="/manage" element={<ManageBookingPage />} />
         <Route path="/waitlist/offer" element={<WaitlistOfferPage />} />
         <Route path="/questionnaire" element={<PublicFeatureGate feature="forms"><QuestionnairePage /></PublicFeatureGate>} />
@@ -98,6 +116,7 @@ function App() {
         <Route path="/visitor/visits/:visitId" element={<RequireVisitor><VisitorVisit /></RequireVisitor>} />
         <Route path="/visitor/claim" element={<VisitorClaim />} />
         <Route path="/visitor/profile" element={<RequireVisitor><VisitorProfile /></RequireVisitor>} />
+        <Route path="/visitor/wallet" element={<RequireVisitor><VisitorWallet /></RequireVisitor>} />
         <Route path="/visitor/email-change" element={<VisitorEmailChange />} />
         <Route path="/visitor/login" element={<VisitorLogin />} />
         <Route path="/visitor/signup" element={<VisitorSignup />} />
@@ -158,22 +177,26 @@ function App() {
           <Route path="business" element={<Business />} />
           <Route path="inventory" element={<Inventory />} />
           <Route path="finance" element={<Finance />} />
+          <Route path="tasks" element={<Tasks />} />
           <Route path="analytics" element={<Analytics />} />
           <Route path="loyalty" element={<Loyalty />} />
           <Route path="subscription" element={<Subscription />} />
           <Route path="notifications" element={<NotificationSettings />} />
           <Route path="inbox" element={<Inbox />} />
           <Route path="waitlist" element={<Waitlist />} />
+          <Route path="reviews" element={<Reviews />} />
           <Route path="campaigns" element={<Campaigns />} />
           <Route path="audit" element={<AuditLog />} />
           <Route path="platform" element={<PlatformStats />} />
           <Route path="import" element={<ImportWizard />} />
           <Route path="settings" element={<Settings />} />
+          <Route path="settings/google-calendar" element={<GoogleCalendarReturn />} />
         </Route>
 
         {/* 404 handler */}
         <Route path="*" element={<NotFound />} />
       </Routes>
+      </Suspense>
     </BrowserRouter>
   )
 }

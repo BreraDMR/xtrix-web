@@ -25,7 +25,7 @@ export function signIn(user: { id: number; role: string; full_name?: string; bus
 }
 
 export function resetStores() {
-  useAuthStore.setState({ token: null, user: null, signedOut: false })
+  useAuthStore.setState({ token: null, user: null, signedOut: false, sessionEnded: false })
   useLocaleStore.setState({ locale: 'en' })
   localStorage.clear()
 }

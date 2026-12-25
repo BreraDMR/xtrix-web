@@ -9,8 +9,10 @@ import Button from '../../ui/Button'
 import { useTranslation } from '../../hooks/useTranslation'
 import { useLabels } from '../../i18n/labels'
 import { useLocaleStore } from '../../store/localeStore'
+import { useAuthStore } from '../../store/authStore'
 import { useBusinessCurrency } from '../../hooks/useBusinessCurrency'
 import { formatCurrency } from '../../utils/currency'
+import { INTL_LOCALE } from '../booking/intl'
 import { isoToZonedWallTime, zonedWallTimeToIso } from '../../utils/dates'
 import { dayTimeline, timelineLabel } from './timeline'
 import type { CalendarVisit } from './DayGrid'
@@ -76,6 +78,35 @@ export default function VisitDetailsDialog({
   // a no-show only makes sense once the visit should have begun; the API checks it too
   const started = new Date(visit.date_start).getTime() <= Date.now()
   const status = visit.status ?? 'planned'
+  // the client confirms by the booking link or a Telegram button; a planned visit without it is one to call about
+  const confirmedAt = visit.client_confirmed_at
+    ? new Intl.DateTimeFormat(INTL_LOCALE[locale], { dateStyle: 'medium', timeStyle: 'short', timeZone }).format(new Date(visit.client_confirmed_at))
+    : null
+  const confirmation = confirmedAt ? `${t('calendar.clientConfirmed')} · ${confirmedAt}`
+    : status === 'planned' ? t('calendar.clientNotConfirmed') : null
+  // nobody confirmed a visit still ahead: one press puts "call the client" in the user's own tasks (W40)
+  const userId = useAuthStore((state) => state.user?.id)
+  const [callTask, setCallTask] = useState<'idle' | 'saving' | 'added'>('idle')
+  const [callTaskError, setCallTaskError] = useState('')
+  const offerCallTask = canManage && status === 'planned' && !visit.client_confirmed_at && !started
+    && visit.client_id != null && userId != null
+  const addCallTask = async () => {
+    if (!offerCallTask || callTask !== 'idle') return
+    setCallTaskError('')
+    setCallTask('saving')
+    try {
+      await api.post('/tasks/', {
+        title: t('calendar.callTaskTitle').replace('{name}', name),
+        assignee_id: userId,
+        client_id: visit.client_id,
+        due_at: visit.date_start,
+      })
+      setCallTask('added')
+    } catch (err) {
+      setCallTask('idle')
+      setCallTaskError(apiErrorMessage(err, t('calendar.callTaskError')))
+    }
+  }
   const attendanceAction: { label: string; body: Record<string, unknown> } | null =
     status === 'no_show' ? { label: t('calendar.undoNoShow'), body: { status: 'planned' } }
       : status === 'cancelled' ? (visit.late_cancel
@@ -195,6 +226,23 @@ export default function VisitDetailsDialog({
               )}
             </dd>
           </div>
+          {confirmation && (
+            <div className={row}>
+              <dt className={term}>{t('calendar.confirmation')}</dt>
+              <dd className="min-w-0">
+                {confirmation}
+                {offerCallTask && (callTask === 'added'
+                  ? <span role="status" className="block text-[var(--workspace-muted)]">{t('calendar.callTaskAdded')}</span>
+                  : (
+                    <Button variant="secondary" className="mt-1 block" onClick={addCallTask}
+                      disabled={callTask === 'saving' || saving}>
+                      {t('calendar.callTask')}
+                    </Button>
+                  ))}
+                {callTaskError && <div role="alert"><FormError message={callTaskError} /></div>}
+              </dd>
+            </div>
+          )}
           <div className={row}>
             <dt className={term}>{t('visits.price')}</dt>
             <dd className="min-w-0 tabular-nums">{price}</dd>

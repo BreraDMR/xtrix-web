@@ -1,7 +1,7 @@
 import { useState, type FormEvent, type ReactNode } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
-import { LuArrowLeft, LuCalendarClock, LuCircleCheck, LuMail, LuMapPin, LuPhone, LuUser, LuX } from 'react-icons/lu'
+import { LuArrowLeft, LuCalendarClock, LuCalendarPlus, LuCircleCheck, LuMail, LuMapPin, LuPhone, LuUser, LuX } from 'react-icons/lu'
 import visitorApi, { visitorKey } from '../../api/visitorClient'
 import { apiErrorCode, apiErrorMessage, apiErrorStatus } from '../../api/errors'
 import type { Schema } from '../../api/types'
@@ -13,13 +13,24 @@ import StatusBadge from '../../ui/StatusBadge'
 import LoadingSpinner from '../../components/LoadingSpinner'
 import { Isolated, Notice, VisitorShell } from '../../components/visitor/VisitorUi'
 import { Price, VisitStatus } from '../../components/visitor/VisitSummary'
+import VisitReview from '../../components/visitor/VisitReview'
+import VisitQuestionnaire from '../../components/visitor/VisitQuestionnaire'
 import { browserTimeZone, formatClock, formatVisitTime, safeTimeZone, upperFirst, visitServices } from '../../components/visitor/format'
 import { useTranslation } from '../../hooks/useTranslation'
 import { isoToZonedWallTime, zonedWallTimeToIso } from '../../utils/dates'
+import RescheduleSlots from '../../components/booking/RescheduleSlots'
+import type { PublicSlotsOut } from '../../api/types'
 
 type Visit = Schema<'VisitorHistoryVisit'>
 type Actions = Schema<'VisitorBookingActions'>
 type Command = 'confirm' | 'cancel' | 'reschedule'
+// the start the form holds now, null while the day or time is incomplete
+const pickedStart = (day: string, time: string, zone: string) => {
+  if (!day || !time) return null
+  try { return zonedWallTimeToIso(day, time, zone) } catch { return null }
+}
+const SLOT_REASONS = new Set(['booking_reschedule_too_soon', 'booking_reschedule_too_far', 'booking_reschedule_outside_hours',
+  'booking_reschedule_slot_busy', 'public_slot_unavailable'])
 
 // Hints for buttons the salon doesn't allow right now, by the last part of the reason code.
 const REASON_HINTS: [RegExp, TranslationKey][] = [
@@ -121,9 +132,40 @@ function VisitDetails({ visit }: { visit: Visit }) {
       <Price price={visit.price} className="font-display text-[22px] font-semibold tracking-[-0.02em]" />
     </section>
 
+    <Isolated key={`questionnaire-${visit.id}`} fallback={null}>
+      <VisitQuestionnaire visitId={visit.id} />
+    </Isolated>
+
+    <BookAgain visit={visit} />
+
     <Isolated key={visit.id} fallback={<Notice tone="warning">{t('visitor.action.loadFailed')}</Notice>}>
       <VisitActions visit={visit} />
     </Isolated>
+
+    {visit.status === 'completed' && <Isolated key={`review-${visit.id}`} fallback={null}>
+      <VisitReview visitId={visit.id} />
+    </Isolated>}
+  </div>
+}
+
+// W89: a visit that is over or cancelled - the same services on the salon's booking page,
+// only while the salon takes online bookings (api sends the address only then)
+function bookAgainHref(visit: Visit, now = Date.now()): string | null {
+  const slug = visit.business.booking_slug
+  if (!slug) return null
+  const over = visit.status === 'cancelled' || visit.status === 'completed' || visit.status === 'no_show'
+    || new Date(visit.end ?? visit.start).getTime() < now
+  if (!over) return null
+  const services = visit.rebook_service_ids ?? []
+  return `/booking/${encodeURIComponent(slug)}${services.length ? `?service=${services.join(',')}` : ''}`
+}
+
+function BookAgain({ visit }: { visit: Visit }) {
+  const { t } = useTranslation()
+  const href = bookAgainHref(visit)
+  if (!href) return null
+  return <div className="flex justify-end">
+    <Link to={href} className="ui-button ui-button-primary"><LuCalendarPlus aria-hidden="true" />{t('portal.bookAgain')}</Link>
   </div>
 }
 
@@ -165,6 +207,8 @@ function VisitActions({ visit }: { visit: Visit }) {
       const text = apiErrorMessage(failure, t('visitor.action.failed'))
       if (status === 404) { setAsking(null); setMessage({ tone: 'warning', text: t('visitor.visit.gone') }); void client.invalidateQueries({ queryKey: visitorKey('visits') }) }
       else if (status === 409 && code === 'booking_reschedule_unavailable') { setSlotTaken(true); setMessage({ tone: 'error', text: t('visitor.action.slotTaken') }) }
+      // XT-1164: the chosen time doesn't work - keep the form open and say why (too soon, too far, closed, booked)
+      else if (status === 409 && code && SLOT_REASONS.has(code)) { setSlotTaken(true); setMessage({ tone: 'error', text }) }
       else if (status === 409 && code === 'booking_cancel_unavailable') { setAsking(null); setMessage({ tone: 'warning', text }) }
       else if (status === 409) { setAsking(null); setMessage({ tone: 'error', text }); void actions.refetch() }
       else setMessage({ tone: 'error', text })
@@ -216,6 +260,14 @@ function VisitActions({ visit }: { visit: Visit }) {
       <form onSubmit={reschedule} className="space-y-5 p-6">
         <p className="text-sm leading-relaxed text-[var(--workspace-muted)]">{t('visitor.action.rescheduleText').replace('{zone}', zone)}</p>
         {slotTaken && message && <Notice tone="error">{message.text}</Notice>}
+        <RescheduleSlots queryKey={visitorKey('visit', visit.id)}
+          load={async (dateFrom, dateTo, signal) => (await visitorApi.get<PublicSlotsOut>(
+            `/visitor/visits/${visit.id}/reschedule-slots`, { params: { date_from: dateFrom, date_to: dateTo }, signal })).data}
+          selected={pickedStart(day, time, zone)}
+          onPick={(start) => {
+            const wall = isoToZonedWallTime(start, zone)
+            setDay(wall.day); setTime(wall.time); setSlotTaken(false); setMessage(null)
+          }} />
         <div className="grid grid-cols-2 gap-3">
           <label className="block"><span className="mb-1.5 block text-xs font-medium text-[var(--workspace-muted)]">{t('visitor.action.day')}</span>
             <Input type="date" required value={day} onChange={event => setDay(event.target.value)} /></label>

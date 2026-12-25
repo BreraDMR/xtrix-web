@@ -8,6 +8,8 @@ interface AuthState {
   user: SessionUser | null
   // true after the logout button, so login doesn't offer a way back to the last page
   signedOut: boolean
+  // XT-1170: the session ran out under an open page (not the logout button), so login can say why
+  sessionEnded: boolean
   setAuth: (token: string, user: SessionUser) => void
   // fresh tokens from login/signup; the user is loaded right after from /users/me
   startSession: (accessToken: string, refreshToken?: string | null) => void
@@ -34,10 +36,11 @@ export const useAuthStore = create<AuthState>((set) => ({
   token: typeof window !== 'undefined' ? localStorage.getItem('auth_token') : null,
   user: typeof window !== 'undefined' ? savedUser() : null,
   signedOut: false,
+  sessionEnded: false,
   setAuth: (token, user) => {
     localStorage.setItem('auth_token', token)
     localStorage.setItem('auth_user', JSON.stringify(user))
-    set(previous => ({ token, user, signedOut: false, sessionRevision: previous.sessionRevision + (
+    set(previous => ({ token, user, signedOut: false, sessionEnded: false, sessionRevision: previous.sessionRevision + (
       previous.user && [previous.user.id, previous.user.role, previous.user.business_id, previous.user.employer_id].join(':') !==
         [user.id, user.role, user.business_id, user.employer_id].join(':') ? 1 : 0
     ) }))
@@ -47,7 +50,7 @@ export const useAuthStore = create<AuthState>((set) => ({
     localStorage.setItem('auth_token', accessToken)
     if (refreshToken) localStorage.setItem('auth_refresh_token', refreshToken)
     else localStorage.removeItem('auth_refresh_token')
-    set(previous => ({ token: accessToken, user: null, signedOut: false, sessionRevision: previous.sessionRevision + 1 }))
+    set(previous => ({ token: accessToken, user: null, signedOut: false, sessionEnded: false, sessionRevision: previous.sessionRevision + 1 }))
   },
   setToken: (token) => {
     localStorage.setItem('auth_token', token)
@@ -62,7 +65,7 @@ export const useAuthStore = create<AuthState>((set) => ({
     localStorage.removeItem('auth_token')
     localStorage.removeItem('auth_refresh_token')
     localStorage.removeItem('auth_user')
-    set(previous => ({ token: null, user: null, signedOut: byUser, sessionRevision: previous.sessionRevision + 1 }))
+    set(previous => ({ token: null, user: null, signedOut: byUser, sessionEnded: !byUser && !!previous.user, sessionRevision: previous.sessionRevision + 1 }))
   },
 }))
 

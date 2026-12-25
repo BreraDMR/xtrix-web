@@ -1,6 +1,7 @@
 import { useRef, type CSSProperties } from 'react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from '../hooks/useTranslation'
+import { usePageMeta } from '../hooks/usePageMeta'
 import { useAuthStore } from '../store/authStore'
 import PublicHeader from '../components/marketing/PublicHeader'
 import HeroShowcase from '../components/marketing/HeroShowcase'
@@ -24,6 +25,7 @@ export default function Landing() {
   const isAuthenticated = !!token && !!user
   const page = useRef<HTMLDivElement>(null)
   useReveal(page)
+  usePageMeta({ title: `Xtrix — ${t('landing.hero.title')}`, description: t('landing.hero.subtitle'), path: '/' })
   const kinds = t('landing.audience.kinds').split(' · ')
   const stats = [
     [t('landing.stats.trial_value'), t('landing.stats.trial_label')],

@@ -14,5 +14,6 @@
     "isolatedModules": true,
     "noEmit": true
   },
-  "include": ["e2e", "playwright.config.ts"]
+  // vite-env.d.ts tells tsc about the virtual:i18n modules the specs reach through src
+  "include": ["e2e", "playwright.config.ts", "src/vite-env.d.ts"]
 }

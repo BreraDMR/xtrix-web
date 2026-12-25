@@ -1,5 +1,5 @@
 import { test, expect, type Page } from '@playwright/test'
-import { apiPost, field, newOwner, openAs } from './helpers'
+import { apiPost, field, newOwner, openAs, pickVisitClient } from './helpers'
 
 // far in the future, so "today" never gets in the way
 const START = '2030-03-04T10:00'
@@ -7,7 +7,7 @@ const END = '2030-03-04T11:00'
 
 async function fillVisit(page: Page, client: string, start: string, end?: string) {
   await page.getByRole('button', { name: 'New Visit' }).click()
-  await field(page, /^Client/).selectOption({ label: client })
+  await pickVisitClient(page, client)
   await field(page, /^Start Date & Time/).fill(start)
   if (end) await field(page, /^End Date & Time/).fill(end)
 }
@@ -50,7 +50,7 @@ test('visit form catches a missing client and an end before the start', async ({
   await page.getByRole('button', { name: 'Create Visit' }).click()
   await expect(page.getByRole('alert')).toContainText('Select client...')
 
-  await field(page, /^Client/).selectOption({ label: 'Ivan Input' })
+  await pickVisitClient(page, 'Ivan Input')
   await field(page, /^Start Date & Time/).fill(START)
   await field(page, /^End Date & Time/).fill('2030-03-04T09:00')
   await page.getByRole('button', { name: 'Create Visit' }).click()

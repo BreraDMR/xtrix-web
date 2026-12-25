@@ -18,6 +18,7 @@ beforeEach(() => {
     if (url === '/businesses/me/accounts') return { data: [cash, bank] }
     if (url === '/businesses/me/accounts/1/statement') return { data: { opening_balance: '1000', closing_balance: '1380',
       lines: [{ kind: 'visit', ref_id: 5, date: '2030-05-03T10:00:00Z', amount: '500', balance: '1500' },
+              { kind: 'tip', ref_id: 5, date: '2030-05-03T10:00:00Z', amount: '50', balance: '1550' },
               { kind: 'expense', ref_id: 6, date: '2030-05-04T10:00:00Z', amount: '-120', balance: '1380' },
               { kind: 'sale', ref_id: 9, date: '2030-05-05T10:00:00Z', amount: '250', balance: '1630' }] } }
     throw new Error(`unexpected ${url}`)
@@ -67,6 +68,7 @@ it('records a manual entry with a reason and shows the statement', async () => {
   renderWithProviders(<MoneyAccountsCard />)
   await userEvent.click(within(await screen.findByText('Cash desk').then((el) => el.closest('li') as HTMLElement)).getByRole('button', { name: 'Statement' }))
   expect(await screen.findByText('Visit #5')).toBeInTheDocument()
+  expect(screen.getByText('Tip for visit #5')).toBeInTheDocument()
   expect(screen.getByText('Expense #6')).toBeInTheDocument()
   expect(screen.getByText('Product sale #9')).toBeInTheDocument()
   await userEvent.click(within(row('Cash desk')).getByRole('button', { name: 'Correction' }))
@@ -97,4 +99,26 @@ it('imports a bank statement: shows what matched and adds only the new lines', a
   await userEvent.click(screen.getByRole('button', { name: 'Add 1 new line(s)' }))
   await waitFor(() => expect(api.post).toHaveBeenLastCalledWith('/businesses/me/accounts/2/import', expect.any(FormData),
     expect.objectContaining({ params: { apply: true } })))
+})
+
+// XT-1168: the balance counts from the opening date; the form says so and lets the owner choose it
+it('opens an account counted from a chosen date and says what the date means', async () => {
+  vi.mocked(api.post).mockResolvedValue({ data: {} })
+  renderWithProviders(<MoneyAccountsCard />)
+  await userEvent.click(await screen.findByRole('button', { name: 'New account' }))
+  await userEvent.type(screen.getByLabelText('Account name'), 'Terminal')
+  const date = screen.getByLabelText('Count from')
+  expect(date).toHaveValue(new Date().toLocaleDateString('sv-SE'))
+  expect(screen.getByText(/Payments and expenses before this date are not counted/)).toBeInTheDocument()
+  await userEvent.clear(date)
+  await userEvent.type(date, '2026-12-01')
+  await userEvent.click(screen.getByRole('button', { name: 'Open account' }))
+  await waitFor(() => expect(api.post).toHaveBeenCalledWith('/businesses/me/accounts', expect.objectContaining({
+    name: 'Terminal', opening_date: '2026-12-01' })))
+})
+
+it('shows since when each account counts', async () => {
+  renderWithProviders(<MoneyAccountsCard />)
+  expect(await screen.findByText('Cash desk')).toBeInTheDocument()
+  expect(within(row('Cash desk')).getByText(/since 1 May 2030/i)).toBeInTheDocument()
 })

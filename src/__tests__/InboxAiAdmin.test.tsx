@@ -110,3 +110,12 @@ it('keeps the inbox working for staff who cannot see the AI settings', async () 
   expect(await screen.findByText('Any time on Friday?', { selector: 'p' })).toBeInTheDocument()
   expect(screen.queryByRole('radio', { name: /Suggests answers/ })).not.toBeInTheDocument()
 })
+
+it('lets staff send the AI suggestions but not change the mode', async () => {
+  signIn({ id: 3, role: 'employee', employer_id: 2 })
+  renderWithProviders(<Inbox />)
+  await userEvent.click(await screen.findByRole('button', { name: /Jana Nova/ }))
+  const suggestion = (await screen.findByText('Friday at 10:00 or 14:30.', { selector: 'p' })).closest('div')!
+  expect(within(suggestion).getByRole('button', { name: 'Send suggestion' })).toBeInTheDocument()
+  expect(screen.queryByRole('radio', { name: /Suggests answers/ })).not.toBeInTheDocument()
+})

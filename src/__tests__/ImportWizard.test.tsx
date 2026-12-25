@@ -265,10 +265,207 @@ describe('import wizard', () => {
       { mapping: { full_name: 'Name', 'field:4': 'Skin' } }))
   })
 
+  it('maps a duration column and shows a several-service visit with its length', async () => {
+    const previewed = batch({
+      status: 'previewed',
+      headers: ['Client name', 'Date', 'Service name', 'Duration'],
+      mapping: { full_name: 'Client name', visit_date: 'Date', visit_service: 'Service name', visit_duration: 'Duration' },
+      mapping_version: 1,
+      preview_version: 1,
+      valid_count: 1,
+      error_count: 2,
+    })
+    vi.mocked(api.get).mockImplementation(((url: string) => {
+      if (url === '/businesses/me/imports/1') return Promise.resolve({ data: previewed })
+      if (url === '/businesses/me/imports/1/rows') {
+        return Promise.resolve({
+          data: rowsPage([
+            row({
+              client: { full_name: 'Iva Velká', phone: null, email: null },
+              visit: {
+                date_start: '2026-01-05T08:00:00Z', service_id: null, service_name: 'Manikúra + Lakování',
+                specialist_id: 7, price: 1100, status: 'no_show', creates_service: true, duration_minutes: 90,
+                items: [
+                  { service_name: 'Manikúra', price: 800, duration_minutes: 45, creates_service: true },
+                  { service_name: 'Lakování', price: 300, duration_minutes: 45, creates_service: true },
+                ],
+              },
+            }),
+            row({ row_number: 3, status: 'error', error_code: 'invalid_duration', client: null }),
+            row({ row_number: 4, status: 'error', error_code: 'too_many_services', client: null }),
+          ]),
+        })
+      }
+      return Promise.reject(apiError(404, 'no mock'))
+    }) as typeof api.get)
+
+    renderAt('/app/import?batch=1')
+
+    expect(await screen.findByText(/Manikúra \+ Lakování · 1100 EUR · 90 min/)).toBeInTheDocument()
+    expect(screen.getByText('Invalid duration')).toBeInTheDocument()
+    expect(screen.getByText('Too many services in one visit (at most 20)')).toBeInTheDocument()
+  })
+
+  it('offers the duration among the visit columns', async () => {
+    vi.mocked(api.get).mockResolvedValue({
+      data: batch({ headers: ['Name', 'Duration'], suggested_mapping: { full_name: 'Name', visit_duration: 'Duration' } }),
+    } as never)
+
+    renderAt('/app/import?batch=1')
+
+    expect(await screen.findByLabelText('Duration')).toHaveValue('Duration')
+  })
+
+  it('maps a comment column onto the client note or the visit comment', async () => {
+    vi.mocked(api.get).mockResolvedValue({
+      data: batch({ headers: ['Name', 'Comment'], suggested_mapping: { full_name: 'Name', client_note: 'Comment' } }),
+    } as never)
+
+    renderAt('/app/import?batch=1')
+
+    expect(await screen.findByLabelText('Note about the client')).toHaveValue('Comment')
+    expect(screen.getByLabelText('Visit comment')).toHaveValue('')
+  })
+
+  it('maps a surname and a tags column and shows the tags of a row', async () => {
+    const previewed = batch({
+      status: 'previewed',
+      headers: ['First name', 'Last name', 'Tags'],
+      mapping: { full_name: 'First name', last_name: 'Last name', client_tags: 'Tags' },
+      mapping_version: 1,
+      preview_version: 1,
+      valid_count: 1,
+      error_count: 2,
+    })
+    vi.mocked(api.get).mockImplementation(((url: string) => {
+      if (url === '/businesses/me/imports/1') return Promise.resolve({ data: previewed })
+      if (url === '/businesses/me/imports/1/rows') {
+        return Promise.resolve({
+          data: rowsPage([
+            row({ client: { full_name: 'Jana Nováková', phone: null, email: null, tags: ['VIP', 'Barvení'] } }),
+            row({ row_number: 3, status: 'error', error_code: 'invalid_tag', client: null }),
+            row({ row_number: 4, status: 'error', error_code: 'too_many_tags', client: null }),
+          ]),
+        })
+      }
+      return Promise.reject(apiError(404, 'no mock'))
+    }) as typeof api.get)
+
+    renderAt('/app/import?batch=1')
+
+    expect(await screen.findByText(/Jana Nováková · VIP, Barvení/)).toBeInTheDocument()
+    expect(screen.getByText('Invalid tag')).toBeInTheDocument()
+    expect(screen.getByText('Too many tags (at most 20 per client)')).toBeInTheDocument()
+  })
+
+  it('offers the surname and the tags among the client columns', async () => {
+    vi.mocked(api.get).mockResolvedValue({
+      data: batch({
+        headers: ['Name', 'Surname', 'Categories'],
+        suggested_mapping: { full_name: 'Name', last_name: 'Surname', client_tags: 'Categories' },
+      }),
+    } as never)
+
+    renderAt('/app/import?batch=1')
+
+    expect(await screen.findByLabelText('Surname')).toHaveValue('Surname')
+    expect(screen.getByLabelText('Tags')).toHaveValue('Categories')
+  })
+
+  it('marks a visit the client already has instead of offering it again', async () => {
+    const previewed = batch({
+      status: 'previewed',
+      headers: ['Client name', 'Date', 'Service name'],
+      mapping: { full_name: 'Client name', visit_date: 'Date', visit_service: 'Service name' },
+      mapping_version: 1,
+      preview_version: 1,
+      valid_count: 2,
+    })
+    const visit = {
+      date_start: '2026-03-01T09:00:00Z', service_id: 3, service_name: 'Cut', specialist_id: 7, price: 800,
+      status: 'completed', creates_service: false, items: [],
+    }
+    vi.mocked(api.get).mockImplementation(((url: string) => {
+      if (url === '/businesses/me/imports/1') return Promise.resolve({ data: previewed })
+      if (url === '/businesses/me/imports/1/rows') {
+        return Promise.resolve({
+          data: rowsPage([
+            row({ action: 'update', client: { full_name: 'Repeat Person', phone: null, email: null },
+              visit: { ...visit, exists: true } }),
+            row({ row_number: 3, action: 'update', client: { full_name: 'Fresh Person', phone: null, email: null },
+              visit: { ...visit, exists: false } }),
+          ]),
+        })
+      }
+      return Promise.reject(apiError(404, 'no mock'))
+    }) as typeof api.get)
+
+    renderAt('/app/import?batch=1')
+
+    expect(await screen.findByText(/Repeat Person · .*Cut · 800 EUR · visit already in Xtrix, not added again/))
+      .toBeInTheDocument()
+    expect(screen.getByText(/Fresh Person/).textContent).not.toMatch(/already/)
+  })
+
+  it('warns that skipping rows leaves out the visits of clients already in Xtrix', async () => {
+    const user = userEvent.setup()
+    vi.mocked(api.get).mockResolvedValue({
+      data: batch({
+        headers: ['Client name', 'Date'],
+        suggested_mapping: { full_name: 'Client name', visit_date: 'Date' },
+        duplicate_policy: 'skip',
+      }),
+    } as never)
+
+    renderAt('/app/import?batch=1')
+
+    const hint = /visits of clients who are already in Xtrix will not be imported/
+    // a file with visits starts at "update": one row is one visit, so "skip" would lose most of the history
+    const policy = await screen.findByLabelText('If the phone or email already exists')
+    await waitFor(() => expect(policy).toHaveValue('update'))
+    expect(screen.queryByText(hint)).not.toBeInTheDocument()
+    await user.selectOptions(policy, 'skip')
+    expect(await screen.findByText(hint)).toBeInTheDocument()
+  })
+
+  it('does not warn about visits when the file has none', async () => {
+    vi.mocked(api.get).mockResolvedValue({
+      data: batch({ headers: ['Name'], suggested_mapping: { full_name: 'Name' }, duplicate_policy: 'skip' }),
+    } as never)
+
+    renderAt('/app/import?batch=1')
+
+    expect(await screen.findByLabelText('Name')).toHaveValue('Name')
+    expect(screen.queryByText(/will not be imported/)).not.toBeInTheDocument()
+  })
+
   it('keeps staff out of the import page', () => {
     signIn({ id: 8, role: 'employee', full_name: 'Eva Employee', employer_id: 1 })
     renderAt('/app/import')
     expect(screen.getByText('You do not have access to imports.')).toBeInTheDocument()
     expect(screen.queryByRole('heading', { name: 'Import clients and visit history' })).not.toBeInTheDocument()
+  })
+})
+
+// R27: the salon currency changed after the preview - the api refuses and the wizard builds a fresh preview
+describe('import wizard and the salon currency', () => {
+  it('says the currency changed and reloads the preview', async () => {
+    const user = userEvent.setup()
+    const previewed = batch({
+      id: 9, status: 'previewed', mapping: { full_name: 'Name' }, mapping_version: 1, preview_version: 1,
+      valid_count: 1, create_count: 1, previewed_at: '2026-10-20T09:30:00Z',
+    })
+    vi.mocked(api.get).mockImplementation(((url: string) => Promise.resolve({
+      data: url.endsWith('/rows') ? rowsPage([row()]) : previewed,
+    })) as never)
+    vi.mocked(api.post).mockRejectedValue(apiError(409, 'The salon currency changed after the preview; build a new preview',
+      { code: 'import_currency_changed', message: 'The salon currency changed after the preview; build a new preview' }))
+
+    renderAt('/app/import?batch=9')
+    await user.click(await screen.findByRole('button', { name: 'Confirm import' }))
+
+    expect(await screen.findByText(/The salon currency changed after the preview/)).toBeInTheDocument()
+    const batchReads = vi.mocked(api.get).mock.calls.filter(([url]) => String(url).endsWith('/imports/9'))
+    expect(batchReads.length).toBeGreaterThan(1)
   })
 })

@@ -13,6 +13,20 @@ export async function stabilizeTrialDate(page: Page) {
   })
 }
 
+// Every login of the run is one more row with the current time, so the settings screenshots get a fixed pair.
+export async function stabilizeSessions(page: Page) {
+  await page.route('**/users/me/sessions', async route => {
+    const response = await route.fetch()
+    expect(response.ok()).toBeTruthy()
+    const [row] = await response.json()
+    const at = '2026-10-14T09:00:00Z'
+    await route.fulfill({ response, json: [
+      { ...row, id: 1, current: true, signed_in_at: at, last_active_at: at },
+      { ...row, id: 2, current: false, signed_in_at: at, last_active_at: at },
+    ] })
+  })
+}
+
 // the API refuses "123"/"abc" style runs, keep it that way when editing
 export const PASSWORD = 'Ok!E2e-Owner-58x'
 
@@ -104,6 +118,13 @@ export async function waitForFormData(page: Page) {
 // so take the first control that sits next to the label text.
 export function field(scope: Page | Locator, label: RegExp): Locator {
   return scope.locator('label', { hasText: label }).locator('xpath=..').locator('input, select, textarea').first()
+}
+
+// XT-1152: the visit form finds its client by typing; pick the suggestion that starts with the name
+export async function pickVisitClient(scope: Page | Locator, name: string): Promise<void> {
+  await field(scope, /^Client/).fill(name)
+  const escaped = name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+  await scope.getByRole('option', { name: new RegExp(`^${escaped}( ·|$)`) }).click()
 }
 
 // native browser validation (required, type=email...) - the form is not sent at all

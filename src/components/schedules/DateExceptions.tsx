@@ -14,6 +14,8 @@ import type { BlockSlotOut, ScheduleExceptionOut } from '../../api/types'
 interface Props {
   specialistId: number
   timeZone: string
+  /** W56: a role that only views the salon's settings sees another master's days off and blocks without changing them */
+  readOnly?: boolean
 }
 
 const emptyException = () => ({
@@ -27,7 +29,7 @@ const emptyException = () => ({
 
 const emptyBlock = () => ({ day: today(), start: '12:00', end: '13:00', reason: '' })
 
-export default function DateExceptions({ specialistId, timeZone }: Props) {
+export default function DateExceptions({ specialistId, timeZone, readOnly = false }: Props) {
   const { t } = useTranslation()
   const queryClient = useQueryClient()
   const [exceptionForm, setExceptionForm] = useState(emptyException)
@@ -192,6 +194,7 @@ export default function DateExceptions({ specialistId, timeZone }: Props) {
         <h3 className="mb-1 font-semibold">{t('schedule.exceptions.title')}</h3>
         <p className="mb-4 text-sm text-[var(--workspace-muted)]">{t('schedule.exceptions.closed')}</p>
 
+        {!readOnly && (
         <div className="mb-4 space-y-3 rounded-lg border border-[var(--workspace-line)] p-3">
           <div className="flex flex-wrap items-end gap-3">
             <label className="text-sm">
@@ -254,6 +257,7 @@ export default function DateExceptions({ specialistId, timeZone }: Props) {
             )}
           </div>
         </div>
+        )}
 
         {exceptions.length === 0 ? (
           <p className="text-sm text-[var(--workspace-muted)]">{t('schedule.exceptions.empty')}</p>
@@ -271,7 +275,7 @@ export default function DateExceptions({ specialistId, timeZone }: Props) {
                   </p>
                   {item.reason && <p className="text-sm text-[var(--workspace-muted)]">{item.reason}</p>}
                 </div>
-                <div className="flex gap-2">
+                {!readOnly && <div className="flex gap-2">
                   <Button variant="quiet" onClick={() => editException(item)}>
                     {t('common.edit')}
                   </Button>
@@ -289,7 +293,7 @@ export default function DateExceptions({ specialistId, timeZone }: Props) {
                       {t('common.delete')}
                     </Button>
                   )}
-                </div>
+                </div>}
               </li>
             ))}
           </ul>
@@ -300,6 +304,7 @@ export default function DateExceptions({ specialistId, timeZone }: Props) {
         <h3 className="mb-1 font-semibold">{t('schedule.blocks.title')}</h3>
         <p className="mb-4 text-sm text-[var(--workspace-muted)]">{t('schedule.blocks.hint')}</p>
 
+        {!readOnly && (
         <div className="mb-4 flex flex-wrap items-end gap-3 rounded-lg border border-[var(--workspace-line)] p-3">
           <label className="text-sm">
             <span className="mb-1 block">{t('schedule.exceptions.day')}</span>
@@ -338,6 +343,7 @@ export default function DateExceptions({ specialistId, timeZone }: Props) {
             {t('schedule.blocks.add')}
           </Button>
         </div>
+        )}
         {blockError && (
           <p role="alert" className="mb-2 text-sm text-[var(--tint-red-ink)]">{blockError}</p>
         )}
@@ -354,7 +360,7 @@ export default function DateExceptions({ specialistId, timeZone }: Props) {
                   </p>
                   {item.reason && <p className="text-sm text-[var(--workspace-muted)]">{item.reason}</p>}
                 </div>
-                <div className="flex gap-2">
+                {!readOnly && <div className="flex gap-2">
                   {confirmBlock === item.id ? (
                     <>
                       <Button variant="danger" onClick={() => deleteBlock(item.id)}>
@@ -369,7 +375,7 @@ export default function DateExceptions({ specialistId, timeZone }: Props) {
                       {t('common.delete')}
                     </Button>
                   )}
-                </div>
+                </div>}
               </li>
             ))}
           </ul>

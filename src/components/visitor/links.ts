@@ -72,7 +72,7 @@ export function loginPath(next?: string, reauth = false): string {
 }
 
 // An action refused by the "signed in within 5 minutes" rule is repeated after signing in again.
-export type Resume = { action: 'email-request'; email: string } | { action: 'email-confirm' } | { action: 'google-link' }
+export type Resume = { action: 'email-request'; email: string } | { action: 'email-confirm' } | { action: 'google-link' } | { action: 'account-delete' }
 const RESUME_KEY = 'visitor_resume'
 
 export function rememberResume(resume: Resume) {
@@ -87,5 +87,22 @@ export function takeResume<A extends Resume['action']>(action: A): Extract<Resum
     return value as Extract<Resume, { action: A }>
   } catch {
     return null
+  }
+}
+
+// W47: the login page says "your account has been deleted" once, whatever redirect brought it there.
+const DELETED_KEY = 'visitor_account_deleted'
+
+export function rememberAccountDeleted() {
+  try { sessionStorage.setItem(DELETED_KEY, '1') } catch { /* ignore */ }
+}
+
+export function takeAccountDeleted(): boolean {
+  try {
+    const value = sessionStorage.getItem(DELETED_KEY) === '1'
+    sessionStorage.removeItem(DELETED_KEY)
+    return value
+  } catch {
+    return false
   }
 }

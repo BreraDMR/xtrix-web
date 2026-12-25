@@ -1,13 +1,16 @@
-import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react'
+import { useEffect, useId, useRef, useState, type FormEvent, type ReactNode } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import axios from 'axios'
 
 import api from '../../api/client'
 import { useLinkToken } from '../../hooks/useLinkToken'
-import { apiErrorMessage, apiErrorStatus } from '../../api/errors'
+import { apiErrorMessage, apiErrorStatus, isSalonPaused } from '../../api/errors'
 import PublicShell from '../../components/public/PublicShell'
+import SalonPaused from '../../components/public/SalonPaused'
 import LoadingSpinner from '../../components/LoadingSpinner'
 import FormError from '../../components/FormError'
+import SignaturePad from '../../components/questionnaires/SignaturePad'
+import QuestionnaireUploads from '../../components/questionnaires/QuestionnaireUploads'
 import { INTL_LOCALE } from '../../components/booking/intl'
 import { useTranslation } from '../../hooks/useTranslation'
 import type { TranslationKey } from '../../i18n/translations'
@@ -38,6 +41,8 @@ const ERROR_KEYS: Record<string, TranslationKey> = {
   empty: 'questionnairePage.error.required',
   too_large: 'questionnairePage.error.tooLarge',
   invalid_version: 'questionnairePage.error.unexpected',
+  invalid_signature: 'questionnairePage.error.invalidSignature',
+  signature_too_large: 'questionnairePage.error.signatureTooLarge',
 }
 
 // the token arrives in the fragment, so it never reaches the static host's access log;
@@ -181,6 +186,11 @@ function validateAnswers(fields: QuestionnaireField[], answers: AnswerMap): Reco
         if (typeof value !== 'boolean' && field.required) errors[field.key] = 'required'
         break
       }
+      case 'signature': {
+        // a drawing has its own size budget on the server, outside the text total
+        if ((typeof value !== 'string' || !value) && field.required) errors[field.key] = 'required'
+        break
+      }
     }
   }
 
@@ -243,9 +253,13 @@ export default function QuestionnairePage() {
 
 function QuestionnaireSession({ token }: { token: string | null }) {
   const { t, locale } = useTranslation()
+  const fid = useId()
   const [answers, setAnswers] = useState<AnswerMap>(() => readDraft(token))
   const [errors, setErrors] = useState<Record<string, string>>({})
   const [submitError, setSubmitError] = useState('')
+  // never kept in the draft: consent is given at sending time, for this link only
+  const [consent, setConsent] = useState(false)
+  const [consentMissing, setConsentMissing] = useState(false)
   const [submitting, setSubmitting] = useState(false)
   const [justSubmitted, setJustSubmitted] = useState<QuestionnaireSubmittedOut | null>(null)
   const submitLock = useRef(false)
@@ -291,6 +305,11 @@ function QuestionnaireSession({ token }: { token: string | null }) {
     setSubmitError('')
     const nextErrors = validateAnswers(form.fields, answers)
     setErrors(nextErrors)
+    setConsentMissing(!consent)
+    if (Object.keys(nextErrors).length === 0 && !consent) {
+      setSubmitError(t('questionnairePage.error.consentRequired'))
+      return
+    }
     if (Object.keys(nextErrors).length > 0) {
       setSubmitError(
         nextErrors.answers
@@ -303,7 +322,7 @@ function QuestionnaireSession({ token }: { token: string | null }) {
     submitLock.current = true
     setSubmitting(true)
     try {
-      const payload: QuestionnaireAnswersIn = { answers: buildAnswers(form.fields, answers) }
+      const payload: QuestionnaireAnswersIn = { answers: buildAnswers(form.fields, answers), health_consent: true }
       const { data } = await api.post<QuestionnaireSubmittedOut>('/public/questionnaires/answers', payload, {
         headers: { 'X-Questionnaire-Token': token },
       })
@@ -344,6 +363,7 @@ function QuestionnaireSession({ token }: { token: string | null }) {
 
   if (formQuery.isError) {
     if (apiErrorStatus(formQuery.error) === 404) return <Unavailable />
+    if (isSalonPaused(formQuery.error)) return <PublicFrame><SalonPaused /></PublicFrame>
     return (
       <PublicFrame>
         <section
@@ -403,6 +423,7 @@ function QuestionnaireSession({ token }: { token: string | null }) {
       case 'text':
         return (
           <input
+            aria-labelledby={`${fid}-q-${field.key}`}
             type="text"
             maxLength={field.max_length}
             value={typeof value === 'string' ? value : ''}
@@ -415,6 +436,7 @@ function QuestionnaireSession({ token }: { token: string | null }) {
       case 'long_text':
         return (
           <textarea
+            aria-labelledby={`${fid}-q-${field.key}`}
             rows={4}
             maxLength={field.max_length}
             value={typeof value === 'string' ? value : ''}
@@ -476,6 +498,15 @@ function QuestionnaireSession({ token }: { token: string | null }) {
           </div>
         )
       }
+      case 'signature':
+        return (
+          <SignaturePad
+            label={field.label}
+            value={typeof value === 'string' ? value : ''}
+            invalid={invalid}
+            onChange={(next) => setAnswer(field.key, next)}
+          />
+        )
       case 'boolean':
         return (
           <div className="flex flex-wrap gap-5">
@@ -531,7 +562,7 @@ function QuestionnaireSession({ token }: { token: string | null }) {
             const code = errors[field.key]
             return (
               <div key={field.key} className="rounded-xl border border-[var(--workspace-line)] p-4">
-                <p className="text-sm font-medium">
+                <p id={`${fid}-q-${field.key}`} className="text-sm font-medium">
                   {field.label}
                   {field.required && <span className="ml-1 text-[var(--tint-red-ink)]">*</span>}
                 </p>
@@ -543,6 +574,30 @@ function QuestionnaireSession({ token }: { token: string | null }) {
               </div>
             )
           })}
+
+          {/* W34: explicit consent for health data (GDPR art. 9(2)(a)); the wording matches
+              form.consent_version - a new wording needs a new version in the api too */}
+          <div className="rounded-xl border border-[var(--workspace-line)] p-4">
+            <label className="flex items-start gap-2 text-sm">
+              <input
+                type="checkbox"
+                checked={consent}
+                aria-invalid={consentMissing || undefined}
+                onChange={(event) => {
+                  setConsent(event.target.checked)
+                  if (event.target.checked) setConsentMissing(false)
+                }}
+                className="mt-0.5"
+              />
+              <span>
+                {t('questionnairePage.healthConsent')}
+                <span className="ml-1 text-[var(--tint-red-ink)]">*</span>
+              </span>
+            </label>
+            {consentMissing && <FormError message={t('questionnairePage.error.consentRequired')} />}
+          </div>
+
+          <QuestionnaireUploads token={token} enabled={consent} />
 
           {submitError && (
             <div role="alert">

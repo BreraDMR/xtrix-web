@@ -120,7 +120,7 @@ describe('action log', () => {
     const filters = screen.getByRole('heading', { name: 'Filters' }).closest('form')
     if (!filters) throw new Error('filters form is missing')
     await userEvent.selectOptions(within(filters).getByLabelText('Action'), 'visit.created')
-    await userEvent.type(within(filters).getByLabelText('Actor (user ID)'), '7')
+    await userEvent.selectOptions(within(filters).getByLabelText('Actor'), 'Olga Owner')
     await userEvent.type(within(filters).getByLabelText('From date'), '2026-10-01')
     await userEvent.type(within(filters).getByLabelText('To date'), '2026-10-31')
     await userEvent.click(within(filters).getByRole('button', { name: 'Apply' }))

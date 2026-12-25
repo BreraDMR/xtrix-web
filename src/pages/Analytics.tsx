@@ -1,26 +1,46 @@
-import { useState } from 'react'
+import { useState, useId } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import { useTranslation } from '../hooks/useTranslation'
+import { useAuthStore } from '../store/authStore'
+import { useMyPermissions } from '../hooks/useMyPermissions'
 import api from '../api/client'
 import type { Schema } from '../api/types'
 
 // the contract says "list of dicts" for cohort_table; the rows are CohortData on the API side
 type CohortRow = { cohort_month: string; total_clients: number } & Partial<Record<`month_${number}`, number | null>>
 import LoadingSpinner from '../components/LoadingSpinner'
+import NoAccess from '../components/NoAccess'
+import { apiErrorStatus } from '../api/errors'
 import AttendanceStats from '../components/AttendanceStats'
 import SourcesPlanPanel from '../components/analytics/SourcesPlanPanel'
+import StaffLoadPanel from '../components/analytics/StaffLoadPanel'
+import SalonsSummaryPanel from '../components/analytics/SalonsSummaryPanel'
+import BookingFunnelPanel from '../components/analytics/BookingFunnelPanel'
 import Tabs from '../ui/Tabs'
 import StatusBadge from '../ui/StatusBadge'
 import { useBusinessCurrency } from '../hooks/useBusinessCurrency'
 import { formatCurrency } from '../utils/currency'
 import { dayEnd, dayStart, today } from '../utils/dates'
 
-type TabType = 'retention' | 'cohorts' | 'trends' | 'forecast' | 'services' | 'insights' | 'benchmarks' | 'sources'
+type TabType = 'retention' | 'cohorts' | 'trends' | 'forecast' | 'services' | 'insights' | 'benchmarks' | 'sources' | 'staffLoad' | 'salons'
 
 export default function Analytics() {
+  const fid = useId()
   const { t } = useTranslation()
   const currency = useBusinessCurrency()
-  const [activeTab, setActiveTab] = useState<TabType>('retention')
+  const [tabChoice, setActiveTab] = useState<TabType>('retention')
+  // W54: staff read the salon's reports by their role; money needs the money section and amounts not hidden
+  const { user } = useAuthStore()
+  const isStaff = user?.role === 'employee' || (user?.role === 'specialist' && !!user.employer_id)
+  const permissions = useMyPermissions(user?.id, isStaff).data
+  const seesMoney = !isStaff || (!!permissions && !permissions.hide_amounts && (permissions.sections.money ?? 'none') !== 'none')
+  // R25: only an owner of two or more salons gets the summary across them
+  const isOwner = user?.role === 'business_owner'
+  const ownsSeveral = (useQuery({
+    queryKey: ['businesses-mine'],
+    queryFn: async () => (await api.get<{ id: number }[]>('/businesses/mine')).data,
+    enabled: isOwner,
+  }).data?.length ?? 0) > 1
   const [dateFrom, setDateFrom] = useState<string>(() => {
     const now = new Date()
     return today(new Date(now.getFullYear(), now.getMonth() - 3, 1))
@@ -30,9 +50,11 @@ export default function Analytics() {
     return today(new Date(now.getFullYear(), now.getMonth() + 1, 0))
   })
   
-  const [trendMetric, setTrendMetric] = useState<'revenue' | 'clients' | 'visits' | 'average_check' | 'load'>('revenue')
+  const [trendChoice, setTrendMetric] = useState<'revenue' | 'clients' | 'visits' | 'average_check' | 'load'>('revenue')
+  const trendMetric = seesMoney || (trendChoice !== 'revenue' && trendChoice !== 'average_check') ? trendChoice : 'visits'
   const [trendComparison, setTrendComparison] = useState<'MoM' | 'WoW' | 'YoY'>('MoM')
-  const [forecastType, setForecastType] = useState<'revenue' | 'visits'>('revenue')
+  const [forecastChoice, setForecastType] = useState<'revenue' | 'visits'>('revenue')
+  const forecastType = seesMoney ? forecastChoice : 'visits'
   const [forecastPeriods, setForecastPeriods] = useState(3)
 
   const tabs: { id: TabType; label: string }[] = [
@@ -40,13 +62,18 @@ export default function Analytics() {
     { id: 'cohorts', label: t('analytics.cohorts') },
     { id: 'trends', label: t('analytics.trends') },
     { id: 'forecast', label: t('analytics.forecast') },
-    { id: 'services', label: t('analytics.services_specialists') },
-    { id: 'insights', label: t('analytics.insights') },
-    { id: 'benchmarks', label: t('analytics.benchmarks') },
-    { id: 'sources', label: t('sources.tab') },
+    ...(seesMoney ? [
+      { id: 'services' as const, label: t('analytics.services_specialists') },
+      { id: 'insights' as const, label: t('analytics.insights') },
+      { id: 'benchmarks' as const, label: t('analytics.benchmarks') },
+      { id: 'sources' as const, label: t('sources.tab') },
+    ] : []),
+    { id: 'staffLoad', label: t('staffLoad.tab') },
+    ...(ownsSeveral ? [{ id: 'salons' as const, label: t('salonsSummary.tab') }] : []),
   ]
+  const activeTab: TabType = tabs.some(({ id }) => id === tabChoice) ? tabChoice : 'retention'
 
-  const { data: retentionData, isLoading: isLoadingRetention } = useQuery({
+  const { data: retentionData, isLoading: isLoadingRetention, error: retentionError } = useQuery({
     queryKey: ['retention-metrics', dateFrom, dateTo],
     queryFn: async () => {
       const params = new URLSearchParams()
@@ -56,6 +83,7 @@ export default function Analytics() {
       return data
     },
     enabled: activeTab === 'retention',
+    retry: (count, error) => apiErrorStatus(error) !== 403 && count < 3,
   })
 
   const { data: cohortsData, isLoading: isLoadingCohorts } = useQuery({
@@ -128,6 +156,14 @@ export default function Analytics() {
     enabled: activeTab === 'benchmarks',
   })
 
+  // XT-1160: a role without the reports gets a 403 here - say so instead of "no data"
+  if (apiErrorStatus(retentionError) === 403) return (
+    <div>
+      <h1 className="page-title">{t('analytics.title')}</h1>
+      <div className="mt-6"><NoAccess /></div>
+    </div>
+  )
+
   return (
     <div>
       <div className="page-toolbar">
@@ -140,12 +176,12 @@ export default function Analytics() {
       <Tabs tabs={tabs} value={activeTab} onChange={setActiveTab} label={t('analytics.title')} />
 
       {}
-      {(activeTab === 'retention' || activeTab === 'cohorts' || activeTab === 'services' || activeTab === 'sources') && (
+      {(activeTab === 'retention' || activeTab === 'cohorts' || activeTab === 'services' || activeTab === 'sources' || activeTab === 'staffLoad' || activeTab === 'salons') && (
         <div className="ui-card p-4 rounded-lg mb-6">
           <div className="flex flex-wrap gap-4 items-end">
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1 dark:text-gray-300">{t('analytics.date_from')}</label>
-              <input
+              <label htmlFor={`${fid}-date_from`} className="block text-sm font-medium text-gray-700 mb-1 dark:text-gray-300">{t('analytics.date_from')}</label>
+              <input id={`${fid}-date_from`}
                 type="date"
                 value={dateFrom}
                 onChange={(e) => setDateFrom(e.target.value)}
@@ -153,8 +189,8 @@ export default function Analytics() {
               />
             </div>
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1 dark:text-gray-300">{t('analytics.date_to')}</label>
-              <input
+              <label htmlFor={`${fid}-date_to`} className="block text-sm font-medium text-gray-700 mb-1 dark:text-gray-300">{t('analytics.date_to')}</label>
+              <input id={`${fid}-date_to`}
                 type="date"
                 value={dateTo}
                 onChange={(e) => setDateTo(e.target.value)}
@@ -257,22 +293,22 @@ export default function Analytics() {
           <div className="ui-card p-4 rounded-lg">
             <div className="flex flex-wrap gap-4 items-end">
               <div className="flex-1">
-                <label className="block text-sm font-medium text-gray-700 mb-1 dark:text-gray-300">{t('analytics.trend_metric')}</label>
-                <select
+                <label htmlFor={`${fid}-trend_metric`} className="block text-sm font-medium text-gray-700 mb-1 dark:text-gray-300">{t('analytics.trend_metric')}</label>
+                <select id={`${fid}-trend_metric`}
                   value={trendMetric}
                   onChange={(e) => setTrendMetric(e.target.value as typeof trendMetric)}
                   className="w-full px-4 py-2 border border-gray-300 rounded-lg dark:border-gray-600"
                 >
-                  <option value="revenue">{t('analytics.metric_revenue')}</option>
+                  {seesMoney && <option value="revenue">{t('analytics.metric_revenue')}</option>}
                   <option value="clients">{t('analytics.metric_clients')}</option>
                   <option value="visits">{t('analytics.metric_visits')}</option>
-                  <option value="average_check">{t('analytics.metric_average_check')}</option>
+                  {seesMoney && <option value="average_check">{t('analytics.metric_average_check')}</option>}
                   <option value="load">{t('analytics.metric_load')}</option>
                 </select>
               </div>
               <div className="flex-1">
-                <label className="block text-sm font-medium text-gray-700 mb-1 dark:text-gray-300">{t('analytics.trend_comparison')}</label>
-                <select
+                <label htmlFor={`${fid}-trend_comparison`} className="block text-sm font-medium text-gray-700 mb-1 dark:text-gray-300">{t('analytics.trend_comparison')}</label>
+                <select id={`${fid}-trend_comparison`}
                   value={trendComparison}
                   onChange={(e) => setTrendComparison(e.target.value as typeof trendComparison)}
                   className="w-full px-4 py-2 border border-gray-300 rounded-lg dark:border-gray-600"
@@ -327,19 +363,19 @@ export default function Analytics() {
           <div className="ui-card p-4 rounded-lg">
             <div className="flex flex-wrap gap-4 items-end">
               <div className="flex-1">
-                <label className="block text-sm font-medium text-gray-700 mb-1 dark:text-gray-300">{t('analytics.forecast_type')}</label>
-                <select
+                <label htmlFor={`${fid}-forecast_type`} className="block text-sm font-medium text-gray-700 mb-1 dark:text-gray-300">{t('analytics.forecast_type')}</label>
+                <select id={`${fid}-forecast_type`}
                   value={forecastType}
                   onChange={(e) => setForecastType(e.target.value as typeof forecastType)}
                   className="w-full px-4 py-2 border border-gray-300 rounded-lg dark:border-gray-600"
                 >
-                  <option value="revenue">{t('analytics.forecast_revenue')}</option>
+                  {seesMoney && <option value="revenue">{t('analytics.forecast_revenue')}</option>}
                   <option value="visits">{t('analytics.forecast_visits')}</option>
                 </select>
               </div>
               <div className="flex-1">
-                <label className="block text-sm font-medium text-gray-700 mb-1 dark:text-gray-300">{t('analytics.forecast_periods')}</label>
-                <input
+                <label htmlFor={`${fid}-forecast_periods`} className="block text-sm font-medium text-gray-700 mb-1 dark:text-gray-300">{t('analytics.forecast_periods')}</label>
+                <input id={`${fid}-forecast_periods`}
                   type="number"
                   min="1"
                   max="12"
@@ -505,9 +541,15 @@ export default function Analytics() {
       )}
 
       {}
+      {activeTab === 'staffLoad' && <StaffLoadPanel dateFrom={dateFrom} dateTo={dateTo} />}
+      {activeTab === 'salons' && <SalonsSummaryPanel dateFrom={dateFrom} dateTo={dateTo} />}
+
       {activeTab === 'sources' && (
         // the plan is for the month the period ends in
-        <SourcesPlanPanel month={dateTo.slice(0, 7)} dateFrom={dateFrom} dateTo={dateTo} />
+        <div className="space-y-6">
+          <SourcesPlanPanel month={dateTo.slice(0, 7)} dateFrom={dateFrom} dateTo={dateTo} />
+          <BookingFunnelPanel dateFrom={dateFrom} dateTo={dateTo} />
+        </div>
       )}
 
       {activeTab === 'benchmarks' && (

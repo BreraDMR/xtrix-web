@@ -182,3 +182,19 @@ it('preserves the searched page on form cancellation and unmounts editing when a
   expect(screen.queryByRole('button', { name: /Add Employee|Edit|Fire/ })).not.toBeInTheDocument()
   expect(screen.getByText('Team 021')).toBeInTheDocument()
 })
+
+it('shows each employee role under the position', async () => {
+  people = [{ ...row(1), role: 'master' }, { ...row(2), role: 'custom:7' }, row(3)] as typeof people
+  vi.mocked(api.get).mockImplementation((url, config) => {
+    if (url === '/businesses/me/roles') return Promise.resolve({ data: { sections: [], roles: [
+      { ref: 'master', name: 'Master', builtin: true, sections: {} },
+      { ref: 'custom:7', id: 7, name: 'Front desk', builtin: false, sections: {} }] } })
+    if (url === '/employees/') return Promise.resolve({ data: people })
+    return routes({ '/businesses/me': { currency: 'EUR' } })(url, config)
+  })
+  renderWithProviders(<Employees />)
+  const first = (await screen.findByText('Team 001')).closest('tr')!
+  expect(within(first).getByText('Master')).toBeInTheDocument()
+  expect(within(screen.getByText('Team 002').closest('tr')!).getByText('Front desk')).toBeInTheDocument()
+  expect(within(screen.getByText('Team 003').closest('tr')!).queryByText(/Master|Front desk/)).not.toBeInTheDocument()
+})

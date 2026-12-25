@@ -1,15 +1,18 @@
 import { useEffect, useState, type ReactNode } from 'react'
+import { answerText } from '../../utils/answerText'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { Link, useNavigate } from 'react-router-dom'
 
 import api from '../../api/client'
 import { apiErrorMessage, apiErrorStatus } from '../../api/errors'
 import ClientShell from '../../components/client/ClientShell'
+import PortalCertificates from '../../components/client/PortalCertificates'
 import { INTL_LOCALE } from '../../components/booking/intl'
 import LoadingSpinner from '../../components/LoadingSpinner'
 import { useTranslation } from '../../hooks/useTranslation'
 import type { TranslationKey } from '../../i18n/translations'
 import type {
+  ClientPortalCertificatesOut,
   ClientPortalLoyaltyOut,
   ClientPortalManageLinkOut,
   ClientPortalQuestionnaireOut,
@@ -19,6 +22,7 @@ import type {
   ClientPortalVisitsOut,
 } from '../../api/types'
 import { formatCurrency, type Currency } from '../../utils/currency'
+import { signatureSource } from '../../utils/signature'
 import { clearPortalToken, portalHeaders, readPortalToken } from '../../utils/portalSession'
 import StatusBadge from '../../ui/StatusBadge'
 import { VISIT_STATUS_TONE } from '../../utils/statusPill'
@@ -43,12 +47,6 @@ function formatDate(iso: string, locale: Locale): string {
   return new Intl.DateTimeFormat(INTL_LOCALE[locale], { dateStyle: 'medium' }).format(new Date(iso))
 }
 
-function answerText(value: unknown): string {
-  if (value === null || value === undefined) return ''
-  if (Array.isArray(value)) return value.map(answerText).filter(Boolean).join(', ')
-  if (typeof value === 'object') return JSON.stringify(value)
-  return String(value)
-}
 
 function VisitStatus({ status }: { status: string }) {
   const { t } = useTranslation()
@@ -231,7 +229,20 @@ export default function Portal() {
     retry: false,
   })
 
-  const queries = [sessionQuery, visitsQuery, loyaltyQuery, formsQuery]
+  // An older api answers 404 here: the section then simply stays hidden.
+  const certificatesQuery = useQuery<ClientPortalCertificatesOut>({
+    queryKey: ['client-portal', 'certificates', token],
+    queryFn: async () => {
+      const { data } = await api.get('/public/client-portal/certificates', {
+        headers: portalHeaders(token ?? ''),
+      })
+      return data
+    },
+    enabled: Boolean(token),
+    retry: false,
+  })
+
+  const queries = [sessionQuery, visitsQuery, loyaltyQuery, formsQuery, certificatesQuery]
   const unauthorized = queries.some((query) => apiErrorStatus(query.error) === 401)
 
   useEffect(() => {
@@ -286,6 +297,9 @@ export default function Portal() {
   const visits = visitsQuery.data
   const loyalty = loyaltyQuery.data
   const forms = formsQuery.data
+  const certificates = certificatesQuery.data?.items ?? []
+  const showCertificates = certificates.length > 0
+    || (certificatesQuery.isError && apiErrorStatus(certificatesQuery.error) !== 404)
   if (!session) return <ClientShell title={t('portal.title')} actions={logoutButton}>
     <SectionState query={sessionQuery} />
   </ClientShell>
@@ -399,6 +413,15 @@ export default function Portal() {
           </SectionState>
         </section>
 
+        {showCertificates && (
+          <section className="ui-card p-5">
+            <h2 className="text-lg font-semibold">{t('portal.certificates.title')}</h2>
+            <SectionState query={certificatesQuery}>
+              <PortalCertificates items={certificates} />
+            </SectionState>
+          </section>
+        )}
+
         <section className="ui-card p-5">
           <h2 className="text-lg font-semibold">{t('portal.forms.title')}</h2>
           <SectionState query={formsQuery}>
@@ -427,11 +450,15 @@ export default function Portal() {
                           typeof field.label === 'string' && field.label
                             ? field.label
                             : key || `${t('portal.forms.answers')} ${index + 1}`
-                        const value = answerText(key ? form.answers[key] : '')
+                        const signature = field.type === 'signature' ? signatureSource(key ? form.answers[key] : null) : null
+                        const value = signature ? '' : answerText(field, key ? form.answers[key] : '', { yes: t('questionnairePage.yes'), no: t('questionnairePage.no') })
                         return (
                           <div key={`${form.id}-${key || index}`} className="flex justify-between gap-3">
                             <dt className="text-[var(--workspace-muted)]">{label}</dt>
-                            <dd className="text-right font-medium">{value || '—'}</dd>
+                            <dd className="text-right font-medium">{signature ? (
+                              <img src={signature} alt={t('questionnaireAnswers.signatureAlt').replace('{label}', label)}
+                                className="ml-auto h-auto max-h-24 w-full max-w-[12rem] rounded-md border border-[var(--workspace-line)] bg-white" />
+                            ) : value || '—'}</dd>
                           </div>
                         )
                       })}

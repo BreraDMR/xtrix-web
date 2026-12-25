@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { useQuery } from '@tanstack/react-query'
 
 import api from '../../api/client'
@@ -7,7 +8,9 @@ import FormError from '../FormError'
 import LoadingSpinner from '../LoadingSpinner'
 import QuestionnaireLink from './QuestionnaireLink'
 import { useTranslation } from '../../hooks/useTranslation'
-import type { QuestionnaireAnswersOut, QuestionnaireField } from '../../api/types'
+import type { QuestionnaireAnswersOut, QuestionnaireAttachmentOut, QuestionnaireField } from '../../api/types'
+import QuestionnaireFiles from './QuestionnaireFiles'
+import { signatureSource } from '../../utils/signature'
 
 interface QuestionnaireAnswersProps {
   visitId: number
@@ -34,18 +37,52 @@ function answerText(field: QuestionnaireField, value: unknown, yes: string, no: 
         : blank
     case 'boolean':
       return value === true ? yes : value === false ? no : blank
+    case 'signature':
+      return blank
   }
 }
 
 export default function QuestionnaireAnswers({ visitId, serviceId }: QuestionnaireAnswersProps) {
   const { t, locale } = useTranslation()
+  const [pdfBusy, setPdfBusy] = useState(false)
+  const [pdfFailed, setPdfFailed] = useState(false)
 
-  const { data, isLoading, isError, error, refetch } = useQuery<QuestionnaireAnswersOut>({
+  // the PDF comes from the API with the staff session, so it is fetched and handed to the browser
+  const downloadPdf = async () => {
+    setPdfFailed(false)
+    setPdfBusy(true)
+    try {
+      const { data } = await api.get(`/visits/${visitId}/questionnaire/pdf`, { responseType: 'blob' })
+      const url = URL.createObjectURL(data as Blob)
+      const link = document.createElement('a')
+      link.href = url
+      link.download = `questionnaire-visit-${visitId}.pdf`
+      document.body.appendChild(link)
+      link.click()
+      link.remove()
+      URL.revokeObjectURL(url)
+    } catch {
+      setPdfFailed(true)
+    } finally {
+      setPdfBusy(false)
+    }
+  }
+
+  // null - the guest has not answered yet (R4: an empty answer, no longer a 404)
+  const { data, isLoading, isError, error, refetch } = useQuery<QuestionnaireAnswersOut | null>({
     queryKey: ['visit-questionnaire', visitId],
     queryFn: async () => {
-      const { data } = await api.get<QuestionnaireAnswersOut>(`/visits/${visitId}/questionnaire`)
+      const { data } = await api.get<QuestionnaireAnswersOut | null>(`/visits/${visitId}/questionnaire`)
       return data
     },
+    retry: false,
+  })
+  // the files a guest attached: the client's page shows them only for past visits, and before the visit is when
+  // the master needs them
+  const files = useQuery<QuestionnaireAttachmentOut[]>({
+    queryKey: ['visit-attachments', visitId],
+    queryFn: async () => (await api.get<QuestionnaireAttachmentOut[]>(`/visits/${visitId}/questionnaire/attachments`)).data,
+    enabled: !!data,
     retry: false,
   })
 
@@ -90,7 +127,7 @@ export default function QuestionnaireAnswers({ visitId, serviceId }: Questionnai
     )
   }
 
-  if (!data) return null
+  if (!data) return <QuestionnaireLink visitId={visitId} serviceId={serviceId} />
 
   return (
     <section className="border-t border-gray-200 pt-4 dark:border-gray-700">
@@ -101,8 +138,20 @@ export default function QuestionnaireAnswers({ visitId, serviceId }: Questionnai
           <span className="mx-1.5">·</span>
           {t('questionnaireAnswers.submittedAt')}{' '}
           {new Date(data.submitted_at).toLocaleString(INTL_LOCALE[locale])}
+          <span className="mx-1.5">·</span>
+          <button
+            type="button"
+            onClick={() => void downloadPdf()}
+            disabled={pdfBusy}
+            className="text-[var(--workspace-accent)] underline disabled:opacity-60"
+          >
+            {t('questionnaireAnswers.downloadPdf')}
+          </button>
         </p>
       </div>
+      {pdfFailed && (
+        <p role="alert" className="mt-1 text-sm text-[var(--tint-red-ink)]">{t('questionnaireAnswers.pdfError')}</p>
+      )}
       {data.description && (
         <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">{data.description}</p>
       )}
@@ -112,7 +161,13 @@ export default function QuestionnaireAnswers({ visitId, serviceId }: Questionnai
           <div key={field.key} className="py-2">
             <dt className="text-xs font-medium text-gray-500 dark:text-gray-400">{field.label}</dt>
             <dd className="mt-0.5 whitespace-pre-wrap break-words text-gray-900 dark:text-gray-100">
-              {answerText(
+              {field.type === 'signature' && signatureSource(data.answers[field.key]) ? (
+                <img
+                  src={signatureSource(data.answers[field.key]) ?? undefined}
+                  alt={t('questionnaireAnswers.signatureAlt').replace('{label}', field.label)}
+                  className="h-auto max-h-32 w-full max-w-xs rounded-md border border-gray-200 bg-white dark:border-gray-700"
+                />
+              ) : answerText(
                 field,
                 data.answers[field.key],
                 t('questionnairePage.yes'),
@@ -123,6 +178,12 @@ export default function QuestionnaireAnswers({ visitId, serviceId }: Questionnai
           </div>
         ))}
       </dl>
+      {Array.isArray(files.data) && files.data.length > 0 && (
+        <div className="mt-3">
+          <h4 className="mb-2 text-xs font-medium text-gray-500 dark:text-gray-400">{t('clientWorkspace.attachments')}</h4>
+          <QuestionnaireFiles files={files.data} />
+        </div>
+      )}
     </section>
   )
 }

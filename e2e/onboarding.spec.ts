@@ -7,6 +7,7 @@ import {
   field,
   newOwner,
   openAs,
+  pickVisitClient,
   unique,
   type Session,
 } from './helpers'
@@ -98,7 +99,7 @@ test('new owner skips the welcome, resumes after reload and makes the first visi
   await apiPost(request, owner, '/clients/', { full_name: 'Nora New', contact_phone: '+420777123123' })
   await page.goto('/visits')
   await page.getByRole('button', { name: 'New Visit' }).click()
-  await field(page, /^Client/).selectOption({ label: 'Nora New' })
+  await pickVisitClient(page, 'Nora New')
   await field(page, /^Start Date & Time/).fill('2030-03-05T10:00')
   await field(page, /^End Date & Time/).fill('2030-03-05T11:00')
   await field(page, /^Service Name/).fill('First Cut')

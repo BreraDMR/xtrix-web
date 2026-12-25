@@ -38,6 +38,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/analytics/booking-funnel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Online booking page: opened, picked a service, a time, booked (R20) */
+        get: operations["get_booking_funnel_analytics_booking_funnel_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/analytics/clients/statistics": {
         parameters: {
             query?: never;
@@ -208,6 +225,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/analytics/salons-summary": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Visits, revenue and new clients of every salon of the owner
+         * @description R25 (I2): the owner's (or co-owner's) salons side by side; staff see only their own salon's reports.
+         */
+        get: operations["get_salons_summary_analytics_salons_summary_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/analytics/services-specialists": {
         parameters: {
             query?: never;
@@ -251,6 +288,26 @@ export interface paths {
         };
         /** Visits and revenue by source and the UTM of the booking link */
         get: operations["get_source_report_analytics_sources_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/analytics/staff-load": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * How much of their working time the salon's masters are booked
+         * @description R10: schedule minus breaks is the working time; visits and chain items with buffers are the booked time.
+         */
+        get: operations["get_staff_load_analytics_staff_load_get"];
         put?: never;
         post?: never;
         delete?: never;
@@ -894,6 +951,41 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/businesses/me/api-keys": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The salon's read-only API keys (R22) */
+        get: operations["list_keys_businesses_me_api_keys_get"];
+        put?: never;
+        /** Issue a read-only API key (R22) */
+        post: operations["issue_key_businesses_me_api_keys_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/businesses/me/api-keys/{key_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Revoke an API key (R22) */
+        delete: operations["revoke_key_businesses_me_api_keys__key_id__delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/businesses/me/audit": {
         parameters: {
             query?: never;
@@ -921,6 +1013,44 @@ export interface paths {
         /** Export this business's action journal */
         get: operations["export_business_audit_csv_businesses_me_audit_export_csv_get"];
         put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/businesses/me/audit/visits/{visit_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Read one visit's history
+         * @description Staff edits from the journal plus client and system steps (cancel or move by the manage link, unpaid booking cancelled), newest first. Same rights as the journal.
+         */
+        get: operations["read_visit_history_businesses_me_audit_visits__visit_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/businesses/me/auto-export": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The salon's scheduled data export */
+        get: operations["get_auto_export_businesses_me_auto_export_get"];
+        /** Switch the scheduled data export, pick the interval and channel */
+        put: operations["put_auto_export_businesses_me_auto_export_put"];
         post?: never;
         delete?: never;
         options?: never;
@@ -1042,6 +1172,24 @@ export interface paths {
         /** Delivery summary */
         get: operations["campaign_stats_businesses_me_campaigns__campaign_id__stats_get"];
         put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/businesses/me/channel-chain": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The salon's channel chain (C4) */
+        get: operations["get_channel_chain_businesses_me_channel_chain_get"];
+        /** Set the salon's channel chain (C4) */
+        put: operations["put_channel_chain_businesses_me_channel_chain_put"];
         post?: never;
         delete?: never;
         options?: never;
@@ -1302,7 +1450,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Read a client's marketing consent */
+        /** Read a client's marketing consent; null - none on record yet */
         get: operations["get_marketing_consent_businesses_me_clients__client_id__marketing_consent_get"];
         put?: never;
         post?: never;
@@ -1340,6 +1488,41 @@ export interface paths {
         put?: never;
         /** Revoke a client's marketing consent */
         post: operations["revoke_marketing_consent_businesses_me_clients__client_id__marketing_consent_revoke_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/businesses/me/deletion": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Ask to close the salon in 90 days */
+        post: operations["request_salon_deletion_businesses_me_deletion_post"];
+        /** Keep the salon after all */
+        delete: operations["cancel_salon_deletion_businesses_me_deletion_delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/businesses/me/export": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Download everything the salon has, one CSV per table in a zip */
+        get: operations["export_salon_businesses_me_export_get"];
+        put?: never;
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -1512,6 +1695,26 @@ export interface paths {
         put?: never;
         /** Upload a client import file */
         post: operations["upload_import_businesses_me_imports_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/businesses/me/imports/catalog/{kind}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Preview or import services, products, staff or loyalty balances
+         * @description R8: kind is services, products, employees or balances; importing the same file again never duplicates.
+         */
+        post: operations["import_catalog_businesses_me_imports_catalog__kind__post"];
         delete?: never;
         options?: never;
         head?: never;
@@ -2089,6 +2292,59 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/businesses/me/web-analytics": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The salon's GA4 and Meta Pixel for its booking page */
+        get: operations["get_web_analytics_businesses_me_web_analytics_get"];
+        /** Set the salon's GA4 and Meta Pixel ids and switch them */
+        put: operations["put_web_analytics_businesses_me_web_analytics_put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/businesses/me/webhooks": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The salon's visit webhooks (R22) */
+        get: operations["list_hooks_businesses_me_webhooks_get"];
+        put?: never;
+        /** Add a visit webhook (R22) */
+        post: operations["add_hook_businesses_me_webhooks_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/businesses/me/webhooks/{webhook_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Remove a webhook (R22) */
+        delete: operations["remove_hook_businesses_me_webhooks__webhook_id__delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/businesses/mine": {
         parameters: {
             query?: never;
@@ -2178,6 +2434,40 @@ export interface paths {
         post?: never;
         /** Delete Account */
         delete: operations["delete_account_channels_accounts__channel_account_id__delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/channels/accounts/{channel_account_id}/telegram-business": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Forget the Telegram Business connection (C11); it stays connected in Telegram until removed there */
+        delete: operations["forget_telegram_business_channels_accounts__channel_account_id__telegram_business_delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/channels/accounts/{channel_account_id}/telegram-business/accept": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Accept the Telegram Business connection of the owner's own account (C11) */
+        post: operations["accept_telegram_business_channels_accounts__channel_account_id__telegram_business_accept_post"];
+        delete?: never;
         options?: never;
         head?: never;
         patch?: never;
@@ -2418,6 +2708,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/clients/{client_id}/erase": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Forget a client in this salon; financial records stay without a name (R15) */
+        post: operations["erase_client_clients__client_id__erase_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/clients/{client_id}/fields": {
         parameters: {
             query?: never;
@@ -2431,6 +2738,25 @@ export interface paths {
         put: operations["save_values_clients__client_id__fields_put"];
         post?: never;
         delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/clients/{client_id}/fields/{field_id}/file": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Download the file of a client field */
+        get: operations["download_field_file_clients__client_id__fields__field_id__file_get"];
+        put?: never;
+        /** Upload the file of a client field; replaces the one there */
+        post: operations["upload_field_file_clients__client_id__fields__field_id__file_post"];
+        /** Remove the file of a client field, from the disk too */
+        delete: operations["delete_field_file_clients__client_id__fields__field_id__file_delete"];
         options?: never;
         head?: never;
         patch?: never;
@@ -2489,6 +2815,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/clients/{client_id}/personal-data": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Everything the salon keeps about one client, in a zip (R15) */
+        get: operations["export_client_personal_data_clients__client_id__personal_data_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/clients/{client_id}/profile": {
         parameters: {
             query?: never;
@@ -2535,6 +2878,23 @@ export interface paths {
         put?: never;
         /** Issue Visitor Invitation */
         post: operations["issue_visitor_invitation_clients__client_id__visitor_invitations_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/clients/{client_id}/work": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Formulas and photos of the client's visits, newest first */
+        get: operations["get_client_work_clients__client_id__work_get"];
+        put?: never;
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -2600,7 +2960,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Get current unpaid salary */
+        /** Get current unpaid salary; null - none counted yet */
         get: operations["get_my_current_salary_employees_me_salary_current_get"];
         put?: never;
         post?: never;
@@ -2705,7 +3065,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Get current unpaid salary for employee */
+        /** Get current unpaid salary for employee; null - none counted yet */
         get: operations["get_employee_current_salary_employees__employee_id__salary_current_get"];
         put?: never;
         post?: never;
@@ -2867,6 +3227,27 @@ export interface paths {
         post?: never;
         /** Delete salary payment */
         delete: operations["delete_salary_payment_employees__employee_id__salary__salary_id__payments__payment_id__delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/employees/{employee_id}/salary/{salary_id}/payments/{payment_id}/reverse": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Reverse a completed salary payment (XT-1159)
+         * @description The payment stays in the history as reversed with the reason, its expense is removed and the period
+         *     counts it as unpaid again, so the right payment can be recorded.
+         */
+        post: operations["reverse_salary_payment_employees__employee_id__salary__salary_id__payments__payment_id__reverse_post"];
+        delete?: never;
         options?: never;
         head?: never;
         patch?: never;
@@ -3109,6 +3490,198 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/inbox/conversations/{conversation_id}/messages/{message_id}/translate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Translate a client's message into my language; the original stays (R14) */
+        post: operations["translate_message_inbox_conversations__conversation_id__messages__message_id__translate_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/inbox/conversations/{conversation_id}/translation-preview": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Translate an answer into the client's language and check its facts before sending (R14) */
+        post: operations["translation_preview_inbox_conversations__conversation_id__translation_preview_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/inbox/translation-settings": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Translated chats: the salon's switch and my language (R14) */
+        get: operations["get_translation_settings_inbox_translation_settings_get"];
+        /** Turn translated chats on or off, choose my language (R14) */
+        put: operations["put_translation_settings_inbox_translation_settings_put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/integrations/v1/clients": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The salon's clients (API key) */
+        get: operations["integration_clients_integrations_v1_clients_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/integrations/v1/services": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The salon's services (API key) */
+        get: operations["integration_services_integrations_v1_services_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/integrations/v1/visits": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The salon's visits by start day, UTC (API key) */
+        get: operations["integration_visits_integrations_v1_visits_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/leave-requests/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Leave requests: mine, or the salon's */
+        get: operations["list_leave_requests_leave_requests__get"];
+        put?: never;
+        /** Ask for days off */
+        post: operations["create_leave_request_leave_requests__post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/leave-requests/{request_id}/approve": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Approve and close the days */
+        post: operations["approve_leave_request_leave_requests__request_id__approve_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/leave-requests/{request_id}/cancel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Take a request back
+         * @description The master takes back a pending request; an approved one only a manager, and its closed days open again.
+         */
+        post: operations["cancel_leave_request_leave_requests__request_id__cancel_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/leave-requests/{request_id}/reject": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Reject a request */
+        post: operations["reject_leave_request_leave_requests__request_id__reject_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/leave-requests/{request_id}/visits": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Visits on the requested days */
+        get: operations["leave_request_visits_leave_requests__request_id__visits_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/loyalty/analytics/level-distribution": {
         parameters: {
             query?: never;
@@ -3254,7 +3827,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Get Loyalty Program */
+        /** The salon's loyalty program; null - none yet */
         get: operations["get_loyalty_program_loyalty_program_get"];
         /** Update Loyalty Program */
         put: operations["update_loyalty_program_loyalty_program_put"];
@@ -3755,6 +4328,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/platform/growth": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Platform Growth */
+        get: operations["platform_growth_platform_growth_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/platform/invoices/unpaid": {
         parameters: {
             query?: never;
@@ -3992,6 +4582,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/public/booking-management/reschedule-slots": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Free starts this booking can move to (XT-1199), by salon-local day, two weeks at most */
+        get: operations["get_reschedule_slots_public_booking_management_reschedule_slots_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/public/booking-management/telegram": {
         parameters: {
             query?: never;
@@ -4071,7 +4678,7 @@ export interface paths {
         put?: never;
         /**
          * Book an available slot
-         * @description Stores the visit as planned. No email confirmation is sent until the notification relay is connected, so the guest sees only the stored booking.
+         * @description Stores the visit as planned and queues the guest's confirmation through the salon's notification channel. When the salon asks for a deposit, the answer carries the checkout, the slot is held until it expires, and the confirmation goes out only once the deposit clears.
          */
         post: operations["create_public_booking_public_booking__slug__bookings_post"];
         delete?: never;
@@ -4094,6 +4701,26 @@ export interface paths {
         get: operations["list_public_chain_slots_public_booking__slug__chain_slots_get"];
         put?: never;
         post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/public/booking/{slug}/funnel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Count a step on the booking page (R20)
+         * @description A counter only: nothing about the visitor is read or kept.
+         */
+        post: operations["count_funnel_step_public_booking__slug__funnel_post"];
         delete?: never;
         options?: never;
         head?: never;
@@ -4180,6 +4807,23 @@ export interface paths {
         put?: never;
         /** Unsubscribe with a signed link */
         post: operations["unsubscribe_public_campaigns_unsubscribe_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/public/client-portal/certificates": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List the salon's certificates and visit packages the client received or bought */
+        get: operations["list_portal_certificates_public_client_portal_certificates_get"];
+        put?: never;
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -4384,6 +5028,23 @@ export interface paths {
         put?: never;
         /** Start a gift purchase with a retry-safe request key */
         post: operations["create_gift_order_public_gifts__slug__orders_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/public/legal": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Versions of the legal texts to accept at sign-up */
+        get: operations["legal_versions_public_legal_get"];
+        put?: never;
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -4697,6 +5358,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/schedules/work/copy": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Copy a day to other days or the week to other masters */
+        post: operations["copy_work_schedule_schedules_work_copy_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/schedules/work/{ws_id}": {
         parameters: {
             query?: never;
@@ -4781,6 +5459,24 @@ export interface paths {
         post?: never;
         /** Delete Service */
         delete: operations["delete_service_services__service_id__delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/services/{service_id}/materials": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The products one service uses up (R6) */
+        get: operations["get_service_materials_services__service_id__materials_get"];
+        /** Replace the products one service uses up (R6); completing a visit writes them off */
+        put: operations["put_service_materials_services__service_id__materials_put"];
+        post?: never;
+        delete?: never;
         options?: never;
         head?: never;
         patch?: never;
@@ -5118,6 +5814,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/subscriptions/billing-portal": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Open Stripe's customer portal
+         * @description Change or remove the card and see Stripe invoices without touching the account. Only the payer, and only once they have a Stripe customer (after a card checkout).
+         */
+        post: operations["open_billing_portal_subscriptions_billing_portal_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/subscriptions/checkout/create-session": {
         parameters: {
             query?: never;
@@ -5380,6 +6096,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/subscriptions/{subscription_id}/change-plan": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Move a card subscription to another paid plan (XT-1158)
+         * @description Same Stripe subscription, the payer's price for the new plan; Stripe settles the difference on the next invoice and the paid period does not move.
+         */
+        post: operations["change_subscription_plan_subscriptions__subscription_id__change_plan_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/subscriptions/{subscription_id}/reactivate": {
         parameters: {
             query?: never;
@@ -5412,6 +6148,96 @@ export interface paths {
         options?: never;
         head?: never;
         patch?: never;
+        trace?: never;
+    };
+    "/support/config": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Whether «Write to us» is available */
+        get: operations["support_config_support_config_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/support/messages": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Send a message from the help panel to support */
+        post: operations["send_support_message_support_messages_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/tasks/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Tasks */
+        get: operations["list_tasks_tasks__get"];
+        put?: never;
+        /** Create Task */
+        post: operations["create_task_tasks__post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/tasks/for-clients": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Create Tasks For Clients
+         * @description The "task" action of a segment (D4): one task per client.
+         */
+        post: operations["create_tasks_for_clients_tasks_for_clients_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/tasks/{task_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Delete Task */
+        delete: operations["delete_task_tasks__task_id__delete"];
+        options?: never;
+        head?: never;
+        /** Update Task */
+        patch: operations["update_task_tasks__task_id__patch"];
         trace?: never;
     };
     "/telegram/2fa": {
@@ -5687,6 +6513,58 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/users/me/google-calendar": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Is my Google Calendar connected */
+        get: operations["my_google_calendar_users_me_google_calendar_get"];
+        put?: never;
+        post?: never;
+        /** Disconnect my Google Calendar */
+        delete: operations["disconnect_users_me_google_calendar_delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/users/me/google-calendar/callback": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Finish connecting: the code and state Google sent back to the web page */
+        post: operations["finish_connect_users_me_google_calendar_callback_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/users/me/google-calendar/connect": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Start connecting Google Calendar: the Google consent page to open */
+        post: operations["start_connect_users_me_google_calendar_connect_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/users/me/password": {
         parameters: {
             query?: never;
@@ -5716,6 +6594,47 @@ export interface paths {
         /** Request Password Setup */
         post: operations["request_password_setup_users_me_password_setup_post"];
         delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/users/me/sessions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List Sessions
+         * @description Signed-in devices of this account, newest activity first (R19).
+         */
+        get: operations["list_sessions_users_me_sessions_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/users/me/sessions/{session_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /**
+         * End Session
+         * @description End one session: its refresh token stops working. The access token it already holds
+         *     lives out its short life; "log out everywhere" is the switch that cuts those too.
+         */
+        delete: operations["end_session_users_me_sessions__session_id__delete"];
         options?: never;
         head?: never;
         patch?: never;
@@ -5817,6 +6736,63 @@ export interface paths {
         put?: never;
         /** Request Email Change */
         post: operations["request_email_change_visitor_auth_email_change_request_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/visitor/auth/google/app/config": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Google App Config
+         * @description W55: Google sign-in in the visitor app - on when a native client id is configured.
+         */
+        get: operations["google_app_config_visitor_auth_google_app_config_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/visitor/auth/google/app/login": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Google App Login
+         * @description The same login as the web one, with a token for the app's native client id and the app's nonce.
+         */
+        post: operations["google_app_login_visitor_auth_google_app_login_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/visitor/auth/google/app/nonce": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Google App Nonce */
+        post: operations["google_app_nonce_visitor_auth_google_app_nonce_post"];
         delete?: never;
         options?: never;
         head?: never;
@@ -6201,6 +7177,40 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/visitor/visits/{visit_id}/questionnaire": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Is there a questionnaire to fill in for this visit (W45) */
+        get: operations["read_visit_questionnaire_visitor_visits__visit_id__questionnaire_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/visitor/visits/{visit_id}/questionnaire-link": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** A one-visit link to the visit's questionnaire (W45) */
+        post: operations["create_visit_questionnaire_link_visitor_visits__visit_id__questionnaire_link_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/visitor/visits/{visit_id}/reschedule": {
         parameters: {
             query?: never;
@@ -6212,6 +7222,58 @@ export interface paths {
         put?: never;
         /** Move an explicitly granted visitor booking without changing its stored quote */
         post: operations["reschedule_visit_visitor_visits__visit_id__reschedule_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/visitor/visits/{visit_id}/reschedule-slots": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Free starts this visit can move to (XT-1199), by salon-local day, two weeks at most */
+        get: operations["read_reschedule_slots_visitor_visits__visit_id__reschedule_slots_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/visitor/visits/{visit_id}/review": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The visitor's rating of a completed visit and whether it can be given now (W46) */
+        get: operations["read_visit_review_visitor_visits__visit_id__review_get"];
+        /** Rate a completed visit 1-5, or change the rating (W46) */
+        put: operations["rate_visit_visitor_visits__visit_id__review_put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/visitor/wallet": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Points, cashback and certificates in each salon that gave this visitor the client card */
+        get: operations["read_wallet_visitor_wallet_get"];
+        put?: never;
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -6230,6 +7292,23 @@ export interface paths {
         put?: never;
         /** Create Visit */
         post: operations["create_visit_visits__post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/visits/day-counts": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Visits per salon day, for the calendar month view */
+        get: operations["visit_day_counts_visits_day_counts_get"];
+        put?: never;
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -6454,8 +7533,25 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Read a visit's questionnaire answers */
+        /** Read a visit's questionnaire answers; null - not filled in yet */
         get: operations["get_visit_questionnaire_visits__visit_id__questionnaire_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/visits/{visit_id}/questionnaire-availability": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Whether a questionnaire link can be issued for the visit */
+        get: operations["questionnaire_availability_visits__visit_id__questionnaire_availability_get"];
         put?: never;
         post?: never;
         delete?: never;
@@ -6507,6 +7603,23 @@ export interface paths {
         };
         /** Download one questionnaire file of a visit */
         get: operations["download_visit_attachment_visits__visit_id__questionnaire_attachments__attachment_id__file_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/visits/{visit_id}/questionnaire/pdf": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** A visit's filled questionnaire as a PDF, with the drawn signature */
+        get: operations["get_visit_questionnaire_pdf_visits__visit_id__questionnaire_pdf_get"];
         put?: never;
         post?: never;
         delete?: never;
@@ -6584,6 +7697,75 @@ export interface paths {
         get: operations["read_visit_tip_visits__visit_id__tip_get"];
         /** Record or remove the visit's tip (F1.1) */
         put: operations["write_visit_tip_visits__visit_id__tip_put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/visits/{visit_id}/work": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The formula and photos of a visit */
+        get: operations["get_visit_work_visits__visit_id__work_get"];
+        /** Save the formula of a visit */
+        put: operations["put_visit_work_visits__visit_id__work_put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/visits/{visit_id}/work/photos": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Add a before or after photo to a visit */
+        post: operations["add_visit_photo_visits__visit_id__work_photos_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/visits/{visit_id}/work/photos/{photo_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Delete a visit photo and its file */
+        delete: operations["delete_visit_photo_visits__visit_id__work_photos__photo_id__delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/visits/{visit_id}/work/photos/{photo_id}/file": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Download a visit photo */
+        get: operations["get_visit_photo_file_visits__visit_id__work_photos__photo_id__file_get"];
+        put?: never;
         post?: never;
         delete?: never;
         options?: never;
@@ -6794,6 +7976,57 @@ export interface components {
             /** Reason */
             reason?: string | null;
         };
+        /** ApiKeyCreate */
+        ApiKeyCreate: {
+            /**
+             * Name
+             * @description What the key is for, e.g. the app it goes to
+             */
+            name: string;
+        };
+        /** ApiKeyIssuedOut */
+        ApiKeyIssuedOut: {
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Id */
+            id: number;
+            /**
+             * Key
+             * @description The key itself - shown only now; send it as the X-Api-Key header
+             */
+            key: string;
+            /** Last Used At */
+            last_used_at?: string | null;
+            /** Name */
+            name: string;
+            /**
+             * Prefix
+             * @description First characters of the key, to tell keys apart
+             */
+            prefix: string;
+        };
+        /** ApiKeyOut */
+        ApiKeyOut: {
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Id */
+            id: number;
+            /** Last Used At */
+            last_used_at?: string | null;
+            /** Name */
+            name: string;
+            /**
+             * Prefix
+             * @description First characters of the key, to tell keys apart
+             */
+            prefix: string;
+        };
         /** AssignmentIn */
         AssignmentIn: {
             /** Scheme Id */
@@ -6953,6 +8186,44 @@ export interface components {
             /** User Name */
             user_name?: string | null;
         };
+        /** AutoExportIn */
+        AutoExportIn: {
+            /**
+             * Channel
+             * @description telegram - the Xtrix bot when the owner linked a chat, otherwise e-mail
+             * @default email
+             * @enum {string}
+             */
+            channel: "email" | "telegram";
+            /** Enabled */
+            enabled: boolean;
+            /**
+             * Interval Minutes
+             * @description 1440, 720, 360 - free; 240 and 15 - paid, refused for now
+             * @default 1440
+             * @enum {integer}
+             */
+            interval_minutes: 1440 | 720 | 360 | 240 | 15;
+        };
+        /** AutoExportOut */
+        AutoExportOut: {
+            /**
+             * Channel
+             * @enum {string}
+             */
+            channel: "email" | "telegram";
+            /**
+             * Delivery Enabled
+             * @description Platform switch: false - nothing is sent yet, whatever the salon chose
+             */
+            delivery_enabled: boolean;
+            /** Enabled */
+            enabled: boolean;
+            /** Interval Minutes */
+            interval_minutes: number;
+            /** Last Sent At */
+            last_sent_at?: string | null;
+        };
         /** BankTransferIn */
         BankTransferIn: {
             /** Plan Id */
@@ -7025,6 +8296,14 @@ export interface components {
             currency: string;
             /** Visit Count */
             visit_count: number;
+        };
+        /**
+         * BillingPortalOut
+         * @description A one-time link to Stripe's customer portal: change or remove the card, see Stripe invoices.
+         */
+        BillingPortalOut: {
+            /** Url */
+            url: string;
         };
         /** BlockSlotCreate */
         BlockSlotCreate: {
@@ -7248,6 +8527,16 @@ export interface components {
             /** Waits For */
             waits_for?: number[] | null;
         };
+        /** Body_add_visit_photo_visits__visit_id__work_photos_post */
+        Body_add_visit_photo_visits__visit_id__work_photos_post: {
+            /** File */
+            file: string;
+        };
+        /** Body_import_catalog_businesses_me_imports_catalog__kind__post */
+        Body_import_catalog_businesses_me_imports_catalog__kind__post: {
+            /** File */
+            file: string;
+        };
         /** Body_import_statement_businesses_me_accounts__account_id__import_post */
         Body_import_statement_businesses_me_accounts__account_id__import_post: {
             /**
@@ -7269,10 +8558,26 @@ export interface components {
             /** File */
             file: string;
         };
+        /** Body_upload_field_file_clients__client_id__fields__field_id__file_post */
+        Body_upload_field_file_clients__client_id__fields__field_id__file_post: {
+            /** File */
+            file: string;
+        };
         /** Body_upload_import_businesses_me_imports_post */
         Body_upload_import_businesses_me_imports_post: {
             /** File */
             file: string;
+        };
+        /**
+         * BookingFunnelResponse
+         * @description R20: online booking page, step by step, by salon-local day and link source.
+         */
+        BookingFunnelResponse: {
+            /** Days */
+            days: components["schemas"]["FunnelDay"][];
+            /** Sources */
+            sources: components["schemas"]["FunnelSource"][];
+            totals: components["schemas"]["FunnelCounts"];
         };
         /** BusinessAuditEventOut */
         BusinessAuditEventOut: {
@@ -7324,6 +8629,12 @@ export interface components {
              */
             business_type: "salon" | "clinic" | "medical" | "dental" | "hospital" | "individual";
             /**
+             * Cancel Window Hours
+             * @description Guests may cancel or move a visit online until this many hours before it; 0 = until it starts
+             * @default 24
+             */
+            cancel_window_hours: number;
+            /**
              * Currency
              * @description ISO code: EUR, USD, CZK...
              * @default EUR
@@ -7339,6 +8650,25 @@ export interface components {
              * @default 24
              */
             late_cancel_window_hours: number;
+            /**
+             * Morning Digest Channel
+             * @description telegram falls back to e-mail for an owner without a linked chat
+             * @default email
+             * @enum {string}
+             */
+            morning_digest_channel: "email" | "telegram";
+            /**
+             * Morning Digest Enabled
+             * @description Owners get a morning digest (R11)
+             * @default false
+             */
+            morning_digest_enabled: boolean;
+            /**
+             * Morning Digest Hour
+             * @description Hour of the salon's day the digest goes
+             * @default 8
+             */
+            morning_digest_hour: number;
             /** Name */
             name: string;
             /**
@@ -7347,6 +8677,12 @@ export interface components {
              * @default false
              */
             noshow_rule_block_online: boolean;
+            /**
+             * Noshow Rule Deposit Percent
+             * @description R26: that deposit is at least this share of the price; a larger salon deposit stays
+             * @default 50
+             */
+            noshow_rule_deposit_percent: number;
             /**
              * Noshow Rule Enabled
              * @description Apply the 'N no-shows within M months' rule
@@ -7359,6 +8695,12 @@ export interface components {
              * @default 6
              */
             noshow_rule_period_months: number;
+            /**
+             * Noshow Rule Require Deposit
+             * @description R26: also ask the client for a deposit when booking online (needs the salon's payment account)
+             * @default false
+             */
+            noshow_rule_require_deposit: boolean;
             /**
              * Noshow Rule Tag
              * @description Tag added to the client
@@ -7377,10 +8719,9 @@ export interface components {
             specialist_type?: components["schemas"]["SpecialistType"] | null;
             /**
              * Timezone
-             * @description IANA timezone, e.g. Europe/Prague
-             * @default UTC
+             * @description IANA timezone, e.g. Europe/Prague; left out - the owner's current salon, else the currency's country, else UTC
              */
-            timezone: string;
+            timezone?: string | null;
         };
         /** BusinessOut */
         BusinessOut: {
@@ -7415,12 +8756,20 @@ export interface components {
              */
             business_type: "salon" | "clinic" | "medical" | "dental" | "hospital" | "individual";
             /**
+             * Cancel Window Hours
+             * @description Guests may cancel or move a visit online until this many hours before it; 0 = until it starts
+             * @default 24
+             */
+            cancel_window_hours: number;
+            /**
              * Created At
              * Format: date-time
              */
             created_at: string;
             /** Currency */
             currency: string;
+            /** Deletion Scheduled For */
+            deletion_scheduled_for?: string | null;
             /** Description */
             description?: string | null;
             /** Dic */
@@ -7437,6 +8786,25 @@ export interface components {
              * @default 24
              */
             late_cancel_window_hours: number;
+            /**
+             * Morning Digest Channel
+             * @description telegram falls back to e-mail for an owner without a linked chat
+             * @default email
+             * @enum {string}
+             */
+            morning_digest_channel: "email" | "telegram";
+            /**
+             * Morning Digest Enabled
+             * @description Owners get a morning digest (R11)
+             * @default false
+             */
+            morning_digest_enabled: boolean;
+            /**
+             * Morning Digest Hour
+             * @description Hour of the salon's day the digest goes
+             * @default 8
+             */
+            morning_digest_hour: number;
             /** Name */
             name: string;
             /**
@@ -7445,6 +8813,12 @@ export interface components {
              * @default false
              */
             noshow_rule_block_online: boolean;
+            /**
+             * Noshow Rule Deposit Percent
+             * @description R26: that deposit is at least this share of the price; a larger salon deposit stays
+             * @default 50
+             */
+            noshow_rule_deposit_percent: number;
             /**
              * Noshow Rule Enabled
              * @description Apply the 'N no-shows within M months' rule
@@ -7458,6 +8832,12 @@ export interface components {
              */
             noshow_rule_period_months: number;
             /**
+             * Noshow Rule Require Deposit
+             * @description R26: also ask the client for a deposit when booking online (needs the salon's payment account)
+             * @default false
+             */
+            noshow_rule_require_deposit: boolean;
+            /**
              * Noshow Rule Tag
              * @description Tag added to the client
              * @default no-show
@@ -7469,6 +8849,8 @@ export interface components {
              * @default 3
              */
             noshow_rule_threshold: number;
+            /** Payment Iban */
+            payment_iban?: string | null;
             /** Phone */
             phone?: string | null;
             /**
@@ -7520,6 +8902,8 @@ export interface components {
             booking_lead_time_minutes?: number | null;
             /** Business Type */
             business_type?: ("salon" | "clinic" | "medical" | "dental" | "hospital" | "individual") | null;
+            /** Cancel Window Hours */
+            cancel_window_hours?: number | null;
             /** Currency */
             currency?: string | null;
             /** Description */
@@ -7538,18 +8922,33 @@ export interface components {
             ico?: string | null;
             /** Late Cancel Window Hours */
             late_cancel_window_hours?: number | null;
+            /** Morning Digest Channel */
+            morning_digest_channel?: ("email" | "telegram") | null;
+            /** Morning Digest Enabled */
+            morning_digest_enabled?: boolean | null;
+            /** Morning Digest Hour */
+            morning_digest_hour?: number | null;
             /** Name */
             name?: string | null;
             /** Noshow Rule Block Online */
             noshow_rule_block_online?: boolean | null;
+            /** Noshow Rule Deposit Percent */
+            noshow_rule_deposit_percent?: number | null;
             /** Noshow Rule Enabled */
             noshow_rule_enabled?: boolean | null;
             /** Noshow Rule Period Months */
             noshow_rule_period_months?: number | null;
+            /** Noshow Rule Require Deposit */
+            noshow_rule_require_deposit?: boolean | null;
             /** Noshow Rule Tag */
             noshow_rule_tag?: string | null;
             /** Noshow Rule Threshold */
             noshow_rule_threshold?: number | null;
+            /**
+             * Payment Iban
+             * @description R21: IBAN for QR bank payments from guests; empty turns the QR off
+             */
+            payment_iban?: string | null;
             /** Phone */
             phone?: string | null;
             /**
@@ -7866,13 +9265,73 @@ export interface components {
             /** Spent */
             spent: string | null;
         };
+        /** CatalogImportCounts */
+        CatalogImportCounts: {
+            /**
+             * Create
+             * @default 0
+             */
+            create: number;
+            /**
+             * Error
+             * @default 0
+             */
+            error: number;
+            /**
+             * Unchanged
+             * @default 0
+             */
+            unchanged: number;
+            /**
+             * Update
+             * @default 0
+             */
+            update: number;
+        };
+        /** CatalogImportOut */
+        CatalogImportOut: {
+            /** Applied */
+            applied: boolean;
+            /**
+             * Columns
+             * @description target field -> the file's column it was read from
+             */
+            columns: {
+                [key: string]: string;
+            };
+            counts: components["schemas"]["CatalogImportCounts"];
+            /** Kind */
+            kind: string;
+            /** Rows */
+            rows: components["schemas"]["CatalogImportRowOut"][];
+        };
+        /**
+         * CatalogImportRowOut
+         * @description One source row: what importing it does, or why it cannot be taken (codes, never cell values).
+         */
+        CatalogImportRowOut: {
+            /**
+             * Action
+             * @enum {string}
+             */
+            action: "create" | "update" | "unchanged" | "error";
+            /**
+             * Errors
+             * @default []
+             */
+            errors: string[];
+            /** Key */
+            key?: string | null;
+            /** Row Number */
+            row_number: number;
+        };
         /** ChannelAccountIn */
         ChannelAccountIn: {
             /**
              * Channel
              * @enum {string}
              */
-            channel: "email" | "sms" | "whatsapp" | "telegram";
+            channel: "email" | "sms" | "whatsapp" | "telegram" | "instagram";
             /** Credentials */
             credentials: {
                 [key: string]: string;
@@ -7881,7 +9340,7 @@ export interface components {
              * Provider
              * @enum {string}
              */
-            provider: "smtp" | "twilio" | "bulkgate" | "telegram_bot";
+            provider: "smtp" | "twilio" | "bulkgate" | "telegram_bot" | "meta_instagram";
             /** Sender */
             sender: string;
         };
@@ -7903,6 +9362,9 @@ export interface components {
             sender: string;
             /** Status */
             status: string;
+            telegram_business?: components["schemas"]["TelegramBusinessOut"] | null;
+            /** Webhook Verify Token */
+            webhook_verify_token?: string | null;
             /** Whatsapp Templates */
             whatsapp_templates?: {
                 [key: string]: components["schemas"]["WhatsAppTemplate"];
@@ -7933,6 +9395,24 @@ export interface components {
             needs_template: boolean;
             /** Reply Window Hours */
             reply_window_hours: number | null;
+        };
+        /** ChannelChainIn */
+        ChannelChainIn: {
+            /** Channels */
+            channels?: ("whatsapp" | "sms")[];
+            /** Enabled */
+            enabled: boolean;
+        };
+        /** ChannelChainOut */
+        ChannelChainOut: {
+            /** Available */
+            available: string[];
+            /** Channels */
+            channels: string[];
+            /** Delivery Enabled */
+            delivery_enabled: boolean;
+            /** Enabled */
+            enabled: boolean;
         };
         /** ChannelProviderOut */
         ChannelProviderOut: {
@@ -8063,6 +9543,25 @@ export interface components {
             location_lon?: number | null;
             /** Owner Id */
             owner_id?: number | null;
+            /**
+             * Preferred Channel
+             * @description Channel tried first for visit messages when the salon's chain offers it
+             */
+            preferred_channel?: ("whatsapp" | "sms") | null;
+        };
+        /** ClientEraseIn */
+        ClientEraseIn: {
+            /** Confirm Name */
+            confirm_name: string;
+        };
+        /** ClientEraseOut */
+        ClientEraseOut: {
+            /** Anonymised */
+            anonymised: boolean;
+            /** Client Id */
+            client_id: number;
+            /** Files Removed */
+            files_removed: number;
         };
         /** ClientFieldCreate */
         ClientFieldCreate: {
@@ -8085,7 +9584,7 @@ export interface components {
              * Kind
              * @enum {string}
              */
-            kind: "text" | "number" | "select" | "multiselect" | "date" | "datetime" | "checkbox";
+            kind: "text" | "number" | "select" | "multiselect" | "date" | "datetime" | "checkbox" | "file";
             /** Label */
             label: string;
             /** Options */
@@ -8095,6 +9594,8 @@ export interface components {
              * @default false
              */
             required: boolean;
+            /** Visible Roles */
+            visible_roles?: string[];
         };
         /** ClientFieldOut */
         ClientFieldOut: {
@@ -8110,7 +9611,7 @@ export interface components {
              * Kind
              * @enum {string}
              */
-            kind: "text" | "number" | "select" | "multiselect" | "date" | "datetime" | "checkbox";
+            kind: "text" | "number" | "select" | "multiselect" | "date" | "datetime" | "checkbox" | "file";
             /** Label */
             label: string;
             /** Options */
@@ -8119,6 +9620,8 @@ export interface components {
             position: number;
             /** Required */
             required: boolean;
+            /** Visible Roles */
+            visible_roles?: string[] | null;
         };
         /**
          * ClientFieldUpdate
@@ -8139,6 +9642,8 @@ export interface components {
             position?: number | null;
             /** Required */
             required?: boolean | null;
+            /** Visible Roles */
+            visible_roles?: string[] | null;
         };
         /** ClientFieldValueOut */
         ClientFieldValueOut: {
@@ -8232,6 +9737,8 @@ export interface components {
              * @enum {string}
              */
             language: "en" | "ru" | "cs" | "pl" | "de";
+            /** Last Visit At */
+            last_visit_at?: string | null;
             /** Location Lat */
             location_lat?: number | null;
             /** Location Lon */
@@ -8239,6 +9746,16 @@ export interface components {
             loyalty?: components["schemas"]["ClientListLoyalty"] | null;
             /** Owner Id */
             owner_id?: number | null;
+            /**
+             * Preferred Channel
+             * @description Channel tried first for visit messages when the salon's chain offers it
+             */
+            preferred_channel?: ("whatsapp" | "sms") | null;
+            /**
+             * Visits Count
+             * @default 0
+             */
+            visits_count: number;
         };
         /**
          * ClientListLoyalty
@@ -8391,6 +9908,11 @@ export interface components {
             location_lon?: number | null;
             /** Owner Id */
             owner_id?: number | null;
+            /**
+             * Preferred Channel
+             * @description Channel tried first for visit messages when the salon's chain offers it
+             */
+            preferred_channel?: ("whatsapp" | "sms") | null;
         };
         /** ClientOverviewOut */
         ClientOverviewOut: {
@@ -8464,6 +9986,48 @@ export interface components {
             specialist_name?: string | null;
             /** Status */
             status: string;
+        };
+        /** ClientPortalCertificateOut */
+        ClientPortalCertificateOut: {
+            /** Code Last4 */
+            code_last4: string;
+            /** Currency */
+            currency: string;
+            /**
+             * Expires At
+             * Format: date-time
+             */
+            expires_at: string;
+            /** Face Value */
+            face_value: number;
+            /** Id */
+            id: number;
+            /**
+             * Issued At
+             * Format: date-time
+             */
+            issued_at: string;
+            /** Kind */
+            kind: string;
+            /** Money Balance */
+            money_balance: number;
+            /** Offer Name */
+            offer_name: string;
+            /** Recipient Name */
+            recipient_name?: string | null;
+            /** Role */
+            role: string;
+            /** Status */
+            status: string;
+            /** Visits Remaining */
+            visits_remaining: number;
+            /** Visits Total */
+            visits_total: number;
+        };
+        /** ClientPortalCertificatesOut */
+        ClientPortalCertificatesOut: {
+            /** Items */
+            items: components["schemas"]["ClientPortalCertificateOut"][];
         };
         /** ClientPortalLoginIn */
         ClientPortalLoginIn: {
@@ -8629,6 +10193,13 @@ export interface components {
             /** Client Id */
             client_id: number;
             /**
+             * Deposit Required
+             * @default false
+             */
+            deposit_required: boolean;
+            /** Deposit Required At */
+            deposit_required_at?: string | null;
+            /**
              * Online Booking Blocked
              * @default false
              */
@@ -8642,6 +10213,11 @@ export interface components {
         };
         /** ClientProfileUpdate */
         ClientProfileUpdate: {
+            /**
+             * Deposit Required
+             * @description R26: ask (true) or forgive (false) a deposit when this client books online here
+             */
+            deposit_required?: boolean | null;
             /**
              * Online Booking Blocked
              * @description Stop (true) or allow again (false) this client's online booking here
@@ -8694,7 +10270,7 @@ export interface components {
              * Key
              * @enum {string}
              */
-            key: "new" | "returning" | "lost" | "sleeping" | "no_next_visit" | "birthday_week" | "vip" | "no_show";
+            key: "new" | "returning" | "lost" | "sleeping" | "no_next_visit" | "birthday_week" | "vip" | "no_show" | "debtors";
         };
         /**
          * ClientSegmentFilters
@@ -8712,7 +10288,7 @@ export interface components {
             /** Q */
             q?: string | null;
             /** Segment */
-            segment?: ("new" | "returning" | "lost" | "sleeping" | "no_next_visit" | "birthday_week" | "vip" | "no_show") | null;
+            segment?: ("new" | "returning" | "lost" | "sleeping" | "no_next_visit" | "birthday_week" | "vip" | "no_show" | "debtors") | null;
             /** Tag */
             tag?: string | null;
         };
@@ -8888,6 +10464,31 @@ export interface components {
             location_lat?: number | null;
             /** Location Lon */
             location_lon?: number | null;
+            /** Preferred Channel */
+            preferred_channel?: ("whatsapp" | "sms") | null;
+        };
+        /** ClientWorkOut */
+        ClientWorkOut: {
+            /**
+             * Date Start
+             * Format: date-time
+             */
+            date_start: string;
+            /** Formula */
+            formula?: string | null;
+            /**
+             * Photos
+             * @default []
+             */
+            photos: components["schemas"]["VisitPhotoOut"][];
+            /** Service Name */
+            service_name?: string | null;
+            /** Updated At */
+            updated_at?: string | null;
+            /** Updated By Name */
+            updated_by_name?: string | null;
+            /** Visit Id */
+            visit_id: number;
         };
         /** CohortData */
         CohortData: {
@@ -9094,6 +10695,14 @@ export interface components {
              * @default false
              */
             requires_review: boolean;
+        };
+        /** DeletionRequestIn */
+        DeletionRequestIn: {
+            /**
+             * Confirm Name
+             * @description The salon's name, typed by the owner
+             */
+            confirm_name: string;
         };
         /** DiscrepancyVisit */
         DiscrepancyVisit: {
@@ -9856,6 +11465,85 @@ export interface components {
             /** Periods */
             periods: number;
         };
+        /** FunnelCounts */
+        FunnelCounts: {
+            /**
+             * Booked
+             * @default 0
+             */
+            booked: number;
+            /**
+             * Opened
+             * @default 0
+             */
+            opened: number;
+            /**
+             * Service
+             * @default 0
+             */
+            service: number;
+            /**
+             * Time
+             * @default 0
+             */
+            time: number;
+        };
+        /** FunnelDay */
+        FunnelDay: {
+            /**
+             * Booked
+             * @default 0
+             */
+            booked: number;
+            /**
+             * Day
+             * Format: date
+             */
+            day: string;
+            /**
+             * Opened
+             * @default 0
+             */
+            opened: number;
+            /**
+             * Service
+             * @default 0
+             */
+            service: number;
+            /**
+             * Time
+             * @default 0
+             */
+            time: number;
+        };
+        /** FunnelSource */
+        FunnelSource: {
+            /**
+             * Booked
+             * @default 0
+             */
+            booked: number;
+            /**
+             * Opened
+             * @default 0
+             */
+            opened: number;
+            /**
+             * Service
+             * @default 0
+             */
+            service: number;
+            /**
+             * Source
+             * @description utm_source of the booking link, "" for the plain link
+             */
+            source: string;
+            /**
+             * Time
+             * @default 0
+             */
+            time: number;
+        };
         /** GiftCertificateDetailOut */
         GiftCertificateDetailOut: {
             /** Buyer Name */
@@ -10177,6 +11865,43 @@ export interface components {
             /** Slug */
             slug: string;
         };
+        /**
+         * GoogleAppConfigOut
+         * @description Google sign-in in the visitor app (W55): the native client ids, none - off.
+         */
+        GoogleAppConfigOut: {
+            /** Android Client Id */
+            android_client_id: string | null;
+            /** Enabled */
+            enabled: boolean;
+            /** Ios Client Id */
+            ios_client_id: string | null;
+        };
+        /** GoogleCalendarCallbackIn */
+        GoogleCalendarCallbackIn: {
+            /** Code */
+            code: string;
+            /** State */
+            state: string;
+        };
+        /** GoogleCalendarConnectOut */
+        GoogleCalendarConnectOut: {
+            /** Url */
+            url: string;
+        };
+        /** GoogleCalendarStateOut */
+        GoogleCalendarStateOut: {
+            /** Available */
+            available: boolean;
+            /** Connected */
+            connected: boolean;
+            /** Connected At */
+            connected_at?: string | null;
+            /** Last Error */
+            last_error?: string | null;
+            /** Status */
+            status?: string | null;
+        };
         /** GoogleConfigOut */
         GoogleConfigOut: {
             /** Client Id */
@@ -10186,6 +11911,13 @@ export interface components {
         };
         /** GoogleLoginIn */
         GoogleLoginIn: {
+            /**
+             * Accepted Legal Versions
+             * @description Versions of the published legal texts accepted; used only when signing up
+             */
+            accepted_legal_versions?: {
+                [key: string]: string;
+            } | null;
             /** Credential */
             credential: string;
             /**
@@ -10264,6 +11996,11 @@ export interface components {
             } | null;
             /** Mapping Version */
             mapping_version: number;
+            /**
+             * Preview Currency
+             * @description R27: the salon currency of the last preview
+             */
+            preview_currency?: string | null;
             /** Preview Version */
             preview_version: number;
             /** Previewed At */
@@ -10332,7 +12069,7 @@ export interface components {
              */
             external_ref: string;
             /** Match Kind */
-            match_kind?: ("visit" | "sale" | "expense" | "transfer" | "entry") | null;
+            match_kind?: ("visit" | "tip" | "sale" | "expense" | "transfer" | "entry") | null;
             /** Match Ref Id */
             match_ref_id?: number | null;
             /** Note */
@@ -10376,8 +12113,15 @@ export interface components {
             gender?: string | null;
             /** Language */
             language?: string | null;
+            /** Note */
+            note?: string | null;
             /** Phone */
             phone?: string | null;
+            /**
+             * Tags
+             * @default []
+             */
+            tags: string[];
         };
         /** ImportRowOut */
         ImportRowOut: {
@@ -10413,6 +12157,20 @@ export interface components {
              * Format: date-time
              */
             date_start: string;
+            /** Duration Minutes */
+            duration_minutes?: number | null;
+            /**
+             * Exists
+             * @default false
+             */
+            exists: boolean;
+            /**
+             * Items
+             * @default []
+             */
+            items: components["schemas"]["ImportRowVisitItem"][];
+            /** Note */
+            note?: string | null;
             /** Payment Method */
             payment_method?: string | null;
             /** Price */
@@ -10427,6 +12185,25 @@ export interface components {
             specialist_name?: string | null;
             /** Status */
             status: string;
+        };
+        /**
+         * ImportRowVisitItem
+         * @description One service of a visit that the file lists as several (Altegio joins them with ##).
+         */
+        ImportRowVisitItem: {
+            /**
+             * Creates Service
+             * @default false
+             */
+            creates_service: boolean;
+            /** Duration Minutes */
+            duration_minutes?: number | null;
+            /** Price */
+            price?: number | null;
+            /** Service Id */
+            service_id?: number | null;
+            /** Service Name */
+            service_name?: string | null;
         };
         /**
          * ImportSummary
@@ -10456,6 +12233,8 @@ export interface components {
             channel: string;
             /** Client Id */
             client_id?: number | null;
+            /** Client Language */
+            client_language?: string | null;
             /** Client Name */
             client_name?: string | null;
             /** Id */
@@ -10485,15 +12264,28 @@ export interface components {
             error?: string | null;
             /** Id */
             id: number;
+            /** Original Text */
+            original_text?: string | null;
             /** Status */
             status: string;
             /** Text */
             text: string;
+            /** Translation */
+            translation?: string | null;
+            /** Translation Language */
+            translation_language?: string | null;
         };
         /** InboxReplyIn */
         InboxReplyIn: {
+            /**
+             * Accept Mismatches
+             * @default false
+             */
+            accept_mismatches: boolean;
             /** Text */
             text: string;
+            /** Translation */
+            translation?: string | null;
         };
         /** InsightData */
         InsightData: {
@@ -10505,6 +12297,98 @@ export interface components {
             title: string;
             /** Type */
             type: string;
+        };
+        /** IntegrationClient */
+        IntegrationClient: {
+            /** Created At */
+            created_at?: string | null;
+            /** Email */
+            email?: string | null;
+            /** Full Name */
+            full_name: string;
+            /** Id */
+            id: number;
+            /** Phone */
+            phone?: string | null;
+        };
+        /** IntegrationClientsOut */
+        IntegrationClientsOut: {
+            /** Items */
+            items: components["schemas"]["IntegrationClient"][];
+            /** Limit */
+            limit: number;
+            /** Offset */
+            offset: number;
+            /** Total */
+            total: number;
+        };
+        /** IntegrationService */
+        IntegrationService: {
+            /** Category */
+            category?: string | null;
+            /** Duration Minutes */
+            duration_minutes?: number | null;
+            /** Id */
+            id: number;
+            /**
+             * Is Active
+             * @default true
+             */
+            is_active: boolean;
+            /** Name */
+            name: string;
+            /** Price */
+            price?: string | null;
+        };
+        /** IntegrationServicesOut */
+        IntegrationServicesOut: {
+            /** Items */
+            items: components["schemas"]["IntegrationService"][];
+            /** Limit */
+            limit: number;
+            /** Offset */
+            offset: number;
+            /** Total */
+            total: number;
+        };
+        /** IntegrationVisit */
+        IntegrationVisit: {
+            /** Client Confirmed At */
+            client_confirmed_at?: string | null;
+            /** Client Id */
+            client_id: number;
+            /** Currency */
+            currency?: string | null;
+            /** End */
+            end?: string | null;
+            /** Id */
+            id: number;
+            /** Price */
+            price?: string | null;
+            /** Service Id */
+            service_id?: number | null;
+            /** Service Name */
+            service_name?: string | null;
+            /** Specialist Id */
+            specialist_id: number;
+            /**
+             * Start
+             * Format: date-time
+             */
+            start: string;
+            /** Status */
+            status: string;
+        };
+        /** IntegrationVisitsOut */
+        IntegrationVisitsOut: {
+            /** Items */
+            items: components["schemas"]["IntegrationVisit"][];
+            /** Limit */
+            limit: number;
+            /** Offset */
+            offset: number;
+            /** Total */
+            total: number;
         };
         /** InvoiceLine */
         InvoiceLine: {
@@ -10575,6 +12459,100 @@ export interface components {
             /** Vat Payer */
             vat_payer?: boolean | null;
         };
+        /** LeaveApproveIn */
+        LeaveApproveIn: {
+            /**
+             * Acknowledge Visits
+             * @default false
+             */
+            acknowledge_visits: boolean;
+        };
+        /** LeaveRejectIn */
+        LeaveRejectIn: {
+            /** Note */
+            note?: string | null;
+        };
+        /** LeaveRequestCreate */
+        LeaveRequestCreate: {
+            /**
+             * Date From
+             * Format: date
+             */
+            date_from: string;
+            /**
+             * Date To
+             * Format: date
+             */
+            date_to: string;
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "vacation" | "sick" | "day_off";
+            /** Note */
+            note?: string | null;
+        };
+        /** LeaveRequestOut */
+        LeaveRequestOut: {
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /**
+             * Date From
+             * Format: date
+             */
+            date_from: string;
+            /**
+             * Date To
+             * Format: date
+             */
+            date_to: string;
+            /** Decided At */
+            decided_at?: string | null;
+            /** Decided By Name */
+            decided_by_name?: string | null;
+            /** Decision Note */
+            decision_note?: string | null;
+            /** Id */
+            id: number;
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "vacation" | "sick" | "day_off";
+            /** Note */
+            note?: string | null;
+            /** Specialist Id */
+            specialist_id: number;
+            /** Specialist Name */
+            specialist_name?: string | null;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "pending" | "approved" | "rejected" | "cancelled";
+            /**
+             * Visits In Period
+             * @default 0
+             */
+            visits_in_period: number;
+        };
+        /** LeaveVisitOut */
+        LeaveVisitOut: {
+            /** Client Name */
+            client_name?: string | null;
+            /**
+             * Date Start
+             * Format: date-time
+             */
+            date_start: string;
+            /** Id */
+            id: number;
+            /** Status */
+            status?: string | null;
+        };
         /** LegacyVisitCurrencyConfirmIn */
         LegacyVisitCurrencyConfirmIn: {
             /** Currency */
@@ -10599,6 +12577,35 @@ export interface components {
             last_visit_at?: string | null;
             /** Unknown Visits */
             unknown_visits: number;
+        };
+        /** LegalUrlsOut */
+        LegalUrlsOut: {
+            /** Dpa */
+            dpa?: string | null;
+            /** Terms */
+            terms?: string | null;
+            /** Visitor Terms */
+            visitor_terms?: string | null;
+        };
+        /** LegalVersionsOut */
+        LegalVersionsOut: {
+            /**
+             * Dpa
+             * @description Data processing agreement, accepted with the terms
+             */
+            dpa?: string | null;
+            /**
+             * Terms
+             * @description Terms of use for salons and specialists; null = not published
+             */
+            terms?: string | null;
+            /** @description The page of each published text, for the sign-up checkbox (XT-1195) */
+            urls?: components["schemas"]["LegalUrlsOut"];
+            /**
+             * Visitor Terms
+             * @description Terms of the visitor account
+             */
+            visitor_terms?: string | null;
         };
         /** LevelDistributionItem */
         LevelDistributionItem: {
@@ -11168,6 +13175,11 @@ export interface components {
              * Format: date-time
              */
             created_at: string;
+            /**
+             * Language
+             * @description Language the text was shown in; null where unknown
+             */
+            language?: string | null;
             /** Source */
             source: string;
             /** Source Ref */
@@ -11177,6 +13189,11 @@ export interface components {
              * @description Translation key of the consent text the client ticked
              */
             wording?: string | null;
+            /**
+             * Wording Version
+             * @description Version of that text; null where unknown
+             */
+            wording_version?: string | null;
         };
         /** MarketingConsentOut */
         MarketingConsentOut: {
@@ -11194,6 +13211,13 @@ export interface components {
             status: string;
             /** Subscribed At */
             subscribed_at?: string | null;
+        };
+        /** MaterialsCostSlice */
+        MaterialsCostSlice: {
+            /** Amount */
+            amount: number;
+            /** Currency */
+            currency?: string | null;
         };
         /** MergeMoveOut */
         MergeMoveOut: {
@@ -11603,6 +13627,8 @@ export interface components {
             is_enabled: boolean;
             /** Provider Ready */
             provider_ready: boolean;
+            /** Reminder Hours Before */
+            reminder_hours_before?: number[] | null;
             /** Reminder Time */
             reminder_time: string;
             /**
@@ -11628,6 +13654,8 @@ export interface components {
             google_review_url?: string | null;
             /** Is Enabled */
             is_enabled?: boolean | null;
+            /** Reminder Hours Before */
+            reminder_hours_before?: number[] | null;
             /** Reminder Time */
             reminder_time?: string | null;
             /** Review Requests Enabled */
@@ -12004,6 +14032,19 @@ export interface components {
             /** Total */
             total: number;
         };
+        /** PaginatedResponse[StaffTaskOut] */
+        PaginatedResponse_StaffTaskOut_: {
+            /** Items */
+            items: components["schemas"]["StaffTaskOut"][];
+            /** Page */
+            page: number;
+            /** Pages */
+            pages: number;
+            /** Per Page */
+            per_page: number;
+            /** Total */
+            total: number;
+        };
         /** PaginatedResponse[UserOut] */
         PaginatedResponse_UserOut_: {
             /** Items */
@@ -12175,6 +14216,11 @@ export interface components {
              */
             materials_mode?: "none" | "full" | "commission";
             /**
+             * Sales Share
+             * @description The master's part of the product sales counted for them, %
+             */
+            sales_share?: number;
+            /**
              * Tips Enabled
              * @description Show the tip field on visits and count tips in payroll
              */
@@ -12192,6 +14238,8 @@ export interface components {
              * @enum {string}
              */
             materials_mode: "none" | "full" | "commission";
+            /** Sales Share */
+            sales_share: number;
             /** Tips Enabled */
             tips_enabled: boolean;
             /** Tips Share */
@@ -12207,6 +14255,8 @@ export interface components {
             payment_review?: number[];
             /** Rule Currency */
             rule_currency?: number[];
+            /** Sales Currency */
+            sales_currency?: number[];
         };
         /** PlanOut */
         PlanOut: {
@@ -12246,6 +14296,43 @@ export interface components {
             text: string;
         };
         /**
+         * PlatformGrowthOut
+         * @description XT-1154: how the platform grows over the last `days` days. Demo salons are left out of the sign-ups.
+         */
+        PlatformGrowthOut: {
+            /** Active Paying */
+            active_paying: number;
+            /** Churn Rate */
+            churn_rate?: number | null;
+            /** Churned */
+            churned: number;
+            /** Conversion Rate */
+            conversion_rate?: number | null;
+            /** Days */
+            days: number;
+            /** New Paying */
+            new_paying: number;
+            /** Revenue */
+            revenue: components["schemas"]["PlatformRevenue"][];
+            /** Signups */
+            signups: components["schemas"]["PlatformSignupDay"][];
+            /** Signups Total */
+            signups_total: number;
+            /** Trials Converted */
+            trials_converted: number;
+            /** Trials Ended */
+            trials_ended: number;
+            /** Trials Started */
+            trials_started: number;
+        };
+        /** PlatformRevenue */
+        PlatformRevenue: {
+            /** Amount */
+            amount: string;
+            /** Currency */
+            currency: string;
+        };
+        /**
          * PlatformSalonStats
          * @description One salon's load over the asked period. Counts only - never client data.
          */
@@ -12282,6 +14369,16 @@ export interface components {
             visits_period: number;
             /** Visits Total */
             visits_total: number;
+        };
+        /** PlatformSignupDay */
+        PlatformSignupDay: {
+            /**
+             * Day
+             * Format: date
+             */
+            day: string;
+            /** Salons */
+            salons: number;
         };
         /** PlatformStatsOut */
         PlatformStatsOut: {
@@ -12416,6 +14513,11 @@ export interface components {
             /** Price Per Unit */
             price_per_unit?: number | null;
             /**
+             * Purchase Price
+             * @description What the salon pays for a unit; the materials cost counts by it
+             */
+            purchase_price?: number | null;
+            /**
              * Quantity
              * @default 0
              */
@@ -12465,6 +14567,11 @@ export interface components {
             /** Price Per Unit */
             price_per_unit?: number | null;
             /**
+             * Purchase Price
+             * @description What the salon pays for a unit; the materials cost counts by it
+             */
+            purchase_price?: number | null;
+            /**
              * Quantity
              * @default 0
              */
@@ -12509,6 +14616,11 @@ export interface components {
             /** Quantity */
             quantity: number | string;
             /**
+             * Specialist Id
+             * @description The master the sale counts for in payroll; null = the visit's master, or the staff member selling
+             */
+            specialist_id?: number | null;
+            /**
              * Unit Price
              * @description Defaults to the product's price; required when it has none
              */
@@ -12539,6 +14651,8 @@ export interface components {
              * Format: date-time
              */
             sold_at: string;
+            /** Specialist Id */
+            specialist_id?: number | null;
             /** Total */
             total: string;
             /** Unit Price */
@@ -12599,6 +14713,8 @@ export interface components {
             name?: string | null;
             /** Price Per Unit */
             price_per_unit?: number | null;
+            /** Purchase Price */
+            purchase_price?: number | null;
             /** Quantity */
             quantity?: number | null;
             /** Supplier */
@@ -12737,6 +14853,11 @@ export interface components {
             expenses?: number | null;
             /** Expenses By Category */
             expenses_by_category: components["schemas"]["ExpenseCategoryTotal"][];
+            /**
+             * Materials Cost
+             * @description R6: materials used up on completed visits at the products' prices, per currency; shown next to the profit, not taken off it - buying the stock is already an expense
+             */
+            materials_cost?: components["schemas"]["MaterialsCostSlice"][];
             period: components["schemas"]["ProfitReportPeriod"];
             /**
              * Product Sales
@@ -12891,6 +15012,46 @@ export interface components {
             price: string;
         };
         /**
+         * PublicAnalyticsOut
+         * @description I5: the salon's own trackers; the page loads them only after the visitor agrees.
+         */
+        PublicAnalyticsOut: {
+            /** Ga4 Id */
+            ga4_id?: string | null;
+            /** Meta Pixel Id */
+            meta_pixel_id?: string | null;
+        };
+        /**
+         * PublicBankPaymentOut
+         * @description R21: pay the salon by bank transfer - its IBAN, what is left to pay and the visit number as the variable symbol.
+         */
+        PublicBankPaymentOut: {
+            /** Amount */
+            amount: string;
+            /** Currency */
+            currency: string;
+            /** Iban */
+            iban: string;
+            /**
+             * Qr Format
+             * @default spd
+             * @enum {string}
+             */
+            qr_format: "spd" | "epc";
+            /**
+             * Qr Png Base64
+             * @description the QR code as a PNG; null when the server cannot draw it
+             */
+            qr_png_base64?: string | null;
+            /**
+             * Spd
+             * @description The text the QR code carries: SPD 1.0, or EPC for euro accounts outside CZ (W44)
+             */
+            spd: string;
+            /** Variable Symbol */
+            variable_symbol: string;
+        };
+        /**
          * PublicBookingCreate
          * @description Only what a guest may choose. Price, status, payment and tenant ids come from the server.
          */
@@ -12977,6 +15138,7 @@ export interface components {
         };
         /** PublicBookingManageOut */
         PublicBookingManageOut: {
+            bank_payment?: components["schemas"]["PublicBankPaymentOut"] | null;
             /** Booking Id */
             booking_id: number;
             /** Business Address */
@@ -12985,6 +15147,16 @@ export interface components {
             business_name: string;
             /** Business Phone */
             business_phone?: string | null;
+            /**
+             * Cancel Window Hours
+             * @default 24
+             */
+            cancel_window_hours: number;
+            /**
+             * Changes Available
+             * @default true
+             */
+            changes_available: boolean;
             /** Confirmed At */
             confirmed_at?: string | null;
             /** Currency */
@@ -13022,6 +15194,12 @@ export interface components {
         };
         /** PublicBookingOut */
         PublicBookingOut: {
+            /**
+             * Confirmation Email
+             * @description A confirmation e-mail to the guest is on its way
+             * @default false
+             */
+            confirmation_email: boolean;
             /** Currency */
             currency: string;
             /**
@@ -13084,6 +15262,17 @@ export interface components {
              * @default 0
              */
             deposit_value: number;
+            /**
+             * First Free Day
+             * @description First salon-local day in the next 14 days (within the booking horizon) when a guest could book some public service; null when the link would show no free time
+             */
+            first_free_day?: string | null;
+            /**
+             * Guest Emails On
+             * @description Guests get a confirmation and a reminder by e-mail; off until the salon turns messages on
+             * @default false
+             */
+            guest_emails_on: boolean;
             /** Has Bookable Service */
             has_bookable_service: boolean;
             /** Has Schedule */
@@ -13118,8 +15307,14 @@ export interface components {
         PublicBusinessOut: {
             /** Address */
             address?: string | null;
+            analytics?: components["schemas"]["PublicAnalyticsOut"] | null;
             /** Business Type */
             business_type: string;
+            /**
+             * Cancel Window Hours
+             * @default 24
+             */
+            cancel_window_hours: number;
             /** Currency */
             currency: string;
             /**
@@ -13167,7 +15362,7 @@ export interface components {
              * Kind
              * @enum {string}
              */
-            kind: "text" | "number" | "select" | "multiselect" | "date" | "datetime" | "checkbox";
+            kind: "text" | "number" | "select" | "multiselect" | "date" | "datetime" | "checkbox" | "file";
             /** Label */
             label: string;
             /** Options */
@@ -13184,6 +15379,22 @@ export interface components {
             date: string;
             /** Slots */
             slots: components["schemas"]["PublicSlotOut"][];
+        };
+        /**
+         * PublicFunnelStep
+         * @description R20: a step on the booking page; the booking itself is counted by the server.
+         */
+        PublicFunnelStep: {
+            /**
+             * Source
+             * @description utm_source of the link
+             */
+            source?: string | null;
+            /**
+             * Step
+             * @enum {string}
+             */
+            step: "opened" | "service" | "time";
         };
         /** PublicPaymentOut */
         PublicPaymentOut: {
@@ -13383,6 +15594,12 @@ export interface components {
             answers: {
                 [key: string]: unknown;
             };
+            /**
+             * Health Consent
+             * @description The guest ticked the explicit consent to process these answers, health data included, for the service (W34); required to submit
+             * @default false
+             */
+            health_consent: boolean;
         };
         /** QuestionnaireAnswersOut */
         QuestionnaireAnswersOut: {
@@ -13393,7 +15610,7 @@ export interface components {
             /** Description */
             description?: string | null;
             /** Fields */
-            fields: (components["schemas"]["QuestionnaireTextField"] | components["schemas"]["QuestionnaireLongTextField"] | components["schemas"]["QuestionnaireSingleChoiceField"] | components["schemas"]["QuestionnaireMultiChoiceField"] | components["schemas"]["QuestionnaireBooleanField"])[];
+            fields: (components["schemas"]["QuestionnaireTextField"] | components["schemas"]["QuestionnaireLongTextField"] | components["schemas"]["QuestionnaireSingleChoiceField"] | components["schemas"]["QuestionnaireMultiChoiceField"] | components["schemas"]["QuestionnaireBooleanField"] | components["schemas"]["QuestionnaireSignatureField"])[];
             /** Name */
             name: string;
             /**
@@ -13448,6 +15665,19 @@ export interface components {
              */
             upload_url: string;
         };
+        /** QuestionnaireAvailabilityOut */
+        QuestionnaireAvailabilityOut: {
+            /**
+             * Available
+             * @description The visit's service has a published questionnaire, a link can be issued
+             */
+            available: boolean;
+            /**
+             * Version
+             * @description Version a link issued now would carry
+             */
+            version?: number | null;
+        };
         /** QuestionnaireBooleanField */
         QuestionnaireBooleanField: {
             /** Description */
@@ -13472,6 +15702,11 @@ export interface components {
         };
         /** QuestionnaireFormOut */
         QuestionnaireFormOut: {
+            /**
+             * Consent Version
+             * @description Version of the consent wording to show (W34)
+             */
+            consent_version: string;
             /** Description */
             description?: string | null;
             /**
@@ -13480,7 +15715,7 @@ export interface components {
              */
             expires_at: string;
             /** Fields */
-            fields: (components["schemas"]["QuestionnaireTextField"] | components["schemas"]["QuestionnaireLongTextField"] | components["schemas"]["QuestionnaireSingleChoiceField"] | components["schemas"]["QuestionnaireMultiChoiceField"] | components["schemas"]["QuestionnaireBooleanField"])[];
+            fields: (components["schemas"]["QuestionnaireTextField"] | components["schemas"]["QuestionnaireLongTextField"] | components["schemas"]["QuestionnaireSingleChoiceField"] | components["schemas"]["QuestionnaireMultiChoiceField"] | components["schemas"]["QuestionnaireBooleanField"] | components["schemas"]["QuestionnaireSignatureField"])[];
             /** Name */
             name: string;
             /** Submitted At */
@@ -13559,6 +15794,31 @@ export interface components {
              */
             service_id?: number | null;
         };
+        /**
+         * QuestionnaireSignatureField
+         * @description A drawn signature; the answer is a small PNG as a data URL.
+         */
+        QuestionnaireSignatureField: {
+            /** Description */
+            description?: string | null;
+            /**
+             * Key
+             * @description Stable key used in answers; lowercase letters, digits and underscores
+             */
+            key: string;
+            /** Label */
+            label: string;
+            /**
+             * Required
+             * @default false
+             */
+            required: boolean;
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            type: "signature";
+        };
         /** QuestionnaireSingleChoiceField */
         QuestionnaireSingleChoiceField: {
             /** Description */
@@ -13598,7 +15858,7 @@ export interface components {
             /** Description */
             description?: string | null;
             /** Fields */
-            fields: (components["schemas"]["QuestionnaireTextField"] | components["schemas"]["QuestionnaireLongTextField"] | components["schemas"]["QuestionnaireSingleChoiceField"] | components["schemas"]["QuestionnaireMultiChoiceField"] | components["schemas"]["QuestionnaireBooleanField"])[];
+            fields: (components["schemas"]["QuestionnaireTextField"] | components["schemas"]["QuestionnaireLongTextField"] | components["schemas"]["QuestionnaireSingleChoiceField"] | components["schemas"]["QuestionnaireMultiChoiceField"] | components["schemas"]["QuestionnaireBooleanField"] | components["schemas"]["QuestionnaireSignatureField"])[];
             /** Name */
             name: string;
         };
@@ -13607,7 +15867,7 @@ export interface components {
             /** Description */
             description?: string | null;
             /** Fields */
-            fields: (components["schemas"]["QuestionnaireTextField"] | components["schemas"]["QuestionnaireLongTextField"] | components["schemas"]["QuestionnaireSingleChoiceField"] | components["schemas"]["QuestionnaireMultiChoiceField"] | components["schemas"]["QuestionnaireBooleanField"])[];
+            fields: (components["schemas"]["QuestionnaireTextField"] | components["schemas"]["QuestionnaireLongTextField"] | components["schemas"]["QuestionnaireSingleChoiceField"] | components["schemas"]["QuestionnaireMultiChoiceField"] | components["schemas"]["QuestionnaireBooleanField"] | components["schemas"]["QuestionnaireSignatureField"])[];
             /** Id */
             id: number;
             /** Name */
@@ -13630,7 +15890,7 @@ export interface components {
             /** Description */
             description?: string | null;
             /** Fields */
-            fields?: (components["schemas"]["QuestionnaireTextField"] | components["schemas"]["QuestionnaireLongTextField"] | components["schemas"]["QuestionnaireSingleChoiceField"] | components["schemas"]["QuestionnaireMultiChoiceField"] | components["schemas"]["QuestionnaireBooleanField"])[] | null;
+            fields?: (components["schemas"]["QuestionnaireTextField"] | components["schemas"]["QuestionnaireLongTextField"] | components["schemas"]["QuestionnaireSingleChoiceField"] | components["schemas"]["QuestionnaireMultiChoiceField"] | components["schemas"]["QuestionnaireBooleanField"] | components["schemas"]["QuestionnaireSignatureField"])[] | null;
             /** Name */
             name?: string | null;
         };
@@ -13683,7 +15943,7 @@ export interface components {
             /** Description */
             description?: string | null;
             /** Fields */
-            fields: (components["schemas"]["QuestionnaireTextField"] | components["schemas"]["QuestionnaireLongTextField"] | components["schemas"]["QuestionnaireSingleChoiceField"] | components["schemas"]["QuestionnaireMultiChoiceField"] | components["schemas"]["QuestionnaireBooleanField"])[];
+            fields: (components["schemas"]["QuestionnaireTextField"] | components["schemas"]["QuestionnaireLongTextField"] | components["schemas"]["QuestionnaireSingleChoiceField"] | components["schemas"]["QuestionnaireMultiChoiceField"] | components["schemas"]["QuestionnaireBooleanField"] | components["schemas"]["QuestionnaireSignatureField"])[];
             /** Id */
             id: number;
             /** Name */
@@ -14417,12 +16677,20 @@ export interface components {
              * @default completed
              * @enum {string}
              */
-            status: "completed" | "pending" | "failed";
+            status: "completed" | "pending" | "failed" | "reversed";
             /**
              * Updated At
              * Format: date-time
              */
             updated_at: string;
+        };
+        /** SalaryPaymentReverse */
+        SalaryPaymentReverse: {
+            /**
+             * Reason
+             * @description Why the completed payment is reversed (XT-1159)
+             */
+            reason: string;
         };
         /** SalaryPaymentUpdate */
         SalaryPaymentUpdate: {
@@ -14486,10 +16754,19 @@ export interface components {
             rule_snapshot?: {
                 [key: string]: unknown;
             } | null;
+            /** Sales Share */
+            sales_share?: number | null;
             /** Scheme Id */
             scheme_id?: number | null;
             /** Tips Share */
             tips_share?: number | null;
+        };
+        /** SalonMoney */
+        SalonMoney: {
+            /** Amount */
+            amount: string;
+            /** Currency */
+            currency: string;
         };
         /** SalonOwnerAdd */
         SalonOwnerAdd: {
@@ -14638,6 +16915,55 @@ export interface components {
             roles: components["schemas"]["SalonRoleOut"][];
             /** Sections */
             sections: string[];
+        };
+        /** SalonSummaryNumbers */
+        SalonSummaryNumbers: {
+            /** New Clients */
+            new_clients: number;
+            /** Revenue */
+            revenue: components["schemas"]["SalonMoney"][];
+            visits: components["schemas"]["SalonVisitCounts"];
+        };
+        /** SalonSummaryRow */
+        SalonSummaryRow: {
+            /** Active */
+            active: boolean;
+            /** Id */
+            id: number;
+            /** Name */
+            name: string;
+            /** New Clients */
+            new_clients: number;
+            /** Revenue */
+            revenue: components["schemas"]["SalonMoney"][];
+            visits: components["schemas"]["SalonVisitCounts"];
+        };
+        /** SalonVisitCounts */
+        SalonVisitCounts: {
+            /** Cancelled */
+            cancelled: number;
+            /** Completed */
+            completed: number;
+            /** No Show */
+            no_show: number;
+            /** Total */
+            total: number;
+        };
+        /** SalonsSummaryResponse */
+        SalonsSummaryResponse: {
+            /**
+             * Date From
+             * Format: date
+             */
+            date_from: string;
+            /**
+             * Date To
+             * Format: date
+             */
+            date_to: string;
+            /** Salons */
+            salons: components["schemas"]["SalonSummaryRow"][];
+            totals: components["schemas"]["SalonSummaryNumbers"];
         };
         /** SandboxPaymentOutcomeIn */
         SandboxPaymentOutcomeIn: {
@@ -14873,6 +17199,35 @@ export interface components {
              */
             specialist_ids?: number[] | null;
         };
+        /** ServiceMaterialIn */
+        ServiceMaterialIn: {
+            /** Product Id */
+            product_id: number;
+            /**
+             * Quantity
+             * @description How much of the product one service uses up, in the product's unit
+             */
+            quantity: number | string;
+        };
+        /** ServiceMaterialOut */
+        ServiceMaterialOut: {
+            /** Product Id */
+            product_id: number;
+            /** Product Name */
+            product_name: string;
+            /** Quantity */
+            quantity: string;
+            /** Unit */
+            unit?: string | null;
+        };
+        /** ServiceMaterialsIn */
+        ServiceMaterialsIn: {
+            /**
+             * Materials
+             * @description The whole list; replaces the service's norms
+             */
+            materials?: components["schemas"]["ServiceMaterialIn"][];
+        };
         /** ServiceOut */
         ServiceOut: {
             /**
@@ -15054,6 +17409,28 @@ export interface components {
              * @description IDs of specialists who provide this service
              */
             specialist_ids?: number[] | null;
+        };
+        /** SessionOut */
+        SessionOut: {
+            /**
+             * Current
+             * @default false
+             */
+            current: boolean;
+            /** Device */
+            device?: string | null;
+            /** Id */
+            id: number;
+            /**
+             * Last Active At
+             * Format: date-time
+             */
+            last_active_at: string;
+            /**
+             * Signed In At
+             * Format: date-time
+             */
+            signed_in_at: string;
         };
         /**
          * SharedClientOut
@@ -15304,6 +17681,166 @@ export interface components {
          * @enum {string}
          */
         SpecialistType: "massage" | "cosmetologist" | "barber" | "hairdresser" | "physiotherapist" | "nutritionist" | "therapist" | "dentist" | "dermatologist" | "doctor" | "esthetician" | "nail_technician" | "lash_technician" | "makeup_artist" | "pmu_artist" | "depilation_specialist" | "aromatherapist" | "fitness_coach" | "yoga_instructor" | "psychologist" | "psychotherapist" | "cardiologist" | "neurologist" | "orthopedist" | "gynecologist" | "urologist" | "ophthalmologist" | "endocrinologist" | "pediatrician" | "surgeon" | "oncologist";
+        /** StaffLoadHour */
+        StaffLoadHour: {
+            /** Available Minutes */
+            available_minutes: number;
+            /** Booked Minutes */
+            booked_minutes: number;
+            /**
+             * Hour
+             * @description 0-23, in the salon's time zone
+             */
+            hour: number;
+        };
+        /** StaffLoadMaster */
+        StaffLoadMaster: {
+            /**
+             * Available Minutes
+             * @description Working time: schedule minus blocked time (breaks)
+             */
+            available_minutes: number;
+            /**
+             * Booked Minutes
+             * @description Booked inside working time, overlaps counted once
+             */
+            booked_minutes: number;
+            /** By Hour */
+            by_hour: components["schemas"]["StaffLoadHour"][];
+            /** By Weekday */
+            by_weekday: components["schemas"]["StaffLoadWeekday"][];
+            /**
+             * Load Percent
+             * @description booked / available; null without working time
+             */
+            load_percent?: number | null;
+            /** Name */
+            name?: string | null;
+            /**
+             * Outside Minutes
+             * @description Booked outside working time
+             */
+            outside_minutes: number;
+            /** Specialist Id */
+            specialist_id: number;
+        };
+        /** StaffLoadResponse */
+        StaffLoadResponse: {
+            /**
+             * Date From
+             * Format: date
+             */
+            date_from: string;
+            /**
+             * Date To
+             * Format: date
+             */
+            date_to: string;
+            /** Masters */
+            masters: components["schemas"]["StaffLoadMaster"][];
+            /** Timezone */
+            timezone: string;
+        };
+        /** StaffLoadWeekday */
+        StaffLoadWeekday: {
+            /** Available Minutes */
+            available_minutes: number;
+            /** Booked Minutes */
+            booked_minutes: number;
+            /**
+             * Weekday
+             * @description 0 = Monday, in the salon's time zone
+             */
+            weekday: number;
+        };
+        /** StaffTaskCreate */
+        StaffTaskCreate: {
+            /** Assignee Id */
+            assignee_id: number;
+            /** Client Id */
+            client_id?: number | null;
+            /** Description */
+            description?: string | null;
+            /** Due At */
+            due_at?: string | null;
+            /** Title */
+            title: string;
+        };
+        /** StaffTaskOut */
+        StaffTaskOut: {
+            /** Assignee Id */
+            assignee_id?: number | null;
+            /** Assignee Name */
+            assignee_name?: string | null;
+            /** Client Id */
+            client_id?: number | null;
+            /** Client Name */
+            client_name?: string | null;
+            /** Completed At */
+            completed_at?: string | null;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Created By Id */
+            created_by_id?: number | null;
+            /** Created By Name */
+            created_by_name?: string | null;
+            /** Description */
+            description?: string | null;
+            /** Due At */
+            due_at?: string | null;
+            /** Id */
+            id: number;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "open" | "done";
+            /** Title */
+            title: string;
+        };
+        /**
+         * StaffTaskUpdate
+         * @description Only the fields sent change; due_at and client_id may be cleared with null.
+         */
+        StaffTaskUpdate: {
+            /** Assignee Id */
+            assignee_id?: number | null;
+            /** Client Id */
+            client_id?: number | null;
+            /** Description */
+            description?: string | null;
+            /** Due At */
+            due_at?: string | null;
+            /** Status */
+            status?: ("open" | "done") | null;
+            /** Title */
+            title?: string | null;
+        };
+        /** StaffTasksCreatedOut */
+        StaffTasksCreatedOut: {
+            /** Created */
+            created: number;
+        };
+        /**
+         * StaffTasksForClientsIn
+         * @description One task per client: the ticked ones or everyone the list's filters match (a segment, D4) - never both.
+         */
+        StaffTasksForClientsIn: {
+            /** Assignee Id */
+            assignee_id: number;
+            /** Client Ids */
+            client_ids?: number[] | null;
+            /** Description */
+            description?: string | null;
+            /** Due At */
+            due_at?: string | null;
+            filters?: components["schemas"]["ClientSegmentFilters"] | null;
+            /** Title */
+            title: string;
+        };
         /** StatementImportOut */
         StatementImportOut: {
             /**
@@ -15342,7 +17879,7 @@ export interface components {
              * Kind
              * @enum {string}
              */
-            kind: "visit" | "sale" | "expense" | "transfer" | "entry" | "import";
+            kind: "visit" | "tip" | "sale" | "expense" | "transfer" | "entry" | "import";
             /** Note */
             note?: string | null;
             /** Ref Id */
@@ -15517,6 +18054,14 @@ export interface components {
              */
             cancel_at_period_end: boolean;
         };
+        /** SubscriptionChangePlanRequest */
+        SubscriptionChangePlanRequest: {
+            /**
+             * Plan Id
+             * @description The paid plan to move the card subscription to (XT-1158)
+             */
+            plan_id: number;
+        };
         /** SubscriptionCreate */
         SubscriptionCreate: {
             /**
@@ -15582,6 +18127,11 @@ export interface components {
             is_trial: boolean;
             /** Last Transaction Id */
             last_transaction_id?: number | null;
+            /**
+             * Offer Code
+             * @description Set when bought with an offer code; such a plan is not changed in place (XT-1197)
+             */
+            offer_code?: string | null;
             /** Plan Id */
             plan_id: number;
             /** Provider */
@@ -15701,6 +18251,55 @@ export interface components {
         SuggestionSendIn: {
             /** Text */
             text?: string | null;
+        };
+        /** SupportConfigOut */
+        SupportConfigOut: {
+            /**
+             * Enabled
+             * @description Whether the help panel offers «Write to us»
+             */
+            enabled: boolean;
+        };
+        /** SupportMessageIn */
+        SupportMessageIn: {
+            /** App Version */
+            app_version?: string | null;
+            /**
+             * Contact
+             * @description How to answer, if not the account e-mail
+             */
+            contact?: string | null;
+            /** Language */
+            language?: string | null;
+            /** Message */
+            message: string;
+            /**
+             * Screen
+             * @description The CRM path the panel was opened on
+             */
+            screen?: string | null;
+        };
+        /** SupportMessageOut */
+        SupportMessageOut: {
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "sent" | "captured";
+        };
+        /** TelegramBusinessOut */
+        TelegramBusinessOut: {
+            /** Can Reply */
+            can_reply: boolean;
+            /** Name */
+            name: string;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "pending" | "active";
+            /** Username */
+            username?: string | null;
         };
         /** TelegramLinkOut */
         TelegramLinkOut: {
@@ -15833,6 +18432,39 @@ export interface components {
         TranscribeOut: {
             /** Text */
             text: string;
+        };
+        /** TranslationPreviewIn */
+        TranslationPreviewIn: {
+            /** Text */
+            text: string;
+        };
+        /** TranslationPreviewOut */
+        TranslationPreviewOut: {
+            /** Language */
+            language: string;
+            /** Mismatches */
+            mismatches: string[];
+            /** Translation */
+            translation: string;
+        };
+        /** TranslationSettingsIn */
+        TranslationSettingsIn: {
+            /** Enabled */
+            enabled?: boolean | null;
+            /** Language */
+            language?: string | null;
+        };
+        /**
+         * TranslationSettingsOut
+         * @description R14: the salon's switch and the language the signed-in person reads and writes chats in.
+         */
+        TranslationSettingsOut: {
+            /** Enabled */
+            enabled: boolean;
+            /** Language */
+            language?: string | null;
+            /** Languages */
+            languages: string[];
         };
         /** TrendCurrencyValue */
         TrendCurrencyValue: {
@@ -15988,6 +18620,13 @@ export interface components {
         };
         /** UserCreate */
         UserCreate: {
+            /**
+             * Accepted Legal Versions
+             * @description Versions of the published legal texts the person accepted (GET /public/legal)
+             */
+            accepted_legal_versions?: {
+                [key: string]: string;
+            } | null;
             /**
              * Business Id
              * @description Business to attach the specialist to (optional, only for role='specialist' or 'employee')
@@ -16264,6 +18903,11 @@ export interface components {
         VisitCreate: {
             /** Client Id */
             client_id: number;
+            /**
+             * Client Request Id
+             * @description One per form submit; sending it again returns the visit it already made
+             */
+            client_request_id?: string | null;
             /** Date End */
             date_end?: string | null;
             /**
@@ -16304,6 +18948,45 @@ export interface components {
              * @description Products used
              */
             used_products?: components["schemas"]["UsedProduct"][] | null;
+        };
+        /** VisitDayCountOut */
+        VisitDayCountOut: {
+            /** Count */
+            count: number;
+            /**
+             * Day
+             * Format: date
+             * @description A day in the salon's time zone
+             */
+            day: string;
+        };
+        /**
+         * VisitHistoryItemOut
+         * @description One step in a visit's life: a staff edit from the journal, or a client/system step.
+         */
+        VisitHistoryItemOut: {
+            /** Action */
+            action: string;
+            /** Actor Name */
+            actor_name?: string | null;
+            /** Actor Role */
+            actor_role?: string | null;
+            /**
+             * At
+             * Format: date-time
+             */
+            at: string;
+            /** Changes */
+            changes?: {
+                [key: string]: unknown;
+            } | null;
+            /**
+             * Source
+             * @enum {string}
+             */
+            source: "staff" | "client" | "system";
+            /** Via */
+            via?: string | null;
         };
         /**
          * VisitItemIn
@@ -16438,16 +19121,49 @@ export interface components {
             /** Specialist Id */
             specialist_id: number;
             /**
+             * Specialist Name
+             * @description The visit's master (W41)
+             */
+            specialist_name?: string | null;
+            /**
              * Status
              * @description planned|completed|cancelled|in_progress|no_show
              * @default planned
              */
             status: string | null;
             /**
+             * Tip Amount
+             * @description The tip of the visit (XT-1173); hidden like the price
+             */
+            tip_amount?: number | null;
+            /**
              * Used Products
              * @description Products used
              */
             used_products?: components["schemas"]["UsedProduct"][] | null;
+        };
+        /** VisitPhotoOut */
+        VisitPhotoOut: {
+            /** Content Type */
+            content_type: string;
+            /** Filename */
+            filename: string;
+            /** Id */
+            id: number;
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "before" | "after";
+            /** Size Bytes */
+            size_bytes: number;
+            /**
+             * Uploaded At
+             * Format: date-time
+             */
+            uploaded_at: string;
+            /** Url */
+            url: string;
         };
         /** VisitPriceChange */
         VisitPriceChange: {
@@ -16735,6 +19451,11 @@ export interface components {
         };
         /** VisitUpdate */
         VisitUpdate: {
+            /**
+             * Client Id
+             * @description Only the visit's own client: another one is refused (409)
+             */
+            client_id?: number | null;
             /** Date End */
             date_end?: string | null;
             /** Date Start */
@@ -16762,10 +19483,39 @@ export interface components {
             /** Service Name */
             service_name?: string | null;
             /**
+             * Specialist Id
+             * @description The visit's new master; a multi-service visit changes its masters through items
+             */
+            specialist_id?: number | null;
+            /**
              * Status
              * @description planned|completed|cancelled|in_progress|no_show; no_show only once the visit has started
              */
             status?: string | null;
+        };
+        /** VisitWorkIn */
+        VisitWorkIn: {
+            /**
+             * Formula
+             * @description Formula / mix used in the visit
+             */
+            formula?: string | null;
+        };
+        /** VisitWorkOut */
+        VisitWorkOut: {
+            /** Formula */
+            formula?: string | null;
+            /**
+             * Photos
+             * @default []
+             */
+            photos: components["schemas"]["VisitPhotoOut"][];
+            /** Updated At */
+            updated_at?: string | null;
+            /** Updated By Name */
+            updated_by_name?: string | null;
+            /** Visit Id */
+            visit_id: number;
         };
         /** VisitorAccountOut */
         VisitorAccountOut: {
@@ -16830,6 +19580,13 @@ export interface components {
         /** VisitorGoogleLoginIn */
         VisitorGoogleLoginIn: {
             /**
+             * Accepted Legal Versions
+             * @description Versions of the published legal texts accepted; used only when signing up
+             */
+            accepted_legal_versions?: {
+                [key: string]: string;
+            } | null;
+            /**
              * Credential
              * Format: password
              */
@@ -16846,6 +19603,13 @@ export interface components {
         VisitorHistoryBusiness: {
             /** Address */
             address: string | null;
+            /** Booking Slug */
+            booking_slug?: string | null;
+            /**
+             * Cancel Window Hours
+             * @default 24
+             */
+            cancel_window_hours: number;
             /** Email */
             email: string | null;
             /** Name */
@@ -16918,6 +19682,8 @@ export interface components {
             /** Items */
             items: components["schemas"]["VisitorHistoryItem"][];
             price: components["schemas"]["VisitorHistoryMoney"] | null;
+            /** Rebook Service Ids */
+            rebook_service_ids?: number[] | null;
             /** Service Name */
             service_name: string | null;
             /** Staff Name */
@@ -16961,6 +19727,13 @@ export interface components {
         /** VisitorPasswordResetIn */
         VisitorPasswordResetIn: {
             /**
+             * Accepted Legal Versions
+             * @description Versions of the published legal texts accepted (GET /public/legal)
+             */
+            accepted_legal_versions?: {
+                [key: string]: string;
+            } | null;
+            /**
              * New Password
              * Format: password
              */
@@ -16984,8 +19757,32 @@ export interface components {
              */
             token: string;
         };
+        /** VisitorQuestionnaireLinkOut */
+        VisitorQuestionnaireLinkOut: {
+            /**
+             * Expires At
+             * Format: date-time
+             */
+            expires_at: string;
+            /** Url */
+            url: string;
+        };
+        /** VisitorQuestionnaireOut */
+        VisitorQuestionnaireOut: {
+            /** Available */
+            available: boolean;
+            /** Submitted */
+            submitted: boolean;
+        };
         /** VisitorRegistrationIn */
         VisitorRegistrationIn: {
+            /**
+             * Accepted Legal Versions
+             * @description Versions of the published legal texts accepted (GET /public/legal)
+             */
+            accepted_legal_versions?: {
+                [key: string]: string;
+            } | null;
             /**
              * New Password
              * Format: password
@@ -17007,6 +19804,53 @@ export interface components {
             /** Message */
             message: string;
         };
+        /** VisitorReviewIn */
+        VisitorReviewIn: {
+            /** Comment */
+            comment?: string | null;
+            /** Rating */
+            rating: number;
+        };
+        /** VisitorReviewOut */
+        VisitorReviewOut: {
+            /** Available */
+            available: boolean;
+            /** Comment */
+            comment?: string | null;
+            /** Google Review Url */
+            google_review_url?: string | null;
+            /** Rating */
+            rating?: number | null;
+        };
+        /** VisitorWalletOut */
+        VisitorWalletOut: {
+            /** Salons */
+            salons: components["schemas"]["VisitorWalletSalon"][];
+        };
+        /** VisitorWalletSalon */
+        VisitorWalletSalon: {
+            /** Business Id */
+            business_id: number;
+            /** Business Name */
+            business_name: string;
+            /** Cashback */
+            cashback?: number | null;
+            /** Cashback Balances */
+            cashback_balances?: components["schemas"]["CashbackBalanceOut"][];
+            /** Cashback Currency */
+            cashback_currency?: string | null;
+            /** Certificates */
+            certificates?: components["schemas"]["ClientPortalCertificateOut"][];
+            /** Level Benefits */
+            level_benefits?: string | null;
+            /** Level Name */
+            level_name?: string | null;
+            /**
+             * Points
+             * @default 0
+             */
+            points: number;
+        };
         /** WaitlistEntryOut */
         WaitlistEntryOut: {
             /**
@@ -17015,7 +19859,7 @@ export interface components {
              */
             created_at: string;
             /** Email */
-            email: string;
+            email?: string | null;
             /** Full Name */
             full_name: string;
             /** Id */
@@ -17100,6 +19944,12 @@ export interface components {
         };
         /** WaitlistOfferAcceptOut */
         WaitlistOfferAcceptOut: {
+            /**
+             * Confirmation Email
+             * @description A confirmation e-mail to the guest is on its way
+             * @default false
+             */
+            confirmation_email: boolean;
             /** Currency */
             currency: string;
             /**
@@ -17198,6 +20048,83 @@ export interface components {
             /** Status */
             status: string;
         };
+        /** WebAnalyticsIn */
+        WebAnalyticsIn: {
+            /** Enabled */
+            enabled: boolean;
+            /** Ga4 Id */
+            ga4_id?: string | null;
+            /** Meta Pixel Id */
+            meta_pixel_id?: string | null;
+        };
+        /** WebAnalyticsOut */
+        WebAnalyticsOut: {
+            /** Enabled */
+            enabled: boolean;
+            /** Ga4 Id */
+            ga4_id?: string | null;
+            /** Meta Pixel Id */
+            meta_pixel_id?: string | null;
+        };
+        /** WebhookCreate */
+        WebhookCreate: {
+            /** Events */
+            events?: ("visit.created" | "visit.updated" | "visit.cancelled")[];
+            /**
+             * Url
+             * @description Public https:// address
+             */
+            url: string;
+        };
+        /** WebhookCreatedOut */
+        WebhookCreatedOut: {
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Events */
+            events: string[];
+            /** Id */
+            id: number;
+            /** Is Active */
+            is_active: boolean;
+            /** Last Attempt At */
+            last_attempt_at?: string | null;
+            /** Last Error */
+            last_error?: string | null;
+            /** Last Status */
+            last_status?: string | null;
+            /**
+             * Secret
+             * @description Signs every delivery (X-Xtrix-Signature) - shown only now
+             */
+            secret: string;
+            /** Url */
+            url: string;
+        };
+        /** WebhookOut */
+        WebhookOut: {
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Events */
+            events: string[];
+            /** Id */
+            id: number;
+            /** Is Active */
+            is_active: boolean;
+            /** Last Attempt At */
+            last_attempt_at?: string | null;
+            /** Last Error */
+            last_error?: string | null;
+            /** Last Status */
+            last_status?: string | null;
+            /** Url */
+            url: string;
+        };
         /**
          * WhatsAppTemplate
          * @description An approved Twilio content template (C6): its ContentSid and which values fill {{1}}, {{2}}... in order.
@@ -17214,6 +20141,38 @@ export interface components {
             templates?: {
                 [key: string]: components["schemas"]["WhatsAppTemplate"];
             };
+        };
+        /**
+         * WorkScheduleCopy
+         * @description XT-1172: one day to other days of the same master, or the whole week to other masters.
+         *     The target days are replaced: their windows become the source's, a source day off empties them.
+         */
+        WorkScheduleCopy: {
+            /** From Specialist Id */
+            from_specialist_id: number;
+            /**
+             * From Weekday
+             * @description The day to copy; the whole week when left out
+             */
+            from_weekday?: number | null;
+            /**
+             * To Specialist Ids
+             * @description The masters to fill; the same master when left out
+             */
+            to_specialist_ids?: number[];
+            /**
+             * To Weekdays
+             * @description With from_weekday: the days to fill
+             */
+            to_weekdays?: number[];
+        };
+        /** WorkScheduleCopyOut */
+        WorkScheduleCopyOut: {
+            /**
+             * Copied
+             * @description Windows written to the targets
+             */
+            copied: number;
         };
         /** WorkScheduleCreate */
         WorkScheduleCreate: {
@@ -17315,6 +20274,42 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["AnonymousBenchmarksResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_booking_funnel_analytics_booking_funnel_get: {
+        parameters: {
+            query?: {
+                /** @description salon-local day */
+                date_from?: string | null;
+                /** @description salon-local day */
+                date_to?: string | null;
+            };
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BookingFunnelResponse"];
                 };
             };
             /** @description Validation Error */
@@ -17673,6 +20668,42 @@ export interface operations {
             };
         };
     };
+    get_salons_summary_analytics_salons_summary_get: {
+        parameters: {
+            query?: {
+                /** @description First day, in each salon's time zone; default 29 days ago */
+                date_from?: string | null;
+                /** @description Last day (inclusive), at most 366 days after date_from */
+                date_to?: string | null;
+            };
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SalonsSummaryResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     get_service_and_specialist_analytics_endpoint_analytics_services_specialists_get: {
         parameters: {
             query?: {
@@ -17764,6 +20795,42 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["SourceReportResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_staff_load_analytics_staff_load_get: {
+        parameters: {
+            query: {
+                /** @description First day, in the salon's time zone */
+                date_from: string;
+                /** @description Last day (inclusive), at most 92 days after date_from */
+                date_to: string;
+            };
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StaffLoadResponse"];
                 };
             };
             /** @description Validation Error */
@@ -19240,6 +22307,103 @@ export interface operations {
             };
         };
     };
+    list_keys_businesses_me_api_keys_get: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiKeyOut"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    issue_key_businesses_me_api_keys_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ApiKeyCreate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiKeyIssuedOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    revoke_key_businesses_me_api_keys__key_id__delete: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path: {
+                key_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     list_business_audit_events_businesses_me_audit_get: {
         parameters: {
             query?: {
@@ -19303,6 +22467,112 @@ export interface operations {
                 };
                 content: {
                     "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    read_visit_history_businesses_me_audit_visits__visit_id__get: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path: {
+                visit_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["VisitHistoryItemOut"][];
+                };
+            };
+            /** @description No such visit in this business. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_auto_export_businesses_me_auto_export_get: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AutoExportOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    put_auto_export_businesses_me_auto_export_put: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AutoExportIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AutoExportOut"];
                 };
             };
             /** @description Validation Error */
@@ -19612,6 +22882,72 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["CampaignStatsOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_channel_chain_businesses_me_channel_chain_get: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ChannelChainOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    put_channel_chain_businesses_me_channel_chain_put: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ChannelChainIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ChannelChainOut"];
                 };
             };
             /** @description Validation Error */
@@ -20280,7 +23616,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["MarketingConsentOut"];
+                    "application/json": components["schemas"]["MarketingConsentOut"] | null;
                 };
             };
             /** @description Validation Error */
@@ -20347,6 +23683,103 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["MarketingConsentOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    request_salon_deletion_businesses_me_deletion_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DeletionRequestIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BusinessOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    cancel_salon_deletion_businesses_me_deletion_delete: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BusinessOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    export_salon_businesses_me_export_get: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
                 };
             };
             /** @description Validation Error */
@@ -20760,6 +24193,46 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ImportBatchOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    import_catalog_businesses_me_imports_catalog__kind__post: {
+        parameters: {
+            query?: {
+                /** @description false: only say what each row would do; true: write the good rows */
+                apply?: boolean;
+            };
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path: {
+                kind: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": components["schemas"]["Body_import_catalog_businesses_me_imports_catalog__kind__post"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CatalogImportOut"];
                 };
             };
             /** @description Validation Error */
@@ -22263,6 +25736,169 @@ export interface operations {
             };
         };
     };
+    get_web_analytics_businesses_me_web_analytics_get: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WebAnalyticsOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    put_web_analytics_businesses_me_web_analytics_put: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["WebAnalyticsIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WebAnalyticsOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_hooks_businesses_me_webhooks_get: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WebhookOut"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    add_hook_businesses_me_webhooks_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["WebhookCreate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WebhookCreatedOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    remove_hook_businesses_me_webhooks__webhook_id__delete: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path: {
+                webhook_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     list_my_salons_businesses_mine_get: {
         parameters: {
             query?: never;
@@ -22516,6 +26152,70 @@ export interface operations {
             };
         };
     };
+    forget_telegram_business_channels_accounts__channel_account_id__telegram_business_delete: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path: {
+                channel_account_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    accept_telegram_business_channels_accounts__channel_account_id__telegram_business_accept_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path: {
+                channel_account_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ChannelAccountOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     test_account_channels_accounts__channel_account_id__test_post: {
         parameters: {
             query?: never;
@@ -22751,7 +26451,7 @@ export interface operations {
                 gender?: ("male" | "female" | "other") | null;
                 /** @description Only clients with a no-show, a late cancel or a blocked online booking */
                 attendance?: ("no_show" | "late_cancel" | "online_booking_blocked") | null;
-                sort_by?: "id" | "full_name" | "contact_phone" | "contact_email" | "gender" | "birth_date" | "created_at";
+                sort_by?: "id" | "full_name" | "contact_phone" | "contact_email" | "gender" | "birth_date" | "created_at" | "last_visit_at" | "visits_count";
                 sort_order?: "asc" | "desc";
                 page?: number;
                 per_page?: number;
@@ -22766,7 +26466,7 @@ export interface operations {
                 /** @description Only clients with this tag, any case */
                 tag?: string | null;
                 /** @description Only clients in this ready-made segment */
-                segment?: ("new" | "returning" | "lost" | "sleeping" | "no_next_visit" | "birthday_week" | "vip" | "no_show") | null;
+                segment?: ("new" | "returning" | "lost" | "sleeping" | "no_next_visit" | "birthday_week" | "vip" | "no_show" | "debtors") | null;
             };
             header?: {
                 "Accept-Language"?: string | null;
@@ -22870,12 +26570,12 @@ export interface operations {
                 name?: string | null;
                 q?: string | null;
                 gender?: ("male" | "female" | "other") | null;
-                sort_by?: "id" | "full_name" | "contact_phone" | "contact_email" | "gender" | "birth_date" | "created_at";
+                sort_by?: "id" | "full_name" | "contact_phone" | "contact_email" | "gender" | "birth_date" | "created_at" | "last_visit_at" | "visits_count";
                 sort_order?: "asc" | "desc";
                 field_id?: number | null;
                 field_value?: string | null;
                 tag?: string | null;
-                segment?: ("new" | "returning" | "lost" | "sleeping" | "no_next_visit" | "birthday_week" | "vip" | "no_show") | null;
+                segment?: ("new" | "returning" | "lost" | "sleeping" | "no_next_visit" | "birthday_week" | "vip" | "no_show" | "debtors") | null;
             };
             header?: {
                 "Accept-Language"?: string | null;
@@ -22912,12 +26612,12 @@ export interface operations {
                 name?: string | null;
                 q?: string | null;
                 gender?: ("male" | "female" | "other") | null;
-                sort_by?: "id" | "full_name" | "contact_phone" | "contact_email" | "gender" | "birth_date" | "created_at";
+                sort_by?: "id" | "full_name" | "contact_phone" | "contact_email" | "gender" | "birth_date" | "created_at" | "last_visit_at" | "visits_count";
                 sort_order?: "asc" | "desc";
                 field_id?: number | null;
                 field_value?: string | null;
                 tag?: string | null;
-                segment?: ("new" | "returning" | "lost" | "sleeping" | "no_next_visit" | "birthday_week" | "vip" | "no_show") | null;
+                segment?: ("new" | "returning" | "lost" | "sleeping" | "no_next_visit" | "birthday_week" | "vip" | "no_show" | "debtors") | null;
             };
             header?: {
                 "Accept-Language"?: string | null;
@@ -23097,6 +26797,43 @@ export interface operations {
             };
         };
     };
+    erase_client_clients__client_id__erase_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path: {
+                client_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ClientEraseIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ClientEraseOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     get_values_clients__client_id__fields_get: {
         parameters: {
             query?: never;
@@ -23155,6 +26892,110 @@ export interface operations {
                 content: {
                     "application/json": components["schemas"]["ClientFieldValueOut"][];
                 };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    download_field_file_clients__client_id__fields__field_id__file_get: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path: {
+                client_id: number;
+                field_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    upload_field_file_clients__client_id__fields__field_id__file_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path: {
+                client_id: number;
+                field_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": components["schemas"]["Body_upload_field_file_clients__client_id__fields__field_id__file_post"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ClientFieldValueOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    delete_field_file_clients__client_id__fields__field_id__file_delete: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path: {
+                client_id: number;
+                field_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
             /** @description Validation Error */
             422: {
@@ -23342,6 +27183,39 @@ export interface operations {
             };
         };
     };
+    export_client_personal_data_clients__client_id__personal_data_get: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path: {
+                client_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     get_client_profile_clients__client_id__profile_get: {
         parameters: {
             query?: never;
@@ -23469,6 +27343,39 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ClientInviteIssueOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_client_work_clients__client_id__work_get: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path: {
+                client_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ClientWorkOut"][];
                 };
             };
             /** @description Validation Error */
@@ -23645,7 +27552,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["SalaryCalculationDetail"];
+                    "application/json": components["schemas"]["SalaryCalculationDetail"] | null;
                 };
             };
             /** @description Validation Error */
@@ -23958,7 +27865,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["SalaryCalculationDetail"];
+                    "application/json": components["schemas"]["SalaryCalculationDetail"] | null;
                 };
             };
             /** @description Validation Error */
@@ -24430,6 +28337,45 @@ export interface operations {
                 };
                 content: {
                     "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    reverse_salary_payment_employees__employee_id__salary__salary_id__payments__payment_id__reverse_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path: {
+                employee_id: number;
+                salary_id: number;
+                payment_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SalaryPaymentReverse"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SalaryPaymentOut"];
                 };
             };
             /** @description Validation Error */
@@ -25141,6 +29087,462 @@ export interface operations {
             };
         };
     };
+    translate_message_inbox_conversations__conversation_id__messages__message_id__translate_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path: {
+                conversation_id: number;
+                message_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InboxMessageOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    translation_preview_inbox_conversations__conversation_id__translation_preview_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path: {
+                conversation_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TranslationPreviewIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TranslationPreviewOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_translation_settings_inbox_translation_settings_get: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TranslationSettingsOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    put_translation_settings_inbox_translation_settings_put: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TranslationSettingsIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TranslationSettingsOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    integration_clients_integrations_v1_clients_get: {
+        parameters: {
+            query?: {
+                limit?: number;
+                offset?: number;
+            };
+            header?: {
+                /** @description The salon's API key */
+                "x-api-key"?: string | null;
+                "Accept-Language"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["IntegrationClientsOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    integration_services_integrations_v1_services_get: {
+        parameters: {
+            query?: {
+                limit?: number;
+                offset?: number;
+            };
+            header?: {
+                /** @description The salon's API key */
+                "x-api-key"?: string | null;
+                "Accept-Language"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["IntegrationServicesOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    integration_visits_integrations_v1_visits_get: {
+        parameters: {
+            query?: {
+                date_from?: string | null;
+                date_to?: string | null;
+                limit?: number;
+                offset?: number;
+            };
+            header?: {
+                /** @description The salon's API key */
+                "x-api-key"?: string | null;
+                "Accept-Language"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["IntegrationVisitsOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_leave_requests_leave_requests__get: {
+        parameters: {
+            query?: {
+                scope?: "mine" | "all";
+                status?: ("pending" | "approved" | "rejected" | "cancelled") | null;
+            };
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LeaveRequestOut"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    create_leave_request_leave_requests__post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["LeaveRequestCreate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LeaveRequestOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    approve_leave_request_leave_requests__request_id__approve_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path: {
+                request_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["LeaveApproveIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LeaveRequestOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    cancel_leave_request_leave_requests__request_id__cancel_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path: {
+                request_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LeaveRequestOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    reject_leave_request_leave_requests__request_id__reject_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path: {
+                request_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["LeaveRejectIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LeaveRequestOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    leave_request_visits_leave_requests__request_id__visits_get: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path: {
+                request_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LeaveVisitOut"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     get_level_distribution_loyalty_analytics_level_distribution_get: {
         parameters: {
             query?: never;
@@ -25494,7 +29896,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["LoyaltyProgramOut"];
+                    "application/json": components["schemas"]["LoyaltyProgramOut"] | null;
                 };
             };
             /** @description Validation Error */
@@ -26819,6 +31221,40 @@ export interface operations {
             };
         };
     };
+    platform_growth_platform_growth_get: {
+        parameters: {
+            query?: {
+                /** @description Period: the last N days */
+                days?: number;
+            };
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PlatformGrowthOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     unpaid_invoices_platform_invoices_unpaid_get: {
         parameters: {
             query?: never;
@@ -27412,6 +31848,41 @@ export interface operations {
             };
         };
     };
+    get_reschedule_slots_public_booking_management_reschedule_slots_get: {
+        parameters: {
+            query: {
+                date_from: string;
+                date_to?: string | null;
+            };
+            header?: {
+                "X-Booking-Token"?: string | null;
+                "Accept-Language"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PublicSlotsOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     telegram_link_for_booking_public_booking_management_telegram_post: {
         parameters: {
             query?: never;
@@ -27538,6 +32009,13 @@ export interface operations {
                     "application/json": components["schemas"]["PublicBusinessOut"];
                 };
             };
+            /** @description The salon's subscription ran out. `detail.salon` keeps the name and contacts this card shows anyway, so the guest can reach the salon. */
+            402: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
             /** @description Validation Error */
             422: {
                 headers: {
@@ -27614,6 +32092,41 @@ export interface operations {
                 content: {
                     "application/json": components["schemas"]["PublicSlotsOut"];
                 };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    count_funnel_step_public_booking__slug__funnel_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path: {
+                slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PublicFunnelStep"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
             /** @description Validation Error */
             422: {
@@ -27820,6 +32333,38 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["PublicUnsubscribeOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_portal_certificates_public_client_portal_certificates_get: {
+        parameters: {
+            query?: never;
+            header?: {
+                "X-Portal-Token"?: string | null;
+                "Accept-Language"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ClientPortalCertificatesOut"];
                 };
             };
             /** @description Validation Error */
@@ -28240,6 +32785,26 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    legal_versions_public_legal_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LegalVersionsOut"];
                 };
             };
         };
@@ -29034,6 +33599,41 @@ export interface operations {
             };
         };
     };
+    copy_work_schedule_schedules_work_copy_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["WorkScheduleCopy"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WorkScheduleCopyOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     update_work_schedule_schedules_work__ws_id__put: {
         parameters: {
             query?: never;
@@ -29336,6 +33936,76 @@ export interface operations {
                 };
                 content: {
                     "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_service_materials_services__service_id__materials_get: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path: {
+                service_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ServiceMaterialOut"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    put_service_materials_services__service_id__materials_put: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path: {
+                service_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ServiceMaterialsIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ServiceMaterialOut"][];
                 };
             };
             /** @description Validation Error */
@@ -30165,6 +34835,51 @@ export interface operations {
             };
         };
     };
+    open_billing_portal_subscriptions_billing_portal_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BillingPortalOut"];
+                };
+            };
+            /** @description No Stripe customer yet (`no_billing_customer`). */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+            /** @description Pilot, Stripe not configured, or the portal is not set up in Stripe (`billing_portal_unavailable`). */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
     create_checkout_session_subscriptions_checkout_create_session_post: {
         parameters: {
             query?: {
@@ -30679,6 +35394,43 @@ export interface operations {
             };
         };
     };
+    change_subscription_plan_subscriptions__subscription_id__change_plan_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path: {
+                subscription_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SubscriptionChangePlanRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SubscriptionOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     reactivate_subscription_subscriptions__subscription_id__reactivate_post: {
         parameters: {
             query?: never;
@@ -30736,6 +35488,247 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["TransactionOut"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    support_config_support_config_get: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SupportConfigOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    send_support_message_support_messages_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SupportMessageIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SupportMessageOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_tasks_tasks__get: {
+        parameters: {
+            query?: {
+                scope?: "mine" | "all";
+                status?: ("open" | "done") | null;
+                client_id?: number | null;
+                page?: number;
+                per_page?: number;
+            };
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedResponse_StaffTaskOut_"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    create_task_tasks__post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["StaffTaskCreate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StaffTaskOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    create_tasks_for_clients_tasks_for_clients_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["StaffTasksForClientsIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StaffTasksCreatedOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    delete_task_tasks__task_id__delete: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path: {
+                task_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    update_task_tasks__task_id__patch: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path: {
+                task_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["StaffTaskUpdate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StaffTaskOut"];
                 };
             };
             /** @description Validation Error */
@@ -31402,6 +36395,134 @@ export interface operations {
             };
         };
     };
+    my_google_calendar_users_me_google_calendar_get: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GoogleCalendarStateOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    disconnect_users_me_google_calendar_delete: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GoogleCalendarStateOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    finish_connect_users_me_google_calendar_callback_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["GoogleCalendarCallbackIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GoogleCalendarStateOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    start_connect_users_me_google_calendar_connect_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GoogleCalendarConnectOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     change_password_users_me_password_post: {
         parameters: {
             query?: never;
@@ -31456,6 +36577,57 @@ export interface operations {
                 content: {
                     "application/json": components["schemas"]["PasswordSetupOut"];
                 };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_sessions_users_me_sessions_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SessionOut"][];
+                };
+            };
+        };
+    };
+    end_session_users_me_sessions__session_id__delete: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path: {
+                session_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
             /** @description Validation Error */
             422: {
@@ -31664,6 +36836,96 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["VisitorRegistrationRequestOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    google_app_config_visitor_auth_google_app_config_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GoogleAppConfigOut"];
+                };
+            };
+        };
+    };
+    google_app_login_visitor_auth_google_app_login_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["VisitorGoogleLoginIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["VisitorLoginOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    google_app_nonce_visitor_auth_google_app_nonce_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["VisitorGoogleNonceIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GoogleNonceOut"];
                 };
             };
             /** @description Validation Error */
@@ -32435,6 +37697,74 @@ export interface operations {
             };
         };
     };
+    read_visit_questionnaire_visitor_visits__visit_id__questionnaire_get: {
+        parameters: {
+            query?: never;
+            header?: {
+                "X-Visitor-Token"?: string | null;
+                "Accept-Language"?: string | null;
+            };
+            path: {
+                visit_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["VisitorQuestionnaireOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    create_visit_questionnaire_link_visitor_visits__visit_id__questionnaire_link_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "X-Visitor-Token"?: string | null;
+                "Accept-Language"?: string | null;
+            };
+            path: {
+                visit_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["VisitorQuestionnaireLinkOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     reschedule_visit_visitor_visits__visit_id__reschedule_post: {
         parameters: {
             query?: never;
@@ -32471,6 +37801,147 @@ export interface operations {
             };
         };
     };
+    read_reschedule_slots_visitor_visits__visit_id__reschedule_slots_get: {
+        parameters: {
+            query: {
+                date_from: string;
+                date_to?: string | null;
+            };
+            header?: {
+                "X-Visitor-Token"?: string | null;
+                "Accept-Language"?: string | null;
+            };
+            path: {
+                visit_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PublicSlotsOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    read_visit_review_visitor_visits__visit_id__review_get: {
+        parameters: {
+            query?: never;
+            header?: {
+                "X-Visitor-Token"?: string | null;
+                "Accept-Language"?: string | null;
+            };
+            path: {
+                visit_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["VisitorReviewOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    rate_visit_visitor_visits__visit_id__review_put: {
+        parameters: {
+            query?: never;
+            header?: {
+                "X-Visitor-Token"?: string | null;
+                "Accept-Language"?: string | null;
+            };
+            path: {
+                visit_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["VisitorReviewIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["VisitorReviewOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    read_wallet_visitor_wallet_get: {
+        parameters: {
+            query?: never;
+            header?: {
+                "X-Visitor-Token"?: string | null;
+                "Accept-Language"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["VisitorWalletOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     visits_list_visits__get: {
         parameters: {
             query?: {
@@ -32490,6 +37961,10 @@ export interface operations {
                 include_deleted?: boolean;
                 /** @description Include archived visits */
                 include_archived?: boolean;
+                /** @description Only completed visits that are not fully paid (R2); needs the right to see money */
+                unpaid?: boolean;
+                /** @description Only planned visits the client has (true) or has not (false) confirmed by link or button - who to call (W40) */
+                confirmed?: boolean | null;
             };
             header?: {
                 "Accept-Language"?: string | null;
@@ -32541,6 +38016,42 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["VisitOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    visit_day_counts_visits_day_counts_get: {
+        parameters: {
+            query: {
+                date_from: string;
+                /** @description Exclusive */
+                date_to: string;
+                specialist_id?: number | null;
+            };
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["VisitDayCountOut"][];
                 };
             };
             /** @description Validation Error */
@@ -33164,7 +38675,40 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["QuestionnaireAnswersOut"];
+                    "application/json": components["schemas"]["QuestionnaireAnswersOut"] | null;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    questionnaire_availability_visits__visit_id__questionnaire_availability_get: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path: {
+                visit_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["QuestionnaireAvailabilityOut"];
                 };
             };
             /** @description Validation Error */
@@ -33264,6 +38808,39 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_visit_questionnaire_pdf_visits__visit_id__questionnaire_pdf_get: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path: {
+                visit_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/pdf": unknown;
+                };
             };
             /** @description Validation Error */
             422: {
@@ -33484,6 +39061,182 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_visit_work_visits__visit_id__work_get: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path: {
+                visit_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["VisitWorkOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    put_visit_work_visits__visit_id__work_put: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path: {
+                visit_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["VisitWorkIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["VisitWorkOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    add_visit_photo_visits__visit_id__work_photos_post: {
+        parameters: {
+            query: {
+                /** @description before or after */
+                kind: string;
+            };
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path: {
+                visit_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": components["schemas"]["Body_add_visit_photo_visits__visit_id__work_photos_post"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["VisitPhotoOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    delete_visit_photo_visits__visit_id__work_photos__photo_id__delete: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path: {
+                visit_id: number;
+                photo_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_visit_photo_file_visits__visit_id__work_photos__photo_id__file_get: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path: {
+                visit_id: number;
+                photo_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
             };
             /** @description Validation Error */
             422: {

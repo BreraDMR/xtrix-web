@@ -4,14 +4,16 @@ import { useNavigate } from 'react-router-dom'
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
 import api from '../api/client'
 import { apiErrorMessage } from '../api/errors'
-import type { EmployeeOut } from '../api/types'
+import type { EmployeeOut, Schema } from '../api/types'
 import LoadingSpinner from '../components/LoadingSpinner'
 import EmployeeForm from '../components/EmployeeForm'
 import TableSortHeader from '../components/TableSortHeader'
 import TablePagination from '../components/TablePagination'
 import ExportButton from '../components/ExportButton'
 import { useTranslation } from '../hooks/useTranslation'
+import type { TranslationKey } from '../i18n/translations'
 import { useAuthStore } from '../store/authStore'
+import { useMyPermissions } from '../hooks/useMyPermissions'
 import { useWorkspaceAccessContext } from '../hooks/useWorkspaceAccess'
 import { useBusinessCurrency } from '../hooks/useBusinessCurrency'
 import { formatCurrency } from '../utils/currency'
@@ -37,6 +39,10 @@ export default function Employees() {
   const access = useWorkspaceAccessContext()
   const canManageEmployees = user?.role === 'admin' || user?.role === 'business_owner'
   const canEdit = canManageEmployees && (!access || access.crm_mode === 'full')
+  // W51: a role that opens "payroll" sees the staff list to pay them; hiring, editing and firing stay the owner's
+  const isStaff = user?.role === 'employee' || (user?.role === 'specialist' && !!user.employer_id)
+  const permissions = useMyPermissions(user?.id, isStaff).data
+  const canSeeStaff = canManageEmployees || (isStaff && !!permissions?.role && (permissions.sections.payroll ?? 'none') !== 'none')
   const queryClient = useQueryClient()
   const currency = useBusinessCurrency()
   const [showForm, setShowForm] = useState(false)
@@ -51,6 +57,17 @@ export default function Employees() {
     if (!canEdit) { setShowForm(false); setEditingId(undefined) }
   }, [canEdit])
 
+  // I1: the role under the position; the same list the roles card reads. Without it no role is shown.
+  const { data: salonRoles } = useQuery<Schema<'SalonRolesOut'>>({
+    queryKey: ['businesses-me-roles'],
+    queryFn: async () => (await api.get<Schema<'SalonRolesOut'>>('/businesses/me/roles')).data,
+    enabled: canManageEmployees,
+  })
+  const roleName = (ref?: string | null) => {
+    const role = ref ? salonRoles?.roles.find((item) => item.ref === ref) : undefined
+    if (!role) return ''
+    return role.builtin ? t(`roles.ready.${role.ref}` as TranslationKey) : role.name
+  }
   const { data: employees, isLoading, isError, refetch } = useQuery<Employee[]>({
     queryKey: ['employees', activeOnly, sessionRevision, user?.id, user?.business_id, user?.employer_id],
     queryFn: async ({ signal }) => {
@@ -76,7 +93,7 @@ export default function Employees() {
       }
       throw new Error('Incomplete employee directory')
     },
-    enabled: canManageEmployees,
+    enabled: canSeeStaff,
   })
 
   const fireEmployeeMutation = useMutation({
@@ -101,7 +118,7 @@ export default function Employees() {
     setCurrentPage(1)
   }
 
-  if (!canManageEmployees) return <Card className="p-5"><p>{t('employees.access_denied')}</p></Card>
+  if (!canSeeStaff) return <Card className="p-5"><p>{t('employees.access_denied')}</p></Card>
 
   return (
     <div className="min-w-0">
@@ -154,7 +171,8 @@ export default function Employees() {
                         <p className="mt-0.5 text-xs text-[var(--workspace-muted)] [overflow-wrap:anywhere]">{contact(employee, 'email')}</p>
                         {contact(employee, 'phone') && <p className="mt-0.5 text-xs text-[var(--workspace-muted)]">{contact(employee, 'phone')}</p>}
                       </td>
-                      <td className="px-4 py-3 align-top text-sm text-[var(--workspace-muted)] [overflow-wrap:anywhere]">{employee.position || '-'}</td>
+                      <td className="px-4 py-3 align-top text-sm text-[var(--workspace-muted)] [overflow-wrap:anywhere]">{employee.position || '-'}
+                        {roleName(employee.role) && <p className="mt-0.5 text-xs">{roleName(employee.role)}</p>}</td>
                       <td className="px-4 py-3 align-top text-sm tabular-nums">{employee.commission_percentage == null ? '-' : `${employee.commission_percentage}%`}</td>
                       <td className="px-4 py-3 align-top text-sm tabular-nums">{employee.base_salary == null ? '-' : formatCurrency(employee.base_salary, currency)}</td>
                       <td className="px-4 py-3 align-top"><span className={`inline-flex rounded px-2 py-1 text-xs ${employee.is_active ? 'bg-[var(--workspace-accent-soft)] text-[var(--workspace-accent)]' : 'bg-[var(--workspace-bg)] text-[var(--workspace-muted)]'}`}>{t(employee.is_active ? 'employees.active' : 'employees.inactive')}</span></td>

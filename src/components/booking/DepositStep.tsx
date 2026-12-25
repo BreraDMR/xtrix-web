@@ -2,6 +2,7 @@ import { INTL_LOCALE } from './intl'
 import { useTranslation } from '../../hooks/useTranslation'
 import type { PublicPaymentOut } from '../../api/types'
 import { formatCurrency, type Currency } from '../../utils/currency'
+import { outsideLink, useEmbedded } from '../public/embed'
 
 type DepositStepProps = {
   payment: PublicPaymentOut
@@ -11,6 +12,7 @@ type DepositStepProps = {
 
 export default function DepositStep({ payment, timezone, currency }: DepositStepProps) {
   const { t, locale } = useTranslation()
+  const embedded = useEmbedded()
   const holdUntil = new Intl.DateTimeFormat(INTL_LOCALE[locale], {
     dateStyle: 'medium',
     timeStyle: 'short',
@@ -43,6 +45,7 @@ export default function DepositStep({ payment, timezone, currency }: DepositStep
       {canPay && (
         <a
           href={payment.checkout_url ?? '#'}
+          {...outsideLink(embedded)}
           className="mt-3 ui-button ui-button-primary"
         >
           {t('booking.payDeposit')}

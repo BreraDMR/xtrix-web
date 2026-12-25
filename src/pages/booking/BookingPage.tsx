@@ -3,8 +3,10 @@ import { useQuery } from '@tanstack/react-query'
 import { useParams, useSearchParams } from 'react-router-dom'
 
 import api from '../../api/client'
-import { apiErrorStatus } from '../../api/errors'
+import { apiErrorStatus, isSalonPaused, pausedSalon } from '../../api/errors'
 import PublicShell from '../../components/public/PublicShell'
+import { outsideLink, useEmbedded } from '../../components/public/embed'
+import SalonPaused from '../../components/public/SalonPaused'
 import LoadingSpinner from '../../components/LoadingSpinner'
 import BookingSummary from '../../components/booking/BookingSummary'
 import DepositStep from '../../components/booking/DepositStep'
@@ -30,6 +32,9 @@ import type {
 } from '../../api/types'
 import SaveToCabinet from '../../components/visitor/SaveToCabinet'
 import { formatCurrency, type Currency } from '../../utils/currency'
+import { linkUtm, reportFunnelStep, type FunnelStep } from './funnel'
+import SalonTrackingConsent from '../../components/public/SalonTrackingConsent'
+import { trackBooking } from '../../components/public/salonTrackers'
 import StatusBadge from '../../ui/StatusBadge'
 
 type BookingStep = 'service' | 'staff' | 'time' | 'waitlist' | 'contact' | 'summary' | 'done'
@@ -99,6 +104,8 @@ function LoadError({ retry }: { retry: () => unknown }) {
 
 function BookingSuccess({ booking, onNew }: { booking: PublicBookingOut; onNew: () => void }) {
   const { t, locale } = useTranslation()
+  // the manage page refuses frames, so from the widget it opens in a new tab
+  const embedded = useEmbedded()
   const dateTime = new Intl.DateTimeFormat(INTL_LOCALE[locale], {
     dateStyle: 'full',
     timeStyle: 'short',
@@ -118,7 +125,7 @@ function BookingSuccess({ booking, onNew }: { booking: PublicBookingOut; onNew: 
         {payment ? t('booking.heldTitle') : t('booking.successTitle')}
       </h2>
       <p className="mt-2 text-sm text-[var(--workspace-muted)]">
-        {payment ? t('booking.heldText') : t('booking.successText')}
+        {t(payment ? 'booking.heldText' : booking.confirmation_email ? 'booking.successTextEmail' : 'booking.successText')}
       </p>
 
       <dl className="mt-5 divide-y divide-[var(--workspace-line)] text-sm">
@@ -177,6 +184,7 @@ function BookingSuccess({ booking, onNew }: { booking: PublicBookingOut; onNew: 
         {booking.manage_token && (
           <a
             href={`/manage#token=${encodeURIComponent(booking.manage_token)}`}
+            {...outsideLink(embedded)}
             className="ui-button ui-button-primary"
           >
             {t('booking.manageLink')}
@@ -211,6 +219,8 @@ export default function BookingPage() {
   const [chainStaff, setChainStaff] = useState<(number | null)[]>([])
   const [chainParallel, setChainParallel] = useState<boolean[]>([])
   const [selectedSlot, setSelectedSlot] = useState<PublicSlotOut | null>(null)
+  // XT-1164: "choose another time" goes back to the day of the time that was just taken
+  const [preferredDay, setPreferredDay] = useState<string | null>(null)
   const [details, setDetails] = useState<ContactDetails>(EMPTY_DETAILS)
   const [answers, setAnswers] = useState<Record<string, unknown>>({})
   const [requestId, setRequestId] = useState<string | null>(null)
@@ -218,6 +228,14 @@ export default function BookingPage() {
   const [submitError, setSubmitError] = useState<unknown>(null)
   const [result, setResult] = useState<PublicBookingOut | null>(null)
   const submitLock = useRef(false)
+  const utm = linkUtm(searchParams)
+  // R20: each step once per page load, nothing kept in the browser
+  const reportedSteps = useRef(new Set<FunnelStep>())
+  const reportStep = (funnelStep: FunnelStep) => {
+    if (!slug || reportedSteps.current.has(funnelStep)) return
+    reportedSteps.current.add(funnelStep)
+    reportFunnelStep(slug, funnelStep, utm.utm_source)
+  }
 
   const businessQuery = useQuery<PublicBusinessOut>({
     queryKey: ['public-booking', slug, 'business'],
@@ -230,7 +248,12 @@ export default function BookingPage() {
   })
 
   const business = businessQuery.data
-  const presetServiceId = Number(searchParams.get('service'))
+  useEffect(() => {
+    if (business) reportStep('opened')
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- once, when the salon page is there
+  }, [business])
+  // ?service=7 from a service link, ?service=5,6 from "Book again" in the visitor cabinet (W89)
+  const presetServiceKey = searchParams.get('service') ?? ''
   const presetApplied = useRef(false)
   const servicesQuery = useQuery<PublicServiceOut[]>({
     queryKey: ['public-booking', slug, 'services'],
@@ -243,13 +266,17 @@ export default function BookingPage() {
   })
 
   useEffect(() => {
-    if (presetApplied.current || !Number.isInteger(presetServiceId) || presetServiceId <= 0) return
-    const match = servicesQuery.data?.find((service) => service.id === presetServiceId)
-    if (!match) return
+    if (presetApplied.current || !servicesQuery.data) return
+    const ids = [...new Set(presetServiceKey.split(',').map(Number).filter((id) => Number.isInteger(id) && id > 0))]
+    // services the salon no longer offers online are skipped, the rest keep the link's order
+    const matches = ids.flatMap((id) => servicesQuery.data?.filter((service) => service.id === id) ?? [])
+    if (!matches.length) return
     presetApplied.current = true
-    setSelectedServices([match])
+    setSelectedServices(matches)
+    reportStep('service')
     setStep('staff')
-  }, [presetServiceId, servicesQuery.data])
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- reportStep only adds to a ref
+  }, [presetServiceKey, servicesQuery.data])
 
   const selectedServiceIds = selectedServices.map((service) => service.id)
   const isChain = selectedServices.length > 1
@@ -334,6 +361,7 @@ export default function BookingPage() {
 
   const handleServicesContinue = () => {
     if (selectedServices.length === 0) return
+    reportStep('service')
     setStep('staff')
   }
 
@@ -362,6 +390,7 @@ export default function BookingPage() {
     }
     setSelectedSlot(slot)
     setSubmitError(null)
+    reportStep('time')
     setStep('contact')
   }
 
@@ -372,6 +401,9 @@ export default function BookingPage() {
   }
 
   const handleChooseAnotherTime = () => {
+    const taken = selectedSlot?.start
+    setPreferredDay(slotsQuery.data?.days.find((day) => day.slots.some((slot) => slot.start === taken))?.date ?? null)
+    void slotsQuery.refetch()
     setSelectedSlot(null)
     setRequestId(null)
     setSubmitError(null)
@@ -403,6 +435,7 @@ export default function BookingPage() {
       marketing_consent: details.marketingConsent,
       processing_consent: details.processingConsent,
       client_request_id: id,
+      ...utm,
       ...(Object.keys(answers).length > 0 ? { fields: answers } : {}),
     }
 
@@ -415,6 +448,7 @@ export default function BookingPage() {
       )
       setResult(data)
       setStep('done')
+      trackBooking()
     } catch (error) {
       setSubmitError(error)
     } finally {
@@ -450,6 +484,7 @@ export default function BookingPage() {
 
   if (businessQuery.isError) {
     if (apiErrorStatus(businessQuery.error) === 404) return <Unavailable />
+    if (isSalonPaused(businessQuery.error)) return <PublicFrame><SalonPaused salon={pausedSalon(businessQuery.error)} /></PublicFrame>
     return <LoadError retry={businessQuery.refetch} />
   }
 
@@ -478,6 +513,7 @@ export default function BookingPage() {
 
   return (
     <PublicFrame>
+      <SalonTrackingConsent slug={slug} analytics={business.analytics} />
       <section className="ui-card p-6 sm:p-8">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
@@ -605,6 +641,7 @@ export default function BookingPage() {
               days={slotsQuery.data?.days ?? []}
               timezone={slotsQuery.data?.timezone ?? business.timezone}
               selectedStart={selectedSlot?.start ?? null}
+              preferredDay={preferredDay}
               isLoading={slotsQuery.isLoading}
               isError={slotsQuery.isError}
               onRetry={slotsQuery.refetch}
@@ -648,6 +685,7 @@ export default function BookingPage() {
                 depositType={business.deposit_type ?? 'none'}
                 depositValue={business.deposit_value ?? 0}
                 depositHoldMinutes={business.deposit_hold_minutes ?? 30}
+                cancelWindowHours={business.cancel_window_hours ?? 24}
                 isSubmitting={isSubmitting}
                 error={submitError}
                 onConfirm={() => void handleConfirm()}

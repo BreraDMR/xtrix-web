@@ -1,4 +1,5 @@
 import { useEffect, useId, useState } from 'react'
+import { answerText } from '../../utils/answerText'
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { LuArrowLeft, LuPrinter } from 'react-icons/lu'
@@ -6,7 +7,7 @@ import api from '../../api/client'
 import { apiErrorStatus, apiErrorMessage } from '../../api/errors'
 import { useTranslation } from '../../hooks/useTranslation'
 import { useLabels } from '../../i18n/labels'
-import { useWorkspaceAccessContext } from '../../hooks/useWorkspaceAccess'
+import { useClientEditing } from '../../hooks/useClientEditing'
 import { useMyBusiness } from '../../hooks/useMyBusiness'
 import { formatCurrency, type Currency } from '../../utils/currency'
 import { isoToZonedWallTime, showDay, showZonedDateTime } from '../../utils/dates'
@@ -18,10 +19,13 @@ import QueryError from '../QueryError'
 import ClientForm from '../ClientForm'
 import ClientPersonalReportModal from '../ClientPersonalReportModal'
 import ClientNotes from './ClientNotes'
+import ClientWork from '../work/ClientWork'
 import ClientTags from './ClientTags'
 import ClientFields from './ClientFields'
 import ClientReferral from './ClientReferral'
 import ClientConsent from './ClientConsent'
+import ClientVisitorInvite from './ClientVisitorInvite'
+import ClientPrivacy from './ClientPrivacy'
 import { useAuthStore } from '../../store/authStore'
 import ClientAttendance from './ClientAttendance'
 import QuestionnaireFiles from './QuestionnaireFiles'
@@ -45,15 +49,10 @@ function formatDay(iso: string, timeZone?: string) {
 // the overview endpoint returns at most this many past visits (RECENT_VISIT_LIMIT in the API)
 const RECENT_VISIT_LIMIT = 20
 
-function formatAnswer(value: unknown) {
-  if (value === null || value === undefined || value === '') return '—'
-  if (Array.isArray(value)) return value.map((item) => String(item)).join(', ')
-  if (typeof value === 'object') return JSON.stringify(value)
-  return String(value)
-}
 
 function VisitDetails({ visitId }: { visitId: number }) {
   const { t } = useTranslation()
+  const words = { yes: t('questionnairePage.yes'), no: t('questionnairePage.no') }
   const questionnaire = useQuery<QuestionnaireAnswersOut | null>({
     queryKey: ['visit-questionnaire', visitId],
     queryFn: async () => {
@@ -99,7 +98,7 @@ function VisitDetails({ visitId }: { visitId: number }) {
               <div key={field.key}>
                 <dt className="text-[var(--workspace-muted)]">{field.label}</dt>
                 <dd className="whitespace-pre-wrap text-[var(--workspace-ink)]">
-                  {formatAnswer(questionnaire.data?.answers?.[field.key])}
+                  {answerText(field, questionnaire.data?.answers?.[field.key], words) || '—'}
                 </dd>
               </div>
             ))}
@@ -201,8 +200,7 @@ export default function ClientWorkspace({ embeddedClientId, onClose }: {
   const embedded = embeddedClientId !== undefined
   const ClientHeading = embedded ? 'h3' : 'h1'
   const queryClient = useQueryClient()
-  const access = useWorkspaceAccessContext()
-  const canEdit = !access || access.crm_mode === 'full'
+  const canEdit = useClientEditing()
   const { data: business } = useMyBusiness()
   const timeZone = business?.timezone || undefined
   const [showForm, setShowForm] = useState(false)
@@ -401,6 +399,11 @@ export default function ClientWorkspace({ embeddedClientId, onClose }: {
               </h2>
               <ClientNotes clientId={clientId} />
             </Card>
+
+            <Card className="p-5">
+              <h2 className="mb-3 text-base font-semibold text-[var(--workspace-ink)]">{t('visitWork.title')}</h2>
+              <ClientWork clientId={clientId} />
+            </Card>
           </div>
 
           <div className="space-y-6">
@@ -423,7 +426,7 @@ export default function ClientWorkspace({ embeddedClientId, onClose }: {
 
             {overview.data.attendance && (
               <Card className="p-5">
-                <ClientAttendance clientId={clientId} attendance={overview.data.attendance} canEdit={canEdit} />
+                <ClientAttendance clientId={clientId} attendance={overview.data.attendance} />
               </Card>
             )}
 
@@ -440,11 +443,24 @@ export default function ClientWorkspace({ embeddedClientId, onClose }: {
               <ClientReferral clientId={clientId} />
             </Card>
 
+            {canEdit && (
+              <Card className="p-5">
+                <ClientVisitorInvite clientId={clientId} email={data.contact_email} />
+              </Card>
+            )}
+
             {isOwner && (
               <Card className="p-5">
                 <ClientConsent clientId={clientId} />
               </Card>
             )}
+
+            <Card className="p-5 empty:hidden">
+              <ClientPrivacy clientId={clientId} clientName={data.full_name} onErased={() => {
+                void queryClient.invalidateQueries({ queryKey: ['clients'] })
+                back()
+              }} />
+            </Card>
           </div>
         </div>
       )}

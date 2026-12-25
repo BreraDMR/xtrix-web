@@ -1,6 +1,54 @@
 import type { Locale } from '../store/localeStore'
 
 export type TranslationKey =
+  | 'help.title'
+  | 'legal.acceptCrm'
+  | 'legal.acceptVisitor'
+  | 'legal.terms'
+  | 'legal.dpa'
+  | 'legal.readVisitor'
+  | 'legal.required'
+  | 'legal.googleRequired'
+  | 'legal.continue'
+  | 'search.open'
+  | 'search.placeholder'
+  | 'search.placeholderClients'
+  | 'search.placeholderVisits'
+  | 'search.minLength'
+  | 'search.empty'
+  | 'search.failed'
+  | 'search.clients'
+  | 'search.visits'
+  | 'search.actions'
+  | 'search.newClient'
+  | 'help.search'
+  | 'help.onThisPage'
+  | 'help.nothingFound'
+  | 'help.writeTitle'
+  | 'help.writeHint'
+  | 'help.writeMessage'
+  | 'help.writeContact'
+  | 'help.writeSend'
+  | 'help.writeSent'
+  | 'help.writeFailed'
+  | 'help.dashboard'
+  | 'help.calendar'
+  | 'help.clients'
+  | 'help.visits'
+  | 'help.inbox'
+  | 'help.waitlist'
+  | 'help.services'
+  | 'help.schedules'
+  | 'help.employees'
+  | 'help.inventory'
+  | 'help.loyalty'
+  | 'help.finance'
+  | 'help.analytics'
+  | 'help.business'
+  | 'help.subscription'
+  | 'help.import'
+  | 'help.mySalary'
+  | 'help.settings'
   | 'clients.fieldFilter'
   | 'clients.fieldFilterAll'
   | 'clients.fieldValue'
@@ -33,6 +81,11 @@ export type TranslationKey =
   | 'business.clientFields.failed'
   | 'business.clientFields.inBooking'
   | 'business.clientFields.inVisit'
+  | 'business.clientFields.visibleTo'
+  | 'business.clientFields.everyone'
+  | 'business.clientFields.roleSees'
+  | 'business.clientFields.newFieldRoles'
+  | 'business.clientFields.rolesHint'
   | 'business.clientFields.inBookingOf'
   | 'business.clientFields.inVisitOf'
   | 'booking.fieldRequired'
@@ -47,6 +100,16 @@ export type TranslationKey =
   | 'clientFields.save'
   | 'clientFields.saved'
   | 'clientFields.error'
+  | 'business.clientFields.kind.file'
+  | 'business.clientFields.fileNoBooking'
+  | 'clientFields.fileUpload'
+  | 'clientFields.fileReplace'
+  | 'clientFields.fileDownload'
+  | 'clientFields.fileRemove'
+  | 'clientFields.fileRemoveConfirm'
+  | 'clientFields.fileNone'
+  | 'clientFields.fileHint'
+  | 'clientFields.fileTooLarge'
   | 'today.title'
   | 'today.empty'
   | 'today.noService'
@@ -77,7 +140,9 @@ export type TranslationKey =
   | 'google.link'
   | 'pilot.active'
   | 'pilot.readOnly'
+  | 'pilot.readOnlyInvoice'
   | 'pilot.blocked'
+  | 'pilot.dataKept'
   | 'pilot.paymentUnavailable'
   | 'pilot.aiOptIn'
   | 'pilot.unavailable'
@@ -154,6 +219,18 @@ export type TranslationKey =
   | 'portal.manageHint'
   | 'portal.bookAgain'
   | 'portal.bookingDisabled'
+  | 'portal.certificates.title'
+  | 'portal.certificates.kind.money'
+  | 'portal.certificates.kind.package'
+  | 'portal.certificates.moneyLeft'
+  | 'portal.certificates.visitsLeft'
+  | 'portal.certificates.validUntil'
+  | 'portal.certificates.code'
+  | 'portal.certificates.boughtFor'
+  | 'portal.certificates.status.active'
+  | 'portal.certificates.status.exhausted'
+  | 'portal.certificates.status.expired'
+  | 'portal.certificates.status.cancelled'
   | 'portal.loyalty.title'
   | 'portal.loyalty.points'
   | 'portal.loyalty.cashback'
@@ -193,6 +270,14 @@ export type TranslationKey =
   | 'loyalty.businessRequired'
   | 'common.item'
   | 'common.value'
+  | 'subscription.changePlan'
+  | 'subscription.switchPlan'
+  | 'subscription.switchViaSupport'
+  | 'subscription.switchInterval'
+  | 'subscription.switchConfirm'
+  | 'subscription.switchFailed'
+  | 'subscription.confirmCancel'
+  | 'visits.viewOnly'
   | 'subscription.paidByOwner'
   | 'subscription.ownerPlanInactive'
   | 'unit.pcs'
@@ -202,6 +287,18 @@ export type TranslationKey =
   | 'unit.kg'
   | 'unit.m'
   | 'unit.pack'
+  | 'expenseCategories.title'
+  | 'expenseCategories.add'
+  | 'expenseCategories.name'
+  | 'expenseCategories.type'
+  | 'expenseCategories.color'
+  | 'expenseCategories.fixed'
+  | 'expenseCategories.variable'
+  | 'expenseCategories.hide'
+  | 'expenseCategories.show'
+  | 'expenseCategories.hidden'
+  | 'expenseCategories.system'
+  | 'expenseCategories.failed'
   | 'expenseCategory.rent'
   | 'expenseCategory.salaries'
   | 'expenseCategory.stock_purchase'
@@ -264,7 +361,11 @@ export type TranslationKey =
   | 'errors.loginThrottledLater'
   | 'errors.notFound'
   | 'errors.methodNotAllowed'
+  | 'errors.noConnection'
   | 'errors.subscriptionRequired'
+  | 'errors.employeeLimit'
+  | 'errors.planTooSmallForStaff'
+  | 'errors.planIntervalChange'
   | 'errors.visitLimit'
   | 'time.seconds'
   | 'time.minutes'
@@ -272,6 +373,38 @@ export type TranslationKey =
   | 'validation.code.empty'
   | 'validation.code.string_too_short'
   | 'validation.code.string_too_long'
+  | 'validation.code.webhook_url_invalid'
+  | 'salonApi.title'
+  | 'salonApi.hint'
+  | 'salonApi.keys'
+  | 'salonApi.keyName'
+  | 'salonApi.issue'
+  | 'salonApi.keyOnce'
+  | 'salonApi.revoke'
+  | 'salonApi.confirmRevoke'
+  | 'salonApi.webhooks'
+  | 'salonApi.webhooksHint'
+  | 'salonApi.webhookUrl'
+  | 'salonApi.addWebhook'
+  | 'salonApi.secretOnce'
+  | 'salonApi.remove'
+  | 'salonApi.confirmRemove'
+  | 'salonApi.failed'
+  | 'validation.code.iban_invalid'
+  | 'bankQr.title'
+  | 'bankQr.hint'
+  | 'bankQr.iban'
+  | 'bankQr.currencyNote'
+  | 'bankQr.save'
+  | 'bankQr.saved'
+  | 'bankQr.failed'
+  | 'bankQr.payTitle'
+  | 'bankQr.payHint'
+  | 'bankQr.qrAlt'
+  | 'bankQr.account'
+  | 'bankQr.amount'
+  | 'bankQr.variableSymbol'
+  | 'bankQr.reference'
   | 'validation.code.greater_than_equal'
   | 'validation.code.greater_than'
   | 'validation.code.less_than_equal'
@@ -365,15 +498,32 @@ export type TranslationKey =
   | 'business.publicBooking.copy'
   | 'business.publicBooking.copied'
   | 'business.publicBooking.copyError'
+  | 'business.publicBooking.changeAddress'
+  | 'business.publicBooking.address'
+  | 'business.publicBooking.addressHint'
+  | 'business.publicBooking.addressWillBe'
+  | 'business.publicBooking.addressWarning'
+  | 'business.publicBooking.addressInvalid'
+  | 'business.publicBooking.addressTaken'
+  | 'business.publicBooking.saveAddress'
+  | 'business.publicBooking.addressSaved'
   | 'business.publicBooking.ready'
   | 'business.publicBooking.notReady'
   | 'business.publicBooking.servicesReady'
   | 'business.publicBooking.servicesMissing'
   | 'business.publicBooking.scheduleReady'
   | 'business.publicBooking.scheduleMissing'
+  | 'business.publicBooking.freeFrom'
+  | 'business.publicBooking.noFreeTime'
+  | 'business.publicBooking.checkSchedule'
   | 'business.publicBooking.setupServices'
   | 'business.publicBooking.setupSchedule'
   | 'business.publicBooking.disabledHint'
+  | 'business.publicBooking.embedTitle'
+  | 'business.publicBooking.embedHint'
+  | 'business.publicBooking.embedCode'
+  | 'business.publicBooking.embedCopy'
+  | 'business.publicBooking.embedFrameTitle'
   | 'business.publicBooking.enabledNotReady'
   | 'booking.title'
   | 'booking.servicesTitle'
@@ -381,6 +531,8 @@ export type TranslationKey =
   | 'booking.priceOnRequest'
   | 'booking.unavailableTitle'
   | 'booking.unavailableText'
+  | 'public.salonPausedTitle'
+  | 'public.salonPausedText'
   | 'booking.contacts'
   | 'booking.noAccount'
   | 'booking.chooseService'
@@ -420,6 +572,8 @@ export type TranslationKey =
   | 'booking.confirm'
   | 'booking.submitting'
   | 'booking.chooseAnotherTime'
+  | 'booking.cancelWindowNote'
+  | 'booking.cancelUntilStartNote'
   | 'booking.waitlist.cta'
   | 'booking.waitlist.noSlotsHint'
   | 'booking.waitlist.title'
@@ -444,6 +598,8 @@ export type TranslationKey =
   | 'booking.waitlist.processingConsent'
   | 'waitlist.title'
   | 'waitlist.subtitle'
+  | 'waitlist.offersOff'
+  | 'waitlist.offersOffLink'
   | 'waitlist.filter.status'
   | 'waitlist.filter.service'
   | 'waitlist.filter.anyService'
@@ -492,6 +648,9 @@ export type TranslationKey =
   | 'waitlistOffer.status.conflict'
   | 'waitlistOffer.status.cancelled'
   | 'booking.successTitle'
+  | 'booking.successTextEmail'
+  | 'business.publicBooking.emailsOff'
+  | 'business.publicBooking.emailsOffLink'
   | 'booking.successText'
   | 'booking.bookingNumber'
   | 'booking.newBooking'
@@ -628,6 +787,7 @@ export type TranslationKey =
   | 'inventory.createError'
 
   | 'common.loadError'
+  | 'common.noAccess'
   | 'common.retry'
   | 'common.offline'
 
@@ -784,10 +944,16 @@ export type TranslationKey =
   | 'clientForm.chronicDiseases'
   | 'clientForm.messageLanguage'
   | 'clientForm.messageLanguageHint'
+  | 'clientForm.preferredChannel'
+  | 'clientForm.preferredChannelSalon'
+  | 'clientForm.preferredChannelHint'
+  | 'clientForm.languageFromPhone'
   | 'clientForm.healthcareRequired'
   | 'clientForm.healthcareRequiredDescription'
   | 'specialistProfile.title'
   | 'specialistProfile.notFound'
+  | 'specialistProfile.saveError'
+  | 'specialistProfile.typesLoadError'
   | 'specialistProfile.verificationPending'
   | 'specialistProfile.verified'
   | 'specialistProfile.basicInfo'
@@ -822,6 +988,10 @@ export type TranslationKey =
   | 'nav.inventory'
   | 'login.title'
   | 'login.subtitle'
+  | 'login.sessionEnded'
+  | 'visits.draftFound'
+  | 'visits.draftRestore'
+  | 'visits.draftDiscard'
   | 'login.email'
   | 'login.password'
   | 'login.signIn'
@@ -865,6 +1035,9 @@ export type TranslationKey =
   | 'clients.clearFilters'
   | 'clients.noClientsMatch'
   | 'clients.noClientsFound'
+  | 'clients.emptyTitle'
+  | 'clients.emptyBody'
+  | 'onboarding.import.cta'
   | 'clients.name'
   | 'clients.phone'
   | 'clients.email'
@@ -898,6 +1071,15 @@ export type TranslationKey =
   | 'clientWorkspace.noteError'
   | 'clientWorkspace.tags'
   | 'clientConsent.title'
+  | 'clientInvite.title'
+  | 'clientInvite.hint'
+  | 'clientInvite.email'
+  | 'clientInvite.create'
+  | 'clientInvite.link'
+  | 'clientInvite.copy'
+  | 'clientInvite.copied'
+  | 'clientInvite.terms'
+  | 'clientInvite.failed'
   | 'clientConsent.subscribed'
   | 'clientConsent.unsubscribed'
   | 'clientConsent.never'
@@ -971,6 +1153,7 @@ export type TranslationKey =
   | 'clientSegments.birthday_week'
   | 'clientSegments.vip'
   | 'clientSegments.no_show'
+  | 'clientSegments.debtors'
   | 'clientSegments.saved'
   | 'clientSegments.saveAs'
   | 'clientSegments.name'
@@ -1059,6 +1242,7 @@ export type TranslationKey =
   | 'visits.selectService'
   | 'visits.createVisit'
   | 'visits.updateVisit'
+  | 'visits.timesInZone'
   | 'visits.addService'
   | 'visits.removeService'
   | 'visits.moveServiceUp'
@@ -1108,6 +1292,9 @@ export type TranslationKey =
   | 'visits.clientSearch'
   | 'visits.searchClientPlaceholder'
   | 'visits.clientNotFound'
+  | 'visits.newClientOption'
+  | 'visits.newClientNote'
+  | 'visits.newClientPhone'
   | 'visits.searching'
   | 'visits.clientFromOtherBusiness'
   | 'visits.addToMyBusiness'
@@ -1127,6 +1314,9 @@ export type TranslationKey =
   | 'calendar.next'
   | 'calendar.more'
   | 'calendar.monthView'
+  | 'calendar.monthCounts'
+  | 'calendar.allSpecialists'
+  | 'calendar.monthCountsDescription'
   | 'calendar.eventsThisMonth'
   | 'calendar.selectedDay'
   | 'calendar.insights'
@@ -1148,6 +1338,13 @@ export type TranslationKey =
   | 'calendar.nonWorking'
   | 'calendar.moveTitle'
   | 'calendar.detailsTitle'
+  | 'calendar.confirmation'
+  | 'calendar.clientConfirmed'
+  | 'calendar.clientNotConfirmed'
+  | 'calendar.callTask'
+  | 'calendar.callTaskTitle'
+  | 'calendar.callTaskAdded'
+  | 'calendar.callTaskError'
   | 'calendar.detailsServices'
   | 'calendar.editVisit'
   | 'calendar.moveFromTo'
@@ -1160,6 +1357,11 @@ export type TranslationKey =
   | 'calendar.moveConflict'
   | 'calendar.moveError'
   | 'calendar.moveInvalidTime'
+  | 'calendar.resizeTitle'
+  | 'calendar.resizeHint'
+  | 'calendar.resizeOverlap'
+  | 'calendar.resizeAfterHours'
+  | 'calendar.resizeError'
   | 'employees.title'
   | 'employees.add_employee'
   | 'employees.search_placeholder'
@@ -1241,6 +1443,11 @@ export type TranslationKey =
   | 'salary.status.completed'
   | 'salary.status.pending'
   | 'salary.status.failed'
+  | 'salary.status.reversed'
+  | 'salary.reversePayment'
+  | 'salary.reverseReason'
+  | 'salary.reverseConfirm'
+  | 'salary.reverseHint'
   | 'salary.addAdjustment'
   | 'salary.adjustmentType'
   | 'salary.amount'
@@ -1264,6 +1471,8 @@ export type TranslationKey =
   | 'salary.paymentMethod.other'
   | 'salary.allMethods'
   | 'salary.transfer'
+  | 'salary.markPaid'
+  | 'salary.deletePaymentConfirm'
   | 'salary.remainingAmount'
   | 'salary.exceedsRemaining'
   | 'salary.paymentNotes'
@@ -1279,17 +1488,63 @@ export type TranslationKey =
   | 'settings.payroll_tips'
   | 'settings.payroll_tips_description'
   | 'settings.payroll_tips_share'
+  | 'settings.payroll_sales_share'
+  | 'settings.payroll_sales_share_description'
+  | 'settings.payroll_sales_share_save'
   | 'visits.tip'
   | 'visits.tip_given'
   | 'visits.tip_amount'
   | 'visits.tip_save'
   | 'visits.tip_saved'
   | 'visits.tip_error'
+  | 'visits.settlement.title'
+  | 'visits.settlement.price'
+  | 'visits.settlement.bonuses'
+  | 'visits.settlement.charges'
+  | 'visits.settlement.gift'
+  | 'visits.settlement.online'
+  | 'visits.settlement.received'
+  | 'visits.settlement.refunded'
+  | 'visits.settlement.outstanding'
+  | 'visits.settlement.overpayment'
+  | 'visits.settlement.paid'
+  | 'visits.settlement.marker'
+  | 'visits.settlement.kind'
+  | 'visits.settlement.kindReceipt'
+  | 'visits.settlement.kindRefund'
+  | 'visits.settlement.kindCharge'
+  | 'visits.settlement.amount'
+  | 'visits.settlement.reason'
+  | 'visits.settlement.reference'
+  | 'visits.settlement.appendOnly'
+  | 'visits.settlement.save'
+  | 'visits.settlement.cancel'
+  | 'visits.settlement.open'
+  | 'visits.settlement.failed'
+  | 'visits.priceCorrection.title'
+  | 'visits.priceCorrection.needed'
+  | 'visits.priceCorrection.open'
+  | 'visits.priceCorrection.newPrice'
+  | 'visits.priceCorrection.item'
+  | 'visits.priceCorrection.itemPrice'
+  | 'visits.priceCorrection.currency'
+  | 'visits.priceCorrection.reason'
+  | 'visits.priceCorrection.paidBefore'
+  | 'visits.priceCorrection.keep'
+  | 'visits.priceCorrection.refund'
+  | 'visits.priceCorrection.save'
+  | 'visits.priceCorrection.cancel'
+  | 'visits.priceCorrection.failed'
+  | 'visits.priceCorrection.priceInvalid'
+  | 'visits.priceCorrection.kept'
+  | 'visits.priceCorrection.refundDue'
   | 'salary.materials'
   | 'salary.tips'
+  | 'salary.product_sales'
   | 'salary.warning_payment_missing'
   | 'salary.warning_payment_review'
   | 'salary.warning_materials_currency'
+  | 'salary.warning_sales_currency'
   | 'inventory.currency'
   | 'inventory.currency_salon'
   | 'payroll.title'
@@ -1452,6 +1707,27 @@ export type TranslationKey =
   | 'settings.telegram.codeSent'
   | 'settings.telegram.confirm'
   | 'settings.telegram.cancel'
+  | 'settings.authenticator.title'
+  | 'settings.authenticator.hint'
+  | 'settings.authenticator.on'
+  | 'settings.authenticator.setUp'
+  | 'settings.authenticator.scan'
+  | 'settings.authenticator.qrAlt'
+  | 'settings.authenticator.keyLabel'
+  | 'settings.authenticator.keepKey'
+  | 'settings.authenticator.codeLabel'
+  | 'settings.authenticator.confirmOn'
+  | 'settings.authenticator.confirmOff'
+  | 'settings.authenticator.cancel'
+  | 'settings.authenticator.turnOff'
+  | 'settings.authenticator.failed'
+  | 'settings.legacyCurrency.title'
+  | 'settings.legacyCurrency.count'
+  | 'settings.legacyCurrency.hint'
+  | 'settings.legacyCurrency.label'
+  | 'settings.legacyCurrency.confirm'
+  | 'settings.legacyCurrency.done'
+  | 'settings.legacyCurrency.failed'
   | 'settings.password.title'
   | 'settings.password.googleOnly'
   | 'settings.password.set'
@@ -1507,6 +1783,247 @@ export type TranslationKey =
   | 'finance.subtitle'
   | 'finance.revenue'
   | 'finance.product_sales'
+  | 'inbox.translationTitle'
+  | 'inbox.translationHint'
+  | 'inbox.myLanguage'
+  | 'inbox.myLanguageNone'
+  | 'inbox.translationSaveFailed'
+  | 'inbox.translate'
+  | 'inbox.translateFailed'
+  | 'inbox.translateUnknownLanguage'
+  | 'inbox.translationPreview'
+  | 'inbox.translationMismatch'
+  | 'inbox.sendTranslation'
+  | 'inbox.sendAnyway'
+  | 'inbox.original'
+  | 'inbox.translated'
+  | 'inbox.clientGot'
+  | 'clientPrivacy.title'
+  | 'clientPrivacy.description'
+  | 'clientPrivacy.export'
+  | 'clientPrivacy.erase'
+  | 'clientPrivacy.confirmText'
+  | 'clientPrivacy.typeName'
+  | 'clientPrivacy.confirm'
+  | 'clientPrivacy.cancel'
+  | 'clientPrivacy.exportFailed'
+  | 'clientPrivacy.eraseFailed'
+  | 'notifications.reminderOffsets'
+  | 'notifications.reminderOffsetsHint'
+  | 'notifications.reminderOffsetsInvalid'
+  | 'settings.sessions.title'
+  | 'settings.sessions.hint'
+  | 'settings.sessions.unknownDevice'
+  | 'settings.sessions.thisDevice'
+  | 'settings.sessions.signedIn'
+  | 'settings.sessions.lastActive'
+  | 'settings.sessions.end'
+  | 'settings.sessions.ending'
+  | 'settings.sessions.endFailed'
+  | 'settings.sessions.endOthers'
+  | 'settings.sessions.endOthersConfirm'
+  | 'schedule.tab.leave'
+  | 'leave.askTitle'
+  | 'leave.kind'
+  | 'leave.kind.vacation'
+  | 'leave.kind.day_off'
+  | 'leave.kind.sick'
+  | 'leave.from'
+  | 'leave.to'
+  | 'leave.note'
+  | 'leave.ask'
+  | 'leave.salonTitle'
+  | 'leave.mineTitle'
+  | 'leave.empty'
+  | 'leave.status.pending'
+  | 'leave.status.approved'
+  | 'leave.status.rejected'
+  | 'leave.status.cancelled'
+  | 'leave.visits'
+  | 'leave.visitsWarning'
+  | 'leave.approve'
+  | 'leave.approveAnyway'
+  | 'leave.reject'
+  | 'leave.cancel'
+  | 'leave.saveFailed'
+  | 'salonExit.title'
+  | 'salonExit.description'
+  | 'salonExit.subscriptionLink'
+  | 'salonExit.export'
+  | 'salonExit.exportFailed'
+  | 'salonExit.delete'
+  | 'salonExit.confirmText'
+  | 'salonExit.typeName'
+  | 'salonExit.confirm'
+  | 'salonExit.cancel'
+  | 'salonExit.deleteFailed'
+  | 'salonExit.scheduled'
+  | 'salonExit.keep'
+  | 'salonExit.notRenewing'
+  | 'salonExit.keepRenewing'
+  | 'salonExit.renewing'
+  | 'digest.title'
+  | 'digest.description'
+  | 'digest.enable'
+  | 'digest.hour'
+  | 'digest.channel'
+  | 'digest.channel_email'
+  | 'digest.channel_telegram'
+  | 'digest.save'
+  | 'digest.saved'
+  | 'digest.saveFailed'
+  | 'digest.timezone'
+  | 'digest.telegram_hint'
+  | 'autoExport.title'
+  | 'autoExport.description'
+  | 'autoExport.enable'
+  | 'autoExport.interval'
+  | 'autoExport.every24h'
+  | 'autoExport.every12h'
+  | 'autoExport.every6h'
+  | 'autoExport.every4h'
+  | 'autoExport.every15m'
+  | 'autoExport.paid'
+  | 'autoExport.paidRefused'
+  | 'autoExport.channel'
+  | 'autoExport.save'
+  | 'autoExport.saved'
+  | 'autoExport.saveFailed'
+  | 'autoExport.contents'
+  | 'autoExport.telegramHint'
+  | 'autoExport.notYet'
+  | 'autoExport.lastSent'
+  | 'features.auto_export'
+  | 'audit.action.autoExportSent'
+  | 'webAnalytics.title'
+  | 'webAnalytics.description'
+  | 'webAnalytics.enable'
+  | 'webAnalytics.ga4'
+  | 'webAnalytics.pixel'
+  | 'webAnalytics.save'
+  | 'webAnalytics.saved'
+  | 'webAnalytics.saveFailed'
+  | 'webAnalytics.consentNote'
+  | 'tracking.title'
+  | 'tracking.text'
+  | 'tracking.allow'
+  | 'tracking.decline'
+  | 'features.web_analytics'
+  | 'visitWork.title'
+  | 'visitWork.formula'
+  | 'visitWork.saveFormula'
+  | 'visitWork.saved'
+  | 'visitWork.before'
+  | 'visitWork.after'
+  | 'visitWork.addBefore'
+  | 'visitWork.addAfter'
+  | 'visitWork.deletePhoto'
+  | 'visitWork.failed'
+  | 'visitWork.none'
+  | 'nav.tasks'
+  | 'tasks.title'
+  | 'tasks.subtitle'
+  | 'tasks.task'
+  | 'tasks.assignee'
+  | 'tasks.chooseAssignee'
+  | 'tasks.due'
+  | 'tasks.dueShort'
+  | 'tasks.overdue'
+  | 'tasks.add'
+  | 'tasks.mine'
+  | 'tasks.all'
+  | 'tasks.showDone'
+  | 'tasks.empty'
+  | 'tasks.done'
+  | 'tasks.unassigned'
+  | 'tasks.delete'
+  | 'tasks.deleteConfirm'
+  | 'tasks.saveFailed'
+  | 'tasks.bulkTitle'
+  | 'tasks.bulkCreate'
+  | 'tasks.bulkDone'
+  | 'serviceMaterials.title'
+  | 'serviceMaterials.hint'
+  | 'serviceMaterials.none'
+  | 'serviceMaterials.material'
+  | 'serviceMaterials.choose'
+  | 'serviceMaterials.quantity'
+  | 'serviceMaterials.add'
+  | 'serviceMaterials.remove'
+  | 'serviceMaterials.save'
+  | 'serviceMaterials.saved'
+  | 'serviceMaterials.saveFailed'
+  | 'finance.materials_cost'
+  | 'catalogImport.title'
+  | 'catalogImport.description'
+  | 'catalogImport.kind'
+  | 'catalogImport.kind.services'
+  | 'catalogImport.kind.products'
+  | 'catalogImport.kind.employees'
+  | 'catalogImport.kind.balances'
+  | 'catalogImport.hint.services'
+  | 'catalogImport.hint.products'
+  | 'catalogImport.hint.employees'
+  | 'catalogImport.hint.balances'
+  | 'catalogImport.file'
+  | 'catalogImport.check'
+  | 'catalogImport.failed'
+  | 'catalogImport.summary'
+  | 'catalogImport.done'
+  | 'catalogImport.rows'
+  | 'catalogImport.row'
+  | 'catalogImport.name'
+  | 'catalogImport.result'
+  | 'catalogImport.problem'
+  | 'catalogImport.apply'
+  | 'catalogImport.downloadErrors'
+  | 'catalogImport.action.create'
+  | 'catalogImport.action.update'
+  | 'catalogImport.action.unchanged'
+  | 'catalogImport.action.error'
+  | 'catalogImport.error.name_required'
+  | 'catalogImport.error.price_invalid'
+  | 'catalogImport.error.duration_invalid'
+  | 'catalogImport.error.quantity_invalid'
+  | 'catalogImport.error.duplicate_in_file'
+  | 'catalogImport.error.text_too_long'
+  | 'catalogImport.error.email_invalid'
+  | 'catalogImport.error.phone_invalid'
+  | 'catalogImport.error.commission_invalid'
+  | 'catalogImport.error.currency_invalid'
+  | 'catalogImport.error.email_or_phone_required'
+  | 'catalogImport.error.user_exists'
+  | 'catalogImport.error.points_invalid'
+  | 'catalogImport.error.cashback_invalid'
+  | 'catalogImport.error.balance_required'
+  | 'catalogImport.error.client_not_found'
+  | 'catalogImport.error.client_ambiguous'
+  | 'catalogImport.error.create_failed'
+  | 'catalogImport.error.balance_failed'
+  | 'catalogImport.error.extra_columns'
+  | 'catalogImport.error.cell_too_long'
+  | 'salonsSummary.tab'
+  | 'salonsSummary.hint'
+  | 'salonsSummary.cut'
+  | 'salonsSummary.salon'
+  | 'salonsSummary.visits'
+  | 'salonsSummary.completed'
+  | 'salonsSummary.noShows'
+  | 'salonsSummary.cancelled'
+  | 'salonsSummary.revenue'
+  | 'salonsSummary.newClients'
+  | 'salonsSummary.total'
+  | 'staffLoad.tab'
+  | 'staffLoad.title'
+  | 'staffLoad.hint'
+  | 'staffLoad.cut'
+  | 'staffLoad.master'
+  | 'staffLoad.working'
+  | 'staffLoad.booked'
+  | 'staffLoad.load'
+  | 'staffLoad.outside'
+  | 'staffLoad.byWeekday'
+  | 'staffLoad.byHour'
   | 'finance.expenses'
   | 'finance.profit'
   | 'finance.profit_margin'
@@ -1537,6 +2054,11 @@ export type TranslationKey =
   | 'finance.payments_volume'
   | 'finance.completed'
   | 'finance.total'
+  | 'finance.sum'
+  | 'finance.count'
+  | 'finance.share'
+  | 'subscription.transaction.cancellation'
+  | 'subscription.transaction.reactivation'
   | 'finance.payment_other'
   | 'subscription.title'
   | 'trial.banner_active'
@@ -1549,6 +2071,10 @@ export type TranslationKey =
   | 'subscription.limit_exceeded'
   | 'subscription.notRequired'
   | 'subscription.currentSubscription'
+  | 'subscription.portal.open'
+  | 'subscription.portal.noCard'
+  | 'subscription.portal.unavailable'
+  | 'subscription.portal.failed'
   | 'subscription.trialActive'
   | 'subscription.trialEnds'
   | 'subscription.availablePlans'
@@ -1585,6 +2111,7 @@ export type TranslationKey =
   | 'subscription.days_remaining'
   | 'subscription.trial_period'
   | 'subscription.trial_period_active'
+  | 'subscription.trialEnded'
   | 'subscription.period_ends'
   | 'subscription.per_month'
   | 'subscription.per_year'
@@ -1607,6 +2134,8 @@ export type TranslationKey =
   | 'inventory.min_quantity'
   | 'inventory.unit'
   | 'inventory.price'
+  | 'inventory.purchasePrice'
+  | 'inventory.purchasePriceHint'
   | 'inventory.barcode'
   | 'inventory.supplier'
   | 'inventory.location'
@@ -1730,6 +2259,24 @@ export type TranslationKey =
   | 'loyalty.benefits'
   | 'loyalty.color'
   | 'loyalty.add_promotion'
+  | 'loyalty.topClients'
+  | 'loyalty.client'
+  | 'loyalty.promotionEffect'
+  | 'loyalty.promotion'
+  | 'loyalty.usageCount'
+  | 'loyalty.uniqueClients'
+  | 'loyalty.pointsAwarded'
+  | 'export.formatDocument'
+  | 'export.formatSpreadsheet'
+  | 'export.formatText'
+  | 'export.formatPrint'
+  | 'loyalty.description'
+  | 'loyalty.promotionClientId'
+  | 'loyalty.promotionServiceIds'
+  | 'loyalty.clientId'
+  | 'loyalty.clientIdPlaceholder'
+  | 'loyalty.allTypes'
+  | 'loyalty.enterClientId'
   | 'loyalty.edit_promotion'
   | 'loyalty.promotion_name'
   | 'loyalty.promotion_type'
@@ -1746,6 +2293,8 @@ export type TranslationKey =
   | 'loyalty.for_specific_client'
   | 'loyalty.client_balance'
   | 'loyalty.points'
+  | 'clients.lastVisit'
+  | 'clients.visitsCount'
   | 'loyalty.stats.participants'
   | 'loyalty.stats.earned'
   | 'loyalty.stats.spent'
@@ -1780,6 +2329,15 @@ export type TranslationKey =
   | 'settings.calendar.off'
   | 'settings.calendar.copy'
   | 'settings.calendar.failed'
+  | 'settings.googleCalendar.title'
+  | 'settings.googleCalendar.hint'
+  | 'settings.googleCalendar.connect'
+  | 'settings.googleCalendar.disconnect'
+  | 'settings.googleCalendar.since'
+  | 'settings.googleCalendar.revoked'
+  | 'settings.googleCalendar.notConnected'
+  | 'settings.googleCalendar.failed'
+  | 'settings.googleCalendar.back'
   | 'visits.repeat'
   | 'visits.repeatNone'
   | 'visits.repeatWeekly'
@@ -1787,6 +2345,11 @@ export type TranslationKey =
   | 'visits.repeatDaily'
   | 'visits.repeatCount'
   | 'visits.inSeries'
+  | 'visits.history.title'
+  | 'visits.history.empty'
+  | 'visits.history.byClient'
+  | 'visits.history.online'
+  | 'visits.history.someone'
   | 'visits.cancelFollowing'
   | 'visits.seriesSkipped'
   | 'common.days'
@@ -2084,6 +2647,17 @@ export type TranslationKey =
   | 'schedule.weekday.sun'
   | 'schedule.dayOff'
   | 'schedule.addWindow'
+  | 'schedule.copyDayOpen'
+  | 'schedule.copyDayTo'
+  | 'schedule.copyWeekdays'
+  | 'schedule.copyAllDays'
+  | 'schedule.copyDayHint'
+  | 'schedule.copy'
+  | 'schedule.copyWeekOpen'
+  | 'schedule.copyWeekTo'
+  | 'schedule.copyWeekHint'
+  | 'schedule.copyWeek'
+  | 'schedule.copied'
   | 'schedule.start'
   | 'schedule.end'
   | 'schedule.reason'
@@ -2094,6 +2668,7 @@ export type TranslationKey =
   | 'schedule.error.bufferRange'
   | 'schedule.error.horizonRange'
   | 'schedule.error.leadRange'
+  | 'schedule.error.cancelWindowRange'
   | 'schedule.error.save'
   | 'schedule.error.load'
   | 'schedule.exceptions.hint'
@@ -2117,6 +2692,8 @@ export type TranslationKey =
   | 'schedule.rules.horizonHint'
   | 'schedule.rules.lead'
   | 'schedule.rules.leadHint'
+  | 'schedule.rules.cancelWindow'
+  | 'schedule.rules.cancelWindowHint'
   | 'schedule.rules.readOnly'
   | 'schedule.rules.save'
   | 'schedule.rules.saved'
@@ -2177,6 +2754,14 @@ export type TranslationKey =
   | 'questionnaireEditor.type.single_choice'
   | 'questionnaireEditor.type.multi_choice'
   | 'questionnaireEditor.type.boolean'
+  | 'questionnaireEditor.type.signature'
+  | 'questionnairePage.signature.hint'
+  | 'questionnairePage.signature.clear'
+  | 'questionnairePage.error.invalidSignature'
+  | 'questionnairePage.error.signatureTooLarge'
+  | 'questionnaireAnswers.signatureAlt'
+  | 'questionnaireAnswers.downloadPdf'
+  | 'questionnaireAnswers.pdfError'
   | 'questionnaireEditor.answerPlaceholder'
   | 'questionnaireEditor.saveDraft'
   | 'questionnaireEditor.publish'
@@ -2203,6 +2788,10 @@ export type TranslationKey =
   | 'bookingManage.confirmed'
   | 'bookingManage.confirmError'
   | 'bookingManage.reschedule'
+  | 'reschedule.freeTimes'
+  | 'reschedule.freeDays'
+  | 'reschedule.noSlots'
+  | 'reschedule.slotsFailed'
   | 'bookingManage.rescheduleTitle'
   | 'bookingManage.newTime'
   | 'bookingManage.newTimeHint'
@@ -2219,8 +2808,10 @@ export type TranslationKey =
   | 'bookingManage.cancelled'
   | 'bookingManage.cancelError'
   | 'bookingManage.cutoffNote'
+  | 'bookingManage.cutoffNoteStart'
   | 'bookingManage.cutoffReached'
   | 'bookingManage.started'
+  | 'bookingManage.salonPaused'
   | 'bookingManage.linkValidUntil'
   | 'bookingManage.error.timeRequired'
   | 'bookingManage.error.sameTime'
@@ -2262,6 +2853,7 @@ export type TranslationKey =
   | 'features.visit_series'
   | 'features.resources'
   | 'features.group_classes'
+  | 'features.questionnaire_reminder'
   | 'business.tabs.label'
   | 'business.tabs.profile'
   | 'business.tabs.features'
@@ -2322,6 +2914,17 @@ export type TranslationKey =
   | 'questionnairePage.version'
   | 'questionnairePage.validUntil'
   | 'questionnairePage.draftHint'
+  | 'questionnairePage.healthConsent'
+  | 'questionnaireUploads.title'
+  | 'questionnaireUploads.hint'
+  | 'questionnaireUploads.pick'
+  | 'questionnaireUploads.needConsent'
+  | 'questionnaireUploads.wrongType'
+  | 'questionnaireUploads.tooLarge'
+  | 'questionnaireUploads.tooMany'
+  | 'questionnaireUploads.uploading'
+  | 'questionnaireUploads.failed'
+  | 'questionnairePage.error.consentRequired'
   | 'questionnairePage.required'
   | 'questionnairePage.yes'
   | 'questionnairePage.no'
@@ -2587,6 +3190,9 @@ export type TranslationKey =
   | 'accounts.reason'
   | 'accounts.record'
   | 'accounts.openingBalance'
+  | 'accounts.openingDate'
+  | 'accounts.openingDateHint'
+  | 'accounts.since'
   | 'accounts.new'
   | 'accounts.transfer'
   | 'accounts.name'
@@ -2612,6 +3218,18 @@ export type TranslationKey =
   | 'plan.save'
   | 'plan.failed'
   | 'sources.title'
+  | 'funnel.title'
+  | 'funnel.hint'
+  | 'funnel.opened'
+  | 'funnel.service'
+  | 'funnel.time'
+  | 'funnel.booked'
+  | 'funnel.bySource'
+  | 'funnel.byDay'
+  | 'funnel.source'
+  | 'funnel.day'
+  | 'funnel.direct'
+  | 'funnel.empty'
   | 'sources.tab'
   | 'sources.source'
   | 'sources.campaign'
@@ -2625,6 +3243,7 @@ export type TranslationKey =
   | 'sources.kind.import'
   | 'sources.kind.unknown'
   | 'accounts.line.sale'
+  | 'accounts.line.tip'
   | 'stock.title'
   | 'stock.hint'
   | 'stock.locations'
@@ -2653,6 +3272,8 @@ export type TranslationKey =
   | 'stock.salePrice'
   | 'stock.supplier'
   | 'stock.paymentMethod'
+  | 'stock.specialist'
+  | 'stock.specialistNone'
   | 'stock.save'
   | 'stock.sales'
   | 'stock.void'
@@ -2699,6 +3320,8 @@ export type TranslationKey =
   | 'roles.remove'
   | 'roles.hideContacts'
   | 'roles.hideAmounts'
+  | 'roles.contactsHidden'
+  | 'roles.amountsHidden'
   | 'roles.saveFailed'
   | 'roles.confirmRemove'
   | 'business.owners.title'
@@ -2789,6 +3412,16 @@ export type TranslationKey =
   | 'platform.demo'
   | 'platform.visitsTotal'
   | 'platform.filesCount'
+  | 'platform.growth.title'
+  | 'platform.growth.signups'
+  | 'platform.growth.trials'
+  | 'platform.growth.conversion'
+  | 'platform.growth.of'
+  | 'platform.growth.paying'
+  | 'platform.growth.churn'
+  | 'platform.growth.revenue'
+  | 'platform.growth.byDay'
+  | 'platform.growth.hint'
   | 'nav.platform'
   | 'audit.title'
   | 'audit.description'
@@ -2800,8 +3433,7 @@ export type TranslationKey =
   | 'audit.entity'
   | 'audit.allEntities'
   | 'audit.actor'
-  | 'audit.actorPlaceholder'
-  | 'audit.actorInvalid'
+  | 'audit.allActors'
   | 'audit.dateFrom'
   | 'audit.dateTo'
   | 'audit.dateRangeInvalid'
@@ -2830,11 +3462,23 @@ export type TranslationKey =
   | 'audit.action.visitUpdated'
   | 'audit.action.visitMoved'
   | 'audit.action.visitCancelled'
+  | 'audit.action.visitRescheduled'
   | 'audit.action.paymentPaid'
   | 'audit.action.paymentFailed'
   | 'audit.action.paymentRefunded'
   | 'audit.action.questionnaireSubmitted'
   | 'audit.action.clientUpdated'
+  | 'audit.action.visitTipChanged'
+  | 'audit.action.clientErased'
+  | 'audit.action.ownerAdded'
+  | 'audit.action.ownerRemoved'
+  | 'audit.action.superOwnerChanged'
+  | 'audit.field.tipAmount'
+  | 'audit.field.contacts'
+  | 'audit.field.anonymised'
+  | 'audit.field.filesRemoved'
+  | 'audit.field.ownerUserId'
+  | 'audit.field.previousOwnerUserId'
   | 'audit.entity.visit'
   | 'audit.entity.payment'
   | 'audit.entity.questionnaire'
@@ -2865,6 +3509,13 @@ export type TranslationKey =
   | 'audit.field.version'
   | 'audit.field.fieldsCount'
   | 'audit.field.answeredCount'
+  | 'audit.action.questionnaireViewed'
+  | 'audit.action.questionnaireDownloaded'
+  | 'audit.field.visitId'
+  | 'audit.field.file'
+  | 'audit.field.attachmentId'
+  | 'audit.value.filePdf'
+  | 'audit.value.fileAttachment'
   | 'audit.field.photoUrl'
   | 'audit.field.note'
   | 'audit.action.visitDeleted'
@@ -2935,6 +3586,13 @@ export type TranslationKey =
   | 'importWizard.target.visitPrice'
   | 'importWizard.target.visitStatus'
   | 'importWizard.target.visitPaymentMethod'
+  | 'importWizard.target.visitDuration'
+  | 'importWizard.target.clientNote'
+  | 'importWizard.target.lastName'
+  | 'importWizard.target.clientTags'
+  | 'importWizard.error.invalidTag'
+  | 'importWizard.error.tooManyTags'
+  | 'importWizard.target.visitNote'
   | 'importWizard.duplicatePolicy'
   | 'importWizard.policy.skip'
   | 'importWizard.policy.update'
@@ -2986,6 +3644,8 @@ export type TranslationKey =
   | 'importWizard.downloading'
   | 'importWizard.reportError'
   | 'importWizard.createsService'
+  | 'importWizard.visitExists'
+  | 'importWizard.skipLosesVisits'
   | 'importWizard.timezoneHint'
   | 'importWizard.currencyHint'
   | 'importWizard.status.uploaded'
@@ -3002,6 +3662,9 @@ export type TranslationKey =
   | 'importWizard.error.invalidDate'
   | 'importWizard.error.invalidChoice'
   | 'importWizard.error.invalidPrice'
+  | 'importWizard.error.invalidDuration'
+  | 'importWizard.error.tooManyServices'
+  | 'importWizard.minutes'
   | 'importWizard.error.ambiguousMatch'
   | 'importWizard.error.contactConflict'
   | 'importWizard.error.unknownSpecialist'
@@ -3017,6 +3680,21 @@ export type TranslationKey =
   | 'visitor.cabinet'
   | 'visitor.nav.visits'
   | 'visitor.nav.profile'
+  | 'visitor.nav.wallet'
+  | 'visitor.wallet.title'
+  | 'visitor.wallet.empty'
+  | 'visitor.wallet.points'
+  | 'visitor.wallet.cashback'
+  | 'visitor.wallet.level'
+  | 'visitor.wallet.moneyLeft'
+  | 'visitor.wallet.visitsLeft'
+  | 'visitor.wallet.validUntil'
+  | 'visitor.wallet.code'
+  | 'visitor.wallet.boughtFor'
+  | 'visitor.wallet.active'
+  | 'visitor.wallet.exhausted'
+  | 'visitor.wallet.expired'
+  | 'visitor.wallet.cancelled'
   | 'visitor.backToLogin'
   | 'visitor.login.title'
   | 'visitor.login.subtitle'
@@ -3080,6 +3758,11 @@ export type TranslationKey =
   | 'visitor.feed.howInviteText'
   | 'visitor.visit.title'
   | 'visitor.visit.back'
+  | 'visitor.questionnaire.title'
+  | 'visitor.questionnaire.hint'
+  | 'visitor.questionnaire.fill'
+  | 'visitor.questionnaire.sent'
+  | 'visitor.questionnaire.failed'
   | 'visitor.visit.gone'
   | 'visitor.visit.address'
   | 'visitor.visit.phone'
@@ -3159,6 +3842,13 @@ export type TranslationKey =
   | 'visitor.methods.googleText'
   | 'visitor.methods.googleAgain'
   | 'visitor.methods.googleLinked'
+  | 'visitor.delete.title'
+  | 'visitor.delete.text'
+  | 'visitor.delete.button'
+  | 'visitor.delete.confirmTitle'
+  | 'visitor.delete.confirmText'
+  | 'visitor.delete.confirm'
+  | 'visitor.delete.done'
   | 'visitor.sessions.title'
   | 'visitor.sessions.signOut'
   | 'visitor.sessions.everywhere'
@@ -3166,6 +3856,9 @@ export type TranslationKey =
   | 'visitor.sessions.everywhereText'
   | 'landing.nav.clientCabinet'
   | 'visits.noShow'
+  | 'visits.unpaid'
+  | 'visits.unconfirmed'
+  | 'visits.confirmedByClient'
   | 'visits.lateCancel'
   | 'calendar.attendanceTitle'
   | 'calendar.markNoShow'
@@ -3183,6 +3876,9 @@ export type TranslationKey =
   | 'clientWorkspace.ruleReached'
   | 'clientWorkspace.attendance'
   | 'clientWorkspace.blockError'
+  | 'clientWorkspace.depositRequired'
+  | 'clientWorkspace.forgiveDeposit'
+  | 'clientWorkspace.requireDeposit'
   | 'clients.attendanceFilter'
   | 'clients.attendanceAll'
   | 'clients.attendanceNoShow'
@@ -3202,6 +3898,11 @@ export type TranslationKey =
   | 'noShowRule.block'
   | 'noShowRule.blockNo'
   | 'noShowRule.blockYes'
+  | 'noShowRule.deposit'
+  | 'noShowRule.depositNo'
+  | 'noShowRule.depositYes'
+  | 'noShowRule.depositPercent'
+  | 'noShowRule.depositHint'
   | 'noShowRule.summary'
   | 'noShowRule.save'
   | 'noShowRule.saved'
@@ -3221,6 +3922,8 @@ export type TranslationKey =
   | 'audit.action.clientNoShowRule'
   | 'audit.action.clientBookingBlocked'
   | 'audit.action.clientBookingUnblocked'
+  | 'audit.action.clientDepositRequired'
+  | 'audit.action.clientDepositUnrequired'
   | 'bookingManage.status.no_show'
   | 'audit.field.lateCancel'
   | 'audit.field.noShowCount'
@@ -3347,8 +4050,86 @@ export type TranslationKey =
   | 'channels.whatsapp.kind.booking_changed'
   | 'channels.whatsapp.kind.booking_cancelled'
   | 'channels.reportUrl'
+  | 'channels.channel.tg_business'
+  | 'channels.business.howTo'
+  | 'channels.business.pending'
+  | 'channels.business.active'
+  | 'channels.business.cannotReply'
+  | 'channels.business.accept'
+  | 'channels.business.reject'
+  | 'channels.business.disconnect'
+  | 'channels.business.failed'
+  | 'inbox.tgBusinessWindowClosed'
+  | 'channels.channel.instagram'
+  | 'channels.provider.meta_instagram'
+  | 'channels.senderHint.instagram'
+  | 'channels.field.access_token'
+  | 'channels.field.app_secret'
+  | 'channels.instagramWebhookUrl'
+  | 'channels.verifyToken'
+  | 'inbox.instagramWindowClosed'
+  | 'channels.provider.gmail'
+  | 'channels.field.gmailAppPassword'
+  | 'channels.gmailHint'
+  | 'channelChain.title'
+  | 'channelChain.hint'
+  | 'channelChain.enabled'
+  | 'channelChain.order'
+  | 'channelChain.save'
+  | 'channelChain.saved'
+  | 'channelChain.saveFailed'
+  | 'channelChain.noAccounts'
+  | 'channelChain.notYet'
 
 const translations: Record<TranslationKey, Record<Locale, string>> = {
+  'search.open': { en: 'Search', ru: 'Поиск', cs: 'Hledat', pl: 'Szukaj', de: 'Suchen' },
+  'search.placeholder': { en: 'Clients and visits: name, phone, email…', ru: 'Клиенты и визиты: имя, телефон, email…', cs: 'Klienti a návštěvy: jméno, telefon, e-mail…', pl: 'Klienci i wizyty: imię, telefon, e-mail…', de: 'Kunden und Termine: Name, Telefon, E-Mail…' },
+  'search.placeholderClients': { en: 'Clients: name, phone, email…', ru: 'Клиенты: имя, телефон, email…', cs: 'Klienti: jméno, telefon, e-mail…', pl: 'Klienci: imię, telefon, e-mail…', de: 'Kunden: Name, Telefon, E-Mail…' },
+  'search.placeholderVisits': { en: 'Visits: client or service…', ru: 'Визиты: клиент или услуга…', cs: 'Návštěvy: klient nebo služba…', pl: 'Wizyty: klient lub usługa…', de: 'Termine: Kunde oder Leistung…' },
+  'search.minLength': { en: 'Type at least two letters.', ru: 'Введите хотя бы две буквы.', cs: 'Zadejte aspoň dvě písmena.', pl: 'Wpisz co najmniej dwie litery.', de: 'Geben Sie mindestens zwei Buchstaben ein.' },
+  'search.empty': { en: 'Nothing found.', ru: 'Ничего не найдено.', cs: 'Nic nenalezeno.', pl: 'Nic nie znaleziono.', de: 'Nichts gefunden.' },
+  'search.failed': { en: 'The search failed. Try again.', ru: 'Поиск не удался. Попробуйте ещё раз.', cs: 'Hledání selhalo. Zkuste to znovu.', pl: 'Wyszukiwanie nie powiodło się. Spróbuj ponownie.', de: 'Die Suche ist fehlgeschlagen. Bitte erneut versuchen.' },
+  'search.clients': { en: 'Clients', ru: 'Клиенты', cs: 'Klienti', pl: 'Klienci', de: 'Kunden' },
+  'search.visits': { en: 'Visits', ru: 'Визиты', cs: 'Návštěvy', pl: 'Wizyty', de: 'Termine' },
+  'search.actions': { en: 'Quick actions', ru: 'Быстрые действия', cs: 'Rychlé akce', pl: 'Szybkie akcje', de: 'Schnellaktionen' },
+  'search.newClient': { en: 'New client', ru: 'Новый клиент', cs: 'Nový klient', pl: 'Nowy klient', de: 'Neuer Kunde' },
+  'legal.acceptCrm': { en: 'I agree to the terms of use and the data processing agreement', ru: 'Я принимаю условия использования и договор обработки данных', cs: 'Souhlasím s obchodními podmínkami a zpracovatelskou smlouvou', pl: 'Akceptuję regulamin i umowę powierzenia przetwarzania danych', de: 'Ich stimme den Nutzungsbedingungen und dem Auftragsverarbeitungsvertrag zu' },
+  'legal.acceptVisitor': { en: 'I agree to the terms of the visitor account', ru: 'Я принимаю условия кабинета посетителя', cs: 'Souhlasím s podmínkami účtu návštěvníka', pl: 'Akceptuję warunki konta odwiedzającego', de: 'Ich stimme den Bedingungen des Besucherkontos zu' },
+  'legal.terms': { en: 'Terms of use', ru: 'Условия использования', cs: 'Obchodní podmínky', pl: 'Regulamin', de: 'Nutzungsbedingungen' },
+  'legal.dpa': { en: 'Data processing agreement', ru: 'Договор обработки данных', cs: 'Zpracovatelská smlouva', pl: 'Umowa powierzenia przetwarzania danych', de: 'Auftragsverarbeitungsvertrag' },
+  'legal.readVisitor': { en: 'Read the terms', ru: 'Прочитать условия', cs: 'Přečíst podmínky', pl: 'Przeczytaj warunki', de: 'Bedingungen lesen' },
+  'legal.required': { en: 'Accept the terms to continue.', ru: 'Чтобы продолжить, примите условия.', cs: 'Pro pokračování přijměte podmínky.', pl: 'Aby kontynuować, zaakceptuj warunki.', de: 'Stimmen Sie den Bedingungen zu, um fortzufahren.' },
+  'legal.googleRequired': { en: 'To create an account, accept the terms first.', ru: 'Чтобы создать аккаунт, сначала примите условия.', cs: 'Pro vytvoření účtu nejdřív přijměte podmínky.', pl: 'Aby utworzyć konto, najpierw zaakceptuj warunki.', de: 'Um ein Konto zu erstellen, stimmen Sie zuerst den Bedingungen zu.' },
+  'legal.continue': { en: 'Continue', ru: 'Продолжить', cs: 'Pokračovat', pl: 'Kontynuuj', de: 'Weiter' },
+  'help.title': { en: "Help", ru: "Справка", cs: "Nápověda", pl: "Pomoc", de: "Hilfe" },
+  'help.search': { en: "Search help", ru: "Поиск по справке", cs: "Hledat v nápovědě", pl: "Szukaj w pomocy", de: "Hilfe durchsuchen" },
+  'help.onThisPage': { en: "On this page", ru: "На этой странице", cs: "Na této stránce", pl: "Na tej stronie", de: "Auf dieser Seite" },
+  'help.nothingFound': { en: "Nothing found. Try another word.", ru: "Ничего не нашлось. Попробуйте другое слово.", cs: "Nic jsme nenašli. Zkuste jiné slovo.", pl: "Nic nie znaleziono. Spróbuj innego słowa.", de: "Nichts gefunden. Versuchen Sie ein anderes Wort." },
+  'help.writeTitle': { en: "Write to us", ru: "Написать нам", cs: "Napište nám", pl: "Napisz do nas", de: "Schreiben Sie uns" },
+  'help.writeHint': { en: "Describe the problem or idea briefly. Please don't include your clients' health details.", ru: "Коротко опишите проблему или идею. Пожалуйста, не пишите данные о здоровье клиентов.", cs: "Stručně popište problém nebo nápad. Prosíme, neuvádějte údaje o zdraví klientů.", pl: "Krótko opisz problem lub pomysł. Prosimy nie podawać danych o zdrowiu klientów.", de: "Beschreiben Sie das Problem oder die Idee kurz. Bitte geben Sie keine Gesundheitsdaten Ihrer Kunden an." },
+  'help.writeMessage': { en: "Message", ru: "Сообщение", cs: "Zpráva", pl: "Wiadomość", de: "Nachricht" },
+  'help.writeContact': { en: "How to reach you (optional)", ru: "Как с вами связаться (необязательно)", cs: "Jak vás zastihnout (nepovinné)", pl: "Jak się z Tobą skontaktować (opcjonalnie)", de: "Wie wir Sie erreichen (optional)" },
+  'help.writeSend': { en: "Send", ru: "Отправить", cs: "Odeslat", pl: "Wyślij", de: "Senden" },
+  'help.writeSent': { en: "Message sent. We will reply as soon as we can.", ru: "Сообщение отправлено. Ответим, как только сможем.", cs: "Zpráva odeslána. Odpovíme, jakmile to bude možné.", pl: "Wiadomość wysłana. Odpowiemy najszybciej, jak to możliwe.", de: "Nachricht gesendet. Wir antworten so bald wie möglich." },
+  'help.writeFailed': { en: "The message was not sent. Try again later.", ru: "Сообщение не отправлено. Попробуйте позже.", cs: "Zprávu se nepodařilo odeslat. Zkuste to později.", pl: "Nie udało się wysłać wiadomości. Spróbuj później.", de: "Die Nachricht wurde nicht gesendet. Versuchen Sie es später erneut." },
+  'help.dashboard': { en: "The day at a glance: today's visits and the work ahead. Open a visit for its details, or add one with New Visit at the top of any screen.", ru: "День одним взглядом: визиты на сегодня и предстоящие дела. Откройте визит, чтобы увидеть подробности, или добавьте новый кнопкой «Новый визит» вверху любого экрана.", cs: "Den na první pohled: dnešní návštěvy a práce, která čeká. Otevřete návštěvu pro podrobnosti nebo přidejte novou tlačítkem Nová návštěva nahoře na každé obrazovce.", pl: "Dzień w skrócie: dzisiejsze wizyty i to, co przed Tobą. Otwórz wizytę, aby zobaczyć szczegóły, albo dodaj nową przyciskiem Nowa wizyta u góry każdego ekranu.", de: "Der Tag auf einen Blick: die heutigen Termine und was ansteht. Öffnen Sie einen Termin für Details oder legen Sie oben auf jeder Seite mit Neuer Termin einen an." },
+  'help.calendar': { en: "Day and week views of every master's visits. Drag a visit to another time and confirm to move it; on a phone, press and hold it first. A time that is already taken is refused and the visit stays where it was. Click a visit for its details.", ru: "Визиты всех мастеров по дням и неделям. Перетащите визит на другое время и подтвердите — он перенесётся; на телефоне сначала нажмите и подержите его. Занятое время не принимается, визит остаётся на месте. Нажмите на визит, чтобы увидеть подробности.", cs: "Návštěvy všech specialistů po dnech a týdnech. Přetáhněte návštěvu na jiný čas a potvrďte přesun; na telefonu ji nejdřív podržte. Obsazený čas se nepřijme a návštěva zůstane na místě. Kliknutím na návštěvu zobrazíte podrobnosti.", pl: "Wizyty wszystkich specjalistów w widoku dnia i tygodnia. Przeciągnij wizytę na inną godzinę i potwierdź, aby ją przenieść; na telefonie najpierw ją przytrzymaj. Zajęty termin jest odrzucany, a wizyta zostaje na miejscu. Kliknij wizytę, aby zobaczyć szczegóły.", de: "Tages- und Wochenansicht der Termine aller Mitarbeiter. Ziehen Sie einen Termin auf eine andere Zeit und bestätigen Sie, um ihn zu verschieben; am Telefon halten Sie ihn zuerst gedrückt. Eine belegte Zeit wird abgelehnt, der Termin bleibt, wo er war. Ein Klick auf den Termin zeigt die Details." },
+  'help.clients': { en: "Your client base: search by name or phone, tags and the salon's own fields, and each client's visits and loyalty balance. Add a client with Add Client.", ru: "Ваша клиентская база: поиск по имени или телефону, метки и собственные поля салона, визиты и баланс лояльности каждого клиента. Новый клиент добавляется кнопкой «Добавить клиента».", cs: "Vaše klientská databáze: hledání podle jména nebo telefonu, štítky a vlastní pole salonu, návštěvy a věrnostní zůstatek každého klienta. Klienta přidáte tlačítkem Přidat klienta.", pl: "Twoja baza klientów: wyszukiwanie po imieniu lub telefonie, tagi i własne pola salonu, wizyty i saldo lojalnościowe każdego klienta. Klienta dodasz przyciskiem Dodaj klienta.", de: "Ihr Kundenstamm: Suche nach Name oder Telefon, Schlagwörter und eigene Felder des Salons, Termine und Treuestand jedes Kunden. Einen Kunden legen Sie mit Kunde hinzufügen an." },
+  'help.visits': { en: "All visits as a list: filter by date, status and master, search by client or service, and export. Open a row to edit the visit, record the payment or mark a no-show.", ru: "Все визиты списком: фильтр по дате, статусу и мастеру, поиск по клиенту или услуге, выгрузка. Откройте строку, чтобы изменить визит, записать оплату или отметить неявку.", cs: "Všechny návštěvy v seznamu: filtr podle data, stavu a specialisty, hledání podle klienta nebo služby, export. Otevřením řádku návštěvu upravíte, zapíšete platbu nebo označíte nedostavení.", pl: "Wszystkie wizyty na liście: filtr po dacie, statusie i specjaliście, wyszukiwanie po kliencie lub usłudze, eksport. Otwórz wiersz, aby edytować wizytę, zapisać płatność lub oznaczyć nieobecność.", de: "Alle Termine als Liste: Filter nach Datum, Status und Mitarbeiter, Suche nach Kunde oder Leistung, Export. Öffnen Sie eine Zeile, um den Termin zu bearbeiten, die Zahlung zu erfassen oder ein Nichterscheinen zu vermerken." },
+  'help.inbox': { en: "Messages that clients write to the salon's channels, such as the Telegram bot. Reply right here: the answer goes back through the same channel.", ru: "Сообщения, которые клиенты пишут в каналы салона, например в Telegram-бота. Отвечайте прямо здесь: ответ уйдёт через тот же канал.", cs: "Zprávy, které klienti píší do kanálů salonu, například do Telegram bota. Odpovězte přímo tady: odpověď odejde stejným kanálem.", pl: "Wiadomości, które klienci piszą na kanały salonu, na przykład do bota Telegram. Odpowiadaj tutaj: odpowiedź wróci tym samym kanałem.", de: "Nachrichten, die Kunden an die Kanäle des Salons schreiben, etwa an den Telegram-Bot. Antworten Sie direkt hier: Die Antwort geht über denselben Kanal zurück." },
+  'help.waitlist': { en: "Wishes of guests who want a time that is taken. They are not bookings: when a matching time frees up, the guest gets a time-limited offer by email.", ru: "Пожелания гостей, которым нужно занятое время. Это не записи: когда подходящее время освобождается, гость получает на почту предложение с ограниченным сроком.", cs: "Přání hostů, kteří chtějí obsazený čas. Nejsou to rezervace: když se vhodný čas uvolní, host dostane e-mailem nabídku s omezenou platností.", pl: "Życzenia gości, którzy chcą zajętego terminu. To nie są rezerwacje: gdy pasujący termin się zwolni, gość dostaje e-mailem ofertę ważną przez ograniczony czas.", de: "Wünsche von Gästen, die eine belegte Zeit möchten. Das sind keine Buchungen: Wird eine passende Zeit frei, erhält der Gast per E-Mail ein befristetes Angebot." },
+  'help.services': { en: "The service catalogue: duration, price and the masters who do each service. Only active services can be booked online.", ru: "Каталог услуг: длительность, цена и мастера, которые делают каждую услугу. Онлайн записаться можно только на активные услуги.", cs: "Katalog služeb: délka, cena a specialisté, kteří službu dělají. Online se lze objednat jen na aktivní služby.", pl: "Katalog usług: czas trwania, cena i specjaliści, którzy wykonują każdą usługę. Online można zarezerwować tylko aktywne usługi.", de: "Der Leistungskatalog: Dauer, Preis und die Mitarbeiter, die jede Leistung anbieten. Online buchbar sind nur aktive Leistungen." },
+  'help.schedules': { en: "Working hours of each master, days off and blocked time. The calendar and online booking offer only working time that is not blocked.", ru: "Рабочие часы каждого мастера, выходные и заблокированное время. Календарь и онлайн-запись предлагают только рабочее время, которое не заблокировано.", cs: "Pracovní doba každého specialisty, volné dny a blokovaný čas. Kalendář a online rezervace nabízejí jen pracovní čas, který není blokovaný.", pl: "Godziny pracy każdego specjalisty, dni wolne i zablokowany czas. Kalendarz i rezerwacja online proponują tylko niezablokowany czas pracy.", de: "Arbeitszeiten jedes Mitarbeiters, freie Tage und gesperrte Zeiten. Kalender und Online-Buchung bieten nur Arbeitszeit an, die nicht gesperrt ist." },
+  'help.employees': { en: "Your team: roles and what each role may see and do, working hours and pay rules. Open an employee's salary to see calculations, adjustments and payouts.", ru: "Ваша команда: роли и то, что каждая роль может видеть и делать, рабочие часы и правила оплаты. В зарплате сотрудника — расчёты, начисления, удержания и выплаты.", cs: "Váš tým: role a co která role smí vidět a dělat, pracovní doba a pravidla odměňování. Ve mzdě zaměstnance najdete výpočty, příplatky, srážky a výplaty.", pl: "Twój zespół: role i to, co każda rola może widzieć i robić, godziny pracy i zasady wynagrodzenia. W wynagrodzeniu pracownika są obliczenia, dodatki, potrącenia i wypłaty.", de: "Ihr Team: Rollen und was jede Rolle sehen und tun darf, Arbeitszeiten und Vergütungsregeln. Beim Gehalt eines Mitarbeiters finden Sie Berechnungen, Zu- und Abschläge und Auszahlungen." },
+  'help.inventory': { en: "Products and stock: receipts, transfers between locations, counts and sales, with a journal of every change. Products below their minimum are marked as low on stock.", ru: "Товары и остатки: приход, перемещения между складами, инвентаризация и продажи, а журнал хранит каждое изменение. Товары ниже минимума помечаются как заканчивающиеся.", cs: "Produkty a zásoby: příjem, přesuny mezi sklady, inventura a prodej, s deníkem každé změny. Produkty pod minimem jsou označené jako docházející.", pl: "Produkty i stany magazynowe: przyjęcia, przesunięcia między magazynami, inwentaryzacje i sprzedaż, z dziennikiem każdej zmiany. Produkty poniżej minimum są oznaczone jako kończące się.", de: "Produkte und Bestand: Wareneingänge, Umlagerungen zwischen Lagern, Inventuren und Verkäufe, mit einem Journal jeder Änderung. Produkte unter dem Mindestbestand werden als knapp markiert." },
+  'help.loyalty': { en: "The loyalty programme: points or cashback, levels and promotions, and gift certificates. Clients' balances are shown in their cards and when a visit is paid.", ru: "Программа лояльности: баллы или кешбэк, уровни и акции, подарочные сертификаты. Баланс клиента виден в его карточке и при оплате визита.", cs: "Věrnostní program: body nebo cashback, úrovně a akce, dárkové poukazy. Zůstatek klienta je vidět v jeho kartě a při placení návštěvy.", pl: "Program lojalnościowy: punkty lub cashback, poziomy i promocje, bony podarunkowe. Saldo klienta widać w jego karcie i przy płatności za wizytę.", de: "Das Treueprogramm: Punkte oder Cashback, Stufen und Aktionen, Geschenkgutscheine. Das Guthaben eines Kunden sehen Sie in seiner Karte und beim Bezahlen eines Termins." },
+  'help.finance': { en: "Revenue, expenses and profit for a period, payments by method and product sales. Amounts in different currencies are never added together.", ru: "Выручка, расходы и прибыль за период, оплаты по способам и продажи товаров. Суммы в разных валютах никогда не складываются.", cs: "Tržby, výdaje a zisk za období, platby podle způsobu a prodej produktů. Částky v různých měnách se nikdy nesčítají.", pl: "Przychody, wydatki i zysk za okres, płatności według metody i sprzedaż produktów. Kwoty w różnych walutach nigdy nie są sumowane.", de: "Umsatz, Ausgaben und Gewinn für einen Zeitraum, Zahlungen nach Art und Produktverkäufe. Beträge in verschiedenen Währungen werden nie zusammengezählt." },
+  'help.analytics': { en: "Reports for the dates you pick: revenue and visits by service and master, client cohorts and how many come back, comparison with earlier periods and a forecast.", ru: "Отчёты за выбранные даты: выручка и визиты по услугам и мастерам, когорты клиентов и сколько из них возвращается, сравнение с прошлыми периодами и прогноз.", cs: "Přehledy za zvolené období: tržby a návštěvy podle služeb a specialistů, kohorty klientů a kolik se jich vrací, srovnání s dřívějšími obdobími a prognóza.", pl: "Raporty za wybrane daty: przychody i wizyty według usług i specjalistów, kohorty klientów i ilu z nich wraca, porównanie z wcześniejszymi okresami i prognoza.", de: "Berichte für die gewählten Daten: Umsatz und Termine nach Leistung und Mitarbeiter, Kundenkohorten und wie viele wiederkommen, Vergleich mit früheren Zeiträumen und eine Prognose." },
+  'help.business': { en: "Your salon: name, address, time zone and contacts, and online booking: the link for guests, deposits and what must be set up before guests can book.", ru: "Ваш салон: название, адрес, часовой пояс и контакты, а также онлайн-запись: ссылка для гостей, предоплата и что нужно настроить, чтобы гости могли записываться.", cs: "Váš salon: název, adresa, časové pásmo a kontakty a také online rezervace: odkaz pro hosty, zálohy a co je potřeba nastavit, aby se hosté mohli objednat.", pl: "Twój salon: nazwa, adres, strefa czasowa i kontakty oraz rezerwacja online: link dla gości, zaliczki i to, co trzeba ustawić, aby goście mogli się zapisywać.", de: "Ihr Salon: Name, Adresse, Zeitzone und Kontakte sowie die Online-Buchung: der Link für Gäste, Anzahlungen und was eingerichtet sein muss, damit Gäste buchen können." },
+  'help.subscription': { en: "Your plan, how much of it is used and the invoices. You see how many days the current period has left, and you can cancel or reactivate the plan here.", ru: "Ваш тариф, сколько из него использовано, и счета. Видно, сколько дней осталось в текущем периоде; здесь же тариф можно отменить или возобновить.", cs: "Váš tarif, kolik z něj je využito, a faktury. Vidíte, kolik dní zbývá v aktuálním období; tarif tu můžete i zrušit nebo obnovit.", pl: "Twój plan, ile z niego wykorzystano, i faktury. Widzisz, ile dni zostało w bieżącym okresie; tutaj możesz też anulować lub wznowić plan.", de: "Ihr Tarif, wie viel davon genutzt ist, und die Rechnungen. Sie sehen, wie viele Tage im aktuellen Zeitraum bleiben, und können den Tarif hier kündigen oder reaktivieren." },
+  'help.import': { en: "Move clients and visits from another system with a CSV or Excel file: match the columns to Xtrix fields, check what will be imported, then import.", ru: "Перенос клиентов и визитов из другой системы файлом CSV или Excel: сопоставьте колонки с полями Xtrix, проверьте, что будет загружено, и импортируйте.", cs: "Přenos klientů a návštěv z jiného systému souborem CSV nebo Excel: přiřaďte sloupce k polím Xtrix, zkontrolujte, co se nahraje, a importujte.", pl: "Przeniesienie klientów i wizyt z innego systemu plikiem CSV lub Excel: dopasuj kolumny do pól Xtrix, sprawdź, co zostanie wczytane, i zaimportuj.", de: "Übernahme von Kunden und Terminen aus einem anderen System per CSV- oder Excel-Datei: Spalten den Xtrix-Feldern zuordnen, prüfen, was übernommen wird, dann importieren." },
+  'help.mySalary': { en: "Your salary calculations: what was accrued for which visits, adjustments and payouts, and the statement as a PDF.", ru: "Ваши расчёты зарплаты: что начислено за какие визиты, надбавки и удержания, выплаты и ведомость в PDF.", cs: "Vaše výpočty mzdy: co bylo připsáno za které návštěvy, příplatky a srážky, výplaty a výkaz v PDF.", pl: "Twoje obliczenia wynagrodzenia: co naliczono za które wizyty, dodatki i potrącenia, wypłaty oraz zestawienie w PDF.", de: "Ihre Gehaltsberechnungen: was für welche Termine angerechnet wurde, Zu- und Abschläge, Auszahlungen und die Abrechnung als PDF." },
+  'help.settings': { en: "Your own account: language, light or dark theme, password and the other personal preferences. Salon-wide settings are under Business.", ru: "Ваш собственный аккаунт: язык, светлая или тёмная тема, пароль и другие личные настройки. Настройки всего салона — в разделе «Бизнес».", cs: "Váš vlastní účet: jazyk, světlý nebo tmavý motiv, heslo a další osobní nastavení. Nastavení celého salonu najdete v sekci Podnikání.", pl: "Twoje własne konto: język, jasny lub ciemny motyw, hasło i inne ustawienia osobiste. Ustawienia całego salonu są w sekcji Biznes.", de: "Ihr eigenes Konto: Sprache, helles oder dunkles Design, Passwort und weitere persönliche Einstellungen. Einstellungen für den ganzen Salon finden Sie unter Geschäft." },
   "today.title": {"en": "Today's appointments", "ru": "Записи на сегодня", "cs": "Dnešní návštěvy", "pl": "Dzisiejsze wizyty", "de": "Heutige Termine"},
   "today.empty": {"en": "No appointments today", "ru": "На сегодня записей нет", "cs": "Dnes nejsou žádné návštěvy", "pl": "Dziś nie ma żadnych wizyt", "de": "Heute gibt es keine Termine"},
   "today.noService": {"en": "Service not specified", "ru": "Услуга не указана", "cs": "Služba není uvedena", "pl": "Nie podano usługi", "de": "Keine Leistung angegeben"},
@@ -3377,8 +4158,10 @@ const translations: Record<TranslationKey, Record<Locale, string>> = {
   'google.linkConsent': {"en": "I want to connect this Google account to my existing Xtrix account.", "ru": "Я хочу подключить этот Google-аккаунт к моему существующему аккаунту Xtrix.", "cs": "Chci propojit tento účet Google se svým stávajícím účtem Xtrix.", "pl": "Chcę połączyć to konto Google z moim istniejącym kontem Xtrix.", "de": "Ich möchte dieses Google-Konto mit meinem bestehenden Xtrix-Konto verknüpfen."},
   'google.link': {"en": "Connect Google to my account", "ru": "Подключить Google к моему аккаунту", "cs": "Propojit Google s mým účtem", "pl": "Połącz Google z moim kontem", "de": "Google mit meinem Konto verknüpfen"},
   'pilot.active': {"en": "CRM and AI are free until {date}: 300 visits and 50 AI requests per day.", "ru": "CRM и ИИ бесплатны до {date}: 300 визитов и 50 запросов ИИ в день.", "cs": "CRM a AI jsou zdarma do {date}: 300 návštěv a 50 požadavků AI denně.", "pl": "CRM i AI są bezpłatne do {date}: 300 wizyt i 50 zapytań AI dziennie.", "de": "CRM und KI sind bis {date} kostenlos: 300 Termine und 50 KI-Anfragen pro Tag."},
-  'pilot.readOnly': {"en": "The trial has ended. Viewing is available until {date}; editing, AI and exports are disabled.", "ru": "Пробный период закончился. Просмотр доступен до {date}; изменения, ИИ и выгрузка отключены.", "cs": "Zkušební období skončilo. Prohlížení je možné do {date}; úpravy, AI a export jsou vypnuty.", "pl": "Okres próbny dobiegł końca. Podgląd jest możliwy do {date}; edycja, AI i eksport są wyłączone.", "de": "Der Testzeitraum ist abgelaufen. Die Ansicht ist bis {date} möglich; Bearbeiten, KI und Export sind deaktiviert."},
+  'pilot.readOnly': { en: 'The trial or the paid period has ended. Viewing is available until {date}; changes and AI are off.', ru: 'Пробный или оплаченный период закончился. Просмотр доступен до {date}; изменения и ИИ отключены.', cs: 'Zkušební nebo zaplacené období skončilo. Prohlížení je možné do {date}; úpravy a AI jsou vypnuté.', pl: 'Okres próbny lub opłacony dobiegł końca. Podgląd jest możliwy do {date}; edycja i AI są wyłączone.', de: 'Der Test- oder bezahlte Zeitraum ist abgelaufen. Die Ansicht ist bis {date} möglich; Änderungen und KI sind deaktiviert.' },
+  'pilot.readOnlyInvoice': { en: 'The subscription invoice is not paid. The data can be viewed; changes and AI are off until it is paid.', ru: 'Счёт за подписку не оплачен. Данные можно смотреть; изменения и ИИ отключены до оплаты.', cs: 'Faktura za předplatné není zaplacená. Data si můžete prohlížet; úpravy a AI jsou do zaplacení vypnuté.', pl: 'Faktura za subskrypcję nie jest opłacona. Dane można przeglądać; edycja i AI są wyłączone do czasu płatności.', de: 'Die Abo-Rechnung ist nicht bezahlt. Die Daten sind einsehbar; Änderungen und KI bleiben bis zur Zahlung deaktiviert.' },
   'pilot.blocked': {"en": "Access to workspace data is paused until a subscription is activated.", "ru": "Доступ к данным кабинета закрыт до подключения подписки.", "cs": "Přístup k datům je pozastaven do aktivace předplatného.", "pl": "Dostęp do danych jest wstrzymany do czasu aktywacji subskrypcji.", "de": "Der Zugriff auf die Daten ist bis zur Aktivierung eines Abonnements pausiert."},
+  'pilot.dataKept': { en: 'We keep the salon\'s data for 90 days, then move it to the archive. For a copy or to have it erased, write to', ru: 'Данные салона мы храним 90 дней, потом переносим в архив. Чтобы получить копию или удалить их, напишите на', cs: 'Data salonu uchováváme 90 dní, potom je přesuneme do archivu. O kopii nebo smazání napište na', pl: 'Dane salonu przechowujemy 90 dni, potem przenosimy je do archiwum. Aby otrzymać kopię lub je usunąć, napisz na', de: 'Wir bewahren die Daten des Salons 90 Tage auf und verschieben sie dann ins Archiv. Für eine Kopie oder die Löschung schreiben Sie an' },
   'pilot.paymentUnavailable': {"en": "Online payment is not connected yet. No card is required and no payment will be charged during the pilot.", "ru": "Онлайн-оплата пока не подключена. Для пилота карта не нужна, списаний не будет.", "cs": "Online platby zatím nejsou připojeny. Pro pilot nepotřebujete kartu a nic se nestrhne.", "pl": "Płatności online nie są jeszcze połączone. W pilotażu nie potrzebujesz karty i nic nie zostanie pobrane.", "de": "Online-Zahlungen sind noch nicht verbunden. Für den Pilotbetrieb benötigen Sie keine Karte, und es wird nichts abgebucht."},
   'pilot.aiOptIn': {"en": "The first paid CRM month includes AI for free. After that, AI requires a separate subscription that you choose to activate; it will not turn paid automatically.", "ru": "Первый оплаченный месяц CRM включает ИИ бесплатно. Затем ИИ подключается отдельной подпиской по вашему выбору — автоматически платным он не станет.", "cs": "První placený měsíc CRM zahrnuje AI zdarma. Poté si AI aktivujete samostatným předplatným; automaticky se placeným nestane.", "pl": "Pierwszy płatny miesiąc CRM obejmuje AI za darmo. Potem AI aktywujesz osobną subskrypcją; nie stanie się płatne automatycznie.", "de": "Der erste kostenpflichtige CRM-Monat enthält KI kostenlos. Danach aktivieren Sie KI über ein separates Abonnement; sie wird nicht automatisch kostenpflichtig."},
   'pilot.unavailable': {"en": "This feature is not available in the pilot yet.", "ru": "Эта функция пока недоступна в пилоте.", "cs": "Tato funkce zatím není v pilotu dostupná.", "pl": "Ta funkcja nie jest jeszcze dostępna w pilotażu.", "de": "Diese Funktion ist im Pilotbetrieb noch nicht verfügbar."},
@@ -3404,6 +4187,14 @@ const translations: Record<TranslationKey, Record<Locale, string>> = {
   "loyalty.businessRequired": {"en": "Create your business first, the loyalty program belongs to it.", "ru": "Сначала создайте бизнес, программа лояльности привязана к нему.", "cs": "Nejprve vytvořte firmu, věrnostní program k ní patří.", "pl": "Najpierw utwórz firmę, program lojalnościowy jest do niej przypisany.", "de": "Legen Sie zuerst Ihr Unternehmen an, das Treueprogramm gehört dazu."},
   "common.item": {"en": "Item", "ru": "Показатель", "cs": "Položka", "pl": "Pozycja", "de": "Posten"},
   "common.value": {"en": "Value", "ru": "Значение", "cs": "Hodnota", "pl": "Wartość", "de": "Wert"},
+  'subscription.confirmCancel': { en: 'Cancel the plan? It stays active until {date} and is not charged again.', ru: 'Отменить подписку? Она действует до {date}, новых списаний не будет.', cs: 'Zrušit předplatné? Platí do {date} a další platba se nestrhne.', pl: 'Anulować subskrypcję? Działa do {date}, kolejnych opłat nie będzie.', de: 'Abonnement kündigen? Es läuft bis {date} und wird nicht erneut berechnet.' },
+  'subscription.changePlan': { en: 'You already have an active plan. To move to another one, write to {email}.', ru: 'У вас уже есть активный тариф. Чтобы перейти на другой, напишите на {email}.', cs: 'Už máte aktivní tarif. Chcete-li přejít na jiný, napište na {email}.', pl: 'Masz już aktywny plan. Aby przejść na inny, napisz na {email}.', de: 'Sie haben bereits einen aktiven Tarif. Für einen Wechsel schreiben Sie an {email}.' },
+  'subscription.switchPlan': { en: 'Switch to this plan', ru: 'Перейти на этот тариф', cs: 'Přejít na tento tarif', pl: 'Przejdź na ten plan', de: 'Zu diesem Tarif wechseln' },
+  'subscription.switchViaSupport': { en: 'Through support', ru: 'Через поддержку', cs: 'Přes podporu', pl: 'Przez wsparcie', de: 'Über den Support' },
+  'subscription.switchInterval': { en: 'Monthly and yearly billing cannot be switched in place. Write to {email}, or choose this plan after the current period ends.', ru: 'Помесячную и годовую оплату нельзя поменять на месте. Напишите на {email} или выберите этот тариф после окончания текущего периода.', cs: 'Měsíční a roční platbu nelze přepnout za běhu. Napište na {email} nebo si tento tarif vyberte po skončení aktuálního období.', pl: 'Płatności miesięcznej i rocznej nie można zmienić w trakcie. Napisz na {email} lub wybierz ten plan po zakończeniu bieżącego okresu.', de: 'Monatliche und jährliche Abrechnung lassen sich nicht direkt wechseln. Schreiben Sie an {email} oder wählen Sie diesen Tarif nach Ende des aktuellen Zeitraums.' },
+  'subscription.switchConfirm': { en: 'Switch your plan now? The difference for the rest of the paid period is settled on your next invoice; the renewal date stays the same.', ru: 'Перейти на этот тариф сейчас? Разница за остаток оплаченного периода учтётся в следующем счёте, дата продления не изменится.', cs: 'Přejít na tento tarif hned? Rozdíl za zbytek zaplaceného období se započte do příští faktury, datum obnovení zůstane stejné.', pl: 'Zmienić plan teraz? Różnica za resztę opłaconego okresu zostanie rozliczona na następnej fakturze, data odnowienia się nie zmieni.', de: 'Jetzt den Tarif wechseln? Die Differenz für den Rest des bezahlten Zeitraums wird mit der nächsten Rechnung verrechnet, das Verlängerungsdatum bleibt gleich.' },
+  'subscription.switchFailed': { en: 'Could not switch the plan', ru: 'Не удалось сменить тариф', cs: 'Tarif se nepodařilo změnit', pl: 'Nie udało się zmienić planu', de: 'Der Tarif konnte nicht gewechselt werden' },
+  'visits.viewOnly': { en: 'Your role can view visits but not change them.', ru: 'Ваша роль позволяет смотреть визиты, но не менять их.', cs: 'Vaše role umožňuje návštěvy prohlížet, ne měnit.', pl: 'Twoja rola pozwala przeglądać wizyty, ale nie zmieniać.', de: 'Ihre Rolle erlaubt, Termine anzusehen, aber nicht zu ändern.' },
   "subscription.paidByOwner": {"en": "Your plan is paid by the business owner, there is nothing to pay here.", "ru": "Ваш тариф оплачивает владелец бизнеса, здесь ничего платить не нужно.", "cs": "Váš tarif platí majitel firmy, zde nic platit nemusíte.", "pl": "Twój plan opłaca właściciel firmy, nie musisz tu nic płacić.", "de": "Ihr Tarif wird vom Firmeninhaber bezahlt, Sie müssen hier nichts zahlen."},
   "subscription.ownerPlanInactive": {"en": "The business owner's subscription is not active right now. Ask them to renew it.", "ru": "Подписка владельца бизнеса сейчас не активна. Попросите его продлить её.", "cs": "Předplatné majitele firmy teď není aktivní. Požádejte ho o obnovení.", "pl": "Subskrypcja właściciela firmy jest teraz nieaktywna. Poproś go o jej odnowienie.", "de": "Das Abonnement des Firmeninhabers ist derzeit nicht aktiv. Bitten Sie ihn, es zu erneuern."},
   "unit.pcs": {"en": "pcs", "ru": "шт", "cs": "ks", "pl": "szt.", "de": "Stk."},
@@ -3413,6 +4204,18 @@ const translations: Record<TranslationKey, Record<Locale, string>> = {
   "unit.kg": {"en": "kg", "ru": "кг", "cs": "kg", "pl": "kg", "de": "kg"},
   "unit.m": {"en": "m", "ru": "м", "cs": "m", "pl": "m", "de": "m"},
   "unit.pack": {"en": "pack", "ru": "уп.", "cs": "bal.", "pl": "opak.", "de": "Pckg."},
+  "expenseCategories.title": {"en": "Expense categories", "ru": "Категории расходов", "cs": "Kategorie výdajů", "pl": "Kategorie wydatków", "de": "Ausgabenkategorien"},
+  "expenseCategories.add": {"en": "New category", "ru": "Новая категория", "cs": "Nová kategorie", "pl": "Nowa kategoria", "de": "Neue Kategorie"},
+  "expenseCategories.name": {"en": "Name", "ru": "Название", "cs": "Název", "pl": "Nazwa", "de": "Name"},
+  "expenseCategories.type": {"en": "Type", "ru": "Тип", "cs": "Typ", "pl": "Typ", "de": "Art"},
+  "expenseCategories.color": {"en": "Colour", "ru": "Цвет", "cs": "Barva", "pl": "Kolor", "de": "Farbe"},
+  "expenseCategories.fixed": {"en": "fixed", "ru": "постоянный", "cs": "stálý", "pl": "stały", "de": "fix"},
+  "expenseCategories.variable": {"en": "variable", "ru": "переменный", "cs": "proměnný", "pl": "zmienny", "de": "variabel"},
+  "expenseCategories.hide": {"en": "Hide", "ru": "Скрыть", "cs": "Skrýt", "pl": "Ukryj", "de": "Ausblenden"},
+  "expenseCategories.show": {"en": "Show again", "ru": "Вернуть", "cs": "Znovu zobrazit", "pl": "Przywróć", "de": "Wieder anzeigen"},
+  "expenseCategories.hidden": {"en": "Hidden — not offered for new expenses, past expenses keep them", "ru": "Скрытые — не предлагаются для новых расходов, у прошлых остаются", "cs": "Skryté — nenabízejí se u nových výdajů, staré výdaje si je ponechají", "pl": "Ukryte — niedostępne dla nowych wydatków, dawne wydatki je zachowują", "de": "Ausgeblendet — nicht für neue Ausgaben angeboten, frühere Ausgaben behalten sie"},
+  "expenseCategories.system": {"en": "Built in", "ru": "Встроенные", "cs": "Vestavěné", "pl": "Wbudowane", "de": "Integriert"},
+  "expenseCategories.failed": {"en": "Could not save the category.", "ru": "Не удалось сохранить категорию.", "cs": "Kategorii se nepodařilo uložit.", "pl": "Nie udało się zapisać kategorii.", "de": "Die Kategorie konnte nicht gespeichert werden."},
   "expenseCategory.rent": {"en": "Rent", "ru": "Аренда", "cs": "Nájem", "pl": "Czynsz", "de": "Miete"},
   "expenseCategory.salaries": {"en": "Salaries", "ru": "Зарплаты", "cs": "Mzdy", "pl": "Wynagrodzenia", "de": "Gehälter"},
   "expenseCategory.stock_purchase": {"en": "Stock purchase", "ru": "Закупка товаров", "cs": "Nákup zboží", "pl": "Zakup towaru", "de": "Warenkauf"},
@@ -3453,8 +4256,12 @@ const translations: Record<TranslationKey, Record<Locale, string>> = {
   "errors.loginThrottled": {"en": "Too many failed sign-in attempts. Try again in {wait}.", "ru": "Слишком много неудачных попыток входа. Повторите через {wait}.", "cs": "Příliš mnoho neúspěšných pokusů o přihlášení. Zkuste to znovu za {wait}.", "pl": "Zbyt wiele nieudanych prób logowania. Spróbuj ponownie za {wait}.", "de": "Zu viele fehlgeschlagene Anmeldeversuche. Versuchen Sie es in {wait} erneut."},
   "errors.loginThrottledLater": {"en": "Too many failed sign-in attempts. Try again a bit later.", "ru": "Слишком много неудачных попыток входа. Повторите чуть позже.", "cs": "Příliš mnoho neúspěšných pokusů o přihlášení. Zkuste to o něco později.", "pl": "Zbyt wiele nieudanych prób logowania. Spróbuj ponownie nieco później.", "de": "Zu viele fehlgeschlagene Anmeldeversuche. Versuchen Sie es etwas später erneut."},
   "errors.notFound": {"en": "Not found.", "ru": "Не найдено.", "cs": "Nenalezeno.", "pl": "Nie znaleziono.", "de": "Nicht gefunden."},
+  "errors.noConnection": {"en": "No connection to the server. Check the internet and try again.", "ru": "Нет связи с сервером. Проверьте интернет и попробуйте ещё раз.", "cs": "Není spojení se serverem. Zkontrolujte internet a zkuste to znovu.", "pl": "Brak połączenia z serwerem. Sprawdź internet i spróbuj ponownie.", "de": "Keine Verbindung zum Server. Prüfen Sie das Internet und versuchen Sie es erneut."},
   "errors.methodNotAllowed": {"en": "This action is not supported.", "ru": "Это действие не поддерживается.", "cs": "Tato akce není podporována.", "pl": "Ta akcja nie jest obsługiwana.", "de": "Diese Aktion wird nicht unterstützt."},
   "errors.subscriptionRequired": {"en": "This action is unavailable until a subscription is activated. Your data is kept.", "ru": "Это действие недоступно до подключения подписки. Ваши данные сохранены.", "cs": "Tato akce není dostupná do aktivace předplatného. Vaše data zůstávají uložena.", "pl": "Ta akcja jest niedostępna do czasu aktywacji subskrypcji. Twoje dane są zachowane.", "de": "Diese Aktion ist bis zur Aktivierung eines Abonnements nicht verfügbar. Ihre Daten bleiben erhalten."},
+  "errors.employeeLimit": {"en": "Your plan allows no more employees. Choose a bigger plan on the Subscription page.", "ru": "Тариф не позволяет добавить ещё сотрудника. Выберите тариф побольше на странице «Подписка».", "cs": "Váš tarif už nedovoluje dalšího zaměstnance. Vyberte větší tarif na stránce Předplatné.", "pl": "Twój plan nie pozwala na kolejnego pracownika. Wybierz większy plan na stronie Subskrypcja.", "de": "Ihr Tarif erlaubt keine weiteren Mitarbeiter. Wählen Sie auf der Seite Abonnement einen größeren Tarif."},
+  "errors.planTooSmallForStaff": {"en": "This plan allows fewer employees than the salon has now. Choose a bigger plan or deactivate employees first.", "ru": "Этот тариф допускает меньше сотрудников, чем сейчас в салоне. Выберите тариф побольше или сначала отключите сотрудников.", "cs": "Tento tarif dovoluje méně zaměstnanců, než má salon teď. Vyberte větší tarif nebo nejdřív zaměstnance deaktivujte.", "pl": "Ten plan pozwala na mniej pracowników, niż salon ma teraz. Wybierz większy plan lub najpierw dezaktywuj pracowników.", "de": "Dieser Tarif erlaubt weniger Mitarbeiter, als der Salon jetzt hat. Wählen Sie einen größeren Tarif oder deaktivieren Sie zuerst Mitarbeiter."},
+  "errors.planIntervalChange": {"en": "Monthly and yearly billing cannot be switched in place.", "ru": "Помесячную и годовую оплату нельзя поменять на месте.", "cs": "Měsíční a roční platbu nelze přepnout za běhu.", "pl": "Płatności miesięcznej i rocznej nie można zmienić w trakcie.", "de": "Monatliche und jährliche Abrechnung lassen sich nicht direkt wechseln."},
   "errors.visitLimit": {"en": "The monthly limit of {limit} visits has been reached. Cancelled visits do not count.", "ru": "Достигнут месячный лимит: {limit} визитов. Отменённые визиты не учитываются.", "cs": "Byl dosažen měsíční limit {limit} návštěv. Zrušené návštěvy se nepočítají.", "pl": "Osiągnięto miesięczny limit {limit} wizyt. Anulowane wizyty nie są wliczane.", "de": "Das monatliche Limit von {limit} Terminen wurde erreicht. Stornierte Termine werden nicht mitgezählt."},
   "time.seconds": {"en": "{n} s", "ru": "{n} с", "cs": "{n} s", "pl": "{n} s", "de": "{n} s"},
   "time.minutes": {"en": "{n} min", "ru": "{n} мин", "cs": "{n} min", "pl": "{n} min", "de": "{n} Min."},
@@ -3462,6 +4269,38 @@ const translations: Record<TranslationKey, Record<Locale, string>> = {
   "validation.code.empty": {"en": "This field can't be empty", "ru": "Поле не может быть пустым", "cs": "Pole nesmí být prázdné", "pl": "Pole nie może być puste", "de": "Das Feld darf nicht leer sein"},
   "validation.code.string_too_short": {"en": "At least {min_length} characters", "ru": "Минимальная длина — {min_length}", "cs": "Minimální délka je {min_length}", "pl": "Minimalna długość: {min_length}", "de": "Mindestens {min_length} Zeichen"},
   "validation.code.string_too_long": {"en": "At most {max_length} characters", "ru": "Максимальная длина — {max_length}", "cs": "Maximální délka je {max_length}", "pl": "Maksymalna długość: {max_length}", "de": "Höchstens {max_length} Zeichen"},
+  "validation.code.webhook_url_invalid": {"en": "The webhook URL must be a public https:// address", "ru": "Адрес вебхука должен быть публичным https://", "cs": "Adresa webhooku musí být veřejná https://", "pl": "Adres webhooka musi być publicznym https://", "de": "Die Webhook-Adresse muss eine öffentliche https://-Adresse sein"},
+  "salonApi.title": {"en": "API and webhooks", "ru": "API и вебхуки", "cs": "API a webhooky", "pl": "API i webhooki", "de": "API und Webhooks"},
+  "salonApi.hint": {"en": "Connect other apps: a key reads your clients, visits and services (read only, header X-Api-Key, /integrations/v1); a webhook gets visit created, changed and cancelled, signed with its secret.", "ru": "Подключение других приложений: ключ читает клиентов, визиты и услуги (только чтение, заголовок X-Api-Key, /integrations/v1); вебхук получает «визит создан, изменён, отменён» с подписью своим секретом.", "cs": "Propojení s dalšími aplikacemi: klíč čte klienty, návštěvy a služby (jen čtení, hlavička X-Api-Key, /integrations/v1); webhook dostává vytvoření, změnu a zrušení návštěvy, podepsané svým tajemstvím.", "pl": "Połączenie z innymi aplikacjami: klucz odczytuje klientów, wizyty i usługi (tylko odczyt, nagłówek X-Api-Key, /integrations/v1); webhook otrzymuje utworzenie, zmianę i odwołanie wizyty, podpisane swoim sekretem.", "de": "Andere Apps anbinden: ein Schlüssel liest Kunden, Termine und Leistungen (nur lesen, Header X-Api-Key, /integrations/v1); ein Webhook erhält Termin erstellt, geändert und storniert, signiert mit seinem Geheimnis."},
+  "salonApi.keys": {"en": "API keys", "ru": "Ключи API", "cs": "Klíče API", "pl": "Klucze API", "de": "API-Schlüssel"},
+  "salonApi.keyName": {"en": "Key name", "ru": "Название ключа", "cs": "Název klíče", "pl": "Nazwa klucza", "de": "Name des Schlüssels"},
+  "salonApi.issue": {"en": "Issue key", "ru": "Выпустить ключ", "cs": "Vydat klíč", "pl": "Wydaj klucz", "de": "Schlüssel erstellen"},
+  "salonApi.keyOnce": {"en": "Copy it now - the key is shown only once:", "ru": "Скопируйте сейчас — ключ показывается один раз:", "cs": "Zkopírujte si ho teď – klíč se zobrazí jen jednou:", "pl": "Skopiuj teraz – klucz jest pokazywany tylko raz:", "de": "Jetzt kopieren – der Schlüssel wird nur einmal angezeigt:"},
+  "salonApi.revoke": {"en": "Revoke", "ru": "Отозвать", "cs": "Zrušit", "pl": "Unieważnij", "de": "Widerrufen"},
+  "salonApi.confirmRevoke": {"en": "Revoke the key {name}? Apps using it lose access at once.", "ru": "Отозвать ключ {name}? Приложения с ним сразу потеряют доступ.", "cs": "Zrušit klíč {name}? Aplikace, které ho používají, ihned ztratí přístup.", "pl": "Unieważnić klucz {name}? Aplikacje, które go używają, od razu stracą dostęp.", "de": "Schlüssel {name} widerrufen? Apps, die ihn nutzen, verlieren sofort den Zugriff."},
+  "salonApi.webhooks": {"en": "Webhooks", "ru": "Вебхуки", "cs": "Webhooky", "pl": "Webhooki", "de": "Webhooks"},
+  "salonApi.webhooksHint": {"en": "Body: event and visit id; header X-Xtrix-Signature = sha256 HMAC of \"timestamp.body\" with the secret.", "ru": "Тело: событие и номер визита; заголовок X-Xtrix-Signature = HMAC sha256 от «timestamp.body» секретом.", "cs": "Tělo: událost a číslo návštěvy; hlavička X-Xtrix-Signature = HMAC sha256 z „timestamp.body“ tajemstvím.", "pl": "Treść: zdarzenie i numer wizyty; nagłówek X-Xtrix-Signature = HMAC sha256 z „timestamp.body” sekretem.", "de": "Inhalt: Ereignis und Terminnummer; Header X-Xtrix-Signature = HMAC sha256 von „timestamp.body“ mit dem Geheimnis."},
+  "salonApi.webhookUrl": {"en": "Webhook URL", "ru": "Адрес вебхука", "cs": "Adresa webhooku", "pl": "Adres webhooka", "de": "Webhook-Adresse"},
+  "salonApi.addWebhook": {"en": "Add webhook", "ru": "Добавить вебхук", "cs": "Přidat webhook", "pl": "Dodaj webhook", "de": "Webhook hinzufügen"},
+  "salonApi.secretOnce": {"en": "Signing secret - shown only once:", "ru": "Секрет подписи — показывается один раз:", "cs": "Tajemství pro podpis – zobrazí se jen jednou:", "pl": "Sekret podpisu – pokazywany tylko raz:", "de": "Signatur-Geheimnis – wird nur einmal angezeigt:"},
+  "salonApi.remove": {"en": "Remove", "ru": "Удалить", "cs": "Odstranit", "pl": "Usuń", "de": "Entfernen"},
+  "salonApi.confirmRemove": {"en": "Remove the webhook {url}?", "ru": "Удалить вебхук {url}?", "cs": "Odstranit webhook {url}?", "pl": "Usunąć webhook {url}?", "de": "Webhook {url} entfernen?"},
+  "salonApi.failed": {"en": "Could not save", "ru": "Не удалось сохранить", "cs": "Nepodařilo se uložit", "pl": "Nie udało się zapisać", "de": "Konnte nicht gespeichert werden"},
+  "validation.code.iban_invalid": {"en": "This is not a valid IBAN", "ru": "Это не похоже на правильный IBAN", "cs": "Toto není platný IBAN", "pl": "To nie jest poprawny IBAN", "de": "Das ist keine gültige IBAN"},
+  "bankQr.title": {"en": "QR payment by bank transfer", "ru": "QR-оплата переводом", "cs": "QR platba převodem", "pl": "Płatność QR przelewem", "de": "QR-Zahlung per Überweisung"},
+  "bankQr.hint": {"en": "Guests see a QR code with the amount and the visit number (variable symbol) in Manage booking and in the reminder email. Money goes straight to your account; Xtrix does not check whether it came.", "ru": "Гости видят QR-код с суммой и номером визита (вариабельный символ) в «Управлении записью» и в письме-напоминании. Деньги идут прямо на ваш счёт, Xtrix не проверяет, пришли ли они.", "cs": "Hosté uvidí QR kód s částkou a číslem návštěvy (variabilní symbol) ve správě rezervace a v připomínce e-mailem. Peníze jdou přímo na váš účet, Xtrix nekontroluje, zda dorazily.", "pl": "Goście zobaczą kod QR z kwotą i numerem wizyty (symbol zmienny) w zarządzaniu rezerwacją i w e-mailu z przypomnieniem. Pieniądze trafiają prosto na Twoje konto, Xtrix nie sprawdza, czy dotarły.", "de": "Gäste sehen einen QR-Code mit Betrag und Terminnummer (variables Symbol) in der Buchungsverwaltung und in der Erinnerungs-E-Mail. Das Geld geht direkt auf Ihr Konto, Xtrix prüft nicht, ob es angekommen ist."},
+  "bankQr.iban": {"en": "IBAN", "ru": "IBAN", "cs": "IBAN", "pl": "IBAN", "de": "IBAN"},
+  "bankQr.currencyNote": {"en": "The QR code works for visits in CZK and EUR. Leave the field empty to turn it off.", "ru": "QR-код работает для визитов в CZK и EUR. Пустое поле — выключено.", "cs": "QR kód funguje pro návštěvy v CZK a EUR. Prázdné pole ho vypne.", "pl": "Kod QR działa dla wizyt w CZK i EUR. Puste pole go wyłącza.", "de": "Der QR-Code funktioniert für Termine in CZK und EUR. Leeres Feld schaltet ihn aus."},
+  "bankQr.save": {"en": "Save IBAN", "ru": "Сохранить IBAN", "cs": "Uložit IBAN", "pl": "Zapisz IBAN", "de": "IBAN speichern"},
+  "bankQr.saved": {"en": "Saved", "ru": "Сохранено", "cs": "Uloženo", "pl": "Zapisano", "de": "Gespeichert"},
+  "bankQr.failed": {"en": "Could not save the IBAN", "ru": "Не удалось сохранить IBAN", "cs": "IBAN se nepodařilo uložit", "pl": "Nie udało się zapisać IBAN", "de": "IBAN konnte nicht gespeichert werden"},
+  "bankQr.payTitle": {"en": "Pay by bank transfer", "ru": "Оплата переводом", "cs": "Platba převodem", "pl": "Płatność przelewem", "de": "Zahlung per Überweisung"},
+  "bankQr.payHint": {"en": "Scan the code in your bank app, or type the details in.", "ru": "Отсканируйте код в приложении банка или введите реквизиты вручную.", "cs": "Naskenujte kód v aplikaci banky, nebo zadejte údaje ručně.", "pl": "Zeskanuj kod w aplikacji banku lub wpisz dane ręcznie.", "de": "Scannen Sie den Code in Ihrer Banking-App oder geben Sie die Daten ein."},
+  "bankQr.qrAlt": {"en": "QR code for the bank transfer", "ru": "QR-код для перевода", "cs": "QR kód pro platbu převodem", "pl": "Kod QR do przelewu", "de": "QR-Code für die Überweisung"},
+  "bankQr.account": {"en": "Account", "ru": "Счёт", "cs": "Účet", "pl": "Konto", "de": "Konto"},
+  "bankQr.amount": {"en": "Amount", "ru": "Сумма", "cs": "Částka", "pl": "Kwota", "de": "Betrag"},
+  "bankQr.variableSymbol": {"en": "Variable symbol", "ru": "Вариабильный символ", "cs": "Variabilní symbol", "pl": "Symbol zmienny", "de": "Variables Symbol"},
+  "bankQr.reference": {"en": "Reference", "ru": "Назначение платежа", "cs": "Zpráva pro příjemce", "pl": "Tytuł przelewu", "de": "Verwendungszweck"},
   "validation.code.greater_than_equal": {"en": "Must be at least {ge}", "ru": "Должно быть не меньше {ge}", "cs": "Musí být alespoň {ge}", "pl": "Wartość musi wynosić co najmniej {ge}", "de": "Muss mindestens {ge} betragen"},
   "validation.code.greater_than": {"en": "Must be more than {gt}", "ru": "Должно быть больше {gt}", "cs": "Musí být větší než {gt}", "pl": "Wartość musi być większa niż {gt}", "de": "Muss größer als {gt} sein"},
   "validation.code.less_than_equal": {"en": "Must be at most {le}", "ru": "Должно быть не больше {le}", "cs": "Musí být nejvýše {le}", "pl": "Wartość musi wynosić najwyżej {le}", "de": "Darf höchstens {le} betragen"},
@@ -3562,14 +4401,31 @@ const translations: Record<TranslationKey, Record<Locale, string>> = {
   "business.publicBooking.copy": {"en": "Copy link", "ru": "Скопировать ссылку", "cs": "Kopírovat odkaz", "pl": "Kopiuj link", "de": "Link kopieren"},
   "business.publicBooking.copied": {"en": "Copied", "ru": "Скопировано", "cs": "Zkopírováno", "pl": "Skopiowano", "de": "Kopiert"},
   "business.publicBooking.copyError": {"en": "Couldn't copy — select the link and copy it manually", "ru": "Не удалось скопировать — выделите ссылку и скопируйте вручную", "cs": "Kopírování se nepodařilo — odkaz vyberte a zkopírujte ručně", "pl": "Nie udało się skopiować — zaznacz link i skopiuj ręcznie", "de": "Kopieren fehlgeschlagen – markieren Sie den Link und kopieren Sie ihn manuell"},
+  "business.publicBooking.changeAddress": {"en": "Change address", "ru": "Изменить адрес", "cs": "Změnit adresu", "pl": "Zmień adres", "de": "Adresse ändern"},
+  "business.publicBooking.address": {"en": "Link address", "ru": "Адрес ссылки", "cs": "Adresa odkazu", "pl": "Adres linku", "de": "Link-Adresse"},
+  "business.publicBooking.addressHint": {"en": "3–64 Latin letters, digits and hyphens; accents, Cyrillic and spaces are converted.", "ru": "3–64 латинских буквы, цифры и дефисы; диакритика, кириллица и пробелы преобразуются.", "cs": "3–64 písmen latinky, číslic a pomlček; diakritika, azbuka a mezery se převedou.", "pl": "3–64 litery łacińskie, cyfry i myślniki; znaki diakrytyczne, cyrylica i spacje zostaną zamienione.", "de": "3–64 lateinische Buchstaben, Ziffern und Bindestriche; Akzente, Kyrillisch und Leerzeichen werden umgewandelt."},
+  "business.publicBooking.addressWillBe": {"en": "The link will be:", "ru": "Ссылка будет такой:", "cs": "Odkaz bude:", "pl": "Link będzie:", "de": "Der Link lautet dann:"},
+  "business.publicBooking.addressWarning": {"en": "The old link stops working right away: update QR codes, buttons on your website and posts that use it.", "ru": "Старая ссылка сразу перестанет работать: обновите QR-коды, кнопки на сайте и публикации, где она стоит.", "cs": "Starý odkaz okamžitě přestane fungovat: aktualizujte QR kódy, tlačítka na webu a příspěvky, kde je uveden.", "pl": "Stary link od razu przestanie działać: zaktualizuj kody QR, przyciski na stronie i posty, w których się znajduje.", "de": "Der alte Link funktioniert sofort nicht mehr: Aktualisieren Sie QR-Codes, Buttons auf Ihrer Website und Beiträge, die ihn verwenden."},
+  "business.publicBooking.addressInvalid": {"en": "Use 3–64 Latin letters, digits and hyphens", "ru": "Нужно 3–64 латинских буквы, цифры и дефисы", "cs": "Použijte 3–64 písmen latinky, číslic a pomlček", "pl": "Użyj 3–64 liter łacińskich, cyfr i myślników", "de": "Verwenden Sie 3–64 lateinische Buchstaben, Ziffern und Bindestriche"},
+  "business.publicBooking.addressTaken": {"en": "Another salon already uses this address", "ru": "Этот адрес уже занят другим салоном", "cs": "Tuto adresu už používá jiný salon", "pl": "Ten adres jest już używany przez inny salon", "de": "Diese Adresse nutzt bereits ein anderer Salon"},
+  "business.publicBooking.saveAddress": {"en": "Save address", "ru": "Сохранить адрес", "cs": "Uložit adresu", "pl": "Zapisz adres", "de": "Adresse speichern"},
+  "business.publicBooking.addressSaved": {"en": "Address changed", "ru": "Адрес изменён", "cs": "Adresa změněna", "pl": "Adres zmieniony", "de": "Adresse geändert"},
   "business.publicBooking.ready": {"en": "Ready to accept bookings", "ru": "Ссылка готова принимать записи", "cs": "Odkaz může přijímat rezervace", "pl": "Link może przyjmować rezerwacje", "de": "Der Link kann Buchungen annehmen"},
   "business.publicBooking.notReady": {"en": "Not ready for bookings yet", "ru": "Ссылка пока не готова к записи", "cs": "Odkaz zatím není připraven k rezervacím", "pl": "Link nie jest jeszcze gotowy na rezerwacje", "de": "Der Link ist noch nicht bereit für Buchungen"},
   "business.publicBooking.servicesReady": {"en": "There is a bookable service with a master", "ru": "Есть активная услуга с мастером", "cs": "Existuje aktivní služba se specialistou", "pl": "Istnieje aktywna usługa ze specjalistą", "de": "Es gibt eine aktive Leistung mit einem Spezialisten"},
   "business.publicBooking.servicesMissing": {"en": "No active service with a duration and a master", "ru": "Нет активной услуги с длительностью и мастером", "cs": "Chybí aktivní služba s délkou a specialistou", "pl": "Brak aktywnej usługi z czasem trwania i specjalistą", "de": "Keine aktive Leistung mit Dauer und Spezialist vorhanden"},
   "business.publicBooking.scheduleReady": {"en": "The master has working hours", "ru": "У мастера заполнен график", "cs": "Specialista má vyplněný rozvrh", "pl": "Specjalista ma uzupełniony grafik", "de": "Der Spezialist hat einen Arbeitsplan hinterlegt"},
   "business.publicBooking.scheduleMissing": {"en": "The master has no working hours", "ru": "У мастера нет рабочего графика", "cs": "Specialista nemá pracovní rozvrh", "pl": "Specjalista nie ma grafiku pracy", "de": "Der Spezialist hat keinen Arbeitsplan"},
+  "business.publicBooking.freeFrom": {"en": "Guests can book from", "ru": "Гости могут записаться с", "cs": "Hosté se mohou objednat od", "pl": "Goście mogą się zapisać od", "de": "Gäste können buchen ab"},
+  "business.publicBooking.noFreeTime": {"en": "No free time in the next 14 days — guests will see empty days. Check working hours, days off and how far ahead booking is open.", "ru": "В ближайшие 14 дней нет свободного времени — гости увидят пустые дни. Проверьте график, выходные и на сколько дней вперёд открыта запись.", "cs": "V příštích 14 dnech není volný termín — hosté uvidí prázdné dny. Zkontrolujte pracovní dobu, volna a na kolik dní dopředu je rezervace otevřená.", "pl": "W ciągu najbliższych 14 dni nie ma wolnych terminów — goście zobaczą puste dni. Sprawdź godziny pracy, dni wolne i na ile dni naprzód otwarte są zapisy.", "de": "In den nächsten 14 Tagen gibt es keine freie Zeit — Gäste sehen leere Tage. Prüfen Sie Arbeitszeiten, freie Tage und wie weit im Voraus gebucht werden kann."},
+  "business.publicBooking.checkSchedule": {"en": "Check working hours", "ru": "Проверить график", "cs": "Zkontrolovat rozvrh", "pl": "Sprawdź grafik", "de": "Arbeitszeiten prüfen"},
   "business.publicBooking.setupServices": {"en": "Set up services", "ru": "Настроить услуги", "cs": "Nastavit služby", "pl": "Skonfiguruj usługi", "de": "Leistungen einrichten"},
   "business.publicBooking.setupSchedule": {"en": "Set up working hours", "ru": "Настроить график", "cs": "Nastavit rozvrh", "pl": "Skonfiguruj grafik", "de": "Arbeitsplan einrichten"},
+  'business.publicBooking.embedTitle': { en: 'Booking on your website', ru: 'Запись на вашем сайте', cs: 'Rezervace na vašem webu', pl: 'Rezerwacja na Twojej stronie', de: 'Buchung auf Ihrer Website' },
+  'business.publicBooking.embedHint': { en: 'Paste this code into a page of your site: guests book without leaving it.', ru: 'Вставьте этот код на страницу своего сайта: гости запишутся, не уходя с него.', cs: 'Vložte tento kód na stránku svého webu: hosté se objednají, aniž by z něj odešli.', pl: 'Wklej ten kod na stronę swojej witryny: goście zarezerwują wizytę, nie opuszczając jej.', de: 'Fügen Sie diesen Code in eine Seite Ihrer Website ein: Gäste buchen, ohne sie zu verlassen.' },
+  'business.publicBooking.embedCode': { en: 'Code for your website', ru: 'Код для вашего сайта', cs: 'Kód pro váš web', pl: 'Kod dla Twojej strony', de: 'Code für Ihre Website' },
+  'business.publicBooking.embedCopy': { en: 'Copy code', ru: 'Скопировать код', cs: 'Zkopírovat kód', pl: 'Kopiuj kod', de: 'Code kopieren' },
+  'business.publicBooking.embedFrameTitle': { en: 'online booking', ru: 'онлайн-запись', cs: 'online rezervace', pl: 'rezerwacja online', de: 'Online-Buchung' },
   "business.publicBooking.disabledHint": {"en": "Guests opening the link see that booking is unavailable.", "ru": "Гости по ссылке увидят, что запись недоступна.", "cs": "Hosté přes odkaz uvidí, že rezervace není dostupná.", "pl": "Goście, którzy otworzą link, zobaczą, że rezerwacja jest niedostępna.", "de": "Gäste, die den Link öffnen, sehen, dass die Buchung nicht verfügbar ist."},
   "business.publicBooking.enabledNotReady": {"en": "The link is on, but guests won't see any free times until the checklist is complete.", "ru": "Ссылка включена, но свободных окон не будет, пока не выполнены условия выше.", "cs": "Odkaz je zapnutý, ale hosté neuvidí volné termíny, dokud nebudou podmínky splněné.", "pl": "Link jest włączony, ale goście nie zobaczą wolnych terminów, dopóki warunki nie zostaną spełnione.", "de": "Der Link ist aktiviert, aber Gäste sehen keine freien Termine, bis die Voraussetzungen erfüllt sind."},
   "booking.title": {"en": "Online booking", "ru": "Онлайн-запись", "cs": "Online rezervace", "pl": "Rezerwacja online", "de": "Online-Buchung"},
@@ -3578,6 +4434,8 @@ const translations: Record<TranslationKey, Record<Locale, string>> = {
   "booking.priceOnRequest": {"en": "Price on request", "ru": "Цена по запросу", "cs": "Cena na vyžádání", "pl": "Cena na zapytanie", "de": "Preis auf Anfrage"},
   "booking.unavailableTitle": {"en": "Booking link is not active", "ru": "Ссылка на запись неактивна", "cs": "Odkaz pro rezervaci není aktivní", "pl": "Link do rezerwacji jest nieaktywny", "de": "Der Buchungslink ist nicht aktiv"},
   "booking.unavailableText": {"en": "Check the address or contact the salon. If the salon sent you this link, online booking may be turned off.", "ru": "Проверьте адрес или свяжитесь с салоном. Если ссылку прислал салон, онлайн-запись может быть выключена.", "cs": "Zkontrolujte adresu nebo kontaktujte salon. Pokud vám odkaz poslal salon, online rezervace může být vypnutá.", "pl": "Sprawdź adres lub skontaktuj się z salonem. Jeśli link przesłał salon, rezerwacja online może być wyłączona.", "de": "Prüfen Sie die Adresse oder wenden Sie sich an den Salon. Wenn der Salon Ihnen den Link geschickt hat, ist die Online-Buchung möglicherweise deaktiviert."},
+  "public.salonPausedTitle": {"en": "Online booking is paused", "ru": "Онлайн-запись сейчас недоступна", "cs": "Online rezervace je pozastavena", "pl": "Rezerwacja online jest wstrzymana", "de": "Online-Buchung ist pausiert"},
+  "public.salonPausedText": {"en": "The salon is not taking bookings here at the moment. Please contact the salon directly.", "ru": "Салон сейчас не принимает запись здесь. Свяжитесь с салоном напрямую.", "cs": "Salon zde momentálně nepřijímá rezervace. Kontaktujte prosím salon přímo.", "pl": "Salon nie przyjmuje teraz tutaj rezerwacji. Skontaktuj się bezpośrednio z salonem.", "de": "Der Salon nimmt hier gerade keine Buchungen an. Bitte wenden Sie sich direkt an den Salon."},
   "booking.contacts": {"en": "Contacts", "ru": "Контакты", "cs": "Kontakty", "pl": "Kontakt", "de": "Kontakt"},
   "booking.noAccount": {"en": "No account needed", "ru": "Без регистрации и пароля", "cs": "Bez registrace a hesla", "pl": "Bez rejestracji i hasła", "de": "Ohne Registrierung und Passwort"},
   "booking.chooseService": {"en": "Choose a service", "ru": "Выберите услугу", "cs": "Vyberte službu", "pl": "Wybierz usługę", "de": "Leistung auswählen"},
@@ -3617,6 +4475,8 @@ const translations: Record<TranslationKey, Record<Locale, string>> = {
   "booking.confirm": {"en": "Confirm booking", "ru": "Подтвердить запись", "cs": "Potvrdit rezervaci", "pl": "Potwierdź rezerwację", "de": "Buchung bestätigen"},
   "booking.submitting": {"en": "Sending...", "ru": "Отправляем...", "cs": "Odesílám...", "pl": "Wysyłanie...", "de": "Wird gesendet ..."},
   "booking.chooseAnotherTime": {"en": "Choose another time", "ru": "Выбрать другое время", "cs": "Vybrat jiný čas", "pl": "Wybierz inną godzinę", "de": "Anderen Termin wählen"},
+  'booking.cancelWindowNote': { en: 'You can cancel or move this booking online until {hours} hours before the visit. Later, contact the salon.', ru: 'Отменить или перенести запись онлайн можно не позже чем за {hours} ч до визита. Позже — только через салон.', cs: 'Rezervaci můžete online zrušit nebo přeložit nejpozději {hours} h před návštěvou. Později jen přes salon.', pl: 'Rezerwację możesz anulować lub przełożyć online najpóźniej {hours} godz. przed wizytą. Później tylko przez salon.', de: 'Sie können diese Buchung online bis {hours} Stunden vor dem Termin stornieren oder verschieben. Danach nur über den Salon.' },
+  'booking.cancelUntilStartNote': { en: 'You can cancel or move this booking online until the visit starts.', ru: 'Отменить или перенести запись онлайн можно до начала визита.', cs: 'Rezervaci můžete online zrušit nebo přeložit až do začátku návštěvy.', pl: 'Rezerwację możesz anulować lub przełożyć online aż do rozpoczęcia wizyty.', de: 'Sie können diese Buchung bis zum Beginn des Termins online stornieren oder verschieben.' },
   "booking.waitlist.cta": {"en": "Join the waitlist", "ru": "Встать в лист ожидания", "cs": "Zařadit se na seznam čekatelů", "pl": "Zapisz się na listę oczekujących", "de": "Auf die Warteliste setzen"},
   "booking.waitlist.noSlotsHint": {"en": "You can leave a request — the salon will email you if a matching time frees up.", "ru": "Можно оставить заявку — салон напишет на email, если подходящее время освободится.", "cs": "Můžete zanechat žádost — salon vám napíše e-mailem, když se uvolní vhodný termín.", "pl": "Możesz zostawić zgłoszenie — salon napisze do Ciebie e-mailem, gdy zwolni się odpowiedni termin.", "de": "Sie können eine Anfrage hinterlassen – der Salon schreibt Ihnen per E-Mail, wenn ein passender Termin frei wird."},
   "booking.waitlist.title": {"en": "Waitlist request", "ru": "Заявка в лист ожидания", "cs": "Žádost do seznamu čekatelů", "pl": "Zgłoszenie na listę oczekujących", "de": "Anfrage für die Warteliste"},
@@ -3641,6 +4501,8 @@ const translations: Record<TranslationKey, Record<Locale, string>> = {
   "booking.waitlist.processingConsent": {"en": "I agree that the salon may process my details to contact me about this waitlist request.", "ru": "Согласен(на), что салон обработает мои данные, чтобы связаться со мной по этой заявке.", "cs": "Souhlasím, aby salon zpracoval mé údaje pro kontakt ohledně této žádosti.", "pl": "Wyrażam zgodę, aby salon przetwarzał moje dane w celu kontaktu w sprawie tego zgłoszenia.", "de": "Ich stimme zu, dass der Salon meine Daten verarbeitet, um mich zu dieser Wartelistenanfrage zu kontaktieren."},
   "waitlist.title": {"en": "Waitlist", "ru": "Лист ожидания", "cs": "Seznam čekatelů", "pl": "Lista oczekujących", "de": "Warteliste"},
   "waitlist.subtitle": {"en": "Requests are preferences, not bookings. When a slot frees up, matching guests receive a time-limited offer by email.", "ru": "Заявки — это пожелания, а не записи. Когда окно освобождается, подходящие гости получают письмо с предложением на ограниченный срок.", "cs": "Žádosti jsou preference, ne rezervace. Když se uvolní termín, vhodní hosté dostanou e-mailem nabídku s omezenou platností.", "pl": "Zgłoszenia to preferencje, a nie rezerwacje. Gdy zwolni się termin, pasujący goście otrzymają e-mailem ofertę o ograniczonej ważności.", "de": "Anfragen sind Präferenzen, keine Buchungen. Wenn ein Termin frei wird, erhalten passende Gäste per E-Mail ein zeitlich begrenztes Angebot."},
+  "waitlist.offersOff": {"en": "Notifications are off, so guests on the waitlist get no offers when a time frees up. Their requests wait.", "ru": "Уведомления выключены, поэтому гости из листа ожидания не получают предложений, когда освобождается время. Заявки просто ждут.", "cs": "Upozornění jsou vypnutá, takže hosté z čekací listiny nedostanou nabídku, když se uvolní termín. Jejich žádosti čekají.", "pl": "Powiadomienia są wyłączone, więc goście z listy oczekujących nie dostają ofert, gdy zwolni się termin. Ich zgłoszenia czekają.", "de": "Benachrichtigungen sind aus, daher erhalten Gäste auf der Warteliste keine Angebote, wenn ein Termin frei wird. Ihre Anfragen warten."},
+  "waitlist.offersOffLink": {"en": "Turn on notifications", "ru": "Включить уведомления", "cs": "Zapnout upozornění", "pl": "Włącz powiadomienia", "de": "Benachrichtigungen einschalten"},
   "waitlist.filter.status": {"en": "Status", "ru": "Статус", "cs": "Stav", "pl": "Status", "de": "Status"},
   "waitlist.filter.service": {"en": "Service", "ru": "Услуга", "cs": "Služba", "pl": "Usługa", "de": "Leistung"},
   "waitlist.filter.anyService": {"en": "All services", "ru": "Все услуги", "cs": "Všechny služby", "pl": "Wszystkie usługi", "de": "Alle Leistungen"},
@@ -3689,6 +4551,9 @@ const translations: Record<TranslationKey, Record<Locale, string>> = {
   "waitlistOffer.status.conflict": {"en": "Time is already taken", "ru": "Время уже занято", "cs": "Čas je již obsazen", "pl": "Termin jest już zajęty", "de": "Termin ist bereits vergeben"},
   "waitlistOffer.status.cancelled": {"en": "Offer cancelled", "ru": "Предложение отменено", "cs": "Nabídka zrušena", "pl": "Oferta anulowana", "de": "Angebot storniert"},
   "booking.successTitle": {"en": "You are booked", "ru": "Вы записаны", "cs": "Rezervace potvrzena", "pl": "Rezerwacja potwierdzona", "de": "Buchung bestätigt"},
+  'booking.successTextEmail': { en: 'A confirmation is on its way to your e-mail, with a link to confirm, move or cancel the visit.', ru: 'Подтверждение уже идёт на вашу почту: по ссылке в письме визит можно подтвердить, перенести или отменить.', cs: 'Potvrzení už vám jde na e-mail. Přes odkaz v něm můžete návštěvu potvrdit, přesunout nebo zrušit.', pl: 'Potwierdzenie jest już w drodze na Twój e-mail. Link w nim pozwala potwierdzić, przenieść lub odwołać wizytę.', de: 'Eine Bestätigung ist unterwegs an Ihre E-Mail. Über den Link darin können Sie den Termin bestätigen, verschieben oder absagen.' },
+  'business.publicBooking.emailsOff': { en: 'Guests get no confirmation or reminder by e-mail.', ru: 'Гости не получают на почту ни подтверждения, ни напоминания.', cs: 'Hosté nedostávají e-mailem potvrzení ani připomínku.', pl: 'Goście nie dostają e-mailem ani potwierdzenia, ani przypomnienia.', de: 'Gäste erhalten weder Bestätigung noch Erinnerung per E-Mail.' },
+  'business.publicBooking.emailsOffLink': { en: 'Turn messages on', ru: 'Включить уведомления', cs: 'Zapnout oznámení', pl: 'Włącz powiadomienia', de: 'Nachrichten einschalten' },
   "booking.successText": {"en": "The salon will contact you using the details you left. No email confirmation is sent automatically.", "ru": "Салон свяжется с вами по оставленным контактам. Письмо-подтверждение автоматически не отправляется.", "cs": "Salon vás bude kontaktovat na uvedené údaje. Potvrzovací e-mail se automaticky neposílá.", "pl": "Salon skontaktuje się, korzystając z podanych danych. E-mail z potwierdzeniem nie jest wysyłany automatycznie.", "de": "Der Salon kontaktiert Sie über die angegebenen Daten. Eine Bestätigungs-E-Mail wird nicht automatisch versendet."},
   "booking.bookingNumber": {"en": "Booking number", "ru": "Номер записи", "cs": "Číslo rezervace", "pl": "Numer rezerwacji", "de": "Buchungsnummer"},
   "booking.newBooking": {"en": "Book another time", "ru": "Записаться ещё раз", "cs": "Rezervovat další termín", "pl": "Zarezerwuj kolejny termin", "de": "Weiteren Termin buchen"},
@@ -3808,6 +4673,18 @@ const translations: Record<TranslationKey, Record<Locale, string>> = {
   "portal.manageHint": {"en": "Rescheduling and cancellation follow the salon's booking rules.", "ru": "Перенос и отмена выполняются по правилам салона.", "cs": "Přeložení a zrušení se řídí pravidly salonu.", "pl": "Przekładanie i anulowanie podlegają zasadom rezerwacji salonu.", "de": "Für Umbuchung und Stornierung gelten die Buchungsregeln des Salons."},
   "portal.bookAgain": {"en": "Book again", "ru": "Записаться снова", "cs": "Rezervovat znovu", "pl": "Zarezerwuj ponownie", "de": "Erneut buchen"},
   "portal.bookingDisabled": {"en": "Online booking is currently off. Contact the salon to book again.", "ru": "Онлайн-запись сейчас выключена. Свяжитесь с салоном, чтобы записаться снова.", "cs": "Online rezervace je momentálně vypnutá. Pro novou rezervaci kontaktujte salon.", "pl": "Rezerwacja online jest obecnie wyłączona. Aby zarezerwować ponownie, skontaktuj się z salonem.", "de": "Die Online-Buchung ist derzeit deaktiviert. Wenden Sie sich an den Salon, um erneut zu buchen."},
+  "portal.certificates.title": {"en": "Certificates and packages", "ru": "Сертификаты и абонементы", "cs": "Poukazy a permanentky", "pl": "Bony i karnety", "de": "Gutscheine und Pakete"},
+  "portal.certificates.kind.money": {"en": "Gift certificate", "ru": "Подарочный сертификат", "cs": "Dárkový poukaz", "pl": "Bon podarunkowy", "de": "Geschenkgutschein"},
+  "portal.certificates.kind.package": {"en": "Visit package", "ru": "Абонемент", "cs": "Permanentka", "pl": "Karnet", "de": "Besuchspaket"},
+  "portal.certificates.moneyLeft": {"en": "{left} of {total}", "ru": "{left} из {total}", "cs": "{left} z {total}", "pl": "{left} z {total}", "de": "{left} von {total}"},
+  "portal.certificates.visitsLeft": {"en": "{left} of {total} visits", "ru": "{left} из {total} визитов", "cs": "{left} z {total} návštěv", "pl": "{left} z {total} wizyt", "de": "{left} von {total} Besuchen"},
+  "portal.certificates.validUntil": {"en": "Valid until {date}", "ru": "Действует до {date}", "cs": "Platí do {date}", "pl": "Ważny do {date}", "de": "Gültig bis {date}"},
+  "portal.certificates.code": {"en": "Code ending …{last4}", "ru": "Код на …{last4}", "cs": "Kód končící …{last4}", "pl": "Kod kończący się …{last4}", "de": "Code endet auf …{last4}"},
+  "portal.certificates.boughtFor": {"en": "Bought as a gift for {name}", "ru": "Куплен в подарок: {name}", "cs": "Zakoupeno jako dárek pro: {name}", "pl": "Kupiony w prezencie dla: {name}", "de": "Als Geschenk gekauft für: {name}"},
+  "portal.certificates.status.active": {"en": "Active", "ru": "Действует", "cs": "Platný", "pl": "Aktywny", "de": "Aktiv"},
+  "portal.certificates.status.exhausted": {"en": "Used up", "ru": "Использован", "cs": "Vyčerpán", "pl": "Wykorzystany", "de": "Aufgebraucht"},
+  "portal.certificates.status.expired": {"en": "Expired", "ru": "Истёк", "cs": "Propadlý", "pl": "Wygasł", "de": "Abgelaufen"},
+  "portal.certificates.status.cancelled": {"en": "Cancelled", "ru": "Отменён", "cs": "Zrušen", "pl": "Anulowany", "de": "Storniert"},
   "portal.loyalty.title": {"en": "Loyalty", "ru": "Лояльность", "cs": "Věrnostní program", "pl": "Program lojalnościowy", "de": "Treueprogramm"},
   "portal.loyalty.points": {"en": "Points", "ru": "Баллы", "cs": "Body", "pl": "Punkty", "de": "Punkte"},
   "portal.loyalty.cashback": {"en": "Cashback", "ru": "Кэшбэк", "cs": "Cashback", "pl": "Cashback", "de": "Cashback"},
@@ -4045,11 +4922,17 @@ const translations: Record<TranslationKey, Record<Locale, string>> = {
   'clientForm.chronicDiseases': { en: 'Chronic Diseases', ru: 'Хронические заболевания', cs: 'Chronická onemocnění', pl: 'Choroby przewlekłe', de: 'Chronische Erkrankungen' },
   'clientForm.messageLanguage': { en: 'Language of messages to the client', ru: 'Язык сообщений клиенту', cs: 'Jazyk zpráv klientovi', pl: 'Język wiadomości do klienta', de: 'Sprache der Nachrichten an den Kunden' },
   'clientForm.messageLanguageHint': { en: 'Reminders and greetings go out in this language. It doesn\'t depend on your interface language.', ru: 'На этом языке клиенту уходят напоминания и поздравления. От языка интерфейса не зависит.', cs: 'V tomto jazyce chodí klientovi připomínky a přání. Na jazyku rozhraní nezávisí.', pl: 'W tym języku klient otrzymuje przypomnienia i życzenia. Nie zależy on od języka interfejsu.', de: 'In dieser Sprache erhält der Kunde Erinnerungen und Glückwünsche. Sie ist unabhängig von der Sprache der Benutzeroberfläche.' },
+  "clientForm.preferredChannel": {"en": "Preferred channel for visit messages", "ru": "Предпочитаемый канал для сообщений о визитах", "cs": "Preferovaný kanál pro zprávy o návštěvách", "pl": "Preferowany kanał wiadomości o wizytach", "de": "Bevorzugter Kanal für Terminnachrichten"},
+  "clientForm.preferredChannelSalon": {"en": "As the salon sends", "ru": "Как шлёт салон", "cs": "Jak posílá salon", "pl": "Jak wysyła salon", "de": "Wie der Salon sendet"},
+  "clientForm.preferredChannelHint": {"en": "Goes first when the salon's channel chain offers it; otherwise the salon's order.", "ru": "Идёт первым, если он есть в цепочке каналов салона; иначе — порядок салона.", "cs": "Jde první, pokud ho nabízí řetězec kanálů salonu; jinak pořadí salonu.", "pl": "Idzie pierwszy, jeśli oferuje go łańcuch kanałów salonu; inaczej kolejność salonu.", "de": "Kommt zuerst, wenn die Kanalkette des Salons ihn anbietet; sonst die Reihenfolge des Salons."},
+  'clientForm.languageFromPhone': { en: 'Picked by the country of the phone number. Reminders and greetings go out in this language.', ru: 'Выбран по стране номера телефона. На этом языке клиенту уходят напоминания и поздравления.', cs: 'Vybráno podle země telefonního čísla. V tomto jazyce chodí klientovi připomínky a přání.', pl: 'Wybrany według kraju numeru telefonu. W tym języku klient otrzymuje przypomnienia i życzenia.', de: 'Nach dem Land der Telefonnummer gewählt. In dieser Sprache erhält der Kunde Erinnerungen und Glückwünsche.' },
   'clientForm.healthcareRequired': { en: 'Required for Healthcare Specialists', ru: 'Обязательно для медицинских специалистов', cs: 'Povinné pro zdravotnické specialisty', pl: 'Wymagane dla specjalistów medycznych', de: 'Erforderlich für Gesundheitsspezialisten' },
   'clientForm.healthcareRequiredDescription': { en: 'For healthcare specialists, allergies and chronic diseases are required fields.', ru: 'Для медицинских специалистов поля аллергии и хронических заболеваний являются обязательными.', cs: 'Pro zdravotnické specialisty jsou pole alergie a chronická onemocnění povinná.', pl: 'Dla specjalistów medycznych pola alergie i choroby przewlekłe są obowiązkowe.', de: 'Für Gesundheitsspezialisten sind die Felder Allergien und chronische Erkrankungen Pflichtfelder.' },
   
   'specialistProfile.title': { en: 'My Specialist Profile', ru: 'Мой профиль специалиста', cs: 'Můj profil specialisty', pl: 'Mój profil specjalisty', de: 'Mein Spezialistenprofil' },
   'specialistProfile.notFound': { en: 'Specialist profile not found. Please create your profile.', ru: 'Профиль специалиста не найден. Пожалуйста, создайте профиль.', cs: 'Profil specialisty nebyl nalezen. Vytvořte prosím profil.', pl: 'Nie znaleziono profilu specjalisty. Utwórz swój profil.', de: 'Spezialistenprofil nicht gefunden. Bitte erstellen Sie Ihr Profil.' },
+  'specialistProfile.saveError': { en: 'Could not save the profile', ru: 'Не удалось сохранить профиль', cs: 'Profil se nepodařilo uložit', pl: 'Nie udało się zapisać profilu', de: 'Profil konnte nicht gespeichert werden' },
+  'specialistProfile.typesLoadError': { en: 'Could not load the specialist types', ru: 'Не удалось загрузить типы специалистов', cs: 'Typy specialistů se nepodařilo načíst', pl: 'Nie udało się wczytać typów specjalistów', de: 'Spezialistentypen konnten nicht geladen werden' },
   'specialistProfile.verificationPending': { en: 'Your profile is pending verification.', ru: 'Ваш профиль ожидает верификации.', cs: 'Váš profil čeká na ověření.', pl: 'Twój profil oczekuje na weryfikację.', de: 'Ihr Profil wartet auf die Verifizierung.' },
   'specialistProfile.verified': { en: 'Your profile is verified.', ru: 'Ваш профиль верифицирован.', cs: 'Váš profil je ověřen.', pl: 'Twój profil został zweryfikowany.', de: 'Ihr Profil ist verifiziert.' },
   'specialistProfile.basicInfo': { en: 'Basic Information', ru: 'Основная информация', cs: 'Základní informace', pl: 'Podstawowe informacje', de: 'Grundlegende Informationen' },
@@ -4084,6 +4967,22 @@ const translations: Record<TranslationKey, Record<Locale, string>> = {
   'nav.logout': { en: 'Logout', ru: 'Выйти', cs: 'Odhlásit se', pl: 'Wyloguj się', de: 'Abmelden' },
   
   'login.title': { en: 'Sign in to your account', ru: 'Войдите в свой аккаунт', cs: 'Přihlaste se ke svému účtu', pl: 'Zaloguj się na swoje konto', de: 'Melden Sie sich bei Ihrem Konto an' },
+  'login.sessionEnded': {
+    en: 'Your session has ended. Sign in again to continue.',
+    ru: 'Сессия закончилась. Войдите снова, чтобы продолжить.',
+    cs: 'Vaše relace skončila. Pro pokračování se znovu přihlaste.',
+    pl: 'Sesja wygasła. Zaloguj się ponownie, aby kontynuować.',
+    de: 'Ihre Sitzung ist abgelaufen. Melden Sie sich erneut an, um fortzufahren.',
+  },
+  'visits.draftFound': {
+    en: 'A new visit you did not save is kept from {time}.',
+    ru: 'Сохранён несохранённый новый визит от {time}.',
+    cs: 'Je uložena neuložená nová návštěva z {time}.',
+    pl: 'Zachowano niezapisaną nową wizytę z {time}.',
+    de: 'Ein nicht gespeicherter neuer Termin von {time} ist aufbewahrt.',
+  },
+  'visits.draftRestore': { en: 'Restore', ru: 'Восстановить', cs: 'Obnovit', pl: 'Przywróć', de: 'Wiederherstellen' },
+  'visits.draftDiscard': { en: 'Discard', ru: 'Удалить', cs: 'Zahodit', pl: 'Odrzuć', de: 'Verwerfen' },
   'login.subtitle': { en: 'Sign in to your account', ru: 'Войдите в свой аккаунт', cs: 'Přihlaste se ke svému účtu', pl: 'Zaloguj się na swoje konto', de: 'Melden Sie sich bei Ihrem Konto an' },
   'login.email': { en: 'Email', ru: 'Email', cs: 'Email', pl: 'E-mail', de: 'E-Mail' },
   'login.password': { en: 'Password', ru: 'Пароль', cs: 'Heslo', pl: 'Hasło', de: 'Passwort' },
@@ -4186,6 +5085,9 @@ const translations: Record<TranslationKey, Record<Locale, string>> = {
   'clients.other': { en: 'Other', ru: 'Другое', cs: 'Jiné', pl: 'Inna', de: 'Divers' },
   'clients.clearFilters': { en: 'Clear filters', ru: 'Очистить фильтры', cs: 'Vymazat filtry', pl: 'Wyczyść filtry', de: 'Filter zurücksetzen' },
   'clients.noClientsMatch': { en: 'No clients match your filters', ru: 'Нет клиентов, соответствующих фильтрам', cs: 'Žádní klienti neodpovídají filtru', pl: 'Żaden klient nie pasuje do filtrów', de: 'Keine Kunden entsprechen Ihren Filtern' },
+  'clients.emptyTitle': { en: 'No clients yet', ru: 'Клиентов пока нет', cs: 'Zatím žádní klienti', pl: 'Na razie brak klientów', de: 'Noch keine Kunden' },
+  'clients.emptyBody': { en: 'Add the first client by hand, or bring your whole client base over from another system with a CSV or Excel file.', ru: 'Добавьте первого клиента вручную или перенесите всю базу из другой системы файлом CSV или Excel.', cs: 'Přidejte prvního klienta ručně, nebo přeneste celou databázi z jiného systému souborem CSV či Excel.', pl: 'Dodaj pierwszego klienta ręcznie albo przenieś całą bazę z innego systemu plikiem CSV lub Excel.', de: 'Legen Sie den ersten Kunden von Hand an oder übernehmen Sie Ihren ganzen Kundenstamm per CSV- oder Excel-Datei aus einem anderen System.' },
+  'onboarding.import.cta': { en: 'Import from another system', ru: 'Импорт из другой системы', cs: 'Import z jiného systému', pl: 'Import z innego systemu', de: 'Aus anderem System importieren' },
   'clients.noClientsFound': { en: 'No clients found', ru: 'Клиенты не найдены', cs: 'Klienti nenalezeni', pl: 'Nie znaleziono klientów', de: 'Keine Kunden gefunden' },
   'clients.name': { en: 'Name', ru: 'Имя', cs: 'Jméno', pl: 'Imię i nazwisko', de: 'Name' },
   'clients.phone': { en: 'Phone', ru: 'Телефон', cs: 'Telefon', pl: 'Telefon', de: 'Telefon' },
@@ -4220,6 +5122,15 @@ const translations: Record<TranslationKey, Record<Locale, string>> = {
   'clientWorkspace.noteError': { en: 'Could not save the note', ru: 'Не удалось сохранить заметку', cs: 'Poznámku se nepodařilo uložit', pl: 'Nie udało się zapisać notatki', de: 'Die Notiz konnte nicht gespeichert werden' },
   'clientWorkspace.tags': { en: 'Tags', ru: 'Теги', cs: 'Štítky', pl: 'Tagi', de: 'Tags' },
   'clientConsent.title': {"en": "Marketing consent", "ru": "Согласие на рекламу", "cs": "Marketingový souhlas", "pl": "Zgoda marketingowa", "de": "Marketing-Einwilligung"},
+  "clientInvite.title": {"en": "Client's personal account", "ru": "Личный кабинет клиента", "cs": "Osobní účet klienta", "pl": "Konto osobiste klienta", "de": "Persönliches Kundenkonto"},
+  "clientInvite.hint": {"en": "An invitation link lets the client see their visits with your salon in the Xtrix personal account, cancel or reschedule them.", "ru": "По ссылке-приглашению клиент увидит свои визиты в ваш салон в личном кабинете Xtrix, сможет отменить или перенести их.", "cs": "Přes odkaz s pozvánkou klient uvidí své návštěvy ve vašem salonu v osobním účtu Xtrix a může je zrušit nebo přesunout.", "pl": "Dzięki linkowi z zaproszeniem klient zobaczy swoje wizyty w Twoim salonie na koncie Xtrix i będzie mógł je odwołać lub przełożyć.", "de": "Über den Einladungslink sieht der Kunde seine Termine in Ihrem Salon im persönlichen Xtrix-Konto und kann sie absagen oder verschieben."},
+  "clientInvite.email": {"en": "Client email", "ru": "Почта клиента", "cs": "E-mail klienta", "pl": "E-mail klienta", "de": "E-Mail des Kunden"},
+  "clientInvite.create": {"en": "Create an invitation link", "ru": "Создать ссылку-приглашение", "cs": "Vytvořit odkaz s pozvánkou", "pl": "Utwórz link z zaproszeniem", "de": "Einladungslink erstellen"},
+  "clientInvite.link": {"en": "Invitation link", "ru": "Ссылка-приглашение", "cs": "Odkaz s pozvánkou", "pl": "Link z zaproszeniem", "de": "Einladungslink"},
+  "clientInvite.copy": {"en": "Copy", "ru": "Копировать", "cs": "Kopírovat", "pl": "Kopiuj", "de": "Kopieren"},
+  "clientInvite.copied": {"en": "Copied", "ru": "Скопировано", "cs": "Zkopírováno", "pl": "Skopiowano", "de": "Kopiert"},
+  "clientInvite.terms": {"en": "The link works once, until {time}, and only for signing in with {email}. Xtrix doesn't send it: pass it to the client yourself or open it at the desk.", "ru": "Ссылка одноразовая, действует до {time} и только для входа с почтой {email}. Xtrix её не отправляет: передайте клиенту сами или откройте на стойке.", "cs": "Odkaz funguje jednou, do {time}, a jen pro přihlášení s e-mailem {email}. Xtrix ho neposílá: předejte ho klientovi sami nebo ho otevřete na recepci.", "pl": "Link działa jednorazowo, do {time}, i tylko przy logowaniu adresem {email}. Xtrix go nie wysyła: przekaż go klientowi sam lub otwórz w recepcji.", "de": "Der Link funktioniert einmal, bis {time}, und nur für die Anmeldung mit {email}. Xtrix versendet ihn nicht: Geben Sie ihn dem Kunden selbst oder öffnen Sie ihn am Empfang."},
+  "clientInvite.failed": {"en": "Could not create the invitation.", "ru": "Не удалось создать приглашение.", "cs": "Pozvánku se nepodařilo vytvořit.", "pl": "Nie udało się utworzyć zaproszenia.", "de": "Die Einladung konnte nicht erstellt werden."},
   'clientConsent.subscribed': {"en": "Agreed to marketing emails", "ru": "Согласен(на) на рекламные письма", "cs": "Souhlasí s marketingovými e-maily", "pl": "Zgoda na e-maile marketingowe", "de": "Hat Marketing-E-Mails zugestimmt"},
   'clientConsent.unsubscribed': {"en": "No marketing emails", "ru": "Рекламные письма отключены", "cs": "Bez marketingových e-mailů", "pl": "Bez e-maili marketingowych", "de": "Keine Marketing-E-Mails"},
   'clientConsent.never': {"en": "Never agreed to marketing emails", "ru": "Согласия на рекламу не давал(а)", "cs": "Nikdy nesouhlasil(a) s marketingovými e-maily", "pl": "Nigdy nie wyraził(a) zgody na e-maile marketingowe", "de": "Hat Marketing-E-Mails nie zugestimmt"},
@@ -4293,6 +5204,7 @@ const translations: Record<TranslationKey, Record<Locale, string>> = {
   'clientSegments.birthday_week': {"en": "Birthday this week", "ru": "ДР на этой неделе", "cs": "Narozeniny tento týden", "pl": "Urodziny w tym tygodniu", "de": "Geburtstag diese Woche"},
   'clientSegments.vip': {"en": "VIP", "ru": "VIP", "cs": "VIP", "pl": "VIP", "de": "VIP"},
   'clientSegments.no_show': {"en": "With a no-show", "ru": "С неявкой", "cs": "S nedostavením", "pl": "Z nieobecnością", "de": "Mit Nichterscheinen"},
+  'clientSegments.debtors': { en: 'Owe for a visit', ru: 'Должны за визит', cs: 'Dluží za návštěvu', pl: 'Zalegają za wizytę', de: 'Schulden für einen Termin' },
   'clientSegments.saved': {"en": "Saved segments", "ru": "Сохранённые сегменты", "cs": "Uložené segmenty", "pl": "Zapisane segmenty", "de": "Gespeicherte Segmente"},
   'clientSegments.saveAs': {"en": "Save as segment", "ru": "Сохранить как сегмент", "cs": "Uložit jako segment", "pl": "Zapisz jako segment", "de": "Als Segment speichern"},
   'clientSegments.name': {"en": "Segment name", "ru": "Название сегмента", "cs": "Název segmentu", "pl": "Nazwa segmentu", "de": "Segmentname"},
@@ -4378,6 +5290,9 @@ const translations: Record<TranslationKey, Record<Locale, string>> = {
   'visits.clientSearch': { en: 'Search Client', ru: 'Поиск клиента', cs: 'Vyhledat klienta', pl: 'Wyszukaj klienta', de: 'Kunde suchen' },
   'visits.searchClientPlaceholder': { en: 'Phone, email or client name...', ru: 'Телефон, email или имя клиента...', cs: 'Telefon, email nebo jméno klienta...', pl: 'Telefon, e-mail lub imię klienta...', de: 'Telefon, E-Mail oder Kundenname...' },
   'visits.clientNotFound': { en: 'No such client among yours', ru: 'Среди ваших клиентов такого нет', cs: 'Mezi vašimi klienty takový není', pl: 'Nie ma takiego klienta wśród Twoich klientów', de: 'Kein solcher Kunde unter Ihren Kunden' },
+  'visits.newClientOption': { en: 'New client: {name}', ru: 'Новый клиент: {name}', cs: 'Nový klient: {name}', pl: 'Nowy klient: {name}', de: 'Neuer Kunde: {name}' },
+  'visits.newClientNote': { en: 'New client “{name}” is saved together with the visit.', ru: 'Новый клиент «{name}» сохранится вместе с визитом.', cs: 'Nový klient „{name}“ se uloží spolu s návštěvou.', pl: 'Nowy klient „{name}” zostanie zapisany razem z wizytą.', de: 'Neuer Kunde „{name}“ wird zusammen mit dem Termin gespeichert.' },
+  'visits.newClientPhone': { en: 'New client\'s phone (optional)', ru: 'Телефон нового клиента (необязательно)', cs: 'Telefon nového klienta (nepovinné)', pl: 'Telefon nowego klienta (opcjonalnie)', de: 'Telefon des neuen Kunden (optional)' },
   'visits.searching': { en: 'Searching...', ru: 'Поиск...', cs: 'Vyhledávání...', pl: 'Wyszukiwanie...', de: 'Suche läuft...' },
   'visits.clientFromOtherBusiness': { en: 'Client from another business', ru: 'Клиент из другого бизнеса', cs: 'Klient z jiného podniku', pl: 'Klient z innej firmy', de: 'Kunde aus einem anderen Unternehmen' },
   'visits.addToMyBusiness': { en: 'Add to my business', ru: 'Добавить в мой бизнес', cs: 'Přidat do mého podniku', pl: 'Dodaj do mojej firmy', de: 'Zu meinem Unternehmen hinzufügen' },
@@ -4391,6 +5306,7 @@ const translations: Record<TranslationKey, Record<Locale, string>> = {
   'visits.selectService': { en: 'Select service...', ru: 'Выберите услугу...', cs: 'Vyberte službu...', pl: 'Wybierz usługę...', de: 'Leistung auswählen...' },
   'visits.createVisit': { en: 'Create Visit', ru: 'Создать визит', cs: 'Vytvořit návštěvu', pl: 'Utwórz wizytę', de: 'Termin erstellen' },
   'visits.updateVisit': { en: 'Update Visit', ru: 'Обновить визит', cs: 'Aktualizovat návštěvu', pl: 'Zaktualizuj wizytę', de: 'Termin aktualisieren' },
+  'visits.timesInZone': { en: 'Times in the salon time zone ({zone})', ru: 'Время — в поясе салона ({zone})', cs: 'Časy v časovém pásmu salonu ({zone})', pl: 'Godziny w strefie czasowej salonu ({zone})', de: 'Zeiten in der Zeitzone des Salons ({zone})' },
   'visits.addService': { en: 'Add service', ru: 'Добавить услугу', cs: 'Přidat službu', pl: 'Dodaj usługę', de: 'Leistung hinzufügen' },
   'visits.removeService': { en: 'Remove service', ru: 'Убрать услугу', cs: 'Odebrat službu', pl: 'Usuń usługę', de: 'Leistung entfernen' },
   'visits.moveServiceUp': { en: 'Move up', ru: 'Выше', cs: 'Nahoru', pl: 'W górę', de: 'Nach oben' },
@@ -4452,6 +5368,9 @@ const translations: Record<TranslationKey, Record<Locale, string>> = {
   'calendar.next': { en: 'Next', ru: 'Вперёд', cs: 'Další', pl: 'Następny', de: 'Weiter' },
   'calendar.more': { en: 'more', ru: 'еще', cs: 'více', pl: 'więcej', de: 'weitere' },
   'calendar.monthView': { en: 'Month view', ru: 'Вид месяца', cs: 'Měsíční zobrazení', pl: 'Widok miesiąca', de: 'Monatsansicht' },
+  'calendar.monthCounts': { en: 'Month · visits per day', ru: 'Месяц · визиты по дням', cs: 'Měsíc · návštěvy po dnech', pl: 'Miesiąc · wizyty według dni', de: 'Monat · Besuche pro Tag' },
+  'calendar.monthCountsDescription': { en: 'Visits per day; open a day to see it in full', ru: 'Число визитов по дням; день открывается целиком', cs: 'Počet návštěv po dnech; kliknutím otevřete celý den', pl: 'Liczba wizyt w poszczególnych dniach; kliknij dzień, aby zobaczyć całość', de: 'Termine pro Tag; ein Klick öffnet den ganzen Tag' },
+  'calendar.allSpecialists': { en: 'All specialists', ru: 'Все специалисты', cs: 'Všichni specialisté', pl: 'Wszyscy specjaliści', de: 'Alle Spezialisten' },
   'calendar.eventsThisMonth': { en: 'events this month', ru: 'событий в этом месяце', cs: 'událostí tento měsíc', pl: 'wydarzeń w tym miesiącu', de: 'Ereignisse in diesem Monat' },
   'calendar.selectedDay': { en: 'Selected day', ru: 'Выбранный день', cs: 'Vybraný den', pl: 'Wybrany dzień', de: 'Ausgewählter Tag' },
   'calendar.insights': { en: 'Insights', ru: 'Аналитика', cs: 'Přehledy', pl: 'Przeglądy', de: 'Übersichten' },
@@ -4472,6 +5391,13 @@ const translations: Record<TranslationKey, Record<Locale, string>> = {
   'calendar.blocked': { en: 'Blocked', ru: 'Заблокировано', cs: 'Blokováno', pl: 'Zablokowane', de: 'Blockiert' },
   'calendar.nonWorking': { en: 'Non-working hours', ru: 'Нерабочие часы', cs: 'Nepracovní hodiny', pl: 'Godziny niepracujące', de: 'Arbeitsfreie Zeiten' },
   'calendar.detailsTitle': { en: 'Visit details', ru: 'Детали визита', cs: 'Detail návštěvy', pl: 'Szczegóły wizyty', de: 'Termindetails' },
+  'calendar.confirmation': { en: 'Confirmation', ru: 'Подтверждение', cs: 'Potvrzení', pl: 'Potwierdzenie', de: 'Bestätigung' },
+  'calendar.clientConfirmed': { en: 'Confirmed by the client', ru: 'Клиент подтвердил', cs: 'Klient potvrdil', pl: 'Klient potwierdził', de: 'Vom Kunden bestätigt' },
+  'calendar.clientNotConfirmed': { en: 'Not confirmed by the client yet', ru: 'Клиент ещё не подтвердил', cs: 'Klient zatím nepotvrdil', pl: 'Klient jeszcze nie potwierdził', de: 'Vom Kunden noch nicht bestätigt' },
+  'calendar.callTask': { en: 'Task: call', ru: 'Задача: позвонить', cs: 'Úkol: zavolat', pl: 'Zadanie: zadzwonić', de: 'Aufgabe: anrufen' },
+  'calendar.callTaskTitle': { en: 'Call: {name}', ru: 'Позвонить: {name}', cs: 'Zavolat: {name}', pl: 'Zadzwonić: {name}', de: 'Anrufen: {name}' },
+  'calendar.callTaskAdded': { en: 'Task added to Tasks', ru: 'Задача добавлена в «Задачи»', cs: 'Úkol přidán do Úkolů', pl: 'Zadanie dodane do Zadań', de: 'Aufgabe zu Aufgaben hinzugefügt' },
+  'calendar.callTaskError': { en: 'Could not add the task', ru: 'Не удалось добавить задачу', cs: 'Úkol se nepodařilo přidat', pl: 'Nie udało się dodać zadania', de: 'Aufgabe konnte nicht hinzugefügt werden' },
   'calendar.detailsServices': { en: 'Services', ru: 'Услуги', cs: 'Služby', pl: 'Usługi', de: 'Leistungen' },
   'calendar.editVisit': { en: 'Edit visit', ru: 'Изменить визит', cs: 'Upravit návštěvu', pl: 'Edytuj wizytę', de: 'Termin bearbeiten' },
   'calendar.moveFromTo': { en: 'Move: {from} → {to}', ru: 'Перенос: {from} → {to}', cs: 'Přesun: {from} → {to}', pl: 'Przeniesienie: {from} → {to}', de: 'Verschieben: {from} → {to}' },
@@ -4485,6 +5411,11 @@ const translations: Record<TranslationKey, Record<Locale, string>> = {
   'calendar.moveConflict': { en: 'This time is already taken. The visit stayed where it was.', ru: 'Это время уже занято. Визит остался на прежнем месте.', cs: 'Tento čas je již obsazen. Návštěva zůstala na původním místě.', pl: 'Ten termin jest już zajęty. Wizyta pozostała na dotychczasowym miejscu.', de: 'Dieser Zeitpunkt ist bereits belegt. Der Termin blieb an seiner ursprünglichen Stelle.' },
   'calendar.moveError': { en: 'Could not move the visit', ru: 'Не удалось перенести визит', cs: 'Návštěvu se nepodařilo přesunout', pl: 'Nie udało się przenieść wizyty', de: 'Der Termin konnte nicht verschoben werden' },
   'calendar.moveInvalidTime': { en: 'Choose a valid date and time', ru: 'Укажите корректные дату и время', cs: 'Zadejte platné datum a čas', pl: 'Podaj prawidłową datę i godzinę', de: 'Geben Sie ein gültiges Datum und eine gültige Uhrzeit an' },
+  'calendar.resizeTitle': { en: 'Change the duration', ru: 'Изменить длительность', cs: 'Změnit délku', pl: 'Zmień czas trwania', de: 'Dauer ändern' },
+  'calendar.resizeHint': { en: 'Drag the edge, or use the arrow keys and Enter', ru: 'Потяните за край или нажимайте стрелки и Enter', cs: 'Táhněte za okraj nebo použijte šipky a Enter', pl: 'Przeciągnij krawędź albo użyj strzałek i Enter', de: 'Am Rand ziehen oder Pfeiltasten und Enter verwenden' },
+  'calendar.resizeOverlap': { en: 'This time is already taken. The visit kept its length.', ru: 'Это время уже занято. Длительность визита не изменилась.', cs: 'Tento čas je již obsazen. Délka návštěvy se nezměnila.', pl: 'Ten czas jest już zajęty. Długość wizyty się nie zmieniła.', de: 'Diese Zeit ist bereits belegt. Die Dauer des Termins blieb unverändert.' },
+  'calendar.resizeAfterHours': { en: 'The visit would end after working hours. It kept its length.', ru: 'Визит закончился бы после конца рабочего времени. Длительность не изменилась.', cs: 'Návštěva by skončila po pracovní době. Délka se nezměnila.', pl: 'Wizyta kończyłaby się po godzinach pracy. Długość się nie zmieniła.', de: 'Der Termin würde nach der Arbeitszeit enden. Die Dauer blieb unverändert.' },
+  'calendar.resizeError': { en: 'Could not change the duration', ru: 'Не удалось изменить длительность', cs: 'Délku se nepodařilo změnit', pl: 'Nie udało się zmienić czasu trwania', de: 'Die Dauer konnte nicht geändert werden' },
   
   'employees.title': { en: 'Employees', ru: 'Сотрудники', cs: 'Zaměstnanci', pl: 'Pracownicy', de: 'Mitarbeiter' },
   'employees.add_employee': { en: 'Add Employee', ru: 'Добавить сотрудника', cs: 'Přidat zaměstnance', pl: 'Dodaj pracownika', de: 'Mitarbeiter hinzufügen' },
@@ -4568,6 +5499,11 @@ const translations: Record<TranslationKey, Record<Locale, string>> = {
   'salary.status.completed': { en: 'Completed', ru: 'Завершено', cs: 'Dokončeno', pl: 'Zakończone', de: 'Abgeschlossen' },
   'salary.status.pending': { en: 'Pending', ru: 'Ожидается', cs: 'Čeká se', pl: 'Oczekuje', de: 'Ausstehend' },
   'salary.status.failed': { en: 'Failed', ru: 'Не удалось', cs: 'Selhalo', pl: 'Nieudane', de: 'Fehlgeschlagen' },
+  'salary.status.reversed': { en: 'Reversed', ru: 'Отменена', cs: 'Stornováno', pl: 'Wycofana', de: 'Storniert' },
+  'salary.reversePayment': { en: 'Reverse payment', ru: 'Отменить выплату', cs: 'Stornovat výplatu', pl: 'Wycofaj wypłatę', de: 'Auszahlung stornieren' },
+  'salary.reverseReason': { en: 'Reason for the reversal', ru: 'Причина отмены', cs: 'Důvod storna', pl: 'Powód wycofania', de: 'Grund für das Storno' },
+  'salary.reverseConfirm': { en: 'Confirm reversal', ru: 'Подтвердить отмену', cs: 'Potvrdit storno', pl: 'Potwierdź wycofanie', de: 'Storno bestätigen' },
+  'salary.reverseHint': { en: 'The payment stays in the history as reversed and its expense is removed. Then record the right payment.', ru: 'Выплата останется в истории как отменённая, её расход уберётся. Потом запишите правильную выплату.', cs: 'Výplata zůstane v historii jako stornovaná a její výdaj se odebere. Pak zapište správnou výplatu.', pl: 'Wypłata zostanie w historii jako wycofana, a jej wydatek zostanie usunięty. Potem zapisz właściwą wypłatę.', de: 'Die Auszahlung bleibt als storniert im Verlauf, ihre Ausgabe wird entfernt. Erfassen Sie danach die richtige Auszahlung.' },
   'salary.addAdjustment': { en: 'Add Adjustment', ru: 'Добавить начисление/удержание', cs: 'Přidat příplatek / srážku', pl: 'Dodaj dodatek / potrącenie', de: 'Zu-/Abschlag hinzufügen' },
   'salary.adjustmentType': { en: 'Type', ru: 'Тип', cs: 'Typ', pl: 'Typ', de: 'Typ' },
   'salary.amount': { en: 'Amount', ru: 'Сумма', cs: 'Částka', pl: 'Kwota', de: 'Betrag' },
@@ -4593,6 +5529,8 @@ const translations: Record<TranslationKey, Record<Locale, string>> = {
   'salary.paymentMethod.other': { en: 'Other', ru: 'Другое', cs: 'Jiné', pl: 'Inne', de: 'Sonstige' },
   'salary.allMethods': { en: 'All Methods', ru: 'Все методы', cs: 'Všechny způsoby platby', pl: 'Wszystkie metody płatności', de: 'Alle Zahlungsarten' },
   'salary.transfer': { en: 'Transfer', ru: 'Перевод', cs: 'Převod', pl: 'Przelew', de: 'Überweisung' },
+  "salary.markPaid": {"en": "Mark as paid", "ru": "Отметить выплаченной", "cs": "Označit jako vyplacené", "pl": "Oznacz jako wypłacone", "de": "Als ausgezahlt markieren"},
+  "salary.deletePaymentConfirm": {"en": "Delete this pending payout? The employee's balance goes back up by its amount.", "ru": "Удалить эту ожидающую выплату? Остаток к выплате сотруднику вырастет на её сумму.", "cs": "Smazat tuto čekající výplatu? Zůstatek k výplatě se zvýší o její částku.", "pl": "Usunąć tę oczekującą wypłatę? Kwota do wypłaty wzrośnie o jej wartość.", "de": "Diese ausstehende Auszahlung löschen? Der offene Betrag steigt um ihren Betrag."},
   'salary.remainingAmount': { en: 'Remaining Amount', ru: 'Остаток к выплате', cs: 'Zbývající částka', pl: 'Pozostała kwota', de: 'Restbetrag' },
   'salary.exceedsRemaining': { en: 'Amount exceeds remaining amount', ru: 'Сумма превышает остаток', cs: 'Částka překračuje zbývající částku', pl: 'Kwota przekracza pozostałą kwotę', de: 'Der Betrag übersteigt den Restbetrag' },
   'salary.paymentNotes': { en: 'Payment notes', ru: 'Дополнительная информация о выплате', cs: 'Poznámky k platbě', pl: 'Notatki do płatności', de: 'Notizen zur Zahlung' },
@@ -4665,6 +5603,27 @@ const translations: Record<TranslationKey, Record<Locale, string>> = {
   "settings.telegram.codeSent": {"en": "The bot has sent a 6-digit code to this chat. It works for 5 minutes.", "ru": "Бот прислал в этот чат 6-значный код. Он действует 5 минут.", "cs": "Bot poslal do tohoto chatu 6místný kód. Platí 5 minut.", "pl": "Bot wysłał na ten czat 6-cyfrowy kod. Jest ważny 5 minut.", "de": "Der Bot hat einen 6-stelligen Code an diesen Chat gesendet. Er ist 5 Minuten gültig."},
   "settings.telegram.confirm": {"en": "Confirm", "ru": "Подтвердить", "cs": "Potvrdit", "pl": "Potwierdź", "de": "Bestätigen"},
   "settings.telegram.cancel": {"en": "Cancel", "ru": "Отмена", "cs": "Zrušit", "pl": "Anuluj", "de": "Abbrechen"},
+  "settings.authenticator.title": {"en": "Authenticator app", "ru": "Приложение-аутентификатор", "cs": "Ověřovací aplikace", "pl": "Aplikacja uwierzytelniająca", "de": "Authenticator-App"},
+  "settings.authenticator.hint": {"en": "Second factor without Telegram: after the password, Xtrix asks for a 6-digit code from Google Authenticator, Microsoft Authenticator, 1Password or a similar app.", "ru": "Второй фактор без Telegram: после пароля Xtrix спросит 6-значный код из Google Authenticator, Microsoft Authenticator, 1Password или похожего приложения.", "cs": "Druhý faktor bez Telegramu: po hesle Xtrix požádá o 6místný kód z Google Authenticator, Microsoft Authenticator, 1Password nebo podobné aplikace.", "pl": "Drugi składnik bez Telegrama: po haśle Xtrix poprosi o 6-cyfrowy kod z Google Authenticator, Microsoft Authenticator, 1Password lub podobnej aplikacji.", "de": "Zweiter Faktor ohne Telegram: Nach dem Passwort fragt Xtrix einen 6-stelligen Code aus Google Authenticator, Microsoft Authenticator, 1Password oder einer ähnlichen App ab."},
+  "settings.authenticator.on": {"en": "Authenticator app is on: signing in needs the code from the app.", "ru": "Приложение-аутентификатор включено: для входа нужен код из приложения.", "cs": "Ověřovací aplikace je zapnutá: přihlášení vyžaduje kód z aplikace.", "pl": "Aplikacja uwierzytelniająca jest włączona: logowanie wymaga kodu z aplikacji.", "de": "Die Authenticator-App ist aktiviert: Für die Anmeldung wird der Code aus der App benötigt."},
+  "settings.authenticator.setUp": {"en": "Set up an authenticator app", "ru": "Подключить приложение-аутентификатор", "cs": "Nastavit ověřovací aplikaci", "pl": "Skonfiguruj aplikację uwierzytelniającą", "de": "Authenticator-App einrichten"},
+  "settings.authenticator.scan": {"en": "Scan the QR code in the app, then enter the code it shows.", "ru": "Отсканируйте QR-код в приложении и введите код, который оно покажет.", "cs": "Naskenujte QR kód v aplikaci a zadejte kód, který zobrazí.", "pl": "Zeskanuj kod QR w aplikacji i wpisz kod, który pokaże.", "de": "Scannen Sie den QR-Code in der App und geben Sie den angezeigten Code ein."},
+  "settings.authenticator.qrAlt": {"en": "QR code for the authenticator app", "ru": "QR-код для приложения-аутентификатора", "cs": "QR kód pro ověřovací aplikaci", "pl": "Kod QR dla aplikacji uwierzytelniającej", "de": "QR-Code für die Authenticator-App"},
+  "settings.authenticator.keyLabel": {"en": "Or enter the key by hand:", "ru": "Или введите ключ вручную:", "cs": "Nebo zadejte klíč ručně:", "pl": "Albo wpisz klucz ręcznie:", "de": "Oder geben Sie den Schlüssel von Hand ein:"},
+  "settings.authenticator.keepKey": {"en": "Keep this key in a safe place: with it you can add the account to a new phone. Lost phone and no key — sign-in only through Xtrix support.", "ru": "Сохраните ключ в надёжном месте: с ним аккаунт можно добавить на новый телефон. Без телефона и без ключа войти можно только через поддержку Xtrix.", "cs": "Uložte si klíč na bezpečné místo: s ním přidáte účet do nového telefonu. Bez telefonu a bez klíče se přihlásíte jen přes podporu Xtrix.", "pl": "Zachowaj ten klucz w bezpiecznym miejscu: dzięki niemu dodasz konto na nowym telefonie. Bez telefonu i bez klucza zalogujesz się tylko przez wsparcie Xtrix.", "de": "Bewahren Sie den Schlüssel sicher auf: Damit fügen Sie das Konto auf einem neuen Telefon hinzu. Ohne Telefon und Schlüssel ist die Anmeldung nur über den Xtrix-Support möglich."},
+  "settings.authenticator.codeLabel": {"en": "Code from the app", "ru": "Код из приложения", "cs": "Kód z aplikace", "pl": "Kod z aplikacji", "de": "Code aus der App"},
+  "settings.authenticator.confirmOn": {"en": "Turn on", "ru": "Включить", "cs": "Zapnout", "pl": "Włącz", "de": "Aktivieren"},
+  "settings.authenticator.confirmOff": {"en": "Turn off", "ru": "Выключить", "cs": "Vypnout", "pl": "Wyłącz", "de": "Deaktivieren"},
+  "settings.authenticator.cancel": {"en": "Cancel", "ru": "Отмена", "cs": "Zrušit", "pl": "Anuluj", "de": "Abbrechen"},
+  "settings.authenticator.turnOff": {"en": "Turn off the authenticator app", "ru": "Выключить приложение-аутентификатор", "cs": "Vypnout ověřovací aplikaci", "pl": "Wyłącz aplikację uwierzytelniającą", "de": "Authenticator-App deaktivieren"},
+  "settings.authenticator.failed": {"en": "Could not change two-factor sign-in. Try again.", "ru": "Не удалось изменить двухфакторный вход. Попробуйте ещё раз.", "cs": "Dvoufázové přihlášení se nepodařilo změnit. Zkuste to znovu.", "pl": "Nie udało się zmienić logowania dwuskładnikowego. Spróbuj ponownie.", "de": "Die Zwei-Faktor-Anmeldung konnte nicht geändert werden. Bitte versuchen Sie es erneut."},
+  "settings.legacyCurrency.title": {"en": "Currency of old visits", "ru": "Валюта старых визитов", "cs": "Měna starých návštěv", "pl": "Waluta starych wizyt", "de": "Währung alter Termine"},
+  "settings.legacyCurrency.count": {"en": "{count} old visits have no currency ({from} – {to}).", "ru": "У {count} старых визитов нет валюты ({from} – {to}).", "cs": "{count} starých návštěv nemá měnu ({from} – {to}).", "pl": "{count} starych wizyt nie ma waluty ({from} – {to}).", "de": "{count} alte Termine haben keine Währung ({from} – {to})."},
+  "settings.legacyCurrency.hint": {"en": "They were saved before visits kept their own currency, so reports by currency leave their money out and no exact payment can be recorded on them. Say which currency they were in — only these visits get it, once.", "ru": "Они сохранены до того, как визиты стали хранить свою валюту, поэтому отчёты по валютам не учитывают их суммы и оплату суммой на них не записать. Укажите, в какой валюте они были — валюта проставится только этим визитам, один раз.", "cs": "Byly uloženy dřív, než si návštěvy začaly pamatovat vlastní měnu, proto je přehledy podle měn nezapočítávají a nelze k nim zapsat platbu částkou. Uveďte, v jaké měně byly — dostanou ji jen tyto návštěvy, jednou.", "pl": "Zapisano je, zanim wizyty zaczęły przechowywać własną walutę, dlatego raporty według walut pomijają ich kwoty i nie da się zapisać do nich płatności kwotą. Wskaż, w jakiej walucie były — otrzymają ją tylko te wizyty, jednorazowo.", "de": "Sie wurden gespeichert, bevor Termine ihre eigene Währung speicherten. Daher lassen Berichte nach Währung ihre Beträge aus, und es lässt sich keine Zahlung mit Betrag erfassen. Geben Sie an, in welcher Währung sie waren — nur diese Termine erhalten sie, einmalig."},
+  "settings.legacyCurrency.label": {"en": "Currency of these visits", "ru": "Валюта этих визитов", "cs": "Měna těchto návštěv", "pl": "Waluta tych wizyt", "de": "Währung dieser Termine"},
+  "settings.legacyCurrency.confirm": {"en": "Confirm the currency", "ru": "Подтвердить валюту", "cs": "Potvrdit měnu", "pl": "Potwierdź walutę", "de": "Währung bestätigen"},
+  "settings.legacyCurrency.done": {"en": "{count} visits now have the currency {currency}.", "ru": "Теперь у {count} визитов валюта {currency}.", "cs": "{count} návštěv má nyní měnu {currency}.", "pl": "{count} wizyt ma teraz walutę {currency}.", "de": "{count} Termine haben jetzt die Währung {currency}."},
+  "settings.legacyCurrency.failed": {"en": "Could not save the currency of old visits.", "ru": "Не удалось сохранить валюту старых визитов.", "cs": "Měnu starých návštěv se nepodařilo uložit.", "pl": "Nie udało się zapisać waluty starych wizyt.", "de": "Die Währung alter Termine konnte nicht gespeichert werden."},
   "settings.password.title": {"en": "Password", "ru": "Пароль", "cs": "Heslo", "pl": "Hasło", "de": "Passwort"},
   "settings.password.googleOnly": {"en": "You sign in with Google. Add a password to sign in with your email as well.", "ru": "Вы входите через Google. Добавьте пароль, чтобы входить и по email.", "cs": "Přihlašujete se přes Google. Přidejte heslo, abyste se mohli přihlásit i e-mailem.", "pl": "Logujesz się przez Google. Dodaj hasło, aby móc logować się także e-mailem.", "de": "Sie melden sich über Google an. Legen Sie ein Passwort fest, um sich auch per E-Mail anmelden zu können."},
   "settings.password.set": {"en": "Set password", "ru": "Установить пароль", "cs": "Nastavit heslo", "pl": "Ustaw hasło", "de": "Passwort festlegen"},
@@ -4726,7 +5685,15 @@ const translations: Record<TranslationKey, Record<Locale, string>> = {
   'inventory.quantity': { en: 'Quantity', ru: 'Количество', cs: 'Množství', pl: 'Ilość', de: 'Menge' },
   'inventory.min_quantity': { en: 'Min Quantity', ru: 'Мин. количество', cs: 'Min. množství', pl: 'Min. ilość', de: 'Mindestmenge' },
   'inventory.unit': { en: 'Unit', ru: 'Единица', cs: 'Jednotka', pl: 'Jednostka', de: 'Einheit' },
-  'inventory.price': { en: 'Price', ru: 'Цена', cs: 'Cena', pl: 'Cena', de: 'Preis' },
+  'inventory.price': { en: 'Sale price', ru: 'Цена продажи', cs: 'Prodejní cena', pl: 'Cena sprzedaży', de: 'Verkaufspreis' },
+  'inventory.purchasePrice': { en: 'Purchase price', ru: 'Закупочная цена', cs: 'Nákupní cena', pl: 'Cena zakupu', de: 'Einkaufspreis' },
+  'inventory.purchasePriceHint': {
+    en: 'What the salon pays for a unit. Materials used on visits are counted at this price; without it, at the sale price. A purchase with a unit cost updates it.',
+    ru: 'Сколько салон платит за единицу. Материалы, потраченные на визитах, считаются по этой цене; без неё — по цене продажи. Приход с ценой за единицу обновляет её.',
+    cs: 'Kolik salon platí za jednotku. Materiál spotřebovaný při návštěvách se počítá podle této ceny, bez ní podle prodejní ceny. Příjem s cenou za jednotku ji aktualizuje.',
+    pl: 'Ile salon płaci za jednostkę. Materiały zużyte na wizytach liczone są po tej cenie, bez niej po cenie sprzedaży. Przyjęcie z ceną jednostkową ją aktualizuje.',
+    de: 'Was der Salon für eine Einheit zahlt. Bei Terminen verbrauchtes Material wird zu diesem Preis gerechnet, ohne ihn zum Verkaufspreis. Ein Wareneingang mit Stückpreis aktualisiert ihn.',
+  },
   'inventory.barcode': { en: 'Barcode', ru: 'Штрихкод', cs: 'Čárový kód', pl: 'Kod kreskowy', de: 'Barcode' },
   'inventory.supplier': { en: 'Supplier', ru: 'Поставщик', cs: 'Dodavatel', pl: 'Dostawca', de: 'Lieferant' },
   'inventory.location': { en: 'Location', ru: 'Место хранения', cs: 'Umístění', pl: 'Lokalizacja', de: 'Standort' },
@@ -4819,6 +5786,247 @@ const translations: Record<TranslationKey, Record<Locale, string>> = {
   'finance.subtitle': { en: 'Revenue, expenses, and profit analysis', ru: 'Анализ доходов, расходов и прибыли', cs: 'Analýza příjmů, výdajů a zisku', pl: 'Analiza przychodów, wydatków i zysku', de: 'Analyse von Einnahmen, Ausgaben und Gewinn' },
   'finance.revenue': { en: 'Revenue', ru: 'Доходы', cs: 'Příjmy', pl: 'Przychody', de: 'Einnahmen' },
   'finance.product_sales': { en: 'Product sales', ru: 'Продажи товаров', cs: 'Prodej zboží', pl: 'Sprzedaż produktów', de: 'Produktverkäufe' },
+  'inbox.translationTitle': { en: 'Translate chats', ru: 'Переводить переписку', cs: 'Překládat konverzace', pl: 'Tłumacz rozmowy', de: 'Chats übersetzen' },
+  'inbox.translationHint': { en: 'Everyone writes in their own language; the client gets only the translation, the original stays with the message. Numbers, times, prices and links are checked against the original.', ru: 'Каждый пишет на своём языке; клиент получает только перевод, оригинал остаётся при сообщении. Числа, время, цены и ссылки сверяются с оригиналом.', cs: 'Každý píše svým jazykem; klient dostane jen překlad, originál zůstává u zprávy. Čísla, časy, ceny a odkazy se porovnávají s originálem.', pl: 'Każdy pisze w swoim języku; klient dostaje tylko tłumaczenie, oryginał zostaje przy wiadomości. Liczby, godziny, ceny i linki są porównywane z oryginałem.', de: 'Jeder schreibt in seiner Sprache; der Kunde erhält nur die Übersetzung, das Original bleibt bei der Nachricht. Zahlen, Uhrzeiten, Preise und Links werden mit dem Original verglichen.' },
+  'inbox.myLanguage': { en: 'I write in', ru: 'Я пишу на', cs: 'Píšu v jazyce', pl: 'Piszę po', de: 'Ich schreibe auf' },
+  'inbox.myLanguageNone': { en: 'No translation', ru: 'Без перевода', cs: 'Bez překladu', pl: 'Bez tłumaczenia', de: 'Ohne Übersetzung' },
+  'inbox.translationSaveFailed': { en: 'Could not save the translation settings', ru: 'Не удалось сохранить настройки перевода', cs: 'Nastavení překladu se nepodařilo uložit', pl: 'Nie udało się zapisać ustawień tłumaczenia', de: 'Übersetzungseinstellungen konnten nicht gespeichert werden' },
+  'inbox.translate': { en: 'Translate', ru: 'Перевести', cs: 'Přeložit', pl: 'Przetłumacz', de: 'Übersetzen' },
+  'inbox.translateFailed': { en: 'Could not translate the answer', ru: 'Не удалось перевести ответ', cs: 'Odpověď se nepodařilo přeložit', pl: 'Nie udało się przetłumaczyć odpowiedzi', de: 'Die Antwort konnte nicht übersetzt werden' },
+  'inbox.translateUnknownLanguage': { en: 'The client\'s language is not known yet, the answer goes out as written.', ru: 'Язык клиента пока неизвестен, ответ уйдёт как написан.', cs: 'Jazyk klienta zatím neznáme, odpověď odejde tak, jak je napsaná.', pl: 'Język klienta nie jest jeszcze znany, odpowiedź zostanie wysłana tak, jak napisana.', de: 'Die Sprache des Kunden ist noch unbekannt, die Antwort geht so hinaus, wie sie geschrieben ist.' },
+  'inbox.translationPreview': { en: 'The client will get', ru: 'Клиент получит', cs: 'Klient dostane', pl: 'Klient otrzyma', de: 'Der Kunde erhält' },
+  'inbox.translationMismatch': { en: 'The translation lost or changed:', ru: 'В переводе пропало или изменилось:', cs: 'V překladu chybí nebo se změnilo:', pl: 'W tłumaczeniu zniknęło lub zmieniło się:', de: 'In der Übersetzung fehlt oder änderte sich:' },
+  'inbox.sendTranslation': { en: 'Send translation', ru: 'Отправить перевод', cs: 'Odeslat překlad', pl: 'Wyślij tłumaczenie', de: 'Übersetzung senden' },
+  'inbox.sendAnyway': { en: 'Send anyway', ru: 'Всё равно отправить', cs: 'Přesto odeslat', pl: 'Wyślij mimo to', de: 'Trotzdem senden' },
+  'inbox.original': { en: 'Original', ru: 'Оригинал', cs: 'Originál', pl: 'Oryginał', de: 'Original' },
+  'inbox.translated': { en: 'Translation', ru: 'Перевод', cs: 'Překlad', pl: 'Tłumaczenie', de: 'Übersetzung' },
+  'inbox.clientGot': { en: 'What the client got', ru: 'Что получил клиент', cs: 'Co dostal klient', pl: 'Co otrzymał klient', de: 'Was der Kunde erhielt' },
+  'clientPrivacy.title': { en: 'Client data (GDPR)', ru: 'Данные клиента (GDPR)', cs: 'Údaje klienta (GDPR)', pl: 'Dane klienta (RODO)', de: 'Kundendaten (DSGVO)' },
+  'clientPrivacy.description': { en: 'When the client asks: download everything the salon keeps about them, or erase them. Visits and payments stay in the books without a name.', ru: 'По запросу клиента: скачать всё, что салон о нём хранит, или стереть его. Визиты и оплаты остаются в учёте без имени.', cs: 'Na žádost klienta: stáhněte vše, co o něm salon uchovává, nebo ho smažte. Návštěvy a platby zůstanou v evidenci bez jména.', pl: 'Na prośbę klienta: pobierz wszystko, co salon o nim przechowuje, albo go usuń. Wizyty i płatności zostają w ewidencji bez imienia.', de: 'Auf Wunsch des Kunden: alles herunterladen, was der Salon über ihn speichert, oder ihn löschen. Termine und Zahlungen bleiben ohne Namen in der Buchhaltung.' },
+  'clientPrivacy.export': { en: 'Download client data', ru: 'Скачать данные клиента', cs: 'Stáhnout údaje klienta', pl: 'Pobierz dane klienta', de: 'Kundendaten herunterladen' },
+  'clientPrivacy.erase': { en: 'Erase client', ru: 'Стереть клиента', cs: 'Smazat klienta', pl: 'Usuń klienta', de: 'Kunden löschen' },
+  'clientPrivacy.confirmText': { en: 'Notes, fields, chats, formulas, photos, consents and reviews of this client are deleted for good; the card stays as “Deleted client”.', ru: 'Заметки, поля, переписка, формулы, фото, согласия и отзывы клиента удаляются навсегда; карточка остаётся как «Deleted client».', cs: 'Poznámky, pole, konverzace, receptury, fotky, souhlasy a recenze klienta se smažou natrvalo; karta zůstane jako „Deleted client“.', pl: 'Notatki, pola, rozmowy, receptury, zdjęcia, zgody i opinie klienta zostaną usunięte na zawsze; karta zostanie jako „Deleted client”.', de: 'Notizen, Felder, Chats, Rezepturen, Fotos, Einwilligungen und Bewertungen des Kunden werden endgültig gelöscht; die Karte bleibt als „Deleted client“.' },
+  'clientPrivacy.typeName': { en: 'Type the client’s name', ru: 'Введите имя клиента', cs: 'Napište jméno klienta', pl: 'Wpisz imię klienta', de: 'Namen des Kunden eingeben' },
+  'clientPrivacy.confirm': { en: 'Erase for good', ru: 'Стереть навсегда', cs: 'Smazat natrvalo', pl: 'Usuń na zawsze', de: 'Endgültig löschen' },
+  'clientPrivacy.cancel': { en: 'Cancel', ru: 'Отмена', cs: 'Zrušit', pl: 'Anuluj', de: 'Abbrechen' },
+  'clientPrivacy.exportFailed': { en: 'Could not download the client data', ru: 'Не удалось скачать данные клиента', cs: 'Údaje klienta se nepodařilo stáhnout', pl: 'Nie udało się pobrać danych klienta', de: 'Kundendaten konnten nicht heruntergeladen werden' },
+  'clientPrivacy.eraseFailed': { en: 'Could not erase the client', ru: 'Не удалось стереть клиента', cs: 'Klienta se nepodařilo smazat', pl: 'Nie udało się usunąć klienta', de: 'Kunde konnte nicht gelöscht werden' },
+  'notifications.reminderOffsets': { en: 'Reminders, hours before the visit', ru: 'Напоминания, за сколько часов до визита', cs: 'Připomínky, kolik hodin před návštěvou', pl: 'Przypomnienia, ile godzin przed wizytą', de: 'Erinnerungen, Stunden vor dem Termin' },
+  'notifications.reminderOffsetsHint': { en: 'For example 24, 2 - up to three. Empty: one reminder the day before at the time above.', ru: 'Например 24, 2 — до трёх. Пусто: одно напоминание накануне во время выше.', cs: 'Například 24, 2 – nejvýš tři. Prázdné: jedna připomínka den předem v čase výše.', pl: 'Na przykład 24, 2 – maksymalnie trzy. Puste: jedno przypomnienie dzień wcześniej o godzinie powyżej.', de: 'Zum Beispiel 24, 2 – höchstens drei. Leer: eine Erinnerung am Vortag zur Uhrzeit oben.' },
+  'notifications.reminderOffsetsInvalid': { en: 'Up to three different numbers from 1 to 168', ru: 'До трёх разных чисел от 1 до 168', cs: 'Nejvýš tři různá čísla od 1 do 168', pl: 'Maksymalnie trzy różne liczby od 1 do 168', de: 'Höchstens drei verschiedene Zahlen von 1 bis 168' },
+  'settings.sessions.title': { en: 'Signed-in devices', ru: 'Устройства со входом', cs: 'Přihlášená zařízení', pl: 'Zalogowane urządzenia', de: 'Angemeldete Geräte' },
+  'settings.sessions.hint': { en: 'When a new device signs in, we email you. End any session you do not recognise and change your password.', ru: 'При входе с нового устройства мы присылаем письмо. Незнакомый сеанс завершите и смените пароль.', cs: 'Při přihlášení z nového zařízení vám pošleme e-mail. Neznámou relaci ukončete a změňte heslo.', pl: 'Gdy zaloguje się nowe urządzenie, wyślemy e-mail. Nieznaną sesję zakończ i zmień hasło.', de: 'Meldet sich ein neues Gerät an, schicken wir eine E-Mail. Beenden Sie unbekannte Sitzungen und ändern Sie Ihr Passwort.' },
+  'settings.sessions.unknownDevice': { en: 'Unknown device', ru: 'Неизвестное устройство', cs: 'Neznámé zařízení', pl: 'Nieznane urządzenie', de: 'Unbekanntes Gerät' },
+  'settings.sessions.thisDevice': { en: 'This device', ru: 'Это устройство', cs: 'Toto zařízení', pl: 'To urządzenie', de: 'Dieses Gerät' },
+  'settings.sessions.signedIn': { en: 'Signed in {date}', ru: 'Вход {date}', cs: 'Přihlášení {date}', pl: 'Zalogowano {date}', de: 'Angemeldet {date}' },
+  'settings.sessions.lastActive': { en: 'last active {date}', ru: 'активность {date}', cs: 'naposledy aktivní {date}', pl: 'ostatnia aktywność {date}', de: 'zuletzt aktiv {date}' },
+  'settings.sessions.end': { en: 'End session', ru: 'Завершить сеанс', cs: 'Ukončit relaci', pl: 'Zakończ sesję', de: 'Sitzung beenden' },
+  'settings.sessions.ending': { en: 'Ending…', ru: 'Завершаем…', cs: 'Ukončuji…', pl: 'Kończenie…', de: 'Wird beendet…' },
+  'settings.sessions.endFailed': { en: 'Could not end the session', ru: 'Не удалось завершить сеанс', cs: 'Relaci se nepodařilo ukončit', pl: 'Nie udało się zakończyć sesji', de: 'Sitzung konnte nicht beendet werden' },
+  'settings.sessions.endOthers': { en: 'End all other sessions', ru: 'Завершить все остальные сеансы', cs: 'Ukončit všechny ostatní relace', pl: 'Zakończ wszystkie pozostałe sesje', de: 'Alle anderen Sitzungen beenden' },
+  'settings.sessions.endOthersConfirm': { en: 'End the session on {count} other devices? This device stays signed in.', ru: 'Завершить сеансы на других устройствах ({count})? На этом устройстве вход останется.', cs: 'Ukončit relace na ostatních zařízeních ({count})? Na tomto zařízení zůstanete přihlášeni.', pl: 'Zakończyć sesje na pozostałych urządzeniach ({count})? Na tym urządzeniu pozostaniesz zalogowany.', de: 'Sitzungen auf anderen Geräten ({count}) beenden? Auf diesem Gerät bleiben Sie angemeldet.' },
+  'schedule.tab.leave': { en: 'Days off', ru: 'Отпуска', cs: 'Volno', pl: 'Urlopy', de: 'Urlaub' },
+  'leave.askTitle': { en: 'Ask for days off', ru: 'Попросить выходные', cs: 'Požádat o volno', pl: 'Poproś o wolne', de: 'Freie Tage beantragen' },
+  'leave.kind': { en: 'Kind', ru: 'Вид', cs: 'Druh', pl: 'Rodzaj', de: 'Art' },
+  'leave.kind.vacation': { en: 'Vacation', ru: 'Отпуск', cs: 'Dovolená', pl: 'Urlop', de: 'Urlaub' },
+  'leave.kind.day_off': { en: 'Day off', ru: 'Отгул', cs: 'Volno', pl: 'Dzień wolny', de: 'Freier Tag' },
+  'leave.kind.sick': { en: 'Sick leave', ru: 'Больничный', cs: 'Nemoc', pl: 'Zwolnienie lekarskie', de: 'Krankheit' },
+  'leave.from': { en: 'From', ru: 'С', cs: 'Od', pl: 'Od', de: 'Von' },
+  'leave.to': { en: 'To', ru: 'По', cs: 'Do', pl: 'Do', de: 'Bis' },
+  'leave.note': { en: 'Comment', ru: 'Комментарий', cs: 'Poznámka', pl: 'Komentarz', de: 'Kommentar' },
+  'leave.ask': { en: 'Ask for days off', ru: 'Отправить заявку', cs: 'Odeslat žádost', pl: 'Wyślij wniosek', de: 'Antrag senden' },
+  'leave.salonTitle': { en: 'Requests in the salon', ru: 'Заявки салона', cs: 'Žádosti v salonu', pl: 'Wnioski w salonie', de: 'Anträge im Salon' },
+  'leave.mineTitle': { en: 'My requests', ru: 'Мои заявки', cs: 'Moje žádosti', pl: 'Moje wnioski', de: 'Meine Anträge' },
+  'leave.empty': { en: 'No requests yet', ru: 'Заявок пока нет', cs: 'Zatím žádné žádosti', pl: 'Brak wniosków', de: 'Noch keine Anträge' },
+  'leave.status.pending': { en: 'Waiting', ru: 'Ждёт решения', cs: 'Čeká', pl: 'Oczekuje', de: 'Wartet' },
+  'leave.status.approved': { en: 'Approved', ru: 'Одобрена', cs: 'Schváleno', pl: 'Zatwierdzony', de: 'Genehmigt' },
+  'leave.status.rejected': { en: 'Rejected', ru: 'Отклонена', cs: 'Zamítnuto', pl: 'Odrzucony', de: 'Abgelehnt' },
+  'leave.status.cancelled': { en: 'Cancelled', ru: 'Отменена', cs: 'Zrušeno', pl: 'Anulowany', de: 'Storniert' },
+  'leave.visits': { en: '{count} visit(s) on these days', ru: 'Визитов в эти дни: {count}', cs: 'Návštěv v těchto dnech: {count}', pl: 'Wizyt w te dni: {count}', de: 'Termine an diesen Tagen: {count}' },
+  'leave.visitsWarning': { en: 'These visits are still standing. Move them or tell the clients before approving.', ru: 'Эти визиты ещё стоят. Перенесите их или предупредите клиентов до одобрения.', cs: 'Tyto návštěvy stále platí. Před schválením je přesuňte nebo informujte klienty.', pl: 'Te wizyty nadal są zaplanowane. Przenieś je lub uprzedź klientów przed zatwierdzeniem.', de: 'Diese Termine stehen noch. Verschieben Sie sie oder informieren Sie die Kunden vor der Genehmigung.' },
+  'leave.approve': { en: 'Approve', ru: 'Одобрить', cs: 'Schválit', pl: 'Zatwierdź', de: 'Genehmigen' },
+  'leave.approveAnyway': { en: 'Approve anyway', ru: 'Всё равно одобрить', cs: 'Přesto schválit', pl: 'Zatwierdź mimo to', de: 'Trotzdem genehmigen' },
+  'leave.reject': { en: 'Reject', ru: 'Отклонить', cs: 'Zamítnout', pl: 'Odrzuć', de: 'Ablehnen' },
+  'leave.cancel': { en: 'Take back', ru: 'Отозвать', cs: 'Stáhnout', pl: 'Wycofaj', de: 'Zurückziehen' },
+  'leave.saveFailed': { en: 'Could not save the request', ru: 'Не удалось сохранить заявку', cs: 'Žádost se nepodařilo uložit', pl: 'Nie udało się zapisać wniosku', de: 'Antrag konnte nicht gespeichert werden' },
+  'salonExit.title': { en: 'Leave Xtrix', ru: 'Уйти из Xtrix', cs: 'Odejít z Xtrix', pl: 'Odejdź z Xtrix', de: 'Xtrix verlassen' },
+  'salonExit.description': { en: 'Download everything the salon has, or close the salon. Your plan can be cancelled on its own page:', ru: 'Скачайте все данные салона или закройте салон. Подписку можно отменить на её странице:', cs: 'Stáhněte všechna data salonu nebo salon zavřete. Předplatné zrušíte na jeho stránce:', pl: 'Pobierz wszystkie dane salonu lub zamknij salon. Subskrypcję anulujesz na jej stronie:', de: 'Laden Sie alle Daten des Salons herunter oder schließen Sie den Salon. Das Abo kündigen Sie auf seiner Seite:' },
+  'salonExit.subscriptionLink': { en: 'Subscription', ru: 'Подписка', cs: 'Předplatné', pl: 'Subskrypcja', de: 'Abo' },
+  'salonExit.export': { en: 'Download all data', ru: 'Скачать все данные', cs: 'Stáhnout všechna data', pl: 'Pobierz wszystkie dane', de: 'Alle Daten herunterladen' },
+  'salonExit.exportFailed': { en: 'Could not prepare the download', ru: 'Не удалось подготовить выгрузку', cs: 'Export se nepodařilo připravit', pl: 'Nie udało się przygotować eksportu', de: 'Export konnte nicht erstellt werden' },
+  'salonExit.delete': { en: 'Close the salon…', ru: 'Закрыть салон…', cs: 'Zavřít salon…', pl: 'Zamknij salon…', de: 'Salon schließen…' },
+  'salonExit.confirmText': { en: 'The online booking link and the gift shop close at once, and the plan stops renewing. In 90 days the salon closes and its data moves to the archive; until then you can change your mind. You can download everything while the plan is active and for 3 days after it ends. To have the data erased for good, write to {email}.', ru: 'Ссылка на онлайн-запись и магазин сертификатов закроются сразу, подписка больше не продлится. Через 90 дней салон закроется, а его данные уйдут в архив; до этого можно передумать. Скачать всё можно, пока действует подписка, и ещё 3 дня после её конца. Чтобы удалить данные насовсем, напишите на {email}.', cs: 'Odkaz na online rezervace a obchod s poukazy se hned zavřou a předplatné se už neprodlouží. Za 90 dní se salon zavře a jeho data se přesunou do archivu; do té doby si to můžete rozmyslet. Vše si můžete stáhnout, dokud předplatné platí, a ještě 3 dny po jeho konci. Chcete-li data smazat natrvalo, napište na {email}.', pl: 'Link do rezerwacji online i sklep z bonami zamkną się od razu, a subskrypcja nie zostanie przedłużona. Za 90 dni salon zostanie zamknięty, a jego dane trafią do archiwum; do tego czasu możesz zmienić zdanie. Wszystko możesz pobrać, dopóki subskrypcja działa, i jeszcze 3 dni po jej końcu. Aby trwale usunąć dane, napisz na {email}.', de: 'Der Online-Buchungslink und der Gutscheinshop schließen sofort, das Abo verlängert sich nicht mehr. In 90 Tagen wird der Salon geschlossen und seine Daten kommen ins Archiv; bis dahin können Sie es sich anders überlegen. Herunterladen können Sie alles, solange das Abo läuft, und noch 3 Tage danach. Um die Daten endgültig löschen zu lassen, schreiben Sie an {email}.' },
+  'salonExit.typeName': { en: 'Type the salon name to confirm', ru: 'Введите название салона для подтверждения', cs: 'Pro potvrzení napište název salonu', pl: 'Wpisz nazwę salonu, aby potwierdzić', de: 'Salonnamen zur Bestätigung eingeben' },
+  'salonExit.confirm': { en: 'Close in 90 days', ru: 'Закрыть через 90 дней', cs: 'Zavřít za 90 dní', pl: 'Zamknij za 90 dni', de: 'In 90 Tagen schließen' },
+  'salonExit.cancel': { en: 'Cancel', ru: 'Отмена', cs: 'Zrušit', pl: 'Anuluj', de: 'Abbrechen' },
+  'salonExit.deleteFailed': { en: 'Could not save the request', ru: 'Не удалось сохранить запрос', cs: 'Žádost se nepodařilo uložit', pl: 'Nie udało się zapisać prośby', de: 'Anfrage konnte nicht gespeichert werden' },
+  'salonExit.scheduled': { en: 'The salon will be closed on {date}. The booking link is closed already.', ru: 'Салон закроется {date}. Ссылка на запись уже закрыта.', cs: 'Salon se zavře {date}. Odkaz na rezervace je už zavřený.', pl: 'Salon zostanie zamknięty {date}. Link do rezerwacji jest już zamknięty.', de: 'Der Salon wird am {date} geschlossen. Der Buchungslink ist bereits geschlossen.' },
+  'salonExit.keep': { en: 'Keep the salon', ru: 'Оставить салон', cs: 'Ponechat salon', pl: 'Zachowaj salon', de: 'Salon behalten' },
+  'salonExit.notRenewing': { en: 'The salon stays, but the plan will not renew after {date}: closing the salon stopped the renewal.', ru: 'Салон остаётся, но тариф не продлится после {date}: при закрытии салона продление было отключено.', cs: 'Salon zůstává, ale tarif se po {date} neprodlouží: zavřením salonu se prodlužování vypnulo.', pl: 'Salon zostaje, ale plan nie odnowi się po {date}: zamknięcie salonu wyłączyło odnawianie.', de: 'Der Salon bleibt, aber der Tarif verlängert sich nach dem {date} nicht: Mit dem Schließen des Salons wurde die Verlängerung beendet.' },
+  'salonExit.keepRenewing': { en: 'Keep renewing', ru: 'Продлевать дальше', cs: 'Dál prodlužovat', pl: 'Odnawiaj dalej', de: 'Weiter verlängern' },
+  'salonExit.renewing': { en: 'The plan renews again as before.', ru: 'Тариф снова продлевается, как раньше.', cs: 'Tarif se opět prodlužuje jako dřív.', pl: 'Plan znowu odnawia się jak wcześniej.', de: 'Der Tarif verlängert sich wieder wie zuvor.' },
+  'digest.title': { en: 'Morning digest', ru: 'Утренняя сводка', cs: 'Ranní přehled', pl: 'Poranne podsumowanie', de: 'Morgenübersicht' },
+  'digest.description': { en: 'One message a morning: today\'s visits and the unconfirmed ones, yesterday\'s no-shows and revenue, products below minimum and messages that did not go out.', ru: 'Одно сообщение утром: визиты на сегодня и неподтверждённые, неявки и выручка за вчера, товары ниже минимума и недоставленные сообщения.', cs: 'Jedna zpráva ráno: dnešní návštěvy a nepotvrzené, včerejší nedostavení a tržby, zboží pod minimem a nedoručené zprávy.', pl: 'Jedna wiadomość rano: dzisiejsze wizyty i niepotwierdzone, wczorajsze nieobecności i przychód, produkty poniżej minimum i niedostarczone wiadomości.', de: 'Eine Nachricht am Morgen: heutige Termine und unbestätigte, gestrige Nichterscheinen und Umsatz, Produkte unter Minimum und nicht zugestellte Nachrichten.' },
+  'digest.enable': { en: 'Send me a morning digest', ru: 'Присылать утреннюю сводку', cs: 'Posílat ranní přehled', pl: 'Wysyłaj poranne podsumowanie', de: 'Morgenübersicht senden' },
+  'digest.hour': { en: 'At', ru: 'Во сколько', cs: 'V kolik', pl: 'O której', de: 'Um' },
+  'digest.channel': { en: 'Send by', ru: 'Куда', cs: 'Kam', pl: 'Gdzie', de: 'Senden per' },
+  'digest.channel_email': { en: 'E-mail', ru: 'Почта', cs: 'E-mail', pl: 'E-mail', de: 'E-Mail' },
+  'digest.channel_telegram': { en: 'Telegram', ru: 'Telegram', cs: 'Telegram', pl: 'Telegram', de: 'Telegram' },
+  'digest.save': { en: 'Save digest', ru: 'Сохранить сводку', cs: 'Uložit přehled', pl: 'Zapisz podsumowanie', de: 'Übersicht speichern' },
+  'digest.saved': { en: 'Saved', ru: 'Сохранено', cs: 'Uloženo', pl: 'Zapisano', de: 'Gespeichert' },
+  'digest.saveFailed': { en: 'Could not save', ru: 'Не удалось сохранить', cs: 'Nepodařilo se uložit', pl: 'Nie udało się zapisać', de: 'Speichern fehlgeschlagen' },
+  'digest.timezone': { en: 'Time of the salon: {zone}.', ru: 'Время салона: {zone}.', cs: 'Čas salonu: {zone}.', pl: 'Czas salonu: {zone}.', de: 'Zeit des Salons: {zone}.' },
+  'autoExport.title': { en: 'Scheduled data export', ru: 'Автовыгрузка данных', cs: 'Pravidelný export dat', pl: 'Eksport danych według harmonogramu', de: 'Geplanter Datenexport' },
+  'autoExport.description': { en: 'A copy of the salon data comes to the owners as a zip with CSV tables, so you always have it outside Xtrix.', ru: 'Копия данных салона приходит владельцам архивом zip с таблицами CSV — чтобы она всегда была у вас и вне Xtrix.', cs: 'Kopie dat salonu přichází majitelům jako zip s tabulkami CSV, abyste ji měli vždy i mimo Xtrix.', pl: 'Kopia danych salonu trafia do właścicieli jako zip z tabelami CSV, aby zawsze była dostępna także poza Xtrix.', de: 'Eine Kopie der Salondaten kommt als Zip mit CSV-Tabellen an die Inhaber, damit Sie sie immer auch außerhalb von Xtrix haben.' },
+  'autoExport.enable': { en: 'Send me the salon data on a schedule', ru: 'Присылать мне данные салона по расписанию', cs: 'Posílat mi data salonu pravidelně', pl: 'Wysyłaj mi dane salonu według harmonogramu', de: 'Salondaten regelmäßig an mich senden' },
+  'autoExport.interval': { en: 'Every', ru: 'Каждые', cs: 'Každých', pl: 'Co', de: 'Alle' },
+  'autoExport.every24h': { en: '24 hours', ru: '24 часа', cs: '24 hodin', pl: '24 godziny', de: '24 Stunden' },
+  'autoExport.every12h': { en: '12 hours', ru: '12 часов', cs: '12 hodin', pl: '12 godzin', de: '12 Stunden' },
+  'autoExport.every6h': { en: '6 hours', ru: '6 часов', cs: '6 hodin', pl: '6 godzin', de: '6 Stunden' },
+  'autoExport.every4h': { en: '4 hours', ru: '4 часа', cs: '4 hodiny', pl: '4 godziny', de: '4 Stunden' },
+  'autoExport.every15m': { en: '15 minutes', ru: '15 минут', cs: '15 minut', pl: '15 minut', de: '15 Minuten' },
+  'autoExport.paid': { en: 'paid', ru: 'платно', cs: 'placené', pl: 'płatne', de: 'kostenpflichtig' },
+  'autoExport.paidRefused': { en: 'Attention, you have chosen a paid service. Sorry, this is not possible at the moment. Choose any other interval among the free ones.', ru: 'Внимание Вами была выбрана платная услуга. Извините, в актуальный момент это не возможно. Выберите любой другой интервал среди бесплатных.', cs: 'Pozor, zvolili jste placenou službu. Omlouváme se, v tuto chvíli to není možné. Vyberte jakýkoli jiný z bezplatných intervalů.', pl: 'Uwaga, wybrano płatną usługę. Przepraszamy, w tej chwili nie jest to możliwe. Wybierz dowolny inny z bezpłatnych interwałów.', de: 'Achtung, Sie haben einen kostenpflichtigen Dienst gewählt. Leider ist das derzeit nicht möglich. Wählen Sie ein anderes der kostenlosen Intervalle.' },
+  'autoExport.channel': { en: 'Send export by', ru: 'Способ отправки', cs: 'Způsob odeslání', pl: 'Sposób wysyłki', de: 'Senden per' },
+  'autoExport.save': { en: 'Save export schedule', ru: 'Сохранить расписание выгрузки', cs: 'Uložit plán exportu', pl: 'Zapisz harmonogram eksportu', de: 'Exportplan speichern' },
+  'autoExport.saved': { en: 'Export schedule saved', ru: 'Расписание выгрузки сохранено', cs: 'Plán exportu uložen', pl: 'Harmonogram eksportu zapisany', de: 'Exportplan gespeichert' },
+  'autoExport.saveFailed': { en: 'Could not save the export schedule', ru: 'Не удалось сохранить расписание выгрузки', cs: 'Plán exportu se nepodařilo uložit', pl: 'Nie udało się zapisać harmonogramu eksportu', de: 'Exportplan konnte nicht gespeichert werden' },
+  'autoExport.contents': { en: 'Questionnaire answers, medical data and files are not included: download them with “Download all data”.', ru: 'Ответов анкет, медданных и файлов в выгрузке нет: их можно скачать кнопкой «Скачать все данные».', cs: 'Odpovědi z dotazníků, zdravotní údaje a soubory v exportu nejsou: stáhnete je tlačítkem „Stáhnout všechna data“.', pl: 'Odpowiedzi z ankiet, dane medyczne i pliki nie są zawarte: pobierzesz je przyciskiem „Pobierz wszystkie dane”.', de: 'Antworten aus Fragebögen, Gesundheitsdaten und Dateien sind nicht enthalten: Sie erhalten sie über „Alle Daten herunterladen“.' },
+  'autoExport.telegramHint': { en: 'Without a linked Telegram chat the export comes by e-mail.', ru: 'Если Telegram не привязан, выгрузка придёт на почту.', cs: 'Bez propojeného Telegramu přijde export e-mailem.', pl: 'Bez połączonego Telegrama eksport przyjdzie e-mailem.', de: 'Ohne verknüpften Telegram-Chat kommt der Export per E-Mail.' },
+  'autoExport.notYet': { en: 'Sending is not switched on in Xtrix yet: your choice is saved and exports start once it is.', ru: 'Отправка в Xtrix пока не включена: выбор сохранится, выгрузки начнут приходить, когда её включат.', cs: 'Odesílání v Xtrix zatím není zapnuté: volba se uloží a exporty začnou chodit, až se zapne.', pl: 'Wysyłka w Xtrix nie jest jeszcze włączona: wybór zostanie zapisany, a eksporty zaczną przychodzić po jej włączeniu.', de: 'Der Versand ist in Xtrix noch nicht eingeschaltet: Ihre Auswahl wird gespeichert, die Exporte kommen, sobald er aktiv ist.' },
+  'autoExport.lastSent': { en: 'Last sent:', ru: 'Последняя отправка:', cs: 'Naposledy odesláno:', pl: 'Ostatnio wysłano:', de: 'Zuletzt gesendet:' },
+  'features.auto_export': { en: 'Scheduled data export', ru: 'Автовыгрузка данных', cs: 'Pravidelný export dat', pl: 'Eksport danych według harmonogramu', de: 'Geplanter Datenexport' },
+  'audit.action.autoExportSent': { en: 'Scheduled export sent', ru: 'Автовыгрузка отправлена', cs: 'Pravidelný export odeslán', pl: 'Wysłano eksport według harmonogramu', de: 'Geplanter Export gesendet' },
+  'webAnalytics.title': { en: 'Google Analytics and Meta Pixel', ru: 'Google Analytics и Meta Pixel', cs: 'Google Analytics a Meta Pixel', pl: 'Google Analytics i Meta Pixel', de: 'Google Analytics und Meta Pixel' },
+  'webAnalytics.description': { en: 'Your own GA4 and Meta Pixel on the online booking page: visits and finished bookings go to your accounts.', ru: 'Ваши GA4 и Meta Pixel на странице онлайн-записи: посещения и завершённые записи попадут в ваши аккаунты.', cs: 'Vaše GA4 a Meta Pixel na stránce online rezervace: návštěvy a dokončené rezervace se dostanou do vašich účtů.', pl: 'Twoje GA4 i Meta Pixel na stronie rezerwacji online: wizyty i ukończone rezerwacje trafią na Twoje konta.', de: 'Ihr eigenes GA4 und Meta Pixel auf der Online-Buchungsseite: Besuche und abgeschlossene Buchungen landen in Ihren Konten.' },
+  'webAnalytics.enable': { en: 'Use Google Analytics and Meta Pixel on my booking page', ru: 'Подключить Google Analytics и Meta Pixel к странице записи', cs: 'Použít Google Analytics a Meta Pixel na stránce rezervace', pl: 'Używaj Google Analytics i Meta Pixel na stronie rezerwacji', de: 'Google Analytics und Meta Pixel auf meiner Buchungsseite verwenden' },
+  'webAnalytics.ga4': { en: 'GA4 measurement ID', ru: 'Идентификатор GA4', cs: 'ID měření GA4', pl: 'Identyfikator GA4', de: 'GA4-Mess-ID' },
+  'webAnalytics.pixel': { en: 'Meta Pixel ID', ru: 'Идентификатор Meta Pixel', cs: 'ID Meta Pixel', pl: 'Identyfikator Meta Pixel', de: 'Meta-Pixel-ID' },
+  'webAnalytics.save': { en: 'Save analytics', ru: 'Сохранить аналитику', cs: 'Uložit analytiku', pl: 'Zapisz analitykę', de: 'Analyse speichern' },
+  'webAnalytics.saved': { en: 'Analytics saved', ru: 'Аналитика сохранена', cs: 'Analytika uložena', pl: 'Analityka zapisana', de: 'Analyse gespeichert' },
+  'webAnalytics.saveFailed': { en: 'Could not save analytics', ru: 'Не удалось сохранить аналитику', cs: 'Analytiku se nepodařilo uložit', pl: 'Nie udało się zapisać analityki', de: 'Analyse konnte nicht gespeichert werden' },
+  'webAnalytics.consentNote': { en: 'Visitors are asked first: the trackers load only after they agree. You are responsible for these accounts and their data.', ru: 'Посетителя сначала спросят: счётчики загрузятся только после его согласия. За эти аккаунты и их данные отвечает салон.', cs: 'Návštěvníka se nejdřív zeptáme: měřicí kódy se načtou až po jeho souhlasu. Za tyto účty a jejich data odpovídá salon.', pl: 'Odwiedzający zostanie najpierw zapytany: liczniki załadują się dopiero po jego zgodzie. Za te konta i ich dane odpowiada salon.', de: 'Besucher werden zuerst gefragt: Die Tracker laden erst nach ihrer Zustimmung. Für diese Konten und ihre Daten ist der Salon verantwortlich.' },
+  'tracking.title': { en: 'Cookies', ru: 'Cookies', cs: 'Cookies', pl: 'Pliki cookie', de: 'Cookies' },
+  'tracking.text': { en: 'The salon would like to measure visits to this page with Google Analytics and Meta Pixel. They store cookies and send data about your visit to Google and Meta.', ru: 'Салон хотел бы измерять посещения этой страницы с помощью Google Analytics и Meta Pixel. Они сохраняют cookies и передают данные о посещении в Google и Meta.', cs: 'Salon by rád měřil návštěvy této stránky pomocí Google Analytics a Meta Pixel. Ukládají cookies a posílají údaje o vaší návštěvě společnostem Google a Meta.', pl: 'Salon chciałby mierzyć wizyty na tej stronie za pomocą Google Analytics i Meta Pixel. Zapisują one pliki cookie i przesyłają dane o wizycie do Google i Meta.', de: 'Der Salon möchte Besuche dieser Seite mit Google Analytics und Meta Pixel messen. Sie speichern Cookies und senden Daten über Ihren Besuch an Google und Meta.' },
+  'tracking.allow': { en: 'Allow', ru: 'Разрешить', cs: 'Povolit', pl: 'Zezwól', de: 'Erlauben' },
+  'tracking.decline': { en: 'Decline', ru: 'Отказаться', cs: 'Odmítnout', pl: 'Odrzuć', de: 'Ablehnen' },
+  'features.web_analytics': { en: 'Google Analytics and Meta Pixel', ru: 'Google Analytics и Meta Pixel', cs: 'Google Analytics a Meta Pixel', pl: 'Google Analytics i Meta Pixel', de: 'Google Analytics und Meta Pixel' },
+  'digest.telegram_hint': { en: 'Without a linked Telegram chat the digest comes by e-mail.', ru: 'Если Telegram не привязан, сводка придёт на почту.', cs: 'Bez propojeného Telegramu přijde přehled e-mailem.', pl: 'Bez połączonego Telegrama podsumowanie przyjdzie e-mailem.', de: 'Ohne verknüpften Telegram-Chat kommt die Übersicht per E-Mail.' },
+  'visitWork.title': { en: 'Formula and photos', ru: 'Формула и фото', cs: 'Receptura a fotky', pl: 'Receptura i zdjęcia', de: 'Rezeptur und Fotos' },
+  'visitWork.formula': { en: 'Formula / mix', ru: 'Формула / состав', cs: 'Receptura / směs', pl: 'Receptura / mieszanka', de: 'Rezeptur / Mischung' },
+  'visitWork.saveFormula': { en: 'Save formula', ru: 'Сохранить формулу', cs: 'Uložit recepturu', pl: 'Zapisz recepturę', de: 'Rezeptur speichern' },
+  'visitWork.saved': { en: 'Saved', ru: 'Сохранено', cs: 'Uloženo', pl: 'Zapisano', de: 'Gespeichert' },
+  'visitWork.before': { en: 'Before', ru: 'До', cs: 'Před', pl: 'Przed', de: 'Vorher' },
+  'visitWork.after': { en: 'After', ru: 'После', cs: 'Po', pl: 'Po', de: 'Nachher' },
+  'visitWork.addBefore': { en: 'Add a before photo', ru: 'Добавить фото «до»', cs: 'Přidat fotku „před“', pl: 'Dodaj zdjęcie „przed”', de: 'Vorher-Foto hinzufügen' },
+  'visitWork.addAfter': { en: 'Add an after photo', ru: 'Добавить фото «после»', cs: 'Přidat fotku „po“', pl: 'Dodaj zdjęcie „po”', de: 'Nachher-Foto hinzufügen' },
+  'visitWork.deletePhoto': { en: 'Delete photo', ru: 'Удалить фото', cs: 'Smazat fotku', pl: 'Usuń zdjęcie', de: 'Foto löschen' },
+  'visitWork.failed': { en: 'Could not save', ru: 'Не удалось сохранить', cs: 'Nepodařilo se uložit', pl: 'Nie udało się zapisać', de: 'Speichern fehlgeschlagen' },
+  'visitWork.none': { en: 'No formulas or photos yet', ru: 'Формул и фото пока нет', cs: 'Zatím žádné receptury ani fotky', pl: 'Brak receptur i zdjęć', de: 'Noch keine Rezepturen oder Fotos' },
+  'nav.tasks': { en: 'Tasks', ru: 'Задачи', cs: 'Úkoly', pl: 'Zadania', de: 'Aufgaben' },
+  'tasks.title': { en: 'Tasks', ru: 'Задачи', cs: 'Úkoly', pl: 'Zadania', de: 'Aufgaben' },
+  'tasks.subtitle': { en: 'Calls, orders and chores for the salon\'s people', ru: 'Звонки, заказы и поручения сотрудникам салона', cs: 'Hovory, objednávky a úkoly pro lidi salonu', pl: 'Telefony, zamówienia i sprawy dla zespołu salonu', de: 'Anrufe, Bestellungen und Aufgaben für das Salonteam' },
+  'tasks.task': { en: 'Task', ru: 'Задача', cs: 'Úkol', pl: 'Zadanie', de: 'Aufgabe' },
+  'tasks.assignee': { en: 'Assignee', ru: 'Исполнитель', cs: 'Řešitel', pl: 'Wykonawca', de: 'Zuständig' },
+  'tasks.chooseAssignee': { en: 'Choose who', ru: 'Выберите, кому', cs: 'Vyberte komu', pl: 'Wybierz osobę', de: 'Person wählen' },
+  'tasks.due': { en: 'Due', ru: 'Срок', cs: 'Termín', pl: 'Termin', de: 'Fällig' },
+  'tasks.dueShort': { en: 'due', ru: 'до', cs: 'do', pl: 'do', de: 'bis' },
+  'tasks.overdue': { en: 'overdue since', ru: 'просрочено с', cs: 'po termínu od', pl: 'po terminie od', de: 'überfällig seit' },
+  'tasks.add': { en: 'Add task', ru: 'Добавить задачу', cs: 'Přidat úkol', pl: 'Dodaj zadanie', de: 'Aufgabe hinzufügen' },
+  'tasks.mine': { en: 'My tasks', ru: 'Мои задачи', cs: 'Moje úkoly', pl: 'Moje zadania', de: 'Meine Aufgaben' },
+  'tasks.all': { en: 'All tasks', ru: 'Все задачи', cs: 'Všechny úkoly', pl: 'Wszystkie zadania', de: 'Alle Aufgaben' },
+  'tasks.showDone': { en: 'Show done', ru: 'Показать выполненные', cs: 'Zobrazit hotové', pl: 'Pokaż wykonane', de: 'Erledigte zeigen' },
+  'tasks.empty': { en: 'No tasks', ru: 'Задач нет', cs: 'Žádné úkoly', pl: 'Brak zadań', de: 'Keine Aufgaben' },
+  'tasks.done': { en: 'Done', ru: 'Выполнено', cs: 'Hotovo', pl: 'Wykonane', de: 'Erledigt' },
+  'tasks.unassigned': { en: 'Nobody', ru: 'Никто', cs: 'Nikdo', pl: 'Nikt', de: 'Niemand' },
+  'tasks.delete': { en: 'Delete task', ru: 'Удалить задачу', cs: 'Smazat úkol', pl: 'Usuń zadanie', de: 'Aufgabe löschen' },
+  'tasks.deleteConfirm': { en: 'Delete this task?', ru: 'Удалить задачу?', cs: 'Smazat tento úkol?', pl: 'Usunąć to zadanie?', de: 'Diese Aufgabe löschen?' },
+  'tasks.saveFailed': { en: 'Could not save the task', ru: 'Не удалось сохранить задачу', cs: 'Úkol se nepodařilo uložit', pl: 'Nie udało się zapisać zadania', de: 'Aufgabe konnte nicht gespeichert werden' },
+  'tasks.bulkTitle': { en: 'Task for these clients', ru: 'Задача по этим клиентам', cs: 'Úkol k těmto klientům', pl: 'Zadanie dla tych klientów', de: 'Aufgabe zu diesen Kunden' },
+  'tasks.bulkCreate': { en: 'Create tasks', ru: 'Создать задачи', cs: 'Vytvořit úkoly', pl: 'Utwórz zadania', de: 'Aufgaben erstellen' },
+  'tasks.bulkDone': { en: 'Tasks created: {count}', ru: 'Создано задач: {count}', cs: 'Vytvořeno úkolů: {count}', pl: 'Utworzono zadań: {count}', de: 'Erstellte Aufgaben: {count}' },
+  'serviceMaterials.title': { en: 'Materials per service', ru: 'Расход материалов на услугу', cs: 'Spotřeba materiálu na službu', pl: 'Zużycie materiałów na usługę', de: 'Materialverbrauch pro Leistung' },
+  'serviceMaterials.hint': { en: 'Completing a visit writes these off the stock once; taking the completion back returns them.', ru: 'При завершении визита это спишется со склада один раз; если снять завершение — вернётся.', cs: 'Dokončení návštěvy to jednou odepíše ze skladu; zrušení dokončení to vrátí.', pl: 'Zakończenie wizyty raz zdejmie to ze stanu; cofnięcie zakończenia zwróci.', de: 'Beim Abschluss eines Termins wird das einmal vom Lager abgebucht; wird der Abschluss zurückgenommen, kommt es zurück.' },
+  'serviceMaterials.none': { en: 'No materials yet.', ru: 'Материалы не указаны.', cs: 'Zatím žádný materiál.', pl: 'Brak materiałów.', de: 'Noch keine Materialien.' },
+  'serviceMaterials.material': { en: 'Material', ru: 'Материал', cs: 'Materiál', pl: 'Materiał', de: 'Material' },
+  'serviceMaterials.choose': { en: 'Choose a product', ru: 'Выберите товар', cs: 'Vyberte zboží', pl: 'Wybierz produkt', de: 'Produkt wählen' },
+  'serviceMaterials.quantity': { en: 'Quantity per service', ru: 'Количество на услугу', cs: 'Množství na službu', pl: 'Ilość na usługę', de: 'Menge pro Leistung' },
+  'serviceMaterials.add': { en: 'Add material', ru: 'Добавить материал', cs: 'Přidat materiál', pl: 'Dodaj materiał', de: 'Material hinzufügen' },
+  'serviceMaterials.remove': { en: 'Remove material', ru: 'Убрать материал', cs: 'Odebrat materiál', pl: 'Usuń materiał', de: 'Material entfernen' },
+  'serviceMaterials.save': { en: 'Save materials', ru: 'Сохранить материалы', cs: 'Uložit materiál', pl: 'Zapisz materiały', de: 'Materialien speichern' },
+  'serviceMaterials.saved': { en: 'Materials saved', ru: 'Материалы сохранены', cs: 'Materiál uložen', pl: 'Materiały zapisane', de: 'Materialien gespeichert' },
+  'serviceMaterials.saveFailed': { en: 'Could not save the materials', ru: 'Не удалось сохранить материалы', cs: 'Materiál se nepodařilo uložit', pl: 'Nie udało się zapisać materiałów', de: 'Materialien konnten nicht gespeichert werden' },
+  'finance.materials_cost': { en: 'Materials used', ru: 'Израсходовано материалов', cs: 'Spotřebovaný materiál', pl: 'Zużyte materiały', de: 'Verbrauchtes Material' },
+  'catalogImport.title': { en: 'Catalogues', ru: 'Каталоги', cs: 'Katalogy', pl: 'Katalogi', de: 'Kataloge' },
+  'catalogImport.description': { en: 'Services, products, staff and loyalty balances from a CSV or Excel file. Check the file first: nothing is written until you import. The same file again changes nothing.', ru: 'Услуги, товары, сотрудники и остатки бонусов из файла CSV или Excel. Сначала проверьте файл: до импорта ничего не записывается. Повторная загрузка того же файла ничего не меняет.', cs: 'Služby, zboží, zaměstnanci a věrnostní zůstatky ze souboru CSV nebo Excel. Nejdřív soubor zkontrolujte: nic se nezapíše, dokud neimportujete. Stejný soubor znovu nic nezmění.', pl: 'Usługi, produkty, pracownicy i salda lojalnościowe z pliku CSV lub Excel. Najpierw sprawdź plik: nic nie zostanie zapisane przed importem. Ten sam plik ponownie niczego nie zmieni.', de: 'Leistungen, Produkte, Mitarbeitende und Treueguthaben aus einer CSV- oder Excel-Datei. Prüfen Sie die Datei zuerst: Vor dem Import wird nichts gespeichert. Dieselbe Datei erneut ändert nichts.' },
+  'catalogImport.kind': { en: 'What to import', ru: 'Что загружаем', cs: 'Co importovat', pl: 'Co importować', de: 'Was importieren' },
+  'catalogImport.kind.services': { en: 'Services', ru: 'Услуги', cs: 'Služby', pl: 'Usługi', de: 'Leistungen' },
+  'catalogImport.kind.products': { en: 'Products', ru: 'Товары', cs: 'Zboží', pl: 'Produkty', de: 'Produkte' },
+  'catalogImport.kind.employees': { en: 'Staff', ru: 'Сотрудники', cs: 'Zaměstnanci', pl: 'Pracownicy', de: 'Mitarbeitende' },
+  'catalogImport.kind.balances': { en: 'Loyalty balances', ru: 'Остатки бонусов', cs: 'Věrnostní zůstatky', pl: 'Salda lojalnościowe', de: 'Treueguthaben' },
+  'catalogImport.hint.services': { en: 'Columns: name, price, duration (minutes), category, description. A service with the same name is updated.', ru: 'Столбцы: название, цена, длительность (минуты), категория, описание. Услуга с тем же названием обновляется.', cs: 'Sloupce: název, cena, délka (minuty), kategorie, popis. Služba se stejným názvem se aktualizuje.', pl: 'Kolumny: nazwa, cena, czas (minuty), kategoria, opis. Usługa o tej samej nazwie zostanie zaktualizowana.', de: 'Spalten: Name, Preis, Dauer (Minuten), Kategorie, Beschreibung. Eine Leistung mit gleichem Namen wird aktualisiert.' },
+  'catalogImport.hint.products': { en: 'Columns: name, unit, price, quantity, minimum, barcode, supplier, category. The quantity is only taken for new products; stock then moves by receipts and sales.', ru: 'Столбцы: название, единица, цена, количество, минимум, штрихкод, поставщик, категория. Количество берётся только для новых товаров, дальше остаток меняют приходы и продажи.', cs: 'Sloupce: název, jednotka, cena, množství, minimum, čárový kód, dodavatel, kategorie. Množství se bere jen u nového zboží, dál zásobu mění příjmy a prodeje.', pl: 'Kolumny: nazwa, jednostka, cena, ilość, minimum, kod kreskowy, dostawca, kategoria. Ilość jest brana tylko dla nowych produktów; potem stan zmieniają przyjęcia i sprzedaż.', de: 'Spalten: Name, Einheit, Preis, Menge, Minimum, Strichcode, Lieferant, Kategorie. Die Menge gilt nur für neue Produkte; danach ändern Eingänge und Verkäufe den Bestand.' },
+  'catalogImport.hint.employees': { en: 'Columns: name, e-mail, phone, position, commission %. New people get an account; they set their password with "Forgot password". People already in the salon are left as they are.', ru: 'Столбцы: имя, почта, телефон, должность, процент. Новым сотрудникам создаётся вход; пароль они задают через «Забыли пароль». Те, кто уже в салоне, не меняются.', cs: 'Sloupce: jméno, e-mail, telefon, pozice, provize %. Noví lidé dostanou účet; heslo si nastaví přes „Zapomenuté heslo“. Lidé, kteří už v salonu jsou, se nemění.', pl: 'Kolumny: imię, e-mail, telefon, stanowisko, prowizja %. Nowe osoby dostają konto; hasło ustawiają przez „Nie pamiętam hasła”. Osoby już w salonie pozostają bez zmian.', de: 'Spalten: Name, E-Mail, Telefon, Funktion, Provision %. Neue Personen erhalten ein Konto und setzen ihr Passwort über „Passwort vergessen“. Personen, die schon im Salon sind, bleiben unverändert.' },
+  'catalogImport.hint.balances': { en: 'Columns: client, phone or e-mail, points, cashback, currency. The client is found by phone or e-mail; the balance is set to the file\'s value.', ru: 'Столбцы: клиент, телефон или почта, баллы, кешбэк, валюта. Клиент ищется по телефону или почте; остаток ставится равным значению из файла.', cs: 'Sloupce: klient, telefon nebo e-mail, body, cashback, měna. Klient se hledá podle telefonu nebo e-mailu; zůstatek se nastaví na hodnotu ze souboru.', pl: 'Kolumny: klient, telefon lub e-mail, punkty, cashback, waluta. Klient jest wyszukiwany po telefonie lub e-mailu; saldo zostaje ustawione na wartość z pliku.', de: 'Spalten: Kunde, Telefon oder E-Mail, Punkte, Cashback, Währung. Der Kunde wird über Telefon oder E-Mail gefunden; das Guthaben wird auf den Wert aus der Datei gesetzt.' },
+  'catalogImport.file': { en: 'Catalogue file', ru: 'Файл каталога', cs: 'Soubor katalogu', pl: 'Plik katalogu', de: 'Katalogdatei' },
+  'catalogImport.check': { en: 'Check file', ru: 'Проверить файл', cs: 'Zkontrolovat soubor', pl: 'Sprawdź plik', de: 'Datei prüfen' },
+  'catalogImport.failed': { en: 'Could not read the file', ru: 'Не удалось прочитать файл', cs: 'Soubor se nepodařilo přečíst', pl: 'Nie udało się odczytać pliku', de: 'Datei konnte nicht gelesen werden' },
+  'catalogImport.summary': { en: 'New: {create}, changes: {update}, unchanged: {unchanged}, with errors: {error}', ru: 'Новых: {create}, изменений: {update}, без изменений: {unchanged}, с ошибками: {error}', cs: 'Nové: {create}, změny: {update}, beze změny: {unchanged}, s chybou: {error}', pl: 'Nowe: {create}, zmiany: {update}, bez zmian: {unchanged}, z błędami: {error}', de: 'Neu: {create}, Änderungen: {update}, unverändert: {unchanged}, mit Fehlern: {error}' },
+  'catalogImport.done': { en: 'Imported: {create} added, {update} updated, {unchanged} unchanged, {error} not taken', ru: 'Загружено: добавлено {create}, обновлено {update}, без изменений {unchanged}, не взято {error}', cs: 'Importováno: přidáno {create}, upraveno {update}, beze změny {unchanged}, nepřevzato {error}', pl: 'Zaimportowano: dodano {create}, zaktualizowano {update}, bez zmian {unchanged}, pominięto {error}', de: 'Importiert: {create} hinzugefügt, {update} aktualisiert, {unchanged} unverändert, {error} nicht übernommen' },
+  'catalogImport.rows': { en: 'Catalogue rows', ru: 'Строки каталога', cs: 'Řádky katalogu', pl: 'Wiersze katalogu', de: 'Katalogzeilen' },
+  'catalogImport.row': { en: 'Row', ru: 'Строка', cs: 'Řádek', pl: 'Wiersz', de: 'Zeile' },
+  'catalogImport.name': { en: 'Name', ru: 'Название', cs: 'Název', pl: 'Nazwa', de: 'Name' },
+  'catalogImport.result': { en: 'Result', ru: 'Результат', cs: 'Výsledek', pl: 'Wynik', de: 'Ergebnis' },
+  'catalogImport.problem': { en: 'Problem', ru: 'Проблема', cs: 'Problém', pl: 'Problem', de: 'Problem' },
+  'catalogImport.apply': { en: 'Import {n} rows', ru: 'Загрузить строк: {n}', cs: 'Importovat řádky: {n}', pl: 'Importuj wiersze: {n}', de: '{n} Zeilen importieren' },
+  'catalogImport.downloadErrors': { en: 'Download errors', ru: 'Скачать ошибки', cs: 'Stáhnout chyby', pl: 'Pobierz błędy', de: 'Fehler herunterladen' },
+  'catalogImport.action.create': { en: 'Will be added', ru: 'Будет добавлено', cs: 'Bude přidáno', pl: 'Zostanie dodane', de: 'Wird hinzugefügt' },
+  'catalogImport.action.update': { en: 'Will be updated', ru: 'Будет обновлено', cs: 'Bude upraveno', pl: 'Zostanie zaktualizowane', de: 'Wird aktualisiert' },
+  'catalogImport.action.unchanged': { en: 'Already as in the file', ru: 'Уже как в файле', cs: 'Už odpovídá souboru', pl: 'Już jak w pliku', de: 'Bereits wie in der Datei' },
+  'catalogImport.action.error': { en: 'Not taken', ru: 'Не взято', cs: 'Nepřevzato', pl: 'Pominięte', de: 'Nicht übernommen' },
+  'catalogImport.error.name_required': { en: 'No name', ru: 'Нет названия', cs: 'Chybí název', pl: 'Brak nazwy', de: 'Kein Name' },
+  'catalogImport.error.price_invalid': { en: 'The price is not a number', ru: 'Цена — не число', cs: 'Cena není číslo', pl: 'Cena nie jest liczbą', de: 'Der Preis ist keine Zahl' },
+  'catalogImport.error.duration_invalid': { en: 'The duration is not a whole number of minutes', ru: 'Длительность — не целое число минут', cs: 'Délka není celý počet minut', pl: 'Czas nie jest całkowitą liczbą minut', de: 'Die Dauer ist keine ganze Minutenzahl' },
+  'catalogImport.error.quantity_invalid': { en: 'The quantity is not a number', ru: 'Количество — не число', cs: 'Množství není číslo', pl: 'Ilość nie jest liczbą', de: 'Die Menge ist keine Zahl' },
+  'catalogImport.error.duplicate_in_file': { en: 'Repeats an earlier row', ru: 'Повторяет строку выше', cs: 'Opakuje předchozí řádek', pl: 'Powtarza wcześniejszy wiersz', de: 'Wiederholt eine frühere Zeile' },
+  'catalogImport.error.text_too_long': { en: 'Text too long', ru: 'Слишком длинный текст', cs: 'Příliš dlouhý text', pl: 'Za długi tekst', de: 'Text zu lang' },
+  'catalogImport.error.email_invalid': { en: 'Not an e-mail address', ru: 'Не адрес почты', cs: 'Není e-mailová adresa', pl: 'To nie jest adres e-mail', de: 'Keine E-Mail-Adresse' },
+  'catalogImport.error.phone_invalid': { en: 'Not a phone number', ru: 'Не номер телефона', cs: 'Není telefonní číslo', pl: 'To nie jest numer telefonu', de: 'Keine Telefonnummer' },
+  'catalogImport.error.commission_invalid': { en: 'Commission must be 0–100', ru: 'Процент должен быть от 0 до 100', cs: 'Provize musí být 0–100', pl: 'Prowizja musi wynosić 0–100', de: 'Provision muss 0–100 sein' },
+  'catalogImport.error.currency_invalid': { en: 'Unknown currency code', ru: 'Неизвестный код валюты', cs: 'Neznámý kód měny', pl: 'Nieznany kod waluty', de: 'Unbekannter Währungscode' },
+  'catalogImport.error.email_or_phone_required': { en: 'Needs an e-mail or phone', ru: 'Нужна почта или телефон', cs: 'Chybí e-mail nebo telefon', pl: 'Potrzebny e-mail lub telefon', de: 'E-Mail oder Telefon fehlt' },
+  'catalogImport.error.user_exists': { en: 'This person has an account elsewhere', ru: 'У этого человека есть вход в другом месте', cs: 'Tento člověk má účet jinde', pl: 'Ta osoba ma konto gdzie indziej', de: 'Diese Person hat anderswo ein Konto' },
+  'catalogImport.error.points_invalid': { en: 'Points are not a number', ru: 'Баллы — не число', cs: 'Body nejsou číslo', pl: 'Punkty nie są liczbą', de: 'Punkte sind keine Zahl' },
+  'catalogImport.error.cashback_invalid': { en: 'Cashback is not a number', ru: 'Кешбэк — не число', cs: 'Cashback není číslo', pl: 'Cashback nie jest liczbą', de: 'Cashback ist keine Zahl' },
+  'catalogImport.error.balance_required': { en: 'No points or cashback', ru: 'Нет баллов и кешбэка', cs: 'Chybí body i cashback', pl: 'Brak punktów i cashbacku', de: 'Weder Punkte noch Cashback' },
+  'catalogImport.error.client_not_found': { en: 'No such client in the salon', ru: 'Такого клиента в салоне нет', cs: 'Takový klient v salonu není', pl: 'Brak takiego klienta w salonie', de: 'Kein solcher Kunde im Salon' },
+  'catalogImport.error.client_ambiguous': { en: 'Several clients match', ru: 'Подходит несколько клиентов', cs: 'Odpovídá více klientů', pl: 'Pasuje kilku klientów', de: 'Mehrere Kunden passen' },
+  'catalogImport.error.create_failed': { en: 'Could not add', ru: 'Не удалось добавить', cs: 'Nepodařilo se přidat', pl: 'Nie udało się dodać', de: 'Konnte nicht hinzugefügt werden' },
+  'catalogImport.error.balance_failed': { en: 'Could not set the balance', ru: 'Не удалось записать остаток', cs: 'Zůstatek se nepodařilo nastavit', pl: 'Nie udało się ustawić salda', de: 'Guthaben konnte nicht gesetzt werden' },
+  'catalogImport.error.extra_columns': { en: 'More cells than columns', ru: 'Ячеек больше, чем столбцов', cs: 'Více buněk než sloupců', pl: 'Więcej komórek niż kolumn', de: 'Mehr Zellen als Spalten' },
+  'catalogImport.error.cell_too_long': { en: 'A cell is too long', ru: 'Слишком длинная ячейка', cs: 'Příliš dlouhá buňka', pl: 'Za długa komórka', de: 'Eine Zelle ist zu lang' },
+  'salonsSummary.tab': { en: 'All salons', ru: 'Все салоны', cs: 'Všechny salony', pl: 'Wszystkie salony', de: 'Alle Salons' },
+  'salonsSummary.hint': { en: 'Each salon for the same days, counted in its own time zone. Revenue = completed visits, per currency.', ru: 'Каждый салон за одни и те же дни, в своём часовом поясе. Выручка — завершённые визиты, по валютам.', cs: 'Každý salon za stejné dny, v jeho časovém pásmu. Tržby = dokončené návštěvy, podle měn.', pl: 'Każdy salon za te same dni, w swojej strefie czasowej. Przychód = zakończone wizyty, według walut.', de: 'Jeder Salon für dieselben Tage, in seiner Zeitzone. Umsatz = abgeschlossene Termine, je Währung.' },
+  'salonsSummary.cut': { en: 'Shown for the last 366 days of the period.', ru: 'Показаны последние 366 дней периода.', cs: 'Zobrazeno za posledních 366 dní období.', pl: 'Pokazano ostatnie 366 dni okresu.', de: 'Gezeigt für die letzten 366 Tage des Zeitraums.' },
+  'salonsSummary.salon': { en: 'Salon', ru: 'Салон', cs: 'Salon', pl: 'Salon', de: 'Salon' },
+  'salonsSummary.visits': { en: 'Visits', ru: 'Визиты', cs: 'Návštěvy', pl: 'Wizyty', de: 'Termine' },
+  'salonsSummary.completed': { en: 'Completed', ru: 'Завершены', cs: 'Dokončené', pl: 'Zakończone', de: 'Abgeschlossen' },
+  'salonsSummary.noShows': { en: 'No-shows', ru: 'Неявки', cs: 'Nedostavení', pl: 'Nieobecności', de: 'Nichterscheinen' },
+  'salonsSummary.cancelled': { en: 'Cancelled', ru: 'Отменены', cs: 'Zrušené', pl: 'Anulowane', de: 'Storniert' },
+  'salonsSummary.revenue': { en: 'Revenue', ru: 'Выручка', cs: 'Tržby', pl: 'Przychód', de: 'Umsatz' },
+  'salonsSummary.newClients': { en: 'New clients', ru: 'Новые клиенты', cs: 'Noví klienti', pl: 'Nowi klienci', de: 'Neue Kunden' },
+  'salonsSummary.total': { en: 'Total', ru: 'Итого', cs: 'Celkem', pl: 'Razem', de: 'Gesamt' },
+  'staffLoad.tab': { en: 'Staff load', ru: 'Загрузка мастеров', cs: 'Vytížení', pl: 'Obłożenie', de: 'Auslastung' },
+  'staffLoad.title': { en: 'Staff load', ru: 'Загрузка мастеров', cs: 'Vytížení pracovníků', pl: 'Obłożenie pracowników', de: 'Auslastung der Mitarbeitenden' },
+  'staffLoad.hint': { en: 'Booked time out of working time: the schedule minus breaks, visits and chain parts with their buffers.', ru: 'Занятое время из рабочего: график минус перерывы, визиты и части цепочек с буферами.', cs: 'Obsazený čas z pracovní doby: rozvrh bez přestávek, návštěvy a části řetězců s rezervami.', pl: 'Zajęty czas z czasu pracy: grafik bez przerw, wizyty i części łańcuchów z buforami.', de: 'Gebuchte Zeit von der Arbeitszeit: Dienstplan ohne Pausen, Termine und Kettenteile mit Puffern.' },
+  'staffLoad.cut': { en: 'Shown for the last 92 days of the period.', ru: 'Показаны последние 92 дня периода.', cs: 'Zobrazeno za posledních 92 dní období.', pl: 'Pokazano ostatnie 92 dni okresu.', de: 'Gezeigt für die letzten 92 Tage des Zeitraums.' },
+  'staffLoad.master': { en: 'Master', ru: 'Мастер', cs: 'Pracovník', pl: 'Pracownik', de: 'Mitarbeiter' },
+  'staffLoad.working': { en: 'Working time', ru: 'Рабочее время', cs: 'Pracovní doba', pl: 'Czas pracy', de: 'Arbeitszeit' },
+  'staffLoad.booked': { en: 'Booked', ru: 'Занято', cs: 'Obsazeno', pl: 'Zajęte', de: 'Gebucht' },
+  'staffLoad.load': { en: 'Load', ru: 'Загрузка', cs: 'Vytížení', pl: 'Obłożenie', de: 'Auslastung' },
+  'staffLoad.outside': { en: 'Outside the schedule', ru: 'Вне графика', cs: 'Mimo rozvrh', pl: 'Poza grafikiem', de: 'Außerhalb des Plans' },
+  'staffLoad.byWeekday': { en: 'Load by weekday', ru: 'Загрузка по дням недели', cs: 'Vytížení podle dnů', pl: 'Obłożenie wg dni tygodnia', de: 'Auslastung nach Wochentag' },
+  'staffLoad.byHour': { en: 'Load by hour', ru: 'Загрузка по часам', cs: 'Vytížení podle hodin', pl: 'Obłożenie wg godzin', de: 'Auslastung nach Stunde' },
   'finance.expenses': { en: 'Expenses', ru: 'Расходы', cs: 'Výdaje', pl: 'Wydatki', de: 'Ausgaben' },
   'finance.profit': { en: 'Profit', ru: 'Прибыль', cs: 'Zisk', pl: 'Zysk', de: 'Gewinn' },
   'finance.profit_margin': { en: 'Profit Margin', ru: 'Рентабельность', cs: 'Zisková marže', pl: 'Marża zysku', de: 'Gewinnmarge' },
@@ -4848,6 +6056,11 @@ const translations: Record<TranslationKey, Record<Locale, string>> = {
   'finance.payment_other': { en: 'Other', ru: 'Прочее', cs: 'Jiné', pl: 'Inne', de: 'Sonstige' },
   'finance.payments_volume': { en: 'Payments volume', ru: 'Объем платежей', cs: 'Objem plateb', pl: 'Wolumen płatności', de: 'Zahlungsvolumen' },
   'finance.completed': { en: 'completed', ru: 'завершено', cs: 'dokončeno', pl: 'zakończone', de: 'abgeschlossen' },
+  "finance.sum": {"en": "Amount", "ru": "Сумма", "cs": "Částka", "pl": "Kwota", "de": "Betrag"},
+  "finance.count": {"en": "Count", "ru": "Количество", "cs": "Počet", "pl": "Liczba", "de": "Anzahl"},
+  "finance.share": {"en": "Share", "ru": "Доля", "cs": "Podíl", "pl": "Udział", "de": "Anteil"},
+  "subscription.transaction.cancellation": {"en": "Cancellation", "ru": "Отмена", "cs": "Zrušení", "pl": "Anulowanie", "de": "Kündigung"},
+  "subscription.transaction.reactivation": {"en": "Reactivation", "ru": "Возобновление", "cs": "Obnovení", "pl": "Wznowienie", "de": "Reaktivierung"},
   'finance.total': { en: 'Total', ru: 'Итого', cs: 'Celkem', pl: 'Razem', de: 'Gesamt' },
   
   'subscription.title': { en: 'Subscription Management', ru: 'Управление подпиской', cs: 'Správa předplatného', pl: 'Zarządzanie subskrypcją', de: 'Abonnementverwaltung' },
@@ -4861,6 +6074,10 @@ const translations: Record<TranslationKey, Record<Locale, string>> = {
   'subscription.limit_exceeded': { en: 'Limit reached', ru: 'Лимит исчерпан', cs: 'Limit vyčerpán', pl: 'Limit wyczerpany', de: 'Limit erreicht' },
   'subscription.notRequired': { en: 'Subscription is not required for your role', ru: 'Подписка не требуется для вашей роли', cs: 'Předplatné není vyžadováno pro vaši roli', pl: 'Subskrypcja nie jest wymagana dla Twojej roli', de: 'Für Ihre Rolle ist kein Abonnement erforderlich' },
   'subscription.currentSubscription': { en: 'Current Subscription', ru: 'Текущая подписка', cs: 'Aktuální předplatné', pl: 'Obecna subskrypcja', de: 'Aktuelles Abonnement' },
+  'subscription.portal.open': { en: 'Card and payments', ru: 'Карта и платежи', cs: 'Karta a platby', pl: 'Karta i płatności', de: 'Karte und Zahlungen' },
+  'subscription.portal.noCard': { en: 'No card on file yet.', ru: 'Карта ещё не привязана.', cs: 'Zatím není uložena žádná karta.', pl: 'Nie zapisano jeszcze karty.', de: 'Noch keine Karte hinterlegt.' },
+  'subscription.portal.unavailable': { en: 'Card management is not available right now. Try again later.', ru: 'Управление картой сейчас недоступно. Попробуйте позже.', cs: 'Správa karty teď není dostupná. Zkuste to později.', pl: 'Zarządzanie kartą jest teraz niedostępne. Spróbuj później.', de: 'Die Kartenverwaltung ist gerade nicht verfügbar. Bitte später erneut versuchen.' },
+  'subscription.portal.failed': { en: 'Could not open card management', ru: 'Не удалось открыть управление картой', cs: 'Správu karty se nepodařilo otevřít', pl: 'Nie udało się otworzyć zarządzania kartą', de: 'Kartenverwaltung konnte nicht geöffnet werden' },
   'subscription.trialActive': { en: 'Trial period is active', ru: 'Пробный период активен', cs: 'Zkušební období je aktivní', pl: 'Okres próbny jest aktywny', de: 'Die Testphase ist aktiv' },
   'subscription.trialEnds': { en: 'Trial ends', ru: 'Пробный период заканчивается', cs: 'Zkušební období končí', pl: 'Okres próbny kończy się', de: 'Die Testphase endet am' },
   'subscription.availablePlans': { en: 'Available Plans', ru: 'Доступные тарифы', cs: 'Dostupné tarify', pl: 'Dostępne plany', de: 'Verfügbare Tarife' },
@@ -4896,6 +6113,7 @@ const translations: Record<TranslationKey, Record<Locale, string>> = {
   'subscription.cancellation_date': { en: 'Cancellation Date', ru: 'Дата отмены', cs: 'Datum zrušení', pl: 'Data anulowania', de: 'Kündigungsdatum' },
   'subscription.days_remaining': { en: '{days} left', ru: 'осталось {days}', cs: 'ještě {days}', pl: 'jeszcze {days}', de: 'noch {days}' },
   'subscription.trial_period': { en: 'Trial Period', ru: 'Пробный период', cs: 'Zkušební období', pl: 'Okres próbny', de: 'Testphase' },
+  'subscription.trialEnded': { en: 'Trial ended', ru: 'Пробный период закончился', cs: 'Zkušební období skončilo', pl: 'Okres próbny zakończony', de: 'Testphase beendet' },
   'subscription.trial_period_active': { en: 'Active', ru: 'Активен', cs: 'Aktivní', pl: 'Aktywny', de: 'Aktiv' },
   'subscription.period_ends': { en: 'Period Ends', ru: 'Период заканчивается', cs: 'Období končí', pl: 'Okres kończy się', de: 'Zeitraum endet' },
   'subscription.per_month': { en: '/ month', ru: ' / месяц', cs: ' / měsíc', pl: ' / miesiąc', de: ' / Monat' },
@@ -4947,6 +6165,24 @@ const translations: Record<TranslationKey, Record<Locale, string>> = {
   'loyalty.benefits': { en: 'Benefits', ru: 'Привилегии', cs: 'Výhody', pl: 'Korzyści', de: 'Vorteile' },
   'loyalty.color': { en: 'Color', ru: 'Цвет', cs: 'Barva', pl: 'Kolor', de: 'Farbe' },
   'loyalty.add_promotion': { en: 'Add Promotion', ru: 'Добавить акцию', cs: 'Přidat akci', pl: 'Dodaj promocję', de: 'Aktion hinzufügen' },
+  'loyalty.topClients': { en: 'Top clients', ru: 'Лучшие клиенты', cs: 'Nejlepší klienti', pl: 'Najlepsi klienci', de: 'Top-Kunden' },
+  'loyalty.client': { en: 'Client', ru: 'Клиент', cs: 'Klient', pl: 'Klient', de: 'Kunde' },
+  'loyalty.promotionEffect': { en: 'How promotions work', ru: 'Отдача от акций', cs: 'Účinnost akcí', pl: 'Skuteczność promocji', de: 'Wirkung der Aktionen' },
+  'loyalty.promotion': { en: 'Promotion', ru: 'Акция', cs: 'Akce', pl: 'Promocja', de: 'Aktion' },
+  'loyalty.usageCount': { en: 'Times used', ru: 'Применений', cs: 'Použito', pl: 'Użycia', de: 'Verwendet' },
+  'loyalty.uniqueClients': { en: 'Clients', ru: 'Клиентов', cs: 'Klientů', pl: 'Klientów', de: 'Kunden' },
+  'loyalty.pointsAwarded': { en: 'Points awarded', ru: 'Начислено баллов', cs: 'Přiděleno bodů', pl: 'Przyznane punkty', de: 'Vergebene Punkte' },
+  'export.formatDocument': { en: 'Document', ru: 'Документ', cs: 'Dokument', pl: 'Dokument', de: 'Dokument' },
+  'export.formatSpreadsheet': { en: 'Spreadsheet', ru: 'Таблица', cs: 'Tabulka', pl: 'Arkusz', de: 'Tabelle' },
+  'export.formatText': { en: 'Text file', ru: 'Текстовый файл', cs: 'Textový soubor', pl: 'Plik tekstowy', de: 'Textdatei' },
+  'export.formatPrint': { en: 'Print', ru: 'Печать', cs: 'Tisk', pl: 'Drukuj', de: 'Drucken' },
+  'loyalty.description': { en: 'Description', ru: 'Описание', cs: 'Popis', pl: 'Opis', de: 'Beschreibung' },
+  'loyalty.promotionClientId': { en: 'Client ID (optional, empty for all clients)', ru: 'ID клиента (необязательно, пусто — для всех клиентов)', cs: 'ID klienta (nepovinné, prázdné pro všechny klienty)', pl: 'ID klienta (opcjonalnie, puste — dla wszystkich klientów)', de: 'Kunden-ID (optional, leer für alle Kunden)' },
+  'loyalty.promotionServiceIds': { en: 'Service IDs (optional, comma-separated, empty for all services)', ru: 'ID услуг (необязательно, через запятую, пусто — для всех услуг)', cs: 'ID služeb (nepovinné, oddělené čárkou, prázdné pro všechny služby)', pl: 'ID usług (opcjonalnie, po przecinku, puste — dla wszystkich usług)', de: 'Leistungs-IDs (optional, durch Komma getrennt, leer für alle Leistungen)' },
+  'loyalty.clientId': { en: 'Client ID', ru: 'ID клиента', cs: 'ID klienta', pl: 'ID klienta', de: 'Kunden-ID' },
+  'loyalty.clientIdPlaceholder': { en: 'Enter the client ID', ru: 'Введите ID клиента', cs: 'Zadejte ID klienta', pl: 'Wpisz ID klienta', de: 'Kunden-ID eingeben' },
+  'loyalty.allTypes': { en: 'All', ru: 'Все', cs: 'Vše', pl: 'Wszystkie', de: 'Alle' },
+  'loyalty.enterClientId': { en: 'Enter a client ID to see their transactions', ru: 'Введите ID клиента, чтобы увидеть его операции', cs: 'Zadejte ID klienta a uvidíte jeho transakce', pl: 'Wpisz ID klienta, aby zobaczyć jego transakcje', de: 'Geben Sie eine Kunden-ID ein, um die Transaktionen zu sehen' },
   'loyalty.edit_promotion': { en: 'Edit Promotion', ru: 'Редактировать акцию', cs: 'Upravit akci', pl: 'Edytuj promocję', de: 'Aktion bearbeiten' },
   'loyalty.promotion_name': { en: 'Promotion Name', ru: 'Название акции', cs: 'Název akce', pl: 'Nazwa promocji', de: 'Name der Aktion' },
   'loyalty.promotion_type': { en: 'Promotion Type', ru: 'Тип акции', cs: 'Typ akce', pl: 'Typ promocji', de: 'Aktionstyp' },
@@ -4963,6 +6199,8 @@ const translations: Record<TranslationKey, Record<Locale, string>> = {
   'loyalty.for_specific_client': { en: 'For Specific Client', ru: 'Для конкретного клиента', cs: 'Pro konkrétního klienta', pl: 'Dla wybranego klienta', de: 'Für einen bestimmten Kunden' },
   'loyalty.client_balance': { en: 'Client Balance', ru: 'Баланс клиента', cs: 'Zůstatek klienta', pl: 'Saldo klienta', de: 'Kundensaldo' },
   'loyalty.points': { en: 'Points', ru: 'Баллы', cs: 'Body', pl: 'Punkty', de: 'Punkte' },
+  'clients.lastVisit': { en: 'Last visit', ru: 'Последний визит', cs: 'Poslední návštěva', pl: 'Ostatnia wizyta', de: 'Letzter Besuch' },
+  'clients.visitsCount': { en: 'Visits', ru: 'Визитов', cs: 'Návštěv', pl: 'Wizyt', de: 'Besuche' },
   'loyalty.stats.participants': { en: 'Total Participants', ru: 'Участников', cs: 'Účastníků celkem', pl: 'Łącznie uczestników', de: 'Teilnehmer gesamt' },
   'loyalty.stats.earned': { en: 'Points Earned', ru: 'Начислено баллов', cs: 'Získané body', pl: 'Zdobyte punkty', de: 'Gesammelte Punkte' },
   'loyalty.stats.spent': { en: 'Points Spent', ru: 'Списано баллов', cs: 'Utracené body', pl: 'Wykorzystane punkty', de: 'Eingelöste Punkte' },
@@ -4998,6 +6236,15 @@ const translations: Record<TranslationKey, Record<Locale, string>> = {
   'settings.calendar.off': {"en": "Turn off", "ru": "Отключить", "cs": "Vypnout", "pl": "Wyłącz", "de": "Ausschalten"},
   'settings.calendar.copy': {"en": "Add this address to your calendar (shown once)", "ru": "Добавьте этот адрес в календарь (показывается один раз)", "cs": "Přidejte tuto adresu do kalendáře (zobrazí se jen jednou)", "pl": "Dodaj ten adres do kalendarza (pokazany tylko raz)", "de": "Fügen Sie diese Adresse Ihrem Kalender hinzu (nur einmal angezeigt)"},
   'settings.calendar.failed': {"en": "Could not change the calendar link", "ru": "Не удалось изменить ссылку на календарь", "cs": "Odkaz na kalendář se nepodařilo změnit", "pl": "Nie udało się zmienić linku do kalendarza", "de": "Kalenderlink konnte nicht geändert werden"},
+  'settings.googleCalendar.title': {"en": "Google Calendar", "ru": "Google Календарь", "cs": "Google Kalendář", "pl": "Kalendarz Google", "de": "Google Kalender"},
+  'settings.googleCalendar.hint': {"en": "Your visits go into a separate “Xtrix” calendar in your Google account: service and time only, client names never go into it. Xtrix touches no other calendar.", "ru": "Ваши визиты попадают в отдельный календарь «Xtrix» в вашем аккаунте Google: только услуга и время, имена клиентов туда не попадают. Другие календари Xtrix не трогает.", "cs": "Vaše návštěvy se zapisují do samostatného kalendáře „Xtrix“ ve vašem účtu Google: jen služba a čas, jména klientů tam nejdou. Jiných kalendářů se Xtrix nedotkne.", "pl": "Twoje wizyty trafiają do osobnego kalendarza „Xtrix” na Twoim koncie Google: tylko usługa i godzina, imiona klientów tam nie trafiają. Innych kalendarzy Xtrix nie dotyka.", "de": "Ihre Termine landen in einem eigenen Kalender „Xtrix“ in Ihrem Google-Konto: nur Leistung und Uhrzeit, keine Kundennamen. Andere Kalender fasst Xtrix nicht an."},
+  'settings.googleCalendar.connect': {"en": "Connect Google Calendar", "ru": "Подключить Google Календарь", "cs": "Připojit Google Kalendář", "pl": "Połącz Kalendarz Google", "de": "Google Kalender verbinden"},
+  'settings.googleCalendar.disconnect': {"en": "Disconnect", "ru": "Отключить", "cs": "Odpojit", "pl": "Odłącz", "de": "Trennen"},
+  'settings.googleCalendar.since': {"en": "Connected since {date}", "ru": "Подключено с {date}", "cs": "Připojeno od {date}", "pl": "Połączono od {date}", "de": "Verbunden seit {date}"},
+  'settings.googleCalendar.revoked': {"en": "Google took back the access. Connect the calendar again.", "ru": "Google отозвал доступ. Подключите календарь заново.", "cs": "Google odebral přístup. Připojte kalendář znovu.", "pl": "Google cofnął dostęp. Połącz kalendarz ponownie.", "de": "Google hat den Zugriff entzogen. Verbinden Sie den Kalender erneut."},
+  'settings.googleCalendar.notConnected': {"en": "Google Calendar was not connected.", "ru": "Google Календарь не подключён.", "cs": "Google Kalendář nebyl připojen.", "pl": "Kalendarz Google nie został połączony.", "de": "Google Kalender wurde nicht verbunden."},
+  'settings.googleCalendar.failed': {"en": "Could not change the Google Calendar connection", "ru": "Не удалось изменить подключение Google Календаря", "cs": "Připojení Google Kalendáře se nepodařilo změnit", "pl": "Nie udało się zmienić połączenia z Kalendarzem Google", "de": "Die Verbindung mit Google Kalender konnte nicht geändert werden"},
+  'settings.googleCalendar.back': {"en": "Back to settings", "ru": "Назад в настройки", "cs": "Zpět do nastavení", "pl": "Powrót do ustawień", "de": "Zurück zu den Einstellungen"},
   'visits.repeat': {"en": "Repeat", "ru": "Повторять", "cs": "Opakovat", "pl": "Powtarzaj", "de": "Wiederholen"},
   'visits.repeatNone': {"en": "Don't repeat", "ru": "Не повторять", "cs": "Neopakovat", "pl": "Nie powtarzaj", "de": "Nicht wiederholen"},
   'visits.repeatWeekly': {"en": "Every week", "ru": "Каждую неделю", "cs": "Každý týden", "pl": "Co tydzień", "de": "Jede Woche"},
@@ -5005,6 +6252,11 @@ const translations: Record<TranslationKey, Record<Locale, string>> = {
   'visits.repeatDaily': {"en": "Every day", "ru": "Каждый день", "cs": "Každý den", "pl": "Codziennie", "de": "Jeden Tag"},
   'visits.repeatCount': {"en": "Visits in all", "ru": "Всего визитов", "cs": "Návštěv celkem", "pl": "Wizyt łącznie", "de": "Termine insgesamt"},
   'visits.inSeries': {"en": "This visit is part of a recurring series", "ru": "Визит из серии повторяющихся", "cs": "Návštěva je součástí opakované série", "pl": "Wizyta należy do serii cyklicznej", "de": "Dieser Termin gehört zu einer Serie"},
+  'visits.history.title': { en: 'History of changes', ru: 'История изменений', cs: 'Historie změn', pl: 'Historia zmian', de: 'Änderungsverlauf' },
+  'visits.history.empty': { en: 'No changes recorded yet', ru: 'Изменений пока нет', cs: 'Zatím žádné změny', pl: 'Brak zapisanych zmian', de: 'Noch keine Änderungen' },
+  'visits.history.byClient': { en: 'The client, by the booking link', ru: 'Клиент, по ссылке записи', cs: 'Klient, přes odkaz rezervace', pl: 'Klient, przez link rezerwacji', de: 'Kunde, über den Buchungslink' },
+  'visits.history.online': { en: 'The client, online booking', ru: 'Клиент, онлайн-запись', cs: 'Klient, online rezervace', pl: 'Klient, rezerwacja online', de: 'Kunde, Online-Buchung' },
+  'visits.history.someone': { en: 'Staff member', ru: 'Сотрудник', cs: 'Zaměstnanec', pl: 'Pracownik', de: 'Mitarbeiter' },
   'visits.cancelFollowing': {"en": "Cancel this and the following", "ru": "Отменить этот и следующие", "cs": "Zrušit tuto a následující", "pl": "Anuluj tę i następne", "de": "Diesen und die folgenden stornieren"},
   'visits.seriesSkipped': {"en": "Booked {booked}. These times were taken and skipped: {dates}", "ru": "Записано {booked}. Эти времена заняты и пропущены: {dates}", "cs": "Rezervováno {booked}. Tyto časy byly obsazené a vynechané: {dates}", "pl": "Zarezerwowano {booked}. Te terminy były zajęte i pominięte: {dates}", "de": "Gebucht: {booked}. Diese Zeiten waren belegt und wurden übersprungen: {dates}"},
   'common.days': { en: 'days', ru: 'дней', cs: 'dny', pl: 'dni', de: 'Tage' },
@@ -5013,6 +6265,7 @@ const translations: Record<TranslationKey, Record<Locale, string>> = {
   'common.required_field': { en: 'is a required field', ru: 'обязательное поле', cs: 'je povinné pole', pl: 'jest polem wymaganym', de: 'ist ein Pflichtfeld' },
   'common.error_saving': { en: 'Error saving', ru: 'Ошибка при сохранении', cs: 'Chyba při ukládání', pl: 'Błąd zapisu', de: 'Fehler beim Speichern' },
   'common.loadError': { en: 'Unable to load data', ru: 'Не удалось загрузить данные', cs: 'Data se nepodařilo načíst', pl: 'Nie udało się wczytać danych', de: 'Daten konnten nicht geladen werden' },
+  'common.noAccess': { en: "You don't have access to this section. Ask the salon owner if you need it.", ru: 'У вас нет доступа к этому разделу. Если он нужен, попросите владельца салона.', cs: 'K této sekci nemáte přístup. Pokud ho potřebujete, požádejte majitele salonu.', pl: 'Nie masz dostępu do tej sekcji. Jeśli go potrzebujesz, poproś właściciela salonu.', de: 'Sie haben keinen Zugriff auf diesen Bereich. Wenn Sie ihn brauchen, fragen Sie die Salonleitung.' },
   'common.retry': { en: 'Retry', ru: 'Повторить', cs: 'Zkusit znovu', pl: 'Spróbuj ponownie', de: 'Erneut versuchen' },
   'common.offline': { en: 'No internet connection', ru: 'Нет подключения к сети', cs: 'Bez připojení k internetu', pl: 'Brak połączenia z internetem', de: 'Keine Internetverbindung' },
 
@@ -5580,6 +6833,17 @@ const translations: Record<TranslationKey, Record<Locale, string>> = {
   'schedule.weekday.sat': { en: 'Saturday', ru: 'Суббота', cs: 'Sobota', pl: 'Sobota', de: 'Samstag' },
   'schedule.weekday.sun': { en: 'Sunday', ru: 'Воскресенье', cs: 'Neděle', pl: 'Niedziela', de: 'Sonntag' },
   'schedule.dayOff': { en: 'Day off', ru: 'Выходной', cs: 'Volno', pl: 'Dzień wolny', de: 'Frei' },
+  "schedule.copyDayOpen": {"en": "Copy to…", "ru": "Копировать на…", "cs": "Kopírovat na…", "pl": "Kopiuj na…", "de": "Kopieren nach…"},
+  "schedule.copyDayTo": {"en": "Copy {day} to", "ru": "Копировать {day} на", "cs": "Kopírovat {day} na", "pl": "Kopiuj {day} na", "de": "{day} kopieren nach"},
+  "schedule.copyWeekdays": {"en": "Weekdays", "ru": "Будни", "cs": "Pracovní dny", "pl": "Dni robocze", "de": "Werktage"},
+  "schedule.copyAllDays": {"en": "All days", "ru": "Все дни", "cs": "Všechny dny", "pl": "Wszystkie dni", "de": "Alle Tage"},
+  "schedule.copyDayHint": {"en": "Copying replaces the hours of the chosen days.", "ru": "Копирование заменяет часы выбранных дней.", "cs": "Kopírování nahradí hodiny vybraných dnů.", "pl": "Kopiowanie zastępuje godziny wybranych dni.", "de": "Das Kopieren ersetzt die Zeiten der gewählten Tage."},
+  "schedule.copy": {"en": "Copy", "ru": "Копировать", "cs": "Kopírovat", "pl": "Kopiuj", "de": "Kopieren"},
+  "schedule.copyWeekOpen": {"en": "Copy the week to masters…", "ru": "Копировать неделю мастерам…", "cs": "Kopírovat týden dalším…", "pl": "Kopiuj tydzień innym…", "de": "Woche an andere kopieren…"},
+  "schedule.copyWeekTo": {"en": "Copy this week to", "ru": "Копировать эту неделю", "cs": "Kopírovat tento týden pro", "pl": "Kopiuj ten tydzień dla", "de": "Diese Woche kopieren für"},
+  "schedule.copyWeekHint": {"en": "Replaces the whole week of the chosen masters; days off are copied too.", "ru": "Заменяет всю неделю выбранных мастеров, выходные тоже копируются.", "cs": "Nahradí celý týden vybraných; volné dny se kopírují také.", "pl": "Zastępuje cały tydzień wybranych osób; dni wolne też są kopiowane.", "de": "Ersetzt die ganze Woche der Gewählten; freie Tage werden mitkopiert."},
+  "schedule.copyWeek": {"en": "Copy the week", "ru": "Копировать неделю", "cs": "Kopírovat týden", "pl": "Kopiuj tydzień", "de": "Woche kopieren"},
+  "schedule.copied": {"en": "Hours copied.", "ru": "Часы скопированы.", "cs": "Hodiny zkopírovány.", "pl": "Godziny skopiowane.", "de": "Zeiten kopiert."},
   'schedule.addWindow': { en: 'Add hours', ru: 'Добавить часы', cs: 'Přidat hodiny', pl: 'Dodaj godziny', de: 'Zeiten hinzufügen' },
   'schedule.start': { en: 'Start', ru: 'Начало', cs: 'Začátek', pl: 'Początek', de: 'Beginn' },
   'schedule.end': { en: 'End', ru: 'Конец', cs: 'Konec', pl: 'Koniec', de: 'Ende' },
@@ -5591,6 +6855,7 @@ const translations: Record<TranslationKey, Record<Locale, string>> = {
   'schedule.error.bufferRange': { en: 'Buffers must be whole minutes from 0 to 1440.', ru: 'Буферы — целые минуты от 0 до 1440.', cs: 'Časové rezervy jsou celé minuty od 0 do 1440.', pl: 'Bufory muszą być pełnymi minutami od 0 do 1440.', de: 'Pufferzeiten müssen ganze Minuten von 0 bis 1440 sein.' },
   'schedule.error.horizonRange': { en: 'The horizon must be from 1 to 365 days.', ru: 'Горизонт должен быть от 1 до 365 дней.', cs: 'Horizont musí být 1 až 365 dní.', pl: 'Horyzont musi wynosić od 1 do 365 dni.', de: 'Der Zeitraum muss zwischen 1 und 365 Tagen liegen.' },
   'schedule.error.leadRange': { en: 'Lead time must be from 0 to 10080 minutes.', ru: 'Время до записи должно быть от 0 до 10080 минут.', cs: 'Čas před rezervací musí být 0 až 10080 minut.', pl: 'Czas wyprzedzenia musi wynosić od 0 do 10080 minut.', de: 'Die Vorlaufzeit muss zwischen 0 und 10080 Minuten liegen.' },
+  'schedule.error.cancelWindowRange': { en: 'The cancel window must be from 0 to 336 hours.', ru: 'Окно отмены — от 0 до 336 часов.', cs: 'Okno pro zrušení musí být 0 až 336 hodin.', pl: 'Okno anulowania musi wynosić od 0 do 336 godzin.', de: 'Das Stornofenster muss zwischen 0 und 336 Stunden liegen.' },
   'schedule.error.save': { en: 'Could not save the changes. Try again.', ru: 'Не удалось сохранить изменения. Попробуйте ещё раз.', cs: 'Změny se nepodařilo uložit. Zkuste to znovu.', pl: 'Nie udało się zapisać zmian. Spróbuj ponownie.', de: 'Die Änderungen konnten nicht gespeichert werden. Bitte versuchen Sie es erneut.' },
   'schedule.error.load': { en: 'Could not load the schedule.', ru: 'Не удалось загрузить график.', cs: 'Rozvrh se nepodařilo načíst.', pl: 'Nie udało się wczytać grafiku.', de: 'Der Dienstplan konnte nicht geladen werden.' },
   'schedule.exceptions.hint': { en: 'A day off or custom hours replace the weekly schedule for that date only.', ru: 'Выходной или свои часы заменяют недельный график только на эту дату.', cs: 'Volno nebo vlastní hodiny nahradí týdenní rozvrh pouze pro dané datum.', pl: 'Dzień wolny lub własne godziny zastępują grafik tygodniowy tylko dla danej daty.', de: 'Ein freier Tag oder eigene Zeiten ersetzen den Wochenplan nur für das jeweilige Datum.' },
@@ -5614,6 +6879,8 @@ const translations: Record<TranslationKey, Record<Locale, string>> = {
   'schedule.rules.horizonHint': { en: 'How far ahead clients can book', ru: 'На сколько дней вперёд можно записаться', cs: 'Jak daleko dopředu lze rezervovat', pl: 'Jak daleko naprzód można rezerwować', de: 'Wie weit im Voraus gebucht werden kann' },
   'schedule.rules.lead': { en: 'Minimum notice, minutes', ru: 'Минимум до записи, минут', cs: 'Minimální předstih, minuty', pl: 'Minimalne wyprzedzenie, minuty', de: 'Mindestvorlaufzeit, Minuten' },
   'schedule.rules.leadHint': { en: '0 means clients can book the next free slot', ru: '0 — можно записаться на ближайшее свободное время', cs: '0 znamená rezervaci nejbližšího volného termínu', pl: '0 oznacza, że klienci mogą zarezerwować najbliższy wolny termin', de: '0 bedeutet, dass Kunden den nächsten freien Termin buchen können' },
+  'schedule.rules.cancelWindow': { en: 'Online cancel and reschedule until, hours before', ru: 'Онлайн-отмена и перенос — за сколько часов', cs: 'Online zrušení a přeložení nejpozději, hodin předem', pl: 'Anulowanie i zmiana online najpóźniej, godzin przed', de: 'Online-Storno und -Umbuchung bis, Stunden vorher' },
+  'schedule.rules.cancelWindowHint': { en: 'Later the client has to contact you; 0 means until the visit starts', ru: 'Позже клиент связывается с вами; 0 — до начала визита', cs: 'Později vás klient musí kontaktovat; 0 znamená do začátku návštěvy', pl: 'Później klient musi się z Tobą skontaktować; 0 oznacza do rozpoczęcia wizyty', de: 'Danach muss sich der Kunde bei Ihnen melden; 0 bedeutet bis zum Terminbeginn' },
   'schedule.rules.readOnly': { en: 'Only the business owner can change these rules.', ru: 'Эти правила может менять только владелец бизнеса.', cs: 'Tato pravidla může měnit pouze majitel firmy.', pl: 'Te zasady może zmieniać tylko właściciel firmy.', de: 'Diese Regeln kann nur der Inhaber des Unternehmens ändern.' },
   'schedule.rules.save': { en: 'Save rules', ru: 'Сохранить правила', cs: 'Uložit pravidla', pl: 'Zapisz zasady', de: 'Regeln speichern' },
   'schedule.rules.saved': { en: 'Rules saved.', ru: 'Правила сохранены.', cs: 'Pravidla uložena.', pl: 'Zasady zapisane.', de: 'Regeln gespeichert.' },
@@ -5754,6 +7021,14 @@ const translations: Record<TranslationKey, Record<Locale, string>> = {
   'questionnaireEditor.type.single_choice': { en: 'One option', ru: 'Один вариант', cs: 'Jedna možnost', pl: 'Jedna opcja', de: 'Eine Option' },
   'questionnaireEditor.type.multi_choice': { en: 'Several options', ru: 'Несколько вариантов', cs: 'Několik možností', pl: 'Kilka opcji', de: 'Mehrere Optionen' },
   'questionnaireEditor.type.boolean': { en: 'Yes / no', ru: 'Да / нет', cs: 'Ano / ne', pl: 'Tak / nie', de: 'Ja / Nein' },
+  "questionnaireEditor.type.signature": {"en": "Signature", "ru": "Подпись", "cs": "Podpis", "pl": "Podpis", "de": "Unterschrift"},
+  "questionnairePage.signature.hint": {"en": "Sign with your finger or mouse.", "ru": "Распишитесь пальцем или мышью.", "cs": "Podepište se prstem nebo myší.", "pl": "Podpisz się palcem lub myszą.", "de": "Mit dem Finger oder der Maus unterschreiben."},
+  "questionnairePage.signature.clear": {"en": "Clear signature", "ru": "Стереть подпись", "cs": "Smazat podpis", "pl": "Wyczyść podpis", "de": "Unterschrift löschen"},
+  "questionnairePage.error.invalidSignature": {"en": "Sign again: the signature could not be read.", "ru": "Распишитесь ещё раз: подпись не прочиталась.", "cs": "Podepište se znovu: podpis se nepodařilo načíst.", "pl": "Podpisz się ponownie: nie udało się odczytać podpisu.", "de": "Bitte erneut unterschreiben: die Unterschrift war nicht lesbar."},
+  "questionnairePage.error.signatureTooLarge": {"en": "The signature is too large. Clear it and sign again.", "ru": "Подпись слишком большая. Сотрите её и распишитесь ещё раз.", "cs": "Podpis je příliš velký. Smažte ho a podepište se znovu.", "pl": "Podpis jest za duży. Wyczyść go i podpisz się ponownie.", "de": "Die Unterschrift ist zu groß. Bitte löschen und erneut unterschreiben."},
+  "questionnaireAnswers.signatureAlt": {"en": "Signature: {label}", "ru": "Подпись: {label}", "cs": "Podpis: {label}", "pl": "Podpis: {label}", "de": "Unterschrift: {label}"},
+  "questionnaireAnswers.downloadPdf": {"en": "Download PDF", "ru": "Скачать PDF", "cs": "Stáhnout PDF", "pl": "Pobierz PDF", "de": "PDF herunterladen"},
+  "questionnaireAnswers.pdfError": {"en": "Could not download the PDF. Try again.", "ru": "Не удалось скачать PDF. Попробуйте ещё раз.", "cs": "PDF se nepodařilo stáhnout. Zkuste to znovu.", "pl": "Nie udało się pobrać PDF. Spróbuj ponownie.", "de": "PDF konnte nicht heruntergeladen werden. Bitte erneut versuchen."},
   'questionnaireEditor.answerPlaceholder': { en: 'Guest answer', ru: 'Ответ гостя', cs: 'Odpověď hosta', pl: 'Odpowiedź gościa', de: 'Antwort des Gastes' },
   'questionnaireEditor.saveDraft': { en: 'Save draft', ru: 'Сохранить черновик', cs: 'Uložit koncept', pl: 'Zapisz wersję roboczą', de: 'Entwurf speichern' },
   'questionnaireEditor.publish': { en: 'Publish', ru: 'Опубликовать', cs: 'Publikovat', pl: 'Opublikuj', de: 'Veröffentlichen' },
@@ -5865,6 +7140,10 @@ const translations: Record<TranslationKey, Record<Locale, string>> = {
     de: 'Die Buchung konnte nicht bestätigt werden.',
   },
   'bookingManage.reschedule': { en: 'Reschedule', ru: 'Перенести', cs: 'Přeložit', pl: 'Zmień termin', de: 'Umbuchen' },
+  'reschedule.freeTimes': { en: 'Free times', ru: 'Свободное время', cs: 'Volné časy', pl: 'Wolne terminy', de: 'Freie Zeiten' },
+  'reschedule.freeDays': { en: 'Days with free times', ru: 'Дни со свободным временем', cs: 'Dny s volnými časy', pl: 'Dni z wolnymi terminami', de: 'Tage mit freien Zeiten' },
+  'reschedule.noSlots': { en: 'No free times in the next two weeks. You can type a time below or contact the salon.', ru: 'В ближайшие две недели свободного времени нет. Можно ввести время ниже или связаться с салоном.', cs: 'V příštích dvou týdnech nejsou volné časy. Čas můžete zadat níže nebo kontaktovat salon.', pl: 'W najbliższych dwóch tygodniach nie ma wolnych terminów. Możesz wpisać godzinę poniżej lub skontaktować się z salonem.', de: 'In den nächsten zwei Wochen gibt es keine freien Zeiten. Sie können unten eine Zeit eingeben oder den Salon kontaktieren.' },
+  'reschedule.slotsFailed': { en: 'The free times could not be loaded; you can still type a time below.', ru: 'Не удалось загрузить свободное время; время можно ввести ниже.', cs: 'Volné časy se nepodařilo načíst; čas můžete zadat níže.', pl: 'Nie udało się wczytać wolnych terminów; godzinę możesz wpisać poniżej.', de: 'Die freien Zeiten konnten nicht geladen werden; Sie können unten trotzdem eine Zeit eingeben.' },
   'bookingManage.rescheduleTitle': {
     en: 'Choose a new time',
     ru: 'Выберите новое время',
@@ -5923,18 +7202,32 @@ const translations: Record<TranslationKey, Record<Locale, string>> = {
     de: 'Die Buchung konnte nicht storniert werden.',
   },
   'bookingManage.cutoffNote': {
-    en: 'Online rescheduling and cancellation are available until 24 hours before the visit.',
-    ru: 'Онлайн-перенос и отмена доступны не позднее чем за 24 часа до визита.',
-    cs: 'Online přeložení a zrušení je možné nejpozději 24 hodin před návštěvou.',
-    pl: 'Zmiana terminu i anulowanie online są możliwe najpóźniej 24 godziny przed wizytą.',
-    de: 'Online-Umbuchung und -Stornierung sind bis spätestens 24 Stunden vor dem Termin möglich.',
+    en: 'Online rescheduling and cancellation are available until {hours} hours before the visit.',
+    ru: 'Онлайн-перенос и отмена доступны не позднее чем за {hours} ч до визита.',
+    cs: 'Online přeložení a zrušení je možné nejpozději {hours} h před návštěvou.',
+    pl: 'Zmiana terminu i anulowanie online są możliwe najpóźniej {hours} godz. przed wizytą.',
+    de: 'Online-Umbuchung und -Stornierung sind bis spätestens {hours} Std. vor dem Termin möglich.',
+  },
+  'bookingManage.cutoffNoteStart': {
+    en: 'Online rescheduling and cancellation are available until the visit starts.',
+    ru: 'Онлайн-перенос и отмена доступны до начала визита.',
+    cs: 'Online přeložení a zrušení je možné až do začátku návštěvy.',
+    pl: 'Zmiana terminu i anulowanie online są możliwe do rozpoczęcia wizyty.',
+    de: 'Online-Umbuchung und -Stornierung sind bis zum Terminbeginn möglich.',
   },
   'bookingManage.cutoffReached': {
-    en: 'Online rescheduling and cancellation are closed less than 24 hours before the visit. Contact the business.',
-    ru: 'Онлайн-перенос и отмена закрыты менее чем за 24 часа до визита. Свяжитесь с салоном.',
-    cs: 'Online přeložení a zrušení je uzavřeno méně než 24 hodin před návštěvou. Kontaktujte firmu.',
-    pl: 'Zmiana terminu i anulowanie online są zamknięte na mniej niż 24 godziny przed wizytą. Skontaktuj się z firmą.',
-    de: 'Online-Umbuchung und -Stornierung sind weniger als 24 Stunden vor dem Termin nicht mehr möglich. Bitte wenden Sie sich an das Unternehmen.',
+    en: 'Online rescheduling and cancellation are closed less than {hours} hours before the visit. Contact the business.',
+    ru: 'Онлайн-перенос и отмена закрыты менее чем за {hours} ч до визита. Свяжитесь с салоном.',
+    cs: 'Online přeložení a zrušení je uzavřeno méně než {hours} h před návštěvou. Kontaktujte firmu.',
+    pl: 'Zmiana terminu i anulowanie online są zamknięte na mniej niż {hours} godz. przed wizytą. Skontaktuj się z firmą.',
+    de: 'Online-Umbuchung und -Stornierung sind weniger als {hours} Std. vor dem Termin nicht mehr möglich. Bitte wenden Sie sich an das Unternehmen.',
+  },
+  'bookingManage.salonPaused': {
+    en: "The salon isn't taking online changes right now. To cancel or move your visit, contact the salon.",
+    ru: 'Салон сейчас не принимает изменения онлайн. Чтобы отменить или перенести визит, свяжитесь с салоном.',
+    cs: 'Salon teď nepřijímá změny online. Chcete-li návštěvu zrušit nebo přeložit, kontaktujte salon.',
+    pl: 'Salon nie przyjmuje teraz zmian online. Aby anulować lub przełożyć wizytę, skontaktuj się z salonem.',
+    de: 'Der Salon nimmt gerade keine Online-Änderungen an. Um den Termin abzusagen oder zu verschieben, wenden Sie sich an den Salon.',
   },
   'bookingManage.started': {
     en: 'This visit has already started.',
@@ -6068,6 +7361,7 @@ const translations: Record<TranslationKey, Record<Locale, string>> = {
   'features.visit_series': { en: 'Recurring visits', ru: 'Повторяющиеся записи', cs: 'Opakované návštěvy', pl: 'Wizyty cykliczne', de: 'Wiederkehrende Termine' },
   'features.resources': { en: 'Rooms and equipment', ru: 'Кабинеты и оборудование', cs: 'Místnosti a vybavení', pl: 'Gabinety i sprzęt', de: 'Räume und Ausstattung' },
   'features.group_classes': { en: 'Group classes', ru: 'Групповые занятия', cs: 'Skupinové lekce', pl: 'Zajęcia grupowe', de: 'Gruppenkurse' },
+  'features.questionnaire_reminder': { en: 'Questionnaire link in reminders', ru: 'Ссылка на анкету в напоминании', cs: 'Odkaz na dotazník v připomínce', pl: 'Link do kwestionariusza w przypomnieniu', de: 'Fragebogen-Link in der Erinnerung' },
   'business.tabs.label': { en: 'Business sections', ru: 'Разделы салона', cs: 'Sekce salonu', pl: 'Sekcje salonu', de: 'Salonbereiche' },
   'business.tabs.profile': { en: 'Profile', ru: 'Профиль', cs: 'Profil', pl: 'Profil', de: 'Profil' },
   'business.tabs.features': { en: 'Features', ru: 'Функции', cs: 'Funkce', pl: 'Funkcje', de: 'Funktionen' },
@@ -6273,6 +7567,83 @@ const translations: Record<TranslationKey, Record<Locale, string>> = {
   },
   'questionnairePage.version': { en: 'Version', ru: 'Версия', cs: 'Verze', pl: 'Wersja', de: 'Version' },
   'questionnairePage.validUntil': { en: 'Valid until', ru: 'Действует до', cs: 'Platný do', pl: 'Ważny do', de: 'Gültig bis' },
+  'questionnaireUploads.title': {
+    en: 'Files (optional)',
+    ru: 'Файлы (необязательно)',
+    cs: 'Soubory (nepovinné)',
+    pl: 'Pliki (opcjonalnie)',
+    de: 'Dateien (optional)',
+  },
+  'questionnaireUploads.hint': {
+    en: 'Photos or documents for the salon: images and PDF, at most 5 files of 10 MB each.',
+    ru: 'Фото или документы для салона: изображения и PDF, не больше 5 файлов по 10 МБ.',
+    cs: 'Fotky nebo dokumenty pro salon: obrázky a PDF, nejvýše 5 souborů po 10 MB.',
+    pl: 'Zdjęcia lub dokumenty dla salonu: obrazy i PDF, najwyżej 5 plików po 10 MB.',
+    de: 'Fotos oder Dokumente für den Salon: Bilder und PDF, höchstens 5 Dateien mit je 10 MB.',
+  },
+  'questionnaireUploads.pick': {
+    en: 'Attach files',
+    ru: 'Приложить файлы',
+    cs: 'Přiložit soubory',
+    pl: 'Dołącz pliki',
+    de: 'Dateien anhängen',
+  },
+  'questionnaireUploads.needConsent': {
+    en: 'Tick the consent above to attach files.',
+    ru: 'Чтобы приложить файлы, отметьте согласие выше.',
+    cs: 'Pro přiložení souborů zaškrtněte souhlas výše.',
+    pl: 'Aby dołączyć pliki, zaznacz zgodę powyżej.',
+    de: 'Bitte stimmen Sie oben zu, um Dateien anzuhängen.',
+  },
+  'questionnaireUploads.wrongType': {
+    en: 'only JPEG, PNG, WebP or PDF files can be attached.',
+    ru: 'можно приложить только JPEG, PNG, WebP или PDF.',
+    cs: 'lze přiložit jen JPEG, PNG, WebP nebo PDF.',
+    pl: 'można dołączyć tylko JPEG, PNG, WebP lub PDF.',
+    de: 'nur JPEG, PNG, WebP oder PDF können angehängt werden.',
+  },
+  'questionnaireUploads.tooLarge': {
+    en: 'a file can be up to 10 MB.',
+    ru: 'файл может быть не больше 10 МБ.',
+    cs: 'soubor může mít nejvýše 10 MB.',
+    pl: 'plik może mieć najwyżej 10 MB.',
+    de: 'eine Datei darf höchstens 10 MB groß sein.',
+  },
+  'questionnaireUploads.tooMany': {
+    en: 'At most 5 files can be attached.',
+    ru: 'Можно приложить не больше 5 файлов.',
+    cs: 'Lze přiložit nejvýše 5 souborů.',
+    pl: 'Można dołączyć najwyżej 5 plików.',
+    de: 'Es können höchstens 5 Dateien angehängt werden.',
+  },
+  'questionnaireUploads.uploading': {
+    en: 'Uploading…',
+    ru: 'Загружаем…',
+    cs: 'Nahráváme…',
+    pl: 'Przesyłanie…',
+    de: 'Wird hochgeladen…',
+  },
+  'questionnaireUploads.failed': {
+    en: 'The file could not be uploaded. Try again.',
+    ru: 'Файл не загрузился. Попробуйте ещё раз.',
+    cs: 'Soubor se nepodařilo nahrát. Zkuste to znovu.',
+    pl: 'Nie udało się przesłać pliku. Spróbuj ponownie.',
+    de: 'Die Datei konnte nicht hochgeladen werden. Bitte erneut versuchen.',
+  },
+  'questionnairePage.healthConsent': {
+    en: 'I agree that the salon processes the data from this questionnaire, including health data, to provide the service. I can withdraw this consent at any time by contacting the salon.',
+    ru: 'Даю согласие салону на обработку данных из этой анкеты, включая данные о здоровье, для оказания услуги. Согласие можно в любой момент отозвать, обратившись в салон.',
+    cs: 'Souhlasím, aby salon zpracoval údaje z tohoto dotazníku, včetně údajů o zdraví, pro poskytnutí služby. Souhlas mohu kdykoli odvolat u salonu.',
+    pl: 'Wyrażam zgodę na przetwarzanie przez salon danych z tej ankiety, w tym danych o zdrowiu, w celu wykonania usługi. Zgodę mogę w każdej chwili wycofać, kontaktując się z salonem.',
+    de: 'Ich willige ein, dass der Salon die Angaben aus diesem Fragebogen, einschließlich Gesundheitsdaten, zur Erbringung der Leistung verarbeitet. Ich kann diese Einwilligung jederzeit gegenüber dem Salon widerrufen.',
+  },
+  'questionnairePage.error.consentRequired': {
+    en: 'Tick the consent to send the questionnaire.',
+    ru: 'Чтобы отправить анкету, отметьте согласие.',
+    cs: 'Pro odeslání dotazníku zaškrtněte souhlas.',
+    pl: 'Aby wysłać ankietę, zaznacz zgodę.',
+    de: 'Bitte stimmen Sie zu, um den Fragebogen zu senden.',
+  },
   'questionnairePage.draftHint': {
     en: 'Answers are kept in this browser tab until you send them.',
     ru: 'Ответы сохраняются в этой вкладке браузера до отправки.',
@@ -7153,6 +8524,9 @@ const translations: Record<TranslationKey, Record<Locale, string>> = {
   "accounts.entryAmount": {"en": "Amount (− for outgoing)", "ru": "Сумма (− для расхода)", "cs": "Částka (− pro výdej)", "pl": "Kwota (− dla wypłaty)", "de": "Betrag (− für Ausgang)"},
   "accounts.reason": {"en": "Reason", "ru": "Причина", "cs": "Důvod", "pl": "Powód", "de": "Grund"},
   "accounts.record": {"en": "Record", "ru": "Записать", "cs": "Zapsat", "pl": "Zapisz", "de": "Erfassen"},
+  "accounts.openingDate": {"en": "Count from", "ru": "Считать с", "cs": "Počítat od", "pl": "Liczyć od", "de": "Zählen ab"},
+  "accounts.openingDateHint": {"en": "The balance starts on this day with the opening balance. Payments and expenses before this date are not counted.", "ru": "Остаток начинается в этот день с начального остатка. Оплаты и расходы до этой даты не учитываются.", "cs": "Zůstatek začíná tímto dnem počátečním zůstatkem. Platby a výdaje před tímto datem se nepočítají.", "pl": "Saldo zaczyna się tego dnia od salda początkowego. Płatności i wydatki sprzed tej daty nie są liczone.", "de": "Der Saldo beginnt an diesem Tag mit dem Anfangssaldo. Zahlungen und Ausgaben vor diesem Datum werden nicht gezählt."},
+  "accounts.since": {"en": "since {date}", "ru": "с {date}", "cs": "od {date}", "pl": "od {date}", "de": "seit {date}"},
   "accounts.openingBalance": {"en": "Opening balance", "ru": "Начальный остаток", "cs": "Počáteční zůstatek", "pl": "Saldo początkowe", "de": "Anfangssaldo"},
   "accounts.new": {"en": "New account", "ru": "Новый счёт", "cs": "Nový účet", "pl": "Nowe konto", "de": "Neues Konto"},
   "accounts.transfer": {"en": "Transfer", "ru": "Перевод", "cs": "Převod", "pl": "Przelew", "de": "Übertrag"},
@@ -7179,6 +8553,18 @@ const translations: Record<TranslationKey, Record<Locale, string>> = {
   "plan.save": {"en": "Save plan", "ru": "Сохранить план", "cs": "Uložit plán", "pl": "Zapisz plan", "de": "Plan speichern"},
   "plan.failed": {"en": "Could not save the plan", "ru": "Не удалось сохранить план", "cs": "Plán se nepodařilo uložit", "pl": "Nie udało się zapisać planu", "de": "Plan konnte nicht gespeichert werden"},
   "sources.title": {"en": "Where visits came from", "ru": "Откуда пришли визиты", "cs": "Odkud přišly návštěvy", "pl": "Skąd przyszły wizyty", "de": "Woher die Termine kamen"},
+  "funnel.title": {"en": "Online booking funnel", "ru": "Воронка онлайн-записи", "cs": "Trychtýř online rezervací", "pl": "Lejek rezerwacji online", "de": "Online-Buchungstrichter"},
+  "funnel.hint": {"en": "How many guests opened the booking page, picked a service, a time and booked. Counters only, nothing about the guest.", "ru": "Сколько гостей открыли страницу записи, выбрали услугу, время и записались. Только счётчики, ничего о самом госте.", "cs": "Kolik hostů otevřelo stránku rezervace, vybralo službu, čas a rezervovalo. Jen počty, nic o hostovi.", "pl": "Ilu gości otworzyło stronę rezerwacji, wybrało usługę, termin i zarezerwowało. Tylko liczniki, nic o gościu.", "de": "Wie viele Gäste die Buchungsseite geöffnet, eine Leistung und eine Zeit gewählt und gebucht haben. Nur Zähler, nichts über den Gast."},
+  "funnel.opened": {"en": "Opened the page", "ru": "Открыли страницу", "cs": "Otevřeli stránku", "pl": "Otworzyli stronę", "de": "Seite geöffnet"},
+  "funnel.service": {"en": "Picked a service", "ru": "Выбрали услугу", "cs": "Vybrali službu", "pl": "Wybrali usługę", "de": "Leistung gewählt"},
+  "funnel.time": {"en": "Picked a time", "ru": "Выбрали время", "cs": "Vybrali čas", "pl": "Wybrali termin", "de": "Zeit gewählt"},
+  "funnel.booked": {"en": "Booked", "ru": "Записались", "cs": "Rezervovali", "pl": "Zarezerwowali", "de": "Gebucht"},
+  "funnel.bySource": {"en": "Funnel by link source", "ru": "Воронка по источнику ссылки", "cs": "Trychtýř podle zdroje odkazu", "pl": "Lejek według źródła linku", "de": "Trichter nach Linkquelle"},
+  "funnel.byDay": {"en": "Funnel by day", "ru": "Воронка по дням", "cs": "Trychtýř po dnech", "pl": "Lejek według dni", "de": "Trichter nach Tagen"},
+  "funnel.source": {"en": "Source (utm_source)", "ru": "Источник (utm_source)", "cs": "Zdroj (utm_source)", "pl": "Źródło (utm_source)", "de": "Quelle (utm_source)"},
+  "funnel.day": {"en": "Day", "ru": "День", "cs": "Den", "pl": "Dzień", "de": "Tag"},
+  "funnel.direct": {"en": "Direct link", "ru": "Прямая ссылка", "cs": "Přímý odkaz", "pl": "Link bezpośredni", "de": "Direkter Link"},
+  "funnel.empty": {"en": "Nobody opened the booking page in these days yet.", "ru": "За эти дни страницу записи ещё никто не открывал.", "cs": "V těchto dnech zatím nikdo stránku rezervace neotevřel.", "pl": "W tych dniach nikt jeszcze nie otworzył strony rezerwacji.", "de": "In diesen Tagen hat noch niemand die Buchungsseite geöffnet."},
   "sources.tab": {"en": "Sources and plan", "ru": "Источники и план", "cs": "Zdroje a plán", "pl": "Źródła i plan", "de": "Quellen und Plan"},
   "sources.source": {"en": "Source", "ru": "Источник", "cs": "Zdroj", "pl": "Źródło", "de": "Quelle"},
   "sources.campaign": {"en": "Campaign (UTM)", "ru": "Кампания (UTM)", "cs": "Kampaň (UTM)", "pl": "Kampania (UTM)", "de": "Kampagne (UTM)"},
@@ -7191,6 +8577,7 @@ const translations: Record<TranslationKey, Record<Locale, string>> = {
   "sources.kind.staff": {"en": "Made in the CRM", "ru": "Заведено в CRM", "cs": "Zadáno v CRM", "pl": "Dodane w CRM", "de": "Im CRM angelegt"},
   "sources.kind.import": {"en": "Imported", "ru": "Импорт", "cs": "Import", "pl": "Import", "de": "Import"},
   "sources.kind.unknown": {"en": "Unknown", "ru": "Неизвестно", "cs": "Neznámé", "pl": "Nieznane", "de": "Unbekannt"},
+  "accounts.line.tip": {"en": "Tip for visit #{id}", "ru": "Чаевые за визит №{id}", "cs": "Spropitné k návštěvě č. {id}", "pl": "Napiwek za wizytę nr {id}", "de": "Trinkgeld zu Termin Nr. {id}"},
   "accounts.line.sale": {"en": "Product sale #{id}", "ru": "Продажа товара №{id}", "cs": "Prodej zboží č. {id}", "pl": "Sprzedaż produktu nr {id}", "de": "Produktverkauf Nr. {id}"},
   "stock.title": {"en": "Stock by location", "ru": "Склад по местам", "cs": "Sklad podle míst", "pl": "Magazyn według miejsc", "de": "Lager nach Orten"},
   "stock.hint": {"en": "The main location holds whatever the other locations do not. Receipts, transfers, counts and sales go to the journal.", "ru": "На основном складе — всё, что не лежит на других. Приходы, перемещения, пересчёты и продажи попадают в журнал.", "cs": "Na hlavním skladu je vše, co není na ostatních. Příjmy, přesuny, inventury a prodeje jdou do deníku.", "pl": "W głównym magazynie jest wszystko, czego nie ma w innych. Przyjęcia, przesunięcia, inwentaryzacje i sprzedaż trafiają do dziennika.", "de": "Im Hauptlager liegt alles, was nicht in anderen Lagern ist. Eingänge, Umlagerungen, Inventuren und Verkäufe kommen ins Journal."},
@@ -7220,6 +8607,8 @@ const translations: Record<TranslationKey, Record<Locale, string>> = {
   "stock.salePrice": {"en": "Sale price per unit (empty = product price)", "ru": "Цена продажи за единицу (пусто — цена товара)", "cs": "Prodejní cena za jednotku (prázdné = cena zboží)", "pl": "Cena sprzedaży za jednostkę (puste = cena produktu)", "de": "Verkaufspreis pro Einheit (leer = Produktpreis)"},
   "stock.supplier": {"en": "Supplier", "ru": "Поставщик", "cs": "Dodavatel", "pl": "Dostawca", "de": "Lieferant"},
   "stock.paymentMethod": {"en": "Payment method", "ru": "Способ оплаты", "cs": "Způsob platby", "pl": "Metoda płatności", "de": "Zahlungsart"},
+  "stock.specialist": {"en": "Counts for the master", "ru": "Засчитать мастеру", "cs": "Započítat mistrovi", "pl": "Zaliczyć mistrzowi", "de": "Dem Meister anrechnen"},
+  "stock.specialistNone": {"en": "Nobody", "ru": "Никому", "cs": "Nikomu", "pl": "Nikomu", "de": "Niemandem"},
   "stock.save": {"en": "Save", "ru": "Сохранить", "cs": "Uložit", "pl": "Zapisz", "de": "Speichern"},
   "stock.sales": {"en": "Sales", "ru": "Продажи", "cs": "Prodeje", "pl": "Sprzedaż", "de": "Verkäufe"},
   "stock.void": {"en": "Void", "ru": "Отменить", "cs": "Zrušit", "pl": "Anuluj", "de": "Stornieren"},
@@ -7266,6 +8655,8 @@ const translations: Record<TranslationKey, Record<Locale, string>> = {
   "roles.remove": {"en": "Remove", "ru": "Удалить", "cs": "Odebrat", "pl": "Usuń", "de": "Entfernen"},
   "roles.hideContacts": {"en": "Hide phone and e-mail", "ru": "Скрыть телефон и почту", "cs": "Skrýt telefon a e-mail", "pl": "Ukryj telefon i e-mail", "de": "Telefon und E-Mail verbergen"},
   "roles.hideAmounts": {"en": "Hide amounts", "ru": "Скрыть суммы", "cs": "Skrýt částky", "pl": "Ukryj kwoty", "de": "Beträge verbergen"},
+  "roles.contactsHidden": {"en": "Phone and e-mail hidden", "ru": "Телефон и почта скрыты", "cs": "Telefon a e-mail skryté", "pl": "Telefon i e-mail ukryte", "de": "Telefon und E-Mail verborgen"},
+  "roles.amountsHidden": {"en": "Amounts hidden", "ru": "Суммы скрыты", "cs": "Částky skryté", "pl": "Kwoty ukryte", "de": "Beträge verborgen"},
   "roles.saveFailed": {"en": "Could not save the role", "ru": "Не удалось сохранить роль", "cs": "Roli se nepodařilo uložit", "pl": "Nie udało się zapisać roli", "de": "Die Rolle konnte nicht gespeichert werden"},
   "roles.confirmRemove": {"en": "Remove the role {name}?", "ru": "Удалить роль {name}?", "cs": "Odebrat roli {name}?", "pl": "Usunąć rolę {name}?", "de": "Rolle {name} entfernen?"},
   "business.owners.title": {"en": "Owners", "ru": "Владельцы", "cs": "Majitelé", "pl": "Właściciele", "de": "Inhaber"},
@@ -7356,6 +8747,16 @@ const translations: Record<TranslationKey, Record<Locale, string>> = {
   "platform.demo": {"en": "demo", "ru": "демо", "cs": "demo", "pl": "demo", "de": "Demo"},
   "platform.visitsTotal": {"en": "{n} visits all-time", "ru": "{n} визитов за всё время", "cs": "{n} návštěv celkem", "pl": "{n} wizyt łącznie", "de": "{n} Termine insgesamt"},
   "platform.filesCount": {"en": "{n} files", "ru": "{n} файлов", "cs": "{n} souborů", "pl": "{n} plików", "de": "{n} Dateien"},
+  "platform.growth.title": {"en": "Growth", "ru": "Рост", "cs": "Růst", "pl": "Wzrost", "de": "Wachstum"},
+  "platform.growth.signups": {"en": "New salons", "ru": "Новые салоны", "cs": "Nové salony", "pl": "Nowe salony", "de": "Neue Salons"},
+  "platform.growth.trials": {"en": "Trials started", "ru": "Начали пробный", "cs": "Zahájené zkušební", "pl": "Rozpoczęte okresy próbne", "de": "Gestartete Testphasen"},
+  "platform.growth.conversion": {"en": "Trial → paid", "ru": "Пробный → платный", "cs": "Zkušební → placené", "pl": "Próbny → płatny", "de": "Test → bezahlt"},
+  "platform.growth.of": {"en": "{n} of {total}", "ru": "{n} из {total}", "cs": "{n} z {total}", "pl": "{n} z {total}", "de": "{n} von {total}"},
+  "platform.growth.paying": {"en": "Paying now", "ru": "Платят сейчас", "cs": "Platí nyní", "pl": "Płacą teraz", "de": "Zahlen jetzt"},
+  "platform.growth.churn": {"en": "Churn", "ru": "Отток", "cs": "Odchod", "pl": "Odpływ", "de": "Abwanderung"},
+  "platform.growth.revenue": {"en": "Subscription revenue", "ru": "Выручка подписок", "cs": "Tržby z předplatného", "pl": "Przychód z subskrypcji", "de": "Abo-Umsatz"},
+  "platform.growth.byDay": {"en": "New salons by day", "ru": "Новые салоны по дням", "cs": "Nové salony po dnech", "pl": "Nowe salony według dni", "de": "Neue Salons pro Tag"},
+  "platform.growth.hint": {"en": "New salons leave out demo salons. Trial → paid: of the trials that ended in the period, how many owners pay. Churn: owners whose paid plan ended in the period and who pay no more. Revenue is per currency, never converted.", "ru": "Новые салоны — без демо. «Пробный → платный»: из пробных, закончившихся за период, сколько владельцев платят. Отток: владельцы, чья платная подписка закончилась за период и больше не платят. Выручка — в своей валюте, без пересчёта.", "cs": "Nové salony bez demo salonů. „Zkušební → placené“: kolik majitelů ze zkušebních období ukončených v období platí. Odchod: majitelé, jejichž placené předplatné v období skončilo a už neplatí. Tržby v původní měně, bez přepočtu.", "pl": "Nowe salony bez salonów demo. „Próbny → płatny”: ilu właścicieli z okresów próbnych zakończonych w tym okresie płaci. Odpływ: właściciele, których płatna subskrypcja skończyła się w tym okresie i już nie płacą. Przychód w swojej walucie, bez przeliczania.", "de": "Neue Salons ohne Demo-Salons. „Test → bezahlt“: wie viele Inhaber aus im Zeitraum beendeten Testphasen zahlen. Abwanderung: Inhaber, deren bezahltes Abo im Zeitraum endete und die nicht mehr zahlen. Umsatz pro Währung, ohne Umrechnung."},
   "nav.platform": {"en": "Platform", "ru": "Платформа", "cs": "Platforma", "pl": "Platforma", "de": "Plattform"},
   'audit.title': { en: 'Action log', ru: 'Журнал действий', cs: 'Protokol akcí', pl: 'Dziennik działań', de: 'Aktionsprotokoll' },
   'audit.description': {
@@ -7378,15 +8779,8 @@ const translations: Record<TranslationKey, Record<Locale, string>> = {
   'audit.allActions': { en: 'All actions', ru: 'Все действия', cs: 'Všechny akce', pl: 'Wszystkie akcje', de: 'Alle Aktionen' },
   'audit.entity': { en: 'Record type', ru: 'Тип записи', cs: 'Typ záznamu', pl: 'Typ rekordu', de: 'Datensatztyp' },
   'audit.allEntities': { en: 'All records', ru: 'Все записи', cs: 'Všechny záznamy', pl: 'Wszystkie rekordy', de: 'Alle Datensätze' },
-  'audit.actor': { en: 'Actor (user ID)', ru: 'Автор (ID пользователя)', cs: 'Autor (ID uživatele)', pl: 'Autor (ID użytkownika)', de: 'Urheber (Benutzer-ID)' },
-  'audit.actorPlaceholder': { en: 'User ID', ru: 'ID пользователя', cs: 'ID uživatele', pl: 'ID użytkownika', de: 'Benutzer-ID' },
-  'audit.actorInvalid': {
-    en: 'Enter a numeric user ID.',
-    ru: 'Введите числовой ID пользователя.',
-    cs: 'Zadejte číselné ID uživatele.',
-    pl: 'Wpisz numeryczne ID użytkownika.',
-    de: 'Geben Sie eine numerische Benutzer-ID ein.',
-  },
+  'audit.actor': { en: 'Actor', ru: 'Автор', cs: 'Autor', pl: 'Autor', de: 'Urheber' },
+  'audit.allActors': { en: 'Everyone', ru: 'Все', cs: 'Všichni', pl: 'Wszyscy', de: 'Alle' },
   'audit.dateFrom': { en: 'From date', ru: 'С даты', cs: 'Od data', pl: 'Od daty', de: 'Ab Datum' },
   'audit.dateTo': { en: 'To date', ru: 'По дату', cs: 'Do data', pl: 'Do daty', de: 'Bis Datum' },
   'audit.dateRangeInvalid': {
@@ -7433,6 +8827,7 @@ const translations: Record<TranslationKey, Record<Locale, string>> = {
   'audit.action.visitUpdated': { en: 'Visit updated', ru: 'Визит изменён', cs: 'Návštěva upravena', pl: 'Wizyta zmieniona', de: 'Termin geändert' },
   'audit.action.visitMoved': { en: 'Visit moved', ru: 'Визит перенесён', cs: 'Návštěva přesunuta', pl: 'Wizyta przeniesiona', de: 'Termin verschoben' },
   'audit.action.visitCancelled': { en: 'Visit cancelled', ru: 'Визит отменён', cs: 'Návštěva zrušena', pl: 'Wizyta anulowana', de: 'Termin storniert' },
+  'audit.action.visitRescheduled': { en: 'Visit moved by the client', ru: 'Визит перенесён клиентом', cs: 'Návštěvu přesunul klient', pl: 'Wizyta przeniesiona przez klienta', de: 'Termin vom Kunden verschoben' },
   'audit.action.paymentPaid': { en: 'Payment received', ru: 'Платёж получен', cs: 'Platba přijata', pl: 'Płatność przyjęta', de: 'Zahlung erhalten' },
   'audit.action.paymentFailed': { en: 'Payment failed', ru: 'Платёж не прошёл', cs: 'Platba selhala', pl: 'Płatność nie powiodła się', de: 'Zahlung fehlgeschlagen' },
   'audit.action.paymentRefunded': { en: 'Refund issued', ru: 'Возврат выполнен', cs: 'Vrácení provedeno', pl: 'Zwrot zrealizowany', de: 'Rückerstattung erfolgt' },
@@ -7486,6 +8881,13 @@ const translations: Record<TranslationKey, Record<Locale, string>> = {
   'audit.field.version': { en: 'Version', ru: 'Версия', cs: 'Verze', pl: 'Wersja', de: 'Version' },
   'audit.field.fieldsCount': { en: 'Field count', ru: 'Количество полей', cs: 'Počet polí', pl: 'Liczba pól', de: 'Anzahl der Felder' },
   'audit.field.answeredCount': { en: 'Answered count', ru: 'Количество ответов', cs: 'Počet odpovědí', pl: 'Liczba odpowiedzi', de: 'Anzahl der Antworten' },
+  "audit.action.questionnaireViewed": {"en": "Questionnaire answers opened", "ru": "Открыты ответы анкеты", "cs": "Otevřeny odpovědi dotazníku", "pl": "Otwarto odpowiedzi ankiety", "de": "Fragebogenantworten geöffnet"},
+  "audit.action.questionnaireDownloaded": {"en": "Questionnaire file downloaded", "ru": "Скачан файл анкеты", "cs": "Stažen soubor dotazníku", "pl": "Pobrano plik ankiety", "de": "Fragebogendatei heruntergeladen"},
+  "audit.field.visitId": {"en": "Visit", "ru": "Визит", "cs": "Návštěva", "pl": "Wizyta", "de": "Termin"},
+  "audit.field.file": {"en": "File", "ru": "Файл", "cs": "Soubor", "pl": "Plik", "de": "Datei"},
+  "audit.field.attachmentId": {"en": "Attachment", "ru": "Вложение", "cs": "Příloha", "pl": "Załącznik", "de": "Anhang"},
+  "audit.value.filePdf": {"en": "PDF of the answers", "ru": "PDF с ответами", "cs": "PDF s odpověďmi", "pl": "PDF z odpowiedziami", "de": "PDF mit den Antworten"},
+  "audit.value.fileAttachment": {"en": "Attached file", "ru": "Приложенный файл", "cs": "Přiložený soubor", "pl": "Załączony plik", "de": "Angehängte Datei"},
   'audit.field.photoUrl': { en: 'Photo', ru: 'Фотография', cs: 'Fotografie', pl: 'Zdjęcie', de: 'Foto' },
   'audit.field.note': { en: 'Note', ru: 'Заметка', cs: 'Poznámka', pl: 'Notatka', de: 'Notiz' },
   'audit.action.visitDeleted': { en: 'Visit deleted', ru: 'Визит удалён', cs: 'Návštěva smazána', pl: 'Wizyta usunięta', de: 'Termin gelöscht' },
@@ -7529,6 +8931,17 @@ const translations: Record<TranslationKey, Record<Locale, string>> = {
   'audit.value.manualRefund': { en: 'Manual refund', ru: 'Ручной возврат', cs: 'Ruční vrácení', pl: 'Zwrot ręczny', de: 'Manuelle Rückerstattung' },
   'audit.value.refundDue': { en: 'Refund due', ru: 'Нужен возврат', cs: 'Nutné vrácení', pl: 'Wymagany zwrot', de: 'Rückerstattung fällig' },
   'audit.value.retained': { en: 'Kept', ru: 'Оставлена', cs: 'Ponechána', pl: 'Zatrzymana', de: 'Einbehalten' },
+  'audit.action.visitTipChanged': {"en": "Tip changed", "ru": "Чаевые изменены", "cs": "Spropitné změněno", "pl": "Napiwek zmieniony", "de": "Trinkgeld geändert"},
+  'audit.action.clientErased': {"en": "Client data erased", "ru": "Данные клиента удалены", "cs": "Údaje klienta vymazány", "pl": "Dane klienta usunięte", "de": "Kundendaten gelöscht"},
+  'audit.action.ownerAdded': {"en": "Co-owner added", "ru": "Совладелец добавлен", "cs": "Spoluvlastník přidán", "pl": "Współwłaściciel dodany", "de": "Mitinhaber hinzugefügt"},
+  'audit.action.ownerRemoved': {"en": "Co-owner removed", "ru": "Совладелец удалён", "cs": "Spoluvlastník odebrán", "pl": "Współwłaściciel usunięty", "de": "Mitinhaber entfernt"},
+  'audit.action.superOwnerChanged': {"en": "Main owner changed", "ru": "Главный владелец сменился", "cs": "Hlavní vlastník změněn", "pl": "Główny właściciel zmieniony", "de": "Hauptinhaber geändert"},
+  'audit.field.tipAmount': {"en": "Tip", "ru": "Чаевые", "cs": "Spropitné", "pl": "Napiwek", "de": "Trinkgeld"},
+  'audit.field.contacts': {"en": "Contacts", "ru": "Контакты", "cs": "Kontakty", "pl": "Kontakty", "de": "Kontakte"},
+  'audit.field.anonymised': {"en": "Anonymised", "ru": "Обезличен", "cs": "Anonymizováno", "pl": "Zanonimizowano", "de": "Anonymisiert"},
+  'audit.field.filesRemoved': {"en": "Files removed", "ru": "Удалено файлов", "cs": "Odstraněno souborů", "pl": "Usunięte pliki", "de": "Entfernte Dateien"},
+  'audit.field.ownerUserId': {"en": "Owner", "ru": "Владелец", "cs": "Vlastník", "pl": "Właściciel", "de": "Inhaber"},
+  'audit.field.previousOwnerUserId': {"en": "Previous owner", "ru": "Прежний владелец", "cs": "Předchozí vlastník", "pl": "Poprzedni właściciel", "de": "Vorheriger Inhaber"},
   'nav.import': { en: 'Import', ru: 'Импорт', cs: 'Import', pl: 'Import', de: 'Import' },
   'importWizard.title': {
     en: 'Import clients and visit history',
@@ -7616,6 +9029,13 @@ const translations: Record<TranslationKey, Record<Locale, string>> = {
   'importWizard.target.visitPrice': { en: 'Price', ru: 'Цена', cs: 'Cena', pl: 'Cena', de: 'Preis' },
   'importWizard.target.visitStatus': { en: 'Visit status', ru: 'Статус визита', cs: 'Stav návštěvy', pl: 'Status wizyty', de: 'Terminstatus' },
   'importWizard.target.visitPaymentMethod': { en: 'Payment method', ru: 'Способ оплаты', cs: 'Způsob platby', pl: 'Metoda płatności', de: 'Zahlungsmethode' },
+  'importWizard.target.visitDuration': { en: 'Duration', ru: 'Длительность', cs: 'Délka', pl: 'Czas trwania', de: 'Dauer' },
+  'importWizard.target.lastName': { en: 'Surname', ru: 'Фамилия', cs: 'Příjmení', pl: 'Nazwisko', de: 'Nachname' },
+  'importWizard.target.clientTags': { en: 'Tags', ru: 'Теги', cs: 'Štítky', pl: 'Tagi', de: 'Tags' },
+  'importWizard.error.invalidTag': { en: 'Invalid tag', ru: 'Недопустимый тег', cs: 'Neplatný štítek', pl: 'Nieprawidłowy tag', de: 'Ungültiger Tag' },
+  'importWizard.error.tooManyTags': { en: 'Too many tags (at most 20 per client)', ru: 'Слишком много тегов (не больше 20 у клиента)', cs: 'Příliš mnoho štítků (nejvýše 20 u klienta)', pl: 'Za dużo tagów (najwyżej 20 na klienta)', de: 'Zu viele Tags (höchstens 20 pro Kunde)' },
+  'importWizard.target.clientNote': { en: 'Note about the client', ru: 'Заметка о клиенте', cs: 'Poznámka ke klientovi', pl: 'Notatka o kliencie', de: 'Notiz zum Kunden' },
+  'importWizard.target.visitNote': { en: 'Visit comment', ru: 'Комментарий визита', cs: 'Poznámka k návštěvě', pl: 'Komentarz do wizyty', de: 'Kommentar zum Termin' },
   'importWizard.duplicatePolicy': {
     en: 'If the phone or email already exists',
     ru: 'Если телефон или email уже существует',
@@ -7726,6 +9146,8 @@ const translations: Record<TranslationKey, Record<Locale, string>> = {
   'importWizard.downloadReport': { en: 'Download CSV report', ru: 'Скачать CSV-отчёт', cs: 'Stáhnout CSV report', pl: 'Pobierz raport CSV', de: 'CSV-Bericht herunterladen' },
   'importWizard.downloading': { en: 'Downloading...', ru: 'Скачиваем...', cs: 'Stahuji...', pl: 'Pobieranie...', de: 'Wird heruntergeladen...' },
   'importWizard.reportError': { en: 'Could not download the report.', ru: 'Не удалось скачать отчёт.', cs: 'Report se nepodařilo stáhnout.', pl: 'Nie udało się pobrać raportu.', de: 'Der Bericht konnte nicht heruntergeladen werden.' },
+  'importWizard.skipLosesVisits': { en: 'With "Skip the row", visits of clients who are already in Xtrix will not be imported. To add their history, choose "Update the existing client".', ru: 'При «Пропустить строку» визиты клиентов, которые уже есть в Xtrix, не загрузятся. Чтобы добавить их историю, выберите «Обновить существующего клиента».', cs: 'Při „Přeskočit řádek“ se návštěvy klientů, kteří už v Xtrixu jsou, nenahrají. Chcete-li přidat jejich historii, zvolte „Aktualizovat stávajícího klienta“.', pl: 'Przy „Pomiń wiersz” wizyty klientów, którzy są już w Xtrix, nie zostaną zaimportowane. Aby dodać ich historię, wybierz „Zaktualizuj istniejącego klienta”.', de: 'Bei „Zeile überspringen“ werden Termine von Kunden, die schon in Xtrix sind, nicht importiert. Um ihren Verlauf zu übernehmen, wählen Sie „Vorhandenen Kunden aktualisieren“.' },
+  'importWizard.visitExists': { en: 'visit already in Xtrix, not added again', ru: 'визит уже есть в Xtrix, повторно не добавится', cs: 'návštěva už v Xtrixu je, znovu se nepřidá', pl: 'wizyta jest już w Xtrix, nie zostanie dodana ponownie', de: 'Termin ist schon in Xtrix, wird nicht erneut angelegt' },
   'importWizard.createsService': { en: 'new service will be created', ru: 'будет создана новая услуга', cs: 'bude vytvořena nová služba', pl: 'zostanie utworzona nowa usługa', de: 'neue Leistung wird angelegt' },
   'importWizard.timezoneHint': { en: 'Dates use {timezone}', ru: 'Даты читаются в {timezone}', cs: 'Datumy se čtou v {timezone}', pl: 'Daty są odczytywane w strefie {timezone}', de: 'Datumsangaben werden in {timezone} gelesen' },
   'importWizard.currencyHint': { en: 'Prices are saved in {currency}', ru: 'Цены сохраняются в {currency}', cs: 'Ceny se ukládají v {currency}', pl: 'Ceny są zapisywane w walucie {currency}', de: 'Preise werden in {currency} gespeichert' },
@@ -7743,6 +9165,9 @@ const translations: Record<TranslationKey, Record<Locale, string>> = {
   'importWizard.error.invalidDate': { en: 'Invalid date', ru: 'Неверная дата', cs: 'Neplatné datum', pl: 'Nieprawidłowa data', de: 'Ungültiges Datum' },
   'importWizard.error.invalidChoice': { en: 'Unknown value', ru: 'Неизвестное значение', cs: 'Neznámá hodnota', pl: 'Nieznana wartość', de: 'Unbekannter Wert' },
   'importWizard.error.invalidPrice': { en: 'Invalid price', ru: 'Неверная цена', cs: 'Neplatná cena', pl: 'Nieprawidłowa cena', de: 'Ungültiger Preis' },
+  'importWizard.error.invalidDuration': { en: 'Invalid duration', ru: 'Неверная длительность', cs: 'Neplatná délka', pl: 'Nieprawidłowy czas trwania', de: 'Ungültige Dauer' },
+  'importWizard.error.tooManyServices': { en: 'Too many services in one visit (at most 20)', ru: 'Слишком много услуг в одном визите (не больше 20)', cs: 'Příliš mnoho služeb v jedné návštěvě (nejvýše 20)', pl: 'Za dużo usług w jednej wizycie (maks. 20)', de: 'Zu viele Leistungen in einem Termin (höchstens 20)' },
+  'importWizard.minutes': { en: '{minutes} min', ru: '{minutes} мин', cs: '{minutes} min', pl: '{minutes} min', de: '{minutes} Min.' },
   'importWizard.error.ambiguousMatch': {
     en: 'Several clients match this phone or email',
     ru: 'Несколько клиентов совпадают по телефону или email',
@@ -7900,6 +9325,21 @@ const translations: Record<TranslationKey, Record<Locale, string>> = {
   'visitor.cabinet': {"en":"My account","ru":"Мой кабинет","cs":"Můj účet", "pl": "Moje konto", "de": "Mein Konto"},
   'visitor.nav.visits': {"en":"Visits","ru":"Визиты","cs":"Návštěvy", "pl": "Wizyty", "de": "Termine"},
   'visitor.nav.profile': {"en":"Profile","ru":"Профиль","cs":"Profil", "pl": "Profil", "de": "Profil"},
+  "visitor.nav.wallet": {"en": "Points and certificates", "ru": "Бонусы и сертификаты", "cs": "Body a poukazy", "pl": "Punkty i bony", "de": "Punkte und Gutscheine"},
+  "visitor.wallet.title": {"en": "Points and certificates", "ru": "Бонусы и сертификаты", "cs": "Body a poukazy", "pl": "Punkty i bony", "de": "Punkte und Gutscheine"},
+  "visitor.wallet.empty": {"en": "No points or certificates yet.", "ru": "Пока нет ни бонусов, ни сертификатов.", "cs": "Zatím žádné body ani poukazy.", "pl": "Na razie brak punktów i bonów.", "de": "Noch keine Punkte oder Gutscheine."},
+  "visitor.wallet.points": {"en": "Points: {value}", "ru": "Баллы: {value}", "cs": "Body: {value}", "pl": "Punkty: {value}", "de": "Punkte: {value}"},
+  "visitor.wallet.cashback": {"en": "Cashback: {value}", "ru": "Кешбэк: {value}", "cs": "Cashback: {value}", "pl": "Cashback: {value}", "de": "Cashback: {value}"},
+  "visitor.wallet.level": {"en": "Level: {value}", "ru": "Уровень: {value}", "cs": "Úroveň: {value}", "pl": "Poziom: {value}", "de": "Stufe: {value}"},
+  "visitor.wallet.moneyLeft": {"en": "{left} of {total}", "ru": "{left} из {total}", "cs": "{left} z {total}", "pl": "{left} z {total}", "de": "{left} von {total}"},
+  "visitor.wallet.visitsLeft": {"en": "{left} of {total} visits", "ru": "{left} из {total} визитов", "cs": "{left} z {total} návštěv", "pl": "{left} z {total} wizyt", "de": "{left} von {total} Besuchen"},
+  "visitor.wallet.validUntil": {"en": "Valid until {date}", "ru": "Действует до {date}", "cs": "Platí do {date}", "pl": "Ważny do {date}", "de": "Gültig bis {date}"},
+  "visitor.wallet.code": {"en": "Code ending …{last4}", "ru": "Код на …{last4}", "cs": "Kód končící …{last4}", "pl": "Kod kończący się …{last4}", "de": "Code endet auf …{last4}"},
+  "visitor.wallet.boughtFor": {"en": "Bought as a gift for {name}", "ru": "Куплен в подарок: {name}", "cs": "Zakoupeno jako dárek pro: {name}", "pl": "Kupiony w prezencie dla: {name}", "de": "Als Geschenk gekauft für: {name}"},
+  "visitor.wallet.active": {"en": "Active", "ru": "Действует", "cs": "Platný", "pl": "Aktywny", "de": "Aktiv"},
+  "visitor.wallet.exhausted": {"en": "Used up", "ru": "Использован", "cs": "Vyčerpán", "pl": "Wykorzystany", "de": "Aufgebraucht"},
+  "visitor.wallet.expired": {"en": "Expired", "ru": "Истёк", "cs": "Propadlý", "pl": "Wygasł", "de": "Abgelaufen"},
+  "visitor.wallet.cancelled": {"en": "Cancelled", "ru": "Отменён", "cs": "Zrušen", "pl": "Anulowany", "de": "Storniert"},
   'visitor.backToLogin': {"en":"Back to sign in","ru":"Вернуться ко входу","cs":"Zpět na přihlášení", "pl": "Wróć do logowania", "de": "Zurück zur Anmeldung"},
   'visitor.login.title': {"en":"Sign in to your account","ru":"Вход в личный кабинет","cs":"Přihlášení do účtu", "pl": "Logowanie do konta", "de": "Anmeldung im Konto"},
   'visitor.login.subtitle': {"en":"All your salon visits in one place: upcoming, past and cancelled.","ru":"Все ваши визиты в салоны в одном месте: будущие, прошедшие и отменённые.","cs":"Všechny vaše návštěvy salonů na jednom místě: nadcházející, minulé i zrušené.", "pl": "Wszystkie wizyty w salonach w jednym miejscu: nadchodzące, minione i anulowane.", "de": "Alle Ihre Salontermine an einem Ort: bevorstehende, vergangene und stornierte."},
@@ -7963,6 +9403,11 @@ const translations: Record<TranslationKey, Record<Locale, string>> = {
   'visitor.feed.howInviteText': {"en":"Your salon can send you a link that adds your visits with them. Open it while signed in.","ru":"Салон может прислать ссылку, которая добавит ваши визиты в нём. Откройте её, войдя в кабинет.","cs":"Salon vám může poslat odkaz, který přidá vaše návštěvy u něj. Otevřete ho po přihlášení.", "pl": "Salon może wysłać link, który doda Twoje wizyty u niego. Otwórz go po zalogowaniu.", "de": "Der Salon kann Ihnen einen Link senden, der Ihre Termine dort hinzufügt. Öffnen Sie ihn, während Sie angemeldet sind."},
   'visitor.visit.title': {"en":"Visit","ru":"Визит","cs":"Návštěva", "pl": "Wizyta", "de": "Termin"},
   'visitor.visit.back': {"en":"All visits","ru":"Все визиты","cs":"Všechny návštěvy", "pl": "Wszystkie wizyty", "de": "Alle Termine"},
+  'visitor.questionnaire.title': {"en": "Form before the visit", "ru": "Анкета перед визитом", "cs": "Dotazník před návštěvou", "pl": "Ankieta przed wizytą", "de": "Fragebogen vor dem Besuch"},
+  'visitor.questionnaire.hint': {"en": "The salon asks you to fill in a short form before your visit.", "ru": "Салон просит заполнить короткую анкету перед визитом.", "cs": "Salon vás žádá o vyplnění krátkého dotazníku před návštěvou.", "pl": "Salon prosi o wypełnienie krótkiej ankiety przed wizytą.", "de": "Der Salon bittet Sie, vor Ihrem Besuch einen kurzen Fragebogen auszufüllen."},
+  'visitor.questionnaire.fill': {"en": "Fill in the form", "ru": "Заполнить анкету", "cs": "Vyplnit dotazník", "pl": "Wypełnij ankietę", "de": "Fragebogen ausfüllen"},
+  'visitor.questionnaire.sent': {"en": "The form for this visit has been sent.", "ru": "Анкета к этому визиту отправлена.", "cs": "Dotazník k této návštěvě byl odeslán.", "pl": "Ankieta do tej wizyty została wysłana.", "de": "Der Fragebogen für diesen Besuch wurde gesendet."},
+  'visitor.questionnaire.failed': {"en": "The form could not be opened. Try again.", "ru": "Не удалось открыть анкету. Попробуйте ещё раз.", "cs": "Dotazník se nepodařilo otevřít. Zkuste to znovu.", "pl": "Nie udało się otworzyć ankiety. Spróbuj ponownie.", "de": "Der Fragebogen konnte nicht geöffnet werden. Bitte erneut versuchen."},
   'visitor.visit.gone': {"en":"This visit is no longer available. It may have been removed or moved to another account.","ru":"Этот визит больше недоступен. Возможно, он удалён или привязан к другому аккаунту.","cs":"Tato návštěva už není dostupná. Mohla být odstraněna nebo přiřazena k jinému účtu.", "pl": "Ta wizyta nie jest już dostępna. Mogła zostać usunięta lub przypisana do innego konta.", "de": "Dieser Termin ist nicht mehr verfügbar. Er wurde möglicherweise entfernt oder einem anderen Konto zugeordnet."},
   'visitor.visit.address': {"en":"Address","ru":"Адрес","cs":"Adresa", "pl": "Adres", "de": "Adresse"},
   'visitor.visit.phone': {"en":"Phone","ru":"Телефон","cs":"Telefon", "pl": "Telefon", "de": "Telefon"},
@@ -8042,6 +9487,13 @@ const translations: Record<TranslationKey, Record<Locale, string>> = {
   'visitor.methods.googleText': {"en":"Sign in with your Google account instead of a password.","ru":"Входите через аккаунт Google вместо пароля.","cs":"Přihlašujte se účtem Google místo hesla.", "pl": "Loguj się kontem Google zamiast hasłem.", "de": "Melden Sie sich statt mit einem Passwort mit Ihrem Google-Konto an."},
   'visitor.methods.googleAgain': {"en":"You're signed in again. Now connect Google.","ru":"Вы снова вошли. Теперь подключите Google.","cs":"Jste znovu přihlášeni. Nyní propojte Google.", "pl": "Zalogowano ponownie. Teraz połącz Google.", "de": "Sie sind wieder angemeldet. Verknüpfen Sie jetzt Google."},
   'visitor.methods.googleLinked': {"en":"Google is connected.","ru":"Google подключён.","cs":"Google je propojen.", "pl": "Google zostało połączone.", "de": "Google ist verknüpft."},
+  'visitor.delete.title': {"en": "Delete account", "ru": "Удаление аккаунта", "cs": "Smazání účtu", "pl": "Usunięcie konta", "de": "Konto löschen"},
+  'visitor.delete.text': {"en": "Your Xtrix sign-in, devices and links to your salon cards are removed. Salons keep their own records of your visits; to have them erased, contact the salon.", "ru": "Удаляются вход в Xtrix, устройства и привязки к карточкам в салонах. Записи о ваших визитах остаются у салонов; чтобы их стёрли, обратитесь в салон.", "cs": "Smaže se přihlášení do Xtrix, zařízení a propojení s vašimi kartami v salonech. Záznamy o návštěvách si salony ponechávají; o jejich smazání požádejte salon.", "pl": "Usuwane są logowanie do Xtrix, urządzenia i powiązania z Twoimi kartami w salonach. Salony zachowują własne zapisy Twoich wizyt; aby je usunąć, skontaktuj się z salonem.", "de": "Ihre Xtrix-Anmeldung, Geräte und Verknüpfungen zu Ihren Salonkarten werden entfernt. Salons behalten ihre eigenen Aufzeichnungen Ihrer Besuche; für deren Löschung wenden Sie sich an den Salon."},
+  'visitor.delete.button': {"en": "Delete account", "ru": "Удалить аккаунт", "cs": "Smazat účet", "pl": "Usuń konto", "de": "Konto löschen"},
+  'visitor.delete.confirmTitle': {"en": "Delete your account?", "ru": "Удалить аккаунт?", "cs": "Smazat účet?", "pl": "Usunąć konto?", "de": "Konto löschen?"},
+  'visitor.delete.confirmText': {"en": "This can't be undone. You will be signed out on all devices.", "ru": "Это нельзя отменить. Вы выйдете на всех устройствах.", "cs": "Tuto akci nelze vrátit. Budete odhlášeni na všech zařízeních.", "pl": "Tego nie można cofnąć. Zostaniesz wylogowany na wszystkich urządzeniach.", "de": "Das kann nicht rückgängig gemacht werden. Sie werden auf allen Geräten abgemeldet."},
+  'visitor.delete.confirm': {"en": "Delete for good", "ru": "Удалить навсегда", "cs": "Smazat natrvalo", "pl": "Usuń na zawsze", "de": "Endgültig löschen"},
+  'visitor.delete.done': {"en": "Your account has been deleted.", "ru": "Аккаунт удалён.", "cs": "Váš účet byl smazán.", "pl": "Twoje konto zostało usunięte.", "de": "Ihr Konto wurde gelöscht."},
   'visitor.sessions.title': {"en":"Signing out","ru":"Выход","cs":"Odhlášení", "pl": "Wylogowanie", "de": "Abmelden"},
   'visitor.sessions.signOut': {"en":"Sign out","ru":"Выйти","cs":"Odhlásit se", "pl": "Wyloguj się", "de": "Abmelden"},
   'visitor.sessions.everywhere': {"en":"Sign out everywhere","ru":"Выйти на всех устройствах","cs":"Odhlásit všude", "pl": "Wyloguj wszędzie", "de": "Überall abmelden"},
@@ -8049,6 +9501,9 @@ const translations: Record<TranslationKey, Record<Locale, string>> = {
   'visitor.sessions.everywhereText': {"en":"Every device signed in to this account will be signed out, this one included.","ru":"Аккаунт выйдет на всех устройствах, включая это.","cs":"Účet se odhlásí na všech zařízeních, včetně tohoto.", "pl": "Konto zostanie wylogowane na wszystkich urządzeniach, także na tym.", "de": "Das Konto wird auf allen Geräten abgemeldet, auch auf diesem."},
   'landing.nav.clientCabinet': {"en":"Client account","ru":"Кабинет клиента","cs":"Účet klienta", "pl": "Konto klienta", "de": "Kundenkonto"},
   'visits.noShow': {"en": "No-show", "ru": "Неявка", "cs": "Nedostavení", "pl": "Nieobecność", "de": "Nichterscheinen"},
+  'visits.unpaid': { en: 'Not fully paid', ru: 'Оплачен не полностью', cs: 'Nezaplaceno celé', pl: 'Nie w pełni opłacone', de: 'Nicht vollständig bezahlt' },
+  'visits.unconfirmed': { en: 'Planned, not confirmed by the client', ru: 'Запланирован, клиент не подтвердил', cs: 'Naplánováno, klient nepotvrdil', pl: 'Zaplanowana, klient nie potwierdził', de: 'Geplant, vom Kunden nicht bestätigt' },
+  'visits.confirmedByClient': { en: 'Planned, confirmed by the client', ru: 'Запланирован, клиент подтвердил', cs: 'Naplánováno, klient potvrdil', pl: 'Zaplanowana, klient potwierdził', de: 'Geplant, vom Kunden bestätigt' },
   'visits.lateCancel': {"en": "Late cancellation", "ru": "Поздняя отмена", "cs": "Pozdní zrušení", "pl": "Późne anulowanie", "de": "Späte Stornierung"},
   'calendar.attendanceTitle': {"en": "Attendance", "ru": "Явка", "cs": "Docházka", "pl": "Obecność", "de": "Anwesenheit"},
   'calendar.markNoShow': {"en": "Client didn't come", "ru": "Клиент не пришёл", "cs": "Klient nepřišel", "pl": "Klient nie przyszedł", "de": "Kunde nicht erschienen"},
@@ -8066,6 +9521,9 @@ const translations: Record<TranslationKey, Record<Locale, string>> = {
   'clientWorkspace.ruleReached': {"en": "The salon's no-show limit is reached", "ru": "Достигнут лимит неявок салона", "cs": "Je dosažen limit nedostavení salonu", "pl": "Osiągnięto limit nieobecności salonu", "de": "Das Limit des Salons für Nichterscheinen ist erreicht"},
   'clientWorkspace.attendance': {"en": "Attendance", "ru": "Явка", "cs": "Docházka", "pl": "Obecność", "de": "Anwesenheit"},
   'clientWorkspace.blockError': {"en": "Couldn't change online booking for this client", "ru": "Не удалось изменить онлайн-запись клиента", "cs": "Online rezervaci klienta se nepodařilo změnit", "pl": "Nie udało się zmienić rezerwacji online dla tego klienta", "de": "Die Online-Buchung für diesen Kunden konnte nicht geändert werden"},
+  'clientWorkspace.depositRequired': {"en": "Pays a deposit when booking online", "ru": "При онлайн-записи платит предоплату", "cs": "Při online rezervaci platí zálohu", "pl": "Przy rezerwacji online płaci zaliczkę", "de": "Zahlt bei der Online-Buchung eine Anzahlung"},
+  'clientWorkspace.forgiveDeposit': {"en": "Forgive the deposit", "ru": "Простить предоплату", "cs": "Odpustit zálohu", "pl": "Odpuść zaliczkę", "de": "Anzahlung erlassen"},
+  'clientWorkspace.requireDeposit': {"en": "Ask for a deposit online", "ru": "Требовать предоплату онлайн", "cs": "Požadovat zálohu online", "pl": "Wymagaj zaliczki online", "de": "Anzahlung online verlangen"},
   'clients.attendanceFilter': {"en": "Attendance", "ru": "Явка", "cs": "Docházka", "pl": "Obecność", "de": "Anwesenheit"},
   'clients.attendanceAll': {"en": "Any attendance", "ru": "Любая явка", "cs": "Jakákoli docházka", "pl": "Dowolna obecność", "de": "Jede Anwesenheit"},
   'clients.attendanceNoShow': {"en": "With no-shows", "ru": "С неявками", "cs": "S nedostavením", "pl": "Z nieobecnościami", "de": "Mit Nichterscheinen"},
@@ -8085,6 +9543,11 @@ const translations: Record<TranslationKey, Record<Locale, string>> = {
   'noShowRule.block': {"en": "Online booking", "ru": "Онлайн-запись", "cs": "Online rezervace", "pl": "Rezerwacja online", "de": "Online-Buchung"},
   'noShowRule.blockNo': {"en": "Keep allowed", "ru": "Оставить открытой", "cs": "Ponechat povolenou", "pl": "Pozostaw dozwoloną", "de": "Erlaubt lassen"},
   'noShowRule.blockYes': {"en": "Block for this client", "ru": "Закрыть для клиента", "cs": "Zablokovat pro klienta", "pl": "Zablokuj dla klienta", "de": "Für den Kunden sperren"},
+  'noShowRule.deposit': {"en": "Deposit online", "ru": "Предоплата онлайн", "cs": "Záloha online", "pl": "Zaliczka online", "de": "Anzahlung online"},
+  'noShowRule.depositNo': {"en": "Don't ask", "ru": "Не требовать", "cs": "Nepožadovat", "pl": "Nie wymagaj", "de": "Nicht verlangen"},
+  'noShowRule.depositYes': {"en": "Ask this client", "ru": "Требовать с клиента", "cs": "Požadovat od klienta", "pl": "Wymagaj od klienta", "de": "Vom Kunden verlangen"},
+  'noShowRule.depositPercent': {"en": "Deposit, % of the price", "ru": "Предоплата, % от цены", "cs": "Záloha, % z ceny", "pl": "Zaliczka, % ceny", "de": "Anzahlung, % des Preises"},
+  'noShowRule.depositHint': {"en": "When booking online, the client pays at least this share up front; a larger salon deposit stays. Needs a connected payment account, otherwise booking goes on as before.", "ru": "При онлайн-записи клиент платит вперёд не меньше этой доли; если депозит салона больше — остаётся он. Нужен подключённый платёжный аккаунт, без него запись идёт как раньше.", "cs": "Při online rezervaci klient zaplatí předem aspoň tento podíl; vyšší záloha salonu zůstává. Potřebuje připojený platební účet, jinak rezervace probíhá jako dřív.", "pl": "Przy rezerwacji online klient płaci z góry co najmniej ten udział; wyższa zaliczka salonu zostaje. Wymaga podłączonego konta płatności, inaczej rezerwacja działa jak dotąd.", "de": "Bei der Online-Buchung zahlt der Kunde mindestens diesen Anteil im Voraus; eine höhere Salon-Anzahlung bleibt. Braucht ein verbundenes Zahlungskonto, sonst läuft die Buchung wie bisher."},
   'noShowRule.summary': {"en": "After {n} no-shows within {m} months the client gets the tag «{tag}».", "ru": "После {n} неявок за {m} мес. клиент получает метку «{tag}».", "cs": "Po {n} nedostaveních během {m} měsíců dostane klient štítek „{tag}“.", "pl": "Po {n} nieobecnościach w ciągu {m} mies. klient otrzyma etykietę „{tag}”.", "de": "Nach {n} Nichterscheinen innerhalb von {m} Monaten erhält der Kunde das Label „{tag}“."},
   'noShowRule.save': {"en": "Save", "ru": "Сохранить", "cs": "Uložit", "pl": "Zapisz", "de": "Speichern"},
   'noShowRule.saved': {"en": "Saved", "ru": "Сохранено", "cs": "Uloženo", "pl": "Zapisano", "de": "Gespeichert"},
@@ -8104,6 +9567,8 @@ const translations: Record<TranslationKey, Record<Locale, string>> = {
   'audit.action.clientNoShowRule': {"en": "No-show rule applied", "ru": "Сработало правило неявок", "cs": "Uplatněno pravidlo nedostavení", "pl": "Zastosowano regułę nieobecności", "de": "Regel für Nichterscheinen angewendet"},
   'audit.action.clientBookingBlocked': {"en": "Online booking blocked", "ru": "Онлайн-запись закрыта", "cs": "Online rezervace zablokována", "pl": "Rezerwacja online zablokowana", "de": "Online-Buchung gesperrt"},
   'audit.action.clientBookingUnblocked': {"en": "Online booking allowed again", "ru": "Онлайн-запись снова открыта", "cs": "Online rezervace znovu povolena", "pl": "Rezerwacja online ponownie dozwolona", "de": "Online-Buchung wieder erlaubt"},
+  'audit.action.clientDepositRequired': {"en": "Deposit online required", "ru": "Требуется предоплата онлайн", "cs": "Vyžadována záloha online", "pl": "Wymagana zaliczka online", "de": "Anzahlung online verlangt"},
+  'audit.action.clientDepositUnrequired': {"en": "Deposit online forgiven", "ru": "Предоплата онлайн снята", "cs": "Záloha online odpuštěna", "pl": "Zaliczka online zniesiona", "de": "Anzahlung online erlassen"},
   'bookingManage.status.no_show': {"en": "Missed", "ru": "Пропущен", "cs": "Zmeškáno", "pl": "Nieobecność", "de": "Nicht erschienen"},
   'audit.field.lateCancel': {"en": "Late cancellation", "ru": "Поздняя отмена", "cs": "Pozdní zrušení", "pl": "Późne anulowanie", "de": "Späte Stornierung"},
   'audit.field.noShowCount': {"en": "No-shows", "ru": "Неявок", "cs": "Počet nedostavení", "pl": "Liczba nieobecności", "de": "Anzahl Nichterscheinen"},
@@ -8229,16 +9694,31 @@ const translations: Record<TranslationKey, Record<Locale, string>> = {
   "business.clientFields.failed": {"en": "Could not save the field", "ru": "Не удалось сохранить поле", "cs": "Pole se nepodařilo uložit", "pl": "Nie udało się zapisać pola", "de": "Das Feld konnte nicht gespeichert werden"},
   "business.clientFields.inBooking": {"en": "Ask in online booking", "ru": "Спрашивать в онлайн-записи", "cs": "Ptát se v online rezervaci", "pl": "Pytaj w rezerwacji online", "de": "Bei der Online-Buchung abfragen"},
   "business.clientFields.inVisit": {"en": "Show in the visit", "ru": "Показывать в записи", "cs": "Zobrazit u návštěvy", "pl": "Pokazuj przy wizycie", "de": "Beim Termin anzeigen"},
+  "business.clientFields.visibleTo": {"en": "Visible to: {roles}", "ru": "Видят: {roles}", "cs": "Vidí: {roles}", "pl": "Widzą: {roles}", "de": "Sichtbar für: {roles}"},
+  "business.clientFields.everyone": {"en": "everyone", "ru": "все", "cs": "všichni", "pl": "wszyscy", "de": "alle"},
+  "business.clientFields.roleSees": {"en": "{role} sees {label}", "ru": "{role} видит «{label}»", "cs": "{role} vidí {label}", "pl": "{role} widzi {label}", "de": "{role} sieht {label}"},
+  "business.clientFields.newFieldRoles": {"en": "Who sees the new field", "ru": "Кто видит новое поле", "cs": "Kdo vidí nové pole", "pl": "Kto widzi nowe pole", "de": "Wer das neue Feld sieht"},
+  "business.clientFields.rolesHint": {"en": "No role ticked: everyone in the salon sees the field. The owner always sees it.", "ru": "Роли не отмечены — поле видят все в салоне. Владелец видит всегда.", "cs": "Bez zaškrtnuté role pole vidí všichni v salonu. Majitel ho vidí vždy.", "pl": "Bez zaznaczonej roli pole widzą wszyscy w salonie. Właściciel widzi je zawsze.", "de": "Ohne angehakte Rolle sehen alle im Salon das Feld. Der Inhaber sieht es immer."},
   "business.clientFields.inBookingOf": {"en": "Ask {label} in online booking", "ru": "Спрашивать «{label}» в онлайн-записи", "cs": "Ptát se na „{label}“ v online rezervaci", "pl": "Pytaj o „{label}” w rezerwacji online", "de": "„{label}“ bei der Online-Buchung abfragen"},
   "business.clientFields.inVisitOf": {"en": "Show {label} in the visit", "ru": "Показывать «{label}» в записи", "cs": "Zobrazit „{label}“ u návštěvy", "pl": "Pokazuj „{label}” przy wizycie", "de": "„{label}“ beim Termin anzeigen"},
   "booking.fieldRequired": {"en": "Fill in this field", "ru": "Заполните это поле", "cs": "Vyplňte toto pole", "pl": "Wypełnij to pole", "de": "Bitte füllen Sie dieses Feld aus"},
-  "business.clientFields.kind.text": {"en": "Text", "ru": "Текст", "cs": "Text", "pl": "Tekst", "de": "Text"},
+  "business.clientFields.kind.text": {"en": "Text", "ru": "Текст", "cs": "Textové pole", "pl": "Tekst", "de": "Text"},
   "business.clientFields.kind.number": {"en": "Number", "ru": "Число", "cs": "Číslo", "pl": "Liczba", "de": "Zahl"},
   "business.clientFields.kind.select": {"en": "List", "ru": "Список", "cs": "Seznam", "pl": "Lista", "de": "Liste"},
   "business.clientFields.kind.multiselect": {"en": "Several from a list", "ru": "Несколько из списка", "cs": "Více ze seznamu", "pl": "Kilka z listy", "de": "Mehrere aus einer Liste"},
   "business.clientFields.kind.date": {"en": "Date", "ru": "Дата", "cs": "Datum", "pl": "Data", "de": "Datum"},
   "business.clientFields.kind.datetime": {"en": "Date and time", "ru": "Дата и время", "cs": "Datum a čas", "pl": "Data i godzina", "de": "Datum und Uhrzeit"},
   "business.clientFields.kind.checkbox": {"en": "Yes or no", "ru": "Да или нет", "cs": "Ano nebo ne", "pl": "Tak lub nie", "de": "Ja oder nein"},
+  "business.clientFields.kind.file": {"en": "File", "ru": "Файл", "cs": "Soubor", "pl": "Plik", "de": "Datei"},
+  "business.clientFields.fileNoBooking": {"en": "A file is not asked in online booking", "ru": "Файл в онлайн-записи не спрашивается", "cs": "Soubor se v online rezervaci nevyplňuje", "pl": "Pliku nie ma w rezerwacji online", "de": "Eine Datei wird bei der Online-Buchung nicht abgefragt"},
+  "clientFields.fileUpload": {"en": "Upload file", "ru": "Загрузить файл", "cs": "Nahrát soubor", "pl": "Prześlij plik", "de": "Datei hochladen"},
+  "clientFields.fileReplace": {"en": "Replace", "ru": "Заменить", "cs": "Nahradit", "pl": "Zastąp", "de": "Ersetzen"},
+  "clientFields.fileDownload": {"en": "Download", "ru": "Скачать", "cs": "Stáhnout", "pl": "Pobierz", "de": "Herunterladen"},
+  "clientFields.fileRemove": {"en": "Remove file", "ru": "Убрать файл", "cs": "Odebrat soubor", "pl": "Usuń plik", "de": "Datei entfernen"},
+  "clientFields.fileRemoveConfirm": {"en": "Remove the file “{name}”? It cannot be restored.", "ru": "Убрать файл «{name}»? Восстановить его будет нельзя.", "cs": "Odebrat soubor „{name}“? Nepůjde obnovit.", "pl": "Usunąć plik „{name}”? Nie da się go przywrócić.", "de": "Datei „{name}“ entfernen? Sie kann nicht wiederhergestellt werden."},
+  "clientFields.fileNone": {"en": "No file", "ru": "Файла нет", "cs": "Bez souboru", "pl": "Brak pliku", "de": "Keine Datei"},
+  "clientFields.fileHint": {"en": "JPEG, PNG, WebP or PDF, up to 10 MB", "ru": "JPEG, PNG, WebP или PDF, до 10 МБ", "cs": "JPEG, PNG, WebP nebo PDF, do 10 MB", "pl": "JPEG, PNG, WebP lub PDF, do 10 MB", "de": "JPEG, PNG, WebP oder PDF, bis 10 MB"},
+  "clientFields.fileTooLarge": {"en": "The file is larger than 10 MB", "ru": "Файл больше 10 МБ", "cs": "Soubor je větší než 10 MB", "pl": "Plik jest większy niż 10 MB", "de": "Die Datei ist größer als 10 MB"},
   "clientFields.title": {"en": "Salon fields", "ru": "Поля салона", "cs": "Pole salonu", "pl": "Pola salonu", "de": "Salonfelder"},
   "clientFields.save": {"en": "Save fields", "ru": "Сохранить поля", "cs": "Uložit pole", "pl": "Zapisz pola", "de": "Felder speichern"},
   "clientFields.saved": {"en": "Saved", "ru": "Сохранено", "cs": "Uloženo", "pl": "Zapisano", "de": "Gespeichert"},
@@ -8265,6 +9745,36 @@ const translations: Record<TranslationKey, Record<Locale, string>> = {
   "inbox.aiPaused": {"en": "The AI does not answer in this conversation: a colleague is on it.", "ru": "ИИ в этом разговоре не отвечает: ведёт сотрудник.", "cs": "AI v této konverzaci neodpovídá: vede ji kolega.", "pl": "AI nie odpowiada w tej rozmowie: prowadzi ją pracownik.", "de": "Die KI antwortet in diesem Gespräch nicht: Ein Kollege führt es."},
   "inbox.aiPauseFailed": {"en": "Could not change who answers this conversation", "ru": "Не удалось сменить, кто ведёт разговор", "cs": "Nepodařilo se změnit, kdo konverzaci vede", "pl": "Nie udało się zmienić, kto prowadzi rozmowę", "de": "Es konnte nicht geändert werden, wer das Gespräch führt"},
   "channels.webhookUrl": {"en": "Address for incoming messages and statuses (Twilio: “When a message comes in”)", "ru": "Адрес для входящих и статусов (Twilio: «When a message comes in»)", "cs": "Adresa pro příchozí zprávy a stavy (Twilio: „When a message comes in“)", "pl": "Adres dla wiadomości przychodzących i statusów (Twilio: „When a message comes in”)", "de": "Adresse für eingehende Nachrichten und Status (Twilio: „When a message comes in“)"},
+  "channels.channel.tg_business": {"en": "Telegram (own account)", "ru": "Telegram (личный аккаунт)", "cs": "Telegram (vlastní účet)", "pl": "Telegram (własne konto)", "de": "Telegram (eigenes Konto)"},
+  "channels.business.howTo": {"en": "To answer from your own Telegram account: Telegram → Settings → Telegram Business → Chatbots → add this bot, then press “Send a test” once here. The connection then appears here for approval.", "ru": "Чтобы отвечать из своего аккаунта Telegram: Telegram → Настройки → Telegram для бизнеса → Чат-боты → добавьте этого бота, затем один раз нажмите здесь «Отправить проверку». Подключение появится здесь для подтверждения.", "cs": "Chcete-li odpovídat ze svého účtu Telegram: Telegram → Nastavení → Telegram Business → Chatboti → přidejte tohoto bota a pak zde jednou stiskněte „Poslat test“. Připojení se pak zobrazí zde ke schválení.", "pl": "Aby odpowiadać z własnego konta Telegram: Telegram → Ustawienia → Telegram Business → Chatboty → dodaj tego bota, a potem raz naciśnij tu „Wyślij test”. Połączenie pojawi się tu do zatwierdzenia.", "de": "Um aus Ihrem eigenen Telegram-Konto zu antworten: Telegram → Einstellungen → Telegram Business → Chatbots → diesen Bot hinzufügen und hier einmal auf „Test senden“ drücken. Die Verbindung erscheint dann hier zur Bestätigung."},
+  "channels.business.pending": {"en": "{who} connected the bot to their Telegram account. Accept only if it is your account: messages to it will come to the inbox.", "ru": "{who} подключил(а) бота к своему аккаунту Telegram. Подтвердите, только если это ваш аккаунт: сообщения ему будут приходить во «Входящие».", "cs": "{who} připojil(a) bota ke svému účtu Telegram. Schvalte jen tehdy, je-li to váš účet: zprávy na něj budou chodit do Doručených.", "pl": "{who} połączył(a) bota ze swoim kontem Telegram. Zatwierdź tylko, jeśli to twoje konto: wiadomości do niego będą trafiać do skrzynki.", "de": "{who} hat den Bot mit dem eigenen Telegram-Konto verbunden. Bestätigen Sie nur, wenn es Ihr Konto ist: Nachrichten daran landen im Posteingang."},
+  "channels.business.active": {"en": "Messages to {who} come to the inbox; answers go out from that account.", "ru": "Сообщения для {who} приходят во «Входящие», ответы уходят от этого аккаунта.", "cs": "Zprávy pro {who} chodí do Doručených, odpovědi odcházejí z tohoto účtu.", "pl": "Wiadomości do {who} trafiają do skrzynki, odpowiedzi wychodzą z tego konta.", "de": "Nachrichten an {who} landen im Posteingang, Antworten gehen von diesem Konto aus."},
+  "channels.business.cannotReply": {"en": "In Telegram's Business settings allow the bot to reply, otherwise answers can't go out.", "ru": "В настройках Telegram для бизнеса разрешите боту отвечать, иначе ответы не уйдут.", "cs": "V nastavení Telegram Business povolte botovi odpovídat, jinak odpovědi neodejdou.", "pl": "W ustawieniach Telegram Business pozwól botowi odpowiadać, inaczej odpowiedzi nie wyjdą.", "de": "Erlauben Sie dem Bot in den Telegram-Business-Einstellungen zu antworten, sonst gehen keine Antworten raus."},
+  "channels.business.accept": {"en": "Accept", "ru": "Подтвердить", "cs": "Schválit", "pl": "Zatwierdź", "de": "Bestätigen"},
+  "channels.business.reject": {"en": "Reject", "ru": "Отклонить", "cs": "Odmítnout", "pl": "Odrzuć", "de": "Ablehnen"},
+  "channels.business.disconnect": {"en": "Disconnect personal account", "ru": "Отключить личный аккаунт", "cs": "Odpojit vlastní účet", "pl": "Odłącz własne konto", "de": "Eigenes Konto trennen"},
+  "channels.business.failed": {"en": "Could not change the Telegram connection", "ru": "Не удалось изменить подключение Telegram", "cs": "Připojení Telegramu se nepodařilo změnit", "pl": "Nie udało się zmienić połączenia Telegram", "de": "Die Telegram-Verbindung konnte nicht geändert werden"},
+  "inbox.tgBusinessWindowClosed": {"en": "Not sent: Telegram lets the bot answer for your account only within 24 hours of the client's last message. Answer from the Telegram app.", "ru": "Не отправлено: Telegram разрешает боту отвечать от вашего аккаунта только в течение 24 часов после последнего сообщения клиента. Ответьте из приложения Telegram.", "cs": "Neodesláno: Telegram dovolí botovi odpovídat za váš účet jen do 24 hodin od poslední zprávy klienta. Odpovězte z aplikace Telegram.", "pl": "Nie wysłano: Telegram pozwala botowi odpowiadać za twoje konto tylko w ciągu 24 godzin od ostatniej wiadomości klienta. Odpowiedz z aplikacji Telegram.", "de": "Nicht gesendet: Telegram erlaubt dem Bot, nur innerhalb von 24 Stunden nach der letzten Nachricht des Kunden für Ihr Konto zu antworten. Antworten Sie in der Telegram-App."},
+  "channels.channel.instagram": {"en": "Instagram Direct", "ru": "Instagram Direct", "cs": "Instagram Direct", "pl": "Instagram Direct", "de": "Instagram Direct"},
+  "channels.provider.meta_instagram": {"en": "salon's Meta app", "ru": "приложение Meta салона", "cs": "aplikace Meta salonu", "pl": "aplikacja Meta salonu", "de": "Meta-App des Salons"},
+  "channels.senderHint.instagram": {"en": "Instagram account ID (digits), e.g. 17841400000000000", "ru": "ID аккаунта Instagram (цифры), напр. 17841400000000000", "cs": "ID účtu Instagram (číslice), např. 17841400000000000", "pl": "ID konta Instagram (cyfry), np. 17841400000000000", "de": "Instagram-Konto-ID (Ziffern), z. B. 17841400000000000"},
+  "channels.field.access_token": {"en": "Instagram access token", "ru": "Токен доступа Instagram", "cs": "Přístupový token Instagramu", "pl": "Token dostępu Instagrama", "de": "Instagram-Zugriffstoken"},
+  "channels.field.app_secret": {"en": "App secret (Meta app)", "ru": "Секрет приложения (Meta)", "cs": "Tajný klíč aplikace (Meta)", "pl": "Klucz tajny aplikacji (Meta)", "de": "App-Geheimnis (Meta-App)"},
+  "channels.instagramWebhookUrl": {"en": "Callback URL for the Meta app's webhooks (subscribe to “messages”)", "ru": "Callback URL для вебхуков приложения Meta (подписка на «messages»)", "cs": "Callback URL pro webhooky aplikace Meta (odběr „messages“)", "pl": "Callback URL dla webhooków aplikacji Meta (subskrypcja „messages”)", "de": "Callback-URL für die Webhooks der Meta-App (Abo „messages“)"},
+  "channels.verifyToken": {"en": "Verify token (paste next to the address in the Meta app)", "ru": "Verify token (вставьте рядом с адресом в приложении Meta)", "cs": "Verify token (vložte vedle adresy v aplikaci Meta)", "pl": "Verify token (wklej obok adresu w aplikacji Meta)", "de": "Verify-Token (neben der Adresse in der Meta-App einfügen)"},
+  "inbox.instagramWindowClosed": {"en": "Not sent: Instagram accepts an answer only within 24 hours of the client's last message. Wait until they write again.", "ru": "Не отправлено: Instagram принимает ответ только в течение 24 часов после последнего сообщения клиента. Дождитесь, пока он напишет снова.", "cs": "Neodesláno: Instagram přijme odpověď jen do 24 hodin od poslední zprávy klienta. Počkejte, až znovu napíše.", "pl": "Nie wysłano: Instagram przyjmuje odpowiedź tylko w ciągu 24 godzin od ostatniej wiadomości klienta. Poczekaj, aż napisze ponownie.", "de": "Nicht gesendet: Instagram nimmt eine Antwort nur innerhalb von 24 Stunden nach der letzten Nachricht des Kunden an. Warten Sie, bis er erneut schreibt."},
+  "channels.provider.gmail": {"en": "Gmail (app password)", "ru": "Gmail (пароль приложения)", "cs": "Gmail (heslo aplikace)", "pl": "Gmail (hasło aplikacji)", "de": "Gmail (App-Passwort)"},
+  "channels.field.gmailAppPassword": {"en": "Google app password", "ru": "Пароль приложения Google", "cs": "Heslo aplikace Google", "pl": "Hasło aplikacji Google", "de": "Google-App-Passwort"},
+  "channels.gmailHint": {"en": "Sender is the salon's Gmail address. In the Google account turn on 2-Step Verification, create an app password at myaccount.google.com/apppasswords and paste its 16 characters. Your usual Google password does not work here.", "ru": "Отправитель — адрес Gmail салона. В аккаунте Google включите двухэтапную проверку, создайте пароль приложения на myaccount.google.com/apppasswords и вставьте его 16 символов. Обычный пароль Google здесь не подойдёт.", "cs": "Odesílatel je adresa Gmailu salonu. V účtu Google zapněte dvoufázové ověření, vytvořte heslo aplikace na myaccount.google.com/apppasswords a vložte jeho 16 znaků. Běžné heslo Google zde nefunguje.", "pl": "Nadawca to adres Gmail salonu. Na koncie Google włącz weryfikację dwuetapową, utwórz hasło aplikacji na myaccount.google.com/apppasswords i wklej jego 16 znaków. Zwykłe hasło Google tu nie zadziała.", "de": "Absender ist die Gmail-Adresse des Salons. Aktivieren Sie im Google-Konto die Bestätigung in zwei Schritten, erstellen Sie unter myaccount.google.com/apppasswords ein App-Passwort und fügen Sie seine 16 Zeichen ein. Ihr normales Google-Passwort funktioniert hier nicht."},
+  "channelChain.title": {"en": "Channel chain", "ru": "Цепочка каналов", "cs": "Řetězec kanálů", "pl": "Łańcuch kanałów", "de": "Kanalkette"},
+  "channelChain.hint": {"en": "Visit messages (booked, moved, cancelled, reminder) go by e-mail and to the salon's bot. A client with neither, or a message that failed or got no delivery report (WhatsApp 15 min, SMS 30 min), gets it on the next channel. Through the salon's own accounts and at its cost.", "ru": "Сообщения о визитах (запись, перенос, отмена, напоминание) идут по почте и в бот салона. Клиенту без того и другого, или если сообщение не ушло или не пришёл отчёт о доставке (WhatsApp — 15 мин, SMS — 30 мин), оно уйдёт следующим каналом. Через аккаунты салона и за его счёт.", "cs": "Zprávy o návštěvách (rezervace, přesun, zrušení, připomínka) jdou e-mailem a do bota salonu. Klient bez obojího, nebo zpráva, která selhala či nemá potvrzení o doručení (WhatsApp 15 min, SMS 30 min), ji dostane dalším kanálem. Přes účty salonu a na jeho náklady.", "pl": "Wiadomości o wizytach (rezerwacja, przesunięcie, odwołanie, przypomnienie) idą e-mailem i do bota salonu. Klient bez obu albo wiadomość, która nie wyszła lub nie ma raportu doręczenia (WhatsApp 15 min, SMS 30 min), dostanie ją następnym kanałem. Przez konta salonu i na jego koszt.", "de": "Besuchsnachrichten (gebucht, verschoben, storniert, Erinnerung) gehen per E-Mail und an den Bot des Salons. Ein Kunde ohne beides, oder eine Nachricht, die fehlschlug oder ohne Zustellbericht blieb (WhatsApp 15 Min., SMS 30 Min.), bekommt sie über den nächsten Kanal. Über die eigenen Konten des Salons und auf dessen Kosten."},
+  "channelChain.enabled": {"en": "Hand the message on to the next channel", "ru": "Передавать сообщение следующему каналу", "cs": "Předat zprávu dalšímu kanálu", "pl": "Przekazywać wiadomość do następnego kanału", "de": "Nachricht an den nächsten Kanal weitergeben"},
+  "channelChain.order": {"en": "Order", "ru": "Порядок", "cs": "Pořadí", "pl": "Kolejność", "de": "Reihenfolge"},
+  "channelChain.save": {"en": "Save chain", "ru": "Сохранить цепочку", "cs": "Uložit řetězec", "pl": "Zapisz łańcuch", "de": "Kette speichern"},
+  "channelChain.saved": {"en": "Chain saved", "ru": "Цепочка сохранена", "cs": "Řetězec uložen", "pl": "Łańcuch zapisany", "de": "Kette gespeichert"},
+  "channelChain.saveFailed": {"en": "Could not save the chain", "ru": "Не удалось сохранить цепочку", "cs": "Řetězec se nepodařilo uložit", "pl": "Nie udało się zapisać łańcucha", "de": "Die Kette konnte nicht gespeichert werden"},
+  "channelChain.noAccounts": {"en": "Connect and verify WhatsApp or SMS above to use the chain.", "ru": "Чтобы включить цепочку, подключите и проверьте WhatsApp или SMS выше.", "cs": "Pro řetězec nejdřív výše připojte a ověřte WhatsApp nebo SMS.", "pl": "Aby użyć łańcucha, podłącz i zweryfikuj powyżej WhatsApp lub SMS.", "de": "Verbinden und prüfen Sie oben WhatsApp oder SMS, um die Kette zu nutzen."},
+  "channelChain.notYet": {"en": "The chain is not switched on for this server yet: the setting is kept, nothing is sent.", "ru": "Цепочка на этом сервере ещё не включена: настройка сохранится, но ничего не отправится.", "cs": "Řetězec na tomto serveru zatím není zapnutý: nastavení se uloží, nic se neodešle.", "pl": "Łańcuch nie jest jeszcze włączony na tym serwerze: ustawienie zostanie zapisane, nic nie zostanie wysłane.", "de": "Die Kette ist auf diesem Server noch nicht eingeschaltet: Die Einstellung wird gespeichert, gesendet wird nichts."},
   "channels.whatsapp.title": {"en": "WhatsApp templates", "ru": "Шаблоны WhatsApp", "cs": "Šablony WhatsApp", "pl": "Szablony WhatsApp", "de": "WhatsApp-Vorlagen"},
   "channels.whatsapp.hint": {"en": "More than 24 hours after the client's last message WhatsApp takes only approved templates. Approve them in Twilio and put each one's ContentSid here, with the values for {{1}}, {{2}}… in order: name, when, service, team, link. A notification without a template is not sent to WhatsApp.", "ru": "Через 24 часа после последнего сообщения клиента WhatsApp принимает только одобренные шаблоны. Одобрите их в Twilio и укажите здесь ContentSid каждого и значения для {{1}}, {{2}}… по порядку: name, when, service, team, link. Уведомление без шаблона в WhatsApp не уходит.", "cs": "Po 24 hodinách od poslední zprávy klienta přijímá WhatsApp jen schválené šablony. Schvalte je v Twiliu a zadejte sem ContentSid každé a hodnoty pro {{1}}, {{2}}… v pořadí: name, when, service, team, link. Oznámení bez šablony do WhatsAppu neodejde.", "pl": "Po 24 godzinach od ostatniej wiadomości klienta WhatsApp przyjmuje tylko zatwierdzone szablony. Zatwierdź je w Twilio i wpisz tu ContentSid każdego z nich oraz wartości dla {{1}}, {{2}}… w kolejności: name, when, service, team, link. Powiadomienie bez szablonu nie trafi do WhatsAppa.", "de": "Mehr als 24 Stunden nach der letzten Nachricht des Kunden nimmt WhatsApp nur genehmigte Vorlagen an. Genehmigen Sie sie in Twilio und tragen Sie hier die ContentSid jeder Vorlage ein, mit den Werten für {{1}}, {{2}}… in dieser Reihenfolge: name, when, service, team, link. Eine Benachrichtigung ohne Vorlage geht nicht an WhatsApp."},
   "channels.whatsapp.variables": {"en": "values in order", "ru": "значения по порядку", "cs": "hodnoty v pořadí", "pl": "wartości po kolei", "de": "Werte der Reihe nach"},
@@ -8285,17 +9795,63 @@ const translations: Record<TranslationKey, Record<Locale, string>> = {
   'settings.payroll_tips': { en: 'Tips', ru: 'Чаевые', cs: 'Spropitné', pl: 'Napiwki', de: 'Trinkgeld' },
   'settings.payroll_tips_description': { en: 'Adds a tip field to completed visits; tips go to the masters\' pay', ru: 'Поле «чаевые» в завершённом визите; чаевые идут в зарплату мастеров', cs: 'Pole „spropitné“ u dokončené návštěvy; spropitné jde do mezd mistrů', pl: 'Dodaje pole napiwku do zakończonych wizyt; napiwki idą do wynagrodzenia mistrzów', de: 'Fügt abgeschlossenen Terminen ein Trinkgeldfeld hinzu; Trinkgeld fließt in die Bezahlung der Meister' },
   'settings.payroll_tips_share': { en: 'Master\'s part of a tip, %', ru: 'Доля мастера в чаевых, %', cs: 'Podíl mistra na spropitném, %', pl: 'Część napiwku dla mistrza, %', de: 'Anteil des Meisters am Trinkgeld, %' },
+  'settings.payroll_sales_share': { en: 'Master\'s part of product sales, %', ru: 'Доля мастера с продажи товаров, %', cs: 'Podíl mistra z prodeje zboží, %', pl: 'Część mistrza ze sprzedaży produktów, %', de: 'Anteil des Meisters am Produktverkauf, %' },
+  'settings.payroll_sales_share_description': { en: 'Of the sales credited to the master; 0 - sales are not paid. A counted period keeps its share', ru: 'С продаж, записанных на мастера; 0 — не платим. Посчитанный период сохраняет свою долю', cs: 'Z prodejů připsaných mistrovi; 0 — neplatí se. Spočítané období si podíl ponechá', pl: 'Od sprzedaży przypisanej mistrzowi; 0 — nie płacimy. Policzony okres zachowuje swoją część', de: 'Von den dem Meister zugeschriebenen Verkäufen; 0 — wird nicht bezahlt. Ein berechneter Zeitraum behält seinen Anteil' },
+  'settings.payroll_sales_share_save': { en: 'Save sales share', ru: 'Сохранить долю с продаж', cs: 'Uložit podíl z prodeje', pl: 'Zapisz część ze sprzedaży', de: 'Verkaufsanteil speichern' },
   'visits.tip': { en: 'Tip', ru: 'Чаевые', cs: 'Spropitné', pl: 'Napiwek', de: 'Trinkgeld' },
   'visits.tip_given': { en: 'There was a tip', ru: 'Были чаевые', cs: 'Bylo spropitné', pl: 'Był napiwek', de: 'Es gab Trinkgeld' },
   'visits.tip_amount': { en: 'Tip amount', ru: 'Сумма чаевых', cs: 'Částka spropitného', pl: 'Kwota napiwku', de: 'Trinkgeldbetrag' },
   'visits.tip_save': { en: 'Save tip', ru: 'Сохранить чаевые', cs: 'Uložit spropitné', pl: 'Zapisz napiwek', de: 'Trinkgeld speichern' },
   'visits.tip_saved': { en: 'Tip saved', ru: 'Чаевые сохранены', cs: 'Spropitné uloženo', pl: 'Napiwek zapisany', de: 'Trinkgeld gespeichert' },
   'visits.tip_error': { en: 'Could not save the tip', ru: 'Не удалось сохранить чаевые', cs: 'Spropitné se nepodařilo uložit', pl: 'Nie udało się zapisać napiwku', de: 'Das Trinkgeld konnte nicht gespeichert werden' },
+  "visits.settlement.title": {"en": "Payment", "ru": "Оплата", "cs": "Platba", "pl": "Płatność", "de": "Zahlung"},
+  "visits.settlement.price": {"en": "Price", "ru": "Цена", "cs": "Cena", "pl": "Cena", "de": "Preis"},
+  "visits.settlement.bonuses": {"en": "Bonuses", "ru": "Бонусы", "cs": "Bonusy", "pl": "Bonusy", "de": "Bonuspunkte"},
+  "visits.settlement.charges": {"en": "Charged extra", "ru": "Доначислено", "cs": "Doúčtováno", "pl": "Doliczono", "de": "Zusätzlich berechnet"},
+  "visits.settlement.gift": {"en": "Gift certificate", "ru": "Подарочный сертификат", "cs": "Dárkový poukaz", "pl": "Bon podarunkowy", "de": "Geschenkgutschein"},
+  "visits.settlement.online": {"en": "Paid online", "ru": "Оплачено онлайн", "cs": "Zaplaceno online", "pl": "Zapłacono online", "de": "Online bezahlt"},
+  "visits.settlement.received": {"en": "Received at the salon", "ru": "Получено в салоне", "cs": "Přijato v salonu", "pl": "Otrzymano w salonie", "de": "Im Salon erhalten"},
+  "visits.settlement.refunded": {"en": "Refunded to the client", "ru": "Возвращено клиенту", "cs": "Vráceno klientovi", "pl": "Zwrócono klientowi", "de": "An den Kunden erstattet"},
+  "visits.settlement.outstanding": {"en": "Still to pay", "ru": "Осталось оплатить", "cs": "Zbývá zaplatit", "pl": "Pozostało do zapłaty", "de": "Noch zu zahlen"},
+  "visits.settlement.overpayment": {"en": "Overpaid", "ru": "Переплата", "cs": "Přeplatek", "pl": "Nadpłata", "de": "Überzahlt"},
+  "visits.settlement.paid": {"en": "Paid in full", "ru": "Оплачено полностью", "cs": "Zaplaceno v plné výši", "pl": "Zapłacono w całości", "de": "Vollständig bezahlt"},
+  "visits.settlement.marker": {"en": "Marked as paid, without an amount", "ru": "Отмечен как оплаченный, без суммы", "cs": "Označeno jako zaplacené, bez částky", "pl": "Oznaczono jako zapłacone, bez kwoty", "de": "Als bezahlt markiert, ohne Betrag"},
+  "visits.settlement.kind": {"en": "What happened", "ru": "Что произошло", "cs": "Co se stalo", "pl": "Co się stało", "de": "Was ist passiert"},
+  "visits.settlement.kindReceipt": {"en": "Received from the client", "ru": "Получено от клиента", "cs": "Přijato od klienta", "pl": "Otrzymano od klienta", "de": "Vom Kunden erhalten"},
+  "visits.settlement.kindRefund": {"en": "Refunded to the client", "ru": "Возвращено клиенту", "cs": "Vráceno klientovi", "pl": "Zwrócono klientowi", "de": "An den Kunden erstattet"},
+  "visits.settlement.kindCharge": {"en": "Charged extra", "ru": "Доначислено", "cs": "Doúčtováno", "pl": "Doliczono", "de": "Zusätzlich berechnet"},
+  "visits.settlement.amount": {"en": "Amount, {currency}", "ru": "Сумма, {currency}", "cs": "Částka, {currency}", "pl": "Kwota, {currency}", "de": "Betrag, {currency}"},
+  "visits.settlement.reason": {"en": "Reason", "ru": "Причина", "cs": "Důvod", "pl": "Powód", "de": "Grund"},
+  "visits.settlement.reference": {"en": "Document number (optional)", "ru": "Номер документа (необязательно)", "cs": "Číslo dokladu (nepovinné)", "pl": "Numer dokumentu (opcjonalnie)", "de": "Belegnummer (optional)"},
+  "visits.settlement.appendOnly": {"en": "Entries can't be edited: a mistake is fixed with another entry. Nothing is charged or paid out here, the amount is only recorded.", "ru": "Записи не правятся: ошибку исправляют новой записью. Здесь ничего не списывается и не выплачивается — сумма только записывается.", "cs": "Záznamy nelze upravit: chybu opravíte dalším záznamem. Nic se tu neúčtuje ani nevyplácí, částka se jen zapíše.", "pl": "Wpisów nie można edytować: błąd poprawia się kolejnym wpisem. Nic tu nie jest pobierane ani wypłacane, kwota jest tylko zapisywana.", "de": "Einträge lassen sich nicht bearbeiten: Ein Fehler wird mit einem weiteren Eintrag korrigiert. Hier wird nichts abgebucht oder ausgezahlt, der Betrag wird nur erfasst."},
+  "visits.settlement.save": {"en": "Record", "ru": "Записать", "cs": "Zapsat", "pl": "Zapisz", "de": "Erfassen"},
+  "visits.settlement.cancel": {"en": "Cancel", "ru": "Отмена", "cs": "Zrušit", "pl": "Anuluj", "de": "Abbrechen"},
+  "visits.settlement.open": {"en": "Record a payment", "ru": "Записать оплату", "cs": "Zapsat platbu", "pl": "Zapisz płatność", "de": "Zahlung erfassen"},
+  "visits.settlement.failed": {"en": "Could not record the payment.", "ru": "Не удалось записать оплату.", "cs": "Platbu se nepodařilo zapsat.", "pl": "Nie udało się zapisać płatności.", "de": "Die Zahlung konnte nicht erfasst werden."},
+  "visits.priceCorrection.title": {"en": "Price correction", "ru": "Корректировка цены", "cs": "Oprava ceny", "pl": "Korekta ceny", "de": "Preiskorrektur"},
+  "visits.priceCorrection.needed": {"en": "This visit already has payments or bonuses, so its price changes only through a correction. The money already received stays as it was.", "ru": "По визиту уже есть оплата или бонусы, поэтому цена меняется только корректировкой. Полученные деньги остаются как есть.", "cs": "U návštěvy už jsou platby nebo bonusy, proto se cena mění jen opravou. Přijaté peníze zůstávají beze změny.", "pl": "Ta wizyta ma już płatności lub bonusy, więc cenę zmienia się tylko korektą. Otrzymane pieniądze pozostają bez zmian.", "de": "Für diesen Besuch gibt es bereits Zahlungen oder Bonuspunkte, daher ändert sich der Preis nur per Korrektur. Bereits erhaltenes Geld bleibt unverändert."},
+  "visits.priceCorrection.open": {"en": "Correct the price", "ru": "Исправить цену", "cs": "Opravit cenu", "pl": "Popraw cenę", "de": "Preis korrigieren"},
+  "visits.priceCorrection.newPrice": {"en": "New price", "ru": "Новая цена", "cs": "Nová cena", "pl": "Nowa cena", "de": "Neuer Preis"},
+  "visits.priceCorrection.item": {"en": "Item {n}", "ru": "Позиция {n}", "cs": "Položka {n}", "pl": "Pozycja {n}", "de": "Position {n}"},
+  "visits.priceCorrection.itemPrice": {"en": "{service}: new price", "ru": "{service}: новая цена", "cs": "{service}: nová cena", "pl": "{service}: nowa cena", "de": "{service}: neuer Preis"},
+  "visits.priceCorrection.currency": {"en": "Currency", "ru": "Валюта", "cs": "Měna", "pl": "Waluta", "de": "Währung"},
+  "visits.priceCorrection.reason": {"en": "Reason", "ru": "Причина", "cs": "Důvod", "pl": "Powód", "de": "Grund"},
+  "visits.priceCorrection.paidBefore": {"en": "Money already received for the visit", "ru": "Деньги, уже полученные за визит", "cs": "Peníze už přijaté za návštěvu", "pl": "Pieniądze już otrzymane za wizytę", "de": "Bereits erhaltenes Geld für den Besuch"},
+  "visits.priceCorrection.keep": {"en": "Kept: the difference is settled with the client", "ru": "Остаются: разницу решаете с клиентом", "cs": "Zůstávají: rozdíl vyřešíte s klientem", "pl": "Zostają: różnicę rozliczasz z klientem", "de": "Bleibt: Die Differenz klären Sie mit dem Kunden"},
+  "visits.priceCorrection.refund": {"en": "Refund it to the client (the refund itself is a separate step)", "ru": "Вернуть клиенту (сам возврат — отдельным шагом)", "cs": "Vrátit klientovi (samotné vrácení je samostatný krok)", "pl": "Zwrócić klientowi (sam zwrot to osobny krok)", "de": "An den Kunden erstatten (die Erstattung selbst ist ein eigener Schritt)"},
+  "visits.priceCorrection.save": {"en": "Save the correction", "ru": "Сохранить корректировку", "cs": "Uložit opravu", "pl": "Zapisz korektę", "de": "Korrektur speichern"},
+  "visits.priceCorrection.cancel": {"en": "Cancel", "ru": "Отмена", "cs": "Zrušit", "pl": "Anuluj", "de": "Abbrechen"},
+  "visits.priceCorrection.failed": {"en": "Could not save the price correction.", "ru": "Не удалось сохранить корректировку цены.", "cs": "Opravu ceny se nepodařilo uložit.", "pl": "Nie udało się zapisać korekty ceny.", "de": "Die Preiskorrektur konnte nicht gespeichert werden."},
+  "visits.priceCorrection.priceInvalid": {"en": "Up to two decimals, for example 450.50.", "ru": "Не больше двух знаков после запятой, например 450,50.", "cs": "Nejvýše dvě desetinná místa, například 450,50.", "pl": "Najwyżej dwa miejsca po przecinku, na przykład 450,50.", "de": "Höchstens zwei Nachkommastellen, zum Beispiel 450,50."},
+  "visits.priceCorrection.kept": {"en": "payment kept", "ru": "оплата осталась", "cs": "platba zůstala", "pl": "płatność została", "de": "Zahlung bleibt"},
+  "visits.priceCorrection.refundDue": {"en": "refund due", "ru": "нужен возврат", "cs": "k vrácení", "pl": "do zwrotu", "de": "Erstattung fällig"},
   'salary.materials': { en: 'Materials', ru: 'Материалы', cs: 'Materiál', pl: 'Materiały', de: 'Material' },
   'salary.tips': { en: 'Tips', ru: 'Чаевые', cs: 'Spropitné', pl: 'Napiwki', de: 'Trinkgeld' },
+  'salary.product_sales': { en: 'Product sales', ru: 'Продажи товаров', cs: 'Prodej zboží', pl: 'Sprzedaż produktów', de: 'Produktverkauf' },
   'salary.warning_payment_missing': { en: 'Attention: payment data not entered, counted at the price after discounts', ru: 'Внимание: данные об оплате не внесены, посчитано по цене после скидок', cs: 'Pozor: údaje o platbě nejsou zadány, počítáno z ceny po slevách', pl: 'Uwaga: nie wprowadzono danych o płatności, policzono według ceny po rabatach', de: 'Achtung: keine Zahlungsdaten eingetragen, mit dem Preis nach Rabatten berechnet' },
   'salary.warning_payment_review': { en: 'The payment needs checking, counted at the price after discounts', ru: 'Оплату нужно проверить, посчитано по цене после скидок', cs: 'Platbu je třeba zkontrolovat, počítáno z ceny po slevách', pl: 'Płatność wymaga sprawdzenia, policzono według ceny po rabatach', de: 'Die Zahlung muss geprüft werden, mit dem Preis nach Rabatten berechnet' },
   'salary.warning_materials_currency': { en: 'Materials priced in another currency were not deducted', ru: 'Материалы в другой валюте не вычтены', cs: 'Materiál v jiné měně nebyl odečten', pl: 'Materiały wycenione w innej walucie nie zostały potrącone', de: 'Material in einer anderen Währung wurde nicht abgezogen' },
+  'salary.warning_sales_currency': { en: 'Product sales in another currency were not counted', ru: 'Продажи в другой валюте не учтены', cs: 'Prodeje v jiné měně nebyly započteny', pl: 'Sprzedaż w innej walucie nie została policzona', de: 'Verkäufe in einer anderen Währung wurden nicht berücksichtigt' },
   'inventory.currency': { en: 'Price currency', ru: 'Валюта цены', cs: 'Měna ceny', pl: 'Waluta ceny', de: 'Preiswährung' },
   'inventory.currency_salon': { en: 'Salon currency', ru: 'Валюта салона', cs: 'Měna salonu', pl: 'Waluta salonu', de: 'Salonwährung' },
   'payroll.title': { en: 'Payroll rules and schemes', ru: 'Правила и схемы зарплаты', cs: 'Mzdová pravidla a schémata', pl: 'Zasady i schematy wynagrodzeń', de: 'Gehaltsregeln und -schemata' },

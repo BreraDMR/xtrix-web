@@ -16,7 +16,7 @@ vi.mock('../api/client', () => ({ default: { get: vi.fn() } }))
 const visit = (id: number, overrides: Record<string, unknown> = {}) => ({
   id, business_id: id, start: '2030-11-20T09:00:00Z', end: '2030-11-20T10:00:00Z', status: 'planned', confirmed_at: null,
   service_name: `Service ${id}`, staff_name: null, price: { amount: '100.00', currency: 'CZK' }, items: [],
-  business: { name: `Salon ${id}`, address: null, phone: null, email: null, timezone: 'Europe/Prague' }, ...overrides,
+  business: { name: `Salon ${id}`, address: null, phone: null, email: null, timezone: 'Europe/Prague', cancel_window_hours: 24 }, ...overrides,
 }) as Schema<'VisitorHistoryVisit'>
 const me = { status: 200, data: { id: 7, email: 'jana@example.com', email_verified_at: '2026-10-01T10:00:00Z', created_at: '2026-10-01T10:00:00Z', has_password: true, google_connected: false } }
 

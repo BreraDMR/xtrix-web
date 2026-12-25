@@ -3,15 +3,17 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 
 import api from '../../api/client'
 import { useLinkToken } from '../../hooks/useLinkToken'
-import { apiErrorMessage, apiErrorStatus } from '../../api/errors'
+import { apiErrorMessage, apiErrorStatus, isSalonPaused, pausedBooking, pausedSalon } from '../../api/errors'
 import FormError from '../../components/FormError'
 import PublicShell from '../../components/public/PublicShell'
+import SalonPaused from '../../components/public/SalonPaused'
 import LoadingSpinner from '../../components/LoadingSpinner'
 import { INTL_LOCALE } from '../../components/booking/intl'
 import { useTranslation } from '../../hooks/useTranslation'
 import type { TranslationKey } from '../../i18n/translations'
-import type { PublicBookingManageOut, PublicBookingRescheduleIn } from '../../api/types'
+import type { PublicBookingManageOut, PublicBookingRescheduleIn, PublicSlotsOut } from '../../api/types'
 import TelegramOptIn from '../../components/booking/TelegramOptIn'
+import RescheduleSlots from '../../components/booking/RescheduleSlots'
 import SaveToCabinet from '../../components/visitor/SaveToCabinet'
 import { formatCurrency, type Currency } from '../../utils/currency'
 import StatusBadge from '../../ui/StatusBadge'
@@ -19,7 +21,8 @@ import { VISIT_STATUS_TONE } from '../../utils/statusPill'
 import type { Locale } from '../../store/localeStore'
 
 const TOKEN_KEY = 'booking_manage_token'
-const CUTOFF_MS = 24 * 60 * 60 * 1000
+// the salon's online cancel/reschedule window (R5); older api builds don't send it - a day
+const DEFAULT_WINDOW_HOURS = 24
 
 const STATUS_KEYS: Record<string, TranslationKey> = {
   planned: 'bookingManage.status.planned',
@@ -169,7 +172,8 @@ function ManageBookingSession({ token }: { token: string | null }) {
   const booking = query.data
   const startMs = booking ? new Date(booking.start).getTime() : 0
   const started = Boolean(booking) && startMs <= Date.now()
-  const cutoffReached = Boolean(booking) && startMs - Date.now() < CUTOFF_MS
+  const windowHours = booking?.cancel_window_hours ?? DEFAULT_WINDOW_HOURS
+  const cutoffReached = Boolean(booking) && startMs - Date.now() < windowHours * 3600_000
   const canManage = booking?.status === 'planned' && !started
   const canChange = canManage && !cutoffReached
   const canConfirm = canManage && !booking?.confirmed_at
@@ -240,10 +244,45 @@ function ManageBookingSession({ token }: { token: string | null }) {
 
   if (query.isError) {
     if (apiErrorStatus(query.error) === 404) return <Unavailable />
+    if (isSalonPaused(query.error)) {
+      const paused = pausedBooking(query.error)
+      return (
+        <PublicFrame>
+          <SalonPaused salon={pausedSalon(query.error)} text={t('bookingManage.salonPaused')}>
+            {paused && (
+              <dl className="mx-auto mt-6 max-w-md divide-y divide-[var(--workspace-line)] text-left text-sm">
+                <div className="flex justify-between gap-4 py-3">
+                  <dt className="text-[var(--workspace-muted)]">{t('booking.bookingNumber')}</dt>
+                  <dd className="text-right font-semibold">#{paused.booking_id}</dd>
+                </div>
+                <div className="flex justify-between gap-4 py-3">
+                  <dt className="text-[var(--workspace-muted)]">{t('booking.service')}</dt>
+                  <dd className="text-right font-medium">{paused.service_name}</dd>
+                </div>
+                {paused.staff_name && (
+                  <div className="flex justify-between gap-4 py-3">
+                    <dt className="text-[var(--workspace-muted)]">{t('booking.master')}</dt>
+                    <dd className="text-right font-medium">{paused.staff_name}</dd>
+                  </div>
+                )}
+                <div className="flex justify-between gap-4 py-3">
+                  <dt className="text-[var(--workspace-muted)]">{t('booking.dateTime')}</dt>
+                  <dd className="text-right font-medium">{formatDateTime(paused.start, paused.timezone, locale)}</dd>
+                </div>
+              </dl>
+            )}
+          </SalonPaused>
+        </PublicFrame>
+      )
+    }
     return <LoadError error={query.error} retry={query.refetch} />
   }
 
   if (!booking) return <Unavailable />
+
+  // XT-1166: a refused change on a paused salon speaks to the guest, not with the owner's subscription text
+  const actionMessage = (error: unknown, fallback: string) =>
+    isSalonPaused(error) ? t('bookingManage.salonPaused') : apiErrorMessage(error, fallback)
 
   const handleConfirm = async () => {
     if (!beginAction('confirm')) return
@@ -252,7 +291,7 @@ function ManageBookingSession({ token }: { token: string | null }) {
       applyBooking(updated)
       setNotice(t('bookingManage.confirmed'))
     } catch (error) {
-      setActionError(apiErrorMessage(error, t('bookingManage.confirmError')))
+      setActionError(actionMessage(error, t('bookingManage.confirmError')))
     } finally {
       endAction()
     }
@@ -291,7 +330,7 @@ function ManageBookingSession({ token }: { token: string | null }) {
       setNewStart('')
       setNotice(t('bookingManage.rescheduled'))
     } catch (error) {
-      setRescheduleError(apiErrorMessage(error, t('bookingManage.rescheduleError')))
+      setRescheduleError(actionMessage(error, t('bookingManage.rescheduleError')))
     } finally {
       endAction()
     }
@@ -314,7 +353,7 @@ function ManageBookingSession({ token }: { token: string | null }) {
       setShowReschedule(false)
       setNotice(t('bookingManage.cancelled'))
     } catch (error) {
-      setActionError(apiErrorMessage(error, t('bookingManage.cancelError')))
+      setActionError(actionMessage(error, t('bookingManage.cancelError')))
     } finally {
       endAction()
     }
@@ -394,6 +433,36 @@ function ManageBookingSession({ token }: { token: string | null }) {
         </p>
       </section>
 
+      {booking.bank_payment && booking.status === 'planned' && (
+        // R21: QR bank payment to the salon's own account; the salon sees the money on its account
+        <section aria-label={t('bankQr.payTitle')} className="mt-4 ui-card p-6 sm:p-8">
+          <h2 className="text-lg font-semibold tracking-tight">{t('bankQr.payTitle')}</h2>
+          <p className="mt-1 text-sm text-[var(--workspace-muted)]">{t('bankQr.payHint')}</p>
+          <div className="mt-4 flex flex-col items-center gap-4 sm:flex-row sm:items-start">
+            {booking.bank_payment.qr_png_base64 && (
+              <img src={`data:image/png;base64,${booking.bank_payment.qr_png_base64}`} alt={t('bankQr.qrAlt')}
+                width={176} height={176} className="rounded-lg bg-white p-2" />
+            )}
+            <dl className="w-full divide-y divide-[var(--workspace-line)] text-sm">
+              <div className="flex justify-between gap-4 py-2">
+                <dt className="text-[var(--workspace-muted)]">{t('bankQr.account')}</dt>
+                <dd className="break-all text-right font-mono">{booking.bank_payment.iban}</dd>
+              </div>
+              <div className="flex justify-between gap-4 py-2">
+                <dt className="text-[var(--workspace-muted)]">{t('bankQr.amount')}</dt>
+                <dd className="text-right font-medium">
+                  {formatCurrency(Number(booking.bank_payment.amount), booking.bank_payment.currency as Currency)}
+                </dd>
+              </div>
+              <div className="flex justify-between gap-4 py-2">
+                <dt className="text-[var(--workspace-muted)]">{t(booking.bank_payment.qr_format === 'epc' ? 'bankQr.reference' : 'bankQr.variableSymbol')}</dt>
+                <dd className="text-right font-mono">{booking.bank_payment.variable_symbol}</dd>
+              </div>
+            </dl>
+          </div>
+        </section>
+      )}
+
       <SaveToCabinet manageToken={token} />
       {booking.telegram_available && booking.status === 'planned' && <TelegramOptIn manageToken={token} />}
 
@@ -421,11 +490,15 @@ function ManageBookingSession({ token }: { token: string | null }) {
 
           {started ? (
             <p className="mt-3 text-sm text-[var(--workspace-muted)]">{t('bookingManage.started')}</p>
+          ) : booking.changes_available === false ? (
+            <p className="mt-3 text-sm text-[var(--workspace-muted)]">{t('bookingManage.salonPaused')}</p>
           ) : (
             <>
               {canManage && (
                 <p className="mt-2 text-sm text-[var(--workspace-muted)]">
-                  {cutoffReached ? t('bookingManage.cutoffReached') : t('bookingManage.cutoffNote')}
+                  {windowHours === 0 ? t('bookingManage.cutoffNoteStart')
+                    : (cutoffReached ? t('bookingManage.cutoffReached') : t('bookingManage.cutoffNote'))
+                      .replace('{hours}', String(windowHours))}
                 </p>
               )}
 
@@ -467,6 +540,14 @@ function ManageBookingSession({ token }: { token: string | null }) {
               {showReschedule && (
                 <form onSubmit={(event) => void handleReschedule(event)} className="mt-4 rounded-xl border border-[var(--workspace-line)] p-4">
                   <h3 className="text-sm font-semibold">{t('bookingManage.rescheduleTitle')}</h3>
+                  <div className="mt-3">
+                    <RescheduleSlots queryKey={['booking-manage', token]}
+                      load={async (dateFrom, dateTo, signal) => (await api.get<PublicSlotsOut>(
+                        '/public/booking-management/reschedule-slots',
+                        { params: { date_from: dateFrom, date_to: dateTo }, headers: tokenHeaders(token ?? ''), signal })).data}
+                      selected={newStart && !Number.isNaN(new Date(newStart).getTime()) ? new Date(newStart).toISOString() : null}
+                      onPick={(start) => { setNewStart(localInputValue(start)); setRescheduleError('') }} />
+                  </div>
                   <label htmlFor="manage-new-start" className="mt-3 block text-sm font-medium">
                     {t('bookingManage.newTime')}
                   </label>

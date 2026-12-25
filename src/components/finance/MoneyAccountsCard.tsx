@@ -10,6 +10,7 @@ import Button from '../../ui/Button'
 import Card from '../../ui/Card'
 import Input from '../../ui/Input'
 import { formatCurrency, type Currency } from '../../utils/currency'
+import { INTL_LOCALE } from '../booking/intl'
 
 type Account = Schema<'MoneyAccountOut'>
 type Statement = Schema<'StatementOut'>
@@ -22,8 +23,9 @@ type Panel = { type: 'new' } | { type: 'transfer' } | { type: 'entry'; account: 
 
 // The salon's money accounts (I3): cash desk, bank, terminal. Completed visits and expenses land on the
 // account of their payment method; transfers and corrections are recorded here, bank statements imported.
-export default function MoneyAccountsCard() {
-  const { t } = useTranslation()
+// Without `canManage` (a role with "money: view", W53) it only shows the balances and statements.
+export default function MoneyAccountsCard({ canManage = true }: { canManage?: boolean }) {
+  const { t, locale } = useTranslation()
   const queryClient = useQueryClient()
   const accounts = useQuery<Account[]>({
     queryKey: ACCOUNTS_KEY,
@@ -43,6 +45,9 @@ export default function MoneyAccountsCard() {
   const [kind, setKind] = useState<string>('cash')
   const [methods, setMethods] = useState<string[]>([])
   const [opening, setOpening] = useState('0')
+  // XT-1168: the balance counts visits and expenses from this day; today unless the owner picks another
+  const today = () => new Date().toLocaleDateString('sv-SE')
+  const [openingDate, setOpeningDate] = useState(today)
   const [from, setFrom] = useState('')
   const [to, setTo] = useState('')
   const [amount, setAmount] = useState('')
@@ -51,6 +56,7 @@ export default function MoneyAccountsCard() {
   const [imported, setImported] = useState<ImportResult | null>(null)
 
   if (!Array.isArray(accounts.data)) return null
+  const since = (day: string) => new Date(`${day}T00:00:00`).toLocaleDateString(INTL_LOCALE[locale], { day: 'numeric', month: 'long', year: 'numeric' })
   const money = (value: string | number, currency: string) => formatCurrency(Number(value), currency as Currency)
 
   const open = (next: Panel) => {
@@ -81,7 +87,7 @@ export default function MoneyAccountsCard() {
     event.preventDefault()
     if (!name.trim()) return
     void run(() => api.post('/businesses/me/accounts', { name: name.trim(), kind, payment_methods: methods,
-      opening_balance: opening || '0' }))
+      opening_balance: opening || '0', opening_date: openingDate || today() }))
   }
 
   const move = (event: FormEvent) => {
@@ -118,7 +124,8 @@ export default function MoneyAccountsCard() {
 
   const importStatus = (line: ImportResult['lines'][number]) => {
     if (line.status !== 'matched') return t(`accounts.importStatus.${line.status}` as TranslationKey)
-    const what = line.match_kind === 'visit' || line.match_kind === 'expense' || line.match_kind === 'sale'
+    const what = line.match_kind === 'visit' || line.match_kind === 'tip' || line.match_kind === 'expense'
+      || line.match_kind === 'sale'
       ? t(`accounts.line.${line.match_kind}`).replace('{id}', String(line.match_ref_id)).toLowerCase()
       : t(`accounts.line.${line.match_kind ?? 'entry'}` as TranslationKey).toLowerCase()
     return t('accounts.importStatus.matched').replace('{what}', what)
@@ -126,6 +133,7 @@ export default function MoneyAccountsCard() {
 
   const lineLabel = (line: Statement['lines'][number]) => {
     if (line.kind === 'visit') return t('accounts.line.visit').replace('{id}', String(line.ref_id))
+    if (line.kind === 'tip') return t('accounts.line.tip').replace('{id}', String(line.ref_id))
     if (line.kind === 'expense') return t('accounts.line.expense').replace('{id}', String(line.ref_id))
     if (line.kind === 'sale') return t('accounts.line.sale').replace('{id}', String(line.ref_id))
     if (line.kind === 'transfer') return line.note || t('accounts.line.transfer')
@@ -146,6 +154,7 @@ export default function MoneyAccountsCard() {
                 <span className="block text-xs text-[var(--workspace-muted)]">
                   {t(`accounts.kind.${account.kind}` as TranslationKey)}
                   {account.payment_methods.length > 0 && ` · ${account.payment_methods.map((m) => t(`accounts.method.${m}` as TranslationKey)).join(', ')}`}
+                  {` · ${t('accounts.since').replace('{date}', since(account.opening_date))}`}
                 </span>
               </div>
               <span className="font-semibold tabular-nums">{money(account.balance, account.currency)}</span>
@@ -154,8 +163,10 @@ export default function MoneyAccountsCard() {
               <Button variant="secondary" onClick={() => setStatementOf(statementOf === account.id ? null : account.id)}>
                 {t('accounts.statement')}
               </Button>
-              <Button variant="secondary" onClick={() => open({ type: 'entry', account })}>{t('accounts.correction')}</Button>
-              <Button variant="secondary" onClick={() => open({ type: 'import', account })}>{t('accounts.import')}</Button>
+              {canManage && <>
+                <Button variant="secondary" onClick={() => open({ type: 'entry', account })}>{t('accounts.correction')}</Button>
+                <Button variant="secondary" onClick={() => open({ type: 'import', account })}>{t('accounts.import')}</Button>
+              </>}
             </div>
             {panel?.type === 'import' && panel.account.id === account.id && (
               <div className="mt-3 grid gap-2">
@@ -215,10 +226,10 @@ export default function MoneyAccountsCard() {
           </li>
         ))}
       </ul>
-      <div className="mt-4 flex flex-wrap gap-2">
+      {canManage && <div className="mt-4 flex flex-wrap gap-2">
         <Button variant="secondary" onClick={() => open({ type: 'new' })}>{t('accounts.new')}</Button>
         {accounts.data.length > 1 && <Button variant="secondary" onClick={() => open({ type: 'transfer' })}>{t('accounts.transfer')}</Button>}
-      </div>
+      </div>}
       {panel?.type === 'new' && (
         <form onSubmit={create} className="mt-4 grid max-w-md gap-2">
           <label htmlFor="account-name" className="text-sm">{t('accounts.name')}</label>
@@ -239,6 +250,10 @@ export default function MoneyAccountsCard() {
           </fieldset>
           <label htmlFor="account-opening" className="text-sm">{t('accounts.openingBalance')}</label>
           <Input id="account-opening" inputMode="decimal" value={opening} onChange={(e) => setOpening(e.target.value)} />
+          <label htmlFor="account-opening-date" className="text-sm">{t('accounts.openingDate')}</label>
+          <Input id="account-opening-date" type="date" max={today()} value={openingDate}
+            aria-describedby="account-opening-date-hint" onChange={(e) => setOpeningDate(e.target.value)} />
+          <p id="account-opening-date-hint" className="text-xs text-[var(--workspace-muted)]">{t('accounts.openingDateHint')}</p>
           <div><Button type="submit" disabled={busy || !name.trim()}>{t('accounts.open')}</Button></div>
         </form>
       )}

@@ -5,6 +5,7 @@ import { useEffect, useState } from 'react'
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
 import { useTranslation } from '../hooks/useTranslation'
 import { useAuthStore } from '../store/authStore'
+import { useMyPermissions } from '../hooks/useMyPermissions'
 import api from '../api/client'
 import { apiErrorMessage } from '../api/errors'
 import LoadingSpinner from '../components/LoadingSpinner'
@@ -19,6 +20,8 @@ import { useWorkspaceAccessContext } from '../hooks/useWorkspaceAccess'
 import Button from '../ui/Button'
 import Input from '../ui/Input'
 import Card from '../ui/Card'
+import Modal from '../ui/Modal'
+import SidePanel from '../ui/SidePanel'
 import { LuChevronRight, LuPlus, LuTrash2 } from 'react-icons/lu'
 
 type Product = Schema<'ProductOut'>
@@ -32,7 +35,12 @@ export default function Inventory() {
   const labels = useLabels()
   const { user } = useAuthStore()
   const access = useWorkspaceAccessContext()
-  const canManage = (user?.role === 'admin' || user?.role === 'business_owner') && (!access || access.crm_mode === 'full')
+  const isOwner = user?.role === 'admin' || user?.role === 'business_owner'
+  // W52: staff whose role gives "stock" at edit keep the stock too
+  const isStaff = user?.role === 'employee' || (user?.role === 'specialist' && !!user.employer_id)
+  const permissions = useMyPermissions(user?.id, isStaff).data
+  const stockEdit = isStaff && !!permissions?.role && permissions.sections.stock === 'edit'
+  const canManage = (isOwner || stockEdit) && (!access || access.crm_mode === 'full')
   const queryClient = useQueryClient()
   const currency = useBusinessCurrency()
   const [showAddForm, setShowAddForm] = useState(false)
@@ -114,11 +122,12 @@ export default function Inventory() {
 
   const addQuantityMutation = useMutation({
     mutationFn: async ({ id, quantity }: { id: number; quantity: number }) => {
-      const { data } = await api.post(`/products/${id}/add-quantity?quantity=${quantity}`)
+      // a receipt to the main location: same stock change, but it lands in the stock journal
+      const { data } = await api.post('/stock/receipts', { product_id: id, quantity })
       return data
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['products'] })
+      for (const key of ['products', 'stock-movements', 'stock-levels']) queryClient.invalidateQueries({ queryKey: [key] })
       setAddQuantityProduct(null)
       setAddQuantityValue('')
     },
@@ -154,6 +163,7 @@ export default function Inventory() {
                 { key: 'quantity', label: t('inventory.quantity'), format: (val, row) => `${val} ${labels.unit(row?.unit)}` },
                 { key: 'min_quantity', label: t('inventory.min_quantity'), format: (val, row) => `${val} ${labels.unit(row?.unit)}` },
                 { key: 'price_per_unit', label: t('inventory.price'), format: (val, row) => val != null ? formatCurrency(val, priceCurrency(row, currency)) : '-' },
+                { key: 'purchase_price', label: t('inventory.purchasePrice'), format: (val, row) => val != null ? formatCurrency(val, priceCurrency(row, currency)) : '-' },
                 { key: 'barcode', label: t('inventory.barcode') },
                 { key: 'supplier', label: t('inventory.supplier') },
                 { key: 'is_active', label: t('services.status'), format: val => val ? t('services.active') : t('services.inactive') },
@@ -252,11 +262,9 @@ export default function Inventory() {
       )}
 
       {canManage && addQuantityProduct && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4">
-          <Card className="w-full max-w-md p-5">
-            <h3 className="mb-4 text-base font-semibold [overflow-wrap:anywhere]">
-              {t('inventory.add_quantity_to')} {addQuantityProduct.name}
-            </h3>
+        <Modal title={`${t('inventory.add_quantity_to')} ${addQuantityProduct.name}`} busy={addQuantityMutation.isPending}
+          onClose={() => { setAddQuantityProduct(null); setAddQuantityValue('') }}>
+          <div className="p-5">
             <label htmlFor="inventory-add-quantity" className="mb-1.5 block text-sm font-medium">{t('inventory.quantity')}</label>
             <Input
               id="inventory-add-quantity"
@@ -288,12 +296,12 @@ export default function Inventory() {
                 {t('common.save')}
               </Button>
             </div>
-          </Card>
-        </div>
+          </div>
+        </Modal>
       )}
 
       {/* stock by location (I4); a read-only or blocked subscription keeps just the list */}
-      {Array.isArray(products) && (!access || access.crm_mode === 'full') && <StockCard products={products} canManage={canManage} />}
+      {Array.isArray(products) && (!access || access.crm_mode === 'full') && <StockCard products={products} canManage={canManage} canCredit={isOwner} />}
     </div>
   )
 }
@@ -323,6 +331,8 @@ function ProductForm({
     quantity: product?.quantity || 0,
     min_quantity: product?.min_quantity || 0,
     price_per_unit: product?.price_per_unit || undefined,
+    // XT-1200: null clears it; the materials cost then counts at the sale price
+    purchase_price: product?.purchase_price ?? null,
     // left out on a new product: the API gives it the salon's currency
     currency: product?.currency || undefined,
     category: product?.category || '',
@@ -346,18 +356,10 @@ function ProductForm({
     onSubmit(formData)
   }
 
+  // a native dialog sits above the page, a fixed overlay inside it could end up under the list
   return (
-    <div 
-      className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50"
-      onClick={onCancel}
-    >
-      <div 
-        className="ui-card rounded-lg p-6 max-w-2xl w-full max-h-[90vh] overflow-y-auto"
-        onClick={(e) => e.stopPropagation()}
-      >
-        <h3 className="text-lg font-semibold mb-4">
-          {product ? t('inventory.edit_product') : t('inventory.add_product')}
-        </h3>
+    <SidePanel title={product ? t('inventory.edit_product') : t('inventory.add_product')} onClose={onCancel}>
+      <div className="p-6">
         <form onSubmit={handleSubmit}>
           {error && <div role="alert" className="mb-4"><FormError message={error} /></div>}
           <div className="space-y-4">
@@ -466,6 +468,22 @@ function ProductForm({
               </select>
             </div>
           </div>
+          <div>
+            <label htmlFor="product-purchase-price" className="block text-sm font-medium text-gray-700 mb-1 dark:text-gray-300">
+              {t('inventory.purchasePrice')}
+            </label>
+            <input
+              id="product-purchase-price"
+              type="number"
+              step="0.01"
+              min="0"
+              aria-describedby="product-purchase-price-hint"
+              value={formData.purchase_price ?? ''}
+              onChange={(e) => setFormData({ ...formData, purchase_price: e.target.value === '' ? null : Number(e.target.value) })}
+              className="w-full px-4 py-2 border border-gray-300 rounded-lg dark:border-gray-600"
+            />
+            <p id="product-purchase-price-hint" className="mt-1 text-xs text-[var(--workspace-muted)]">{t('inventory.purchasePriceHint')}</p>
+          </div>
           <div className="grid grid-cols-2 gap-4">
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-1 dark:text-gray-300">
@@ -503,13 +521,9 @@ function ProductForm({
           </div>
           </div>
           <div className="flex gap-2 justify-end mt-6">
-            <button
-              type="button"
-              onClick={onCancel}
-              className="px-4 py-2 text-gray-700 bg-gray-100 rounded-lg hover:bg-gray-200 dark:text-gray-300 dark:bg-gray-700 dark:hover:bg-gray-700"
-            >
+            <Button variant="secondary" onClick={onCancel}>
               {t('common.cancel')}
-            </button>
+            </Button>
             <Button
               type="submit"
               disabled={isLoading}
@@ -519,7 +533,7 @@ function ProductForm({
           </div>
         </form>
       </div>
-    </div>
+    </SidePanel>
   )
 }
 

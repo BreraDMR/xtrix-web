@@ -9,11 +9,12 @@ import { useAuthStore } from '../../store/authStore'
 import LoadingSpinner from '../LoadingSpinner'
 import QueryError from '../QueryError'
 
-// Same rule as the API: everyone in the salon sees the switches, only the owner flips them.
-export default function FeatureSwitches() {
+// Same rule as the API: everyone in the salon sees the switches, the owner flips them - and staff whose role gives
+// "settings: edit" (W66), who get them on the services page (`staffCanSwitch`).
+export default function FeatureSwitches({ staffCanSwitch = false }: { staffCanSwitch?: boolean }) {
   const { t } = useTranslation()
   const { user } = useAuthStore()
-  const canSwitch = user?.role === 'business_owner' || user?.role === 'admin'
+  const canSwitch = staffCanSwitch || user?.role === 'business_owner' || user?.role === 'admin'
   const queryClient = useQueryClient()
   const query = useFeatures()
   // a feature the API knows before this screen does still shows, under its key

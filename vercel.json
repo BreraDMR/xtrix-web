@@ -6,6 +6,10 @@
   "framework": "vite",
   "rewrites": [
     {
+      "source": "/robots.txt",
+      "destination": "/robots-closed.txt"
+    },
+    {
       "source": "/(.*)",
       "destination": "/index.html"
     }
@@ -13,6 +17,45 @@
   "headers": [
     {
       "source": "/(.*)",
+      "missing": [
+        {
+          "type": "host",
+          "value": "xtrix.cz"
+        }
+      ],
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/((?!$|privacy$|robots\\.txt$|sitemap\\.xml$).*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "xtrix.cz"
+        }
+      ],
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/((?!embed/).*)",
       "headers": [
         {
           "key": "X-Content-Type-Options",
@@ -35,8 +78,29 @@
           "value": "camera=(), microphone=(self), geolocation=(), payment=()"
         },
         {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow"
+          "key": "Cross-Origin-Opener-Policy",
+          "value": "same-origin-allow-popups"
+        }
+      ]
+    },
+    {
+      "source": "/embed/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "X-XSS-Protection",
+          "value": "1; mode=block"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(self), geolocation=(), payment=()"
         },
         {
           "key": "Cross-Origin-Opener-Policy",
@@ -45,7 +109,7 @@
       ]
     },
     {
-      "source": "/(.*)",
+      "source": "/((?!embed/|booking/).*)",
       "missing": [
         {
           "type": "host",
@@ -64,7 +128,7 @@
       ]
     },
     {
-      "source": "/(.*)",
+      "source": "/((?!embed/|booking/).*)",
       "has": [
         {
           "type": "host",
@@ -79,7 +143,7 @@
       ]
     },
     {
-      "source": "/(.*)",
+      "source": "/((?!embed/|booking/).*)",
       "has": [
         {
           "type": "host",
@@ -92,11 +156,112 @@
           "value": "default-src 'self'; script-src 'self' https://accounts.google.com/gsi/client; style-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/style; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https://accounts.google.com/gsi/ https://api.xtrix.cz; media-src 'self' blob:; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'; frame-src https://accounts.google.com/gsi/"
         }
       ]
+    },
+    {
+      "source": "/embed/(.*)",
+      "missing": [
+        {
+          "type": "host",
+          "value": "xtrix.cz"
+        },
+        {
+          "type": "host",
+          "value": "www.xtrix.cz"
+        }
+      ],
+      "headers": [
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; script-src 'self' https://accounts.google.com/gsi/client https://www.googletagmanager.com https://connect.facebook.net; style-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/style; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https://accounts.google.com/gsi/ https://xtrix-demo-api.onrender.com https://api.xtrix.cz https://vpsdamir.tail7fa252.ts.net:8443 https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://www.facebook.com; media-src 'self' blob:; object-src 'none'; base-uri 'self'; frame-ancestors https:; form-action 'self'; frame-src https://accounts.google.com/gsi/"
+        }
+      ]
+    },
+    {
+      "source": "/embed/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "xtrix.cz"
+        }
+      ],
+      "headers": [
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; script-src 'self' https://accounts.google.com/gsi/client https://www.googletagmanager.com https://connect.facebook.net; style-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/style; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https://accounts.google.com/gsi/ https://api.xtrix.cz https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://www.facebook.com; media-src 'self' blob:; object-src 'none'; base-uri 'self'; frame-ancestors https:; form-action 'self'; frame-src https://accounts.google.com/gsi/"
+        }
+      ]
+    },
+    {
+      "source": "/embed/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.xtrix.cz"
+        }
+      ],
+      "headers": [
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; script-src 'self' https://accounts.google.com/gsi/client https://www.googletagmanager.com https://connect.facebook.net; style-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/style; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https://accounts.google.com/gsi/ https://api.xtrix.cz https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://www.facebook.com; media-src 'self' blob:; object-src 'none'; base-uri 'self'; frame-ancestors https:; form-action 'self'; frame-src https://accounts.google.com/gsi/"
+        }
+      ]
+    },
+    {
+      "source": "/booking/(.*)",
+      "missing": [
+        {
+          "type": "host",
+          "value": "xtrix.cz"
+        },
+        {
+          "type": "host",
+          "value": "www.xtrix.cz"
+        }
+      ],
+      "headers": [
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; script-src 'self' https://accounts.google.com/gsi/client https://www.googletagmanager.com https://connect.facebook.net; style-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/style; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https://accounts.google.com/gsi/ https://xtrix-demo-api.onrender.com https://api.xtrix.cz https://vpsdamir.tail7fa252.ts.net:8443 https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://www.facebook.com; media-src 'self' blob:; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'; frame-src https://accounts.google.com/gsi/"
+        }
+      ]
+    },
+    {
+      "source": "/booking/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "xtrix.cz"
+        }
+      ],
+      "headers": [
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; script-src 'self' https://accounts.google.com/gsi/client https://www.googletagmanager.com https://connect.facebook.net; style-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/style; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https://accounts.google.com/gsi/ https://api.xtrix.cz https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://www.facebook.com; media-src 'self' blob:; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'; frame-src https://accounts.google.com/gsi/"
+        }
+      ]
+    },
+    {
+      "source": "/booking/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.xtrix.cz"
+        }
+      ],
+      "headers": [
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; script-src 'self' https://accounts.google.com/gsi/client https://www.googletagmanager.com https://connect.facebook.net; style-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/style; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https://accounts.google.com/gsi/ https://api.xtrix.cz https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://www.facebook.com; media-src 'self' blob:; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'; frame-src https://accounts.google.com/gsi/"
+        }
+      ]
     }
   ],
   "git": {
     "deploymentEnabled": {
       "*": false,
+      "feature/**": false,
+      "fix/**": false,
+      "hotfix/**": false,
       "staging": true,
       "main": true
     }

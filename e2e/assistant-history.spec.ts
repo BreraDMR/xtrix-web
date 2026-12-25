@@ -45,8 +45,8 @@ test('assistant history: send -> navigate -> close -> reload -> new chat -> old 
   await expect(restoredCard).toBeVisible()
   await expect(restoredCard.getByRole('button', { name: 'Confirm' })).toHaveCount(0)
 
-  // Start new chat
-  await panel.getByRole('button', { name: /New chat|Новый чат/i }).click()
+  // Start new chat; titles of chats are buttons too, and an untitled one has the same name
+  await panel.getByRole('button', { name: /New chat|Новый чат/i }).and(page.locator(':not([aria-current])')).click()
   // New chat has empty log
   await expect(panel.getByText('Sasha is ready to help')).toBeVisible()
 

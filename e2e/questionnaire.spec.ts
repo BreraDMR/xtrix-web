@@ -131,6 +131,8 @@ test('guest answers from a booking link and the owner reads the card', async ({ 
     await question(guest, 'Services of interest').getByRole('checkbox', { name: 'Cut' }).check()
     await question(guest, 'Services of interest').getByRole('checkbox', { name: 'Color' }).check()
     await question(guest, 'Booked with us before?').getByRole('radio', { name: 'Yes' }).check()
+    // W34: explicit consent for health data before sending
+    await guest.getByRole('checkbox', { name: /including health data/i }).check()
 
     const submitted = guest.waitForResponse(
       (response) => response.url().endsWith('/public/questionnaires/answers') && response.request().method() === 'POST',
@@ -180,7 +182,7 @@ test('answers replay, tenant checks and attachment rules stay enforced', async (
 
   const submitted = await request.post(`${apiUrl}/public/questionnaires/answers`, {
     headers: { 'X-Questionnaire-Token': first.token },
-    data: { answers },
+    data: { answers, health_consent: true },
   })
   expect(submitted.status()).toBe(200)
   const firstResult = (await submitted.json()) as { version: number; submitted_at: string }
@@ -188,14 +190,14 @@ test('answers replay, tenant checks and attachment rules stay enforced', async (
 
   const replay = await request.post(`${apiUrl}/public/questionnaires/answers`, {
     headers: { 'X-Questionnaire-Token': first.token },
-    data: { answers },
+    data: { answers, health_consent: true },
   })
   expect(replay.status()).toBe(200)
   expect(((await replay.json()) as { submitted_at: string }).submitted_at).toBe(firstResult.submitted_at)
 
   const changed = await request.post(`${apiUrl}/public/questionnaires/answers`, {
     headers: { 'X-Questionnaire-Token': first.token },
-    data: { answers: { ...answers, notes: 'Changed answer' } },
+    data: { answers: { ...answers, notes: 'Changed answer' }, health_consent: true },
   })
   expect(changed.status()).toBe(409)
 

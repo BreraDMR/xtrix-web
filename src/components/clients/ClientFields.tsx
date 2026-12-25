@@ -4,10 +4,11 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import api from '../../api/client'
 import { apiErrorMessage, apiErrorStatus } from '../../api/errors'
 import type { Schema } from '../../api/types'
-import { useWorkspaceAccessContext } from '../../hooks/useWorkspaceAccess'
+import { useClientEditing } from '../../hooks/useClientEditing'
 import { useTranslation } from '../../hooks/useTranslation'
 import Button from '../../ui/Button'
-import { CLIENT_FIELDS_KEY } from '../business/clientFields'
+import { CLIENT_FIELDS_KEY, FILE_KIND } from '../business/clientFields'
+import ClientFileField from './ClientFileField'
 import FieldInput from './FieldInput'
 import { emptyValue as empty, type FieldValue as Value } from './fieldValue'
 import { useFeatureOn } from '../../hooks/useFeatures'
@@ -18,6 +19,7 @@ type FieldValue = Schema<'ClientFieldValueOut'>
 type Where = 'card' | 'visit'
 
 // The salon's own fields of a client (D1.2, D1.4). Values are this salon's; a cleared value is sent as null.
+// A file field (W94) is uploaded and removed on its own, never through the values form.
 type Props = { clientId: number; where?: Where; className?: string }
 
 export default function ClientFields({ clientId, where = 'card', className = '' }: Props) {
@@ -28,8 +30,7 @@ export default function ClientFields({ clientId, where = 'card', className = '' 
 function ClientFieldsEditor({ clientId, where, className }: Required<Props>) {
   const { t } = useTranslation()
   const queryClient = useQueryClient()
-  const access = useWorkspaceAccessContext()
-  const canEdit = access == null || access.crm_mode === 'full'
+  const canEdit = useClientEditing()
   const valuesKey = ['client-field-values', clientId]
   const fields = useQuery<Field[]>({
     queryKey: CLIENT_FIELDS_KEY,
@@ -46,8 +47,14 @@ function ClientFieldsEditor({ clientId, where, className }: Required<Props>) {
   const [error, setError] = useState('')
   const [saved, setSaved] = useState(false)
 
-  const stored: Record<number, Value> = Object.fromEntries(
-    (values.data ?? []).map((item) => [item.field_id, item.value as Value]))
+  const raw: Record<number, unknown> = Object.fromEntries((values.data ?? []).map((item) => [item.field_id, item.value]))
+  const stored = raw as Record<number, Value>
+  const fileChanged = (fieldId: number, value: FieldValue | null) => {
+    queryClient.setQueryData<FieldValue[]>(valuesKey, (before = []) => {
+      const rest = before.filter((item) => item.field_id !== fieldId)
+      return value ? [...rest, value] : rest
+    })
+  }
   const current = (id: number): Value | undefined => (id in draft ? draft[id] : stored[id])
   const change = (id: number, value: Value) => {
     setSaved(false)
@@ -82,10 +89,13 @@ function ClientFieldsEditor({ clientId, where, className }: Required<Props>) {
   return (
     <div className={`space-y-3 ${className}`.trim()}>
       <h2 className="text-base font-semibold text-[var(--workspace-ink)]">{t('clientFields.title')}</h2>
-      {shown.map((field) => (
+      {shown.map((field) => (field.kind === FILE_KIND ? (
+        <ClientFileField key={field.id} clientId={clientId} field={field} value={raw[field.id]} canEdit={canEdit}
+          onChange={fileChanged} />
+      ) : (
         <FieldInput key={field.id} field={field} idPrefix={where === 'card' ? 'client-field' : 'visit-field'} disabled={!canEdit}
           value={current(field.id)} onChange={(value) => change(field.id, value)} />
-      ))}
+      )))}
       {canEdit && (
         <div className="flex flex-wrap items-center gap-3">
           <Button disabled={save.isPending || Object.keys(draft).length === 0} onClick={() => save.mutate()}>

@@ -8,10 +8,12 @@ import FormError from '../../components/FormError'
 import Input from '../../ui/Input'
 import VisitorGoogle from '../../components/visitor/VisitorGoogle'
 import { Notice } from '../../components/visitor/VisitorUi'
-import { afterSignIn, forgetFragmentToken, fragmentTokenReader, safeNext } from '../../components/visitor/links'
+import { afterSignIn, forgetFragmentToken, fragmentTokenReader, safeNext, takeAccountDeleted } from '../../components/visitor/links'
 import { useLinkToken } from '../../hooks/useLinkToken'
 import { useTranslation } from '../../hooks/useTranslation'
 import { useVisitorSession } from '../../store/visitorSession'
+import LegalConsent from '../../components/auth/LegalConsent'
+import { acceptedFor, useLegalVersions, VISITOR_DOCUMENTS } from '../../hooks/useLegalVersions'
 
 const linkClass = 'font-medium text-[var(--workspace-accent)] hover:underline'
 const labelClass = 'mb-1.5 block text-xs font-medium text-[var(--workspace-muted)]'
@@ -44,6 +46,8 @@ export function VisitorLogin() {
   const [params] = useSearchParams()
   const next = params.get('next')
   const reauth = params.get('reauth') === '1'
+  // W47: just deleted the account from the profile
+  const [deleted] = useState(takeAccountDeleted)
   const session = useVisitorSession(state => state.session)
   const startSession = useStartSession()
   const [email, setEmail] = useState('')
@@ -79,6 +83,7 @@ export function VisitorLogin() {
 
   return <AuthShell title={t(reauth ? 'visitor.login.reauthTitle' : 'visitor.login.title')} description={t(reauth ? 'visitor.login.reauthText' : 'visitor.login.subtitle')}>
     <form onSubmit={submit} className="space-y-4" noValidate>
+      {deleted && !error && <Notice tone="success">{t('visitor.delete.done')}</Notice>}
       {error && <Notice tone="error">{error}</Notice>}
       <Field label={t('field.email')}><Input type="email" autoComplete="email" required value={email} onChange={event => setEmail(event.target.value)} /></Field>
       <Field label={t('field.password')}><Input type="password" autoComplete="current-password" required value={password} onChange={event => setPassword(event.target.value)} /></Field>
@@ -177,16 +182,22 @@ function PasswordLink({ kind }: { kind: 'register' | 'reset' }) {
   const [done, setDone] = useState(false)
   const [busy, setBusy] = useState(false)
   const requestPath = kind === 'register' ? '/visitor/signup' : '/visitor/forgot-password'
+  // XT-1194: the published visitor account terms, accepted with a checkbox when the account is created
+  const legal = useLegalVersions(visitorApi, kind === 'register')
+  const legalVersions = kind === 'register' ? acceptedFor(legal.data, VISITOR_DOCUMENTS) : null
+  const [legalAgreed, setLegalAgreed] = useState(false)
 
   const submit = async (event: FormEvent) => {
     event.preventDefault()
     if (busy || !token) return
     setError(''); setFieldError('')
     if (password !== confirmation) { setFieldError(t('register.passwordMismatch')); return }
+    if (legalVersions && !legalAgreed) { setError(t('legal.required')); return }
     setBusy(true)
     try {
       if (kind === 'register') {
-        const { data } = await visitorApi.post<Schema<'VisitorLoginOut'>>('/visitor/auth/register/complete', { token, new_password: password })
+        const { data } = await visitorApi.post<Schema<'VisitorLoginOut'>>('/visitor/auth/register/complete', {
+          token, new_password: password, ...(legalVersions ? { accepted_legal_versions: legalVersions } : {}) })
         forgetFragmentToken(storageKey)
         startSession(data)
         navigate(afterSignIn(null), { replace: true })
@@ -235,6 +246,7 @@ function PasswordLink({ kind }: { kind: 'register' | 'reset' }) {
       <Field label={t('visitor.password.repeat')}>
         <Input type="password" autoComplete="new-password" required value={confirmation} onChange={event => setConfirmation(event.target.value)} />
       </Field>
+      {kind === 'register' && <LegalConsent versions={legal.data} documents={VISITOR_DOCUMENTS} checked={legalAgreed} onChange={setLegalAgreed} />}
       <button type="submit" disabled={busy || !password || !confirmation} className="ui-button ui-button-primary w-full">
         {t(busy ? 'common.loading' : kind === 'register' ? 'visitor.register.submit' : 'visitor.reset.submit')}
       </button>

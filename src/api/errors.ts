@@ -1,5 +1,6 @@
 import axios from 'axios'
-import translations, { type TranslationKey } from '../i18n/translations'
+import type { TranslationKey } from '../i18n/translations'
+import { translate } from '../i18n/runtime'
 import { useLocaleStore } from '../store/localeStore'
 
 // The API wraps every error as { error: { message, status_code, type?, detail? } }. Most messages
@@ -32,7 +33,7 @@ interface ApiErrorBody {
 // plain function, not a hook: errors get turned into text inside callbacks
 function tr(key: TranslationKey, params: Record<string, unknown> = {}): string {
   const locale = useLocaleStore.getState().locale
-  let text = translations[key]?.[locale] || translations[key]?.en || key
+  let text = translate(key, locale) || key
   for (const [name, value] of Object.entries(params)) {
     text = text.split(`{${name}}`).join(Array.isArray(value) ? value.join(', ') : String(value))
   }
@@ -76,6 +77,14 @@ export function apiErrorCode(err: unknown): string | undefined {
   return typeof code === 'string' ? code : undefined
 }
 
+// XT-1194: the legal versions a 422 legal_acceptance_required asks to accept, null for any other error
+export function apiLegalVersions(err: unknown): Record<string, string> | null {
+  const detail = errorObject(err)?.detail as { code?: unknown; versions?: unknown } | undefined
+  if (apiErrorStatus(err) !== 422 || detail?.code !== 'legal_acceptance_required' || !detail.versions || typeof detail.versions !== 'object') return null
+  const versions = Object.fromEntries(Object.entries(detail.versions as Record<string, unknown>).filter((entry): entry is [string, string] => typeof entry[1] === 'string' && entry[1] !== ''))
+  return Object.keys(versions).length ? versions : null
+}
+
 // no answer at all: offline, DNS, CORS, the server is down
 export function apiIsNetworkError(err: unknown): boolean {
   return axios.isAxiosError(err) && !err.response
@@ -96,6 +105,7 @@ export function fieldName(path: string): string {
 
 const FIELD_LABELS: Record<string, TranslationKey> = {
   full_name: 'field.full_name',
+  payment_iban: 'bankQr.iban',
   name: 'field.name',
   email: 'field.email',
   contact_email: 'field.email',
@@ -127,6 +137,8 @@ const CODE_KEYS: Record<string, TranslationKey> = {
   null_not_allowed: 'validation.code.empty',
   string_too_short: 'validation.code.string_too_short',
   string_too_long: 'validation.code.string_too_long',
+  webhook_url_invalid: 'validation.code.webhook_url_invalid',
+  iban_invalid: 'validation.code.iban_invalid',
   greater_than_equal: 'validation.code.greater_than_equal',
   greater_than: 'validation.code.greater_than',
   less_than_equal: 'validation.code.less_than_equal',
@@ -214,6 +226,10 @@ const ACCESS_CODE_KEYS: Record<string, TranslationKey> = {
   pilot_checkout_unavailable: 'pilot.paymentUnavailable',
   pilot_google_signup_required: 'pilot.invitation',
   pilot_invitation_required: 'pilot.invitation',
+  // XT-1209 / XT-1197: plan refusals
+  employee_limit_reached: 'errors.employeeLimit',
+  plan_too_small_for_staff: 'errors.planTooSmallForStaff',
+  plan_interval_change: 'errors.planIntervalChange',
 }
 
 function accessMessage(err: unknown): string | undefined {
@@ -221,6 +237,34 @@ function accessMessage(err: unknown): string | undefined {
   if (detail?.code === 'visit_limit_reached' && typeof detail.limit === 'number') return tr('errors.visitLimit', { limit: detail.limit })
   const key = detail?.code ? ACCESS_CODE_KEYS[detail.code] : undefined
   return key ? tr(key) : undefined
+}
+
+// Public links of a salon whose subscription ran out answer 402. That is not a network failure
+// the visitor can retry: the salon is simply not taking bookings here right now.
+export function isSalonPaused(err: unknown): boolean {
+  return apiErrorStatus(err) === 402
+}
+
+// The booking card's 402 keeps the salon's public name and contacts so the guest can still reach it.
+export type PausedSalon = { name: string; address?: string | null; phone?: string | null; email?: string | null }
+
+export function pausedSalon(err: unknown): PausedSalon | null {
+  if (!isSalonPaused(err)) return null
+  const salon = (errorObject(err)?.detail as { salon?: unknown } | undefined)?.salon
+  if (!salon || typeof salon !== 'object' || typeof (salon as PausedSalon).name !== 'string') return null
+  return salon as PausedSalon
+}
+
+// XT-1166: a paused salon's booking link 402 also keeps the guest's booking, so the guest still sees what they booked.
+export type PausedBooking = { booking_id: number; service_name: string; staff_name?: string | null; status: string;
+  start: string; end?: string | null; timezone: string }
+
+export function pausedBooking(err: unknown): PausedBooking | null {
+  if (!isSalonPaused(err)) return null
+  const booking = (errorObject(err)?.detail as { booking?: unknown } | undefined)?.booking
+  if (!booking || typeof booking !== 'object') return null
+  const b = booking as PausedBooking
+  return typeof b.service_name === 'string' && typeof b.start === 'string' ? b : null
 }
 
 export function apiErrorMessage(err: unknown, fallback: string): string {
@@ -234,6 +278,8 @@ export function apiErrorMessage(err: unknown, fallback: string): string {
     return tr(login ? 'errors.loginThrottled' : 'errors.tooManyRequests', { wait: waitText(wait) })
   }
   if (status === 405) return tr('errors.methodNotAllowed')
+  // XT-1169: no answer at all is not "could not load" or "could not save" - say what it is
+  if (apiIsNetworkError(err)) return tr('errors.noConnection')
   const access = accessMessage(err)
   if (access) return access
   if (typeof body?.error === 'string') return cleanMessage(body.error)

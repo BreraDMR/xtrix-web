@@ -21,7 +21,8 @@ const kindLabel = (kind: string) => `templates.kind.${kind}` as TranslationKey
 
 // The salon's own wording of visit messages. Xtrix adds its line under every one of them, so the
 // footer is shown here but can't be edited.
-export default function MessageTemplatesCard() {
+// readOnly (W50): a role that may look at the texts but not change them
+export default function MessageTemplatesCard({ readOnly = false }: { readOnly?: boolean }) {
   const { t } = useTranslation()
   const queryClient = useQueryClient()
   const templates = useQuery<Templates>({
@@ -116,20 +117,20 @@ export default function MessageTemplatesCard() {
       </div>
       <div className="mt-3 grid gap-1">
         <label htmlFor="template-subject" className="text-sm font-medium text-[var(--workspace-ink)]">{t('templates.subject')}</label>
-        <Input id="template-subject" value={subject} maxLength={200} onChange={(event) => edit('subject', event.target.value)} />
+        <Input id="template-subject" value={subject} maxLength={200} readOnly={readOnly} onChange={(event) => edit('subject', event.target.value)} />
       </div>
       <div className="mt-3 grid gap-1">
         <label htmlFor="template-body" className="text-sm font-medium text-[var(--workspace-ink)]">{t('templates.body')}</label>
-        <textarea id="template-body" value={body} maxLength={4000} rows={9} className="ui-input resize-y"
+        <textarea id="template-body" value={body} maxLength={4000} rows={9} className="ui-input resize-y" readOnly={readOnly}
           onChange={(event) => edit('body', event.target.value)} />
       </div>
       <p className="mt-2 text-xs text-[var(--workspace-muted)]">
         {t('templates.footer')} «{templates.data.footer[language] ?? templates.data.footer.en}»
       </p>
       <div className="mt-4 flex flex-wrap gap-2">
-        <Button disabled={busy} onClick={save}>{t('templates.save')}</Button>
+        {!readOnly && <Button disabled={busy} onClick={save}>{t('templates.save')}</Button>}
         <Button variant="secondary" disabled={busy} onClick={showPreview}>{t('templates.preview')}</Button>
-        {current.customized && (
+        {current.customized && !readOnly && (
           <Button variant="quiet" disabled={busy} onClick={reset}>{t('templates.reset')}</Button>
         )}
       </div>

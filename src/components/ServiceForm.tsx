@@ -12,6 +12,7 @@ import Select from '../ui/Select'
 import { useAuthStore } from '../store/authStore'
 import type { EmployeeOut, ServiceCreate, ServiceOut, UserOut, UserPage } from '../api/types'
 import { useQuietFeatureOn } from '../hooks/useFeatures'
+import ServiceMaterials from './services/ServiceMaterials'
 
 interface ServiceFormProps {
   serviceId?: number
@@ -307,7 +308,7 @@ export default function ServiceForm({ serviceId, onSuccess, onCancel, draftKey }
                 setFormData({ ...formData, specialist_id: newId,
                   specialist_ids: specialistIds.includes(newId) ? specialistIds : [...specialistIds, newId] })
               }}>
-              {availableSpecialists.map(spec => <option key={spec.id} value={spec.id}>{spec.full_name} ({spec.email})</option>)}
+              {availableSpecialists.map(spec => <option key={spec.id} value={spec.id}>{spec.email ? `${spec.full_name} (${spec.email})` : spec.full_name}</option>)}
             </Select>}
           {fieldErrors.specialist_id && <div id={`${formId}-primary-error`}><FormError message={fieldErrors.specialist_id} /></div>}
         </div>
@@ -329,7 +330,7 @@ export default function ServiceForm({ serviceId, onSuccess, onCancel, draftKey }
                           if (!currentIds.includes(spec.id)) setFormData({ ...formData, specialist_ids: [...currentIds, spec.id] })
                         } else if (!isPrimary) setFormData({ ...formData, specialist_ids: currentIds.filter(id => id !== spec.id) })
                       }} />
-                    <span className="min-w-0 [overflow-wrap:anywhere]">{spec.full_name} ({spec.email})
+                    <span className="min-w-0 [overflow-wrap:anywhere]">{spec.email ? `${spec.full_name} (${spec.email})` : spec.full_name}
                       {isPrimary && <span className="ml-1 text-[var(--workspace-muted)]">{t('serviceForm.primaryBadge')}</span>}
                     </span>
                   </label>
@@ -338,6 +339,9 @@ export default function ServiceForm({ serviceId, onSuccess, onCancel, draftKey }
           </div>
         </details>
       </fieldset>
+
+      {/* the norms belong to a saved service; they have their own Save */}
+      {serviceId && <ServiceMaterials serviceId={serviceId} />}
 
       <div className="flex justify-end gap-2 border-t border-[var(--workspace-line)] pt-4">
         <Button variant="secondary" onClick={onCancel} className="flex-1 sm:flex-none">{t('common.cancel')}</Button>
