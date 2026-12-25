@@ -27,7 +27,7 @@ interface SalaryPayment {
   amount: number
   payment_date: string
   payment_method: 'cash' | 'card' | 'transfer' | 'other'
-  status: 'completed' | 'pending' | 'failed'
+  status: 'completed' | 'pending' | 'failed' | 'reversed'
   notes?: string
   created_at: string
 }

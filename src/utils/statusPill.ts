@@ -31,5 +31,5 @@ export function paymentMethodTone(method: string): StatusTone {
   return method === 'cash' ? 'success' : method === 'card' || method === 'transfer' ? 'accent' : 'neutral'
 }
 export function salaryPaymentTone(status: string): StatusTone {
-  return status === 'completed' ? 'success' : status === 'pending' ? 'warning' : 'danger'
+  return status === 'completed' ? 'success' : status === 'pending' ? 'warning' : status === 'reversed' ? 'neutral' : 'danger'
 }

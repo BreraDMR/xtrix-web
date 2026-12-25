@@ -1404,6 +1404,11 @@ export type TranslationKey =
   | 'salary.status.completed'
   | 'salary.status.pending'
   | 'salary.status.failed'
+  | 'salary.status.reversed'
+  | 'salary.reversePayment'
+  | 'salary.reverseReason'
+  | 'salary.reverseConfirm'
+  | 'salary.reverseHint'
   | 'salary.addAdjustment'
   | 'salary.adjustmentType'
   | 'salary.amount'
@@ -5379,6 +5384,11 @@ const translations: Record<TranslationKey, Record<Locale, string>> = {
   'salary.status.completed': { en: 'Completed', ru: 'Завершено', cs: 'Dokončeno', pl: 'Zakończone', de: 'Abgeschlossen' },
   'salary.status.pending': { en: 'Pending', ru: 'Ожидается', cs: 'Čeká se', pl: 'Oczekuje', de: 'Ausstehend' },
   'salary.status.failed': { en: 'Failed', ru: 'Не удалось', cs: 'Selhalo', pl: 'Nieudane', de: 'Fehlgeschlagen' },
+  'salary.status.reversed': { en: 'Reversed', ru: 'Отменена', cs: 'Stornováno', pl: 'Wycofana', de: 'Storniert' },
+  'salary.reversePayment': { en: 'Reverse payment', ru: 'Отменить выплату', cs: 'Stornovat výplatu', pl: 'Wycofaj wypłatę', de: 'Auszahlung stornieren' },
+  'salary.reverseReason': { en: 'Reason for the reversal', ru: 'Причина отмены', cs: 'Důvod storna', pl: 'Powód wycofania', de: 'Grund für das Storno' },
+  'salary.reverseConfirm': { en: 'Confirm reversal', ru: 'Подтвердить отмену', cs: 'Potvrdit storno', pl: 'Potwierdź wycofanie', de: 'Storno bestätigen' },
+  'salary.reverseHint': { en: 'The payment stays in the history as reversed and its expense is removed. Then record the right payment.', ru: 'Выплата останется в истории как отменённая, её расход уберётся. Потом запишите правильную выплату.', cs: 'Výplata zůstane v historii jako stornovaná a její výdaj se odebere. Pak zapište správnou výplatu.', pl: 'Wypłata zostanie w historii jako wycofana, a jej wydatek zostanie usunięty. Potem zapisz właściwą wypłatę.', de: 'Die Auszahlung bleibt als storniert im Verlauf, ihre Ausgabe wird entfernt. Erfassen Sie danach die richtige Auszahlung.' },
   'salary.addAdjustment': { en: 'Add Adjustment', ru: 'Добавить начисление/удержание', cs: 'Přidat příplatek / srážku', pl: 'Dodaj dodatek / potrącenie', de: 'Zu-/Abschlag hinzufügen' },
   'salary.adjustmentType': { en: 'Type', ru: 'Тип', cs: 'Typ', pl: 'Typ', de: 'Typ' },
   'salary.amount': { en: 'Amount', ru: 'Сумма', cs: 'Částka', pl: 'Kwota', de: 'Betrag' },

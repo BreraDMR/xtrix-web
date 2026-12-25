@@ -13,7 +13,7 @@ interface Payout {
   amount: number
   payment_date: string
   payment_method: Method
-  status: 'completed' | 'pending' | 'failed'
+  status: 'completed' | 'pending' | 'failed' | 'reversed'
   notes?: string | null
 }
 
@@ -27,7 +27,8 @@ const localDay = (iso: string) => {
 }
 
 // W83: a payout recorded as pending (or failed) could only sit there. The api lets such a payout be marked paid,
-// changed or deleted; a completed one is fixed only by an adjustment, so it gets no actions here.
+// changed or deleted. XT-1159: a completed one is reversed with a reason (it stays in the history, its expense goes
+// away) and the right one is recorded anew; a reversed one has no actions.
 export default function PendingPaymentActions({ employeeId, salaryId, payment, onChanged }: {
   employeeId: number
   salaryId: number
@@ -43,8 +44,10 @@ export default function PendingPaymentActions({ employeeId, salaryId, payment, o
   const [notes, setNotes] = useState('')
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
+  const [reversing, setReversing] = useState(false)
+  const [reason, setReason] = useState('')
 
-  if (payment.status === 'completed') return null
+  if (payment.status === 'reversed') return null
   const url = `/employees/${employeeId}/salary/${salaryId}/payments/${payment.id}`
 
   const run = async (action: () => Promise<unknown>) => {
@@ -53,6 +56,7 @@ export default function PendingPaymentActions({ employeeId, salaryId, payment, o
     try {
       await action()
       setEditing(false)
+      setReversing(false)
       onChanged()
     } catch (err) {
       setError(apiErrorMessage(err, t('common.error_saving')))
@@ -71,6 +75,34 @@ export default function PendingPaymentActions({ employeeId, salaryId, payment, o
   }
   const value = normalise(amount)
   const valid = AMOUNT.test(value) && Number(value) > 0 && Boolean(day)
+
+  if (payment.status === 'completed') {
+    return (
+      <div className="mt-3">
+        {reversing ? (
+          <div className="grid max-w-md gap-2">
+            <p className="text-sm text-[var(--workspace-muted)]">{t('salary.reverseHint')}</p>
+            <div className="grid gap-1">
+              <label htmlFor={`${fid}-reason`} className="text-sm font-medium text-[var(--workspace-ink)]">{t('salary.reverseReason')}</label>
+              <input id={`${fid}-reason`} type="text" maxLength={1000} value={reason} onChange={(e) => setReason(e.target.value)} className="ui-input" />
+            </div>
+            <div className="flex gap-2">
+              <Button type="button" variant="danger" disabled={busy || !reason.trim()}
+                onClick={() => void run(() => api.post(`${url}/reverse`, { reason: reason.trim() }))}>
+                {t('salary.reverseConfirm')}
+              </Button>
+              <Button type="button" variant="secondary" disabled={busy} onClick={() => { setReversing(false); setError('') }}>{t('common.cancel')}</Button>
+            </div>
+          </div>
+        ) : (
+          <Button type="button" variant="secondary" onClick={() => { setReason(''); setError(''); setReversing(true) }}>
+            {t('salary.reversePayment')}
+          </Button>
+        )}
+        {error && <p role="alert" className="mt-2 text-sm text-[var(--tint-red-ink)]">{error}</p>}
+      </div>
+    )
+  }
 
   if (editing) {
     return (
