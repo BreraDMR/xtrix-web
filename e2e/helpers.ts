@@ -120,6 +120,13 @@ export function field(scope: Page | Locator, label: RegExp): Locator {
   return scope.locator('label', { hasText: label }).locator('xpath=..').locator('input, select, textarea').first()
 }
 
+// XT-1152: the visit form finds its client by typing; pick the suggestion that starts with the name
+export async function pickVisitClient(scope: Page | Locator, name: string): Promise<void> {
+  await field(scope, /^Client/).fill(name)
+  const escaped = name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+  await scope.getByRole('option', { name: new RegExp(`^${escaped}( ·|$)`) }).click()
+}
+
 // native browser validation (required, type=email...) - the form is not sent at all
 export async function isInvalid(input: Locator): Promise<boolean> {
   return input.evaluate((el) => !(el as HTMLInputElement).checkValidity())

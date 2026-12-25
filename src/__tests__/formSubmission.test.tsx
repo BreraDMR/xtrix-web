@@ -7,6 +7,7 @@ import EmployeeForm from '../components/EmployeeForm'
 import ServiceForm from '../components/ServiceForm'
 import api from '../api/client'
 import { apiError, renderWithProviders, resetStores, routes, signIn } from '../test/render'
+import { pickVisitClient } from '../test/visitClient'
 
 vi.mock('../api/client', () => ({ default: { get: vi.fn(), post: vi.fn(), put: vi.fn() } }))
 
@@ -45,8 +46,7 @@ describe('Form submission locks', () => {
       await userEvent.type(screen.getByPlaceholderText(/facial treatment/i), 'Massage')
     }
     if (name === 'visit') {
-      const option = await screen.findByRole('option', { name: 'Jana' })
-      await userEvent.selectOptions(option.closest('select')!, option)
+      await pickVisitClient('Jana')
     }
     const submit = container.querySelector<HTMLButtonElement>('button[type="submit"]')!
     act(() => { submit.click(); submit.click(); submit.click() })

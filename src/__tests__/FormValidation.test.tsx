@@ -7,6 +7,7 @@ import ServiceForm from '../components/ServiceForm'
 import VisitForm from '../components/VisitForm'
 import api from '../api/client'
 import { apiError, renderWithProviders, resetStores, routes, signIn } from '../test/render'
+import { pickVisitClient } from '../test/visitClient'
 
 vi.mock('../api/client', () => ({ default: { get: vi.fn(), post: vi.fn(), put: vi.fn() } }))
 const noop = () => {}
@@ -82,8 +83,7 @@ describe('form validation before API requests', () => {
 
   it.each(['2026-10-18T09:00', '2026-10-18T10:00'])('rejects visit end %s at or before start', async (end) => {
     const { container } = renderWithProviders(<VisitForm initialDateStart={new Date('2026-10-18T10:00Z')} onSuccess={noop} onCancel={noop} />)
-    await screen.findByRole('option', { name: 'Jana' })
-    fireEvent.change(container.querySelector('select')!, { target: { value: '3' } })
+    await pickVisitClient('Jana')
     fireEvent.change(container.querySelectorAll('input[type="datetime-local"]')[1], { target: { value: end } })
     fireEvent.submit(container.querySelector('form')!)
     expect(await screen.findByRole('alert')).toHaveTextContent('End time must be after start time')
@@ -92,8 +92,7 @@ describe('form validation before API requests', () => {
 
   it('rejects a negative visit price and sets its native minimum', async () => {
     const { container } = renderWithProviders(<VisitForm onSuccess={noop} onCancel={noop} />)
-    await screen.findByRole('option', { name: 'Jana' })
-    fireEvent.change(container.querySelector('select')!, { target: { value: '3' } })
+    await pickVisitClient('Jana')
     const price = screen.getAllByRole('spinbutton')[0]
     expect(price).toHaveAttribute('min', '0')
     fireEvent.change(price, { target: { value: '-1' } })
@@ -107,8 +106,7 @@ describe('form validation before API requests', () => {
     const Component = { Business: BusinessForm, Employee: EmployeeForm, Service: ServiceForm, Visit: VisitForm, Client: ClientForm }[kind]!
     const { container } = renderWithProviders(<Component onSuccess={noop} onCancel={noop} />)
     if (kind === 'Visit') {
-      await screen.findByRole('option', { name: 'Jana' })
-      fireEvent.change(container.querySelector('select')!, { target: { value: '3' } })
+      await pickVisitClient('Jana')
     } else {
       fireEvent.change(container.querySelector('input[type="text"]')!, { target: { value: 'Name' } })
       const email = container.querySelector('input[type="email"]')
@@ -144,8 +142,7 @@ describe('form validation before API requests', () => {
       validation_errors: [{ field: 'body -> date_end', message: 'End date/time must be after start date/time', code: 'invalid_time_range', params: {} }],
     }))
     const { container } = renderWithProviders(<VisitForm onSuccess={noop} onCancel={noop} />)
-    await screen.findByRole('option', { name: 'Jana' })
-    fireEvent.change(container.querySelector('select')!, { target: { value: '3' } })
+    await pickVisitClient('Jana')
     fireEvent.submit(container.querySelector('form')!)
     expect(await screen.findByText('The end must be after the start and the visit no longer than 24 hours')).toBeInTheDocument()
     expect(container.querySelectorAll('input[type="datetime-local"]')[1]).toHaveAttribute('aria-invalid', 'true')
@@ -159,8 +156,7 @@ describe('form validation before API requests', () => {
     })
     const onSuccess = vi.fn()
     const { container } = renderWithProviders(<VisitForm onSuccess={onSuccess} onCancel={noop} />)
-    await screen.findByRole('option', { name: 'Jana' })
-    fireEvent.change(container.querySelector('select')!, { target: { value: '3' } })
+    await pickVisitClient('Jana')
     fireEvent.click(await screen.findByRole('button', { name: /More options/ }))
     const points = await screen.findByLabelText(/points to use/i)
     fireEvent.change(points, { target: { value: '10' } })

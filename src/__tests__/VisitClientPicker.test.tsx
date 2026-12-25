@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-import { screen, waitFor } from '@testing-library/react'
+import { screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 
 import api from '../api/client'
@@ -15,6 +15,8 @@ const janek = { id: 4, full_name: 'Jan Novák', contact_phone: '+420602123456', 
 const petr = { id: 5, full_name: 'Petr Svoboda', contact_phone: null, language: 'cs', created_at: '2026-10-03T10:00:00' }
 
 const clientField = () => screen.getByRole('combobox', { name: /^Client/ })
+// the matches come from the loaded list, so the field opens once it is there
+const loaded = () => waitFor(() => expect(screen.getByRole('combobox', { name: /^(Client|Klient)/ })).toBeEnabled())
 
 describe('Visit client picker', () => {
   beforeEach(() => {
@@ -27,8 +29,9 @@ describe('Visit client picker', () => {
 
   it('drops the clients whose name matches while typing, accents or not, and books the picked one', async () => {
     renderWithProviders(<VisitForm onSuccess={() => {}} onCancel={() => {}} />)
+    await loaded()
     await userEvent.type(clientField(), 'novak')
-    const options = await screen.findAllByRole('option')
+    const options = within(await screen.findByRole('listbox')).getAllByRole('option')
     expect(options.map((o) => o.textContent)).toEqual([
       expect.stringContaining('Jana Nováková'), expect.stringContaining('Jan Novák'), expect.stringContaining('New client'),
     ])
@@ -42,6 +45,7 @@ describe('Visit client picker', () => {
 
   it('finds a client by a part of the phone or the email', async () => {
     renderWithProviders(<VisitForm onSuccess={() => {}} onCancel={() => {}} />)
+    await loaded()
     await userEvent.type(clientField(), '777000')
     expect(await screen.findByRole('option', { name: /Jana Nováková/ })).toBeInTheDocument()
     await userEvent.clear(clientField())
@@ -52,6 +56,7 @@ describe('Visit client picker', () => {
 
   it('picks with the keyboard', async () => {
     renderWithProviders(<VisitForm onSuccess={() => {}} onCancel={() => {}} />)
+    await loaded()
     await userEvent.type(clientField(), 'svob')
     await screen.findByRole('option', { name: /Petr Svoboda/ })
     await userEvent.keyboard('{ArrowDown}{Enter}')
@@ -62,6 +67,7 @@ describe('Visit client picker', () => {
 
   it('creates a new client with the typed name and an optional phone, then books the visit for them', async () => {
     renderWithProviders(<VisitForm onSuccess={() => {}} onCancel={() => {}} />)
+    await loaded()
     await userEvent.type(clientField(), 'Petra Malá')
     await userEvent.click(await screen.findByRole('option', { name: /New client.*Petra Malá/ }))
     expect(screen.getByText(/new client/i, { selector: 'p' })).toBeInTheDocument()
@@ -75,6 +81,7 @@ describe('Visit client picker', () => {
 
   it('typing again after a pick drops the picked client', async () => {
     renderWithProviders(<VisitForm onSuccess={() => {}} onCancel={() => {}} />)
+    await loaded()
     await userEvent.type(clientField(), 'svob')
     await userEvent.click(await screen.findByRole('option', { name: /Petr Svoboda/ }))
     await userEvent.type(clientField(), 'x')
@@ -89,6 +96,7 @@ describe('Visit client picker', () => {
     const { useLocaleStore } = await import('../store/localeStore')
     useLocaleStore.setState({ locale: 'cs' })
     renderWithProviders(<VisitForm onSuccess={() => {}} onCancel={() => {}} />)
+    await loaded()
     await userEvent.type(screen.getByRole('combobox', { name: /^Klient/ }), 'Eva Nová')
     expect(await screen.findByRole('option', { name: /Nový klient.*Eva Nová/ })).toBeInTheDocument()
   })

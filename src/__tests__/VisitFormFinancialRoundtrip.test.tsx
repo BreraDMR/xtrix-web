@@ -5,6 +5,7 @@ import VisitForm from '../components/VisitForm'
 import api from '../api/client'
 import type { VisitOut } from '../api/types'
 import { renderWithProviders, resetStores, routes, signIn } from '../test/render'
+import { pickVisitClient } from '../test/visitClient'
 
 vi.mock('../api/client', () => ({ default: { get: vi.fn(), post: vi.fn(), put: vi.fn() } }))
 const jana = { id: 3, full_name: 'Jana Nováková' }
@@ -129,8 +130,7 @@ it('preserves a known zero when a service is selected instead of silently applyi
 it('still fills a new visit price from its selected service and submits an explicit payment change', async () => {
   serve()
   renderWithProviders(<VisitForm onSuccess={() => {}} onCancel={() => {}} />)
-  const client = await screen.findByRole('option', { name: 'Jana Nováková' })
-  await userEvent.selectOptions(client.closest('select')!, '3')
+  await pickVisitClient('Jana Nováková')
   const service = await screen.findByRole('option', { name: 'Massage (60 min)' })
   await userEvent.selectOptions(service.closest('select')!, '5')
   expect(priceInput()).toHaveValue(900)
@@ -183,14 +183,14 @@ afterEach(()=>{vi.useRealTimers();vi.unstubAllEnvs()})
 it('DST proof creates a 60 minute service across the autumn fold using real UTC endpoints', async()=>{
  vi.useFakeTimers({toFake:['Date']});vi.setSystemTime(new Date('2026-10-25T00:15:00Z'));serve();
  renderWithProviders(<VisitForm onSuccess={()=>{}} onCancel={()=>{}}/>);
- await userEvent.selectOptions((await screen.findByRole('option',{name:'Jana Nováková'})).closest('select')!,'3');
+ await pickVisitClient('Jana Nováková');
  await userEvent.selectOptions((await screen.findByRole('option',{name:'Massage (60 min)'})).closest('select')!,'5');
  await userEvent.click(screen.getByRole('button',{name:'Create Visit'}));
  await waitFor(()=>expect(api.post).toHaveBeenCalledWith('/visits/',expect.objectContaining({date_start:'2026-10-25T00:15:00.000Z',date_end:'2026-10-25T01:15:00.000Z'})));
 });
 it('DST proof preserves second-fold start passed from calendar when creating a visit',async()=>{
  serve();renderWithProviders(<VisitForm initialDateStart={new Date('2026-10-25T01:15:00Z')} onSuccess={()=>{}} onCancel={()=>{}}/>);
- await userEvent.selectOptions((await screen.findByRole('option',{name:'Jana Nováková'})).closest('select')!,'3');
+ await pickVisitClient('Jana Nováková');
  await userEvent.selectOptions((await screen.findByRole('option',{name:'Massage (60 min)'})).closest('select')!,'5');
  await userEvent.click(screen.getByRole('button',{name:'Create Visit'}));
  await waitFor(()=>expect(api.post).toHaveBeenCalledWith('/visits/',expect.objectContaining({date_start:'2026-10-25T01:15:00.000Z',date_end:'2026-10-25T02:15:00.000Z'})));
@@ -204,7 +204,7 @@ it('DST proof preserves both original instants on second-fold note-only edit',as
 it('DST proof preserves the current second-fold instant on a new default-time visit', async()=>{
  vi.useFakeTimers({toFake:['Date']});vi.setSystemTime(new Date('2026-10-25T01:15:00Z'));serve();
  renderWithProviders(<VisitForm onSuccess={()=>{}} onCancel={()=>{}}/>);
- await userEvent.selectOptions((await screen.findByRole('option',{name:'Jana Nováková'})).closest('select')!,'3');
+ await pickVisitClient('Jana Nováková');
  await userEvent.selectOptions((await screen.findByRole('option',{name:'Massage (60 min)'})).closest('select')!,'5');
  await userEvent.click(screen.getByRole('button',{name:'Create Visit'}));
  await waitFor(()=>expect(api.post).toHaveBeenCalledWith('/visits/',expect.objectContaining({date_start:'2026-10-25T01:15:00.000Z',date_end:'2026-10-25T02:15:00.000Z'})));
@@ -217,14 +217,14 @@ it('DST control preserves second-fold chain start on a note-only edit',async()=>
 });
 it('DST control keeps a sixty-minute UTC service across the spring gap',async()=>{
  serve();renderWithProviders(<VisitForm initialDateStart={new Date('2026-03-29T00:30:00Z')} onSuccess={()=>{}} onCancel={()=>{}}/>);
- await userEvent.selectOptions((await screen.findByRole('option',{name:'Jana Nováková'})).closest('select')!,'3');
+ await pickVisitClient('Jana Nováková');
  await userEvent.selectOptions((await screen.findByRole('option',{name:'Massage (60 min)'})).closest('select')!,'5');
  await userEvent.click(screen.getByRole('button',{name:'Create Visit'}));
  await waitFor(()=>expect(api.post).toHaveBeenCalledWith('/visits/',expect.objectContaining({date_start:'2026-03-29T00:30:00.000Z',date_end:'2026-03-29T01:30:00.000Z'})));
 });
 it('DST control honors manual start and manual end instead of stale saved instants',async()=>{
  serve();renderWithProviders(<VisitForm initialDateStart={new Date('2030-05-06T08:00:00Z')} initialDateEnd={new Date('2030-05-06T09:00:00Z')} onSuccess={()=>{}} onCancel={()=>{}}/>);
- await userEvent.selectOptions((await screen.findByRole('option',{name:'Jana Nováková'})).closest('select')!,'3');
+ await pickVisitClient('Jana Nováková');
  await userEvent.selectOptions((await screen.findByRole('option',{name:'Massage (60 min)'})).closest('select')!,'5');
  const inputs=document.querySelectorAll('input[type="datetime-local"]');
  fireEvent.change(inputs[0],{target:{value:'2030-05-07T11:00'}});fireEvent.change(inputs[1],{target:{value:'2030-05-07T12:45'}});
@@ -233,7 +233,7 @@ it('DST control honors manual start and manual end instead of stale saved instan
 });
 it('DST control rejects a manual end that is not after the start',async()=>{
  serve();renderWithProviders(<VisitForm initialDateStart={new Date('2030-05-06T08:00:00Z')} initialDateEnd={new Date('2030-05-06T09:00:00Z')} onSuccess={()=>{}} onCancel={()=>{}}/>);
- await userEvent.selectOptions((await screen.findByRole('option',{name:'Jana Nováková'})).closest('select')!,'3');
+ await pickVisitClient('Jana Nováková');
  await userEvent.selectOptions((await screen.findByRole('option',{name:'Massage (60 min)'})).closest('select')!,'5');
  const dates=document.querySelectorAll<HTMLInputElement>('input[type="datetime-local"]');
  fireEvent.change(dates[1],{target:{value:dates[0].value}});
@@ -243,7 +243,7 @@ it('DST control rejects a manual end that is not after the start',async()=>{
 
 it.each(['start','end'] as const)('rejects a manually entered spring-gap %s instead of silently booking another hour',async endpoint=>{
  serve();renderWithProviders(<VisitForm initialDateStart={new Date('2026-03-29T00:30:00Z')} onSuccess={()=>{}} onCancel={()=>{}}/>);
- await userEvent.selectOptions((await screen.findByRole('option',{name:'Jana Nováková'})).closest('select')!,'3');
+ await pickVisitClient('Jana Nováková');
  await userEvent.selectOptions((await screen.findByRole('option',{name:'Massage (60 min)'})).closest('select')!,'5');
  fireEvent.change(document.querySelectorAll('input[type="datetime-local"]')[endpoint==='start'?0:1],{target:{value:'2026-03-29T02:30'}});
  await userEvent.click(screen.getByRole('button',{name:'Create Visit'}));

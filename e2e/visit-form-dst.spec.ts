@@ -1,5 +1,5 @@
 import { test, expect, type APIRequestContext, type Page } from '@playwright/test'
-import { apiPost, apiUrl, field, newOwner, openAs, type Session } from './helpers'
+import { apiPost, apiUrl, field, newOwner, openAs, type Session, pickVisitClient } from './helpers'
 
 test.use({ timezoneId: 'Europe/Prague' })
 const wall = '2026-10-25T02:30'
@@ -27,7 +27,7 @@ test('creates a 60-minute service from the first repeated 02:30 to the second', 
   })
   await openAs(page, owner, '/app/visits')
   await page.getByRole('button', { name: 'New Visit', exact: true }).click()
-  await field(page, /^Client/).selectOption({label: 'First fold client'})
+  await pickVisitClient(page, 'First fold client')
   await field(page, /^Start Date & Time/).fill(wall)
   await field(page, /^Service$/).selectOption(String(service.id))
   await expect(field(page, /^End Date & Time/)).toHaveValue(wall)

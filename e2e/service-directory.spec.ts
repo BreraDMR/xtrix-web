@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test'
-import { apiPost, field, newOwner, openAs } from './helpers'
+import { apiPost, field, newOwner, openAs, pickVisitClient } from './helpers'
 
 test('all service pages reach search, CSV and the visit selector', async ({ page, request }) => {
   test.setTimeout(120_000)
@@ -37,7 +37,7 @@ test('all service pages reach search, CSV and the visit selector', async ({ page
   expect(csv).not.toContain('Private other service')
   await page.goto('/app/visits')
   await page.getByRole('button', { name: 'New Visit' }).click()
-  await field(page, /^Client/).selectOption({ label: 'Service directory guest' })
+  await pickVisitClient(page, 'Service directory guest')
   const option = page.getByRole('option', { name: 'Treatment 125 (30 min)', exact: true })
   await expect(option).toBeAttached()
   await option.locator('..').selectOption({ label: 'Treatment 125 (30 min)' })
