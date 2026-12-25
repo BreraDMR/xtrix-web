@@ -245,6 +245,9 @@ export type TranslationKey =
   | 'common.item'
   | 'common.value'
   | 'subscription.changePlan'
+  | 'subscription.switchPlan'
+  | 'subscription.switchConfirm'
+  | 'subscription.switchFailed'
   | 'subscription.confirmCancel'
   | 'visits.viewOnly'
   | 'subscription.paidByOwner'
@@ -4090,6 +4093,9 @@ const translations: Record<TranslationKey, Record<Locale, string>> = {
   "common.value": {"en": "Value", "ru": "Значение", "cs": "Hodnota", "pl": "Wartość", "de": "Wert"},
   'subscription.confirmCancel': { en: 'Cancel the plan? It stays active until {date} and is not charged again.', ru: 'Отменить подписку? Она действует до {date}, новых списаний не будет.', cs: 'Zrušit předplatné? Platí do {date} a další platba se nestrhne.', pl: 'Anulować subskrypcję? Działa do {date}, kolejnych opłat nie będzie.', de: 'Abonnement kündigen? Es läuft bis {date} und wird nicht erneut berechnet.' },
   'subscription.changePlan': { en: 'You already have an active plan. To move to another one, write to {email}.', ru: 'У вас уже есть активный тариф. Чтобы перейти на другой, напишите на {email}.', cs: 'Už máte aktivní tarif. Chcete-li přejít na jiný, napište na {email}.', pl: 'Masz już aktywny plan. Aby przejść na inny, napisz na {email}.', de: 'Sie haben bereits einen aktiven Tarif. Für einen Wechsel schreiben Sie an {email}.' },
+  'subscription.switchPlan': { en: 'Switch to this plan', ru: 'Перейти на этот тариф', cs: 'Přejít na tento tarif', pl: 'Przejdź na ten plan', de: 'Zu diesem Tarif wechseln' },
+  'subscription.switchConfirm': { en: 'Switch your plan now? The difference for the rest of the paid period is settled on your next invoice; the renewal date stays the same.', ru: 'Перейти на этот тариф сейчас? Разница за остаток оплаченного периода учтётся в следующем счёте, дата продления не изменится.', cs: 'Přejít na tento tarif hned? Rozdíl za zbytek zaplaceného období se započte do příští faktury, datum obnovení zůstane stejné.', pl: 'Zmienić plan teraz? Różnica za resztę opłaconego okresu zostanie rozliczona na następnej fakturze, data odnowienia się nie zmieni.', de: 'Jetzt den Tarif wechseln? Die Differenz für den Rest des bezahlten Zeitraums wird mit der nächsten Rechnung verrechnet, das Verlängerungsdatum bleibt gleich.' },
+  'subscription.switchFailed': { en: 'Could not switch the plan', ru: 'Не удалось сменить тариф', cs: 'Tarif se nepodařilo změnit', pl: 'Nie udało się zmienić planu', de: 'Der Tarif konnte nicht gewechselt werden' },
   'visits.viewOnly': { en: 'Your role can view visits but not change them.', ru: 'Ваша роль позволяет смотреть визиты, но не менять их.', cs: 'Vaše role umožňuje návštěvy prohlížet, ne měnit.', pl: 'Twoja rola pozwala przeglądać wizyty, ale nie zmieniać.', de: 'Ihre Rolle erlaubt, Termine anzusehen, aber nicht zu ändern.' },
   "subscription.paidByOwner": {"en": "Your plan is paid by the business owner, there is nothing to pay here.", "ru": "Ваш тариф оплачивает владелец бизнеса, здесь ничего платить не нужно.", "cs": "Váš tarif platí majitel firmy, zde nic platit nemusíte.", "pl": "Twój plan opłaca właściciel firmy, nie musisz tu nic płacić.", "de": "Ihr Tarif wird vom Firmeninhaber bezahlt, Sie müssen hier nichts zahlen."},
   "subscription.ownerPlanInactive": {"en": "The business owner's subscription is not active right now. Ask them to renew it.", "ru": "Подписка владельца бизнеса сейчас не активна. Попросите его продлить её.", "cs": "Předplatné majitele firmy teď není aktivní. Požádejte ho o obnovení.", "pl": "Subskrypcja właściciela firmy jest teraz nieaktywna. Poproś go o jej odnowienie.", "de": "Das Abonnement des Firmeninhabers ist derzeit nicht aktiv. Bitten Sie ihn, es zu erneuern."},

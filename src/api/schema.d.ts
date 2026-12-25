@@ -6041,6 +6041,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/subscriptions/{subscription_id}/change-plan": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Move a card subscription to another paid plan (XT-1158)
+         * @description Same Stripe subscription, the payer's price for the new plan; Stripe settles the difference on the next invoice and the paid period does not move.
+         */
+        post: operations["change_subscription_plan_subscriptions__subscription_id__change_plan_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/subscriptions/{subscription_id}/reactivate": {
         parameters: {
             query?: never;
@@ -17877,6 +17897,14 @@ export interface components {
              * @default true
              */
             cancel_at_period_end: boolean;
+        };
+        /** SubscriptionChangePlanRequest */
+        SubscriptionChangePlanRequest: {
+            /**
+             * Plan Id
+             * @description The paid plan to move the card subscription to (XT-1158)
+             */
+            plan_id: number;
         };
         /** SubscriptionCreate */
         SubscriptionCreate: {
@@ -34996,6 +35024,43 @@ export interface operations {
         requestBody: {
             content: {
                 "application/json": components["schemas"]["SubscriptionCancelRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SubscriptionOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    change_subscription_plan_subscriptions__subscription_id__change_plan_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path: {
+                subscription_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SubscriptionChangePlanRequest"];
             };
         };
         responses: {
