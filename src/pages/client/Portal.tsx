@@ -1,4 +1,5 @@
 import { useEffect, useState, type ReactNode } from 'react'
+import { answerText } from '../../utils/answerText'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { Link, useNavigate } from 'react-router-dom'
 
@@ -46,12 +47,6 @@ function formatDate(iso: string, locale: Locale): string {
   return new Intl.DateTimeFormat(INTL_LOCALE[locale], { dateStyle: 'medium' }).format(new Date(iso))
 }
 
-function answerText(value: unknown): string {
-  if (value === null || value === undefined) return ''
-  if (Array.isArray(value)) return value.map(answerText).filter(Boolean).join(', ')
-  if (typeof value === 'object') return JSON.stringify(value)
-  return String(value)
-}
 
 function VisitStatus({ status }: { status: string }) {
   const { t } = useTranslation()
@@ -456,7 +451,7 @@ export default function Portal() {
                             ? field.label
                             : key || `${t('portal.forms.answers')} ${index + 1}`
                         const signature = field.type === 'signature' ? signatureSource(key ? form.answers[key] : null) : null
-                        const value = signature ? '' : answerText(key ? form.answers[key] : '')
+                        const value = signature ? '' : answerText(field, key ? form.answers[key] : '', { yes: t('questionnairePage.yes'), no: t('questionnairePage.no') })
                         return (
                           <div key={`${form.id}-${key || index}`} className="flex justify-between gap-3">
                             <dt className="text-[var(--workspace-muted)]">{label}</dt>

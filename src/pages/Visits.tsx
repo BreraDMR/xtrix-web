@@ -179,6 +179,7 @@ export default function Visits() {
                 { key: 'price', label: t('visits.price'), format: (val) => val == null ? '-' : formatCurrency(val, currency) },
                 // hidden by the API, as the price, for those who don't see money
                 { key: 'payment_method', label: t('finance.payment_method'), format: (val) => paymentLabel(val) },
+                { key: 'tip_amount', label: t('visits.tip'), format: (val) => val == null ? '' : formatCurrency(Number(val), currency) },
                 { key: 'note', label: t('visits.notes'), format: (val) => val || '' },
               ]}
               filename={`visits-${today()}`}

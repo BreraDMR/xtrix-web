@@ -41,9 +41,9 @@ it('names the payment method of an expense in the UI language', async () => {
 
 it('exports the payment statistics with translated headers and methods', async () => {
   renderWithProviders(<Finance />)
-  const payments = await screen.findByRole('region', { name: 'Объём платежей' })
+  const payments = await screen.findByRole('region', { name: 'Объем платежей' })
   await userEvent.click(within(payments).getByRole('button', { name: 'Экспорт' }))
-  await userEvent.click(within(screen.getByRole('dialog')).getByRole('button', { name: 'Экспорт' }))
+  await userEvent.click(within(screen.getByRole('dialog')).getAllByRole('button', { name: /Экспорт/ }).at(-1)!)
   await waitFor(() => expect(exportData).toHaveBeenCalledOnce())
   const options = vi.mocked(exportData).mock.calls[0][0] as { data: Record<string, unknown>[]; columns: { label: string }[] }
   expect(options.columns.map(c => c.label)).toEqual(['Способ оплаты', 'Сумма', 'Количество', 'Доля'])

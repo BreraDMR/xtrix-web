@@ -44,6 +44,16 @@ const SUBSCRIPTION_STATUS: Record<string, TranslationKey> = {
   past_due: 'subscription.status.past_due',
 }
 
+// XT-1173: how something was paid - visits, expenses, subscription payments
+const PAYMENT_METHOD: Record<string, TranslationKey> = {
+  cash: 'finance.payment_cash',
+  card: 'finance.payment_card',
+  transfer: 'finance.payment_transfer',
+  other: 'finance.payment_other',
+  cancellation: 'subscription.transaction.cancellation',
+  reactivation: 'subscription.transaction.reactivation',
+}
+
 const TRANSACTION_STATUS: Record<string, TranslationKey> = {
   succeeded: 'subscription.transaction.succeeded',
   pending: 'subscription.transaction.pending',
@@ -90,6 +100,7 @@ export function useLabels() {
     visitStatus: pick(VISIT_STATUS),
     subscriptionStatus: pick(SUBSCRIPTION_STATUS),
     transactionStatus: pick(TRANSACTION_STATUS),
+    paymentMethod: pick(PAYMENT_METHOD),
     unit: pick(UNIT),
     expenseSource: pick(EXPENSE_SOURCE),
     // system categories and plans carry a code, user-made ones only have their name

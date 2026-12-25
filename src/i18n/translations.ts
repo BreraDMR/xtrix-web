@@ -2023,6 +2023,11 @@ export type TranslationKey =
   | 'finance.payments_volume'
   | 'finance.completed'
   | 'finance.total'
+  | 'finance.sum'
+  | 'finance.count'
+  | 'finance.share'
+  | 'subscription.transaction.cancellation'
+  | 'subscription.transaction.reactivation'
   | 'finance.payment_other'
   | 'subscription.title'
   | 'trial.banner_active'
@@ -5990,6 +5995,11 @@ const translations: Record<TranslationKey, Record<Locale, string>> = {
   'finance.payment_other': { en: 'Other', ru: 'Прочее', cs: 'Jiné', pl: 'Inne', de: 'Sonstige' },
   'finance.payments_volume': { en: 'Payments volume', ru: 'Объем платежей', cs: 'Objem plateb', pl: 'Wolumen płatności', de: 'Zahlungsvolumen' },
   'finance.completed': { en: 'completed', ru: 'завершено', cs: 'dokončeno', pl: 'zakończone', de: 'abgeschlossen' },
+  "finance.sum": {"en": "Amount", "ru": "Сумма", "cs": "Částka", "pl": "Kwota", "de": "Betrag"},
+  "finance.count": {"en": "Count", "ru": "Количество", "cs": "Počet", "pl": "Liczba", "de": "Anzahl"},
+  "finance.share": {"en": "Share", "ru": "Доля", "cs": "Podíl", "pl": "Udział", "de": "Anteil"},
+  "subscription.transaction.cancellation": {"en": "Cancellation", "ru": "Отмена", "cs": "Zrušení", "pl": "Anulowanie", "de": "Kündigung"},
+  "subscription.transaction.reactivation": {"en": "Reactivation", "ru": "Возобновление", "cs": "Obnovení", "pl": "Wznowienie", "de": "Reaktivierung"},
   'finance.total': { en: 'Total', ru: 'Итого', cs: 'Celkem', pl: 'Razem', de: 'Gesamt' },
   
   'subscription.title': { en: 'Subscription Management', ru: 'Управление подпиской', cs: 'Správa předplatného', pl: 'Zarządzanie subskrypcją', de: 'Abonnementverwaltung' },

@@ -36,6 +36,14 @@ type NewExpense = Omit<Schema<'ExpenseCreate'>, 'business_id'>
 type CategoryTotal = { category_id: number; category_name: string; category_code: string | null; color: string | null; total: number }
 
 // tailwind needs whole class names: 4 fixed tiles plus product sales and materials when there are any
+// XT-1173: the payment statistics rows, each with its translated name
+const PAYMENT_ROWS = [
+  ['card_payments', 'finance.payment_card'],
+  ['cash_payments', 'finance.payment_cash'],
+  ['transfer_payments', 'finance.payment_transfer'],
+  ['other_payments', 'finance.payment_other'],
+] as const
+
 const TILE_COLUMNS = ['xl:grid-cols-4', 'xl:grid-cols-5', 'xl:grid-cols-6']
 
 export default function Finance() {
@@ -184,43 +192,26 @@ export default function Finance() {
             <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
               <h2 id={`${pageId}-payments`} className="flex items-center gap-3 text-[17px] font-semibold tracking-[-0.02em]"><span className="x-icon" aria-hidden="true"><LuChartPie /></span>{t('finance.payments_volume')}</h2>
               <ExportButton
+                // XT-1173: the rows and the headers in the UI language
                 data={[
+                  ...PAYMENT_ROWS.map(([field, label]) => ({
+                    method: t(label),
+                    total: formatCurrency(paymentStats[field]?.total || 0, currency),
+                    count: paymentStats[field]?.count || 0,
+                    share: `${Math.round(paymentStats[field]?.percentage || 0)}%`,
+                  })),
                   {
-                    'Payment Method': 'Card',
-                    'Total': formatCurrency(paymentStats.card_payments?.total || 0, currency),
-                    'Count': paymentStats.card_payments?.count || 0,
-                    'Percentage': `${Math.round(paymentStats.card_payments?.percentage || 0)}%`,
-                  },
-                  {
-                    'Payment Method': 'Cash',
-                    'Total': formatCurrency(paymentStats.cash_payments?.total || 0, currency),
-                    'Count': paymentStats.cash_payments?.count || 0,
-                    'Percentage': `${Math.round(paymentStats.cash_payments?.percentage || 0)}%`,
-                  },
-                  {
-                    'Payment Method': 'Bank Transfer',
-                    'Total': formatCurrency(paymentStats.transfer_payments?.total || 0, currency),
-                    'Count': paymentStats.transfer_payments?.count || 0,
-                    'Percentage': `${Math.round(paymentStats.transfer_payments?.percentage || 0)}%`,
-                  },
-                  {
-                    'Payment Method': 'Other',
-                    'Total': formatCurrency(paymentStats.other_payments?.total || 0, currency),
-                    'Count': paymentStats.other_payments?.count || 0,
-                    'Percentage': `${Math.round(paymentStats.other_payments?.percentage || 0)}%`,
-                  },
-                  {
-                    'Payment Method': 'Total',
-                    'Total': formatCurrency(paymentStats.total_payments || 0, currency),
-                    'Count': paymentStats.total_count || 0,
-                    'Percentage': '100%',
+                    method: t('finance.total'),
+                    total: formatCurrency(paymentStats.total_payments || 0, currency),
+                    count: paymentStats.total_count || 0,
+                    share: '100%',
                   },
                 ]}
                 columns={[
-                  { key: 'Payment Method', label: 'Payment Method' },
-                  { key: 'Total', label: 'Total' },
-                  { key: 'Count', label: 'Count' },
-                  { key: 'Percentage', label: 'Percentage' },
+                  { key: 'method', label: t('finance.payment_method') },
+                  { key: 'total', label: t('finance.sum') },
+                  { key: 'count', label: t('finance.count') },
+                  { key: 'share', label: t('finance.share') },
                 ]}
                 filename={`payments-statistics-${today()}`}
                 title={t('export.payments')}
@@ -235,10 +226,10 @@ export default function Finance() {
                   <PieChart>
                     <Pie
                       data={[
-                        { name: 'Card', value: paymentStats.card_payments?.percentage || 0 },
-                        { name: 'Cash', value: paymentStats.cash_payments?.percentage || 0 },
-                        { name: 'Transfer', value: paymentStats.transfer_payments?.percentage || 0 },
-                        { name: 'Other', value: paymentStats.other_payments?.percentage || 0 },
+                        { name: t('finance.payment_card'), value: paymentStats.card_payments?.percentage || 0 },
+                        { name: t('finance.payment_cash'), value: paymentStats.cash_payments?.percentage || 0 },
+                        { name: t('finance.payment_transfer'), value: paymentStats.transfer_payments?.percentage || 0 },
+                        { name: t('finance.payment_other'), value: paymentStats.other_payments?.percentage || 0 },
                       ]}
                       cx="50%"
                       cy="50%"
@@ -316,7 +307,7 @@ export default function Finance() {
                 { key: 'category', label: t('finance.category'), format: (val) => labels.expenseCategory(val) || '-' },
                 { key: 'description', label: t('finance.description'), format: (_val, row) => (row ? expenseText(row) : '-') },
                 { key: 'amount', label: t('finance.amount'), format: (val, row) => `${val.toFixed(2)} ${row?.currency || ''}` },
-                { key: 'payment_method', label: t('finance.payment_method') },
+                { key: 'payment_method', label: t('finance.payment_method'), format: (val) => labels.paymentMethod(val) || '-' },
               ]}
               filename={`expenses-${today()}`}
               title={t('export.expensesReport')}
@@ -345,7 +336,7 @@ export default function Finance() {
                       <dl className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-[var(--workspace-muted)]">
                         <div><dt className="sr-only">{t('finance.date')}</dt><dd>{new Date(expense.expense_date).toLocaleDateString()}</dd></div>
                         <div><dt className="sr-only">{t('finance.category')}</dt><dd className="flex items-center gap-1.5 [overflow-wrap:anywhere]">{expense.category ? <><span className="h-2 w-2 shrink-0 rounded-full" style={{ backgroundColor: expense.category.color || 'var(--chart-1)' }} />{labels.expenseCategory(expense.category)}</> : '-'}</dd></div>
-                        <div><dt className="sr-only">{t('finance.payment_method')}</dt><dd>{expense.payment_method}</dd></div>
+                        <div><dt className="sr-only">{t('finance.payment_method')}</dt><dd>{labels.paymentMethod(expense.payment_method)}</dd></div>
                       </dl>
                     </td>
                     <td className="px-3 py-3 text-right align-top text-[15px] font-semibold tabular-nums tracking-[-0.01em] [overflow-wrap:anywhere] sm:px-5">{formatMoney(expense.amount, expense.currency)}</td>

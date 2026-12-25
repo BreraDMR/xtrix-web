@@ -1,4 +1,5 @@
 import { useEffect, useId, useState } from 'react'
+import { answerText } from '../../utils/answerText'
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { LuArrowLeft, LuPrinter } from 'react-icons/lu'
@@ -48,15 +49,10 @@ function formatDay(iso: string, timeZone?: string) {
 // the overview endpoint returns at most this many past visits (RECENT_VISIT_LIMIT in the API)
 const RECENT_VISIT_LIMIT = 20
 
-function formatAnswer(value: unknown) {
-  if (value === null || value === undefined || value === '') return '—'
-  if (Array.isArray(value)) return value.map((item) => String(item)).join(', ')
-  if (typeof value === 'object') return JSON.stringify(value)
-  return String(value)
-}
 
 function VisitDetails({ visitId }: { visitId: number }) {
   const { t } = useTranslation()
+  const words = { yes: t('questionnairePage.yes'), no: t('questionnairePage.no') }
   const questionnaire = useQuery<QuestionnaireAnswersOut | null>({
     queryKey: ['visit-questionnaire', visitId],
     queryFn: async () => {
@@ -102,7 +98,7 @@ function VisitDetails({ visitId }: { visitId: number }) {
               <div key={field.key}>
                 <dt className="text-[var(--workspace-muted)]">{field.label}</dt>
                 <dd className="whitespace-pre-wrap text-[var(--workspace-ink)]">
-                  {formatAnswer(questionnaire.data?.answers?.[field.key])}
+                  {answerText(field, questionnaire.data?.answers?.[field.key], words) || '—'}
                 </dd>
               </div>
             ))}

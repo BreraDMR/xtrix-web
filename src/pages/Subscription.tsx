@@ -466,7 +466,7 @@ function LegacySubscription() {
                 {transactions.map((transaction) => (
                   <div key={transaction.id} className="flex justify-between items-center p-2 bg-[var(--workspace-fill)] rounded">
                     <div>
-                      <div className="font-medium">{transaction.payment_method}</div>
+                      <div className="font-medium">{labels.paymentMethod(transaction.payment_method)}</div>
                       <div className="text-sm text-[var(--workspace-muted)]">
                         {transaction.transaction_date
                           ? formatDate(transaction.transaction_date)
