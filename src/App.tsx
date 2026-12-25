@@ -4,6 +4,7 @@ import { useTheme } from './hooks/useTheme'
 import PrivateRoute from './components/PrivateRoute'
 import Landing from './pages/Landing'
 import Login from './pages/Login'
+import { useAuthStore } from './store/authStore'
 import NotFound from './pages/NotFound'
 import { EmbedContext } from './components/public/embed'
 import { RequireVisitor } from './components/visitor/VisitorUi'
@@ -44,6 +45,7 @@ const Reviews = lazy(() => import('./pages/Reviews'))
 const Campaigns = lazy(() => import('./pages/Campaigns'))
 const AuditLog = lazy(() => import('./pages/AuditLog'))
 const PlatformStats = lazy(() => import('./pages/PlatformStats'))
+const PlatformShell = lazy(() => import('./components/platform/PlatformShell'))
 const ImportWizard = lazy(() => import('./components/import/ImportWizard'))
 const Privacy = lazy(() => import('./pages/Privacy'))
 const Unsubscribe = lazy(() => import('./pages/Unsubscribe'))
@@ -71,6 +73,15 @@ const VisitorLogin = lazy(() => import('./pages/visitor/VisitorAuth').then((m) =
 const VisitorRegister = lazy(() => import('./pages/visitor/VisitorAuth').then((m) => ({ default: m.VisitorRegister })))
 const VisitorResetPassword = lazy(() => import('./pages/visitor/VisitorAuth').then((m) => ({ default: m.VisitorResetPassword })))
 const VisitorSignup = lazy(() => import('./pages/visitor/VisitorAuth').then((m) => ({ default: m.VisitorSignup })))
+
+// internal task board for the developers, loaded only on its own page
+const BoardPage = lazy(() => import('./pages/board/BoardPage'))
+
+// a platform admin has no salon: the project statistics are their whole workspace, whatever the address
+function Workspace() {
+  const isAdmin = useAuthStore((state) => state.user?.role === 'admin')
+  return isAdmin ? <PlatformShell /> : <Layout />
+}
 
 function App() {
   useTheme()
@@ -114,6 +125,7 @@ function App() {
         <Route path="/unsubscribe" element={<Unsubscribe />} />
         <Route path="/review" element={<ReviewPage />} />
         <Route path="/privacy" element={<Privacy />} />
+        <Route path="/dashboard" element={<Suspense fallback={null}><BoardPage /></Suspense>} />
 
         {/* Legacy CRM routes redirecting to /app/... while preserving query and hash */}
         <Route path="/clients" element={<LegacyRedirect target="/app/clients" />} />
@@ -144,7 +156,7 @@ function App() {
           path="/app"
           element={
             <PrivateRoute>
-              <Layout />
+              <Workspace />
             </PrivateRoute>
           }
         >
