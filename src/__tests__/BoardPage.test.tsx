@@ -2,7 +2,7 @@ import { describe, it, expect, beforeEach, vi } from 'vitest'
 import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import BoardPage from '../pages/board/BoardPage'
-import { dropIndex, filterTasks, heldBy, moveTask, readNumbers, shownColumn, waitingForMe, waitsFor, type BoardTask } from '../pages/board/board'
+import { dropIndex, filterTasks, heldBy, moveTask, readNumbers, shownColumn, waitingFor, waitsFor, type BoardTask } from '../pages/board/board'
 
 function task(id: number, status: BoardTask['status'], position: number, extra: Partial<BoardTask> = {}): BoardTask {
   return {
@@ -95,10 +95,10 @@ describe('linked cards', () => {
   })
 
   it('tells each person who else waits for them, not their own cards', () => {
-    expect(waitingForMe(all, 'alex').map(r => [r.mine.number, r.others.map(t => t.number)])).toEqual([[8, [98]]])
-    expect(waitingForMe(all, 'damir')).toEqual([])
+    expect(waitingFor(all, 'alex').map(r => [r.mine.number, r.others.map(t => t.number)])).toEqual([[8, [98]]])
+    expect(waitingFor(all, 'damir')).toEqual([])
     const back = [...all, task(3, 'todo', 3, { assignee: 'alex', waits_for: [98] })]
-    expect(waitingForMe(back, 'damir').map(r => r.mine.number)).toEqual([98])
+    expect(waitingFor(back, 'damir').map(r => r.mine.number)).toEqual([98])
   })
 
   it('reads plain numbers and explains what is wrong', () => {
@@ -122,7 +122,11 @@ describe('linked cards', () => {
     render(<BoardPage />)
     const block = await screen.findByRole('list', { name: 'Тебя ждут' })
     expect(block).toHaveTextContent('XT-98 Дамира ждёт твою XT-8 · Law')
-    await userEvent.click(within(block).getByRole('button', { name: 'XT-98' }))
+    // the block follows the picked person; nobody waits for Damir here
+    await userEvent.click(screen.getByRole('button', { name: 'Дамир' }))
+    expect(screen.queryByText(/ждут \(/)).not.toBeInTheDocument()
+    await userEvent.click(screen.getByRole('button', { name: 'Все' }))
+    await userEvent.click(within(screen.getByRole('list', { name: 'Тебя ждут' })).getByRole('button', { name: 'XT-98' }))
     const field = await screen.findByLabelText('Ждёт таск:')
     expect(field).toHaveValue('8, 9')
     await userEvent.clear(field)
@@ -134,6 +138,20 @@ describe('linked cards', () => {
     const patch = fetched.mock.calls.find(c => c[1]?.method === 'PATCH')
     expect(JSON.parse(String(patch?.[1]?.body)).waits_for).toEqual([9, 5])
   })
+})
+
+it('names the other person when their circle is picked', async () => {
+  localStorage.clear()
+  vi.restoreAllMocks()
+  localStorage.setItem('xtrix-board', JSON.stringify({ token: 't', username: 'damir' }))
+  const tasks = [task(8, 'todo', 0, { assignee: 'alex', title: 'Law' }), task(98, 'todo', 1, { waits_for: [8] })]
+  vi.spyOn(globalThis, 'fetch').mockImplementation(async url =>
+    new Response(JSON.stringify(String(url).endsWith('/people') ? { photos: {} } : { tasks }), { status: 200 }))
+  render(<BoardPage />)
+  await screen.findByText('Law')
+  expect(screen.queryByRole('list', { name: 'Алекса ждут' })).not.toBeInTheDocument()
+  await userEvent.click(screen.getByRole('button', { name: 'Алекс' }))
+  expect(screen.getByRole('list', { name: 'Алекса ждут' })).toHaveTextContent('XT-98 (твоя) ждёт XT-8 · Law')
 })
 
 describe('BoardPage', () => {

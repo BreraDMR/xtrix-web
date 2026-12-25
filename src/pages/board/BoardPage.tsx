@@ -7,7 +7,7 @@ import Select from '../../ui/Select'
 import Modal from '../../ui/Modal'
 import {
   AUTHORS, COLUMNS, DONE_PAGE, PEOPLE, PRIORITIES, SignedOut, TOPICS, boardFetch, dropIndex, filterTasks, heldBy, moveTask,
-  readNumbers, shownColumn, sortedColumn, waitingForMe, waitsFor, type Author, type BoardComment, type BoardEvent, type BoardTask, type Filters, type Order,
+  readNumbers, shownColumn, personOf, sortedColumn, waitingFor, waitsFor, type Author, type BoardComment, type BoardEvent, type BoardTask, type Filters, type Order,
   type Priority, type Status, type Topic, type Who,
 } from './board'
 
@@ -179,7 +179,7 @@ function Board({ session, onSignOut }: { session: Session; onSignOut: () => void
     </header>
     {error && <p role="alert" className="px-4 pt-2 text-sm text-[var(--tint-red-ink)]">{error}</p>}
     {tasks === null && !error && <p className="p-4 text-sm text-[var(--workspace-muted)]">Загрузка…</p>}
-    {tasks !== null && <WaitingForMe tasks={tasks} me={session.username} onOpen={setEditing} />}
+    {tasks !== null && <WaitingList tasks={tasks} who={who || personOf(session.username)} me={personOf(session.username)} onOpen={setEditing} />}
     {tasks !== null && <DragDropContext onDragEnd={onDragEnd}>
       <div className="flex min-h-0 flex-1 snap-x gap-3 overflow-x-auto p-3 [scrollbar-color:var(--workspace-control)_transparent] [scrollbar-width:thin]">
         {COLUMNS.map(column => {
@@ -252,17 +252,20 @@ function CardLink({ task, onOpen }: { task: BoardTask; onOpen: (task: BoardTask)
     className="font-mono underline decoration-dotted underline-offset-2 hover:text-[var(--workspace-ink)]">XT-{task.number}</button>
 }
 
-function WaitingForMe({ tasks, me, onOpen }: { tasks: BoardTask[]; me: Author; onOpen: (task: BoardTask) => void }) {
-  const rows = waitingForMe(tasks, me)
+// follows the person picked in the header, with "everybody" it is about the one signed in
+function WaitingList({ tasks, who, me, onOpen }: { tasks: BoardTask[]; who: Who; me: Who; onOpen: (task: BoardTask) => void }) {
+  const rows = waitingFor(tasks, who)
+  const title = who === me ? 'Тебя ждут' : `${OWNERS[who]} ждут`
+  const owner = (task: BoardTask) => !task.assignee ? '' : task.assignee === me ? ' (твоя)' : ` ${OWNERS[task.assignee]}`
   if (!rows.length) return null
   return <details open className="border-b border-[var(--workspace-hairline)] bg-[var(--workspace-panel)] px-4 py-2 text-sm">
-    <summary className="cursor-pointer font-semibold text-[var(--tint-amber-ink)]">Тебя ждут ({rows.length})</summary>
-    <ul aria-label="Тебя ждут" className="mt-1 max-h-32 space-y-1 overflow-y-auto">
+    <summary className="cursor-pointer font-semibold text-[var(--tint-amber-ink)]">{title} ({rows.length})</summary>
+    <ul aria-label={title} className="mt-1 max-h-32 space-y-1 overflow-y-auto">
       {rows.map(({ mine, others }) => <li key={mine.id}>
         {others.map((other, index) => <span key={other.id}>
-          {index > 0 && ', '}<CardLink task={other} onOpen={onOpen} />{other.assignee && ` ${OWNERS[other.assignee]}`}
+          {index > 0 && ', '}<CardLink task={other} onOpen={onOpen} />{owner(other)}
         </span>)}
-        {others.length > 1 ? ' ждут твою ' : ' ждёт твою '}<CardLink task={mine} onOpen={onOpen} /> · {mine.title}
+        {others.length > 1 ? ' ждут ' : ' ждёт '}{who === me && 'твою '}<CardLink task={mine} onOpen={onOpen} /> · {mine.title}
       </li>)}
     </ul>
   </details>

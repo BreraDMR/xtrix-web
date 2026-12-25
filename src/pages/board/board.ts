@@ -119,9 +119,11 @@ export function heldBy(tasks: BoardTask[], task: BoardTask): BoardTask[] {
   return tasks.filter(t => isOpen(t) && t.waits_for.includes(task.number))
 }
 
-// my cards somebody else is waiting for
-export function waitingForMe(tasks: BoardTask[], me: Author): { mine: BoardTask; others: BoardTask[] }[] {
-  const who = me === 'dezhurny' ? 'damir' : me
+// the duty agent works on Damir's cards
+export const personOf = (author: Author): Who => author === 'dezhurny' ? 'damir' : author
+
+// cards of this person somebody else is waiting for
+export function waitingFor(tasks: BoardTask[], who: Who): { mine: BoardTask; others: BoardTask[] }[] {
   return tasks.filter(t => t.assignee === who)
     .map(mine => ({ mine, others: heldBy(tasks, mine).filter(t => t.assignee !== who) }))
     .filter(row => row.others.length > 0)
