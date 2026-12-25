@@ -17,6 +17,8 @@ type BookingSummaryProps = {
   depositType: 'none' | 'fixed' | 'percentage'
   depositValue: number
   depositHoldMinutes: number
+  // XT-1165: the salon's online cancel / move window, hours before the visit (0 = until it starts)
+  cancelWindowHours?: number
   isSubmitting: boolean
   error: unknown | null
   onConfirm: () => void
@@ -35,6 +37,7 @@ export default function BookingSummary({
   depositType,
   depositValue,
   depositHoldMinutes,
+  cancelWindowHours = 24,
   isSubmitting,
   error,
   onConfirm,
@@ -139,6 +142,12 @@ export default function BookingSummary({
           </dd>
         </div>
       </dl>
+
+      <p className="mt-4 text-sm text-[var(--workspace-muted)]">
+        {cancelWindowHours > 0
+          ? t('booking.cancelWindowNote').replace('{hours}', String(cancelWindowHours))
+          : t('booking.cancelUntilStartNote')}
+      </p>
 
       {message && (
         <div role="alert" className="mt-4 rounded-2xl border border-transparent bg-[var(--tint-amber)] p-4 text-sm text-[var(--tint-amber-ink)]">
