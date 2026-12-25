@@ -4996,6 +4996,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/public/legal": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Versions of the legal texts to accept at sign-up */
+        get: operations["legal_versions_public_legal_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/public/questionnaires": {
         parameters: {
             query?: never;
@@ -11759,6 +11776,13 @@ export interface components {
         };
         /** GoogleLoginIn */
         GoogleLoginIn: {
+            /**
+             * Accepted Legal Versions
+             * @description Versions of the published legal texts accepted; used only when signing up
+             */
+            accepted_legal_versions?: {
+                [key: string]: string;
+            } | null;
             /** Credential */
             credential: string;
             /**
@@ -12418,6 +12442,24 @@ export interface components {
             last_visit_at?: string | null;
             /** Unknown Visits */
             unknown_visits: number;
+        };
+        /** LegalVersionsOut */
+        LegalVersionsOut: {
+            /**
+             * Dpa
+             * @description Data processing agreement, accepted with the terms
+             */
+            dpa?: string | null;
+            /**
+             * Terms
+             * @description Terms of use for salons and specialists; null = not published
+             */
+            terms?: string | null;
+            /**
+             * Visitor Terms
+             * @description Terms of the visitor account
+             */
+            visitor_terms?: string | null;
         };
         /** LevelDistributionItem */
         LevelDistributionItem: {
@@ -18355,6 +18397,13 @@ export interface components {
         /** UserCreate */
         UserCreate: {
             /**
+             * Accepted Legal Versions
+             * @description Versions of the published legal texts the person accepted (GET /public/legal)
+             */
+            accepted_legal_versions?: {
+                [key: string]: string;
+            } | null;
+            /**
              * Business Id
              * @description Business to attach the specialist to (optional, only for role='specialist' or 'employee')
              */
@@ -19297,6 +19346,13 @@ export interface components {
         /** VisitorGoogleLoginIn */
         VisitorGoogleLoginIn: {
             /**
+             * Accepted Legal Versions
+             * @description Versions of the published legal texts accepted; used only when signing up
+             */
+            accepted_legal_versions?: {
+                [key: string]: string;
+            } | null;
+            /**
              * Credential
              * Format: password
              */
@@ -19437,6 +19493,13 @@ export interface components {
         /** VisitorPasswordResetIn */
         VisitorPasswordResetIn: {
             /**
+             * Accepted Legal Versions
+             * @description Versions of the published legal texts accepted (GET /public/legal)
+             */
+            accepted_legal_versions?: {
+                [key: string]: string;
+            } | null;
+            /**
              * New Password
              * Format: password
              */
@@ -19479,6 +19542,13 @@ export interface components {
         };
         /** VisitorRegistrationIn */
         VisitorRegistrationIn: {
+            /**
+             * Accepted Legal Versions
+             * @description Versions of the published legal texts accepted (GET /public/legal)
+             */
+            accepted_legal_versions?: {
+                [key: string]: string;
+            } | null;
             /**
              * New Password
              * Format: password
@@ -32375,6 +32445,26 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    legal_versions_public_legal_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LegalVersionsOut"];
                 };
             };
         };
