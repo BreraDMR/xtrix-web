@@ -263,6 +263,24 @@ function LegacySubscription() {
   const paysAlready = !!subscription && !subscription.is_trial && subscription.provider === 'stripe'
     && ['active', 'pending_cancellation', 'past_due'].includes(subscription.status ?? '')
 
+  // XT-1158: a live card subscription moves to another plan in place; Stripe settles the difference
+  const canSwitch = paysAlready && subscription?.status === 'active' && !subscription.cancel_at_period_end
+
+  const handleSwitch = async (planId: number) => {
+    if (!subscription || !window.confirm(t('subscription.switchConfirm'))) return
+    setLoading(true)
+    setError('')
+    try {
+      await api.post(`/subscriptions/${subscription.id}/change-plan`, { plan_id: planId })
+      await queryClient.invalidateQueries({ queryKey: ['subscription'] })
+      queryClient.invalidateQueries({ queryKey: ['subscription-usage'] })
+    } catch (err) {
+      setError(apiErrorMessage(err, t('subscription.switchFailed')))
+    } finally {
+      setLoading(false)
+    }
+  }
+
   const planById = (id: number) => plans?.find((plan) => plan.id === id)
 
   const formatDate = (dateString?: string | null) => {
@@ -481,7 +499,7 @@ function LegacySubscription() {
         <h2 className="text-xl font-semibold mb-4">
           {t('subscription.availablePlans')}
         </h2>
-        {paysAlready && <p className="mb-4 text-sm text-[var(--workspace-muted)]">{changePlanHint}</p>}
+        {paysAlready && !canSwitch && <p className="mb-4 text-sm text-[var(--workspace-muted)]">{changePlanHint}</p>}
         {availablePlans.length > 0 ? (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {availablePlans.map((plan) => (
@@ -501,12 +519,13 @@ function LegacySubscription() {
                   <p>{t('subscription.period_days')}: {formatDays(plan.period_days, locale)}</p>
                 </div>
                 <Button
-                  onClick={() => handleSubscribe(plan.id)}
-                  disabled={loading || isCurrentPlan(plan) || paysAlready}
+                  onClick={() => (canSwitch ? handleSwitch(plan.id) : handleSubscribe(plan.id))}
+                  disabled={loading || isCurrentPlan(plan) || (paysAlready && !canSwitch)}
                   variant={isCurrentPlan(plan) ? 'secondary' : 'primary'}
                   className="w-full"
                 >
-                  {isCurrentPlan(plan) ? t('subscription.currentPlan') : t('subscription.subscribe')}
+                  {isCurrentPlan(plan) ? t('subscription.currentPlan')
+                    : canSwitch ? t('subscription.switchPlan') : t('subscription.subscribe')}
                 </Button>
                 {user?.role === 'business_owner' && !isCurrentPlan(plan) && (
                   <BankTransferButton planId={plan.id} disabled={loading} />
