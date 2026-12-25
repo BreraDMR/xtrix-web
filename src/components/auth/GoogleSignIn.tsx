@@ -8,7 +8,8 @@ import { useTranslation } from '../../hooks/useTranslation'
 import { useAuthStore } from '../../store/authStore'
 import { loadGoogleIdentity } from '../../utils/googleIdentity'
 import LoadingSpinner from '../LoadingSpinner'
-import LegalConsent, { CRM_DOCUMENTS, useLegalVersions } from './LegalConsent'
+import LegalConsent from './LegalConsent'
+import { CRM_DOCUMENTS, useLegalVersions } from '../../hooks/useLegalVersions'
 import Button from '../../ui/Button'
 
 export default function GoogleSignIn({ role = 'business_owner', returnTo = '/app', registration = false }: { role?: 'business_owner' | 'specialist'; returnTo?: string; registration?: boolean }) {

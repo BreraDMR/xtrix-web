@@ -12,7 +12,8 @@ import { afterSignIn, forgetFragmentToken, fragmentTokenReader, safeNext, takeAc
 import { useLinkToken } from '../../hooks/useLinkToken'
 import { useTranslation } from '../../hooks/useTranslation'
 import { useVisitorSession } from '../../store/visitorSession'
-import LegalConsent, { acceptedFor, useLegalVersions, VISITOR_DOCUMENTS } from '../../components/auth/LegalConsent'
+import LegalConsent from '../../components/auth/LegalConsent'
+import { acceptedFor, useLegalVersions, VISITOR_DOCUMENTS } from '../../hooks/useLegalVersions'
 
 const linkClass = 'font-medium text-[var(--workspace-accent)] hover:underline'
 const labelClass = 'mb-1.5 block text-xs font-medium text-[var(--workspace-muted)]'
