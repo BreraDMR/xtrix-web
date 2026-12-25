@@ -18,9 +18,25 @@ beforeEach(() => {
   vi.mocked(api.delete).mockResolvedValue({ data: { message: 'deleted' } })
 })
 
-it('has no actions for a payout that is already done', () => {
+it('reverses a completed payout with a reason (XT-1159)', async () => {
+  const onChanged = vi.fn()
+  vi.mocked(api.post).mockResolvedValue({ data: { ...pending, status: 'reversed' } })
+  renderWithProviders(
+    <PendingPaymentActions employeeId={4} salaryId={12} payment={{ ...pending, status: 'completed' }} onChanged={onChanged} />)
+  expect(screen.queryByRole('button', { name: 'Mark as paid' })).not.toBeInTheDocument()
+  expect(screen.queryByRole('button', { name: 'Edit' })).not.toBeInTheDocument()
+  await userEvent.click(screen.getByRole('button', { name: 'Reverse payment' }))
+  const confirm = screen.getByRole('button', { name: 'Confirm reversal' })
+  expect(confirm).toBeDisabled()
+  await userEvent.type(screen.getByLabelText('Reason for the reversal'), 'Paid the wrong amount')
+  await userEvent.click(confirm)
+  expect(api.post).toHaveBeenCalledWith(`${base}/reverse`, { reason: 'Paid the wrong amount' })
+  expect(onChanged).toHaveBeenCalled()
+})
+
+it('has no actions for a payout that is already reversed', () => {
   const { container } = renderWithProviders(
-    <PendingPaymentActions employeeId={4} salaryId={12} payment={{ ...pending, status: 'completed' }} onChanged={vi.fn()} />)
+    <PendingPaymentActions employeeId={4} salaryId={12} payment={{ ...pending, status: 'reversed' }} onChanged={vi.fn()} />)
   expect(container).toBeEmptyDOMElement()
 })
 
