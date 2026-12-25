@@ -187,7 +187,7 @@ describe('Subscription', () => {
   })
 
   it('moves a card subscription to another plan inside Stripe (XT-1158)', async () => {
-    const bigger = { ...plan, id: 2, code: 'solo_year', name: 'Solo year', price: 200, period_days: 365 }
+    const bigger = { ...plan, id: 2, code: 'solo_pro', name: 'Solo pro', price: 30, period_days: 30 }
     vi.mocked(api.get).mockImplementation(routes({
       '/subscriptions/me': { id: 9, user_id: 7, plan_id: 1, status: 'active', is_trial: false, provider: 'stripe',
         cancel_at_period_end: false, created_at: '2026-12-01T10:00:00', current_period_end: '2027-01-01T10:00:00' },
