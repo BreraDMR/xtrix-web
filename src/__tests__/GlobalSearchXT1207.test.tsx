@@ -56,7 +56,7 @@ it('opens with Ctrl+K and finds clients and visits of the salon', async () => {
 })
 
 it('does not ask for a section the role closes, and waits for two letters', async () => {
-  setup({ clients: false })
+  setup({ clients: false, canAddClient: false })
   await userEvent.click(screen.getByRole('button', { name: 'Search' }))
   const box = within(await screen.findByRole('dialog', {}, { timeout: 3000 })).getByRole('searchbox')
   await userEvent.type(box, 'J')

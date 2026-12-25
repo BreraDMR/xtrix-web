@@ -268,6 +268,7 @@ export default function Layout() {
           <div className="flex shrink-0 items-center gap-2 sm:gap-4">
             {access && access.crm_mode !== 'blocked' && (sectionOpen('clients') || sectionOpen('visits')) &&
               <GlobalSearch clients={sectionOpen('clients')} visits={sectionOpen('visits')} canCreate={canCreateVisit}
+                canAddClient={sectionOpen('clients') && (!isStaff || !myPermissions?.role || myPermissions.sections.clients === 'edit')}
                 onNewVisit={() => setIsCreatingVisit(true)}
                 onOpenVisit={(id) => canCreateVisit ? setOpenedVisit(id) : navigate('/app/visits')} />}
             {canCreateVisit && <Button aria-label={t('visits.newVisit')} title={t('visits.newVisit')} className="max-sm:!px-2.5"
