@@ -3135,6 +3135,9 @@ export type TranslationKey =
   | 'accounts.reason'
   | 'accounts.record'
   | 'accounts.openingBalance'
+  | 'accounts.openingDate'
+  | 'accounts.openingDateHint'
+  | 'accounts.since'
   | 'accounts.new'
   | 'accounts.transfer'
   | 'accounts.name'
@@ -8394,6 +8397,9 @@ const translations: Record<TranslationKey, Record<Locale, string>> = {
   "accounts.entryAmount": {"en": "Amount (− for outgoing)", "ru": "Сумма (− для расхода)", "cs": "Částka (− pro výdej)", "pl": "Kwota (− dla wypłaty)", "de": "Betrag (− für Ausgang)"},
   "accounts.reason": {"en": "Reason", "ru": "Причина", "cs": "Důvod", "pl": "Powód", "de": "Grund"},
   "accounts.record": {"en": "Record", "ru": "Записать", "cs": "Zapsat", "pl": "Zapisz", "de": "Erfassen"},
+  "accounts.openingDate": {"en": "Count from", "ru": "Считать с", "cs": "Počítat od", "pl": "Liczyć od", "de": "Zählen ab"},
+  "accounts.openingDateHint": {"en": "The balance starts on this day with the opening balance. Payments and expenses before this date are not counted.", "ru": "Остаток начинается в этот день с начального остатка. Оплаты и расходы до этой даты не учитываются.", "cs": "Zůstatek začíná tímto dnem počátečním zůstatkem. Platby a výdaje před tímto datem se nepočítají.", "pl": "Saldo zaczyna się tego dnia od salda początkowego. Płatności i wydatki sprzed tej daty nie są liczone.", "de": "Der Saldo beginnt an diesem Tag mit dem Anfangssaldo. Zahlungen und Ausgaben vor diesem Datum werden nicht gezählt."},
+  "accounts.since": {"en": "since {date}", "ru": "с {date}", "cs": "od {date}", "pl": "od {date}", "de": "seit {date}"},
   "accounts.openingBalance": {"en": "Opening balance", "ru": "Начальный остаток", "cs": "Počáteční zůstatek", "pl": "Saldo początkowe", "de": "Anfangssaldo"},
   "accounts.new": {"en": "New account", "ru": "Новый счёт", "cs": "Nový účet", "pl": "Nowe konto", "de": "Neues Konto"},
   "accounts.transfer": {"en": "Transfer", "ru": "Перевод", "cs": "Převod", "pl": "Przelew", "de": "Übertrag"},

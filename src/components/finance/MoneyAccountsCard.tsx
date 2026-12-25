@@ -10,6 +10,7 @@ import Button from '../../ui/Button'
 import Card from '../../ui/Card'
 import Input from '../../ui/Input'
 import { formatCurrency, type Currency } from '../../utils/currency'
+import { INTL_LOCALE } from '../booking/intl'
 
 type Account = Schema<'MoneyAccountOut'>
 type Statement = Schema<'StatementOut'>
@@ -24,7 +25,7 @@ type Panel = { type: 'new' } | { type: 'transfer' } | { type: 'entry'; account: 
 // account of their payment method; transfers and corrections are recorded here, bank statements imported.
 // Without `canManage` (a role with "money: view", W53) it only shows the balances and statements.
 export default function MoneyAccountsCard({ canManage = true }: { canManage?: boolean }) {
-  const { t } = useTranslation()
+  const { t, locale } = useTranslation()
   const queryClient = useQueryClient()
   const accounts = useQuery<Account[]>({
     queryKey: ACCOUNTS_KEY,
@@ -44,6 +45,9 @@ export default function MoneyAccountsCard({ canManage = true }: { canManage?: bo
   const [kind, setKind] = useState<string>('cash')
   const [methods, setMethods] = useState<string[]>([])
   const [opening, setOpening] = useState('0')
+  // XT-1168: the balance counts visits and expenses from this day; today unless the owner picks another
+  const today = () => new Date().toLocaleDateString('sv-SE')
+  const [openingDate, setOpeningDate] = useState(today)
   const [from, setFrom] = useState('')
   const [to, setTo] = useState('')
   const [amount, setAmount] = useState('')
@@ -52,6 +56,7 @@ export default function MoneyAccountsCard({ canManage = true }: { canManage?: bo
   const [imported, setImported] = useState<ImportResult | null>(null)
 
   if (!Array.isArray(accounts.data)) return null
+  const since = (day: string) => new Date(`${day}T00:00:00`).toLocaleDateString(INTL_LOCALE[locale], { day: 'numeric', month: 'long', year: 'numeric' })
   const money = (value: string | number, currency: string) => formatCurrency(Number(value), currency as Currency)
 
   const open = (next: Panel) => {
@@ -82,7 +87,7 @@ export default function MoneyAccountsCard({ canManage = true }: { canManage?: bo
     event.preventDefault()
     if (!name.trim()) return
     void run(() => api.post('/businesses/me/accounts', { name: name.trim(), kind, payment_methods: methods,
-      opening_balance: opening || '0' }))
+      opening_balance: opening || '0', opening_date: openingDate || today() }))
   }
 
   const move = (event: FormEvent) => {
@@ -149,6 +154,7 @@ export default function MoneyAccountsCard({ canManage = true }: { canManage?: bo
                 <span className="block text-xs text-[var(--workspace-muted)]">
                   {t(`accounts.kind.${account.kind}` as TranslationKey)}
                   {account.payment_methods.length > 0 && ` · ${account.payment_methods.map((m) => t(`accounts.method.${m}` as TranslationKey)).join(', ')}`}
+                  {` · ${t('accounts.since').replace('{date}', since(account.opening_date))}`}
                 </span>
               </div>
               <span className="font-semibold tabular-nums">{money(account.balance, account.currency)}</span>
@@ -244,6 +250,10 @@ export default function MoneyAccountsCard({ canManage = true }: { canManage?: bo
           </fieldset>
           <label htmlFor="account-opening" className="text-sm">{t('accounts.openingBalance')}</label>
           <Input id="account-opening" inputMode="decimal" value={opening} onChange={(e) => setOpening(e.target.value)} />
+          <label htmlFor="account-opening-date" className="text-sm">{t('accounts.openingDate')}</label>
+          <Input id="account-opening-date" type="date" max={today()} value={openingDate}
+            aria-describedby="account-opening-date-hint" onChange={(e) => setOpeningDate(e.target.value)} />
+          <p id="account-opening-date-hint" className="text-xs text-[var(--workspace-muted)]">{t('accounts.openingDateHint')}</p>
           <div><Button type="submit" disabled={busy || !name.trim()}>{t('accounts.open')}</Button></div>
         </form>
       )}
