@@ -15,6 +15,19 @@ import Card from '../../ui/Card'
 import LoadingSpinner from '../LoadingSpinner'
 import QueryError from '../QueryError'
 
+// total integer cents split by weights (equal parts when they carry nothing); the parts add up exactly,
+// as the api's money_slices.split_cents
+function splitCents(total: number, weights: (number | null | undefined)[]): number[] {
+  let parts = weights.map((weight) => Math.max(Number(weight) || 0, 0))
+  if (!parts.some(Boolean)) parts = parts.map(() => 1)
+  const whole = parts.reduce((sum, weight) => sum + weight, 0)
+  const exact = parts.map((weight) => total * weight / whole)
+  const floors = exact.map(Math.floor)
+  const order = exact.map((_, index) => index).sort((a, b) => (exact[b] - floors[b]) - (exact[a] - floors[a]) || a - b)
+  for (const index of order.slice(0, total - floors.reduce((sum, value) => sum + value, 0))) floors[index] += 1
+  return floors
+}
+
 const addDays = (dayKey: string, days: number) => {
   const [year, month, day] = dayKey.split('-').map(Number)
   return new Date(Date.UTC(year, month - 1, day + days)).toISOString().slice(0, 10)
@@ -60,12 +73,21 @@ export default function WeekOverview({ timeZone }: { timeZone: string }) {
       if (visit.status === 'cancelled') continue
       const key = zonedDayKey(new Date(visit.date_start), timeZone)
       counts.set(key, (counts.get(key) ?? 0) + 1)
-      const name = visit.service_name || '—'
-      const entry = services.get(name) ?? { count: 0, revenue: null }
-      entry.count += 1
+      // XT-1198: a visit of several services counts once for each of them, its price split by the items' prices
+      // (the api analytics do the same, XT-1163); a visit without items counts for its service
+      const lines = visit.items?.length ? visit.items.map((item) => ({ name: item.service_name || visit.service_name || '—', price: item.price }))
+        : [{ name: visit.service_name || '—', price: null }]
       // XT-1162: a no-show earns nothing; a hidden price is left out rather than counted as 0
-      if (visit.price != null) entry.revenue = (entry.revenue ?? 0) + (visit.status === 'no_show' ? 0 : Number(visit.price) || 0)
-      services.set(name, entry)
+      const earned = visit.price == null ? null : visit.status === 'no_show' ? 0 : Number(visit.price) || 0
+      const shares = earned == null ? null : splitCents(Math.round(earned * 100), lines.map((line) => line.price))
+      const counted = new Set<string>()
+      lines.forEach((line, index) => {
+        const entry = services.get(line.name) ?? { count: 0, revenue: null }
+        if (!counted.has(line.name)) entry.count += 1
+        counted.add(line.name)
+        if (shares) entry.revenue = (entry.revenue ?? 0) + shares[index] / 100
+        services.set(line.name, entry)
+      })
     }
     const max = Math.max(1, ...counts.values())
     return {
