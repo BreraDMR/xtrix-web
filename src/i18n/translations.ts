@@ -3778,6 +3778,9 @@ export type TranslationKey =
   | 'clientWorkspace.ruleReached'
   | 'clientWorkspace.attendance'
   | 'clientWorkspace.blockError'
+  | 'clientWorkspace.depositRequired'
+  | 'clientWorkspace.forgiveDeposit'
+  | 'clientWorkspace.requireDeposit'
   | 'clients.attendanceFilter'
   | 'clients.attendanceAll'
   | 'clients.attendanceNoShow'
@@ -3797,6 +3800,11 @@ export type TranslationKey =
   | 'noShowRule.block'
   | 'noShowRule.blockNo'
   | 'noShowRule.blockYes'
+  | 'noShowRule.deposit'
+  | 'noShowRule.depositNo'
+  | 'noShowRule.depositYes'
+  | 'noShowRule.depositPercent'
+  | 'noShowRule.depositHint'
   | 'noShowRule.summary'
   | 'noShowRule.save'
   | 'noShowRule.saved'
@@ -3816,6 +3824,8 @@ export type TranslationKey =
   | 'audit.action.clientNoShowRule'
   | 'audit.action.clientBookingBlocked'
   | 'audit.action.clientBookingUnblocked'
+  | 'audit.action.clientDepositRequired'
+  | 'audit.action.clientDepositUnrequired'
   | 'bookingManage.status.no_show'
   | 'audit.field.lateCancel'
   | 'audit.field.noShowCount'
@@ -9297,6 +9307,9 @@ const translations: Record<TranslationKey, Record<Locale, string>> = {
   'clientWorkspace.ruleReached': {"en": "The salon's no-show limit is reached", "ru": "Достигнут лимит неявок салона", "cs": "Je dosažen limit nedostavení salonu", "pl": "Osiągnięto limit nieobecności salonu", "de": "Das Limit des Salons für Nichterscheinen ist erreicht"},
   'clientWorkspace.attendance': {"en": "Attendance", "ru": "Явка", "cs": "Docházka", "pl": "Obecność", "de": "Anwesenheit"},
   'clientWorkspace.blockError': {"en": "Couldn't change online booking for this client", "ru": "Не удалось изменить онлайн-запись клиента", "cs": "Online rezervaci klienta se nepodařilo změnit", "pl": "Nie udało się zmienić rezerwacji online dla tego klienta", "de": "Die Online-Buchung für diesen Kunden konnte nicht geändert werden"},
+  'clientWorkspace.depositRequired': {"en": "Pays a deposit when booking online", "ru": "При онлайн-записи платит предоплату", "cs": "Při online rezervaci platí zálohu", "pl": "Przy rezerwacji online płaci zaliczkę", "de": "Zahlt bei der Online-Buchung eine Anzahlung"},
+  'clientWorkspace.forgiveDeposit': {"en": "Forgive the deposit", "ru": "Простить предоплату", "cs": "Odpustit zálohu", "pl": "Odpuść zaliczkę", "de": "Anzahlung erlassen"},
+  'clientWorkspace.requireDeposit': {"en": "Ask for a deposit online", "ru": "Требовать предоплату онлайн", "cs": "Požadovat zálohu online", "pl": "Wymagaj zaliczki online", "de": "Anzahlung online verlangen"},
   'clients.attendanceFilter': {"en": "Attendance", "ru": "Явка", "cs": "Docházka", "pl": "Obecność", "de": "Anwesenheit"},
   'clients.attendanceAll': {"en": "Any attendance", "ru": "Любая явка", "cs": "Jakákoli docházka", "pl": "Dowolna obecność", "de": "Jede Anwesenheit"},
   'clients.attendanceNoShow': {"en": "With no-shows", "ru": "С неявками", "cs": "S nedostavením", "pl": "Z nieobecnościami", "de": "Mit Nichterscheinen"},
@@ -9316,6 +9329,11 @@ const translations: Record<TranslationKey, Record<Locale, string>> = {
   'noShowRule.block': {"en": "Online booking", "ru": "Онлайн-запись", "cs": "Online rezervace", "pl": "Rezerwacja online", "de": "Online-Buchung"},
   'noShowRule.blockNo': {"en": "Keep allowed", "ru": "Оставить открытой", "cs": "Ponechat povolenou", "pl": "Pozostaw dozwoloną", "de": "Erlaubt lassen"},
   'noShowRule.blockYes': {"en": "Block for this client", "ru": "Закрыть для клиента", "cs": "Zablokovat pro klienta", "pl": "Zablokuj dla klienta", "de": "Für den Kunden sperren"},
+  'noShowRule.deposit': {"en": "Deposit online", "ru": "Предоплата онлайн", "cs": "Záloha online", "pl": "Zaliczka online", "de": "Anzahlung online"},
+  'noShowRule.depositNo': {"en": "Don't ask", "ru": "Не требовать", "cs": "Nepožadovat", "pl": "Nie wymagaj", "de": "Nicht verlangen"},
+  'noShowRule.depositYes': {"en": "Ask this client", "ru": "Требовать с клиента", "cs": "Požadovat od klienta", "pl": "Wymagaj od klienta", "de": "Vom Kunden verlangen"},
+  'noShowRule.depositPercent': {"en": "Deposit, % of the price", "ru": "Предоплата, % от цены", "cs": "Záloha, % z ceny", "pl": "Zaliczka, % ceny", "de": "Anzahlung, % des Preises"},
+  'noShowRule.depositHint': {"en": "When booking online, the client pays at least this share up front; a larger salon deposit stays. Needs a connected payment account, otherwise booking goes on as before.", "ru": "При онлайн-записи клиент платит вперёд не меньше этой доли; если депозит салона больше — остаётся он. Нужен подключённый платёжный аккаунт, без него запись идёт как раньше.", "cs": "Při online rezervaci klient zaplatí předem aspoň tento podíl; vyšší záloha salonu zůstává. Potřebuje připojený platební účet, jinak rezervace probíhá jako dřív.", "pl": "Przy rezerwacji online klient płaci z góry co najmniej ten udział; wyższa zaliczka salonu zostaje. Wymaga podłączonego konta płatności, inaczej rezerwacja działa jak dotąd.", "de": "Bei der Online-Buchung zahlt der Kunde mindestens diesen Anteil im Voraus; eine höhere Salon-Anzahlung bleibt. Braucht ein verbundenes Zahlungskonto, sonst läuft die Buchung wie bisher."},
   'noShowRule.summary': {"en": "After {n} no-shows within {m} months the client gets the tag «{tag}».", "ru": "После {n} неявок за {m} мес. клиент получает метку «{tag}».", "cs": "Po {n} nedostaveních během {m} měsíců dostane klient štítek „{tag}“.", "pl": "Po {n} nieobecnościach w ciągu {m} mies. klient otrzyma etykietę „{tag}”.", "de": "Nach {n} Nichterscheinen innerhalb von {m} Monaten erhält der Kunde das Label „{tag}“."},
   'noShowRule.save': {"en": "Save", "ru": "Сохранить", "cs": "Uložit", "pl": "Zapisz", "de": "Speichern"},
   'noShowRule.saved': {"en": "Saved", "ru": "Сохранено", "cs": "Uloženo", "pl": "Zapisano", "de": "Gespeichert"},
@@ -9335,6 +9353,8 @@ const translations: Record<TranslationKey, Record<Locale, string>> = {
   'audit.action.clientNoShowRule': {"en": "No-show rule applied", "ru": "Сработало правило неявок", "cs": "Uplatněno pravidlo nedostavení", "pl": "Zastosowano regułę nieobecności", "de": "Regel für Nichterscheinen angewendet"},
   'audit.action.clientBookingBlocked': {"en": "Online booking blocked", "ru": "Онлайн-запись закрыта", "cs": "Online rezervace zablokována", "pl": "Rezerwacja online zablokowana", "de": "Online-Buchung gesperrt"},
   'audit.action.clientBookingUnblocked': {"en": "Online booking allowed again", "ru": "Онлайн-запись снова открыта", "cs": "Online rezervace znovu povolena", "pl": "Rezerwacja online ponownie dozwolona", "de": "Online-Buchung wieder erlaubt"},
+  'audit.action.clientDepositRequired': {"en": "Deposit online required", "ru": "Требуется предоплата онлайн", "cs": "Vyžadována záloha online", "pl": "Wymagana zaliczka online", "de": "Anzahlung online verlangt"},
+  'audit.action.clientDepositUnrequired': {"en": "Deposit online forgiven", "ru": "Предоплата онлайн снята", "cs": "Záloha online odpuštěna", "pl": "Zaliczka online zniesiona", "de": "Anzahlung online erlassen"},
   'bookingManage.status.no_show': {"en": "Missed", "ru": "Пропущен", "cs": "Zmeškáno", "pl": "Nieobecność", "de": "Nicht erschienen"},
   'audit.field.lateCancel': {"en": "Late cancellation", "ru": "Поздняя отмена", "cs": "Pozdní zrušení", "pl": "Późne anulowanie", "de": "Späte Stornierung"},
   'audit.field.noShowCount': {"en": "No-shows", "ru": "Неявок", "cs": "Počet nedostavení", "pl": "Liczba nieobecności", "de": "Anzahl Nichterscheinen"},

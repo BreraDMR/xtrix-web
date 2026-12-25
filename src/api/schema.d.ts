@@ -8509,6 +8509,12 @@ export interface components {
              */
             noshow_rule_block_online: boolean;
             /**
+             * Noshow Rule Deposit Percent
+             * @description R26: that deposit is at least this share of the price; a larger salon deposit stays
+             * @default 50
+             */
+            noshow_rule_deposit_percent: number;
+            /**
              * Noshow Rule Enabled
              * @description Apply the 'N no-shows within M months' rule
              * @default false
@@ -8520,6 +8526,12 @@ export interface components {
              * @default 6
              */
             noshow_rule_period_months: number;
+            /**
+             * Noshow Rule Require Deposit
+             * @description R26: also ask the client for a deposit when booking online (needs the salon's payment account)
+             * @default false
+             */
+            noshow_rule_require_deposit: boolean;
             /**
              * Noshow Rule Tag
              * @description Tag added to the client
@@ -8633,6 +8645,12 @@ export interface components {
              */
             noshow_rule_block_online: boolean;
             /**
+             * Noshow Rule Deposit Percent
+             * @description R26: that deposit is at least this share of the price; a larger salon deposit stays
+             * @default 50
+             */
+            noshow_rule_deposit_percent: number;
+            /**
              * Noshow Rule Enabled
              * @description Apply the 'N no-shows within M months' rule
              * @default false
@@ -8644,6 +8662,12 @@ export interface components {
              * @default 6
              */
             noshow_rule_period_months: number;
+            /**
+             * Noshow Rule Require Deposit
+             * @description R26: also ask the client for a deposit when booking online (needs the salon's payment account)
+             * @default false
+             */
+            noshow_rule_require_deposit: boolean;
             /**
              * Noshow Rule Tag
              * @description Tag added to the client
@@ -8739,10 +8763,14 @@ export interface components {
             name?: string | null;
             /** Noshow Rule Block Online */
             noshow_rule_block_online?: boolean | null;
+            /** Noshow Rule Deposit Percent */
+            noshow_rule_deposit_percent?: number | null;
             /** Noshow Rule Enabled */
             noshow_rule_enabled?: boolean | null;
             /** Noshow Rule Period Months */
             noshow_rule_period_months?: number | null;
+            /** Noshow Rule Require Deposit */
+            noshow_rule_require_deposit?: boolean | null;
             /** Noshow Rule Tag */
             noshow_rule_tag?: string | null;
             /** Noshow Rule Threshold */
@@ -9996,6 +10024,13 @@ export interface components {
             /** Client Id */
             client_id: number;
             /**
+             * Deposit Required
+             * @default false
+             */
+            deposit_required: boolean;
+            /** Deposit Required At */
+            deposit_required_at?: string | null;
+            /**
              * Online Booking Blocked
              * @default false
              */
@@ -10009,6 +10044,11 @@ export interface components {
         };
         /** ClientProfileUpdate */
         ClientProfileUpdate: {
+            /**
+             * Deposit Required
+             * @description R26: ask (true) or forgive (false) a deposit when this client books online here
+             */
+            deposit_required?: boolean | null;
             /**
              * Online Booking Blocked
              * @description Stop (true) or allow again (false) this client's online booking here
