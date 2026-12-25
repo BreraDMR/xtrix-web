@@ -50,14 +50,15 @@ it('the booking link picks a free time and moves the booking to it', async () =>
   start.setUTCHours(9, 0, 0, 0)
   const free = new Date(start.getTime() + 86400_000)
   free.setUTCHours(10, 0, 0, 0)
+  const booking = (at: Date) => ({ booking_id: 1, business_name: 'Business A', business_address: null, business_phone: null,
+    service_name: 'Service', staff_name: 'Master', start: at.toISOString(), end: at.toISOString(), timezone: 'UTC',
+    status: 'planned', confirmed_at: null, price: 30, currency: 'EUR', token_expires_at: at.toISOString(), cancel_window_hours: 24 })
   vi.mocked(api.get).mockImplementation(async (url: string) => {
     if (url === '/public/booking-management/reschedule-slots') return { data: { timezone: 'UTC', days: [
       { date: free.toISOString().slice(0, 10), slots: [{ start: free.toISOString().replace('.000', ''), staff_id: 4 }] }] } }
-    return { data: { booking_id: 1, business_name: 'Business A', business_address: null, business_phone: null,
-      service_name: 'Service', staff_name: 'Master', start: start.toISOString(), end: start.toISOString(), timezone: 'UTC',
-      status: 'planned', confirmed_at: null, price: 30, currency: 'EUR', token_expires_at: start.toISOString(), cancel_window_hours: 24 } }
+    return { data: booking(start) }
   })
-  vi.mocked(api.post).mockResolvedValue({ data: {} })
+  vi.mocked(api.post).mockResolvedValue({ data: booking(free) })
   window.history.replaceState(null, '', '/manage#token=token-A')
   renderWithProviders(<BrowserRouter><Routes><Route path="/manage" element={<ManageBookingPage />} /></Routes></BrowserRouter>, { router: false })
   await userEvent.click(await screen.findByRole('button', { name: 'Reschedule' }))

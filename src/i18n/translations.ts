@@ -2731,6 +2731,10 @@ export type TranslationKey =
   | 'bookingManage.confirmed'
   | 'bookingManage.confirmError'
   | 'bookingManage.reschedule'
+  | 'reschedule.freeTimes'
+  | 'reschedule.freeDays'
+  | 'reschedule.noSlots'
+  | 'reschedule.slotsFailed'
   | 'bookingManage.rescheduleTitle'
   | 'bookingManage.newTime'
   | 'bookingManage.newTimeHint'
@@ -7001,6 +7005,10 @@ const translations: Record<TranslationKey, Record<Locale, string>> = {
     de: 'Die Buchung konnte nicht bestätigt werden.',
   },
   'bookingManage.reschedule': { en: 'Reschedule', ru: 'Перенести', cs: 'Přeložit', pl: 'Zmień termin', de: 'Umbuchen' },
+  'reschedule.freeTimes': { en: 'Free times', ru: 'Свободное время', cs: 'Volné časy', pl: 'Wolne terminy', de: 'Freie Zeiten' },
+  'reschedule.freeDays': { en: 'Days with free times', ru: 'Дни со свободным временем', cs: 'Dny s volnými časy', pl: 'Dni z wolnymi terminami', de: 'Tage mit freien Zeiten' },
+  'reschedule.noSlots': { en: 'No free times in the next two weeks. You can type a time below or contact the salon.', ru: 'В ближайшие две недели свободного времени нет. Можно ввести время ниже или связаться с салоном.', cs: 'V příštích dvou týdnech nejsou volné časy. Čas můžete zadat níže nebo kontaktovat salon.', pl: 'W najbliższych dwóch tygodniach nie ma wolnych terminów. Możesz wpisać godzinę poniżej lub skontaktować się z salonem.', de: 'In den nächsten zwei Wochen gibt es keine freien Zeiten. Sie können unten eine Zeit eingeben oder den Salon kontaktieren.' },
+  'reschedule.slotsFailed': { en: 'The free times could not be loaded; you can still type a time below.', ru: 'Не удалось загрузить свободное время; время можно ввести ниже.', cs: 'Volné časy se nepodařilo načíst; čas můžete zadat níže.', pl: 'Nie udało się wczytać wolnych terminów; godzinę możesz wpisać poniżej.', de: 'Die freien Zeiten konnten nicht geladen werden; Sie können unten trotzdem eine Zeit eingeben.' },
   'bookingManage.rescheduleTitle': {
     en: 'Choose a new time',
     ru: 'Выберите новое время',

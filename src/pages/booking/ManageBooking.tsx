@@ -11,8 +11,9 @@ import LoadingSpinner from '../../components/LoadingSpinner'
 import { INTL_LOCALE } from '../../components/booking/intl'
 import { useTranslation } from '../../hooks/useTranslation'
 import type { TranslationKey } from '../../i18n/translations'
-import type { PublicBookingManageOut, PublicBookingRescheduleIn } from '../../api/types'
+import type { PublicBookingManageOut, PublicBookingRescheduleIn, PublicSlotsOut } from '../../api/types'
 import TelegramOptIn from '../../components/booking/TelegramOptIn'
+import RescheduleSlots from '../../components/booking/RescheduleSlots'
 import SaveToCabinet from '../../components/visitor/SaveToCabinet'
 import { formatCurrency, type Currency } from '../../utils/currency'
 import StatusBadge from '../../ui/StatusBadge'
@@ -503,6 +504,14 @@ function ManageBookingSession({ token }: { token: string | null }) {
               {showReschedule && (
                 <form onSubmit={(event) => void handleReschedule(event)} className="mt-4 rounded-xl border border-[var(--workspace-line)] p-4">
                   <h3 className="text-sm font-semibold">{t('bookingManage.rescheduleTitle')}</h3>
+                  <div className="mt-3">
+                    <RescheduleSlots queryKey={['booking-manage', token]}
+                      load={async (dateFrom, dateTo, signal) => (await api.get<PublicSlotsOut>(
+                        '/public/booking-management/reschedule-slots',
+                        { params: { date_from: dateFrom, date_to: dateTo }, headers: tokenHeaders(token ?? ''), signal })).data}
+                      selected={newStart && !Number.isNaN(new Date(newStart).getTime()) ? new Date(newStart).toISOString() : null}
+                      onPick={(start) => { setNewStart(localInputValue(start)); setRescheduleError('') }} />
+                  </div>
                   <label htmlFor="manage-new-start" className="mt-3 block text-sm font-medium">
                     {t('bookingManage.newTime')}
                   </label>
