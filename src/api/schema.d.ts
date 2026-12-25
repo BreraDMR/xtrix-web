@@ -12987,6 +12987,11 @@ export interface components {
              * Format: date-time
              */
             created_at: string;
+            /**
+             * Language
+             * @description Language the text was shown in; null where unknown
+             */
+            language?: string | null;
             /** Source */
             source: string;
             /** Source Ref */
@@ -12996,6 +13001,11 @@ export interface components {
              * @description Translation key of the consent text the client ticked
              */
             wording?: string | null;
+            /**
+             * Wording Version
+             * @description Version of that text; null where unknown
+             */
+            wording_version?: string | null;
         };
         /** MarketingConsentOut */
         MarketingConsentOut: {
