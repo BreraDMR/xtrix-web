@@ -56,7 +56,7 @@ export default function RescheduleSlots({ queryKey, load, selected, onPick }: {
         {active.slots.map((slot) => (
           <button key={slot.start} type="button" aria-pressed={same(slot.start, selected)} onClick={() => onPick(slot.start)}
             className={`rounded-lg border px-2.5 py-1 text-sm tabular-nums ${same(slot.start, selected)
-              ? 'border-[var(--workspace-accent)] bg-[var(--workspace-accent)] text-white'
+              ? 'border-[var(--workspace-accent-fill)] bg-[var(--workspace-accent-fill)] text-white'
               : 'border-[var(--workspace-line)] text-[var(--workspace-ink)] hover:bg-[var(--workspace-hover)]'}`}>
             {timeLabel.format(new Date(slot.start))}
           </button>
