@@ -269,7 +269,9 @@ function LegacySubscription() {
   const trialOver = !!subscription && endedTrial(subscription)
   // no limit from the api: unlimited while a plan runs, nothing at all when none does
   const noLimit = !subscription || trialOver || ['expired', 'cancelled'].includes(subscription.status ?? '') ? '—' : '∞'
-  const canSwitch = paysAlready && subscription?.status === 'active' && !subscription.cancel_at_period_end
+  const canSwitch = paysAlready && subscription?.status === 'active' && !subscription.cancel_at_period_end && !subscription.offer_code
+  // XT-1197: Stripe would move the billing date and charge at once between monthly and yearly, so that stays with support
+  const interval = (plan: { period_days: number }) => (plan.period_days >= 365 ? 'year' : 'month')
 
   const handleSwitch = async (planId: number) => {
     if (!subscription || !window.confirm(t('subscription.switchConfirm'))) return
@@ -287,6 +289,8 @@ function LegacySubscription() {
   }
 
   const planById = (id: number) => plans?.find((plan) => plan.id === id)
+  const currentPaidPlan = subscription ? planById(subscription.plan_id) : undefined
+  const intervalLocked = (plan: { period_days: number }) => canSwitch && !!currentPaidPlan && interval(plan) !== interval(currentPaidPlan)
 
   const formatDate = (dateString?: string | null) => {
     if (!dateString) return '-'
@@ -526,13 +530,17 @@ function LegacySubscription() {
                 </div>
                 <Button
                   onClick={() => (canSwitch ? handleSwitch(plan.id) : handleSubscribe(plan.id))}
-                  disabled={loading || isCurrentPlan(plan) || (paysAlready && !canSwitch)}
+                  disabled={loading || isCurrentPlan(plan) || (paysAlready && !canSwitch) || (!isCurrentPlan(plan) && intervalLocked(plan))}
                   variant={isCurrentPlan(plan) ? 'secondary' : 'primary'}
                   className="w-full"
                 >
                   {isCurrentPlan(plan) ? t('subscription.currentPlan')
+                    : intervalLocked(plan) ? t('subscription.switchViaSupport')
                     : canSwitch ? t('subscription.switchPlan') : t('subscription.subscribe')}
                 </Button>
+                {!isCurrentPlan(plan) && intervalLocked(plan) && (
+                  <p className="mt-2 text-sm text-[var(--workspace-muted)]">{t('subscription.switchInterval').replace('{email}', SUPPORT_EMAIL)}</p>
+                )}
                 {user?.role === 'business_owner' && !isCurrentPlan(plan) && (
                   <BankTransferButton planId={plan.id} disabled={loading} />
                 )}
