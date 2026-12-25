@@ -1,7 +1,9 @@
 import { Link } from 'react-router-dom'
+import { usePageMeta } from '../hooks/usePageMeta'
 
 // Keep this short notice until the full legal documents are ready.
 export default function Privacy() {
+  usePageMeta({ title: 'Xtrix — Политика конфиденциальности', description: 'Какие данные собирает Xtrix, где они хранятся и как удалить аккаунт.', path: '/privacy' })
   return (
     <main className="min-h-screen bg-[var(--workspace-bg)] px-5 py-12 text-[var(--workspace-ink)] sm:py-16">
       <article className="mx-auto max-w-2xl space-y-5 text-sm leading-relaxed">
