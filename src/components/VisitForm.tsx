@@ -160,7 +160,8 @@ export default function VisitForm({ visitId, onSuccess, onCancel, initialDateSta
   const [invalidField, setInvalidField] = useState<string | null>(null)
   const [moreOpen, setMoreOpen] = useState(false)
   const [clients, setClients] = useState<ClientOut[]>([])
-  const [clientsLoading, setClientsLoading] = useState(false)
+  // loading from the first render: a field that is open for a moment and then locks drops what was being typed
+  const [clientsLoading, setClientsLoading] = useState(true)
   const [clientsFailed, setClientsFailed] = useState(false)
   const [servicesLoading, setServicesLoading] = useState(false)
   const [servicesFailed, setServicesFailed] = useState(false)
