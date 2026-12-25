@@ -296,7 +296,7 @@ function SettingsCards({ readOnly }: { readOnly: boolean }) {
               <legend className="px-1 text-sm font-medium">{t('notifications.typesTitle')}</legend>
               {MESSAGE_TYPES.map(({ key, label, hint }) => (
                 <div key={key} className="flex flex-wrap items-start justify-between gap-3">
-                  <div className="min-w-0 flex-1">
+                  <div className="min-w-[12rem] flex-1">
                     <label htmlFor={`notification-${key}`} className="block text-sm font-medium">
                       {t(label)}
                     </label>
