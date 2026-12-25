@@ -8359,7 +8359,7 @@ export interface components {
              * Field
              * @enum {string}
              */
-            field: "created" | "title" | "details" | "assignee" | "date" | "topic" | "priority" | "status";
+            field: "created" | "title" | "details" | "assignee" | "date" | "topic" | "priority" | "status" | "waits_for";
             /** Id */
             id: number;
             /** New */
@@ -8431,6 +8431,11 @@ export interface components {
             title: string;
             /** Topic */
             topic: ("backend" | "web" | "app" | "comms" | "ai" | "money" | "legal" | "infra" | "business") | null;
+            /**
+             * Waits For
+             * @default []
+             */
+            waits_for: number[];
         };
         /** BoardTaskCreate */
         BoardTaskCreate: {
@@ -8459,6 +8464,8 @@ export interface components {
             title: string;
             /** Topic */
             topic?: ("backend" | "web" | "app" | "comms" | "ai" | "money" | "legal" | "infra" | "business") | null;
+            /** Waits For */
+            waits_for?: number[];
         };
         /** BoardTaskList */
         BoardTaskList: {
@@ -8483,6 +8490,8 @@ export interface components {
             title?: string | null;
             /** Topic */
             topic?: ("backend" | "web" | "app" | "comms" | "ai" | "money" | "legal" | "infra" | "business") | null;
+            /** Waits For */
+            waits_for?: number[] | null;
         };
         /** Body_add_visit_photo_visits__visit_id__work_photos_post */
         Body_add_visit_photo_visits__visit_id__work_photos_post: {

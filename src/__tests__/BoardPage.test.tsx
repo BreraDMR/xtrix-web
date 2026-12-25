@@ -2,12 +2,12 @@ import { describe, it, expect, beforeEach, vi } from 'vitest'
 import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import BoardPage from '../pages/board/BoardPage'
-import { dropIndex, filterTasks, moveTask, shownColumn, type BoardTask } from '../pages/board/board'
+import { dropIndex, filterTasks, heldBy, moveTask, readNumbers, shownColumn, waitingForMe, waitsFor, type BoardTask } from '../pages/board/board'
 
 function task(id: number, status: BoardTask['status'], position: number, extra: Partial<BoardTask> = {}): BoardTask {
   return {
     id, number: id, title: `Task ${id}`, details: '', assignee: 'damir', date: null, status, topic: 'backend',
-    priority: 'medium', created_by: null, position, comments_count: 0, ...extra,
+    priority: 'medium', created_by: null, position, comments_count: 0, waits_for: [], ...extra,
   }
 }
 
@@ -77,6 +77,62 @@ describe('board logic', () => {
     expect(filterTasks(tasks, { who: '', topic: '', query: 'bonus' }).map(t => t.id)).toEqual([2])
     expect(filterTasks(tasks, { who: '', topic: '', query: 'xt-123' }).map(t => t.id)).toEqual([123])
     expect(filterTasks(tasks, { who: '', topic: 'none', query: '' }).map(t => t.id)).toEqual([5])
+  })
+})
+
+describe('linked cards', () => {
+  const law = task(8, 'todo', 0, { assignee: 'alex', title: 'Law' })
+  const bank = task(9, 'done', 0, { assignee: 'alex' })
+  const invoices = task(98, 'todo', 1, { waits_for: [8, 9] })
+  const pages = task(5, 'todo', 2, { assignee: 'alex', waits_for: [8] })
+  const all = [law, bank, invoices, pages]
+
+  it('counts only unfinished cards on both ends', () => {
+    expect(waitsFor(all, invoices).map(t => t.number)).toEqual([8])
+    expect(heldBy(all, law).map(t => t.number)).toEqual([98, 5])
+    expect(heldBy(all, bank)).toEqual([])
+    expect(waitsFor(all, { ...invoices, status: 'done' })).toEqual([])
+  })
+
+  it('tells each person who else waits for them, not their own cards', () => {
+    expect(waitingForMe(all, 'alex').map(r => [r.mine.number, r.others.map(t => t.number)])).toEqual([[8, [98]]])
+    expect(waitingForMe(all, 'damir')).toEqual([])
+    const back = [...all, task(3, 'todo', 3, { assignee: 'alex', waits_for: [98] })]
+    expect(waitingForMe(back, 'damir').map(r => r.mine.number)).toEqual([98])
+  })
+
+  it('reads plain numbers and explains what is wrong', () => {
+    expect(readNumbers('8, XT-9 8', all, null)).toEqual({ numbers: [8, 9], error: '' })
+    expect(readNumbers('', all, invoices)).toEqual({ numbers: [], error: '' })
+    expect(readNumbers('abc', all, null).error).toContain('abc')
+    expect(readNumbers('777', all, null).error).toBe('Карточки XT-777 нет')
+    expect(readNumbers('98', all, invoices).error).toContain('саму себя')
+    expect(readNumbers('98', all, law).error).toContain('круг')
+  })
+
+  it('shows who waits, opens the card from there and saves typed numbers', async () => {
+    localStorage.clear()
+    localStorage.setItem('xtrix-board', JSON.stringify({ token: 't', username: 'alex' }))
+    const fetched = vi.spyOn(globalThis, 'fetch').mockImplementation(async (url, init) => {
+      const path = String(url)
+      const body = path.endsWith('/comments') ? { comments: [] } : path.endsWith('/history') ? { events: [] }
+        : path.endsWith('/people') ? { photos: {} } : init?.method === 'PATCH' ? invoices : { tasks: all }
+      return new Response(JSON.stringify(body), { status: 200 })
+    })
+    render(<BoardPage />)
+    const block = await screen.findByRole('list', { name: 'Тебя ждут' })
+    expect(block).toHaveTextContent('XT-98 Дамира ждёт твою XT-8 · Law')
+    await userEvent.click(within(block).getByRole('button', { name: 'XT-98' }))
+    const field = await screen.findByLabelText('Ждёт таск:')
+    expect(field).toHaveValue('8, 9')
+    await userEvent.clear(field)
+    await userEvent.type(field, '777')
+    expect(screen.getByRole('button', { name: 'Сохранить' })).toBeDisabled()
+    await userEvent.clear(field)
+    await userEvent.type(field, '9 5')
+    await userEvent.click(screen.getByRole('button', { name: 'Сохранить' }))
+    const patch = fetched.mock.calls.find(c => c[1]?.method === 'PATCH')
+    expect(JSON.parse(String(patch?.[1]?.body)).waits_for).toEqual([9, 5])
   })
 })
 
