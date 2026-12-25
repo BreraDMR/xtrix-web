@@ -100,3 +100,25 @@ it('imports a bank statement: shows what matched and adds only the new lines', a
   await waitFor(() => expect(api.post).toHaveBeenLastCalledWith('/businesses/me/accounts/2/import', expect.any(FormData),
     expect.objectContaining({ params: { apply: true } })))
 })
+
+// XT-1168: the balance counts from the opening date; the form says so and lets the owner choose it
+it('opens an account counted from a chosen date and says what the date means', async () => {
+  vi.mocked(api.post).mockResolvedValue({ data: {} })
+  renderWithProviders(<MoneyAccountsCard />)
+  await userEvent.click(await screen.findByRole('button', { name: 'New account' }))
+  await userEvent.type(screen.getByLabelText('Account name'), 'Terminal')
+  const date = screen.getByLabelText('Count from')
+  expect(date).toHaveValue(new Date().toLocaleDateString('sv-SE'))
+  expect(screen.getByText(/Payments and expenses before this date are not counted/)).toBeInTheDocument()
+  await userEvent.clear(date)
+  await userEvent.type(date, '2026-12-01')
+  await userEvent.click(screen.getByRole('button', { name: 'Open account' }))
+  await waitFor(() => expect(api.post).toHaveBeenCalledWith('/businesses/me/accounts', expect.objectContaining({
+    name: 'Terminal', opening_date: '2026-12-01' })))
+})
+
+it('shows since when each account counts', async () => {
+  renderWithProviders(<MoneyAccountsCard />)
+  expect(await screen.findByText('Cash desk')).toBeInTheDocument()
+  expect(within(row('Cash desk')).getByText(/since 1 May 2030/i)).toBeInTheDocument()
+})
