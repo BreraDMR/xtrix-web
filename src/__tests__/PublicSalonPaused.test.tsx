@@ -37,7 +37,10 @@ describe('public pages of a salon without a subscription', () => {
     window.history.replaceState(null, '', url)
     renderWithProviders(<BrowserRouter><Routes><Route path={path} element={page} /></Routes></BrowserRouter>, { router: false })
     expect(await screen.findByText('Онлайн-запись сейчас недоступна')).toBeInTheDocument()
-    expect(screen.getByText('Салон сейчас не принимает запись здесь. Свяжитесь с салоном напрямую.')).toBeInTheDocument()
+    // XT-1166: the booking link tells the guest how to cancel or move the visit
+    expect(screen.getByText(path === '/manage'
+      ? 'Салон сейчас не принимает изменения онлайн. Чтобы отменить или перенести визит, свяжитесь с салоном.'
+      : 'Салон сейчас не принимает запись здесь. Свяжитесь с салоном напрямую.')).toBeInTheDocument()
     expect(screen.queryByRole('button', { name: 'Повторить' })).not.toBeInTheDocument()
   })
 })

@@ -243,6 +243,18 @@ export function pausedSalon(err: unknown): PausedSalon | null {
   return salon as PausedSalon
 }
 
+// XT-1166: a paused salon's booking link 402 also keeps the guest's booking, so the guest still sees what they booked.
+export type PausedBooking = { booking_id: number; service_name: string; staff_name?: string | null; status: string;
+  start: string; end?: string | null; timezone: string }
+
+export function pausedBooking(err: unknown): PausedBooking | null {
+  if (!isSalonPaused(err)) return null
+  const booking = (errorObject(err)?.detail as { booking?: unknown } | undefined)?.booking
+  if (!booking || typeof booking !== 'object') return null
+  const b = booking as PausedBooking
+  return typeof b.service_name === 'string' && typeof b.start === 'string' ? b : null
+}
+
 export function apiErrorMessage(err: unknown, fallback: string): string {
   const status = apiErrorStatus(err)
   const body = errorBody(err)

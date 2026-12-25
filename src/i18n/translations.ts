@@ -2756,6 +2756,7 @@ export type TranslationKey =
   | 'bookingManage.cutoffNoteStart'
   | 'bookingManage.cutoffReached'
   | 'bookingManage.started'
+  | 'bookingManage.salonPaused'
   | 'bookingManage.linkValidUntil'
   | 'bookingManage.error.timeRequired'
   | 'bookingManage.error.sameTime'
@@ -7090,6 +7091,13 @@ const translations: Record<TranslationKey, Record<Locale, string>> = {
     cs: 'Online přeložení a zrušení je uzavřeno méně než {hours} h před návštěvou. Kontaktujte firmu.',
     pl: 'Zmiana terminu i anulowanie online są zamknięte na mniej niż {hours} godz. przed wizytą. Skontaktuj się z firmą.',
     de: 'Online-Umbuchung und -Stornierung sind weniger als {hours} Std. vor dem Termin nicht mehr möglich. Bitte wenden Sie sich an das Unternehmen.',
+  },
+  'bookingManage.salonPaused': {
+    en: "The salon isn't taking online changes right now. To cancel or move your visit, contact the salon.",
+    ru: 'Салон сейчас не принимает изменения онлайн. Чтобы отменить или перенести визит, свяжитесь с салоном.',
+    cs: 'Salon teď nepřijímá změny online. Chcete-li návštěvu zrušit nebo přeložit, kontaktujte salon.',
+    pl: 'Salon nie przyjmuje teraz zmian online. Aby anulować lub przełożyć wizytę, skontaktuj się z salonem.',
+    de: 'Der Salon nimmt gerade keine Online-Änderungen an. Um den Termin abzusagen oder zu verschieben, wenden Sie sich an den Salon.',
   },
   'bookingManage.started': {
     en: 'This visit has already started.',
