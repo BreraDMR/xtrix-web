@@ -11820,6 +11820,11 @@ export interface components {
             } | null;
             /** Mapping Version */
             mapping_version: number;
+            /**
+             * Preview Currency
+             * @description R27: the salon currency of the last preview
+             */
+            preview_currency?: string | null;
             /** Preview Version */
             preview_version: number;
             /** Previewed At */

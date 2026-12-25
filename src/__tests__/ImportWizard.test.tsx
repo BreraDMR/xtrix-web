@@ -446,3 +446,26 @@ describe('import wizard', () => {
     expect(screen.queryByRole('heading', { name: 'Import clients and visit history' })).not.toBeInTheDocument()
   })
 })
+
+// R27: the salon currency changed after the preview - the api refuses and the wizard builds a fresh preview
+describe('import wizard and the salon currency', () => {
+  it('says the currency changed and reloads the preview', async () => {
+    const user = userEvent.setup()
+    const previewed = batch({
+      id: 9, status: 'previewed', mapping: { full_name: 'Name' }, mapping_version: 1, preview_version: 1,
+      valid_count: 1, create_count: 1, previewed_at: '2026-10-20T09:30:00Z',
+    })
+    vi.mocked(api.get).mockImplementation(((url: string) => Promise.resolve({
+      data: url.endsWith('/rows') ? rowsPage([row()]) : previewed,
+    })) as never)
+    vi.mocked(api.post).mockRejectedValue(apiError(409, 'The salon currency changed after the preview; build a new preview',
+      { code: 'import_currency_changed', message: 'The salon currency changed after the preview; build a new preview' }))
+
+    renderAt('/app/import?batch=9')
+    await user.click(await screen.findByRole('button', { name: 'Confirm import' }))
+
+    expect(await screen.findByText(/The salon currency changed after the preview/)).toBeInTheDocument()
+    const batchReads = vi.mocked(api.get).mock.calls.filter(([url]) => String(url).endsWith('/imports/9'))
+    expect(batchReads.length).toBeGreaterThan(1)
+  })
+})
