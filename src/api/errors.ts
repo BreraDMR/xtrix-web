@@ -226,6 +226,10 @@ const ACCESS_CODE_KEYS: Record<string, TranslationKey> = {
   pilot_checkout_unavailable: 'pilot.paymentUnavailable',
   pilot_google_signup_required: 'pilot.invitation',
   pilot_invitation_required: 'pilot.invitation',
+  // XT-1209 / XT-1197: plan refusals
+  employee_limit_reached: 'errors.employeeLimit',
+  plan_too_small_for_staff: 'errors.planTooSmallForStaff',
+  plan_interval_change: 'errors.planIntervalChange',
 }
 
 function accessMessage(err: unknown): string | undefined {

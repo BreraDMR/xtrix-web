@@ -363,6 +363,9 @@ export type TranslationKey =
   | 'errors.methodNotAllowed'
   | 'errors.noConnection'
   | 'errors.subscriptionRequired'
+  | 'errors.employeeLimit'
+  | 'errors.planTooSmallForStaff'
+  | 'errors.planIntervalChange'
   | 'errors.visitLimit'
   | 'time.seconds'
   | 'time.minutes'
@@ -4256,6 +4259,9 @@ const translations: Record<TranslationKey, Record<Locale, string>> = {
   "errors.noConnection": {"en": "No connection to the server. Check the internet and try again.", "ru": "Нет связи с сервером. Проверьте интернет и попробуйте ещё раз.", "cs": "Není spojení se serverem. Zkontrolujte internet a zkuste to znovu.", "pl": "Brak połączenia z serwerem. Sprawdź internet i spróbuj ponownie.", "de": "Keine Verbindung zum Server. Prüfen Sie das Internet und versuchen Sie es erneut."},
   "errors.methodNotAllowed": {"en": "This action is not supported.", "ru": "Это действие не поддерживается.", "cs": "Tato akce není podporována.", "pl": "Ta akcja nie jest obsługiwana.", "de": "Diese Aktion wird nicht unterstützt."},
   "errors.subscriptionRequired": {"en": "This action is unavailable until a subscription is activated. Your data is kept.", "ru": "Это действие недоступно до подключения подписки. Ваши данные сохранены.", "cs": "Tato akce není dostupná do aktivace předplatného. Vaše data zůstávají uložena.", "pl": "Ta akcja jest niedostępna do czasu aktywacji subskrypcji. Twoje dane są zachowane.", "de": "Diese Aktion ist bis zur Aktivierung eines Abonnements nicht verfügbar. Ihre Daten bleiben erhalten."},
+  "errors.employeeLimit": {"en": "Your plan allows no more employees. Choose a bigger plan on the Subscription page.", "ru": "Тариф не позволяет добавить ещё сотрудника. Выберите тариф побольше на странице «Подписка».", "cs": "Váš tarif už nedovoluje dalšího zaměstnance. Vyberte větší tarif na stránce Předplatné.", "pl": "Twój plan nie pozwala na kolejnego pracownika. Wybierz większy plan na stronie Subskrypcja.", "de": "Ihr Tarif erlaubt keine weiteren Mitarbeiter. Wählen Sie auf der Seite Abonnement einen größeren Tarif."},
+  "errors.planTooSmallForStaff": {"en": "This plan allows fewer employees than the salon has now. Choose a bigger plan or deactivate employees first.", "ru": "Этот тариф допускает меньше сотрудников, чем сейчас в салоне. Выберите тариф побольше или сначала отключите сотрудников.", "cs": "Tento tarif dovoluje méně zaměstnanců, než má salon teď. Vyberte větší tarif nebo nejdřív zaměstnance deaktivujte.", "pl": "Ten plan pozwala na mniej pracowników, niż salon ma teraz. Wybierz większy plan lub najpierw dezaktywuj pracowników.", "de": "Dieser Tarif erlaubt weniger Mitarbeiter, als der Salon jetzt hat. Wählen Sie einen größeren Tarif oder deaktivieren Sie zuerst Mitarbeiter."},
+  "errors.planIntervalChange": {"en": "Monthly and yearly billing cannot be switched in place.", "ru": "Помесячную и годовую оплату нельзя поменять на месте.", "cs": "Měsíční a roční platbu nelze přepnout za běhu.", "pl": "Płatności miesięcznej i rocznej nie można zmienić w trakcie.", "de": "Monatliche und jährliche Abrechnung lassen sich nicht direkt wechseln."},
   "errors.visitLimit": {"en": "The monthly limit of {limit} visits has been reached. Cancelled visits do not count.", "ru": "Достигнут месячный лимит: {limit} визитов. Отменённые визиты не учитываются.", "cs": "Byl dosažen měsíční limit {limit} návštěv. Zrušené návštěvy se nepočítají.", "pl": "Osiągnięto miesięczny limit {limit} wizyt. Anulowane wizyty nie są wliczane.", "de": "Das monatliche Limit von {limit} Terminen wurde erreicht. Stornierte Termine werden nicht mitgezählt."},
   "time.seconds": {"en": "{n} s", "ru": "{n} с", "cs": "{n} s", "pl": "{n} s", "de": "{n} s"},
   "time.minutes": {"en": "{n} min", "ru": "{n} мин", "cs": "{n} min", "pl": "{n} min", "de": "{n} Min."},
