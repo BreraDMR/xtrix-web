@@ -1946,6 +1946,17 @@ export type TranslationKey =
   | 'catalogImport.error.balance_failed'
   | 'catalogImport.error.extra_columns'
   | 'catalogImport.error.cell_too_long'
+  | 'salonsSummary.tab'
+  | 'salonsSummary.hint'
+  | 'salonsSummary.cut'
+  | 'salonsSummary.salon'
+  | 'salonsSummary.visits'
+  | 'salonsSummary.completed'
+  | 'salonsSummary.noShows'
+  | 'salonsSummary.cancelled'
+  | 'salonsSummary.revenue'
+  | 'salonsSummary.newClients'
+  | 'salonsSummary.total'
   | 'staffLoad.tab'
   | 'staffLoad.title'
   | 'staffLoad.hint'
@@ -5808,6 +5819,17 @@ const translations: Record<TranslationKey, Record<Locale, string>> = {
   'catalogImport.error.balance_failed': { en: 'Could not set the balance', ru: 'Не удалось записать остаток', cs: 'Zůstatek se nepodařilo nastavit', pl: 'Nie udało się ustawić salda', de: 'Guthaben konnte nicht gesetzt werden' },
   'catalogImport.error.extra_columns': { en: 'More cells than columns', ru: 'Ячеек больше, чем столбцов', cs: 'Více buněk než sloupců', pl: 'Więcej komórek niż kolumn', de: 'Mehr Zellen als Spalten' },
   'catalogImport.error.cell_too_long': { en: 'A cell is too long', ru: 'Слишком длинная ячейка', cs: 'Příliš dlouhá buňka', pl: 'Za długa komórka', de: 'Eine Zelle ist zu lang' },
+  'salonsSummary.tab': { en: 'All salons', ru: 'Все салоны', cs: 'Všechny salony', pl: 'Wszystkie salony', de: 'Alle Salons' },
+  'salonsSummary.hint': { en: 'Each salon for the same days, counted in its own time zone. Revenue = completed visits, per currency.', ru: 'Каждый салон за одни и те же дни, в своём часовом поясе. Выручка — завершённые визиты, по валютам.', cs: 'Každý salon za stejné dny, v jeho časovém pásmu. Tržby = dokončené návštěvy, podle měn.', pl: 'Każdy salon za te same dni, w swojej strefie czasowej. Przychód = zakończone wizyty, według walut.', de: 'Jeder Salon für dieselben Tage, in seiner Zeitzone. Umsatz = abgeschlossene Termine, je Währung.' },
+  'salonsSummary.cut': { en: 'Shown for the last 366 days of the period.', ru: 'Показаны последние 366 дней периода.', cs: 'Zobrazeno za posledních 366 dní období.', pl: 'Pokazano ostatnie 366 dni okresu.', de: 'Gezeigt für die letzten 366 Tage des Zeitraums.' },
+  'salonsSummary.salon': { en: 'Salon', ru: 'Салон', cs: 'Salon', pl: 'Salon', de: 'Salon' },
+  'salonsSummary.visits': { en: 'Visits', ru: 'Визиты', cs: 'Návštěvy', pl: 'Wizyty', de: 'Termine' },
+  'salonsSummary.completed': { en: 'Completed', ru: 'Завершены', cs: 'Dokončené', pl: 'Zakończone', de: 'Abgeschlossen' },
+  'salonsSummary.noShows': { en: 'No-shows', ru: 'Неявки', cs: 'Nedostavení', pl: 'Nieobecności', de: 'Nichterscheinen' },
+  'salonsSummary.cancelled': { en: 'Cancelled', ru: 'Отменены', cs: 'Zrušené', pl: 'Anulowane', de: 'Storniert' },
+  'salonsSummary.revenue': { en: 'Revenue', ru: 'Выручка', cs: 'Tržby', pl: 'Przychód', de: 'Umsatz' },
+  'salonsSummary.newClients': { en: 'New clients', ru: 'Новые клиенты', cs: 'Noví klienti', pl: 'Nowi klienci', de: 'Neue Kunden' },
+  'salonsSummary.total': { en: 'Total', ru: 'Итого', cs: 'Celkem', pl: 'Razem', de: 'Gesamt' },
   'staffLoad.tab': { en: 'Staff load', ru: 'Загрузка мастеров', cs: 'Vytížení', pl: 'Obłożenie', de: 'Auslastung' },
   'staffLoad.title': { en: 'Staff load', ru: 'Загрузка мастеров', cs: 'Vytížení pracovníků', pl: 'Obłożenie pracowników', de: 'Auslastung der Mitarbeitenden' },
   'staffLoad.hint': { en: 'Booked time out of working time: the schedule minus breaks, visits and chain parts with their buffers.', ru: 'Занятое время из рабочего: график минус перерывы, визиты и части цепочек с буферами.', cs: 'Obsazený čas z pracovní doby: rozvrh bez přestávek, návštěvy a části řetězců s rezervami.', pl: 'Zajęty czas z czasu pracy: grafik bez przerw, wizyty i części łańcuchów z buforami.', de: 'Gebuchte Zeit von der Arbeitszeit: Dienstplan ohne Pausen, Termine und Kettenteile mit Puffern.' },
