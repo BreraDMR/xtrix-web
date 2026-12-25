@@ -1812,6 +1812,9 @@ export type TranslationKey =
   | 'salonExit.deleteFailed'
   | 'salonExit.scheduled'
   | 'salonExit.keep'
+  | 'salonExit.notRenewing'
+  | 'salonExit.keepRenewing'
+  | 'salonExit.renewing'
   | 'digest.title'
   | 'digest.description'
   | 'digest.enable'
@@ -5720,6 +5723,9 @@ const translations: Record<TranslationKey, Record<Locale, string>> = {
   'salonExit.deleteFailed': { en: 'Could not save the request', ru: 'Не удалось сохранить запрос', cs: 'Žádost se nepodařilo uložit', pl: 'Nie udało się zapisać prośby', de: 'Anfrage konnte nicht gespeichert werden' },
   'salonExit.scheduled': { en: 'The salon will be closed on {date}. The booking link is closed already.', ru: 'Салон закроется {date}. Ссылка на запись уже закрыта.', cs: 'Salon se zavře {date}. Odkaz na rezervace je už zavřený.', pl: 'Salon zostanie zamknięty {date}. Link do rezerwacji jest już zamknięty.', de: 'Der Salon wird am {date} geschlossen. Der Buchungslink ist bereits geschlossen.' },
   'salonExit.keep': { en: 'Keep the salon', ru: 'Оставить салон', cs: 'Ponechat salon', pl: 'Zachowaj salon', de: 'Salon behalten' },
+  'salonExit.notRenewing': { en: 'The salon stays, but the plan will not renew after {date}: closing the salon stopped the renewal.', ru: 'Салон остаётся, но тариф не продлится после {date}: при закрытии салона продление было отключено.', cs: 'Salon zůstává, ale tarif se po {date} neprodlouží: zavřením salonu se prodlužování vypnulo.', pl: 'Salon zostaje, ale plan nie odnowi się po {date}: zamknięcie salonu wyłączyło odnawianie.', de: 'Der Salon bleibt, aber der Tarif verlängert sich nach dem {date} nicht: Mit dem Schließen des Salons wurde die Verlängerung beendet.' },
+  'salonExit.keepRenewing': { en: 'Keep renewing', ru: 'Продлевать дальше', cs: 'Dál prodlužovat', pl: 'Odnawiaj dalej', de: 'Weiter verlängern' },
+  'salonExit.renewing': { en: 'The plan renews again as before.', ru: 'Тариф снова продлевается, как раньше.', cs: 'Tarif se opět prodlužuje jako dřív.', pl: 'Plan znowu odnawia się jak wcześniej.', de: 'Der Tarif verlängert sich wieder wie zuvor.' },
   'digest.title': { en: 'Morning digest', ru: 'Утренняя сводка', cs: 'Ranní přehled', pl: 'Poranne podsumowanie', de: 'Morgenübersicht' },
   'digest.description': { en: 'One message a morning: today\'s visits and the unconfirmed ones, yesterday\'s no-shows and revenue, products below minimum and messages that did not go out.', ru: 'Одно сообщение утром: визиты на сегодня и неподтверждённые, неявки и выручка за вчера, товары ниже минимума и недоставленные сообщения.', cs: 'Jedna zpráva ráno: dnešní návštěvy a nepotvrzené, včerejší nedostavení a tržby, zboží pod minimem a nedoručené zprávy.', pl: 'Jedna wiadomość rano: dzisiejsze wizyty i niepotwierdzone, wczorajsze nieobecności i przychód, produkty poniżej minimum i niedostarczone wiadomości.', de: 'Eine Nachricht am Morgen: heutige Termine und unbestätigte, gestrige Nichterscheinen und Umsatz, Produkte unter Minimum und nicht zugestellte Nachrichten.' },
   'digest.enable': { en: 'Send me a morning digest', ru: 'Присылать утреннюю сводку', cs: 'Posílat ranní přehled', pl: 'Wysyłaj poranne podsumowanie', de: 'Morgenübersicht senden' },
