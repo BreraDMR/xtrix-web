@@ -4,6 +4,7 @@ import userEvent from '@testing-library/user-event'
 import VisitForm from '../components/VisitForm'
 import api from '../api/client'
 import { apiError, renderWithProviders, resetStores, routes, signIn } from '../test/render'
+import { pickVisitClient } from '../test/visitClient'
 
 vi.mock('../api/client', () => ({ default: { get: vi.fn(), post: vi.fn(), put: vi.fn() } }))
 const jana = { id: 3, full_name: 'Jana Nováková' }
@@ -20,8 +21,7 @@ beforeEach(() => {
 
 async function newVisitFor(code: string, points = 0) {
   renderWithProviders(<VisitForm onSuccess={() => {}} onCancel={() => {}} />)
-  const client = await screen.findByRole('option', { name: 'Jana Nováková' })
-  await userEvent.selectOptions(client.closest('select')!, '3')
+  await pickVisitClient('Jana Nováková')
   const service = await screen.findByRole('option', { name: 'Massage (60 min)' })
   await userEvent.selectOptions(service.closest('select')!, '5')
   await userEvent.click(screen.getByRole('button', { name: /more options/i }))

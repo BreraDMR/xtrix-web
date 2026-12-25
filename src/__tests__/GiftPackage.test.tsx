@@ -8,6 +8,7 @@ import GiftOffers from '../components/loyalty/GiftOffers'
 import VisitForm from '../components/VisitForm'
 import { GiftCheckout, GiftPurchase, GiftReturn } from '../pages/booking/GiftPurchase'
 import { apiError, renderWithProviders, resetStores, signIn, routes } from '../test/render'
+import { pickVisitClient } from '../test/visitClient'
 
 vi.mock('../api/client', () => ({ default: { get: vi.fn(), post: vi.fn(), put: vi.fn() } }))
 
@@ -377,8 +378,7 @@ describe('gift redemption in the visit form', () => {
     const onSuccess = vi.fn()
     renderWithProviders(<VisitForm onSuccess={onSuccess} onCancel={() => {}} />)
 
-    const clientOption = await screen.findByRole('option', { name: 'Jana Nováková' })
-    await userEvent.selectOptions(clientOption.closest('select')!, clientOption)
+    await pickVisitClient('Jana Nováková')
     const serviceOption = await screen.findByRole('option', { name: /Massage/ })
     await userEvent.selectOptions(serviceOption.closest('select')!, '7')
     await waitFor(() => {
@@ -420,8 +420,7 @@ describe('gift redemption in the visit form', () => {
 
     renderWithProviders(<VisitForm onSuccess={() => {}} onCancel={() => {}} />)
 
-    const clientOption = await screen.findByRole('option', { name: 'Jana Nováková' })
-    await userEvent.selectOptions(clientOption.closest('select')!, clientOption)
+    await pickVisitClient('Jana Nováková')
     const serviceOption = await screen.findByRole('option', { name: /Massage/ })
     await userEvent.selectOptions(serviceOption.closest('select')!, '7')
     await userEvent.click(await screen.findByRole('button', { name: /More options/ }))
@@ -448,8 +447,7 @@ it.each([false, true])('requires the certificate to cover every procedure (full 
   }))
   vi.mocked(api.post).mockResolvedValue({ data: { id: 9, applied_amount: 20 } })
   renderWithProviders(<VisitForm onSuccess={() => {}} onCancel={() => {}} />)
-  const option = await screen.findByRole('option', { name: 'Jana Nováková' })
-  await userEvent.selectOptions(option.closest('select')!, option)
+  await pickVisitClient('Jana Nováková')
   const treatment = await screen.findByRole('option', { name: /Treatment 7/ })
   await userEvent.selectOptions(treatment.closest('select')!, '7')
   await userEvent.click(screen.getByRole('button', { name: /add service/i }))

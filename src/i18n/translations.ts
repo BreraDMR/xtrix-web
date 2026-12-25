@@ -1250,6 +1250,9 @@ export type TranslationKey =
   | 'visits.clientSearch'
   | 'visits.searchClientPlaceholder'
   | 'visits.clientNotFound'
+  | 'visits.newClientOption'
+  | 'visits.newClientNote'
+  | 'visits.newClientPhone'
   | 'visits.searching'
   | 'visits.clientFromOtherBusiness'
   | 'visits.addToMyBusiness'
@@ -5158,6 +5161,9 @@ const translations: Record<TranslationKey, Record<Locale, string>> = {
   'visits.clientSearch': { en: 'Search Client', ru: 'Поиск клиента', cs: 'Vyhledat klienta', pl: 'Wyszukaj klienta', de: 'Kunde suchen' },
   'visits.searchClientPlaceholder': { en: 'Phone, email or client name...', ru: 'Телефон, email или имя клиента...', cs: 'Telefon, email nebo jméno klienta...', pl: 'Telefon, e-mail lub imię klienta...', de: 'Telefon, E-Mail oder Kundenname...' },
   'visits.clientNotFound': { en: 'No such client among yours', ru: 'Среди ваших клиентов такого нет', cs: 'Mezi vašimi klienty takový není', pl: 'Nie ma takiego klienta wśród Twoich klientów', de: 'Kein solcher Kunde unter Ihren Kunden' },
+  'visits.newClientOption': { en: 'New client: {name}', ru: 'Новый клиент: {name}', cs: 'Nový klient: {name}', pl: 'Nowy klient: {name}', de: 'Neuer Kunde: {name}' },
+  'visits.newClientNote': { en: 'New client “{name}” is saved together with the visit.', ru: 'Новый клиент «{name}» сохранится вместе с визитом.', cs: 'Nový klient „{name}“ se uloží spolu s návštěvou.', pl: 'Nowy klient „{name}” zostanie zapisany razem z wizytą.', de: 'Neuer Kunde „{name}“ wird zusammen mit dem Termin gespeichert.' },
+  'visits.newClientPhone': { en: 'New client\'s phone (optional)', ru: 'Телефон нового клиента (необязательно)', cs: 'Telefon nového klienta (nepovinné)', pl: 'Telefon nowego klienta (opcjonalnie)', de: 'Telefon des neuen Kunden (optional)' },
   'visits.searching': { en: 'Searching...', ru: 'Поиск...', cs: 'Vyhledávání...', pl: 'Wyszukiwanie...', de: 'Suche läuft...' },
   'visits.clientFromOtherBusiness': { en: 'Client from another business', ru: 'Клиент из другого бизнеса', cs: 'Klient z jiného podniku', pl: 'Klient z innej firmy', de: 'Kunde aus einem anderen Unternehmen' },
   'visits.addToMyBusiness': { en: 'Add to my business', ru: 'Добавить в мой бизнес', cs: 'Přidat do mého podniku', pl: 'Dodaj do mojej firmy', de: 'Zu meinem Unternehmen hinzufügen' },

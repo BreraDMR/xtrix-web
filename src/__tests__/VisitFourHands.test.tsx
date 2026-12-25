@@ -4,6 +4,7 @@ import userEvent from '@testing-library/user-event'
 import VisitForm from '../components/VisitForm'
 import api from '../api/client'
 import { renderWithProviders, resetStores, routes, signIn } from '../test/render'
+import { pickVisitClient } from '../test/visitClient'
 
 vi.mock('../api/client', () => ({ default: { get: vi.fn(), post: vi.fn(), put: vi.fn() } }))
 
@@ -29,8 +30,7 @@ describe('four hands in the visit form', () => {
   it('runs a service together with the previous one and counts the longest, not the sum', async () => {
     vi.mocked(api.post).mockResolvedValue({ data: { id: 12 } })
     renderWithProviders(<VisitForm onSuccess={() => {}} onCancel={() => {}} />)
-    const client = await screen.findByRole('option', { name: 'Jana Nováková' })
-    await userEvent.selectOptions(client.closest('select')!, client)
+    await pickVisitClient('Jana Nováková')
     const service = await screen.findByRole('option', { name: /Manicure/ })
     await userEvent.selectOptions(service.closest('select')!, service)
     await userEvent.click(screen.getByRole('button', { name: /add service/i }))

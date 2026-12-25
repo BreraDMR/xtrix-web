@@ -2,12 +2,13 @@ import VisitTipField from './VisitTipField'
 import VisitPriceCorrection from './VisitPriceCorrection'
 import VisitSettlement from './VisitSettlement'
 import VisitHistory from './visits/VisitHistory'
+import ClientCombobox from './visits/ClientCombobox'
 import { useState, useEffect, useId, useRef } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import { chainMinutes } from '../utils/chainLayout'
 import api from '../api/client'
 import FormError from './FormError'
-import { apiErrorCode, apiErrorMessage, apiErrorStatus, apiFormErrors } from '../api/errors'
+import { apiErrorCode, apiErrorMessage, apiFormErrors } from '../api/errors'
 import type { ClientLoyaltyBalance, ClientOut, ClientPage, GiftCertificateDetailOut, Schema, ServiceOut, ServiceSpecialistOut, VisitOut, VisitSeriesOut } from '../api/types'
 import { fetchAllServices } from '../api/services'
 import { allPages } from '../api/allPages'
@@ -163,12 +164,12 @@ export default function VisitForm({ visitId, onSuccess, onCancel, initialDateSta
   const [items, setItems] = useState<VisitItemDraft[]>([])
   const initialItems = useRef<Pick<VisitItemDraft, 'service_id' | 'specialist_id' | 'parallel'>[] | null>(null)
   const existingPricesUnknown = useRef(false)
-  const [clientSearchQuery, setClientSearchQuery] = useState('')
+  // XT-1152: what is typed in the client field; a pick fills it with the client's name
+  const [clientText, setClientText] = useState('')
   const [selectedClient, setSelectedClient] = useState<SelectedClient | null>(null)
-  const [nameMatches, setNameMatches] = useState<ClientOut[]>([])
-  const [clientNotFound, setClientNotFound] = useState(false)
-  const [searchingClient, setSearchingClient] = useState(false)
-  const [showClientSearch, setShowClientSearch] = useState(false)
+  // a name nobody has: the client is created together with the visit
+  const [newClientName, setNewClientName] = useState<string | null>(null)
+  const [newClientPhone, setNewClientPhone] = useState('')
   
   // datetime-local cannot distinguish the two copies of an autumn hour.
   const initialStart = useRef(initialDateStart ?? new Date(Math.floor(Date.now() / 60000) * 60000))
@@ -206,7 +207,7 @@ export default function VisitForm({ visitId, onSuccess, onCancel, initialDateSta
   }, [timeZone])
 
   // once the person touches the form again, the old mark goes; the message on top stays till the next try
-  useEffect(() => { setInvalidField(null) }, [formData, showClientSearch])
+  useEffect(() => { setInvalidField(null) }, [formData, newClientName])
 
   const [pointsToUse, setPointsToUse] = useState<number>(0)
   const [cashbackToUse, setCashbackToUse] = useState<number>(0)
@@ -265,67 +266,26 @@ export default function VisitForm({ visitId, onSuccess, onCancel, initialDateSta
     }
   }
 
-  const pickClient = (client: SelectedClient) => {
+  const pickClient = (client: ClientOut) => {
     setSelectedClient(client)
-    setNameMatches([])
-    setClientNotFound(false)
+    setClientText(client.full_name)
+    setNewClientName(null)
     setFormData((prev) => ({ ...prev, client_id: client.id }))
+    // found by a whole phone or email: the API adds the medical summary, as the search always did.
+    // A name is matched only in your own list, never searched for.
+    const q = clientText.trim()
+    if (!PHONE_RE.test(q) && !EMAIL_RE.test(q)) return
+    api.get<ClientSearchOut>('/clients/search', { params: PHONE_RE.test(q) ? { phone: q } : { email: q } })
+      .then(({ data }) => { if (data.id === client.id) setSelectedClient(data) })
+      .catch(() => { /* the summary is extra; the pick stands without it */ })
   }
 
-  // The API only ever searches your own clients, and by name only together with a birth
-  // date - so phone/email go to /clients/search and names are matched in our own list.
-  const searchClient = async (query: string) => {
-    const q = query.trim()
-    setClientNotFound(false)
-    setNameMatches([])
-    if (q.length < 2) {
-      setSelectedClient(null)
-      return
-    }
-
-    if (!PHONE_RE.test(q) && !EMAIL_RE.test(q)) {
-      const needle = q.toLowerCase()
-      const matches = clients.filter((c) => c.full_name.toLowerCase().includes(needle)).slice(0, 5)
-      if (matches.length === 1) {
-        pickClient(matches[0])
-      } else {
-        setSelectedClient(null)
-        setNameMatches(matches)
-        setClientNotFound(matches.length === 0)
-      }
-      return
-    }
-
-    setSearchingClient(true)
-    try {
-      const params = PHONE_RE.test(q) ? { phone: q } : { email: q }
-      const { data } = await api.get<ClientSearchOut>('/clients/search', { params })
-      pickClient(data)
-    } catch (error) {
-      setSelectedClient(null)
-      if (apiErrorStatus(error) === 404) {
-        setClientNotFound(true)
-      } else {
-        console.error('Failed to search client:', error)
-      }
-    } finally {
-      setSearchingClient(false)
-    }
+  const typeClient = (text: string) => {
+    setClientText(text)
+    setSelectedClient(null)
+    setNewClientName(null)
+    setFormData((prev) => (prev.client_id ? { ...prev, client_id: 0 } : prev))
   }
-
-  useEffect(() => {
-    if (!clientSearchQuery) {
-      setSelectedClient(null)
-      return
-    }
-
-    const timeoutId = setTimeout(() => {
-      searchClient(clientSearchQuery)
-    }, 500)
-
-    return () => clearTimeout(timeoutId)
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- loaders are plain functions, rerun only on these
-  }, [clientSearchQuery])
 
   const loadServices = async () => {
     setServicesLoading(true)
@@ -739,14 +699,28 @@ export default function VisitForm({ visitId, onSuccess, onCancel, initialDateSta
         }
       }
     }
-    if (!formData.client_id) {
-      refuse(t('visits.selectClient'), showClientSearch ? 'client_search' : 'client_id')
+    if (!formData.client_id && !newClientName) {
+      refuse(t('visits.selectClient'), 'client_id')
       return
     }
     submitting.current = true
     setLoading(true)
 
     try {
+      let clientId = formData.client_id
+      if (!clientId && newClientName) {
+        // created once: a failed visit save keeps this client picked for the next try
+        const { data: created } = await api.post<ClientOut>('/clients/', {
+          full_name: newClientName,
+          ...(newClientPhone.trim() ? { contact_phone: newClientPhone.trim() } : {}),
+        })
+        setClients((prev) => [...prev, created])
+        setNewClientName(null)
+        setSelectedClient(created)
+        setClientText(created.full_name)
+        clientId = created.id
+        setFormData((prev) => ({ ...prev, client_id: created.id }))
+      }
       const itemPayload = items.map((item, index) => ({
         service_id: item.service_id!,
         specialist_id: item.specialist_id,
@@ -761,7 +735,7 @@ export default function VisitForm({ visitId, onSuccess, onCancel, initialDateSta
       const payment = payment_method !== undefined ? { payment_method } : {}
       const draftPayload = itemsMode
         ? {
-            client_id: formData.client_id,
+            client_id: clientId,
             specialist_id: itemPayload[0].specialist_id,
             date_start: resolveVisitInstant(formData.date_start, startInstant.current, timeZone).toISOString(),
             status: formData.status,
@@ -771,6 +745,7 @@ export default function VisitForm({ visitId, onSuccess, onCancel, initialDateSta
           }
         : {
             ...details,
+            client_id: clientId,
             ...(price !== undefined ? { price } : {}),
             ...payment,
             date_start: resolveVisitInstant(formData.date_start, startInstant.current, timeZone).toISOString(),
@@ -817,16 +792,16 @@ export default function VisitForm({ visitId, onSuccess, onCancel, initialDateSta
           setSavedWithGiftError(true)
           return
         }
-      } else if (currentClientId && (promoCode.trim() || pointsToUse > 0 || cashbackToUse > 0)) {
+      } else if (clientId && (promoCode.trim() || pointsToUse > 0 || cashbackToUse > 0)) {
         try {
           if (promoCode.trim()) {
-            await api.post('/loyalty/promo-codes/apply', { code: promoCode.trim(), visit_id: savedVisitId, client_id: currentClientId })
+            await api.post('/loyalty/promo-codes/apply', { code: promoCode.trim(), visit_id: savedVisitId, client_id: clientId })
           }
           if (pointsToUse > 0 || cashbackToUse > 0) await api.post('/loyalty/use-points', {
             points_to_use: pointsToUse > 0 ? pointsToUse : undefined,
             cashback_to_use: cashbackToUse > 0 ? cashbackToUse : undefined,
             visit_id: savedVisitId,
-          }, { params: { client_id: currentClientId } })
+          }, { params: { client_id: clientId } })
         } catch (error) {
           console.error('Error using loyalty points:', error)
           setFormError(apiErrorMessage(error, t('visits.loyaltyError')))
@@ -923,118 +898,67 @@ export default function VisitForm({ visitId, onSuccess, onCancel, initialDateSta
       {servicesFailed && <QueryError retry={loadServices} />}
       <div>
         {/* the label stays a direct child here: helpers and people look for the field next to it */}
-        <label htmlFor={fid(showClientSearch ? 'client_search' : 'client_id')} className={labelClass}>{t('visits.client')} *</label>
-        {!visitId && <div className="mb-2 flex gap-1">
-          <Button
-            variant={showClientSearch ? 'quiet' : 'secondary'}
-            aria-pressed={!showClientSearch}
-            onClick={() => setShowClientSearch(false)}
-            className="!min-h-0 !px-3 !py-1 text-sm"
-          >
-            {t('visits.clientList')}
-          </Button>
-          <Button
-            variant={showClientSearch ? 'secondary' : 'quiet'}
-            aria-pressed={showClientSearch}
-            onClick={() => setShowClientSearch(true)}
-            className="!min-h-0 !px-3 !py-1 text-sm"
-          >
-            {t('visits.clientSearch')}
-          </Button>
-        </div>}
+        <label htmlFor={fid('client_id')} className={labelClass}>{t('visits.client')} *</label>
         <div className="space-y-2">
-          {showClientSearch ? (
-            <div className="space-y-2">
+          <ClientCombobox
+            id={fid('client_id')}
+            clients={clients}
+            // a booked visit keeps its client: the questionnaire, payments and letters are theirs
+            value={visitId ? clients.find((client) => client.id === formData.client_id)?.full_name ?? '' : clientText}
+            onChange={typeClient}
+            onPick={pickClient}
+            onNew={(name) => { setNewClientName(name); setClientText(name) }}
+            // the matches come from the loaded list: no typing into an empty one
+            disabled={!!visitId || clientsLoading}
+            inputProps={invalid('client_id')}
+          />
+          {newClientName && (
+            <div className="space-y-2 rounded-[var(--radius-control)] border border-[var(--workspace-line)] bg-[var(--workspace-bg)] p-3">
+              <p className="text-sm">{t('visits.newClientNote').replace('{name}', newClientName)}</p>
+              <label htmlFor={fid('new_client_phone')} className="block text-xs font-medium text-[var(--workspace-muted)]">
+                {t('visits.newClientPhone')}
+              </label>
               <input
-                id={fid('client_search')}
-                {...invalid('client_search')}
-                type="text"
-                value={clientSearchQuery}
-                onChange={(e) => setClientSearchQuery(e.target.value)}
-                placeholder={t('visits.searchClientPlaceholder')}
+                id={fid('new_client_phone')}
+                type="tel"
+                autoComplete="off"
+                value={newClientPhone}
+                onChange={(e) => setNewClientPhone(e.target.value)}
                 className="ui-input"
-                disabled={searchingClient}
               />
-              {fieldError('client_search')}
-
-              {searchingClient && (
-                <div className={`flex items-center gap-2 ${hintClass} text-sm`}>
-                  <LoadingSpinner size="sm" />
-                  {t('visits.searching')}
-                </div>
+            </div>
+          )}
+          {selectedClient && (
+            <div className="rounded-[var(--radius-control)] border border-[var(--workspace-line)] bg-[var(--workspace-bg)] p-3">
+              <p className="font-medium">{selectedClient.full_name}</p>
+              {selectedClient.contact_phone && (
+                <p className="text-sm text-[var(--workspace-muted)]">📞 {selectedClient.contact_phone}</p>
+              )}
+              {selectedClient.contact_email && (
+                <p className="text-sm text-[var(--workspace-muted)]">✉️ {selectedClient.contact_email}</p>
               )}
 
-              {clientNotFound && !searchingClient && (
-                <p className={`${hintClass} text-sm`}>{t('visits.clientNotFound')}</p>
-              )}
-
-              {nameMatches.length > 0 && (
-                <div className="divide-y divide-[var(--workspace-line)] rounded-[var(--radius-control)] border border-[var(--workspace-line)]">
-                  {nameMatches.map((client) => (
-                    <button
-                      key={client.id}
-                      type="button"
-                      onClick={() => pickClient(client)}
-                      className="w-full px-3 py-2 text-left text-sm hover:bg-[var(--workspace-fill)]"
-                    >
-                      {client.full_name}
-                      {client.contact_phone && <span className="text-[var(--workspace-muted)]"> · {client.contact_phone}</span>}
-                    </button>
-                  ))}
-                </div>
-              )}
-
-              {selectedClient && (
-                <div className="rounded-[var(--radius-control)] border border-[var(--workspace-line)] bg-[var(--workspace-bg)] p-3">
-                  <p className="font-medium">{selectedClient.full_name}</p>
-                  {selectedClient.contact_phone && (
-                    <p className="text-sm text-[var(--workspace-muted)]">📞 {selectedClient.contact_phone}</p>
+              {selectedClient.basic_medical_info && (
+                <div className="mt-2 border-t border-[var(--workspace-line)] pt-2">
+                  <p className="mb-1 text-xs font-medium text-[var(--workspace-ink)]">
+                    {t('visits.basicMedicalInfo')}
+                  </p>
+                  {selectedClient.basic_medical_info.allergies && (
+                    <p className={hintClass}>
+                      <span className="font-medium">{t('clientForm.allergies')}:</span> {selectedClient.basic_medical_info.allergies}
+                    </p>
                   )}
-                  {selectedClient.contact_email && (
-                    <p className="text-sm text-[var(--workspace-muted)]">✉️ {selectedClient.contact_email}</p>
+                  {selectedClient.basic_medical_info.chronic_diseases && (
+                    <p className={hintClass}>
+                      <span className="font-medium">{t('clientForm.chronicDiseases')}:</span> {selectedClient.basic_medical_info.chronic_diseases}
+                    </p>
                   )}
-
-                  {selectedClient.basic_medical_info && (
-                    <div className="mt-2 border-t border-[var(--workspace-line)] pt-2">
-                      <p className="mb-1 text-xs font-medium text-[var(--workspace-ink)]">
-                        {t('visits.basicMedicalInfo')}
-                      </p>
-                      {selectedClient.basic_medical_info.allergies && (
-                        <p className={hintClass}>
-                          <span className="font-medium">{t('clientForm.allergies')}:</span> {selectedClient.basic_medical_info.allergies}
-                        </p>
-                      )}
-                      {selectedClient.basic_medical_info.chronic_diseases && (
-                        <p className={hintClass}>
-                          <span className="font-medium">{t('clientForm.chronicDiseases')}:</span> {selectedClient.basic_medical_info.chronic_diseases}
-                        </p>
-                      )}
-                      {selectedClient.basic_medical_info.pregnancy && (
-                        <p className="text-xs font-medium text-[var(--tint-amber-ink)]">⚠️ {t('clientForm.pregnancy')}</p>
-                      )}
-                    </div>
+                  {selectedClient.basic_medical_info.pregnancy && (
+                    <p className="text-xs font-medium text-[var(--tint-amber-ink)]">⚠️ {t('clientForm.pregnancy')}</p>
                   )}
                 </div>
               )}
             </div>
-          ) : (
-            <select
-              id={fid('client_id')}
-              {...invalid('client_id')}
-              value={formData.client_id}
-              onChange={(e) => setFormData((prev) => ({ ...prev, client_id: parseInt(e.target.value) }))}
-              // a booked visit keeps its client: the questionnaire, payments and letters are theirs
-              disabled={!!visitId}
-              required
-              className="ui-input"
-            >
-              <option value={0}>{t('visits.selectClient')}</option>
-              {clients.map((client) => (
-                <option key={client.id} value={client.id}>
-                  {client.full_name}
-                </option>
-              ))}
-            </select>
           )}
           {fieldError('client_id')}
           {clientAttendance && (clientAttendance.online_booking_blocked || clientAttendance.no_show_count > 0) && (
