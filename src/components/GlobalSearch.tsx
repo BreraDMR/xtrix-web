@@ -15,10 +15,12 @@ const MIN_LENGTH = 2
 // XT-1207: one search in the header (Ctrl+K / Cmd+K) over the salon's clients and visits, and the two most
 // common "new" actions. Both lists come from the same endpoints as their pages, so the api keeps them to
 // what this role may see in this salon; a section the role closes (clients/visits = false) is not asked for.
-export default function GlobalSearch({ clients, visits, canCreate, onNewVisit, onOpenVisit }: {
+export default function GlobalSearch({ clients, visits, canCreate, canAddClient, onNewVisit, onOpenVisit }: {
   clients: boolean
   visits: boolean
   canCreate: boolean
+  // a staff role that only views clients does not get "New client"
+  canAddClient: boolean
   onNewVisit: () => void
   onOpenVisit: (id: number) => void
 }) {
@@ -116,7 +118,7 @@ export default function GlobalSearch({ clients, visits, canCreate, onNewVisit, o
             <button type="button" className={row} onClick={() => go(onNewVisit)}>
               <LuCalendarPlus aria-hidden="true" className="h-4 w-4 text-[var(--accent)]" />{t('visits.newVisit')}
             </button>
-            {clients && <button type="button" className={row} onClick={() => go(() => navigate('/app/clients?new=1'))}>
+            {canAddClient && <button type="button" className={row} onClick={() => go(() => navigate('/app/clients?new=1'))}>
               <LuUserPlus aria-hidden="true" className="h-4 w-4 text-[var(--accent)]" />{t('search.newClient')}
             </button>}
           </div>}
