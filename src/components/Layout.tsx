@@ -23,6 +23,7 @@ import { useLocaleStore } from '../store/localeStore'
 import type { VisitOut } from '../api/types'
 import Button from '../ui/Button'
 import HelpPanel from './HelpPanel'
+import GlobalSearch from './GlobalSearch'
 import { canImportData } from '../utils/importAccess'
 import SidePanel from '../ui/SidePanel'
 import { useLabels } from '../i18n/labels'
@@ -203,6 +204,9 @@ export default function Layout() {
   const isBilling = location.pathname === '/app/subscription'
   // the one place a new visit starts from; calendar slots still prefill their own form
   const canCreateVisit = access?.crm_mode === 'full'
+  // XT-1207: a role section that is closed is not searched; without a role the api scopes the lists anyway
+  const sectionOpen = (section: 'clients' | 'visits') =>
+    !isStaff || !myPermissions?.role || (myPermissions.sections[section] ?? 'none') !== 'none'
   const refreshVisits = () => {
     for (const key of ['visits', 'visits-statistics', 'profit-current-month', 'clients-statistics', 'client-visits', 'client-overview']) {
       void queryClient.invalidateQueries({ queryKey: [key] })
@@ -262,6 +266,10 @@ export default function Layout() {
             <div className="min-w-0 items-center gap-2 text-xs text-gray-500 flex"><span className="max-w-28 truncate sm:max-w-40">{workspaceName}</span>{active && <><LuChevronRight className="hidden h-3 w-3 sm:block" /><span className="hidden truncate text-gray-800 sm:block dark:text-gray-200">{active.label}</span></>}</div>
           </div>
           <div className="flex shrink-0 items-center gap-2 sm:gap-4">
+            {access && access.crm_mode !== 'blocked' && (sectionOpen('clients') || sectionOpen('visits')) &&
+              <GlobalSearch clients={sectionOpen('clients')} visits={sectionOpen('visits')} canCreate={canCreateVisit}
+                onNewVisit={() => setIsCreatingVisit(true)}
+                onOpenVisit={(id) => canCreateVisit ? setOpenedVisit(id) : navigate('/app/visits')} />}
             {canCreateVisit && <Button aria-label={t('visits.newVisit')} title={t('visits.newVisit')} className="max-sm:!px-2.5"
               onClick={() => setIsCreatingVisit(true)}><LuPlus aria-hidden="true" /><span className="hidden sm:inline">{t('visits.newVisit')}</span></Button>}
             {access && access.crm_mode !== 'blocked' && isOn('assistant') && <AssistantLauncher />}
