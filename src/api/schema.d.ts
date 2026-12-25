@@ -18792,6 +18792,11 @@ export interface components {
         VisitCreate: {
             /** Client Id */
             client_id: number;
+            /**
+             * Client Request Id
+             * @description One per form submit; sending it again returns the visit it already made
+             */
+            client_request_id?: string | null;
             /** Date End */
             date_end?: string | null;
             /**
