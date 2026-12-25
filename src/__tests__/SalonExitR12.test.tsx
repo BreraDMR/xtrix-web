@@ -45,4 +45,29 @@ describe('leaving Xtrix (R12)', () => {
     await userEvent.click(screen.getByRole('button', { name: 'Keep the salon' }))
     await waitFor(() => expect(api.delete).toHaveBeenCalledWith('/businesses/me/deletion'))
   })
+
+  it('after keeping the salon, says the plan will not renew and can renew it again (XT-1189)', async () => {
+    const ending = { id: 22, status: 'pending_cancellation', cancel_at_period_end: true,
+      current_period_end: '2027-01-25T03:24:00Z' }
+    vi.mocked(api.get).mockImplementation(async (url: string) => (
+      url === '/subscriptions/me' ? { data: ending } : { data: scheduled }))
+    vi.mocked(api.post).mockResolvedValue({ data: { ...ending, status: 'active', cancel_at_period_end: false } })
+    renderWithProviders(<SalonExitCard />)
+    await userEvent.click(await screen.findByRole('button', { name: 'Keep the salon' }))
+    expect(await screen.findByText(/will not renew after/)).toBeInTheDocument()
+    await userEvent.click(screen.getByRole('button', { name: 'Keep renewing' }))
+    await waitFor(() => expect(api.post).toHaveBeenCalledWith('/subscriptions/22/reactivate', {}))
+    expect(await screen.findByText(/renews again/)).toBeInTheDocument()
+    expect(screen.queryByText(/will not renew after/)).not.toBeInTheDocument()
+  })
+
+  it('says nothing about the plan when it still renews (XT-1189)', async () => {
+    vi.mocked(api.get).mockImplementation(async (url: string) => (
+      url === '/subscriptions/me' ? { data: { id: 22, status: 'active', cancel_at_period_end: false } } : { data: scheduled }))
+    renderWithProviders(<SalonExitCard />)
+    await userEvent.click(await screen.findByRole('button', { name: 'Keep the salon' }))
+    await waitFor(() => expect(api.get).toHaveBeenCalledWith('/subscriptions/me'))
+    expect(screen.queryByText(/will not renew after/)).not.toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: 'Keep renewing' })).not.toBeInTheDocument()
+  })
 })
