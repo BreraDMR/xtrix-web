@@ -224,6 +224,9 @@
   "git": {
     "deploymentEnabled": {
       "*": false,
+      "feature/**": false,
+      "fix/**": false,
+      "hotfix/**": false,
       "staging": true,
       "main": true
     }
