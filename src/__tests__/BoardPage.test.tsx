@@ -94,6 +94,14 @@ describe('linked cards', () => {
     expect(waitsFor(all, { ...invoices, status: 'done' })).toEqual([])
   })
 
+  it('a card in Release is on production, so it holds nobody back (XT-1211)', () => {
+    const released = [{ ...law, status: 'release' as const }, bank, invoices, pages]
+    expect(waitsFor(released, invoices)).toEqual([])
+    expect(heldBy(released, released[0])).toEqual([])
+    expect(waitingFor(released, 'alex')).toEqual([])
+    expect(waitsFor(all, { ...invoices, status: 'release' })).toEqual([])
+  })
+
   it('tells each person who else waits for them, not their own cards', () => {
     expect(waitingFor(all, 'alex').map(r => [r.mine.number, r.others.map(t => t.number)])).toEqual([[8, [98]]])
     expect(waitingFor(all, 'damir')).toEqual([])
