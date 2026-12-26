@@ -47,6 +47,12 @@ describe('closed now, ready to open', () => {
     }
   })
 
+  it('/price goes to its own password-protected page, not the app', () => {
+    expect(rewrite('xtrix.cz', '/price')).toBe('https://price.xtrix.cz/price')
+    expect(rewrite('xtrix.cz', '/price/app.js')).toBe('https://price.xtrix.cz/price/app.js')
+    expect(rewrite('xtrix.cz', '/prices')).toBe('/index.html')
+  })
+
   it('robots.txt and sitemap.xml are real files, not the app', () => {
     expect(readFileSync(resolve(root, 'public/robots-closed.txt'), 'utf8')).toMatch(/User-agent: \*\s+Disallow: \/\s*$/)
     const open = readFileSync(resolve(root, 'public/robots-open.txt'), 'utf8')
