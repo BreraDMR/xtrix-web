@@ -1,2 +1,2 @@
-// Where owners write for a copy of their data or its erasure. A placeholder until the real mailbox exists.
-export const SUPPORT_EMAIL = 'example@gmail.com'
+// The one address people write to: questions, a copy of their data or its erasure.
+export const SUPPORT_EMAIL = 'xtrix.claude@gmail.com'
