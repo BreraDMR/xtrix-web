@@ -148,7 +148,7 @@ describe('coming back from the payment', () => {
     open('/app/subscription?sms=success')
     expect(await screen.findByText('Payment received, the SMS will appear within a minute')).toBeInTheDocument()
     // the address is clean, a reload does not celebrate again
-    expect(screen.getByTestId('location')).toHaveTextContent('/app/subscription?tab=messaging')
+    await waitFor(() => expect(screen.getByTestId('location')).toHaveTextContent('/app/subscription?tab=messaging'))
     await act(() => vi.advanceTimersByTimeAsync(20_000))
     const early = calls('/businesses/me/sms')
     expect(early).toBeGreaterThan(2)
@@ -179,7 +179,7 @@ describe('coming back from the payment', () => {
     open('/app/subscription?sms=canceled', { pilot: true })
     expect(await screen.findByText(/You left the payment page.*Nothing was charged/)).toBeInTheDocument()
     expect(screen.queryByRole('alert')).not.toBeInTheDocument()
-    expect(screen.getByTestId('location')).toHaveTextContent('/app/subscription?tab=messaging')
+    await waitFor(() => expect(screen.getByTestId('location')).toHaveTextContent('/app/subscription?tab=messaging'))
   })
 })
 
