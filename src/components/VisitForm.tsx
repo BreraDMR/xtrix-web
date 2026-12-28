@@ -156,7 +156,8 @@ export default function VisitForm({ visitId, onSuccess, onCancel, initialDateSta
   const uid = useId()
   const fid = (name: string) => `${uid}-${name}`
   const errorId = fid('error')
-  // which field our own check refused - it gets marked and focused, the message stays on top
+  const footer = useRef<HTMLDivElement>(null)
+  // which field our own check refused - it gets marked and focused, the message goes under it
   const [invalidField, setInvalidField] = useState<string | null>(null)
   const [moreOpen, setMoreOpen] = useState(false)
   const [clients, setClients] = useState<ClientOut[]>([])
@@ -883,6 +884,11 @@ export default function VisitForm({ visitId, onSuccess, onCancel, initialDateSta
     if (customNameDiffers) setMoreOpen(true)
   }, [customNameDiffers])
 
+  // the reason appears above the buttons and pushes them down, so bring them back into view
+  useEffect(() => {
+    if (formError && !invalidField) footer.current?.scrollIntoView?.({ block: 'nearest' })
+  }, [formError, invalidField])
+
   const invalid = (name: string) => {
     const ours = invalidField === name
     const server = fieldErrors[name]
@@ -1581,7 +1587,7 @@ export default function VisitForm({ visitId, onSuccess, onCancel, initialDateSta
       {servicesFailed && <QueryError retry={loadServices} />}
       {formError && !invalidField && <div role="alert"><FormError message={formError} /></div>}
 
-      <div className="flex justify-end gap-3 border-t border-[var(--workspace-line)] pt-4">
+      <div ref={footer} className="flex justify-end gap-3 border-t border-[var(--workspace-line)] pt-4">
         <Button variant="secondary" onClick={() => { clearVisitDraft(); onCancel() }}>
           {t('common.cancel')}
         </Button>
