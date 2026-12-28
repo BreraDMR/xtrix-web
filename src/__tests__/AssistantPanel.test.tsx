@@ -661,6 +661,22 @@ describe('saved chats and history', () => {
     if (latest === 'done') expect(within(panel).getAllByText('Sasha booked the visit').length).toBeGreaterThan(0)
   })
 
+  it("doesn't call a plain answer from a saved chat a plan to confirm (XT-1226)", async () => {
+    setSavedConversationId('conv-1', 5, 1)
+    vi.mocked(api.get).mockImplementation(routes({
+      '/assistant/status': status(), '/businesses/me': null,
+      '/assistant/conversations': { items: [conv('conv-1', 'Chat')], total: 1, limit: 50, offset: 0 },
+      '/assistant/conversations/conv-1/messages': {
+        items: [msg('m-1', 'assistant', 'I can book visits', { status: 'expired', plan: bookingPlan({ summary: 'I can book visits', actions: [] }) })],
+        next_before: null,
+      },
+    }))
+    renderWithProviders(<AssistantLauncher />)
+    const panel = await openPanel()
+    expect(await within(panel).findByText('I can book visits')).toBeInTheDocument()
+    expect(within(panel).queryByText(/prepared a plan|expired/)).not.toBeInTheDocument()
+  })
+
   it('keeps the latest plan available after a failed generation with no replacement plan', async () => {
     setSavedConversationId('conv-1', 5, 1)
     vi.mocked(api.get).mockImplementation(routes({
