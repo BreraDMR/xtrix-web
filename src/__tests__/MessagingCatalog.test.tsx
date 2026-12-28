@@ -17,8 +17,8 @@ const catalog: Schema<'MessagingCatalogOut'> = {
     { channel: 'telegram', billing: 'included', provider: null, unit_costs: [], provider_fee: null },
     { channel: 'whatsapp', billing: 'provider_account', provider: 'twilio', provider_fee: { price: '0.005', currency: 'USD' },
       unit_costs: [{ country: 'CZ', currency: 'EUR', price_from: '0.0175', price_to: '0.0175', purpose: 'service' }] },
-    { channel: 'sms', billing: 'provider_account', provider: 'bulkgate', provider_fee: null,
-      unit_costs: [{ country: 'CZ', currency: 'CZK', price_from: '0.90', price_to: '1.10', purpose: null }] },
+    { channel: 'sms', billing: 'prepaid_packs', provider: null, provider_fee: null,
+      unit_costs: [{ country: 'CZ', currency: 'CZK', price_from: '1.30', price_to: '1.63', purpose: null }] },
   ],
   kinds: [
     { kind: 'booking_reminder', purpose: 'service', channels: ['email', 'telegram', 'whatsapp', 'sms'] },
@@ -48,8 +48,9 @@ it('shows messaging next to CRM and AI with what each channel costs and how it i
   expect(within(whatsapp).getByText(/\$0\.005/)).toBeInTheDocument()
 
   const sms = screen.getByRole('heading', { name: 'SMS' }).closest('article')!
-  expect(within(sms).getByText(/BulkGate/)).toBeInTheDocument()
-  expect(within(sms).getByText(/0\.90.*1\.10/)).toBeInTheDocument()
+  expect(within(sms).getByText(/Bought here in packs/)).toBeInTheDocument()
+  expect(within(sms).getByText(/1\.30.*1\.63/)).toBeInTheDocument()
+  expect(sms).not.toHaveTextContent(/BulkGate|account/)
 
   const email = screen.getByRole('heading', { name: 'Email' }).closest('article')!
   expect(within(email).getByText('Included in the subscription')).toBeInTheDocument()
@@ -67,7 +68,7 @@ it('lists every kind of message with its purpose and channels', async () => {
   expect(within(campaign).getByText(/Marketing/)).toBeInTheDocument()
 })
 
-it('says how to buy messages: the salon connects its own provider account', async () => {
+it('says where to connect an own account: WhatsApp needs one, SMS may have one', async () => {
   renderWithProviders(<PilotSubscription access={access} />)
   await userEvent.selectOptions(await screen.findByRole('combobox', { name: 'Choose a product' }), 'messaging')
   expect(await screen.findByText(/connect your own account/i)).toBeInTheDocument()

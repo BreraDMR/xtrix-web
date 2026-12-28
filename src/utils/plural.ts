@@ -29,3 +29,16 @@ export function formatDays(count: number, locale: Locale): string {
   const forms = DAY_FORMS[locale]
   return `${count} ${forms[rule] ?? forms.other}`
 }
+
+const MONTH_FORMS: Record<Locale, Partial<Record<Intl.LDMLPluralRule, string>> & { other: string }> = {
+  en: { one: 'month', other: 'months' },
+  ru: { one: 'месяц', few: 'месяца', many: 'месяцев', other: 'месяца' },
+  cs: { one: 'měsíc', few: 'měsíce', many: 'měsíce', other: 'měsíců' },
+  pl: { one: 'miesiąc', few: 'miesiące', many: 'miesięcy', other: 'miesiąca' },
+  de: { one: 'Monat', other: 'Monate' },
+}
+
+export function formatMonths(count: number, locale: Locale): string {
+  const forms = MONTH_FORMS[locale]
+  return `${count} ${forms[new Intl.PluralRules(locale).select(count)] ?? forms.other}`
+}

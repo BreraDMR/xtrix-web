@@ -183,6 +183,68 @@ export type TranslationKey =
   | 'messaging.kind.campaign'
   | 'messaging.howToBuy'
   | 'messaging.howToBuyLink'
+  | 'messageRoutes.for'
+  | 'messageRoutes.free'
+  | 'messageRoutes.sms_backup'
+  | 'messageRoutes.sms'
+  | 'messageRoutes.whatsapp_backup'
+  | 'messageRoutes.whatsapp'
+  | 'messageRoutes.off'
+  | 'messageRoutes.why.sms_no_credit'
+  | 'messageRoutes.why.sms_delivery_off'
+  | 'messageRoutes.why.whatsapp_not_connected'
+  | 'messageRoutes.why.closed'
+  | 'messageRoutes.note.sms_no_credit'
+  | 'messageRoutes.note.sms_delivery_off'
+  | 'messageRoutes.note.whatsapp_not_connected'
+  | 'messageRoutes.note.closed'
+  | 'messageRoutes.whatsappHint'
+  | 'messageRoutes.connectWhatsapp'
+  | 'messageRoutes.saved'
+  | 'messageRoutes.saveFailed'
+  | 'messageRoutes.forecast'
+  | 'messageRoutes.perMonth'
+  | 'messageRoutes.noSms'
+  | 'messageRoutes.zeroSms'
+  | 'messageRoutes.lasts'
+  | 'messageRoutes.lastsYear'
+  | 'messageRoutes.lastsLess'
+  | 'messageRoutes.estimate'
+  | 'messageRoutes.cardTitle'
+  | 'messageRoutes.cardText'
+  | 'messageRoutes.cardLink'
+  | 'subscription.section'
+  | 'subscription.plan'
+  | 'smsPacks.left'
+  | 'smsPacks.spent'
+  | 'smsPacks.forever'
+  | 'smsPacks.low'
+  | 'smsPacks.empty'
+  | 'smsPacks.none'
+  | 'smsPacks.noneBuy'
+  | 'smsPacks.ownAccount'
+  | 'smsPacks.deliveryOff'
+  | 'smsPacks.title'
+  | 'smsPacks.each'
+  | 'smsPacks.buy'
+  | 'smsPacks.buyPack'
+  | 'smsPacks.opening'
+  | 'smsPacks.closed'
+  | 'smsPacks.finalPrice'
+  | 'smsPacks.buyFailed'
+  | 'smsPacks.paid'
+  | 'smsPacks.arrived'
+  | 'smsPacks.late'
+  | 'smsPacks.canceled'
+  | 'smsPacks.history'
+  | 'smsPacks.historyEmpty'
+  | 'smsPacks.kind.purchase'
+  | 'smsPacks.kind.gift'
+  | 'smsPacks.kind.grant'
+  | 'smsPacks.kind.spend'
+  | 'smsPacks.kind.refund'
+  | 'messaging.smsPacks'
+  | 'messaging.perSms'
   | 'pricing.more'
   | 'pricing.less'
   | 'pricing.visits'
@@ -4071,15 +4133,6 @@ export type TranslationKey =
   | 'channels.provider.gmail'
   | 'channels.field.gmailAppPassword'
   | 'channels.gmailHint'
-  | 'channelChain.title'
-  | 'channelChain.hint'
-  | 'channelChain.enabled'
-  | 'channelChain.order'
-  | 'channelChain.save'
-  | 'channelChain.saved'
-  | 'channelChain.saveFailed'
-  | 'channelChain.noAccounts'
-  | 'channelChain.notYet'
 
 const translations: Record<TranslationKey, Record<Locale, string>> = {
   'search.open': { en: 'Search', ru: 'Поиск', cs: 'Hledat', pl: 'Szukaj', de: 'Suchen' },
@@ -4924,7 +4977,7 @@ const translations: Record<TranslationKey, Record<Locale, string>> = {
   'clientForm.messageLanguageHint': { en: 'Reminders and greetings go out in this language. It doesn\'t depend on your interface language.', ru: 'На этом языке клиенту уходят напоминания и поздравления. От языка интерфейса не зависит.', cs: 'V tomto jazyce chodí klientovi připomínky a přání. Na jazyku rozhraní nezávisí.', pl: 'W tym języku klient otrzymuje przypomnienia i życzenia. Nie zależy on od języka interfejsu.', de: 'In dieser Sprache erhält der Kunde Erinnerungen und Glückwünsche. Sie ist unabhängig von der Sprache der Benutzeroberfläche.' },
   "clientForm.preferredChannel": {"en": "Preferred channel for visit messages", "ru": "Предпочитаемый канал для сообщений о визитах", "cs": "Preferovaný kanál pro zprávy o návštěvách", "pl": "Preferowany kanał wiadomości o wizytach", "de": "Bevorzugter Kanal für Terminnachrichten"},
   "clientForm.preferredChannelSalon": {"en": "As the salon sends", "ru": "Как шлёт салон", "cs": "Jak posílá salon", "pl": "Jak wysyła salon", "de": "Wie der Salon sendet"},
-  "clientForm.preferredChannelHint": {"en": "Goes first when the salon's channel chain offers it; otherwise the salon's order.", "ru": "Идёт первым, если он есть в цепочке каналов салона; иначе — порядок салона.", "cs": "Jde první, pokud ho nabízí řetězec kanálů salonu; jinak pořadí salonu.", "pl": "Idzie pierwszy, jeśli oferuje go łańcuch kanałów salonu; inaczej kolejność salonu.", "de": "Kommt zuerst, wenn die Kanalkette des Salons ihn anbietet; sonst die Reihenfolge des Salons."},
+  'clientForm.preferredChannelHint': {"en": "Goes first when the salon sends this message by that channel; otherwise the salon's choice applies.", "ru": "Идёт первым, если салон отправляет сообщение и этим каналом; иначе действует выбор салона.", "cs": "Jde první, pokud salon zprávu tímto kanálem posílá; jinak platí volba salonu.", "pl": "Idzie pierwszy, jeśli salon wysyła wiadomość także tym kanałem; inaczej obowiązuje wybór salonu.", "de": "Kommt zuerst, wenn der Salon die Nachricht auch über diesen Kanal sendet; sonst gilt die Auswahl des Salons."},
   'clientForm.languageFromPhone': { en: 'Picked by the country of the phone number. Reminders and greetings go out in this language.', ru: 'Выбран по стране номера телефона. На этом языке клиенту уходят напоминания и поздравления.', cs: 'Vybráno podle země telefonního čísla. V tomto jazyce chodí klientovi připomínky a přání.', pl: 'Wybrany według kraju numeru telefonu. W tym języku klient otrzymuje przypomnienia i życzenia.', de: 'Nach dem Land der Telefonnummer gewählt. In dieser Sprache erhält der Kunde Erinnerungen und Glückwünsche.' },
   'clientForm.healthcareRequired': { en: 'Required for Healthcare Specialists', ru: 'Обязательно для медицинских специалистов', cs: 'Povinné pro zdravotnické specialisty', pl: 'Wymagane dla specjalistów medycznych', de: 'Erforderlich für Gesundheitsspezialisten' },
   'clientForm.healthcareRequiredDescription': { en: 'For healthcare specialists, allergies and chronic diseases are required fields.', ru: 'Для медицинских специалистов поля аллергии и хронических заболеваний являются обязательными.', cs: 'Pro zdravotnické specialisty jsou pole alergie a chronická onemocnění povinná.', pl: 'Dla specjalistów medycznych pola alergie i choroby przewlekłe są obowiązkowe.', de: 'Für Gesundheitsspezialisten sind die Felder Allergien und chronische Erkrankungen Pflichtfelder.' },
@@ -9766,15 +9819,6 @@ const translations: Record<TranslationKey, Record<Locale, string>> = {
   "channels.provider.gmail": {"en": "Gmail (app password)", "ru": "Gmail (пароль приложения)", "cs": "Gmail (heslo aplikace)", "pl": "Gmail (hasło aplikacji)", "de": "Gmail (App-Passwort)"},
   "channels.field.gmailAppPassword": {"en": "Google app password", "ru": "Пароль приложения Google", "cs": "Heslo aplikace Google", "pl": "Hasło aplikacji Google", "de": "Google-App-Passwort"},
   "channels.gmailHint": {"en": "Sender is the salon's Gmail address. In the Google account turn on 2-Step Verification, create an app password at myaccount.google.com/apppasswords and paste its 16 characters. Your usual Google password does not work here.", "ru": "Отправитель — адрес Gmail салона. В аккаунте Google включите двухэтапную проверку, создайте пароль приложения на myaccount.google.com/apppasswords и вставьте его 16 символов. Обычный пароль Google здесь не подойдёт.", "cs": "Odesílatel je adresa Gmailu salonu. V účtu Google zapněte dvoufázové ověření, vytvořte heslo aplikace na myaccount.google.com/apppasswords a vložte jeho 16 znaků. Běžné heslo Google zde nefunguje.", "pl": "Nadawca to adres Gmail salonu. Na koncie Google włącz weryfikację dwuetapową, utwórz hasło aplikacji na myaccount.google.com/apppasswords i wklej jego 16 znaków. Zwykłe hasło Google tu nie zadziała.", "de": "Absender ist die Gmail-Adresse des Salons. Aktivieren Sie im Google-Konto die Bestätigung in zwei Schritten, erstellen Sie unter myaccount.google.com/apppasswords ein App-Passwort und fügen Sie seine 16 Zeichen ein. Ihr normales Google-Passwort funktioniert hier nicht."},
-  "channelChain.title": {"en": "Channel chain", "ru": "Цепочка каналов", "cs": "Řetězec kanálů", "pl": "Łańcuch kanałów", "de": "Kanalkette"},
-  "channelChain.hint": {"en": "Visit messages (booked, moved, cancelled, reminder) go by e-mail and to the salon's bot. A client with neither, or a message that failed or got no delivery report (WhatsApp 15 min, SMS 30 min), gets it on the next channel. Through the salon's own accounts and at its cost.", "ru": "Сообщения о визитах (запись, перенос, отмена, напоминание) идут по почте и в бот салона. Клиенту без того и другого, или если сообщение не ушло или не пришёл отчёт о доставке (WhatsApp — 15 мин, SMS — 30 мин), оно уйдёт следующим каналом. Через аккаунты салона и за его счёт.", "cs": "Zprávy o návštěvách (rezervace, přesun, zrušení, připomínka) jdou e-mailem a do bota salonu. Klient bez obojího, nebo zpráva, která selhala či nemá potvrzení o doručení (WhatsApp 15 min, SMS 30 min), ji dostane dalším kanálem. Přes účty salonu a na jeho náklady.", "pl": "Wiadomości o wizytach (rezerwacja, przesunięcie, odwołanie, przypomnienie) idą e-mailem i do bota salonu. Klient bez obu albo wiadomość, która nie wyszła lub nie ma raportu doręczenia (WhatsApp 15 min, SMS 30 min), dostanie ją następnym kanałem. Przez konta salonu i na jego koszt.", "de": "Besuchsnachrichten (gebucht, verschoben, storniert, Erinnerung) gehen per E-Mail und an den Bot des Salons. Ein Kunde ohne beides, oder eine Nachricht, die fehlschlug oder ohne Zustellbericht blieb (WhatsApp 15 Min., SMS 30 Min.), bekommt sie über den nächsten Kanal. Über die eigenen Konten des Salons und auf dessen Kosten."},
-  "channelChain.enabled": {"en": "Hand the message on to the next channel", "ru": "Передавать сообщение следующему каналу", "cs": "Předat zprávu dalšímu kanálu", "pl": "Przekazywać wiadomość do następnego kanału", "de": "Nachricht an den nächsten Kanal weitergeben"},
-  "channelChain.order": {"en": "Order", "ru": "Порядок", "cs": "Pořadí", "pl": "Kolejność", "de": "Reihenfolge"},
-  "channelChain.save": {"en": "Save chain", "ru": "Сохранить цепочку", "cs": "Uložit řetězec", "pl": "Zapisz łańcuch", "de": "Kette speichern"},
-  "channelChain.saved": {"en": "Chain saved", "ru": "Цепочка сохранена", "cs": "Řetězec uložen", "pl": "Łańcuch zapisany", "de": "Kette gespeichert"},
-  "channelChain.saveFailed": {"en": "Could not save the chain", "ru": "Не удалось сохранить цепочку", "cs": "Řetězec se nepodařilo uložit", "pl": "Nie udało się zapisać łańcucha", "de": "Die Kette konnte nicht gespeichert werden"},
-  "channelChain.noAccounts": {"en": "Connect and verify WhatsApp or SMS above to use the chain.", "ru": "Чтобы включить цепочку, подключите и проверьте WhatsApp или SMS выше.", "cs": "Pro řetězec nejdřív výše připojte a ověřte WhatsApp nebo SMS.", "pl": "Aby użyć łańcucha, podłącz i zweryfikuj powyżej WhatsApp lub SMS.", "de": "Verbinden und prüfen Sie oben WhatsApp oder SMS, um die Kette zu nutzen."},
-  "channelChain.notYet": {"en": "The chain is not switched on for this server yet: the setting is kept, nothing is sent.", "ru": "Цепочка на этом сервере ещё не включена: настройка сохранится, но ничего не отправится.", "cs": "Řetězec na tomto serveru zatím není zapnutý: nastavení se uloží, nic se neodešle.", "pl": "Łańcuch nie jest jeszcze włączony na tym serwerze: ustawienie zostanie zapisane, nic nie zostanie wysłane.", "de": "Die Kette ist auf diesem Server noch nicht eingeschaltet: Die Einstellung wird gespeichert, gesendet wird nichts."},
   "channels.whatsapp.title": {"en": "WhatsApp templates", "ru": "Шаблоны WhatsApp", "cs": "Šablony WhatsApp", "pl": "Szablony WhatsApp", "de": "WhatsApp-Vorlagen"},
   "channels.whatsapp.hint": {"en": "More than 24 hours after the client's last message WhatsApp takes only approved templates. Approve them in Twilio and put each one's ContentSid here, with the values for {{1}}, {{2}}… in order: name, when, service, team, link. A notification without a template is not sent to WhatsApp.", "ru": "Через 24 часа после последнего сообщения клиента WhatsApp принимает только одобренные шаблоны. Одобрите их в Twilio и укажите здесь ContentSid каждого и значения для {{1}}, {{2}}… по порядку: name, when, service, team, link. Уведомление без шаблона в WhatsApp не уходит.", "cs": "Po 24 hodinách od poslední zprávy klienta přijímá WhatsApp jen schválené šablony. Schvalte je v Twiliu a zadejte sem ContentSid každé a hodnoty pro {{1}}, {{2}}… v pořadí: name, when, service, team, link. Oznámení bez šablony do WhatsAppu neodejde.", "pl": "Po 24 godzinach od ostatniej wiadomości klienta WhatsApp przyjmuje tylko zatwierdzone szablony. Zatwierdź je w Twilio i wpisz tu ContentSid każdego z nich oraz wartości dla {{1}}, {{2}}… w kolejności: name, when, service, team, link. Powiadomienie bez szablonu nie trafi do WhatsAppa.", "de": "Mehr als 24 Stunden nach der letzten Nachricht des Kunden nimmt WhatsApp nur genehmigte Vorlagen an. Genehmigen Sie sie in Twilio und tragen Sie hier die ContentSid jeder Vorlage ein, mit den Werten für {{1}}, {{2}}… in dieser Reihenfolge: name, when, service, team, link. Eine Benachrichtigung ohne Vorlage geht nicht an WhatsApp."},
   "channels.whatsapp.variables": {"en": "values in order", "ru": "значения по порядку", "cs": "hodnoty v pořadí", "pl": "wartości po kolei", "de": "Werte der Reihe nach"},
@@ -9946,7 +9990,7 @@ const translations: Record<TranslationKey, Record<Locale, string>> = {
   'payroll.no_templates': { en: 'No templates yet', ru: 'Шаблонов пока нет', cs: 'Zatím žádné šablony', pl: 'Brak szablonów', de: 'Noch keine Vorlagen' },
   'payroll.template_currency_calc': { en: 'The calculation\'s currency', ru: 'Валюта расчёта', cs: 'Měna výpočtu', pl: 'Waluta rozliczenia', de: 'Währung der Berechnung' },
   'messaging.tab': {"en": "Messaging", "ru": "Рассылки", "cs": "Rozesílání", "pl": "Wiadomości", "de": "Nachrichten"},
-  'messaging.intro': {"en": "SMS and WhatsApp are paid apart from the subscription, at the provider's price per message: Xtrix adds nothing. Email and Telegram are included.", "ru": "SMS и WhatsApp оплачиваются отдельно от подписки, по цене провайдера за сообщение: Xtrix ничего не добавляет. Почта и Telegram входят в подписку.", "cs": "SMS a WhatsApp se platí zvlášť od předplatného, za cenu poskytovatele za zprávu: Xtrix nic nepřidává. E-mail a Telegram jsou v předplatném.", "pl": "SMS i WhatsApp są płatne osobno od subskrypcji, po cenie dostawcy za wiadomość: Xtrix nic nie dolicza. E-mail i Telegram są w cenie.", "de": "SMS und WhatsApp werden getrennt vom Abo bezahlt, zum Preis des Anbieters pro Nachricht: Xtrix schlägt nichts auf. E-Mail und Telegram sind inklusive."},
+  'messaging.intro': {"en": "Email and Telegram are included in the subscription. SMS are bought in packs, WhatsApp is paid to the provider directly.", "ru": "Почта и Telegram входят в подписку. SMS покупаются пакетами, WhatsApp оплачивается напрямую провайдеру.", "cs": "E-mail a Telegram jsou v předplatném. SMS se kupují v balíčcích, WhatsApp se platí přímo poskytovateli.", "pl": "E-mail i Telegram są w cenie subskrypcji. SMS kupuje się w pakietach, WhatsApp opłaca się bezpośrednio u dostawcy.", "de": "E-Mail und Telegram sind im Abo enthalten. SMS kaufen Sie in Paketen, WhatsApp zahlen Sie direkt an den Anbieter."},
   'messaging.included': {"en": "Included in the subscription", "ru": "Входит в подписку", "cs": "Součást předplatného", "pl": "W cenie subskrypcji", "de": "Im Abo enthalten"},
   'messaging.providerAccount': {"en": "Through the salon's own {provider} account; {provider} bills the salon directly.", "ru": "Через собственный аккаунт салона в {provider}; счёт салону выставляет {provider}.", "cs": "Přes vlastní účet salonu u {provider}; {provider} fakturuje salonu přímo.", "pl": "Przez własne konto salonu w {provider}; {provider} wystawia salonowi rachunek bezpośrednio.", "de": "Über das eigene Konto des Salons bei {provider}; {provider} rechnet direkt mit dem Salon ab."},
   'messaging.perMessage': {"en": "Price per message", "ru": "Цена за сообщение", "cs": "Cena za zprávu", "pl": "Cena za wiadomość", "de": "Preis pro Nachricht"},
@@ -9970,8 +10014,70 @@ const translations: Record<TranslationKey, Record<Locale, string>> = {
   'messaging.kind.client_portal_login': {"en": "Client account sign-in link", "ru": "Ссылка входа в кабинет клиента", "cs": "Odkaz pro přihlášení klienta", "pl": "Link logowania do konta klienta", "de": "Anmeldelink zum Kundenkonto"},
   'messaging.kind.chat_reply': {"en": "Answers in chats", "ru": "Ответы в чатах", "cs": "Odpovědi v chatech", "pl": "Odpowiedzi na czatach", "de": "Antworten in Chats"},
   'messaging.kind.campaign': {"en": "Campaign", "ru": "Рассылка", "cs": "Kampaň", "pl": "Kampania", "de": "Kampagne"},
-  'messaging.howToBuy': {"en": "To buy messages, connect your own account with the provider on the salon page, under channels, and top it up there.", "ru": "Чтобы покупать сообщения, подключите свой аккаунт провайдера на странице салона, в каналах, и пополняйте его там.", "cs": "Pro nákup zpráv připojte vlastní účet u poskytovatele na stránce salonu v kanálech a dobíjejte ho tam.", "pl": "Aby kupować wiadomości, podłącz własne konto u dostawcy na stronie salonu, w kanałach, i doładowuj je tam.", "de": "Um Nachrichten zu kaufen, verbinden Sie auf der Salonseite unter Kanäle Ihr eigenes Konto beim Anbieter und laden Sie es dort auf."},
+  'messaging.howToBuy': {"en": "To send by WhatsApp, connect your own account on the salon page, under channels. An SMS account of your own can be connected there too, instead of the packs.", "ru": "Чтобы отправлять в WhatsApp, подключите свой аккаунт на странице салона, в каналах. Там же можно подключить и свой аккаунт для SMS вместо пакетов.", "cs": "Pro posílání přes WhatsApp připojte vlastní účet na stránce salonu v kanálech. Tam lze místo balíčků připojit i vlastní účet pro SMS.", "pl": "Aby wysyłać przez WhatsApp, podłącz własne konto na stronie salonu, w kanałach. Można tam też podłączyć własne konto SMS zamiast pakietów.", "de": "Um über WhatsApp zu senden, verbinden Sie auf der Salonseite unter Kanäle Ihr eigenes Konto. Dort können Sie statt der Pakete auch ein eigenes SMS-Konto verbinden."},
   'messaging.howToBuyLink': {"en": "Open the salon page", "ru": "Открыть страницу салона", "cs": "Otevřít stránku salonu", "pl": "Otwórz stronę salonu", "de": "Salonseite öffnen"},
+  'messageRoutes.for': {"en": "How to send: {kind}", "ru": "Как отправлять: {kind}", "cs": "Jak posílat: {kind}", "pl": "Jak wysyłać: {kind}", "de": "Versandweg: {kind}"},
+  'messageRoutes.free': {"en": "Email and Telegram", "ru": "Почта и Telegram", "cs": "E-mail a Telegram", "pl": "E-mail i Telegram", "de": "E-Mail und Telegram"},
+  'messageRoutes.sms_backup': {"en": "Email and Telegram, SMS if not delivered", "ru": "Почта и Telegram, SMS если не дошло", "cs": "E-mail a Telegram, SMS když nedorazí", "pl": "E-mail i Telegram, SMS jeśli nie dotrze", "de": "E-Mail und Telegram, SMS falls nicht zugestellt"},
+  'messageRoutes.sms': {"en": "SMS right away", "ru": "Сразу SMS", "cs": "Rovnou SMS", "pl": "Od razu SMS", "de": "Direkt SMS"},
+  'messageRoutes.whatsapp_backup': {"en": "Email and Telegram, WhatsApp if not delivered", "ru": "Почта и Telegram, WhatsApp если не дошло", "cs": "E-mail a Telegram, WhatsApp když nedorazí", "pl": "E-mail i Telegram, WhatsApp jeśli nie dotrze", "de": "E-Mail und Telegram, WhatsApp falls nicht zugestellt"},
+  'messageRoutes.whatsapp': {"en": "WhatsApp right away", "ru": "Сразу WhatsApp", "cs": "Rovnou WhatsApp", "pl": "Od razu WhatsApp", "de": "Direkt WhatsApp"},
+  'messageRoutes.off': {"en": "Don’t send", "ru": "Не отправлять", "cs": "Neposílat", "pl": "Nie wysyłać", "de": "Nicht senden"},
+  'messageRoutes.why.sms_no_credit': {"en": "no SMS left", "ru": "нет SMS", "cs": "žádné SMS", "pl": "brak SMS", "de": "keine SMS"},
+  'messageRoutes.why.sms_delivery_off': {"en": "SMS not switched on yet", "ru": "SMS ещё не включены", "cs": "SMS zatím nejsou zapnuté", "pl": "SMS jeszcze niewłączone", "de": "SMS noch nicht eingeschaltet"},
+  'messageRoutes.why.whatsapp_not_connected': {"en": "WhatsApp not connected", "ru": "WhatsApp не подключён", "cs": "WhatsApp není připojený", "pl": "WhatsApp niepodłączony", "de": "WhatsApp nicht verbunden"},
+  'messageRoutes.why.closed': {"en": "not available yet", "ru": "пока недоступно", "cs": "zatím nedostupné", "pl": "na razie niedostępne", "de": "noch nicht verfügbar"},
+  'messageRoutes.note.sms_no_credit': {"en": "You have no SMS left. Until you buy more, these messages go by email and Telegram.", "ru": "На счету нет SMS. Пока вы их не купите, эти сообщения уходят по почте и в Telegram.", "cs": "Na účtu nejsou žádné SMS. Než je koupíte, chodí tyto zprávy e-mailem a přes Telegram.", "pl": "Na koncie nie ma SMS. Dopóki ich nie kupisz, te wiadomości idą e-mailem i przez Telegram.", "de": "Sie haben keine SMS mehr. Bis Sie neue kaufen, gehen diese Nachrichten per E-Mail und Telegram raus."},
+  'messageRoutes.note.sms_delivery_off': {"en": "Sending SMS is not switched on yet. Your choice is kept, and until then these messages go by email and Telegram.", "ru": "Отправка SMS ещё не включена. Ваш выбор сохранится, а пока эти сообщения уходят по почте и в Telegram.", "cs": "Odesílání SMS zatím není zapnuté. Vaše volba zůstane uložená a do té doby chodí tyto zprávy e-mailem a přes Telegram.", "pl": "Wysyłka SMS nie jest jeszcze włączona. Twój wybór zostanie zapisany, a na razie te wiadomości idą e-mailem i przez Telegram.", "de": "Der SMS-Versand ist noch nicht eingeschaltet. Ihre Auswahl bleibt gespeichert, bis dahin gehen diese Nachrichten per E-Mail und Telegram raus."},
+  'messageRoutes.note.whatsapp_not_connected': {"en": "WhatsApp is not connected any more, so these messages go by email and Telegram for now.", "ru": "WhatsApp больше не подключён, поэтому эти сообщения пока уходят по почте и в Telegram.", "cs": "WhatsApp už není připojený, proto tyto zprávy zatím chodí e-mailem a přes Telegram.", "pl": "WhatsApp nie jest już podłączony, dlatego te wiadomości idą na razie e-mailem i przez Telegram.", "de": "WhatsApp ist nicht mehr verbunden, daher gehen diese Nachrichten vorerst per E-Mail und Telegram raus."},
+  'messageRoutes.note.closed': {"en": "The way you chose is not available yet. Your choice is kept, and until then these messages go by email and Telegram.", "ru": "Выбранный способ пока недоступен. Ваш выбор сохранится, а пока эти сообщения уходят по почте и в Telegram.", "cs": "Zvolený způsob zatím není dostupný. Vaše volba zůstane uložená a do té doby chodí tyto zprávy e-mailem a přes Telegram.", "pl": "Wybrany sposób nie jest jeszcze dostępny. Twój wybór zostanie zapisany, a na razie te wiadomości idą e-mailem i przez Telegram.", "de": "Der gewählte Weg ist noch nicht verfügbar. Ihre Auswahl bleibt gespeichert, bis dahin gehen diese Nachrichten per E-Mail und Telegram raus."},
+  'messageRoutes.whatsappHint': {"en": "To send by WhatsApp, connect your own account first.", "ru": "Чтобы отправлять в WhatsApp, сначала подключите свой аккаунт.", "cs": "Pro posílání přes WhatsApp nejdřív připojte vlastní účet.", "pl": "Aby wysyłać przez WhatsApp, najpierw podłącz własne konto.", "de": "Um über WhatsApp zu senden, verbinden Sie zuerst Ihr eigenes Konto."},
+  'messageRoutes.connectWhatsapp': {"en": "Connect WhatsApp", "ru": "Подключить WhatsApp", "cs": "Připojit WhatsApp", "pl": "Podłącz WhatsApp", "de": "WhatsApp verbinden"},
+  'messageRoutes.saved': {"en": "Saved", "ru": "Сохранено", "cs": "Uloženo", "pl": "Zapisano", "de": "Gespeichert"},
+  'messageRoutes.saveFailed': {"en": "Could not save, please try again", "ru": "Не удалось сохранить, попробуйте ещё раз", "cs": "Uložit se nepodařilo, zkuste to znovu", "pl": "Nie udało się zapisać, spróbuj ponownie", "de": "Speichern fehlgeschlagen, bitte versuchen Sie es erneut"},
+  'messageRoutes.forecast': {"en": "Forecast", "ru": "Прогноз", "cs": "Odhad", "pl": "Prognoza", "de": "Prognose"},
+  'messageRoutes.perMonth': {"en": "About {n} SMS a month", "ru": "Примерно {n} SMS в месяц", "cs": "Přibližně {n} SMS měsíčně", "pl": "Około {n} SMS miesięcznie", "de": "Etwa {n} SMS im Monat"},
+  'messageRoutes.noSms': {"en": "No SMS needed: none of the messages is set to go by SMS.", "ru": "SMS не нужны: ни одно сообщение не настроено на SMS.", "cs": "SMS nejsou potřeba: žádná zpráva nemá nastavené SMS.", "pl": "SMS nie są potrzebne: żadna wiadomość nie jest ustawiona na SMS.", "de": "Keine SMS nötig: Für keine Nachricht ist SMS eingestellt."},
+  'messageRoutes.zeroSms': {"en": "Hardly any SMS: over the last 30 days none would have been needed.", "ru": "SMS почти не понадобятся: за последние 30 дней не потребовалось бы ни одной.", "cs": "SMS téměř nebudou potřeba: za posledních 30 dní by nebyla nutná ani jedna.", "pl": "SMS prawie nie będą potrzebne: przez ostatnie 30 dni nie byłaby potrzebna żadna.", "de": "Kaum SMS nötig: In den letzten 30 Tagen wäre keine gebraucht worden."},
+  'messageRoutes.lasts': {"en": "{left} SMS will last about {time}", "ru": "{left} SMS хватит примерно на {time}", "cs": "{left} SMS vystačí přibližně na {time}", "pl": "{left} SMS wystarczy mniej więcej na {time}", "de": "{left} SMS reichen für etwa {time}"},
+  'messageRoutes.lastsYear': {"en": "{left} SMS will last more than a year", "ru": "{left} SMS хватит больше чем на год", "cs": "{left} SMS vystačí na víc než rok", "pl": "{left} SMS wystarczy na ponad rok", "de": "{left} SMS reichen für mehr als ein Jahr"},
+  'messageRoutes.lastsLess': {"en": "{left} SMS will last less than a day", "ru": "{left} SMS не хватит и на день", "cs": "{left} SMS nevystačí ani na den", "pl": "{left} SMS nie wystarczy nawet na dzień", "de": "{left} SMS reichen nicht einmal für einen Tag"},
+  'messageRoutes.estimate': {"en": "This is an estimate from the visits of the last 30 days. A long text may cost two SMS, and one more goes out when an email or Telegram message does not get through.", "ru": "Это оценка по визитам за последние 30 дней. Длинный текст может стоить две SMS, и ещё SMS уйдёт, если письмо или сообщение в Telegram не дошло.", "cs": "Je to odhad podle návštěv za posledních 30 dní. Dlouhý text může stát dvě SMS a další SMS odejde, když e-mail nebo zpráva v Telegramu nedorazí.", "pl": "To szacunek na podstawie wizyt z ostatnich 30 dni. Długi tekst może kosztować dwa SMS-y, a kolejny wyjdzie, gdy e-mail lub wiadomość w Telegramie nie dotrze.", "de": "Das ist eine Schätzung nach den Terminen der letzten 30 Tage. Ein langer Text kann zwei SMS kosten, und eine weitere geht raus, wenn eine E-Mail oder Telegram-Nachricht nicht ankommt."},
+  'messageRoutes.cardTitle': {"en": "How clients get messages", "ru": "Как клиенты получают сообщения", "cs": "Jak klienti dostávají zprávy", "pl": "Jak klienci dostają wiadomości", "de": "Wie Kunden Nachrichten erhalten"},
+  'messageRoutes.cardText': {"en": "Email, Telegram, SMS or WhatsApp: the channel is chosen for each message on the subscription page, under Messaging.", "ru": "Почта, Telegram, SMS или WhatsApp: канал выбирается для каждого сообщения на странице подписки, в разделе «Рассылки».", "cs": "E-mail, Telegram, SMS nebo WhatsApp: kanál se vybírá pro každou zprávu na stránce předplatného v části Rozesílání.", "pl": "E-mail, Telegram, SMS czy WhatsApp: kanał wybiera się dla każdej wiadomości na stronie subskrypcji, w sekcji Wiadomości.", "de": "E-Mail, Telegram, SMS oder WhatsApp: Der Kanal wird für jede Nachricht auf der Abo-Seite unter Nachrichten gewählt."},
+  'messageRoutes.cardLink': {"en": "Choose channels", "ru": "Выбрать каналы", "cs": "Vybrat kanály", "pl": "Wybierz kanały", "de": "Kanäle auswählen"},
+  'subscription.section': {"en": "Section", "ru": "Раздел", "cs": "Sekce", "pl": "Sekcja", "de": "Bereich"},
+  'subscription.plan': {"en": "Subscription", "ru": "Подписка", "cs": "Předplatné", "pl": "Subskrypcja", "de": "Abo"},
+  'smsPacks.left': {"en": "SMS left", "ru": "Осталось SMS", "cs": "Zbývá SMS", "pl": "Pozostało SMS", "de": "SMS übrig"},
+  'smsPacks.spent': {"en": "Used in 30 days", "ru": "Потрачено за 30 дней", "cs": "Využito za 30 dní", "pl": "Zużyto w 30 dni", "de": "In 30 Tagen verbraucht"},
+  'smsPacks.forever': {"en": "SMS never expire, and packs add up.", "ru": "SMS не сгорают, пакеты складываются.", "cs": "SMS nepropadají a balíčky se sčítají.", "pl": "SMS nie przepadają, a pakiety się sumują.", "de": "SMS verfallen nicht, und Pakete addieren sich."},
+  'smsPacks.low': {"en": "SMS are running low. When they run out, messages go by email and Telegram only.", "ru": "SMS заканчиваются. Когда их не останется, сообщения пойдут только по почте и в Telegram.", "cs": "SMS docházejí. Až dojdou, zprávy půjdou jen e-mailem a přes Telegram.", "pl": "SMS się kończą. Gdy ich zabraknie, wiadomości pójdą tylko e-mailem i przez Telegram.", "de": "Die SMS gehen zur Neige. Sind sie aufgebraucht, gehen Nachrichten nur noch per E-Mail und Telegram raus."},
+  'smsPacks.empty': {"en": "You have run out of SMS. Messages go by email and Telegram only until you buy a pack.", "ru": "SMS закончились. Пока вы не купите пакет, сообщения идут только по почте и в Telegram.", "cs": "SMS došly. Než koupíte balíček, zprávy chodí jen e-mailem a přes Telegram.", "pl": "SMS się skończyły. Dopóki nie kupisz pakietu, wiadomości idą tylko e-mailem i przez Telegram.", "de": "Die SMS sind aufgebraucht. Bis Sie ein Paket kaufen, gehen Nachrichten nur per E-Mail und Telegram raus."},
+  'smsPacks.none': {"en": "You have no SMS yet.", "ru": "У вас пока нет SMS.", "cs": "Zatím nemáte žádné SMS.", "pl": "Nie masz jeszcze SMS.", "de": "Sie haben noch keine SMS."},
+  'smsPacks.noneBuy': {"en": "Buy a pack to reach clients who have neither email nor Telegram.", "ru": "Купите пакет, чтобы писать и тем клиентам, у кого нет ни почты, ни Telegram.", "cs": "Kupte balíček a oslovíte i klienty bez e-mailu a Telegramu.", "pl": "Kup pakiet, aby dotrzeć też do klientów bez e-maila i Telegrama.", "de": "Kaufen Sie ein Paket, um auch Kunden ohne E-Mail und Telegram zu erreichen."},
+  'smsPacks.ownAccount': {"en": "SMS go out through your own SMS account, so the balance here is not spent.", "ru": "SMS уходят через ваш собственный аккаунт SMS-сервиса, поэтому остаток здесь не тратится.", "cs": "SMS odcházejí přes váš vlastní účet u SMS služby, takže se zůstatek zde nečerpá.", "pl": "SMS wychodzą przez Twoje własne konto w serwisie SMS, więc saldo tutaj się nie zużywa.", "de": "SMS gehen über Ihr eigenes Konto beim SMS-Dienst raus, das Guthaben hier wird nicht verbraucht."},
+  'smsPacks.deliveryOff': {"en": "Sending SMS is not switched on yet. The SMS you have will wait for it.", "ru": "Отправка SMS ещё не включена. Ваши SMS её дождутся.", "cs": "Odesílání SMS zatím není zapnuté. Vaše SMS na něj počkají.", "pl": "Wysyłka SMS nie jest jeszcze włączona. Twoje SMS na nią poczekają.", "de": "Der SMS-Versand ist noch nicht eingeschaltet. Ihre SMS bleiben bis dahin erhalten."},
+  'smsPacks.title': {"en": "SMS packs", "ru": "Пакеты SMS", "cs": "Balíčky SMS", "pl": "Pakiety SMS", "de": "SMS-Pakete"},
+  'smsPacks.each': {"en": "{price} per SMS", "ru": "{price} за SMS", "cs": "{price} za SMS", "pl": "{price} za SMS", "de": "{price} pro SMS"},
+  'smsPacks.buy': {"en": "Buy", "ru": "Купить", "cs": "Koupit", "pl": "Kup", "de": "Kaufen"},
+  'smsPacks.buyPack': {"en": "Buy a pack", "ru": "Купить пакет", "cs": "Koupit balíček", "pl": "Kup pakiet", "de": "Paket kaufen"},
+  'smsPacks.opening': {"en": "Opening...", "ru": "Открываем...", "cs": "Otevíráme...", "pl": "Otwieramy...", "de": "Wird geöffnet..."},
+  'smsPacks.closed': {"en": "Packs are not on sale yet. The prices are here so you can plan ahead.", "ru": "Пакеты пока не продаются. Цены показаны, чтобы вы могли прикинуть расходы.", "cs": "Balíčky zatím nejsou v prodeji. Ceny ukazujeme, abyste mohli plánovat.", "pl": "Pakiety nie są jeszcze w sprzedaży. Ceny pokazujemy, aby można było zaplanować wydatki.", "de": "Die Pakete sind noch nicht im Verkauf. Die Preise zeigen wir, damit Sie planen können."},
+  'smsPacks.finalPrice': {"en": "The price is final. You pay by card once, there is no subscription.", "ru": "Цена окончательная. Оплата картой один раз, без подписки.", "cs": "Cena je konečná. Platíte kartou jednou, bez předplatného.", "pl": "Cena jest ostateczna. Płacisz kartą raz, bez subskrypcji.", "de": "Der Preis ist endgültig. Sie zahlen einmal per Karte, ohne Abo."},
+  'smsPacks.buyFailed': {"en": "Could not open the payment page, please try again", "ru": "Не удалось открыть страницу оплаты, попробуйте ещё раз", "cs": "Platební stránku se nepodařilo otevřít, zkuste to znovu", "pl": "Nie udało się otworzyć strony płatności, spróbuj ponownie", "de": "Die Zahlungsseite konnte nicht geöffnet werden, bitte versuchen Sie es erneut"},
+  'smsPacks.paid': {"en": "Payment received, the SMS will appear within a minute", "ru": "Оплата прошла, SMS появятся через минуту", "cs": "Platba proběhla, SMS se objeví do minuty", "pl": "Płatność przyjęta, SMS pojawią się w ciągu minuty", "de": "Zahlung eingegangen, die SMS erscheinen innerhalb einer Minute"},
+  'smsPacks.arrived': {"en": "Payment received, the SMS are on your balance", "ru": "Оплата прошла, SMS уже на счету", "cs": "Platba proběhla, SMS už máte na účtu", "pl": "Płatność przyjęta, SMS są już na koncie", "de": "Zahlung eingegangen, die SMS sind gutgeschrieben"},
+  'smsPacks.late': {"en": "The SMS have not arrived yet. Reload the page in a few minutes, and if they are still missing, write to us: {email}", "ru": "SMS ещё не появились. Обновите страницу через несколько минут, а если их всё ещё нет, напишите нам: {email}", "cs": "SMS zatím nedorazily. Za pár minut stránku obnovte, a pokud tu pořád nebudou, napište nám: {email}", "pl": "SMS jeszcze się nie pojawiły. Odśwież stronę za kilka minut, a jeśli nadal ich nie będzie, napisz do nas: {email}", "de": "Die SMS sind noch nicht da. Laden Sie die Seite in ein paar Minuten neu, und wenn sie dann noch fehlen, schreiben Sie uns: {email}"},
+  'smsPacks.canceled': {"en": "You left the payment page. Nothing was charged, and you can come back to it any time.", "ru": "Вы вышли со страницы оплаты. Деньги не списаны, вернуться к покупке можно в любой момент.", "cs": "Odešli jste z platební stránky. Nic se nestrhlo a k nákupu se můžete kdykoli vrátit.", "pl": "Opuszczono stronę płatności. Nic nie pobrano, do zakupu można wrócić w każdej chwili.", "de": "Sie haben die Zahlungsseite verlassen. Es wurde nichts abgebucht, Sie können jederzeit zurückkehren."},
+  'smsPacks.history': {"en": "SMS history", "ru": "История SMS", "cs": "Historie SMS", "pl": "Historia SMS", "de": "SMS-Verlauf"},
+  'smsPacks.historyEmpty': {"en": "Nothing here yet: purchases and sent SMS will show up here.", "ru": "Пока пусто: здесь появятся покупки и отправленные SMS.", "cs": "Zatím tu nic není: objeví se tu nákupy a odeslané SMS.", "pl": "Na razie pusto: pojawią się tu zakupy i wysłane SMS.", "de": "Noch leer: Hier erscheinen Käufe und gesendete SMS."},
+  'smsPacks.kind.purchase': {"en": "Pack bought", "ru": "Покупка пакета", "cs": "Nákup balíčku", "pl": "Zakup pakietu", "de": "Paket gekauft"},
+  'smsPacks.kind.gift': {"en": "Gift from Xtrix", "ru": "Подарок от Xtrix", "cs": "Dárek od Xtrix", "pl": "Prezent od Xtrix", "de": "Geschenk von Xtrix"},
+  'smsPacks.kind.grant': {"en": "Added by Xtrix", "ru": "Начислено командой Xtrix", "cs": "Připsáno týmem Xtrix", "pl": "Dodane przez Xtrix", "de": "Von Xtrix gutgeschrieben"},
+  'smsPacks.kind.spend': {"en": "SMS sent", "ru": "Отправка SMS", "cs": "Odeslaná SMS", "pl": "Wysłany SMS", "de": "SMS gesendet"},
+  'smsPacks.kind.refund': {"en": "Returned: SMS not delivered", "ru": "Возврат: SMS не доставлена", "cs": "Vráceno: SMS nedoručena", "pl": "Zwrot: SMS niedostarczony", "de": "Erstattet: SMS nicht zugestellt"},
+  'messaging.smsPacks': {"en": "Bought here in packs, paid once.", "ru": "Покупаются здесь пакетами, оплата разовая.", "cs": "Kupují se tady v balíčcích, platí se jednorázově.", "pl": "Kupuje się je tutaj w pakietach, płatność jednorazowa.", "de": "Hier in Paketen erhältlich, einmalige Zahlung."},
+  'messaging.perSms': {"en": "Price of one SMS", "ru": "Цена одной SMS", "cs": "Cena jedné SMS", "pl": "Cena jednego SMS-a", "de": "Preis pro SMS"},
 }
 
 export default translations
