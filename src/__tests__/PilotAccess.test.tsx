@@ -62,6 +62,13 @@ it('allows billing even when data access is blocked', async () => {
   mount('/app/subscription')
   expect(await screen.findByRole('heading', { name: 'Billing page' })).toBeInTheDocument()
 })
+it('shows the closed salon notice once on the pilot billing page', async () => {
+  // the pilot billing page carries its own notice (XT-1222), the shell must not add a second one
+  setupAccess('blocked')
+  mount('/app/subscription')
+  expect(await screen.findByRole('heading', { name: 'Billing page' })).toBeInTheDocument()
+  expect(screen.queryByText(/access to workspace data is paused/i)).not.toBeInTheDocument()
+})
 it('blocks a direct campaign URL in pilot mode', async () => {
   mount('/app/campaigns')
   expect(await screen.findByText('This feature is not available yet.')).toBeInTheDocument()
