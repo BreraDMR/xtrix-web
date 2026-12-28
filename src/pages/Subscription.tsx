@@ -1,5 +1,7 @@
-import React, { useState } from 'react'
+import React, { useState, type ReactNode } from 'react'
 import { useWorkspaceAccess } from '../hooks/useWorkspaceAccess'
+import { useSubscriptionTab } from '../hooks/useSalonSms'
+import MessagingCatalog from '../components/subscription/MessagingCatalog'
 import PilotSubscription from '../components/subscription/PilotSubscription'
 import QueryError from '../components/QueryError'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
@@ -15,6 +17,7 @@ import { useLabels } from '../i18n/labels'
 import { formatDays } from '../utils/plural'
 import type { Schema, EntitlementsUsageOut } from '../api/types'
 import Button from '../ui/Button'
+import Select from '../ui/Select'
 import StatusBadge from '../ui/StatusBadge'
 import InvoicesCard from '../components/subscription/InvoicesCard'
 import BankTransferButton from '../components/subscription/BankTransferButton'
@@ -38,10 +41,30 @@ export default function Subscription() {
   if (access.isLoading) return <LoadingSpinner />
   if (access.isError) return <QueryError retry={access.refetch} />
   if (!access.data) return null
-  return access.data.pilot_mode ? <PilotSubscription access={access.data} /> : <LegacySubscription />
+  return access.data.pilot_mode ? <PilotSubscription access={access.data} /> : <PaidSubscription />
 }
 
-function LegacySubscription() {
+// Outside the pilot the page opens on the plans; messages and SMS packs are its second section.
+function PaidSubscription() {
+  const { t } = useTranslation()
+  const { tab, setTab } = useSubscriptionTab()
+  const section = tab === 'messaging' ? 'messaging' : 'plans'
+  const switcher = <label className="mb-6 flex max-w-xs flex-col gap-2 text-sm font-medium text-[var(--workspace-ink)]">
+    {t('subscription.section')}
+    <Select value={section} onChange={(event) => setTab(event.target.value)}>
+      <option value="plans">{t('subscription.plan')}</option>
+      <option value="messaging">{t('messaging.tab')}</option>
+    </Select>
+  </label>
+  if (section === 'plans') return <LegacySubscription switcher={switcher} />
+  return <div className="max-w-4xl">
+    <h1 className="page-title mb-6">{t('subscription.title')}</h1>
+    {switcher}
+    <MessagingCatalog />
+  </div>
+}
+
+function LegacySubscription({ switcher }: { switcher: ReactNode }) {
   const { t, locale } = useTranslation()
   const { user } = useAuthStore()
   const labels = useLabels()
@@ -230,6 +253,7 @@ function LegacySubscription() {
     return (
       <div>
         <h1 className="page-title mb-6">{t('subscription.title')}</h1>
+        {switcher}
         <div className="bg-[var(--tint-green)] border border-[color-mix(in_srgb,var(--tint-green-ink)_25%,transparent)] rounded-lg p-4">
           <p className="text-[var(--tint-green-ink)]">{t('subscription.paidByOwner')}</p>
         </div>
@@ -310,6 +334,7 @@ function LegacySubscription() {
       <h1 className="page-title mb-6">
         {t('subscription.title')}
       </h1>
+      {switcher}
       <CheckoutReturn />
 
       {/* Usage and Entitlements */}
