@@ -156,7 +156,8 @@ export default function VisitForm({ visitId, onSuccess, onCancel, initialDateSta
   const uid = useId()
   const fid = (name: string) => `${uid}-${name}`
   const errorId = fid('error')
-  // which field our own check refused - it gets marked and focused, the message stays on top
+  const footer = useRef<HTMLDivElement>(null)
+  // which field our own check refused - it gets marked and focused, the message goes under it
   const [invalidField, setInvalidField] = useState<string | null>(null)
   const [moreOpen, setMoreOpen] = useState(false)
   const [clients, setClients] = useState<ClientOut[]>([])
@@ -883,6 +884,11 @@ export default function VisitForm({ visitId, onSuccess, onCancel, initialDateSta
     if (customNameDiffers) setMoreOpen(true)
   }, [customNameDiffers])
 
+  // the reason appears above the buttons and pushes them down, so bring them back into view
+  useEffect(() => {
+    if (formError && !invalidField) footer.current?.scrollIntoView?.({ block: 'nearest' })
+  }, [formError, invalidField])
+
   const invalid = (name: string) => {
     const ours = invalidField === name
     const server = fieldErrors[name]
@@ -938,7 +944,6 @@ export default function VisitForm({ visitId, onSuccess, onCancel, initialDateSta
 
   return (
     <form onSubmit={handleSubmit} className="space-y-4">
-      {formError && !invalidField && <div role="alert"><FormError message={formError} /></div>}
       {draft && (
         <div role="status" className="rounded-lg bg-[var(--tint-blue)] p-3 text-sm text-[var(--tint-blue-ink)]">
           <p>{t('visits.draftFound').replace('{time}', new Date(draft.savedAt).toLocaleString([], { dateStyle: 'short', timeStyle: 'short' }))}</p>
@@ -948,8 +953,6 @@ export default function VisitForm({ visitId, onSuccess, onCancel, initialDateSta
           </div>
         </div>
       )}
-      {clientsFailed && <QueryError retry={loadClients} />}
-      {servicesFailed && <QueryError retry={loadServices} />}
       <div>
         {/* the label stays a direct child here: helpers and people look for the field next to it */}
         <label htmlFor={fid('client_id')} className={labelClass}>{t('visits.client')} *</label>
@@ -1579,7 +1582,12 @@ export default function VisitForm({ visitId, onSuccess, onCancel, initialDateSta
 
       {visitId && <VisitHistory visitId={visitId} />}
 
-      <div className="flex justify-end gap-3 border-t border-[var(--workspace-line)] pt-4">
+      {/* why it can't be saved sits by the button: the form is long and its top is off screen by then */}
+      {clientsFailed && <QueryError retry={loadClients} />}
+      {servicesFailed && <QueryError retry={loadServices} />}
+      {formError && !invalidField && <div role="alert"><FormError message={formError} /></div>}
+
+      <div ref={footer} className="flex justify-end gap-3 border-t border-[var(--workspace-line)] pt-4">
         <Button variant="secondary" onClick={() => { clearVisitDraft(); onCancel() }}>
           {t('common.cancel')}
         </Button>
