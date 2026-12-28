@@ -1,5 +1,5 @@
 import { useId, useState, type FormEvent, type ReactNode } from 'react'
-import { useMutation, useQueryClient } from '@tanstack/react-query'
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { Link } from 'react-router-dom'
 
 import api from '../../api/client'
@@ -50,6 +50,15 @@ export default function MessageRoutes({ kinds, routes, sms }: { kinds: Kind[]; r
       setDraft({})
     },
   })
+
+  // the salon's main switch lives on another page, and without it no choice here sends anything
+  const settings = useQuery<Schema<'NotificationSettingsOut'>>({
+    queryKey: ['notification-settings'],
+    queryFn: async ({ signal }) => (await api.get('/businesses/me/notification-settings', { signal })).data,
+    enabled: routes !== undefined,
+    retry: false,
+  })
+  const messagesOff = !!settings.data && (!settings.data.is_enabled || !settings.data.provider_ready)
 
   const items = routes?.items ?? []
   const chosen = (item: Item) => draft[item.kind] ?? item.route ?? null
@@ -118,6 +127,10 @@ export default function MessageRoutes({ kinds, routes, sms }: { kinds: Kind[]; r
   // On a phone the rows turn into blocks, and display: block takes the table roles away, so they are spelled out.
   return <Card className="min-w-0 p-5 sm:p-6">
     <h2 className="mb-3 text-lg font-semibold text-[var(--workspace-ink)]">{t('messaging.kindsTitle')}</h2>
+    {messagesOff && <p className="mb-4 rounded-xl bg-[var(--tint-amber)] p-4 text-sm text-[var(--tint-amber-ink)]">
+      {t('messageRoutes.messagesOff')}{' '}
+      <Link to="/app/notifications" className="font-medium underline underline-offset-4">{t('messageRoutes.messagesOffLink')}</Link>
+    </p>}
     <form onSubmit={submit}>
       {editable.length > 0 && <label className="mb-4 flex max-w-md flex-col gap-2 text-sm font-medium text-[var(--workspace-ink)]">
         {t('messageRoutes.plan')}

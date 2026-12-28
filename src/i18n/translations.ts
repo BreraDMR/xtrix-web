@@ -189,6 +189,8 @@ export type TranslationKey =
   | 'messageRoutes.plan.backup'
   | 'messageRoutes.plan.always'
   | 'messageRoutes.plan.mixed'
+  | 'messageRoutes.messagesOff'
+  | 'messageRoutes.messagesOffLink'
   | 'messageRoutes.free'
   | 'messageRoutes.sms_backup'
   | 'messageRoutes.sms'
@@ -10027,6 +10029,8 @@ const translations: Record<TranslationKey, Record<Locale, string>> = {
   'messageRoutes.plan.backup': {"en": "If email and Telegram did not get through", "ru": "Если почта и Telegram не дошли", "cs": "Když e-mail a Telegram nedorazí", "pl": "Jeśli e-mail i Telegram nie dotrą", "de": "Falls E-Mail und Telegram nicht ankommen"},
   'messageRoutes.plan.always': {"en": "Always, right away", "ru": "Всегда, сразу", "cs": "Vždy, rovnou", "pl": "Zawsze, od razu", "de": "Immer, sofort"},
   'messageRoutes.plan.mixed': {"en": "Different for each message", "ru": "У каждого сообщения своё", "cs": "U každé zprávy jinak", "pl": "Dla każdej wiadomości inaczej", "de": "Je nach Nachricht verschieden"},
+  'messageRoutes.messagesOff': {"en": "Client notifications are switched off, so nothing from this table is sent yet.", "ru": "Уведомления клиентам выключены, поэтому по этой таблице пока ничего не уходит.", "cs": "Oznámení klientům jsou vypnutá, proto se podle této tabulky zatím nic neposílá.", "pl": "Powiadomienia dla klientów są wyłączone, więc na razie nic z tej tabeli nie jest wysyłane.", "de": "Kundenbenachrichtigungen sind ausgeschaltet, daher wird aus dieser Tabelle noch nichts gesendet."},
+  'messageRoutes.messagesOffLink': {"en": "Turn notifications on", "ru": "Включить уведомления", "cs": "Zapnout oznámení", "pl": "Włącz powiadomienia", "de": "Benachrichtigungen einschalten"},
   'messageRoutes.free': {"en": "Email and Telegram", "ru": "Почта и Telegram", "cs": "E-mail a Telegram", "pl": "E-mail i Telegram", "de": "E-Mail und Telegram"},
   'messageRoutes.sms_backup': {"en": "Email and Telegram, SMS if not delivered", "ru": "Почта и Telegram, SMS если не дошло", "cs": "E-mail a Telegram, SMS když nedorazí", "pl": "E-mail i Telegram, SMS jeśli nie dotrze", "de": "E-Mail und Telegram, SMS falls nicht zugestellt"},
   'messageRoutes.sms': {"en": "SMS right away", "ru": "Сразу SMS", "cs": "Rovnou SMS", "pl": "Od razu SMS", "de": "Direkt SMS"},

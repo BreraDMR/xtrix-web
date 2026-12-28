@@ -10,10 +10,10 @@ import { apiError, renderWithProviders, resetStores, routes, signIn } from '../t
 
 vi.mock('../api/client', () => ({ default: { get: vi.fn(), put: vi.fn(), post: vi.fn() } }))
 
-function show({ list = messageRoutes(), sms = smsState }: { list?: unknown; sms?: unknown } = {}) {
+function show({ list = messageRoutes(), sms = smsState, settings = { is_enabled: true, provider_ready: true } }: { list?: unknown; sms?: unknown; settings?: unknown } = {}) {
   const answers = routes({
     '/offers/messaging': messagingCatalog, '/businesses/me/message-routes': list, '/businesses/me/sms': sms,
-    '/businesses/me/sms/ledger': smsLedger, '/businesses/me': { id: 1, timezone: 'Europe/Prague' },
+    '/businesses/me/notification-settings': settings, '/businesses/me/sms/ledger': smsLedger, '/businesses/me': { id: 1, timezone: 'Europe/Prague' },
   })
   vi.mocked(api.get).mockImplementation(((url: string, config: never) => {
     const failure = { '/businesses/me/message-routes': list, '/businesses/me/sms': sms }[url]
@@ -71,6 +71,21 @@ describe('choosing how each message is sent', () => {
     expect(slot).toHaveValue('free')
     await userEvent.click(save())
     expect(api.put).toHaveBeenCalledWith('/businesses/me/message-routes', { routes: { booking_reminder: 'free' } })
+  })
+
+  it.each([
+    [{ is_enabled: false, provider_ready: true }, true],
+    [{ is_enabled: true, provider_ready: true }, false],
+  ])('says when the salon has its messages switched off: %o', async (settings, warned) => {
+    show({ settings })
+    await picker(/Visit reminder/)
+    if (!warned) {
+      await waitFor(() => expect(api.get).toHaveBeenCalledWith('/businesses/me/notification-settings', expect.anything()))
+      expect(screen.queryByRole('link', { name: 'Turn notifications on' })).not.toBeInTheDocument()
+      return
+    }
+    expect(await screen.findByRole('link', { name: 'Turn notifications on' })).toHaveAttribute('href', '/app/notifications')
+    expect(screen.getByText(/nothing from this table is sent/)).toBeInTheDocument()
   })
 
   it('saves only what changed and says so', async () => {
