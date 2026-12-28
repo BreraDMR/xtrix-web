@@ -190,6 +190,10 @@ export default function AssistantPanel({ open, onClose, status, persona }: Assis
       if (m.role === 'user') {
         return { id: nextId.current++, kind: 'user', text: m.text }
       }
+      // nothing to do and nothing asked: it was just an answer, the same as in the live chat
+      if (m.plan && !m.result && !m.plan.actions.length && !m.plan.questions.length) {
+        return { id: nextId.current++, kind: 'notice', tone: 'info', text: m.plan.summary || say('notUnderstood') }
+      }
       if (m.plan) {
         return {
           id: nextId.current++,
