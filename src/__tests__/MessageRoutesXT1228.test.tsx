@@ -47,6 +47,32 @@ describe('choosing how each message is sent', () => {
     expect(screen.queryByRole('checkbox')).not.toBeInTheDocument()
   })
 
+  it('sets SMS for all messages at once: never, when not delivered, always', async () => {
+    const data = messageRoutes({ whatsapp: null })
+    data.items.find((item) => item.kind === 'booking_created')!.route = 'whatsapp'
+    vi.mocked(api.put).mockResolvedValue({ data })
+    show({ list: data })
+    const reminder = await picker(/Visit reminder/)
+    const slot = await picker(/Free slot/)
+    const all = screen.getByRole('combobox', { name: 'SMS to clients' })
+    expect(all).toHaveDisplayValue('If email and Telegram did not get through')
+
+    await userEvent.selectOptions(all, 'Always, right away')
+    expect(reminder).toHaveValue('sms')
+    expect(slot).toHaveValue('sms')
+    // another channel the owner picked is not touched
+    expect(await picker(/Booking confirmation/)).toHaveValue('whatsapp')
+
+    await userEvent.selectOptions(reminder, 'sms_backup')
+    expect(all).toHaveDisplayValue('Different for each message')
+
+    await userEvent.selectOptions(all, 'Never')
+    expect(reminder).toHaveValue('free')
+    expect(slot).toHaveValue('free')
+    await userEvent.click(save())
+    expect(api.put).toHaveBeenCalledWith('/businesses/me/message-routes', { routes: { booking_reminder: 'free' } })
+  })
+
   it('saves only what changed and says so', async () => {
     let answer: (value: unknown) => void = () => {}
     vi.mocked(api.put).mockImplementation(() => new Promise((resolve) => { answer = resolve }))
