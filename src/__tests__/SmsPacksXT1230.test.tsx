@@ -82,8 +82,8 @@ describe('buying a pack', () => {
     sms = { ...smsState, packs: [{ code: 'sms_300', parts: 300, price: '600.00', currency: 'CZK' }, ...smsState.packs.slice(1)] }
     open()
     const pack = (await buy('300')).closest('li')!
-    expect(within(pack).getByText(/CZK\s600$/)).toBeInTheDocument()
-    expect(within(pack).getByText(/CZK\s2\.00 per SMS/)).toBeInTheDocument()
+    expect(within(pack).getByText(/Kč\s600$/)).toBeInTheDocument()
+    expect(within(pack).getByText(/Kč\s2\.00 per SMS/)).toBeInTheDocument()
     expect((await buy('5,000')).closest('ul')!.children).toHaveLength(4)
   })
 
@@ -194,7 +194,7 @@ describe('the history', () => {
     expect(rows[2]).toMatch(/Added by Xtrix.*\+20/)
     expect(rows[3]).toMatch(/Gift from Xtrix.*\+50/)
     // 23:30 UTC on the 24th is already the 25th in Prague
-    expect(rows[4]).toMatch(/Pack bought.*Dec 25, 2026.*\+1,000.*CZK\s1,490/)
+    expect(rows[4]).toMatch(/Pack bought.*Dec 25, 2026.*\+1,000.*Kč\s1,490/)
   })
 
   it('goes page by page', async () => {
