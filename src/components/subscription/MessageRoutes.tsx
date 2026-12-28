@@ -25,6 +25,14 @@ const routeName = (route: Route) => `messageRoutes.${route}` as TranslationKey
 const blockOf = (option?: Option) => (!option || option.available ? null : option.reason ?? 'closed')
 type Block = NonNullable<ReturnType<typeof blockOf>>
 const usesSms = (route: Route | null) => route === 'sms' || route === 'sms_backup'
+const PLANS = ['never', 'backup', 'always'] as const
+type Plan = (typeof PLANS)[number]
+// "Don't send" and WhatsApp are the owner's own choice, the SMS plan leaves them alone
+const planned = (item: Item, now: Route | null, plan: Plan): Route | null => {
+  if (now !== 'free' && !usesSms(now)) return now
+  const wanted: Route = plan === 'always' ? 'sms' : plan === 'backup' ? 'sms_backup' : 'free'
+  return item.options?.some((option) => option.route === wanted) ? wanted : 'free'
+}
 const linkClass = 'font-medium text-[var(--workspace-accent)] underline underline-offset-4'
 
 /** What Xtrix sends. The owner picks the way of each message; without `routes` it is a table to read. */
@@ -57,6 +65,14 @@ export default function MessageRoutes({ kinds, routes, sms }: { kinds: Kind[]; r
   const pick = (kind: string, route: Route) => {
     save.reset()
     setDraft((current) => ({ ...current, [kind]: route }))
+  }
+  const plan = PLANS.find((option) => editable.every((item) => planned(item, chosen(item), option) === chosen(item))) ?? 'mixed'
+  const pickPlan = (next: Plan) => {
+    save.reset()
+    setDraft((current) => editable.reduce<Draft>((all, item) => {
+      const route = planned(item, chosen(item), next)
+      return route ? { ...all, [item.kind]: route } : all
+    }, { ...current }))
   }
   const submit = (event: FormEvent) => {
     event.preventDefault()
@@ -103,6 +119,14 @@ export default function MessageRoutes({ kinds, routes, sms }: { kinds: Kind[]; r
   return <Card className="min-w-0 p-5 sm:p-6">
     <h2 className="mb-3 text-lg font-semibold text-[var(--workspace-ink)]">{t('messaging.kindsTitle')}</h2>
     <form onSubmit={submit}>
+      {editable.length > 0 && <label className="mb-4 flex max-w-md flex-col gap-2 text-sm font-medium text-[var(--workspace-ink)]">
+        {t('messageRoutes.plan')}
+        <Select className="text-ellipsis max-sm:px-3 max-sm:text-[13px]" value={plan} disabled={save.isPending}
+          onChange={(event) => pickPlan(event.target.value as Plan)}>
+          {plan === 'mixed' && <option value="mixed" disabled>{t('messageRoutes.plan.mixed')}</option>}
+          {PLANS.map((option) => <option key={option} value={option}>{t(`messageRoutes.plan.${option}`)}</option>)}
+        </Select>
+      </label>}
       <table role="table" className="block w-full text-left text-sm sm:table">
         <thead role="rowgroup" className="max-sm:sr-only">
           <tr role="row">

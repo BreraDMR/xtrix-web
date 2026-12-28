@@ -184,6 +184,11 @@ export type TranslationKey =
   | 'messaging.howToBuy'
   | 'messaging.howToBuyLink'
   | 'messageRoutes.for'
+  | 'messageRoutes.plan'
+  | 'messageRoutes.plan.never'
+  | 'messageRoutes.plan.backup'
+  | 'messageRoutes.plan.always'
+  | 'messageRoutes.plan.mixed'
   | 'messageRoutes.free'
   | 'messageRoutes.sms_backup'
   | 'messageRoutes.sms'
@@ -10017,6 +10022,11 @@ const translations: Record<TranslationKey, Record<Locale, string>> = {
   'messaging.howToBuy': {"en": "To send by WhatsApp, connect your own account on the salon page, under channels. An SMS account of your own can be connected there too, instead of the packs.", "ru": "Чтобы отправлять в WhatsApp, подключите свой аккаунт на странице салона, в каналах. Там же можно подключить и свой аккаунт для SMS вместо пакетов.", "cs": "Pro posílání přes WhatsApp připojte vlastní účet na stránce salonu v kanálech. Tam lze místo balíčků připojit i vlastní účet pro SMS.", "pl": "Aby wysyłać przez WhatsApp, podłącz własne konto na stronie salonu, w kanałach. Można tam też podłączyć własne konto SMS zamiast pakietów.", "de": "Um über WhatsApp zu senden, verbinden Sie auf der Salonseite unter Kanäle Ihr eigenes Konto. Dort können Sie statt der Pakete auch ein eigenes SMS-Konto verbinden."},
   'messaging.howToBuyLink': {"en": "Open the salon page", "ru": "Открыть страницу салона", "cs": "Otevřít stránku salonu", "pl": "Otwórz stronę salonu", "de": "Salonseite öffnen"},
   'messageRoutes.for': {"en": "How to send: {kind}", "ru": "Как отправлять: {kind}", "cs": "Jak posílat: {kind}", "pl": "Jak wysyłać: {kind}", "de": "Versandweg: {kind}"},
+  'messageRoutes.plan': {"en": "SMS to clients", "ru": "SMS клиентам", "cs": "SMS klientům", "pl": "SMS do klientów", "de": "SMS an Kunden"},
+  'messageRoutes.plan.never': {"en": "Never", "ru": "Никогда", "cs": "Nikdy", "pl": "Nigdy", "de": "Nie"},
+  'messageRoutes.plan.backup': {"en": "If email and Telegram did not get through", "ru": "Если почта и Telegram не дошли", "cs": "Když e-mail a Telegram nedorazí", "pl": "Jeśli e-mail i Telegram nie dotrą", "de": "Falls E-Mail und Telegram nicht ankommen"},
+  'messageRoutes.plan.always': {"en": "Always, right away", "ru": "Всегда, сразу", "cs": "Vždy, rovnou", "pl": "Zawsze, od razu", "de": "Immer, sofort"},
+  'messageRoutes.plan.mixed': {"en": "Different for each message", "ru": "У каждого сообщения своё", "cs": "U každé zprávy jinak", "pl": "Dla każdej wiadomości inaczej", "de": "Je nach Nachricht verschieden"},
   'messageRoutes.free': {"en": "Email and Telegram", "ru": "Почта и Telegram", "cs": "E-mail a Telegram", "pl": "E-mail i Telegram", "de": "E-Mail und Telegram"},
   'messageRoutes.sms_backup': {"en": "Email and Telegram, SMS if not delivered", "ru": "Почта и Telegram, SMS если не дошло", "cs": "E-mail a Telegram, SMS když nedorazí", "pl": "E-mail i Telegram, SMS jeśli nie dotrze", "de": "E-Mail und Telegram, SMS falls nicht zugestellt"},
   'messageRoutes.sms': {"en": "SMS right away", "ru": "Сразу SMS", "cs": "Rovnou SMS", "pl": "Od razu SMS", "de": "Direkt SMS"},
