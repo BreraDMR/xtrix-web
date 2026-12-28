@@ -96,6 +96,24 @@ describe('VisitForm layout', () => {
     expect(reason.compareDocumentPosition(create)).toBe(Node.DOCUMENT_POSITION_FOLLOWING)
   })
 
+  it('scrolls so the reason does not push the button off screen', async () => {
+    const scrolled: Element[] = []
+    const original = Element.prototype.scrollIntoView
+    Element.prototype.scrollIntoView = function (this: Element) { scrolled.push(this) }
+    try {
+      vi.mocked(api.post).mockRejectedValue(apiError(409, 'This time is already booked for the specialist'))
+      renderWithProviders(<VisitForm onSuccess={() => {}} onCancel={() => {}} />)
+      await pickClient()
+      const create = screen.getByRole('button', { name: /create visit/i })
+      scrolled.length = 0
+      await userEvent.click(create)
+      await screen.findByRole('alert')
+      await waitFor(() => expect(scrolled.some((element) => element.contains(create))).toBe(true))
+    } finally {
+      Element.prototype.scrollIntoView = original
+    }
+  })
+
   it('keeps a failed load next to the button it blocks', async () => {
     const read = routes(table)
     vi.mocked(api.get).mockImplementation((url, config) =>
