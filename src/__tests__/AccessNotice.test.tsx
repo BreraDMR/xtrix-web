@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { screen } from '@testing-library/react'
+import { cleanup, screen } from '@testing-library/react'
 import AccessNotice from '../components/subscription/AccessNotice'
 import type { WorkspaceAccess } from '../hooks/useWorkspaceAccess'
 import { renderWithProviders, resetStores } from '../test/render'
@@ -21,6 +21,7 @@ describe('AccessNotice', () => {
 
   const ended = { ...trial, crm_mode: 'read_only', trial_end: null, read_only_until: '2026-12-26T10:00:00Z', can_manage_billing: true } as WorkspaceAccess
   const show = (access: WorkspaceAccess) => {
+    cleanup()
     resetStores()
     useLocaleStore.setState({ locale: 'en' })
     renderWithProviders(<AccessNotice access={access} />)
@@ -47,5 +48,35 @@ describe('AccessNotice', () => {
     show({ ...ended, crm_mode: 'blocked' })
     expect(screen.getByRole('status')).toHaveTextContent(/keep the salon's data for 90 days/i)
     expect(screen.getByRole('link', { name: SUPPORT_EMAIL })).toHaveAttribute('href', `mailto:${SUPPORT_EMAIL}`)
+  })
+
+  // XT-1222: while online payment is off the owner learns how to go on - write to us
+  const contact = /to continue, write to us/i
+  const inDays = (days: number) => new Date(Date.now() + days * 86_400_000).toISOString()
+  const noCheckout = { checkout_available: false, can_manage_billing: true }
+
+  it('tells the owner to write to us when viewing only and payment is off', () => {
+    show({ ...ended, ...noCheckout })
+    expect(screen.getByRole('status')).toHaveTextContent(contact)
+    expect(screen.getAllByRole('link', { name: SUPPORT_EMAIL })[0]).toHaveAttribute('href', `mailto:${SUPPORT_EMAIL}`)
+  })
+
+  it('tells the owner of a closed salon to write to us when payment is off', () => {
+    show({ ...ended, ...noCheckout, crm_mode: 'blocked' })
+    expect(screen.getByRole('status')).toHaveTextContent(contact)
+  })
+
+  it('tells the owner to write to us in the last days of the trial only', () => {
+    show({ ...trial, ...noCheckout, trial_end: inDays(2) } as WorkspaceAccess)
+    expect(screen.getByRole('status')).toHaveTextContent(contact)
+    show({ ...trial, ...noCheckout, trial_end: inDays(6) } as WorkspaceAccess)
+    expect(screen.getByRole('status')).not.toHaveTextContent(contact)
+  })
+
+  it('keeps the usual payment when checkout is on, and staff are not asked to write', () => {
+    show({ ...ended, checkout_available: true, can_manage_billing: true })
+    expect(screen.getByRole('status')).not.toHaveTextContent(contact)
+    show({ ...ended, ...noCheckout, can_manage_billing: false })
+    expect(screen.getByRole('status')).not.toHaveTextContent(contact)
   })
 })
