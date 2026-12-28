@@ -303,7 +303,8 @@ export default function Layout() {
               ? access.pilot_mode || !access.can_manage_billing ? <PilotSubscription access={access} /> : <Navigate to="/app/subscription" replace />
               : isUnavailable ? <p role="status" className="rounded-xl border border-gray-200 p-6 dark:border-gray-700">{t('pilot.unavailable')}</p>
                 : <>
-                  {(!isBilling || access.crm_mode === 'blocked') && <AccessNotice access={access} />}
+                  {/* the pilot billing page shows its own notice */}
+                  {(!isBilling || (access.crm_mode === 'blocked' && !access.pilot_mode)) && <AccessNotice access={access} />}
                   {/* read-only keeps search, paging and calendar navigation working; the API refuses changes */}
                   {/* the shell stays while a page's code loads */}
                   <Suspense fallback={<RouteFallback />}><Outlet /></Suspense>
