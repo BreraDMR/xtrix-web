@@ -64,7 +64,7 @@ it('allows billing even when data access is blocked', async () => {
 })
 it('blocks a direct campaign URL in pilot mode', async () => {
   mount('/app/campaigns')
-  expect(await screen.findByText('This feature is not available in the pilot yet.')).toBeInTheDocument()
+  expect(await screen.findByText('This feature is not available yet.')).toBeInTheDocument()
   expect(page).not.toHaveBeenCalled()
 })
 it('fails closed if access cannot be checked', async () => {
