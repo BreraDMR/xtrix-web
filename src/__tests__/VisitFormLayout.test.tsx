@@ -3,7 +3,7 @@ import { fireEvent, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import VisitForm from '../components/VisitForm'
 import api from '../api/client'
-import { renderWithProviders, resetStores, routes, signIn } from '../test/render'
+import { apiError, renderWithProviders, resetStores, routes, signIn } from '../test/render'
 import { pickVisitClient, visitClientField, visitClientsLoaded } from '../test/visitClient'
 
 vi.mock('../api/client', () => ({ default: { get: vi.fn(), post: vi.fn(), put: vi.fn() } }))
@@ -81,6 +81,31 @@ describe('VisitForm layout', () => {
     renderWithProviders(<VisitForm visitId={21} onSuccess={() => {}} onCancel={() => {}} />)
     expect(await screen.findByLabelText(/^Service Name/)).toHaveValue('Massage with oil')
     expect(screen.getByRole('button', { name: /More options/ })).toHaveAttribute('aria-expanded', 'true')
+  })
+
+  // XT-1225: the reason sat above the first field, off screen by the time you press the button
+  it('says why the visit was refused right by the create button', async () => {
+    vi.mocked(api.post).mockRejectedValue(apiError(409, 'This time is already booked for the specialist'))
+    renderWithProviders(<VisitForm onSuccess={() => {}} onCancel={() => {}} />)
+    await pickClient()
+    const create = screen.getByRole('button', { name: /create visit/i })
+    await userEvent.click(create)
+    const reason = await screen.findByRole('alert')
+    expect(reason).toHaveTextContent('This time is already booked for the specialist')
+    expect(screen.getByLabelText('Notes').compareDocumentPosition(reason)).toBe(Node.DOCUMENT_POSITION_FOLLOWING)
+    expect(reason.compareDocumentPosition(create)).toBe(Node.DOCUMENT_POSITION_FOLLOWING)
+  })
+
+  it('keeps a failed load next to the button it blocks', async () => {
+    const read = routes(table)
+    vi.mocked(api.get).mockImplementation((url, config) =>
+      url === '/services/' ? Promise.reject(apiError(500, 'Services unavailable')) : read(url, config))
+    renderWithProviders(<VisitForm onSuccess={() => {}} onCancel={() => {}} />)
+    const reason = await screen.findByRole('alert')
+    const create = screen.getByRole('button', { name: /create visit/i })
+    expect(create).toBeDisabled()
+    expect(screen.getByLabelText('Notes').compareDocumentPosition(reason)).toBe(Node.DOCUMENT_POSITION_FOLLOWING)
+    expect(reason.compareDocumentPosition(create)).toBe(Node.DOCUMENT_POSITION_FOLLOWING)
   })
 
   it('marks and focuses the end field when it is before the start', async () => {
