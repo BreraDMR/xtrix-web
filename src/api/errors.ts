@@ -224,6 +224,7 @@ const ACCESS_CODE_KEYS: Record<string, TranslationKey> = {
   subscription_expired: 'errors.subscriptionRequired',
   ai_subscription_required: 'pilot.aiSubscribe',
   pilot_checkout_unavailable: 'pilot.paymentUnavailable',
+  sms_unavailable: 'smsPacks.closed',
   pilot_google_signup_required: 'pilot.invitation',
   pilot_invitation_required: 'pilot.invitation',
   // XT-1209 / XT-1197: plan refusals
