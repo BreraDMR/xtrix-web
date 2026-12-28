@@ -23,7 +23,7 @@ import StripeConnectCard from '../components/business/StripeConnectCard'
 import BankQrCard from '../components/business/BankQrCard'
 import SalonApiCard from '../components/business/SalonApiCard'
 import ChannelAccountsCard from '../components/business/ChannelAccountsCard'
-import ChannelChainCard from '../components/business/ChannelChainCard'
+import MessageRoutesLink from '../components/business/MessageRoutesLink'
 import SalonsCard from '../components/business/SalonsCard'
 import OwnersCard from '../components/business/OwnersCard'
 import RolesCard from '../components/business/RolesCard'
@@ -189,7 +189,7 @@ export default function Business() {
           {user?.role === 'business_owner' && <BankQrCard />}
           {user?.role === 'business_owner' && <SalonApiCard />}
           {user?.role === 'business_owner' && <ChannelAccountsCard />}
-          {user?.role === 'business_owner' && <ChannelChainCard />}
+          {user?.role === 'business_owner' && <MessageRoutesLink />}
           {user?.role === 'business_owner' && <SalonsCard />}
           {user?.role === 'business_owner' && <OwnersCard />}
           {user?.role === 'business_owner' && <RolesCard />}

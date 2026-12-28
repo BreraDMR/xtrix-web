@@ -1,37 +1,30 @@
 import { beforeEach, expect, it, vi } from 'vitest'
-import { screen, waitFor } from '@testing-library/react'
-import userEvent from '@testing-library/user-event'
+import { screen } from '@testing-library/react'
 
 import api from '../api/client'
-import type { Schema } from '../api/types'
-import ChannelChainCard from '../components/business/ChannelChainCard'
-import { renderWithProviders, resetStores, signIn } from '../test/render'
+import Business from '../pages/Business'
+import { renderWithProviders, resetStores, routes, signIn } from '../test/render'
 
-vi.mock('../api/client', () => ({ default: { get: vi.fn(), put: vi.fn() } }))
+vi.mock('../api/client', () => ({ default: { get: vi.fn(), post: vi.fn(), put: vi.fn() } }))
 
-// C4: visit messages fall back to the salon's own WhatsApp / SMS
-let chain: Schema<'ChannelChainOut'>
+const salon = { id: 1, name: 'Salon Lena', business_type: 'salon', currency: 'CZK', created_at: '2026-10-01T10:00:00' }
 
 beforeEach(() => {
-  vi.clearAllMocks(); resetStores(); signIn({ id: 2, role: 'business_owner' })
-  chain = { enabled: false, channels: [], available: ['whatsapp', 'sms'], delivery_enabled: true }
-  vi.mocked(api.get).mockImplementation(async () => ({ data: chain }))
-  vi.mocked(api.put).mockImplementation(async (_url, body) => ({ data: { ...chain, ...(body as object) } }))
+  vi.clearAllMocks(); resetStores()
+  vi.mocked(api.get).mockImplementation(routes({ '/businesses/me': salon, '/businesses/1': salon }))
 })
 
-it('saves the order the salon picks from its verified channels', async () => {
-  renderWithProviders(<ChannelChainCard />)
-  await userEvent.click(await screen.findByRole('checkbox', { name: /hand the message on/i }))
-  await userEvent.selectOptions(screen.getByLabelText('Order'), 'sms,whatsapp')
-  await userEvent.click(screen.getByRole('button', { name: 'Save chain' }))
-  await waitFor(() => expect(api.put).toHaveBeenCalledWith('/businesses/me/channel-chain',
-    { enabled: true, channels: ['sms', 'whatsapp'] }))
+it('sends the owner to the messaging tab, where the channel is chosen for each message', async () => {
+  signIn({ id: 2, role: 'business_owner', business_id: 1 })
+  renderWithProviders(<Business />)
+  expect(await screen.findByRole('link', { name: 'Choose channels' })).toHaveAttribute('href', '/app/subscription?tab=messaging')
+  // one place to choose: the older chain for all messages at once is not read or saved here any more
+  expect(vi.mocked(api.get).mock.calls.map(([url]) => url)).not.toContain('/businesses/me/channel-chain')
 })
 
-it('says what is missing: an account, or the server switch', async () => {
-  chain = { enabled: false, channels: [], available: [], delivery_enabled: false }
-  renderWithProviders(<ChannelChainCard />)
-  expect(await screen.findByText(/Connect and verify WhatsApp or SMS above/)).toBeInTheDocument()
-  expect(screen.getByText(/not switched on for this server yet/i)).toBeInTheDocument()
-  expect(screen.queryByRole('button', { name: 'Save chain' })).not.toBeInTheDocument()
+it('keeps that away from staff', async () => {
+  signIn({ id: 3, role: 'employee', business_id: 1 })
+  renderWithProviders(<Business />)
+  await screen.findByRole('heading', { level: 1 })
+  expect(screen.queryByRole('link', { name: 'Choose channels' })).not.toBeInTheDocument()
 })

@@ -1857,6 +1857,27 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/businesses/me/message-routes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** How each client message is sent (XT-1228) */
+        get: operations["get_message_routes_businesses_me_message_routes_get"];
+        /**
+         * Change how client messages are sent (XT-1228)
+         * @description A route with SMS can be saved before any SMS are bought: until then its messages go the free way.
+         */
+        put: operations["put_message_routes_businesses_me_message_routes_put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/businesses/me/message-templates": {
         parameters: {
             query?: never;
@@ -2286,6 +2307,60 @@ export interface paths {
          * @description Adds the card to this salon; visits, notes, loyalty and consents of the other salon stay there.
          */
         post: operations["link_shared_client_businesses_me_shared_clients__client_id__post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/businesses/me/sms": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Prepaid SMS of the salon (XT-1230) */
+        get: operations["get_sms_businesses_me_sms_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/businesses/me/sms/checkout": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Pay for an SMS pack by card (XT-1230)
+         * @description The parts are added when Stripe confirms the payment, not when the browser comes back.
+         */
+        post: operations["create_sms_checkout_businesses_me_sms_checkout_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/businesses/me/sms/ledger": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** How the SMS came and went (XT-1230) */
+        get: operations["get_sms_ledger_businesses_me_sms_ledger_get"];
+        put?: never;
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -13247,7 +13322,7 @@ export interface components {
              * Billing
              * @enum {string}
              */
-            billing: "included" | "provider_account";
+            billing: "included" | "provider_account" | "prepaid_packs";
             /**
              * Channel
              * @enum {string}
@@ -13325,6 +13400,97 @@ export interface components {
             items: components["schemas"]["MessageOut"][];
             /** Next Before */
             next_before?: number | null;
+        };
+        /** MessageRouteOptionOut */
+        MessageRouteOptionOut: {
+            /**
+             * Available
+             * @description false: it can be saved, but messages go the free way until it works
+             */
+            available: boolean;
+            /** Reason */
+            reason?: ("sms_no_credit" | "sms_delivery_off" | "whatsapp_not_connected") | null;
+            /**
+             * Route
+             * @enum {string}
+             */
+            route: "free" | "sms_backup" | "sms" | "whatsapp_backup" | "whatsapp" | "off";
+        };
+        /** MessageRouteOut */
+        MessageRouteOut: {
+            /**
+             * Channels
+             * @description Every channel this kind can use, as in GET /offers/messaging
+             */
+            channels: ("email" | "telegram" | "whatsapp" | "sms")[];
+            /** Editable */
+            editable: boolean;
+            /** Kind */
+            kind: string;
+            /**
+             * Messages 30D
+             * @description Messages of this kind the last 30 days would have sent
+             * @default 0
+             */
+            messages_30d: number;
+            /** Options */
+            options?: components["schemas"]["MessageRouteOptionOut"][];
+            /**
+             * Purpose
+             * @enum {string}
+             */
+            purpose: "service" | "marketing";
+            /**
+             * Route
+             * @description null for kinds whose way is fixed
+             */
+            route?: ("free" | "sms_backup" | "sms" | "whatsapp_backup" | "whatsapp" | "off") | null;
+            /**
+             * Unreachable 30D
+             * @description Of those, to clients with neither an e-mail nor a chat with the bot
+             * @default 0
+             */
+            unreachable_30d: number;
+        };
+        /**
+         * MessageRoutesChange
+         * @description Only the kinds given change; the rest stay.
+         */
+        MessageRoutesChange: {
+            /**
+             * Booking Cancelled
+             * @enum {string}
+             */
+            booking_cancelled?: "free" | "sms_backup" | "sms" | "whatsapp_backup" | "whatsapp" | "off";
+            /**
+             * Booking Changed
+             * @enum {string}
+             */
+            booking_changed?: "free" | "sms_backup" | "sms" | "whatsapp_backup" | "whatsapp" | "off";
+            /**
+             * Booking Created
+             * @enum {string}
+             */
+            booking_created?: "free" | "sms_backup" | "sms" | "whatsapp_backup" | "whatsapp" | "off";
+            /**
+             * Booking Reminder
+             * @enum {string}
+             */
+            booking_reminder?: "free" | "sms_backup" | "sms" | "whatsapp_backup" | "whatsapp" | "off";
+            /**
+             * Waitlist Offer
+             * @enum {string}
+             */
+            waitlist_offer?: "free" | "sms" | "off";
+        };
+        /** MessageRoutesIn */
+        MessageRoutesIn: {
+            routes: components["schemas"]["MessageRoutesChange"];
+        };
+        /** MessageRoutesOut */
+        MessageRoutesOut: {
+            /** Items */
+            items: components["schemas"]["MessageRouteOut"][];
         };
         /** MessageTemplateOut */
         MessageTemplateOut: {
@@ -13406,12 +13572,12 @@ export interface components {
             currency: string;
             /**
              * Price From
-             * @description Provider's price per message, lower end
+             * @description Price per message, lower end
              */
             price_from: string;
             /**
              * Price To
-             * @description Provider's price per message, upper end
+             * @description Price per message, upper end
              */
             price_to: string;
             /**
@@ -14023,6 +14189,19 @@ export interface components {
         PaginatedResponse_ServiceOut_: {
             /** Items */
             items: components["schemas"]["ServiceOut"][];
+            /** Page */
+            page: number;
+            /** Pages */
+            pages: number;
+            /** Per Page */
+            per_page: number;
+            /** Total */
+            total: number;
+        };
+        /** PaginatedResponse[SmsLedgerOut] */
+        PaginatedResponse_SmsLedgerOut_: {
+            /** Items */
+            items: components["schemas"]["SmsLedgerOut"][];
             /** Page */
             page: number;
             /** Pages */
@@ -17452,6 +17631,95 @@ export interface components {
         SmartInsightsResponse: {
             /** Insights */
             insights: components["schemas"]["InsightData"][];
+        };
+        /** SmsCheckoutIn */
+        SmsCheckoutIn: {
+            /**
+             * Client Request Id
+             * @description A retry key made by the page; the same key gives the same session
+             */
+            client_request_id: string;
+            /**
+             * Pack
+             * @enum {string}
+             */
+            pack: "sms_300" | "sms_1000" | "sms_3000" | "sms_5000";
+        };
+        /** SmsCheckoutOut */
+        SmsCheckoutOut: {
+            /** Session Id */
+            session_id: string;
+            /** Url */
+            url: string;
+        };
+        /** SmsLedgerOut */
+        SmsLedgerOut: {
+            /** Amount */
+            amount?: string | null;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Currency */
+            currency?: string | null;
+            /** Id */
+            id: number;
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "purchase" | "gift" | "grant" | "spend" | "refund";
+            /**
+             * Parts
+             * @description Signed: a spend is negative
+             */
+            parts: number;
+        };
+        /** SmsPackOut */
+        SmsPackOut: {
+            /** Code */
+            code: string;
+            /** Currency */
+            currency: string;
+            /** Parts */
+            parts: number;
+            /**
+             * Price
+             * @description Final price, nothing is added to it
+             */
+            price: string;
+        };
+        /** SmsStateOut */
+        SmsStateOut: {
+            /** Checkout Available */
+            checkout_available: boolean;
+            /**
+             * Delivery Enabled
+             * @description false: this installation sends no SMS yet
+             */
+            delivery_enabled: boolean;
+            /**
+             * Full Level
+             * @description What the balance was right after the last top-up
+             */
+            full_level: number;
+            /**
+             * Low
+             * @description A fifth of full_level or less is left
+             */
+            low: boolean;
+            /**
+             * Own Account
+             * @description SMS leave through the salon's own account and spend no parts
+             */
+            own_account: boolean;
+            /** Packs */
+            packs: components["schemas"]["SmsPackOut"][];
+            /** Parts Left */
+            parts_left: number;
+            /** Spent 30D */
+            spent_30d: number;
         };
         /** SourceReportResponse */
         SourceReportResponse: {
@@ -24533,6 +24801,79 @@ export interface operations {
             };
         };
     };
+    get_message_routes_businesses_me_message_routes_get: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MessageRoutesOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    put_message_routes_businesses_me_message_routes_put: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["MessageRoutesIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MessageRoutesOut"];
+                };
+            };
+            /** @description WhatsApp chosen without a verified account (`channel_chain_account_missing`). */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     list_templates_businesses_me_message_templates_get: {
         parameters: {
             query?: never;
@@ -25724,6 +26065,120 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_sms_businesses_me_sms_get: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SmsStateOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    create_sms_checkout_businesses_me_sms_checkout_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SmsCheckoutIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SmsCheckoutOut"];
+                };
+            };
+            /** @description The key was used for another pack (`sms_checkout_request_conflict`). */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+            /** @description Pilot (`pilot_checkout_unavailable`), SMS not set up (`sms_unavailable`) or Stripe is not reachable. */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    get_sms_ledger_businesses_me_sms_ledger_get: {
+        parameters: {
+            query?: {
+                page?: number;
+                per_page?: number;
+            };
+            header?: {
+                "Accept-Language"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedResponse_SmsLedgerOut_"];
+                };
             };
             /** @description Validation Error */
             422: {
