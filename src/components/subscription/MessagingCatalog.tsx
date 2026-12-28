@@ -2,28 +2,25 @@ import { useQuery } from '@tanstack/react-query'
 import { Link } from 'react-router-dom'
 
 import api from '../../api/client'
+import { apiErrorStatus } from '../../api/errors'
 import type { Schema } from '../../api/types'
+import { useMessageRoutes, useSalonSms } from '../../hooks/useSalonSms'
 import { useTranslation } from '../../hooks/useTranslation'
-import type { TranslationKey } from '../../i18n/translations'
+import { useAuthStore } from '../../store/authStore'
 import LoadingSpinner from '../LoadingSpinner'
 import QueryError from '../QueryError'
+import MessageRoutes from './MessageRoutes'
+import { channelNames } from './messagingNames'
+import SmsPacks, { SmsPaymentNotice } from './SmsPacks'
 
 type Catalog = Schema<'MessagingCatalogOut'>
 type Channel = Schema<'MessageChannelOut'>
 
-const channelNames: Record<string, TranslationKey> = {
-  email: 'messaging.channel.email', telegram: 'messaging.channel.telegram',
-  whatsapp: 'messaging.channel.whatsapp', sms: 'messaging.channel.sms',
-}
-const kindNames: Record<string, TranslationKey> = {
-  booking_created: 'messaging.kind.booking_created', booking_reminder: 'messaging.kind.booking_reminder',
-  booking_changed: 'messaging.kind.booking_changed', booking_cancelled: 'messaging.kind.booking_cancelled',
-  waitlist_offer: 'messaging.kind.waitlist_offer', client_portal_login: 'messaging.kind.client_portal_login',
-  chat_reply: 'messaging.kind.chat_reply', campaign: 'messaging.kind.campaign',
-}
-const providerNames: Record<string, string> = { twilio: 'Twilio', bulkgate: 'BulkGate' }
+const providerNames: Record<string, string> = { twilio: 'Twilio' }
+const forbidden = (error: unknown) => apiErrorStatus(error) === 403
 
-// Messages are paid at cost, apart from the subscription: the catalog comes from the API (K1).
+// What Xtrix sends and what it costs (K1). The salon's owner also picks the channels here and buys SMS;
+// everyone else gets the catalog to read.
 export default function MessagingCatalog() {
   const { t, locale } = useTranslation()
   const catalog = useQuery<Catalog>({
@@ -31,6 +28,9 @@ export default function MessagingCatalog() {
     queryFn: async () => (await api.get<Catalog>('/offers/messaging')).data,
     staleTime: 10 * 60 * 1000,
   })
+  const owner = useAuthStore((state) => state.user?.role === 'business_owner')
+  const routes = useMessageRoutes(owner)
+  const { sms, payment } = useSalonSms(owner)
   if (catalog.isLoading) return <LoadingSpinner />
   if (catalog.isError || !catalog.data) return <QueryError retry={catalog.refetch} />
 
@@ -48,53 +48,41 @@ export default function MessagingCatalog() {
     return { key: `${cost.country}-${cost.purpose ?? ''}`, country: regions.of(cost.country) ?? cost.country, price }
   })
 
-  return <div className="grid gap-6">
-    <p className="text-sm text-gray-600 dark:text-gray-300">{t('messaging.intro')}</p>
+  const cardText = 'mt-3 text-sm text-[var(--workspace-muted)]'
+
+  return <div className="grid grid-cols-1 gap-6">
+    <p className="text-sm text-[var(--workspace-muted)]">{t('messaging.intro')}</p>
+    <SmsPaymentNotice payment={payment} />
+    {routes.isError && !forbidden(routes.error) && <QueryError retry={routes.refetch} />}
+    {routes.isLoading ? <LoadingSpinner /> : <MessageRoutes kinds={catalog.data.kinds} routes={routes.data} sms={sms.data} />}
+    {sms.data ? <SmsPacks sms={sms.data} />
+      : sms.isLoading ? <LoadingSpinner />
+        : sms.isError && !forbidden(sms.error) && <QueryError retry={sms.refetch} />}
     <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-      {catalog.data.channels.map((channel) => <article key={channel.channel}
-        className="flex min-w-0 flex-col rounded-2xl border border-gray-200 bg-white p-6 dark:border-gray-700 dark:bg-gray-900">
-        <h3 className="text-xl font-semibold text-gray-900 dark:text-white">{channelName(channel.channel)}</h3>
-        {channel.billing === 'included'
-          ? <p className="mt-3 text-sm text-gray-600 dark:text-gray-300">{t('messaging.included')}</p>
-          : <>
-            <p className="mt-3 text-sm text-gray-600 dark:text-gray-300">
-              {t('messaging.providerAccount').split('{provider}').join(providerNames[channel.provider ?? ''] ?? channel.provider ?? '')}
-            </p>
-            <p className="mt-3 text-sm font-medium text-gray-900 dark:text-white">{t('messaging.perMessage')}</p>
-            <ul className="mt-1 grid gap-1 text-sm text-gray-700 dark:text-gray-200">
-              {costLines(channel).map((line) => <li key={line.key}>{line.country}: {line.price}</li>)}
-            </ul>
-            {channel.provider_fee && <p className="mt-2 text-sm text-gray-600 dark:text-gray-300">
-              {t('messaging.providerFee').replace('{fee}', money(channel.provider_fee.price, channel.provider_fee.currency))}
-            </p>}
-            {channel.channel === 'whatsapp' && <p className="mt-2 text-[13px] text-gray-500 dark:text-gray-400">{t('messaging.whatsappWindow')}</p>}
-          </>}
+      {catalog.data.channels.map((channel) => <article key={channel.channel} className="ui-card flex min-w-0 flex-col p-5 sm:p-6">
+        <h2 className="text-lg font-semibold text-[var(--workspace-ink)]">{channelName(channel.channel)}</h2>
+        {channel.billing === 'included' && <p className={cardText}>{t('messaging.included')}</p>}
+        {channel.billing === 'prepaid_packs' && <p className={cardText}>{t('messaging.smsPacks')}</p>}
+        {channel.billing === 'provider_account' && channel.provider && <p className={cardText}>
+          {t('messaging.providerAccount').split('{provider}').join(providerNames[channel.provider] ?? channel.provider)}
+        </p>}
+        {costLines(channel).length > 0 && <>
+          <p className="mt-3 text-sm font-medium text-[var(--workspace-ink)]">
+            {t(channel.billing === 'prepaid_packs' ? 'messaging.perSms' : 'messaging.perMessage')}
+          </p>
+          <ul className="mt-1 grid gap-1 text-sm text-[var(--workspace-ink)]">
+            {costLines(channel).map((line) => <li key={line.key}>{line.country}: {line.price}</li>)}
+          </ul>
+        </>}
+        {channel.provider_fee && <p className="mt-2 text-sm text-[var(--workspace-muted)]">
+          {t('messaging.providerFee').replace('{fee}', money(channel.provider_fee.price, channel.provider_fee.currency))}
+        </p>}
+        {channel.channel === 'whatsapp' && <p className="mt-2 text-[13px] text-[var(--workspace-muted)]">{t('messaging.whatsappWindow')}</p>}
       </article>)}
     </div>
-    <section>
-      <h3 className="mb-3 text-lg font-semibold text-gray-900 dark:text-white">{t('messaging.kindsTitle')}</h3>
-      <div className="overflow-x-auto">
-        <table className="min-w-full text-left text-sm">
-          <thead><tr className="text-gray-500 dark:text-gray-400">
-            <th className="py-2 pr-4 font-medium">{t('messaging.kind')}</th>
-            <th className="py-2 pr-4 font-medium">{t('messaging.purpose')}</th>
-            <th className="py-2 font-medium">{t('messaging.channels')}</th>
-          </tr></thead>
-          <tbody>
-            {catalog.data.kinds.map((kind) => <tr key={kind.kind} className="border-t border-gray-200 dark:border-gray-700">
-              <td className="py-2 pr-4 text-gray-900 dark:text-white">{kindNames[kind.kind] ? t(kindNames[kind.kind]) : kind.kind}</td>
-              <td className="py-2 pr-4 text-gray-700 dark:text-gray-200">
-                {kind.purpose === 'marketing' ? t('messaging.purpose.marketing') : t('messaging.purpose.service')}
-              </td>
-              <td className="py-2 text-gray-700 dark:text-gray-200">{kind.channels.map(channelName).join(', ')}</td>
-            </tr>)}
-          </tbody>
-        </table>
-      </div>
-    </section>
-    <p className="text-sm text-gray-600 dark:text-gray-300">
+    <p className="text-sm text-[var(--workspace-muted)]">
       {t('messaging.howToBuy')}{' '}
-      <Link to="/app/business" className="font-medium text-[var(--workspace-accent)] underline">{t('messaging.howToBuyLink')}</Link>
+      <Link to="/app/business" className="font-medium text-[var(--workspace-accent)] underline underline-offset-4">{t('messaging.howToBuyLink')}</Link>
     </p>
   </div>
 }
