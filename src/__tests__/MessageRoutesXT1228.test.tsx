@@ -79,7 +79,11 @@ describe('choosing how each message is sent', () => {
   ])('says when the salon has its messages switched off: %o', async (settings, warned) => {
     show({ settings })
     await picker(/Visit reminder/)
-    if (!warned) return expect(screen.queryByRole('link', { name: 'Turn notifications on' })).not.toBeInTheDocument()
+    if (!warned) {
+      await waitFor(() => expect(api.get).toHaveBeenCalledWith('/businesses/me/notification-settings', expect.anything()))
+      expect(screen.queryByRole('link', { name: 'Turn notifications on' })).not.toBeInTheDocument()
+      return
+    }
     expect(await screen.findByRole('link', { name: 'Turn notifications on' })).toHaveAttribute('href', '/app/notifications')
     expect(screen.getByText(/nothing from this table is sent/)).toBeInTheDocument()
   })
