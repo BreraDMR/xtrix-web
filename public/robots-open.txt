@@ -4,6 +4,7 @@ Disallow: /app/
 Disallow: /dashboard
 Disallow: /embed/
 Disallow: /manage
+Disallow: /m$
 Disallow: /login
 Disallow: /register
 

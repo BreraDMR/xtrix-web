@@ -99,6 +99,8 @@ function App() {
         {/* the only address another site may frame (vercel.json) */}
         <Route path="/embed/booking/:slug" element={<EmbedContext.Provider value><BookingPage /></EmbedContext.Provider>} />
         <Route path="/manage" element={<ManageBookingPage />} />
+        {/* the same page for the short link in an SMS: /m#<token>, the token without a name */}
+        <Route path="/m" element={<ManageBookingPage />} />
         <Route path="/waitlist/offer" element={<WaitlistOfferPage />} />
         <Route path="/questionnaire" element={<PublicFeatureGate feature="forms"><QuestionnairePage /></PublicFeatureGate>} />
         <Route path="/payment/sandbox" element={<PublicFeatureGate feature="payments"><SandboxCheckout /></PublicFeatureGate>} />
