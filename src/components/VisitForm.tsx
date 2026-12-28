@@ -938,7 +938,6 @@ export default function VisitForm({ visitId, onSuccess, onCancel, initialDateSta
 
   return (
     <form onSubmit={handleSubmit} className="space-y-4">
-      {formError && !invalidField && <div role="alert"><FormError message={formError} /></div>}
       {draft && (
         <div role="status" className="rounded-lg bg-[var(--tint-blue)] p-3 text-sm text-[var(--tint-blue-ink)]">
           <p>{t('visits.draftFound').replace('{time}', new Date(draft.savedAt).toLocaleString([], { dateStyle: 'short', timeStyle: 'short' }))}</p>
@@ -948,8 +947,6 @@ export default function VisitForm({ visitId, onSuccess, onCancel, initialDateSta
           </div>
         </div>
       )}
-      {clientsFailed && <QueryError retry={loadClients} />}
-      {servicesFailed && <QueryError retry={loadServices} />}
       <div>
         {/* the label stays a direct child here: helpers and people look for the field next to it */}
         <label htmlFor={fid('client_id')} className={labelClass}>{t('visits.client')} *</label>
@@ -1578,6 +1575,11 @@ export default function VisitForm({ visitId, onSuccess, onCancel, initialDateSta
       {visitId && <VisitWork visitId={visitId} />}
 
       {visitId && <VisitHistory visitId={visitId} />}
+
+      {/* why it can't be saved sits by the button: the form is long and its top is off screen by then */}
+      {clientsFailed && <QueryError retry={loadClients} />}
+      {servicesFailed && <QueryError retry={loadServices} />}
+      {formError && !invalidField && <div role="alert"><FormError message={formError} /></div>}
 
       <div className="flex justify-end gap-3 border-t border-[var(--workspace-line)] pt-4">
         <Button variant="secondary" onClick={() => { clearVisitDraft(); onCancel() }}>
