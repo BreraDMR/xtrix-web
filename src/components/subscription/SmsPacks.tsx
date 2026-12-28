@@ -8,6 +8,7 @@ import { useTranslation } from '../../hooks/useTranslation'
 import type { TranslationKey } from '../../i18n/translations'
 import Button from '../../ui/Button'
 import Card from '../../ui/Card'
+import { formatPrice } from '../../utils/currency'
 import { SUPPORT_EMAIL } from '../../utils/support'
 import SmsHistory from './SmsHistory'
 
@@ -69,9 +70,6 @@ export default function SmsPacks({ sms }: { sms: SmsState }) {
   }
 
   const count = new Intl.NumberFormat(locale)
-  const money = (value: number, currency: string, digits: number) => new Intl.NumberFormat(locale, {
-    style: 'currency', currency, minimumFractionDigits: digits, maximumFractionDigits: 2,
-  }).format(value)
   const notice: { key: TranslationKey; tone: string } | null =
     sms.own_account ? { key: 'smsPacks.ownAccount', tone: 'bg-[var(--workspace-accent-soft)] text-[var(--workspace-accent-ink)]' }
       : sms.parts_left <= 0 && sms.full_level > 0 ? { key: 'smsPacks.empty', tone: 'bg-[var(--tint-red)] text-[var(--tint-red-ink)]' }
@@ -90,22 +88,22 @@ export default function SmsPacks({ sms }: { sms: SmsState }) {
         <dd className="mt-1 text-2xl font-semibold tabular-nums text-[var(--workspace-ink)]">{count.format(sms.spent_30d)}</dd>
       </div>
     </dl>
-    {notice && <p className={`mt-3 rounded-xl p-4 text-sm ${notice.tone}`}>{t(notice.key)}</p>}
-    {!sms.delivery_enabled && <p className="mt-3 text-sm text-[var(--workspace-muted)]">{t('smsPacks.deliveryOff')}</p>}
+    {notice && <p className={`mt-3 rounded-xl p-4 text-sm ${notice.tone}`}>{t(notice.key)}{notice.key === 'smsPacks.none' && sms.checkout_available && ` ${t('smsPacks.noneBuy')}`}</p>}
+    {!sms.delivery_enabled && sms.parts_left > 0 && <p className="mt-3 text-sm text-[var(--workspace-muted)]">{t('smsPacks.deliveryOff')}</p>}
 
     <h3 id="sms-packs" className="mt-6 scroll-mt-20 font-semibold text-[var(--workspace-ink)]">{t('smsPacks.title')}</h3>
     <p className="mt-1 text-sm text-[var(--workspace-muted)]">{t('smsPacks.forever')} {t('smsPacks.finalPrice')}</p>
     {!sms.checkout_available && <p id={reasonId} className="mt-3 text-sm text-[var(--tint-amber-ink)]">{t('smsPacks.closed')}</p>}
-    <ul className="mt-4 grid gap-3 min-[420px]:grid-cols-2 lg:grid-cols-4">
-      {sms.packs.map((pack) => <li key={pack.code} className="flex min-w-0 flex-col rounded-xl border border-[var(--workspace-line)] p-4">
+    <ul className="mt-4 grid grid-cols-2 gap-3 lg:grid-cols-4">
+      {sms.packs.map((pack) => <li key={pack.code} className="flex min-w-0 flex-col rounded-xl border border-[var(--workspace-line)] p-3 sm:p-4">
         <p className="font-semibold text-[var(--workspace-ink)]">{count.format(pack.parts)} SMS</p>
         <p className="mt-2 text-xl font-semibold tabular-nums text-[var(--workspace-ink)]">
-          {money(Number(pack.price), pack.currency, Number.isInteger(Number(pack.price)) ? 0 : 2)}
+          {formatPrice(Number(pack.price), pack.currency, locale)}
         </p>
         <p className="mb-4 mt-1 text-[13px] text-[var(--workspace-muted)]">
-          {t('smsPacks.each').replace('{price}', money(Number(pack.price) / pack.parts, pack.currency, 2))}
+          {t('smsPacks.each').replace('{price}', formatPrice(Number(pack.price) / pack.parts, pack.currency, locale, { min: 2 }))}
         </p>
-        <Button className="mt-auto w-full" disabled={!sms.checkout_available || buying !== null}
+        <Button className="mt-auto w-full px-2" disabled={!sms.checkout_available || buying !== null}
           aria-label={`${t('smsPacks.buy')} ${count.format(pack.parts)} SMS`}
           aria-describedby={sms.checkout_available ? undefined : reasonId}
           onClick={() => void buy(pack.code)}>

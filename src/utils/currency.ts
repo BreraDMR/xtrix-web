@@ -28,3 +28,10 @@ export function formatMoney(amount: number, code: string): string {
 export function getCurrencySymbol(currency: Currency = 'EUR'): string {
   return CURRENCY_SYMBOLS[currency]
 }
+
+// a price list: digits the way the language writes them, "Kč" rather than "CZK"; whole amounts go without ".00"
+export function formatPrice(amount: number, code: string, locale: string, { min = Number.isInteger(amount) ? 0 : 2, max = 2 } = {}): string {
+  return new Intl.NumberFormat(locale, {
+    style: 'currency', currency: code, currencyDisplay: 'narrowSymbol', minimumFractionDigits: min, maximumFractionDigits: max,
+  }).format(amount)
+}

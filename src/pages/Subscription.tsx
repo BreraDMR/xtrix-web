@@ -51,7 +51,7 @@ function PaidSubscription() {
   const section = tab === 'messaging' ? 'messaging' : 'plans'
   const switcher = <label className="mb-6 flex max-w-xs flex-col gap-2 text-sm font-medium text-[var(--workspace-ink)]">
     {t('subscription.section')}
-    <Select value={section} onChange={(event) => setTab(event.target.value)}>
+    <Select className="border-[var(--workspace-control)] bg-[var(--workspace-panel)]" value={section} onChange={(event) => setTab(event.target.value)}>
       <option value="plans">{t('subscription.plan')}</option>
       <option value="messaging">{t('messaging.tab')}</option>
     </Select>

@@ -7,6 +7,7 @@ import type { Schema } from '../../api/types'
 import { useMessageRoutes, useSalonSms } from '../../hooks/useSalonSms'
 import { useTranslation } from '../../hooks/useTranslation'
 import { useAuthStore } from '../../store/authStore'
+import { formatPrice } from '../../utils/currency'
 import LoadingSpinner from '../LoadingSpinner'
 import QueryError from '../QueryError'
 import MessageRoutes from './MessageRoutes'
@@ -34,11 +35,8 @@ export default function MessagingCatalog() {
   if (catalog.isLoading) return <LoadingSpinner />
   if (catalog.isError || !catalog.data) return <QueryError retry={catalog.refetch} />
 
-  const intlLocale = locale
-  const money = (value: string, currency: string) => new Intl.NumberFormat(intlLocale, {
-    style: 'currency', currency, minimumFractionDigits: 2, maximumFractionDigits: 4,
-  }).format(Number(value))
-  const regions = new Intl.DisplayNames([intlLocale], { type: 'region' })
+  const money = (value: string, currency: string) => formatPrice(Number(value), currency, locale, { min: 2, max: 4 })
+  const regions = new Intl.DisplayNames([locale], { type: 'region' })
   const channelName = (channel: string) => (channelNames[channel] ? t(channelNames[channel]) : channel)
 
   const costLines = (channel: Channel) => (channel.unit_costs ?? []).map((cost) => {

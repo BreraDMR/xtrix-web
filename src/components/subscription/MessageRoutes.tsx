@@ -65,8 +65,9 @@ export default function MessageRoutes({ kinds, routes, sms }: { kinds: Kind[]; r
 
   const kindName = (kind: string) => (kindNames[kind] ? t(kindNames[kind]) : kind)
   const channels = (kind: Kind) => kind.channels.map((channel) => t(channelNames[channel] ?? channel as TranslationKey)).join(', ')
-  const optionText = (option: Option) => {
-    const block = blockOf(option)
+  const optionText = (option: Option, picked: boolean) => {
+    // the picked one has its reason under the list: both together don't fit the closed box
+    const block = picked ? null : blockOf(option)
     return block ? `${t(routeName(option.route))} (${t(`messageRoutes.why.${block}`)})` : t(routeName(option.route))
   }
   const connect = <Link to="/app/business" className={linkClass}>{t('messageRoutes.connectWhatsapp')}</Link>
@@ -78,7 +79,8 @@ export default function MessageRoutes({ kinds, routes, sms }: { kinds: Kind[]; r
   const channelsCell = (kind: Kind, item?: Item) => {
     if (!item?.editable) return channels(kind)
     const block = blockOf(optionOf(item))
-    return <Select
+    return <><Select
+      className="text-ellipsis max-sm:px-3 max-sm:text-[13px]"
       aria-label={t('messageRoutes.for').replace('{kind}', kindName(item.kind))}
       aria-describedby={block ? `${id}-${block}` : undefined}
       value={chosen(item) ?? ''}
@@ -89,10 +91,12 @@ export default function MessageRoutes({ kinds, routes, sms }: { kinds: Kind[]; r
         // the server refuses WhatsApp without an account; SMS can be chosen first and bought later
         <option key={option.route} value={option.route}
           disabled={option.reason === 'whatsapp_not_connected' && option.route !== item.route}>
-          {optionText(option)}
+          {optionText(option, option.route === chosen(item))}
         </option>
       ))}
     </Select>
+    {block && <span className="mt-1 block text-[13px] text-[var(--tint-amber-ink)]">{t(`messageRoutes.why.${block}`)}</span>}
+    </>
   }
 
   // On a phone the rows turn into blocks, and display: block takes the table roles away, so they are spelled out.

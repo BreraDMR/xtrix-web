@@ -6,6 +6,7 @@ import type { Schema } from '../../api/types'
 import { useMyBusiness } from '../../hooks/useMyBusiness'
 import { SMS_LEDGER_KEY } from '../../hooks/useSalonSms'
 import { useTranslation } from '../../hooks/useTranslation'
+import { formatPrice } from '../../utils/currency'
 import LoadingSpinner from '../LoadingSpinner'
 import QueryError from '../QueryError'
 import TablePagination from '../TablePagination'
@@ -26,9 +27,6 @@ export default function SmsHistory() {
 
   const when = new Intl.DateTimeFormat(locale, { dateStyle: 'medium', timeStyle: 'short', timeZone })
   const signed = new Intl.NumberFormat(locale, { signDisplay: 'exceptZero' })
-  const money = (amount: string, currency: string) => new Intl.NumberFormat(locale, {
-    style: 'currency', currency, minimumFractionDigits: Number.isInteger(Number(amount)) ? 0 : 2, maximumFractionDigits: 2,
-  }).format(Number(amount))
 
   return <section className="mt-6">
     <h3 id={titleId} className="mb-2 font-semibold text-[var(--workspace-ink)]">{t('smsPacks.history')}</h3>
@@ -44,7 +42,7 @@ export default function SmsHistory() {
               </span>
               <span className="shrink-0 text-right tabular-nums">
                 <span className="block font-medium text-[var(--workspace-ink)]">{signed.format(row.parts)}</span>
-                {row.amount && row.currency && <span className="block text-[13px] text-[var(--workspace-muted)]">{money(row.amount, row.currency)}</span>}
+                {row.amount && row.currency && <span className="block text-[13px] text-[var(--workspace-muted)]">{formatPrice(Number(row.amount), row.currency, locale)}</span>}
               </span>
             </li>)}
           </ul>
