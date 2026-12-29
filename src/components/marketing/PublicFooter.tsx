@@ -6,7 +6,8 @@ import Modal from '../../ui/Modal'
 import Button from '../../ui/Button'
 import { LuFileText } from 'react-icons/lu'
 
-export default function PublicFooter() {
+// anchorsOn: the page that holds the sections of the menu, when this footer sits on another one (XT-1221)
+export default function PublicFooter({ anchorsOn = '' }: { anchorsOn?: string }) {
   const { t } = useTranslation()
   const [modalDocument, setModalDocument] = useState<'privacy' | 'terms' | null>(null)
   const { token, user } = useAuthStore()
@@ -27,7 +28,7 @@ export default function PublicFooter() {
           <nav aria-label={t('landing.footer.product')}>
             <h2 className="text-xs font-semibold text-[var(--workspace-ink)]">{t('landing.footer.product')}</h2>
             <ul className="mt-4 grid gap-3 text-sm text-[var(--workspace-muted)]">
-              {product.map(([href, label]) => <li key={href}><a href={href} className="hover:text-[var(--workspace-ink)]">{label}</a></li>)}
+              {product.map(([href, label]) => <li key={href}><a href={anchorsOn + href} className="hover:text-[var(--workspace-ink)]">{label}</a></li>)}
             </ul>
           </nav>
           <div>
