@@ -1,4 +1,4 @@
-// After `vite build`: saves / and /privacy as ready HTML (XT-1215). Bots that do not run JavaScript get
+// After `vite build`: saves the home page in each site language (/, /en, /ru - XT-1216) and /privacy as ready HTML (XT-1215). Bots that do not run JavaScript get
 // the words, prices and head tags; every other address gets dist/app.html, the empty app shell (vercel.json).
 // Prices come from the API now; if it does not answer, the build goes on and the page shows none.
 import { readFileSync, rmSync, writeFileSync } from 'node:fs'
@@ -23,7 +23,8 @@ async function offers() {
   }
 }
 
-const { PRERENDERED, fillShell, renderPage } = await import(resolve(ssr, 'render.js'))
+const { PRERENDERED, fillShell, loadSiteWords, renderPage } = await import(resolve(ssr, 'render.js'))
+await loadSiteWords()
 const shell = readFileSync(resolve(dist, 'index.html'), 'utf8')
 writeFileSync(resolve(dist, 'app.html'), shell)
 const catalog = await offers()

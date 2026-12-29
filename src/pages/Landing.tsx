@@ -1,7 +1,8 @@
-import { useRef, type CSSProperties } from 'react'
+import { useContext, useRef, type CSSProperties } from 'react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from '../hooks/useTranslation'
 import { usePageMeta } from '../hooks/usePageMeta'
+import { PageLocaleContext, SITE_ALTERNATES, SITE_LANGUAGES } from '../i18n/siteLanguages'
 import { useAuthStore } from '../store/authStore'
 import PublicHeader from '../components/marketing/PublicHeader'
 import HeroShowcase from '../components/marketing/HeroShowcase'
@@ -25,7 +26,12 @@ export default function Landing() {
   const isAuthenticated = !!token && !!user
   const page = useRef<HTMLDivElement>(null)
   useReveal(page)
-  usePageMeta({ title: `Xtrix — ${t('landing.hero.title')}`, description: t('landing.hero.subtitle'), path: '/' })
+  const pageLocale = useContext(PageLocaleContext)
+  const site = SITE_LANGUAGES.find(language => language.locale === pageLocale)
+  usePageMeta({
+    title: `Xtrix — ${t('landing.hero.title')}`, description: t('landing.hero.subtitle'), path: site?.path ?? '/',
+    alternates: site ? SITE_ALTERNATES : undefined,
+  })
   const kinds = t('landing.audience.kinds').split(' · ')
   const stats = [
     [t('landing.stats.trial_value'), t('landing.stats.trial_label')],

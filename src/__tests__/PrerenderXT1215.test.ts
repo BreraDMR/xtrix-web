@@ -1,8 +1,8 @@
 // @vitest-environment node
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
-import { describe, expect, it } from 'vitest'
-import { fillShell, renderPage } from '../prerender/render'
+import { beforeAll, describe, expect, it } from 'vitest'
+import { fillShell, loadSiteWords, renderPage } from '../prerender/render'
 import { translate } from '../i18n/runtime'
 import type { OfferCatalogOut } from '../api/types'
 import type { TranslationKey } from '../i18n/translations'
@@ -22,9 +22,12 @@ const catalog = {
 } as unknown as OfferCatalogOut
 const SHELL = '<!doctype html><html lang="en"><head><title>Xtrix</title><script src="/boot.js"></script></head><body><div id="root"></div></body></html>'
 
+// the English home page is /en since XT-1216; / is Czech
+beforeAll(loadSiteWords)
+
 describe('ready HTML of the public pages', () => {
   it('the home page carries the title, the sections, every question with its answer and the prices', () => {
-    const page = text(renderPage('/', catalog).html)
+    const page = text(renderPage('/en', catalog).html)
     for (const key of ['landing.hero.title', 'landing.hero.subtitle', 'landing.pricing.title', 'landing.faq.title'] as TranslationKey[]) {
       expect(page, key).toContain(en(key))
     }
@@ -37,7 +40,7 @@ describe('ready HTML of the public pages', () => {
   })
 
   it('without an answer from the API the build goes on and shows no prices', () => {
-    const page = text(renderPage('/', null).html)
+    const page = text(renderPage('/en', null).html)
     expect(page).toContain(en('landing.pricing.loading'))
     expect(page).not.toMatch(/CZK\s?200/)
   })
@@ -52,9 +55,9 @@ describe('ready HTML of the public pages', () => {
   })
 
   it('the home page meta is escaped and says what the page is', () => {
-    const html = fillShell(SHELL, '/', renderPage('/', catalog))
+    const html = fillShell(SHELL, '/en', renderPage('/en', catalog))
     expect(html).toContain(`<title>Xtrix — ${en('landing.hero.title').replace(/&/g, '&amp;')}</title>`)
-    expect(html).toContain('<link rel="canonical" href="https://xtrix.cz/">')
+    expect(html).toContain('<link rel="canonical" href="https://xtrix.cz/en">')
     expect(html.indexOf('<div id="root"><')).toBeGreaterThan(0)
   })
 })
@@ -107,19 +110,19 @@ describe('boot script: no flash for whoever is not the ready page', () => {
     return classes
   }
 
-  it('a guest in English sees the ready page at once', () => {
+  it('a guest sees the ready page at once, whatever language they read: the address decides it (XT-1216)', () => {
     expect([...run({})]).toEqual(['js'])
     expect([...run({ stored: { app_locale: 'en' }, language: 'cs-CZ' })]).toEqual(['js'])
+    expect([...run({ stored: { app_locale: 'ru' } })]).toEqual(['js'])
+    expect([...run({ language: 'cs-CZ' })]).toEqual(['js'])
   })
 
   it.each([
-    ['another saved language', { stored: { app_locale: 'ru' } }],
-    ['another browser language', { language: 'cs-CZ' }],
     ['a signed-in user', { stored: { auth_token: 'x' } }],
     ['a dark theme', { stored: { theme: 'dark' } }],
     ['a system dark theme', { stored: { theme: 'system' }, dark: true }],
     ['another address served this HTML', { path: '/app' }],
-  ])('%s waits for the app instead of seeing the English guest page', (_, options) => {
+  ])('%s waits for the app instead of seeing the guest page', (_, options) => {
     expect(run(options).has('pr-wait')).toBe(true)
   })
 
