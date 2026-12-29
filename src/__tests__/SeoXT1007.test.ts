@@ -50,7 +50,7 @@ describe('closed now, ready to open', () => {
   it('/price goes to its own password-protected page, not the app', () => {
     expect(rewrite('xtrix.cz', '/price')).toBe('https://price.xtrix.cz/price')
     expect(rewrite('xtrix.cz', '/price/app.js')).toBe('https://price.xtrix.cz/price/app.js')
-    expect(rewrite('xtrix.cz', '/prices')).toBe('/index.html')
+    expect(rewrite('xtrix.cz', '/prices')).toBe('/app.html')
   })
 
   it('robots.txt and sitemap.xml are real files, not the app', () => {
@@ -60,7 +60,7 @@ describe('closed now, ready to open', () => {
     for (const path of ['/app/', '/dashboard', '/embed/']) expect(open).toContain(`Disallow: ${path}`)
     expect(existsSync(resolve(root, 'public/robots.txt'))).toBe(false) // a static file would win over the host rewrite
     expect(vercel.rewrites.findIndex(rule => rule.source === '/robots.txt'))
-      .toBeLessThan(vercel.rewrites.findIndex(rule => rule.destination === '/index.html'))
+      .toBeLessThan(vercel.rewrites.findIndex(rule => rule.destination === '/app.html'))
     const locs = [...readFileSync(resolve(root, 'public/sitemap.xml'), 'utf8').matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1])
     expect(locs).toEqual(PUBLIC_PAGES.map(path => `https://xtrix.cz${path === '/' ? '/' : path}`))
   })

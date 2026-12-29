@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { createContext, useContext, useEffect } from 'react'
 
 // Public pages (XT-1007): title, description and canonical address on the production domain.
 export const SITE_ORIGIN = 'https://xtrix.cz'
@@ -11,7 +11,13 @@ function headTag<T extends HTMLElement>(selector: string, create: () => T): T {
   return tag
 }
 
-export function usePageMeta({ title, description, path }: { title: string; description: string; path: string }) {
+export type PageMeta = { title: string; description: string; path: string }
+
+// set only while the page is saved as ready HTML at build time (src/prerender): effects do not run there
+export const PageMetaCollector = createContext<((meta: PageMeta) => void) | null>(null)
+
+export function usePageMeta({ title, description, path }: PageMeta) {
+  useContext(PageMetaCollector)?.({ title, description, path })
   useEffect(() => {
     document.title = title
     headTag('meta[name="description"]', () => Object.assign(document.createElement('meta'), { name: 'description' }))
