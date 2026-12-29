@@ -1,11 +1,14 @@
-import type { CSSProperties } from 'react'
+import { useContext, type CSSProperties } from 'react'
+import { Link } from 'react-router-dom'
 import type { IconType } from 'react-icons'
 import {
   LuActivity, LuBrain, LuBriefcase, LuCamera, LuCar, LuDumbbell, LuGraduationCap, LuPawPrint, LuPenTool,
-  LuScissors, LuStethoscope, LuWrench,
+  LuChevronRight, LuScissors, LuStethoscope, LuWrench,
 } from 'react-icons/lu'
 import { useTranslation } from '../../hooks/useTranslation'
 import type { TranslationKey } from '../../i18n/translations'
+import { PageLocaleContext } from '../../i18n/siteLanguages'
+import { INDUSTRY_LOCALE, INDUSTRY_PAGES } from '../../marketing/industryPages'
 
 type Tone = 'purple' | 'pink' | 'blue' | 'green' | 'amber'
 
@@ -28,6 +31,8 @@ const industries: { key: string; icon: IconType; tone: Tone }[] = [
 export default function Industries() {
   const { t } = useTranslation()
   const key = (name: string) => `landing.industries.${name}` as TranslationKey
+  // the pages of single fields are Czech (XT-1221): only the Czech home links to them
+  const pages = useContext(PageLocaleContext) === INDUSTRY_LOCALE ? INDUSTRY_PAGES : []
 
   return (
     <section id="industries" className="scroll-mt-20 py-20 sm:py-28">
@@ -39,8 +44,9 @@ export default function Industries() {
         </div>
 
         <ul className="mt-12 grid gap-4 sm:mt-16 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3 xl:grid-cols-4">
-          {industries.map(({ key: name, icon: Icon, tone }, index) => (
-            <li key={name} data-reveal style={{ '--d': index % 4 } as CSSProperties} className="lp-card flex flex-col p-6">
+          {industries.map(({ key: name, icon: Icon, tone }, index) => {
+            const page = pages.find(industry => industry.field === name)
+            return <li key={name} data-reveal style={{ '--d': index % 4 } as CSSProperties} className="lp-card flex flex-col p-6">
               <span className="lp-icon" aria-hidden="true"><Icon /></span>
               <h3 className="mt-5 text-lg font-semibold tracking-tight">{t(key(`${name}_title`))}</h3>
               <p className="mt-2 flex-1 text-[14.5px] leading-relaxed text-[var(--workspace-muted)]">{t(key(`${name}_desc`))}</p>
@@ -48,8 +54,11 @@ export default function Industries() {
                 <span className="sr-only">{t('landing.preview.sampleNotice')}: </span>
                 <b className="!whitespace-normal">{t(key(`${name}_example`))}</b>
               </p>
+              {page && <Link to={page.path} className="mt-4 inline-flex items-center text-[14px] font-medium text-[var(--workspace-accent)] hover:underline">
+                {page.h1}<LuChevronRight className="h-4 w-4" aria-hidden="true" />
+              </Link>}
             </li>
-          ))}
+          })}
         </ul>
 
         <div data-reveal className="mt-14 text-center">
