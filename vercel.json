@@ -18,6 +18,14 @@
       "destination": "https://price.xtrix.cz/price/app.js"
     },
     {
+      "source": "/en",
+      "destination": "/en.html"
+    },
+    {
+      "source": "/ru",
+      "destination": "/ru.html"
+    },
+    {
       "source": "/privacy",
       "destination": "/privacy.html"
     },
@@ -43,7 +51,7 @@
       ]
     },
     {
-      "source": "/((?!$|privacy$|robots\\.txt$|sitemap\\.xml$).*)",
+      "source": "/((?!$|en$|ru$|privacy$|robots\\.txt$|sitemap\\.xml$).*)",
       "headers": [
         {
           "key": "X-Robots-Tag",
