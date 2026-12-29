@@ -54,6 +54,9 @@ export default function PublicHeader() {
   return (
     <header data-scrolled={scrolled} className={`sticky top-0 z-30 border-b border-[var(--workspace-hairline)] bg-[color-mix(in_srgb,var(--workspace-panel)_76%,transparent)] backdrop-blur-xl backdrop-saturate-150 transition-shadow duration-300 ${scrolled ? 'shadow-[0_8px_24px_-16px_rgba(91,33,182,.25)]' : ''}`}>
       <span className="lp-progress" aria-hidden="true" />
+      {hint && <div className="border-b border-[var(--workspace-line)] px-5 py-1.5 text-center text-[13px]">
+        <Link to={hint.path} hrefLang={hint.lang} lang={hint.lang} className="font-medium text-[var(--workspace-accent)] hover:underline">{hint.text}</Link>
+      </div>}
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-3 sm:px-8">
         <div className="flex min-w-0 items-center gap-10">
           <Link to={home} className="group flex shrink-0 items-center gap-2.5" aria-label="Xtrix">
@@ -66,7 +69,6 @@ export default function PublicHeader() {
           </nav>
         </div>
         <div className="flex shrink-0 items-center gap-2 sm:gap-3">
-          {hint && <Link to={hint.path} hrefLang={hint.lang} lang={hint.lang} className="hidden text-[13px] font-medium text-[var(--workspace-accent)] hover:underline sm:inline">{hint.text}</Link>}
           <LanguageSwitcher />
           <div className="hidden items-center gap-2 lg:flex">{accounts}</div>
           <button ref={menuButton} type="button" onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
