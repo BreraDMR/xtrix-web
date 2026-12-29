@@ -1,7 +1,10 @@
-import { useState, useEffect, useRef } from 'react'
+import { useState, useEffect, useRef, useContext } from 'react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from '../../hooks/useTranslation'
 import { useAuthStore } from '../../store/authStore'
+import { useLocaleStore } from '../../store/localeStore'
+import { translate } from '../../i18n/runtime'
+import { PageLocaleContext, SITE_LANGUAGES } from '../../i18n/siteLanguages'
 import LanguageSwitcher from '../LanguageSwitcher'
 import { useScrolled } from './useMotion'
 import { LuMenu, LuX } from 'react-icons/lu'
@@ -13,6 +16,16 @@ export default function PublicHeader() {
   const menuButton = useRef<HTMLButtonElement>(null)
   const isAuthenticated = !!token && !!user
   const scrolled = useScrolled()
+  const pageLocale = useContext(PageLocaleContext)
+  const home = SITE_LANGUAGES.find(language => language.locale === pageLocale)?.path ?? '/'
+  // XT-1216: the address decides the language; whoever reads another one (saved or the browser's) gets a quiet
+  // link to their version. Only in the browser: the ready HTML is the same for everyone.
+  const preferred = useLocaleStore(state => state.locale)
+  const [hint, setHint] = useState<{ path: string; text: string; lang: string } | null>(null)
+  useEffect(() => {
+    const own = pageLocale && preferred !== pageLocale ? SITE_LANGUAGES.find(language => language.locale === preferred) : undefined
+    setHint(own ? { path: own.path, text: translate('landing.lang_hint', own.locale) ?? own.label, lang: own.locale } : null)
+  }, [pageLocale, preferred])
 
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
@@ -43,7 +56,7 @@ export default function PublicHeader() {
       <span className="lp-progress" aria-hidden="true" />
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-3 sm:px-8">
         <div className="flex min-w-0 items-center gap-10">
-          <Link to="/" className="group flex shrink-0 items-center gap-2.5" aria-label="Xtrix">
+          <Link to={home} className="group flex shrink-0 items-center gap-2.5" aria-label="Xtrix">
             <span className="crm-logo h-8 w-8 text-[17px] transition-transform duration-500 group-hover:-rotate-6 group-hover:scale-105" aria-hidden="true">X</span>
             <span className="text-xl font-semibold tracking-tight">Xtrix</span>
           </Link>
@@ -53,6 +66,7 @@ export default function PublicHeader() {
           </nav>
         </div>
         <div className="flex shrink-0 items-center gap-2 sm:gap-3">
+          {hint && <Link to={hint.path} hrefLang={hint.lang} lang={hint.lang} className="hidden text-[13px] font-medium text-[var(--workspace-accent)] hover:underline sm:inline">{hint.text}</Link>}
           <LanguageSwitcher />
           <div className="hidden items-center gap-2 lg:flex">{accounts}</div>
           <button ref={menuButton} type="button" onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
