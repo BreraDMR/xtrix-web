@@ -109,3 +109,6 @@ select option {
   background-color: var(--workspace-panel);
   color: var(--workspace-ink);
 }
+
+/* public/boot.js: the ready HTML of a public page does not fit this visitor, wait for the app (XT-1215) */
+.pr-wait #root { visibility: hidden; }

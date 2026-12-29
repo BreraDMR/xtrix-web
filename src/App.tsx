@@ -3,6 +3,8 @@ import { BrowserRouter, Navigate, Routes, Route } from 'react-router-dom'
 import { useTheme } from './hooks/useTheme'
 import PrivateRoute from './components/PrivateRoute'
 import Landing from './pages/Landing'
+// in the first bundle like Landing: its ready HTML is on screen, a loading state would flash over it (XT-1215)
+import Privacy from './pages/Privacy'
 import Login from './pages/Login'
 import { useAuthStore } from './store/authStore'
 import NotFound from './pages/NotFound'
@@ -48,7 +50,6 @@ const AuditLog = lazy(() => import('./pages/AuditLog'))
 const PlatformStats = lazy(() => import('./pages/PlatformStats'))
 const PlatformShell = lazy(() => import('./components/platform/PlatformShell'))
 const ImportWizard = lazy(() => import('./components/import/ImportWizard'))
-const Privacy = lazy(() => import('./pages/Privacy'))
 const Unsubscribe = lazy(() => import('./pages/Unsubscribe'))
 const ReviewPage = lazy(() => import('./pages/ReviewPage'))
 const BookingPage = lazy(() => import('./pages/booking/BookingPage'))
