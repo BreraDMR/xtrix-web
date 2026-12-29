@@ -2527,6 +2527,7 @@ export type TranslationKey =
   | 'landing.stats.booking_label'
   | 'landing.stats.lang_value'
   | 'landing.stats.lang_label'
+  | 'landing.lang_hint'
   | 'landing.stats.devices_value'
   | 'landing.stats.devices_label'
   | 'landing.features.eyebrow'
@@ -9285,8 +9286,9 @@ const translations: Record<TranslationKey, Record<Locale, string>> = {
   'landing.stats.trial_label': {"en":"free trial of CRM and AI, no card","ru":"бесплатно CRM и ИИ, без карты","cs":"zdarma CRM a AI, bez karty", "pl": "bezpłatny okres próbny CRM i AI, bez karty", "de": "kostenlose Testphase für CRM und KI, ohne Karte"},
   'landing.stats.booking_value': {"en":"24/7","ru":"24/7","cs":"24/7", "pl": "24/7", "de": "24/7"},
   'landing.stats.booking_label': {"en":"online booking for your clients","ru":"онлайн-запись для ваших клиентов","cs":"online rezervace pro vaše klienty", "pl": "rezerwacje online dla Twoich klientów", "de": "Online-Buchung für Ihre Kunden"},
-  'landing.stats.lang_value': {"en":"3 languages","ru":"3 языка","cs":"3 jazyky", "pl": "3 języki", "de": "3 Sprachen"},
-  'landing.stats.lang_label': {"en":"Czech, Russian and English","ru":"чешский, русский и английский","cs":"čeština, ruština a angličtina", "pl": "czeski, rosyjski i angielski", "de": "Tschechisch, Russisch und Englisch"},
+  'landing.stats.lang_value': {"en":"5 languages","ru":"5 языков","cs":"5 jazyků", "pl": "5 języków", "de": "5 Sprachen"},
+  'landing.stats.lang_label': {"en":"Czech, English, Russian, Polish and German","ru":"чешский, английский, русский, польский и немецкий","cs":"čeština, angličtina, ruština, polština a němčina", "pl": "czeski, angielski, rosyjski, polski i niemiecki", "de": "Tschechisch, Englisch, Russisch, Polnisch und Deutsch"},
+  'landing.lang_hint': {"en":"This site in English","ru":"Сайт на русском","cs":"Web v češtině", "pl": "Strona po polsku", "de": "Die Website auf Deutsch"},
   'landing.stats.devices_value': {"en":"1 workspace","ru":"1 пространство","cs":"1 prostor", "pl": "1 przestrzeń", "de": "1 Arbeitsbereich"},
   'landing.stats.devices_label': {"en":"on your phone and computer","ru":"на телефоне и компьютере","cs":"v mobilu i na počítači", "pl": "w telefonie i na komputerze", "de": "auf Smartphone und Computer"},
   'landing.features.eyebrow': {"en":"Everything in one place","ru":"Всё в одном месте","cs":"Vše na jednom místě", "pl": "Wszystko w jednym miejscu", "de": "Alles an einem Ort"},
