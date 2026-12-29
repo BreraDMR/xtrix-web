@@ -10,7 +10,8 @@ type Condition = { type: string; value?: string }
 type Rule = { source: string; has?: Condition[]; missing?: Condition[]; headers?: { key: string; value: string }[]; destination?: string }
 const root = resolve(__dirname, '..', '..')
 const vercel = JSON.parse(readFileSync(resolve(root, 'vercel.json'), 'utf8')) as { headers: Rule[]; rewrites: Rule[] }
-const PUBLIC_PAGES = ['/', '/privacy']
+// the language versions of the home page (XT-1216) are public pages too
+const PUBLIC_PAGES = ['/', '/en', '/ru', '/privacy']
 const PRIVATE = ['/app', '/app/clients/5', '/dashboard', '/login', '/register', '/manage', '/visitor/visits',
   '/questionnaire', '/review', '/unsubscribe', '/client/portal', '/payment/return', '/gift/return', '/embed/booking/x',
   '/booking/linia', '/waitlist/offer']
