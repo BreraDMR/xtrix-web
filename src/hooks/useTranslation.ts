@@ -1,9 +1,13 @@
+import { useContext } from 'react'
 import { useLocaleStore, type Locale } from '../store/localeStore'
+import { PageLocaleContext } from '../i18n/siteLanguages'
 import type { TranslationKey } from '../i18n/translations'
 import { translate } from '../i18n/runtime'
 
 export function useTranslation() {
-  const locale = useLocaleStore((state) => state.locale)
+  const saved = useLocaleStore((state) => state.locale)
+  // a page of the public site speaks the language of its address (XT-1216)
+  const locale = useContext(PageLocaleContext) ?? saved
 
   const t = (key: TranslationKey, fallback?: string): string => {
     return translate(key, locale) || fallback || key

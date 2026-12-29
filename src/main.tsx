@@ -12,6 +12,7 @@ import { bindSessionCache } from './api/sessionCache'
 import { bindVisitorCache } from './api/visitorClient'
 import { loadLocale } from './i18n/runtime'
 import { useLocaleStore } from './store/localeStore'
+import { siteLanguageAt } from './i18n/siteLanguages'
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -37,7 +38,10 @@ const render = () => ReactDOM.createRoot(document.getElementById('root')!).rende
   </React.StrictMode>,
 )
 
-// the chosen language's words before the first screen; if they can't load, English is in the bundle
-loadLocale(useLocaleStore.getState().locale).catch(() => undefined).finally(render)
+// the chosen language's words before the first screen, and the language of a site address (XT-1216);
+// if they can't load, English is in the bundle
+const site = siteLanguageAt(location.pathname)
+Promise.all([useLocaleStore.getState().locale, ...(site ? [site.locale] : [])].map(locale => loadLocale(locale).catch(() => undefined)))
+  .finally(render)
 
 
