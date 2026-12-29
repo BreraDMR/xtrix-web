@@ -13,6 +13,7 @@ import { bindVisitorCache } from './api/visitorClient'
 import { loadLocale } from './i18n/runtime'
 import { useLocaleStore } from './store/localeStore'
 import { siteLanguageAt } from './i18n/siteLanguages'
+import { INDUSTRY_LOCALE, industryAt } from './marketing/industryPages'
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -40,8 +41,9 @@ const render = () => ReactDOM.createRoot(document.getElementById('root')!).rende
 
 // the chosen language's words before the first screen, and the language of a site address (XT-1216);
 // if they can't load, English is in the bundle
-const site = siteLanguageAt(location.pathname)
-Promise.all([useLocaleStore.getState().locale, ...(site ? [site.locale] : [])].map(locale => loadLocale(locale).catch(() => undefined)))
+// and of a page for one field (XT-1221)
+const site = siteLanguageAt(location.pathname)?.locale ?? (industryAt(location.pathname) ? INDUSTRY_LOCALE : undefined)
+Promise.all([useLocaleStore.getState().locale, ...(site ? [site] : [])].map(locale => loadLocale(locale).catch(() => undefined)))
   .finally(render)
 
 

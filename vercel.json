@@ -30,6 +30,10 @@
       "destination": "/privacy.html"
     },
     {
+      "source": "/rezervacni-system-pro-salony",
+      "destination": "/rezervacni-system-pro-salony.html"
+    },
+    {
       "source": "/(.*)",
       "destination": "/app.html"
     }
@@ -51,7 +55,7 @@
       ]
     },
     {
-      "source": "/((?!$|en$|ru$|privacy$|robots\\.txt$|sitemap\\.xml$).*)",
+      "source": "/((?!$|en$|ru$|privacy$|rezervacni-system-pro-salony$|robots\\.txt$|sitemap\\.xml$).*)",
       "headers": [
         {
           "key": "X-Robots-Tag",

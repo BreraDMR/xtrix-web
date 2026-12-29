@@ -5,6 +5,9 @@ import PrivateRoute from './components/PrivateRoute'
 import Landing from './pages/Landing'
 import SiteLanguage from './components/marketing/SiteLanguage'
 import { SITE_LANGUAGES } from './i18n/siteLanguages'
+import { INDUSTRY_LOCALE, INDUSTRY_PAGES } from './marketing/industryPages'
+// in the first bundle like Landing: its ready HTML is on screen (XT-1221)
+import IndustryPage from './pages/IndustryPage'
 // in the first bundle like Landing: its ready HTML is on screen, a loading state would flash over it (XT-1215)
 import Privacy from './pages/Privacy'
 import Login from './pages/Login'
@@ -96,6 +99,10 @@ function App() {
         {/* one address per language of the site, / is Czech (XT-1216) */}
         {SITE_LANGUAGES.map(({ locale, path }) => (
           <Route key={path} path={path} element={<SiteLanguage key={locale} locale={locale}><Landing /></SiteLanguage>} />
+        ))}
+        {/* a Czech page for each field people search for (XT-1221) */}
+        {INDUSTRY_PAGES.map(industry => (
+          <Route key={industry.path} path={industry.path} element={<SiteLanguage key={industry.path} locale={INDUSTRY_LOCALE}><IndustryPage industry={industry} /></SiteLanguage>} />
         ))}
         <Route path="/login" element={<Login />} />
         <Route path="/forgot-password" element={<PublicFeatureGate feature="email"><ForgotPassword /></PublicFeatureGate>} />

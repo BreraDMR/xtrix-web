@@ -9,7 +9,8 @@ import LanguageSwitcher from '../LanguageSwitcher'
 import { useScrolled } from './useMotion'
 import { LuMenu, LuX } from 'react-icons/lu'
 
-export default function PublicHeader() {
+// anchorsOn: the page that holds the sections of the menu, when this header sits on another one (XT-1221)
+export default function PublicHeader({ anchorsOn = '' }: { anchorsOn?: string }) {
   const { t } = useTranslation()
   const { token, user } = useAuthStore()
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
@@ -64,7 +65,7 @@ export default function PublicHeader() {
             <span className="text-xl font-semibold tracking-tight">Xtrix</span>
           </Link>
           <nav className="hidden items-center gap-7 text-[13px] text-[var(--workspace-muted)] lg:flex">
-            {links.map(link => <a key={link.href} href={link.href} className="relative py-2 transition-colors after:absolute after:inset-x-0 after:bottom-1 after:h-px after:origin-left after:scale-x-0 after:bg-current after:transition-transform after:duration-300 hover:text-[var(--workspace-ink)] hover:after:scale-x-100">{link.label}</a>)}
+            {links.map(link => <a key={link.href} href={anchorsOn + link.href} className="relative py-2 transition-colors after:absolute after:inset-x-0 after:bottom-1 after:h-px after:origin-left after:scale-x-0 after:bg-current after:transition-transform after:duration-300 hover:text-[var(--workspace-ink)] hover:after:scale-x-100">{link.label}</a>)}
             <Link to="/visitor/visits" className="py-2 transition-colors hover:text-[var(--workspace-ink)]">{t('landing.nav.clientCabinet')}</Link>
           </nav>
         </div>
@@ -80,7 +81,7 @@ export default function PublicHeader() {
       </div>
       {mobileMenuOpen && <div id="landing-mobile-navigation" className="lp-swap border-t border-[var(--workspace-line)] px-5 py-4 lg:hidden">
         <nav className="grid grid-cols-2 gap-2 text-sm text-[var(--workspace-muted)]">
-          {links.map(link => <a key={link.href} href={link.href} onClick={() => setMobileMenuOpen(false)} className="py-2 hover:text-[var(--workspace-accent)]">{link.label}</a>)}
+          {links.map(link => <a key={link.href} href={anchorsOn + link.href} onClick={() => setMobileMenuOpen(false)} className="py-2 hover:text-[var(--workspace-accent)]">{link.label}</a>)}
           <Link to="/visitor/visits" onClick={() => setMobileMenuOpen(false)} className="py-2 hover:text-[var(--workspace-accent)]">{t('landing.nav.clientCabinet')}</Link>
         </nav>
         <div className="mt-4 flex flex-wrap gap-2 border-t border-[var(--workspace-line)] pt-4">{accounts}</div>

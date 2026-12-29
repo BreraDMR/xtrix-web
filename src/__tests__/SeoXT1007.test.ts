@@ -2,6 +2,7 @@
 import { existsSync, readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
+import { INDUSTRY_PAGES } from '../marketing/industryPages'
 
 // XT-1007: ready for search engines while still closed. One vercel.json serves production and staging:
 // staging (and every host that is not xtrix.cz) is closed always; private pages are never indexed;
@@ -10,8 +11,8 @@ type Condition = { type: string; value?: string }
 type Rule = { source: string; has?: Condition[]; missing?: Condition[]; headers?: { key: string; value: string }[]; destination?: string }
 const root = resolve(__dirname, '..', '..')
 const vercel = JSON.parse(readFileSync(resolve(root, 'vercel.json'), 'utf8')) as { headers: Rule[]; rewrites: Rule[] }
-// the language versions of the home page (XT-1216) are public pages too
-const PUBLIC_PAGES = ['/', '/en', '/ru', '/privacy']
+// the language versions of the home page (XT-1216) and the pages of single fields (XT-1221) are public pages too
+const PUBLIC_PAGES = ['/', '/en', '/ru', ...INDUSTRY_PAGES.map(industry => industry.path), '/privacy']
 const PRIVATE = ['/app', '/app/clients/5', '/dashboard', '/login', '/register', '/manage', '/visitor/visits',
   '/questionnaire', '/review', '/unsubscribe', '/client/portal', '/payment/return', '/gift/return', '/embed/booking/x',
   '/booking/linia', '/waitlist/offer']
