@@ -18,6 +18,14 @@
       "destination": "https://price.xtrix.cz/price/app.js"
     },
     {
+      "source": "/portfolio",
+      "destination": "https://portfolio.xtrix.cz/portfolio"
+    },
+    {
+      "source": "/portfolio/(.*)",
+      "destination": "https://portfolio.xtrix.cz/portfolio/$1"
+    },
+    {
       "source": "/(.*)",
       "destination": "/index.html"
     }

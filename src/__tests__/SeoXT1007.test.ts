@@ -53,6 +53,14 @@ describe('closed now, ready to open', () => {
     expect(rewrite('xtrix.cz', '/prices')).toBe('/index.html')
   })
 
+  it('/portfolio goes to its own password-protected page, pictures included', () => {
+    expect(rewrite('xtrix.cz', '/portfolio')).toBe('https://portfolio.xtrix.cz/portfolio')
+    expect(rewrite('xtrix.cz', '/portfolio/')).toBe('https://portfolio.xtrix.cz/portfolio/$1')
+    expect(rewrite('xtrix.cz', '/portfolio/app.js')).toBe('https://portfolio.xtrix.cz/portfolio/$1')
+    expect(rewrite('xtrix.cz', '/portfolio/img/11-nodra/01-storefront-home.jpg')).toBe('https://portfolio.xtrix.cz/portfolio/$1')
+    expect(rewrite('xtrix.cz', '/portfolios')).toBe('/index.html')
+  })
+
   it('robots.txt and sitemap.xml are real files, not the app', () => {
     expect(readFileSync(resolve(root, 'public/robots-closed.txt'), 'utf8')).toMatch(/User-agent: \*\s+Disallow: \/\s*$/)
     const open = readFileSync(resolve(root, 'public/robots-open.txt'), 'utf8')
