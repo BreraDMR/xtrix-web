@@ -4,12 +4,13 @@ import { resolve } from 'node:path'
 import { beforeAll, describe, expect, it } from 'vitest'
 import * as prerender from '../prerender/render'
 import { INDUSTRY_PAGES } from '../marketing/industryPages'
+import { translate } from '../i18n/runtime'
 
 // XT-1221: a Czech page for each field the search engines are asked about ("rezervační systém pro salon" ...),
 // saved as ready HTML with its own title, description and canonical, linked from the industries of the Czech home.
 const root = resolve(__dirname, '..', '..')
 const SHELL = '<!doctype html><html lang="en"><head><title>Xtrix</title><script src="/boot.js"></script></head><body><div id="root"></div></body></html>'
-const EXPECTED = ['/rezervacni-system-pro-salony', '/rezervacni-system-pro-autoservisy']
+const EXPECTED = ['/rezervacni-system-pro-salony', '/rezervacni-system-pro-autoservisy', '/rezervacni-system-pro-fyzioterapii']
 const page = (path: string) => prerender.fillShell(SHELL, path, prerender.renderPage(path, null))
 const text = (html: string) => html.replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/&#x27;/g, "'").replace(/&quot;/g, '"').replace(/\s+/g, ' ')
 const head = (html: string, pattern: RegExp) => html.match(pattern)?.[1]
@@ -89,5 +90,21 @@ describe('found by search engines', () => {
       const html = page(home)
       for (const path of EXPECTED) expect(html).not.toContain(`href="${path}"`)
     }
+  })
+})
+
+// XT-1237: Xtrix is not a medical system - the physiotherapy page says so and promises no medical records
+describe('physiotherapy without medical promises', () => {
+  const PATH = '/rezervacni-system-pro-fyzioterapii'
+
+  it('says it is not a medical information system', () => {
+    expect(text(page(PATH))).toContain(translate('landing.industries.note', 'cs'))
+  })
+
+  it('its own words promise no records, anamnesis or medical questionnaires', () => {
+    const industry = INDUSTRY_PAGES.find(item => item.path === PATH)!
+    const words = [industry.lead, industry.description, ...industry.pains.map(p => p.text), ...industry.screens.map(s => s.text), ...industry.faq.map(f => f.a)]
+      .join(' ').toLowerCase()
+    for (const promise of ['dokumentac', 'anamnéz', 'zdravotní dotazník', 'lékařsk', 'zpráv']) expect(words, promise).not.toContain(promise)
   })
 })
