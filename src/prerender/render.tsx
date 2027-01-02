@@ -2,7 +2,7 @@ import { renderToString } from 'react-dom/server'
 import { MemoryRouter } from 'react-router-dom'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import Landing from '../pages/Landing'
-import Privacy from '../pages/Privacy'
+import Privacy, { PRIVACY_LOCALE } from '../pages/Privacy'
 import IndustryPage from '../pages/IndustryPage'
 import { INDUSTRY_LOCALE, INDUSTRY_PAGES, industryAt } from '../marketing/industryPages'
 import SiteLanguage from '../components/marketing/SiteLanguage'
@@ -80,7 +80,7 @@ function shareTags(meta: PageMeta, lang: Locale): string {
 // The built index.html with the page inside #root, its language and its own head tags. data-prerendered
 // tells public/boot.js which address this HTML is for.
 export function fillShell(shell: string, path: string, { html, meta, structured }: RenderedPage): string {
-  const lang: Locale = siteLanguageAt(path)?.locale ?? (industryAt(path) ? INDUSTRY_LOCALE : 'en')
+  const lang: Locale = siteLanguageAt(path)?.locale ?? (industryAt(path) ? INDUSTRY_LOCALE : path === '/privacy' ? PRIVACY_LOCALE : 'en')
   let out = shell
     .replace(/<html lang="en">/, `<html lang="${lang}" data-prerendered="${escape(path)}">`)
     .replace('<div id="root"></div>', () => `<div id="root">${html}</div>`)

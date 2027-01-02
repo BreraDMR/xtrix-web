@@ -50,7 +50,7 @@ describe('ready HTML of the public pages', () => {
     expect(html).toContain('<title>Xtrix — Политика конфиденциальности</title>')
     expect(html).toMatch(/<meta name="description" content="Какие данные[^"]*">/)
     expect(html).toContain('<link rel="canonical" href="https://xtrix.cz/privacy">')
-    expect(html).toContain('<html lang="en" data-prerendered="/privacy">')
+    expect(html).toContain('<html lang="ru" data-prerendered="/privacy">') // the notice is Russian only (XT-1235)
     expect(text(html)).toContain('Удаление.')
   })
 
