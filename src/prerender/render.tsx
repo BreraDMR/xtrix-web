@@ -11,6 +11,7 @@ import { isLocaleLoaded, loadLocale } from '../i18n/runtime'
 import { OFFERS_QUERY_KEY } from '../hooks/useOffers'
 import { PageMetaCollector, SITE_ORIGIN, type PageMeta } from '../hooks/usePageMeta'
 import type { OfferCatalogOut } from '../api/types'
+import { jsonLdScript, structuredData } from './structuredData'
 
 // Public pages saved as ready HTML at build time (XT-1215): bots that do not run JavaScript
 // get the words, prices and head tags; the browser then draws the page itself (main.tsx).
@@ -26,7 +27,9 @@ export async function loadSiteWords() {
   await Promise.all(SITE_LANGUAGES.map(({ locale }) => loadLocale(locale)))
 }
 
-export function renderPage(path: string, offers: OfferCatalogOut | null): { html: string; meta: PageMeta | null } {
+export type RenderedPage = { html: string; meta: PageMeta | null; structured?: unknown }
+
+export function renderPage(path: string, offers: OfferCatalogOut | null): RenderedPage {
   const Page = PRERENDERED[path]
   if (!Page) throw new Error(`no ready HTML for ${path}`)
   const locale = siteLanguageAt(path)?.locale ?? (industryAt(path) ? INDUSTRY_LOCALE : undefined)
@@ -43,14 +46,16 @@ export function renderPage(path: string, offers: OfferCatalogOut | null): { html
       </QueryClientProvider>
     </PageMetaCollector.Provider>,
   )
-  return { html, meta }
+  // schema.org data on the versions of the home page (XT-1218)
+  const home = siteLanguageAt(path)
+  return { html, meta, ...(home ? { structured: structuredData(home.locale, home.path, offers) } : {}) }
 }
 
 const escape = (value: string) => value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 
 // The built index.html with the page inside #root, its language and its own head tags. data-prerendered
 // tells public/boot.js which address this HTML is for.
-export function fillShell(shell: string, path: string, { html, meta }: { html: string; meta: PageMeta | null }): string {
+export function fillShell(shell: string, path: string, { html, meta, structured }: RenderedPage): string {
   const lang = siteLanguageAt(path)?.locale ?? (industryAt(path) ? INDUSTRY_LOCALE : 'en')
   let out = shell
     .replace(/<html lang="en">/, `<html lang="${lang}" data-prerendered="${escape(path)}">`)
@@ -61,6 +66,7 @@ export function fillShell(shell: string, path: string, { html, meta }: { html: s
     const head = `<title>${escape(meta.title)}</title>\n    <meta name="description" content="${escape(meta.description)}">\n    <link rel="canonical" href="${SITE_ORIGIN}${escape(meta.path)}">${alternates}`
     out = out.replace(/<title>[^<]*<\/title>/, () => head)
   }
+  if (structured) out = out.replace('</head>', () => `  ${jsonLdScript(structured)}\n  </head>`)
   if (!out.includes('data-prerendered') || !out.includes(`<div id="root">${html}`)) throw new Error('index.html has no <html lang="en"> or empty #root to fill')
   return out
 }

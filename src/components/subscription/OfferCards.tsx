@@ -1,18 +1,8 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from '../../hooks/useTranslation'
-import type { TranslationKey } from '../../i18n/translations'
 import type { OfferOut } from '../../api/types'
-
-const tierKeys: Record<string, TranslationKey> = {
-  starter: 'pricing.start', standard: 'pricing.standard', pro: 'pricing.standard',
-  business: 'pricing.business', large_business: 'pricing.largeBusiness',
-}
-
-function offerName(offer: OfferOut, t: (key: TranslationKey) => string) {
-  const tier = offer.code.replace(/^(crm|ai)_/, '').replace(/_czk$/, '')
-  return tierKeys[tier] ? t(tierKeys[tier]) : offer.name
-}
+import { offerName } from './offerName'
 
 export default function OfferCards({ offers, registration = false }: { offers: OfferOut[]; registration?: boolean }) {
   const { t, locale } = useTranslation()
