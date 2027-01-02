@@ -59,11 +59,57 @@ describe('closed now, ready to open', () => {
     expect(readFileSync(resolve(root, 'public/robots-closed.txt'), 'utf8')).toMatch(/User-agent: \*\s+Disallow: \/\s*$/)
     const open = readFileSync(resolve(root, 'public/robots-open.txt'), 'utf8')
     expect(open).toContain('Sitemap: https://xtrix.cz/sitemap.xml')
-    for (const path of ['/app/', '/dashboard', '/embed/']) expect(open).toContain(`Disallow: ${path}`)
     expect(existsSync(resolve(root, 'public/robots.txt'))).toBe(false) // a static file would win over the host rewrite
     expect(vercel.rewrites.findIndex(rule => rule.source === '/robots.txt'))
       .toBeLessThan(vercel.rewrites.findIndex(rule => rule.destination === '/app.html'))
     const locs = [...readFileSync(resolve(root, 'public/sitemap.xml'), 'utf8').matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1])
     expect(locs).toEqual(PUBLIC_PAGES.map(path => `https://xtrix.cz${path === '/' ? '/' : path}`))
   })
+})
+
+// XT-1220: robots-open.txt for the day the site opens. Private addresses are kept out by the noindex header:
+// a Disallow over them would stop the crawler from reading it, and the bare link could still be shown.
+// Assistant crawlers are let in by name, for search and training alike (Damir's decision).
+describe('robots-open.txt', () => {
+  const open = readFileSync(resolve(root, 'public/robots-open.txt'), 'utf8')
+  // groups: consecutive User-agent lines and the rules under them
+  const groups: { agents: string[]; rules: string[] }[] = []
+  for (const raw of open.split('\n')) {
+    const line = raw.replace(/#.*/, '').trim()
+    if (!line) continue
+    const [field, ...rest] = line.split(':')
+    const value = rest.join(':').trim()
+    if (/^user-agent$/i.test(field)) {
+      const last = groups[groups.length - 1]
+      if (last && last.rules.length === 0) last.agents.push(value)
+      else groups.push({ agents: [value], rules: [] })
+    } else if (/^(allow|disallow)$/i.test(field)) groups[groups.length - 1].rules.push(`${field.toLowerCase()}: ${value}`)
+  }
+  const group = (agent: string) => groups.find(g => g.agents.some(a => a.toLowerCase() === agent.toLowerCase()))
+  const noindexOnXtrix = (path: string) => vercel.headers
+    .filter(rule => !(rule.has ?? []).some(c => c.type === 'host') && applies(rule, 'xtrix.cz', path))
+    .flatMap(rule => rule.headers ?? []).some(h => h.key === 'X-Robots-Tag' && h.value.includes('noindex'))
+
+  it('does not block what the noindex header already keeps out', () => {
+    for (const path of ['/login', '/register', '/manage', '/dashboard', '/app/', '/embed/booking/x']) expect(noindexOnXtrix(path), path).toBe(true)
+    for (const { rules } of groups) {
+      for (const rule of rules.filter(r => r.startsWith('disallow: ') && r !== 'disallow: ')) {
+        const path = rule.slice('disallow: '.length).replace(/\$$/, '').replace(/\*$/, 'x')
+        expect(noindexOnXtrix(path), rule).toBe(false)
+      }
+    }
+  })
+
+  it('opens everything public to every crawler', () => {
+    expect(group('*')?.rules).toContain('allow: /')
+  })
+
+  it.each(['GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'Claude-SearchBot', 'Claude-User', 'PerplexityBot'])(
+    '%s is let in by name and keeps the rules of *', (agent) => {
+      const own = group(agent)
+      expect(own, agent).toBeDefined()
+      expect(own!.rules).toContain('allow: /')
+      // a crawler with its own group does not read "*": nothing the others may not see may open up for it
+      expect([...own!.rules].sort()).toEqual([...group('*')!.rules].sort())
+    })
 })
