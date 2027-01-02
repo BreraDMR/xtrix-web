@@ -1,9 +1,18 @@
+import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { usePageMeta } from '../hooks/usePageMeta'
 import { SUPPORT_EMAIL } from '../utils/support'
+import { useLocaleStore, type Locale } from '../store/localeStore'
+
+// The notice is in Russian only until the translations come (XT-1014): the page says so (XT-1235).
+export const PRIVACY_LOCALE: Locale = 'ru'
 
 // Keep this short notice until the full legal documents are ready.
 export default function Privacy() {
+  useEffect(() => {
+    document.documentElement.lang = PRIVACY_LOCALE
+    return () => { document.documentElement.lang = useLocaleStore.getState().locale }
+  }, [])
   usePageMeta({ title: 'Xtrix — Политика конфиденциальности', description: 'Какие данные собирает Xtrix, где они хранятся и как удалить аккаунт.', path: '/privacy' })
   return (
     <main className="min-h-screen bg-[var(--workspace-bg)] px-5 py-12 text-[var(--workspace-ink)] sm:py-16">
