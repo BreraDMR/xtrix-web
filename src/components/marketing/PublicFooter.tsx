@@ -9,7 +9,8 @@ import { LuFileText } from 'react-icons/lu'
 // anchorsOn: the page that holds the sections of the menu, when this footer sits on another one (XT-1221)
 export default function PublicFooter({ anchorsOn = '' }: { anchorsOn?: string }) {
   const { t } = useTranslation()
-  const [modalDocument, setModalDocument] = useState<'privacy' | 'terms' | null>(null)
+  // the terms have no page yet (XT-1005): a preview until they do
+  const [termsOpen, setTermsOpen] = useState(false)
   const { token, user } = useAuthStore()
   const isAuthenticated = !!token && !!user
   const product = [
@@ -46,8 +47,9 @@ export default function PublicFooter({ anchorsOn = '' }: { anchorsOn?: string })
           <div>
             <h2 className="text-xs font-semibold text-[var(--workspace-ink)]">{t('landing.footer.legal')}</h2>
             <ul className="mt-4 grid gap-3 text-sm text-[var(--workspace-muted)]">
-              <li><button type="button" onClick={() => setModalDocument('privacy')} className="text-left hover:text-[var(--workspace-ink)]">{t('landing.footer.privacy')}</button></li>
-              <li><button type="button" onClick={() => setModalDocument('terms')} className="text-left hover:text-[var(--workspace-ink)]">{t('landing.footer.terms')}</button></li>
+              {/* a plain link to its page (XT-1219): keyboard, a new tab and crawlers all reach it */}
+              <li><Link to="/privacy" className="hover:text-[var(--workspace-ink)]">{t('landing.footer.privacy')}</Link></li>
+              <li><button type="button" onClick={() => setTermsOpen(true)} className="text-left hover:text-[var(--workspace-ink)]">{t('landing.footer.terms')}</button></li>
             </ul>
           </div>
         </div>
@@ -56,13 +58,13 @@ export default function PublicFooter({ anchorsOn = '' }: { anchorsOn?: string })
           <p className="flex items-start gap-2 sm:max-w-md sm:text-right"><LuFileText className="h-4 w-4 shrink-0" aria-hidden="true" />{t('landing.footer.status_preview')}</p>
         </div>
       </div>
-      {modalDocument && <Modal title={modalDocument === 'privacy' ? t('landing.footer.privacy') : t('landing.footer.terms')} onClose={() => setModalDocument(null)}>
+      {termsOpen && <Modal title={t('landing.footer.terms')} onClose={() => setTermsOpen(false)}>
         <div className="p-5">
           <p className="rounded-md border border-[var(--workspace-line)] bg-[var(--workspace-bg)] p-3 text-xs font-medium text-[var(--workspace-muted)]">{t('landing.footer.status_preview')}</p>
           <p className="mt-4 text-sm leading-relaxed text-[var(--workspace-muted)]">
-            {t(modalDocument === 'privacy' ? 'landing.footer.privacy_preview' : 'landing.footer.terms_preview')}
+            {t('landing.footer.terms_preview')}
           </p>
-          <div className="mt-6 flex justify-end"><Button variant="secondary" onClick={() => setModalDocument(null)}>{t('common.close')}</Button></div>
+          <div className="mt-6 flex justify-end"><Button variant="secondary" onClick={() => setTermsOpen(false)}>{t('common.close')}</Button></div>
         </div>
       </Modal>}
     </footer>

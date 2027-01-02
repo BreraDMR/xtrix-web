@@ -69,11 +69,13 @@ it.each([
   ['en', 'Privacy Policy', 'Terms of Service', 'Xtrix isolates salon and client records', 'Subscription terms'],
   ['ru', 'Политика конфиденциальности', 'Условия использования', 'Xtrix обеспечивает изоляцию данных', 'Использование сервиса регулируется'],
   ['cs', 'Zásady ochrany osobních údajů', 'Obchodní podmínky', 'Xtrix odděluje záznamy salonů a klientů', 'Používání služby se řídí'],
-] as const)('localizes both legal previews and keeps their draft notice in %s', async (locale, privacy, terms, privacyBody, termsBody) => {
+] as const)('localizes the legal links and keeps the draft notice of the terms in %s', async (locale, privacy, terms, _privacyBody, termsBody) => {
   useLocaleStore.setState({ locale })
   renderWithProviders(<Landing />)
   const footer = within(screen.getByRole('contentinfo'))
-  for (const [title, body] of [[privacy, privacyBody], [terms, termsBody]]) {
+  // the privacy policy has its page (XT-1219); the terms stay a preview until theirs exists
+  expect(footer.getByRole('link', { name: privacy })).toHaveAttribute('href', '/privacy')
+  for (const [title, body] of [[terms, termsBody]]) {
     const trigger = footer.getByRole('button', { name: title })
     await userEvent.click(trigger)
     const dialog = screen.getByRole('dialog', { name: title })
