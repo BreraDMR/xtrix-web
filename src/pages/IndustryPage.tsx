@@ -111,6 +111,7 @@ export default function IndustryPage({ industry }: { industry: Industry }) {
                 </div>
               ))}
             </dl>
+            {industry.notMedical && <p className="mt-8 text-center text-xs leading-relaxed text-[var(--workspace-subtle)]">{t('landing.industries.note')}</p>}
             <p className="mt-8 flex flex-wrap justify-center gap-x-6 gap-y-2 text-[15px]">
               <a href="/#pricing" className="inline-flex items-center font-medium text-[var(--workspace-accent)] hover:underline">{INDUSTRY_COPY.pricing}<LuChevronRight className="h-4 w-4" aria-hidden="true" /></a>
               <a href="/#industries" className="inline-flex items-center font-medium text-[var(--workspace-accent)] hover:underline">{INDUSTRY_COPY.home}<LuChevronRight className="h-4 w-4" aria-hidden="true" /></a>
