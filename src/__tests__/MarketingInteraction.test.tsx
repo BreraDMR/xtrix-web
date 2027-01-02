@@ -56,7 +56,17 @@ it('keeps the FAQ answer associated with its question while toggling by keyboard
   expect(screen.getByRole('region', { name: 'How does the free trial work?' })).toHaveTextContent('7 days of CRM and AI without a card')
 })
 
-it.each(['Privacy Policy', 'Terms of Service'])('keeps %s as a named legal preview and returns focus after Escape', async title => {
+// XT-1219: the privacy policy has its page, so the footer links to it like any link: keyboard, new tab, bots
+it('links the privacy policy to its page instead of a preview', () => {
+  renderWithProviders(<PublicFooter />)
+  const link = screen.getByRole('link', { name: 'Privacy Policy' })
+  expect(link).toHaveAttribute('href', '/privacy')
+  expect(link).not.toHaveAttribute('target')
+  expect(screen.queryByRole('button', { name: 'Privacy Policy' })).not.toBeInTheDocument()
+})
+
+// the terms have no page yet (XT-1005): a preview, not a link to an address that does not exist
+it.each(['Terms of Service'])('keeps %s as a named legal preview and returns focus after Escape', async title => {
   renderWithProviders(<PublicFooter />)
   const opener = screen.getByRole('button', { name: title })
   await userEvent.click(opener)
