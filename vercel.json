@@ -63,7 +63,7 @@
       ]
     },
     {
-      "source": "/((?!$|en$|ru$|privacy$|rezervacni-system-pro-salony$|rezervacni-system-pro-autoservisy$|rezervacni-system-pro-fyzioterapii$|robots\\.txt$|sitemap\\.xml$).*)",
+      "source": "/((?!$|en$|ru$|privacy$|rezervacni-system-pro-salony$|rezervacni-system-pro-autoservisy$|rezervacni-system-pro-fyzioterapii$|robots\\.txt$|sitemap\\.xml$|og-image\\.png$|favicon\\.svg$).*)",
       "headers": [
         {
           "key": "X-Robots-Tag",
