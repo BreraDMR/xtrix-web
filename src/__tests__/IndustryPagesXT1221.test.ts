@@ -9,7 +9,7 @@ import { INDUSTRY_PAGES } from '../marketing/industryPages'
 // saved as ready HTML with its own title, description and canonical, linked from the industries of the Czech home.
 const root = resolve(__dirname, '..', '..')
 const SHELL = '<!doctype html><html lang="en"><head><title>Xtrix</title><script src="/boot.js"></script></head><body><div id="root"></div></body></html>'
-const EXPECTED = ['/rezervacni-system-pro-salony']
+const EXPECTED = ['/rezervacni-system-pro-salony', '/rezervacni-system-pro-autoservisy']
 const page = (path: string) => prerender.fillShell(SHELL, path, prerender.renderPage(path, null))
 const text = (html: string) => html.replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/&#x27;/g, "'").replace(/&quot;/g, '"').replace(/\s+/g, ' ')
 const head = (html: string, pattern: RegExp) => html.match(pattern)?.[1]
