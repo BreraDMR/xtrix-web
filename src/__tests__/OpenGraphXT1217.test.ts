@@ -32,10 +32,10 @@ beforeAll(async () => {
 })
 
 describe('Open Graph and Twitter tags in the ready HTML', () => {
-  const PAGES = [
+  const PAGES: [string, string, string][] = [
     ['/', 'cs_CZ', 'https://xtrix.cz/'], ['/en', 'en_US', 'https://xtrix.cz/en'], ['/ru', 'ru_RU', 'https://xtrix.cz/ru'],
-    ...INDUSTRY_PAGES.map(industry => [industry.path, 'cs_CZ', `https://xtrix.cz${industry.path}`]),
-  ] as const
+    ...INDUSTRY_PAGES.map((industry): [string, string, string] => [industry.path, 'cs_CZ', `https://xtrix.cz${industry.path}`]),
+  ]
 
   it.each(PAGES)('%s has every tag once, in the words of the page', (path, locale, url) => {
     const html = page(path)
