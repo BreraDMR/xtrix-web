@@ -2432,6 +2432,7 @@ export type TranslationKey =
   | 'landing.nav.toggleMenu'
   | 'landing.hero.title'
   | 'landing.hero.subtitle'
+  | 'landing.og_image_alt'
   | 'landing.hero.badge'
   | 'landing.hero.cta_start'
   | 'landing.hero.cta_login'
@@ -6350,6 +6351,13 @@ const translations: Record<TranslationKey, Record<Locale, string>> = {
     cs: 'Online rezervace, rozvrh specialistů, klientská databáze a asistentka v jednom pracovním prostoru.',
     pl: 'Rezerwacje online, grafik specjalistów, baza klientów i asystent w jednej przestrzeni roboczej.',
     de: 'Online-Buchungen, Dienstpläne, Kundendatenbank und Assistent in einem Arbeitsbereich.',
+  },
+  'landing.og_image_alt': {
+    en: 'The Xtrix logo next to a day calendar of a salon',
+    ru: 'Логотип Xtrix рядом с календарём дня салона',
+    cs: 'Logo Xtrix vedle denního kalendáře salonu',
+    pl: 'Logo Xtrix obok kalendarza dnia salonu',
+    de: 'Das Xtrix-Logo neben einem Tageskalender eines Salons',
   },
   'landing.hero.badge': {
     en: 'One platform for every business that runs on appointments',
