@@ -105,6 +105,83 @@ export const INDUSTRY_PAGES: IndustryPage[] = [
       },
     ],
   },
+  {
+    key: 'autoservis',
+    field: 'auto',
+    path: '/rezervacni-system-pro-autoservisy',
+    title: 'Rezervační systém pro autoservisy a pneuservisy — Xtrix',
+    description: 'Online objednávky na servis i přezutí, rozvrh mechaniků, kapacita zvedáků, SPZ v kartě zákazníka a díly ze skladu. Rezervační systém pro autoservisy.',
+    eyebrow: 'Autoservisy · Pneuservisy · Rychloservisy · Detailing',
+    h1: 'Rezervační systém pro autoservisy',
+    lead: 'Zákazník si servis nebo přezutí objedná sám, i večer a o víkendu. Vy vidíte, který mechanik a který zvedák je volný, a telefon v dílně nezvoní každých deset minut.',
+    day: {
+      label: 'Úterý v dílně',
+      rows: [
+        { time: '7:30', service: 'Přezutí pneu', person: 'Tomáš', online: true },
+        { time: '8:30', service: 'Výměna oleje a filtrů', person: 'Pavel' },
+        { time: '10:00', service: 'Servisní prohlídka', person: 'Tomáš' },
+        { time: '13:00', service: 'Diagnostika motoru', person: 'Pavel', online: true },
+        { time: '15:00', service: 'Geometrie kol', person: 'Tomáš' },
+      ],
+    },
+    pains: [
+      {
+        title: 'Sezóna přezouvání a telefon nestíhá',
+        text: 'Na jaře a na podzim si zákazníci vyberou termín přezutí sami přes odkaz na webu nebo v profilu na Googlu. Vidí jen časy, které jsou opravdu volné, a objednávka se hned objeví v rozvrhu.',
+      },
+      {
+        title: 'Víc aut než zvedáků',
+        text: 'Zvedáky, boxy nebo myčku zadáte v Místnostech a vybavení i s počtem kusů. Xtrix nepustí víc současných zakázek, než kolik jich dílna zvládne, v rozvrhu ani v online objednávce.',
+      },
+      {
+        title: 'Kdo přijede s jakým autem',
+        text: 'Do karty zákazníka přidáte vlastní pole: SPZ, značku a model, najeté kilometry. Na stejná pole se může zeptat i online objednávka, takže předem víte, co přijede.',
+      },
+      {
+        title: 'Díly a materiál',
+        text: 'Sklad s evidencí dílů, oleje a materiálu. Co se při zakázce spotřebuje, odepíšete ze skladu přímo u návštěvy.',
+      },
+      {
+        title: 'Zákazník nepřijede',
+        text: 'Připomínku e-mailem před termínem zapnete v nastavení. Zákazník si termín sám přesune nebo zruší odkazem a uvolněný čas nabídnete zákazníkům z pořadníku.',
+      },
+      {
+        title: 'Kdo co odvedl',
+        text: 'Mzda mechanika pevnou částkou nebo procentem z prací, přehled tržeb a výdajů za měsíc. Každý mechanik vidí svou frontu i svou mzdu.',
+      },
+    ],
+    screens: [
+      { title: 'Rozvrh dílny', text: 'Den nebo týden po mechanicích. Zakázku přesunete na jiný čas nebo k jinému mechanikovi pár kliknutími.' },
+      { title: 'Karta zákazníka', text: 'SPZ, model a historie všech návštěv a prací na jednom místě.' },
+      { title: 'Asistentka Saška', text: '„Kdo má zítra dopoledne volno na přezutí?“ Hlasem nebo textem; zakázku zapíše, až plán potvrdíte.' },
+    ],
+    faq: [
+      {
+        q: 'Musí se zákazník registrovat, aby si objednal servis?',
+        a: 'Ne. Vybere službu a čas, vyplní jméno a kontakt a objednávku odešle. Pokud si přidáte pole jako SPZ, formulář se na ně zeptá.',
+      },
+      {
+        q: 'Jde objednat přezutí a servis najednou?',
+        a: 'Ano. Jedna návštěva může mít více služeb a každou může dělat jiný mechanik.',
+      },
+      {
+        q: 'Jak nastavím, kolik aut zvládneme současně?',
+        a: 'V sekci Podnikání, v kartě Místnosti a vybavení, přidáte například dva zvedáky a přiřadíte je ke službám. Víc současných zakázek, než je zvedáků, systém nenabídne.',
+      },
+      {
+        q: 'Můžu převzít zákazníky z Excelu?',
+        a: 'Ano. Nahrajete tabulku v Excelu nebo CSV, import ukáže náhled a sloupce jako SPZ přiřadíte do vlastních polí.',
+      },
+      {
+        q: 'Vystaví Xtrix fakturu nebo vede účetnictví?',
+        a: 'Ne. Xtrix řeší objednávky, zákazníky, sklad a přehled tržeb. Faktury zákazníkům vystavujte ve svém účetním programu.',
+      },
+      {
+        q: 'Kolik stojí Xtrix pro autoservis?',
+        a: 'Prvních 7 dní máte CRM i asistentku zdarma a bez karty. Potom platíte měsíční tarif podle počtu návštěv; CRM a asistentka se platí zvlášť.',
+      },
+    ],
+  },
 ]
 
 // the language of every page of a field, and the page at an address (main.tsx loads its words before drawing)
