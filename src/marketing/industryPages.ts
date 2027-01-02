@@ -15,6 +15,8 @@ export type IndustryPage = {
   pains: { title: string; text: string }[]
   screens: { title: string; text: string }[]
   faq: { q: string; a: string }[]
+  // health-adjacent fields: the note that Xtrix is not a medical information system
+  notMedical?: boolean
 }
 
 // headings shared by every page of a field
@@ -181,6 +183,80 @@ export const INDUSTRY_PAGES: IndustryPage[] = [
         a: 'Prvních 7 dní máte CRM i asistentku zdarma a bez karty. Potom platíte měsíční tarif podle počtu návštěv; CRM a asistentka se platí zvlášť.',
       },
     ],
+  },
+  {
+    key: 'fyzioterapie',
+    field: 'physio',
+    path: '/rezervacni-system-pro-fyzioterapii',
+    title: 'Rezervační systém pro fyzioterapii a masáže — Xtrix',
+    description: 'Online objednávky, série terapií jedním zápisem, balíčky návštěv a rozvrh terapeutů i místností. Rezervační systém pro fyzioterapeuty a masérská studia.',
+    eyebrow: 'Fyzioterapie · Masáže · Rehabilitační cvičení',
+    h1: 'Rezervační systém pro fyzioterapii',
+    lead: 'Klienti se objednají sami a celou sérii terapií zapíšete jedním krokem. Víte, kolik terapií z balíčku zbývá, a mezi klienty se věnujete terapii, ne telefonu.',
+    day: {
+      label: 'Středa v praxi',
+      rows: [
+        { time: '8:00', service: 'Vstupní vyšetření', person: 'Mgr. Petra', online: true },
+        { time: '9:00', service: 'Terapie zad, 3/10', person: 'Mgr. Petra' },
+        { time: '10:30', service: 'Sportovní masáž', person: 'Petr' },
+        { time: '13:00', service: 'Cvičení s terapeutem', person: 'Mgr. Petra' },
+        { time: '17:00', service: 'Lymfatická masáž', person: 'Petr', online: true },
+      ],
+    },
+    pains: [
+      {
+        title: 'Deset terapií, deset telefonátů',
+        text: 'Sérii zapíšete jedním krokem: každý týden, každé dva týdny nebo denně, tolikrát, kolikrát je potřeba. Když se jeden termín posune, ostatní zůstanou na místě.',
+      },
+      {
+        title: 'Kolik terapií z balíčku zbývá',
+        text: 'Balíček například deseti návštěv evidujete u klienta a každá návštěva z něj odečte jednu. Vždy víte, kolik jich klientovi zbývá.',
+      },
+      {
+        title: 'Dva terapeuti, jedna místnost',
+        text: 'Místnosti a lehátka zadáte i s počtem. Xtrix nenabídne čas, kdy je místnost obsazená, ani v rozvrhu, ani v online objednávce.',
+      },
+      {
+        title: 'Noví klienti volají v době terapie',
+        text: 'Rezervační odkaz dáte na web nebo do profilu na Googlu. Klient si vybere terapii, terapeuta a volný čas a objednávka se hned objeví v rozvrhu.',
+      },
+      {
+        title: 'Zrušený termín zůstane prázdný',
+        text: 'Připomínku e-mailem před termínem zapnete v nastavení. Když klient termín zruší, nabídnete ho dalším z pořadníku a potvrdit ho může jen jeden.',
+      },
+      {
+        title: 'Stálí klienti',
+        text: 'Věrnostní body nebo cashback, dárkové poukazy na masáž a historie návštěv v kartě klienta.',
+      },
+    ],
+    screens: [
+      { title: 'Rozvrh terapeutů', text: 'Den nebo týden po terapeutech a místnostech. Série je v rozvrhu vidět celá.' },
+      { title: 'Karta klienta', text: 'Kontakty, návštěvy, zbývající terapie z balíčku a poznámky k objednávkám.' },
+      { title: 'Asistentka Saška', text: '„Zapiš paní Novákovou na terapii každé úterý v 9, desetkrát.“ Hlasem nebo textem; zapíše, až plán potvrdíte.' },
+    ],
+    faq: [
+      {
+        q: 'Je Xtrix zdravotnický informační systém?',
+        a: 'Ne. Xtrix řeší objednávky, klienty, balíčky a platby. Zdravotní záznamy o klientech veďte ve svém zdravotnickém systému.',
+      },
+      {
+        q: 'Jde zapsat celou sérii terapií najednou?',
+        a: 'Ano. U návštěvy zvolíte opakování a počet a Xtrix zapíše všechny termíny. Jednotlivé termíny pak můžete přesunout samostatně.',
+      },
+      {
+        q: 'Musí se klient registrovat, aby se objednal?',
+        a: 'Ne. Vybere terapii a čas, vyplní jméno a kontakt a objednávku odešle. Účet klienta je dobrovolný.',
+      },
+      {
+        q: 'Pracuji sám jako fyzioterapeut. Vyplatí se mi to?',
+        a: 'Ano. Při registraci zvolte samostatného specialistu: vlastní klienti, služby a rezervační stránka bez nastavování týmu.',
+      },
+      {
+        q: 'Kolik stojí Xtrix pro fyzioterapii?',
+        a: 'Prvních 7 dní máte CRM i asistentku zdarma a bez karty. Potom platíte měsíční tarif podle počtu návštěv; CRM a asistentka se platí zvlášť.',
+      },
+    ],
+    notMedical: true,
   },
 ]
 

@@ -38,6 +38,10 @@
       "destination": "/rezervacni-system-pro-autoservisy.html"
     },
     {
+      "source": "/rezervacni-system-pro-fyzioterapii",
+      "destination": "/rezervacni-system-pro-fyzioterapii.html"
+    },
+    {
       "source": "/(.*)",
       "destination": "/app.html"
     }
@@ -59,7 +63,7 @@
       ]
     },
     {
-      "source": "/((?!$|en$|ru$|privacy$|rezervacni-system-pro-salony$|rezervacni-system-pro-autoservisy$|robots\\.txt$|sitemap\\.xml$).*)",
+      "source": "/((?!$|en$|ru$|privacy$|rezervacni-system-pro-salony$|rezervacni-system-pro-autoservisy$|rezervacni-system-pro-fyzioterapii$|robots\\.txt$|sitemap\\.xml$).*)",
       "headers": [
         {
           "key": "X-Robots-Tag",
