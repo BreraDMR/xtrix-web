@@ -1,11 +1,18 @@
+# Served at /robots.txt once the site opens (vercel.json); until then robots-closed.txt.
+# Private addresses (/app/, /login, /register, /manage, /dashboard, /embed/ ...) are kept out of the index by
+# the X-Robots-Tag noindex header in vercel.json, not here: a Disallow would stop a crawler from reading it.
 User-agent: *
 Allow: /
-Disallow: /app/
-Disallow: /dashboard
-Disallow: /embed/
-Disallow: /manage
-Disallow: /m$
-Disallow: /login
-Disallow: /register
+
+# Search and assistant crawlers by name: everything public, for search and for training (XT-1220).
+# A crawler with its own group does not read "*": its rules must stay the same as above.
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: PerplexityBot
+Allow: /
 
 Sitemap: https://xtrix.cz/sitemap.xml
